@@ -8,6 +8,8 @@
 **Languages:** French and English  
 **Audience:** curious readers, from mathematically literate beginners to LLM practitioners
 
+**Conceptual / Meta model:** the shared collection model is maintained in [advent-calendar-model.md](advent-calendar-model.md). Each story has its own Content / Meta model linked to its day-specific issue. The editorial specification defines the shared promise and quality rules; the collection model indexes the 24 doors; the individual models describe what each story teaches. The canonical manifest and concept registry remain authoritative for their respective data.
+
 ## 1. Decision: change the product, not just the page template
 
 The first calendar prototype is not sufficiently valuable in its current form:
