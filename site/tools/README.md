@@ -2,6 +2,8 @@
 
 These scripts generate and validate the Quarto site and its source data. They are maintenance tools, separate from the installable `llm_lab` learning package. The CI workflows run them from the repository root. Page, graph and history tools require `docs/requirements-history-validation.txt`; the embedding example also requires `docs/requirements-tokenizer-example.txt`. Knowledge-pipeline tests (registries, page index, map generation, JSON-LD export) are in `tests/knowledge/`; rendered-site, history and computational-graph tests are in `tests/site/`. Run either alone with `uv run pytest --no-cov -q tests/knowledge`; the coverage threshold applies only to `llm_lab`.
 
+There is currently no unified installed project CLI in `pyproject.toml`; invoke the documented scripts directly with Python. This distinction matters: the scripts are real command-line tools, but they do not form a single `llm-lab` command family. For the project-wide capability inventory and current limits, see the [project overview](../../docs/project-overview.md) and [documentation index](../../docs/README.md).
+
 
 `project_index.py` provides the read-only canonical query projection. `project_coverage.py` builds a concept-centred coverage matrix and flags missing associations for uniquely paired published FR/EN counterparts. `report_project_index.py` summarizes these results without writing files. From the repository root:
 
