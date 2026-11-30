@@ -242,7 +242,9 @@ In probability terms, this idea can be represented as an average over contexts $
 
 $$
 P(W=w)=\sum_{h\in\mathcal H}P(W=w\mid h)P(h).
-$$
+$
+
+where $\mathcal H$ denotes the set of contexts considered and $P(h)$ their proportion in the corpus.
 
 The marginal frequency therefore summarizes the conditional probabilities encountered in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context.
 
