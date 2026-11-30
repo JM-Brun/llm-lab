@@ -306,3 +306,16 @@ Latest check observation for the then-current PR head `2d9c9fabd0dd201e9dbfb0d52
 9. **Close the ownership record.** Update issue #1653 and the Content/Meta model only when the corresponding work is actually complete. After PR merge, confirm the deployed FR/EN pages and update the calendar-level issue #1513 if the shared calendar status or index needs to change.
 
 **Do not begin Day 02 or mark Day 01 editorially accepted until steps 2–8 are complete.** The current state is a technically reviewed draft under PR, not a completed novice-validated story.
+
+
+### Editorial clarification — four counting units and mapping cardinality
+
+A final pass over the bilingual pages found that the heading said “three levels” although the section actually distinguishes four units. The heading and both generated learning-map fragments now say **four counting units**. More importantly, the worked-example table now separates token *types* (vocabulary IDs) from token *occurrences* (sequence positions):
+
+- French « je »: one lexical type, 13 lexical occurrences; under the explicitly hypothetical one-ID encoding, one token type and 13 token occurrences.
+- French « aujourd'hui »: one lexical type, 3 lexical occurrences; under the hypothetical three-ID split, three token types and 9 token occurrences.
+- English “I”: one lexical type, 13 lexical occurrences; under the one-ID illustration, one token type and 13 token occurrences.
+- English “everything”: one lexical type, one lexical occurrence; under the hypothetical two-ID split, two token types and two token occurrences.
+
+The explanatory text now states both directions at the type level: one lexical type may map to several token IDs, while one token ID (for example a shared subword) may occur in several lexical types. At the occurrence level, one lexical occurrence may generate one or several token positions. These examples remain illustrative, not claims about the output of a named tokenizer. The individual Content model now records the non-bijective mapping explicitly.
+
