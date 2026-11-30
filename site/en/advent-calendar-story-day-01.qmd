@@ -80,7 +80,7 @@ The notion of type also depends on the convention. Here, “talk” and “talki
 
 ### Count and rank
 
-We assign **rank 1** to the most frequent form, rank 2 to the next, and so on. When several forms have the same frequency, they share a range of ranks.
+We order the forms from most frequent to least frequent. **Rank 1** is the first position, rank 2 the second, and so on. If several forms have the same frequency, they occupy the corresponding positions together; later ranks account for all forms already placed.
 
 | Form(s) | Occurrences per form | Rank(s) |
 |---|---:|---:|
@@ -96,7 +96,7 @@ We assign **rank 1** to the most frequent form, rank 2 to the next, and so on. W
 
 “I” comes first because the account is told in the first person. The result depends on the text and its viewpoint: rank is not an intrinsic property of a word.
 
-Several forms have the same frequency. They occupy an interval of ranks: “my” and “what” share ranks 6–7, with no substantive reason to privilege one over the other. The table therefore gives rank intervals for ties.
+For example, “my” and “what” are tied: together, they occupy ranks 6 and 7. The count gives us no reason to put one before the other; the next group therefore starts at rank 8.
 
 The table describes this text, not English in general. The 98 forms that appear only once are called **hapax legomena**. They make up part of the *long tail*: many forms are rare, even though a few occur very often. With only 196 occurrences, our passage is far too short to estimate a power-law exponent reliably. The distribution also depends on genre, topic, period, corpus size, the units selected and normalization. **This example teaches how to construct a ranking; it is not a test of Zipf’s law.**
 
