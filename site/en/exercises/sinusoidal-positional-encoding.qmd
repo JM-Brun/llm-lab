@@ -55,7 +55,7 @@ This exercise uses a generic frequency-feature bank. It illustrates the Fourier-
 Suppose we want to represent the signal:
 
 $$
-g(x)=\sin(2\pi x)+0.2\sin(16\pi x).
+g(x)=\sin(2\pi x)+\frac{1}{5}\sin(16\pi x).
 $$
 
 We first use a linear readout supplied only with the features $\sin(2\pi x)$ and $\cos(2\pi x)$.
