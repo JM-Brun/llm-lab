@@ -274,28 +274,72 @@ Aucun de ces trois sujets ne doit être injecté artificiellement dans le forwar
 
 ## Recentrage éditorial de la porte 01 — 30 novembre 2026
 
-### Décision de cadrage
+### Retour critique sur le cadrage initial
 
-La question directrice ne doit plus être formulée comme une énigme sur la fréquence du mot « je ». Cet exemple dépend du point de vue narratif et du genre du texte ; il reste utile pour rendre le comptage concret, mais ne représente pas le phénomène général.
+Le cadrage précédent (« Pourquoi le mot “je” revient-il si souvent ? »), puis sa tentative de généralisation (« Pourquoi les mots ne sont-ils pas utilisés uniformément ? »), ne convient pas. La formulation inverse (« Pourquoi trouve-t-on tant de mots rares ? ») ne corrige rien : elle déplace simplement l'attention de la tête vers la queue de la distribution.
 
-> **Les mots ne sont pas utilisés avec la même fréquence : quelques formes apparaissent très souvent, tandis qu'un grand nombre d'autres sont rares. Comment mesurer cette inégalité, quelles régularités permettent de la modéliser et quelles conséquences a-t-elle pour l'analyse des textes et les modèles de langage ?**
+Ces formulations fabriquent une énigme à partir d'une évidence linguistique. Le lecteur sait déjà que les articles, prépositions, pronoms et autres formes fonctionnelles sont fréquents, et que le vocabulaire spécialisé ou dépendant du sujet l'est moins. La question « pourquoi les fréquences sont-elles inégales ? » ne constitue donc pas, à elle seule, une promesse pédagogique intéressante. Elle risque en outre de faire croire que l'article va fournir une explication causale générale, alors que son contenu principal porte sur la description statistique.
 
-Titre proposé : **Pourquoi les mots ne sont-ils pas utilisés uniformément ?**
+**Décision : abandonner la question causale ou pseudo-naïve comme principe organisateur.** Ne pas chercher une nouvelle question simplement en reformulant l'inégalité, la rareté ou l'omniprésence. Le sujet est la structure quantitative des fréquences lexicales et l'évaluation d'un modèle descriptif.
 
-Sous-titre proposé : **Des fréquences lexicales à la loi de Zipf, et de ses conséquences aux modèles de langage.**
+### Objet scientifique réel
 
-Précision de vocabulaire : les fréquences sont observées dans des corpus, et non dans une langue abstraite indépendamment de ses usages. Elles varient selon le genre, le domaine, la période, le registre, la composition du corpus, les unités retenues et les conventions de normalisation.
+L'article doit faire comprendre une distinction essentielle :
 
-### Fil intellectuel
+- Le fait que les fréquences soient inégales est un constat intuitif et peu informatif en soi.
+- Le fait que les fréquences décroissent lorsqu'on classe les formes par fréquence est en partie tautologique : c'est la définition même du rang.
+- **Ce qui mérite l'enquête est la forme quantitative de cette décroissance** : à quelle vitesse la fréquence baisse-t-elle avec le rang ? La relation ressemble-t-elle à une loi de puissance ? Sur quelle plage de rangs et avec quelles déviations ? Est-ce stable entre corpus, genres, langues ou unités ?
+- La loi de Zipf est une proposition de modélisation de cette forme, pas le nom savant de l'inégalité ordinaire et pas une explication de son origine.
 
-La page doit conduire à travers quatre niveaux sans les confondre :
+La progression intellectuelle doit ainsi passer de données observées à une représentation, puis à l'évaluation de cette représentation :
 
-1. **Constat empirique — inégalité des fréquences.** Les occurrences lexicales ne se répartissent pas uniformément entre les formes ; quelques formes concentrent une part importante des occurrences, tandis que beaucoup sont rares.
-2. **Mesure — distribution rang-fréquence.** Définir les unités, compter les occurrences, classer les formes et observer la distribution. Le rang dépend du corpus et des conventions.
-3. **Modélisation — loi de Zipf.** Une loi de puissance fournit une approximation descriptive de nombreuses distributions rang-fréquence. Ses paramètres résument une forme observée ; ils ne sont ni universels ni, à eux seuls, une explication causale.
-4. **Conséquences — analyse et apprentissage.** L'inégalité des fréquences influe sur l'exposition aux formes, la couverture du vocabulaire et les statistiques exploitées en TAL. Pour les LLM, distinguer fréquence marginale dans un corpus et probabilité conditionnelle au contexte.
+1. **Construire une distribution mesurable.** Définir le corpus, l'unité comptée, la normalisation et les fréquences.
+2. **Représenter les fréquences.** Classer les formes et construire la courbe rang–fréquence. Expliquer ce que le classement impose déjà et ce qu'il reste à découvrir.
+3. **Formuler une régularité quantitative.** Introduire la loi de puissance de Zipf comme hypothèse descriptive : (f(r) \approx C/r^\alpha).
+4. **Évaluer le modèle.** Lire l'échelle et l'exposant, comprendre l'intérêt du graphique log–log, mais aussi ses limites : une droite visuelle ne suffit pas à valider une loi de puissance ; l'ajustement, les résidus, les plages de rang et les biais d'estimation comptent.
+5. **Comparer et interpréter avec prudence.** Examiner ce qui varie entre corpus et ce que cette régularité permet — ou ne permet pas — de conclure.
+6. **Relier aux modèles de langage.** Expliquer les conséquences de distributions d'entraînement hétérogènes sans confondre fréquence marginale d'une forme et probabilité conditionnelle prédite par le modèle.
 
-La page doit séparer **décrire**, **modéliser** et **expliquer**. Une bonne adéquation à une courbe de Zipf n'identifie pas le mécanisme qui a produit la distribution. Les hypothèses linguistiques, cognitives, communicationnelles ou statistiques ne doivent être présentées comme des explications établies que si les sources les étayent et si leurs limites sont exposées.
+La longue traîne et les hapax restent des caractéristiques utiles à observer, mais ils ne doivent pas devenir une nouvelle énigme évidente (« pourquoi tant de mots rares ? »). Ils servent à caractériser la distribution et à montrer où les estimations deviennent fragiles.
+
+### Proposition de titre et de promesse éditoriale
+
+Privilégier un titre descriptif qui annonce l'objet d'étude plutôt qu'une question artificiellement intrigante.
+
+**Proposition recommandée :**
+
+- **Titre :** « Des fréquences lexicales à la loi de Zipf »
+- **Sous-titre :** « Mesurer une distribution, évaluer un modèle et comprendre ses limites. »
+
+Cette formulation annonce une démarche scientifique et une progression. Elle ne promet ni de révéler que les mots n'ont pas tous la même fréquence, ni d'expliquer universellement pourquoi.
+
+Autres options recevables, à départager lors de la réécriture de la page :
+
+- « La structure statistique des fréquences lexicales » — plus précis et plus neutre, mais plus académique.
+- « La loi de Zipf à l'épreuve des textes » — plus dynamique, à condition que l'article confronte réellement le modèle à des données et ne se limite pas à présenter sa formule.
+- « Rang, fréquence et loi de puissance » — très explicite, mais moins accessible comme titre de calendrier.
+
+À éviter :
+
+- toute question du type « Pourquoi les mots sont-ils inégalement fréquents ? », « Pourquoi certains mots sont-ils rares ? » ou « Pourquoi quelques mots dominent-ils ? » ;
+- les titres qui présentent la loi de Zipf comme une loi universelle ou une explication causale ;
+- les titres qui font de la seule présence de mots-outils fréquents le phénomène à découvrir.
+
+**Promesse au lecteur :** partir d'un comptage réel, construire une distribution rang–fréquence, comprendre ce que la loi de Zipf approxime, examiner la qualité et les limites de cette approximation, puis établir ce que cette structure change pour l'analyse des textes et l'apprentissage des LLM.
+
+### Accroche et question de travail
+
+Éviter une ouverture qui demande au lecteur de s'étonner de la fréquence des articles ou de la rareté des noms spécialisés. Commencer par un objet visuel ou une opération : un tableau de fréquences, puis son classement et sa représentation graphique.
+
+Exemple de logique d'ouverture (à adapter au texte et aux figures réels, pas à recopier mécaniquement) :
+
+> Compter les mots d'un texte produit un tableau de fréquences. Les classer du plus fréquent au moins fréquent donne une courbe décroissante — ce que le classement garantit déjà. Mais quelle est la forme précise de cette décroissance ? Peut-elle être décrite par une relation mathématique simple, et cette relation résiste-t-elle lorsqu'on change de texte ou de corpus ?
+>
+> La loi de Zipf propose une réponse sous la forme d'une relation entre le rang d'une forme et sa fréquence. Il reste à voir ce que cette relation décrit réellement, comment l'évaluer et où elle cesse d'être une bonne approximation.
+
+**Question scientifique de travail :** dans quelle mesure une loi de puissance décrit-elle la distribution rang–fréquence des unités lexicales observées dans un corpus, et quelles sont les limites de cette description ?
+
+Cette question est non triviale : elle porte sur une forme fonctionnelle et sa validité empirique, non sur l'existence attendue d'écarts de fréquence. Elle invite à confronter un modèle à des observations sans préjuger du résultat.
 
 ### Inventaire de conservation et redistribution
 
@@ -303,42 +347,44 @@ La refonte est une redistribution éditoriale, pas une suppression. Chaque élé
 
 | Élément actuel | Décision | Destination / traitement |
 |---|---|---|
-| Question centrée sur « je » | Remplacer | Nouvelle question générale ; conserver « je » comme illustration dépendante du récit à la première personne |
-| Texte d'exemple et définition du corpus | Conserver, resserrer | Garder le texte comme matériau concret ; préciser qu'il ne représente pas le français |
-| Normalisation et règles de comptage | Conserver en version compacte | Nécessaires à la reproductibilité et à la compréhension des fréquences |
-| Type lexical / occurrence / token de tokenizer | Conserver | Distinction structurante pour ne pas confondre statistique lexicale et unités du modèle |
-| Tableau des fréquences, ex æquo et longue traîne | Conserver en version synthétique | Montrer l'inégalité locale et la dépendance au corpus |
-| Limite du petit échantillon | Conserver | Le texte ne suffit pas à établir Zipf |
+| Question centrée sur « je » | Remplacer | Le texte à la première personne reste un exemple de corpus, pas le problème général |
+| Texte d'exemple et définition du corpus | Conserver, resserrer | Matériau concret pour compter et construire la distribution ; préciser qu'il n'est pas représentatif du français |
+| Normalisation et règles de comptage | Conserver en version compacte | Nécessaires à la reproductibilité et à la définition de la mesure |
+| Type lexical / occurrence / token de tokenizer | Conserver | Distinction structurante entre statistique lexicale et unités du modèle |
+| Tableau des fréquences, ex æquo et longue traîne | Conserver en version synthétique | Décrire la distribution locale ; ne pas en faire une révélation en soi |
+| Limite du petit échantillon | Conserver | Le texte motive la méthode, mais ne valide pas une régularité générale |
+| Rang et fréquence | Conserver en explicitant la tautologie du tri | Le classement produit une courbe décroissante ; l'objet intéressant est la forme quantitative de la décroissance |
 | Formule de Zipf, rang, fréquence et intuition de α | Conserver | Cœur de la modélisation |
-| Détails de C, α, exemples numériques et log-log | Réduire | Garder l'intuition nécessaire ; déplacer les détails d'estimation et diagnostics vers le deep dive |
-| Zipf-Mandelbrot et rôle détaillé de β | Déplacer / résumer | Le deep dive couvre déjà le décalage, les courbes, les résidus et la stabilité des paramètres |
-| Tableau multilingue et valeurs Lavi-Rotbain & Arnon | Déplacer | Conserver les données, le contexte et les précautions dans le deep dive ; une phrase de synthèse peut rester dans la porte |
+| Paramètres C et α, exemple numérique et lecture log–log | Conserver l'intuition, réduire les détails | Faire comprendre l'échelle et la pente ; déplacer estimation et diagnostics avancés vers le deep dive |
+| Ajustement, résidus et limites de l'inférence | Synthétiser / approfondir | Un avertissement concret dans la porte ; méthodes et biais dans le deep dive |
+| Zipf–Mandelbrot et rôle détaillé de β | Déplacer / résumer | Le deep dive couvre le décalage, les courbes et les paramètres |
+| Tableau multilingue et valeurs Lavi-Rotbain & Arnon | Déplacer | Conserver données, contexte et précautions dans le deep dive ; une conclusion prudente peut rester dans la porte |
 | Histoire Estoup–Zipf–Mandelbrot | Déplacer | Deep dive |
 | Applications détaillées (audit, recherche, entraînement, textes générés) | Fusionner / déplacer | Deep dive ; la porte garde une synthèse des conséquences |
-| TF-IDF, BM25 et compression d'index | Déplacer les détails, conserver la nuance | Ce sont des méthodes exploitant des statistiques de fréquence, pas des calculs de Zipf |
-| BPE et segmentation subword | Relier plutôt que dupliquer | Renvoi vers Tokenization strategies ; garder une conséquence simple sur la représentation des formes rares |
-| Fréquence marginale vs probabilité conditionnelle pθ(x_t | x_<t) | Conserver | Lien conceptuel essentiel avec les LLM ; garder un exemple de contexte |
-| Limites statistiques et dépendance rang-fréquence | Synthétiser / approfondir | Avertissement dans la porte ; développement méthodologique dans le deep dive |
-| Retour au corpus et conclusion | Réécrire | Répondre à la nouvelle question : constat, mesure, modèle, conséquences, limites |
+| TF-IDF, BM25 et compression d'index | Déplacer les détails, conserver la nuance | Méthodes exploitant des statistiques de fréquence, pas des calculs de Zipf |
+| BPE et segmentation subword | Relier plutôt que dupliquer | Renvoi vers Tokenization strategies ; garder une conséquence concise sur la représentation des formes |
+| Fréquence marginale vs probabilité conditionnelle (p_\theta(x_t \mid x_{<t})) | Conserver | Lien conceptuel essentiel avec les LLM |
+| Limites statistiques et dépendance rang–fréquence | Synthétiser / approfondir | Expliquer que le fit dépend du corpus, de l'unité, de la plage de rangs et de l'estimateur |
+| Retour au corpus et conclusion | Réécrire | Répondre à la question de travail : mesure, forme observée, modèle, qualité de description et limites |
 | Exercices et comparaisons contrôlées | Ne pas intégrer | Page Practice et laboratoire #1605 |
 
 Aucune formule, donnée, source, figure ou précaution ne doit disparaître sans destination documentée. Les éléments déplacés doivent être retrouvables dans le deep dive ou une page canonique existante ; ne pas créer une page par paramètre ou application.
 
 ### Architecture cible de l'article principal
 
-1. **Un constat : les fréquences lexicales sont inégales.** Poser le phénomène général ; préciser qu'on observe des corpus et non une langue abstraite.
-2. **Un exemple concret : compter dans un texte.** Utiliser le récit à la première personne pour introduire les unités, la normalisation, les types, les occurrences et le classement. Expliquer pourquoi « je » est fréquent dans cet exemple sans en faire la question générale.
-3. **Du classement à une régularité.** Montrer la longue traîne, introduire rang et fréquence, puis Zipf comme approximation.
-4. **Comment lire le modèle.** Expliquer α et la lecture log-log juste assez pour comprendre ce que le modèle résume ; préciser ce qu'un ajustement ne prouve pas.
-5. **Quelles conséquences pour les textes et les LLM ?** Synthèse concise : exposition inégale, formes rares et couverture, statistiques de recherche, distinction fréquence marginale / probabilité conditionnelle. Renvois vers Text data et Tokenization strategies.
-6. **Bilan et approfondissements.** Répondre à la question de départ ; renvoyer au deep dive pour variantes, données multilingues, histoire, usages détaillés et limites méthodologiques, et à Practice pour les exercices.
+1. **Du texte à une distribution.** Partir du comptage, définir les unités et construire les fréquences. Le texte « je » sert de support concret, sans constituer une question générale.
+2. **Représenter les fréquences par leur rang.** Montrer le classement et la longue traîne ; préciser que le caractère décroissant est imposé par la définition du rang.
+3. **Une forme mathématique possible : la loi de Zipf.** Introduire (f(r) \approx C/r^\alpha) et donner l'intuition des paramètres.
+4. **Que vaut cette approximation ?** Montrer ce que permet la représentation log–log et signaler qu'une apparence linéaire ne suffit pas à établir une loi de puissance. Rester à un niveau accessible ; renvoyer les diagnostics à l'approfondissement.
+5. **Ce que la distribution permet de comprendre.** Relier prudemment la structure des fréquences à l'analyse des textes, à la couverture lexicale et aux données d'entraînement des LLM. Distinguer fréquence marginale et prédiction conditionnelle.
+6. **Bilan et approfondissements.** Conclure sur la portée descriptive du modèle et ses limites ; renvoyer au deep dive pour les variantes, les données multilingues, l'histoire, les applications détaillées et les méthodes d'estimation, et à Practice pour les exercices.
 
-Durée visée : environ 15 minutes. Il s'agit d'une enquête accessible, pas d'une revue exhaustive de Zipf.
+Durée visée : environ 15 minutes. Il s'agit d'une enquête sur un modèle statistique, pas d'une revue exhaustive de Zipf.
 
 ### Répartition des responsabilités entre pages
 
-- **Porte 01 :** inégalité des fréquences, démarche de comptage, rang-fréquence, intuition de Zipf, conséquences principales et lien conceptuel aux LLM.
-- **Deep dive Zipf :** Zipf-Mandelbrot, paramètres et courbes comparatives, données multilingues détaillées, histoire, applications développées, précautions d'estimation et critique des interprétations.
+- **Porte 01 :** construire une distribution à partir d'un texte, lire une courbe rang–fréquence, comprendre la proposition de Zipf et ses paramètres, apprécier les limites de l'interprétation, relier les fréquences aux LLM.
+- **Deep dive Zipf :** Zipf–Mandelbrot, paramètres et courbes comparatives, données multilingues détaillées, histoire, applications développées, précautions d'estimation, biais des estimateurs et critique des interprétations.
 - **Text data :** corpus, représentations textuelles et unités du pipeline ; ne pas y recopier la loi de Zipf.
 - **Tokenization strategies :** BPE, segmentation subword, vocabulaire et compromis de représentation ; ne pas prétendre que BPE dérive de Zipf.
 - **Practice :** estimation, comparaison de corpus, contrôle des facteurs de confusion, rééchantillonnage et résidus.
@@ -359,11 +405,12 @@ Les approfondissements restent facultatifs et ne deviennent pas des prérequis.
 
 ### Critères d'acceptation
 
-- Le lecteur peut reformuler le constat d'inégalité avant l'introduction de Zipf.
-- Il comprend que les fréquences observées dépendent du corpus, des unités et des conventions.
-- Il distingue constat empirique, modèle descriptif et hypothèses explicatives.
-- Il comprend rang, fréquence et α, ainsi que les limites de la loi.
+- Le titre et l'ouverture annoncent une enquête sur la forme quantitative de la distribution, pas une évidence sur l'inégalité des fréquences.
+- Le lecteur comprend que la décroissance avec le rang est en partie induite par le classement ; le point non trivial est la forme de cette décroissance.
+- Il distingue données observées, représentation rang–fréquence, modèle de puissance et explication causale.
+- Il comprend rang, fréquence et α, ainsi que ce qu'un ajustement log–log ne prouve pas.
 - « Je » reste un exemple illustratif, pas la motivation centrale ni une preuve de généralité.
+- Il comprend que les fréquences observées dépendent du corpus, des unités et des conventions.
 - Les conséquences pour les LLM sont concrètes sans confondre fréquence marginale et probabilité conditionnelle.
 - Les détails déplacés ont une destination documentée ; aucune information utile n'est supprimée.
 - Le deep dive développe les points qui exigent plus de données, de méthode ou de contexte sans répéter la leçon.
@@ -372,9 +419,13 @@ Les approfondissements restent facultatifs et ne deviennent pas des prérequis.
 
 ### Points de vigilance
 
+- Ne pas présenter l'inégalité des fréquences comme une découverte suffisante pour justifier l'article.
+- Ne pas présenter la décroissance rang–fréquence comme une découverte indépendante du tri qui définit le rang.
+- Ne pas transformer « longue traîne » ou « hapax » en une nouvelle question pseudo-évidente.
 - Ne pas présenter les fréquences comme des constantes universelles de la langue.
 - Ne pas faire du petit texte de 217 occurrences une preuve de la distribution générale.
-- Ne pas présenter Zipf comme une loi exacte ou une explication causale.
+- Ne pas présenter Zipf comme une loi exacte, universelle ou une explication causale.
+- Ne pas inférer une loi de puissance de la seule apparence linéaire d'un graphique log–log.
 - Ne pas confondre fréquence d'un mot, fréquence d'un token après segmentation et probabilité du prochain token.
 - Ne pas transformer les conséquences en catalogue d'applications.
 - Ne pas ajouter Heaps, hapax ou mesures de diversité à la porte principale ; leur éventuelle intégration au deep dive reste une décision distincte, conditionnée par un apport sourcé et non redondant.
