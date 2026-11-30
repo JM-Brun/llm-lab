@@ -319,3 +319,10 @@ A final pass over the bilingual pages found that the heading said “three level
 
 The explanatory text now states both directions at the type level: one lexical type may map to several token IDs, while one token ID (for example a shared subword) may occur in several lexical types. At the occurrence level, one lexical occurrence may generate one or several token positions. These examples remain illustrative, not claims about the output of a named tokenizer. The individual Content model now records the non-bijective mapping explicitly.
 
+
+
+### Primary-source verification — multilingual alpha range
+
+The primary article by Lavi-Rotbain and Arnon (2023) reports Study 1 estimates for more than the five languages selected for the deep-dive comparison table. Its Table 1 includes additional languages (for example Polish at $\\alpha=1.16$), so the 1.30–1.57 interval must **not** be presented as the full range in the study. The Day 01 FR/EN wording now explicitly scopes this interval to the five languages shown in the deep-dive table and says it is a subset, not the article-wide range. This preserves the intended illustration without overstating the evidence.
+
+Primary source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9987348/ (Study 1, Table 1). The same paper notes a mean $\\alpha=1.38$, SD 0.13 and range 1.16–1.57 across the languages in its broader comparison; these are estimates for child-directed speech corpora and the authors' Zipfian fitting protocol, not intrinsic constants of languages.
