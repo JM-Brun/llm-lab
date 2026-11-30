@@ -2,7 +2,7 @@
 
 **Édition :** calendrier scientifique 2026  
 **État :** modèle de travail pour les trois premières portes  
-**Règle :** ce document conserve la synthèse historique des modèles de sources et des comparaisons page–sources des trois premières portes. Il ne constitue ni une nouvelle ontologie parallèle ni un nouveau parcours obligatoire. La modélisation de collection est désormais dans [advent-calendar-model.md](../advent-calendar-model.md). Le modèle individuel de la porte 01 est dans [day-01-model.md](day-01-model.md) ; les modèles des portes 02 et 03 seront extraits dans des fichiers dédiés sans perdre les reconstructions de sources ci-dessous.
+**Règle :** ce document conserve la synthèse historique des modèles de sources et des comparaisons page–sources des trois premières portes. Il ne constitue ni une nouvelle ontologie parallèle ni un nouveau parcours obligatoire. La modélisation de collection est désormais dans [advent-calendar-model.md](../advent-calendar-model.md). Le modèle individuel de la porte 01 est dans [day-01-model.md](day-01-model.md) ; les modèles individuels des portes 02 et 03 sont désormais dans day-02-model.md et day-03-model.md ; ce dossier conserve leurs reconstructions de sources et comparaisons page–sources.
 
 ## Contrat commun
 
@@ -74,35 +74,11 @@ La présente synthèse conserve ci-dessous les reconstructions de sources et la 
 - **Issue :** [#1666](https://github.com/JM-Brun/llm-lab/issues/1666)
 - **Pratique :** [expérience de théorie de l'information](https://jm-brun.github.io/llm-lab/fr/experience-information-theory.html#surprisal-experiments) — les trois expériences de variation de probabilité, de contexte et de distribution y sont regroupées.
 
-## 1. Modèle conceptuel et progression de la page
+## 1. Modèle individuel — référence canonique
 
-**Question directrice.** Comment quantifier la surprise d'un token observé, et pourquoi cette quantité diffère-t-elle de l'incertitude d'une distribution avant observation ?
+Le modèle conceptuel et pédagogique de cette porte a été extrait dans [day-02-model.md](day-02-model.md). Ce fichier est désormais son propriétaire : question directrice, intention, progression argumentative, concepts mobilisés, relations, résultats attendus, frontières éditoriales et métadonnées.
 
-**Intention pédagogique.** Faire calculer une quantité à partir d'une probabilité prédictive explicite, puis distinguer l'information d'une issue observée de l'espérance de cette information.
-
-| Étape | Idées / notions | Fonction dans le raisonnement |
-|---|---|---|
-| 1. Situation prédictive | contexte (c), candidats, distribution (p(\cdot\mid c)) | Définir ce que le modèle croit possible avant l'observation |
-| 2. Issue observée | cible (x), probabilité attribuée (p(x\mid c)) | Séparer la distribution de l'événement effectivement réalisé |
-| 3. Information propre | (I(x\mid c)=-\log_b p(x\mid c)) | Quantifier le surprisal et introduire bits/nats |
-| 4. Propriétés | monotonie, non-négativité, additivité | Justifier le logarithme à partir de ses propriétés |
-| 5. Dépendance | probabilité conditionnelle, règle de chaîne | Passer d'événements indépendants à des séquences dépendantes |
-| 6. Incertitude avant observation | entropie comme espérance du surprisal | Distinguer valeur observée et moyenne prédictive |
-| 7. Séquences et LLM | somme des log-probabilités conditionnelles, score/NLL | Relier la théorie au score d'une séquence sans confondre les quantités |
-| 8. Limites | dépendance au modèle/distribution, zéro-probabilité, sémantique | Éviter d'interpréter la surprise comme émotion, vérité ou importance |
-
-**Relations principales :**
-
-- le contexte détermine la distribution prédictive ;
-- l'observation sélectionne une issue et sa probabilité ;
-- le surprisal est une fonction de cette probabilité ;
-- l'entropie est l'espérance du surprisal sur toutes les issues possibles ;
-- la règle de chaîne décompose la probabilité d'une séquence en probabilités conditionnelles ;
-- la somme des surprisals conditionnels donne l'information propre de la séquence ; sous un modèle de langage, elle correspond au score négatif associé aux tokens observés.
-
-**Résultat attendu.** Le lecteur peut calculer le surprisal d'une cible, calculer/interpréter l'entropie de la distribution, expliquer leur différence et relier la règle de chaîne au score d'une séquence.
-
-**Frontières éditoriales.** Ne pas confondre surprisal, entropie, entropie croisée, KL et loss d'entraînement. Ces notions sont liées mais ne sont pas synonymes. La page reste centrée sur le surprisal observé et l'incertitude prédictive ; les trois expériences guidées (variation de probabilité, de contexte et de distribution) sont dans `experience-information-theory.qmd`. Les dérivations avancées de codage, cross-entropy/KL ou compression ont leurs pages dédiées.
+La présente synthèse conserve ci-dessous les reconstructions de sources et la comparaison page–sources. Les extractions détaillées restent dans `data/extractions/<source-id>.yml`.
 
 ## 2. Ressources ingérées et leur modèle
 
@@ -138,61 +114,11 @@ La présente synthèse conserve ci-dessous les reconstructions de sources et la 
 - **Issue :** [#1667](https://github.com/JM-Brun/llm-lab/issues/1667)
 - **Pratique / expérience :** [exercices sur les données textuelles](https://jm-brun.github.io/llm-lab/fr/exercises-text-data.html#tokenizer-huggingface-probe) — la trace Python d'inspection d'un tokenizer réel y est déplacée ; le récit ne conserve que le protocole et l'interprétation.
 
-## 1. Modèle conceptuel et progression de la page
+## 1. Modèle individuel — référence canonique
 
-**Question directrice.** Quel compromis existe entre taille du vocabulaire et longueur des séquences, et dans quelles conditions peut-on parler de compression ?
+Le modèle conceptuel et pédagogique de cette porte a été extrait dans [day-03-model.md](day-03-model.md). Ce fichier est désormais son propriétaire : question directrice, intention, progression argumentative, concepts mobilisés, relations, résultats attendus, frontières éditoriales et métadonnées.
 
-**Intention pédagogique.** Faire émerger un compromis à partir d'une décision concrète : deux tokenizers représentent les mêmes textes avec des longueurs différentes, mais la longueur seule ne suffit pas à choisir. La page doit conduire du problème à une comparaison reproductible, sans transformer le récit en catalogue d'algorithmes.
-
-**Progression actuellement observée dans la page (avant révision).**
-
-| Ordre actuel | Idées / notions | Fonction actuelle |
-|---|---|---|
-| 1. Mécanismes détaillés | WordPiece, score de paires, plus-long-match, Unigramme, Viterbi | Comparer les mécanismes de segmentation ; la page Stratégies de tokenisation porte déjà l'introduction générale |
-| 2. Taille et budget | taille du vocabulaire, matrice d'embedding, projection de sortie, tokens vs époques | Montrer le compromis entre séquence et coût du modèle |
-| 3. Protocole | corpus, versions, normalisation, tokens spéciaux, langues, qualité, latence et mémoire | Définir une comparaison reproductible |
-| 4. Mesures | nombre de tokens, fertilité, caractères/octets par token, couverture, qualité aval | Éviter de réduire la décision à une métrique |
-| 5. Évaluation empirique | études comparatives, équité multilingue, variation linguistique, limites des résultats | Contextualiser les preuves et leurs dénominateurs |
-| 6. Ressources | travaux, figures, vidéo, documentation et code | Donner des pistes facultatives après l'argument principal |
-
-**Progression narrative cible pour la porte.**
-
-| Étape | Idées / notions | Fonction dans le raisonnement |
-|---|---|---|
-| 1. Décision concrète | même corpus, deux segmentations, budget de contexte | Faire apparaître la tentation « moins de tokens = meilleur » |
-| 2. Mesure juste | texte identique, normalisation, versions, dénominateur | Définir ce qui peut être comparé |
-| 3. Relier aux mécanismes | pipeline, vocabulaire, pré-tokenisation, BPE/WordPiece/Unigramme | Expliquer les différences sans interrompre le récit par une dérivation algorithmique ; renvoyer à la page canonique Stratégies de tokenisation |
-| 4. Coûts couplés | longueur, taille du vocabulaire, embeddings, sortie, calcul | Montrer que le gain local peut déplacer le coût |
-| 5. Évaluation | qualité aval, langues, scripts, tâches et budgets | Distinguer efficacité intrinsèque et utilité réelle |
-| 6. Décision bornée | protocole, incertitude, reproductibilité, limites | Conclure selon un objectif explicite, pas par classement universel |
-
-Les prérequis Unicode/UTF-8 et pipeline général restent des liens vers les pages canoniques lorsque leur rappel n'est pas nécessaire à l'argument ; ils ne sont pas enseignés en détail dans cette page Deepen. Les détails WordPiece/Unigramme sont propriétaires de `tokenization-strategies.qmd`, les résultats d'études de `tokenizer-multilingual-evaluation.qmd` et la trace Python de `exercises-text-data.qmd`.
-
-**Relations principales :**
-
-- normalisation et pré-tokenisation contraignent les unités candidates ;
-- l'algorithme d'apprentissage construit un vocabulaire et des règles/paramètres de segmentation ;
-- l'encodage transforme un texte en séquence d'IDs ;
-- taille du vocabulaire et longueur de séquence ont des effets distincts sur les coûts ;
-- compression, mémoire, calcul et qualité en aval sont des axes distincts ;
-- les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
-
-**Résultat attendu.** Le lecteur peut concevoir une comparaison contrôlée, expliquer pourquoi les longueurs diffèrent et interpréter le compromis sans assimiler compression et qualité.
-
-**Décision éditoriale appliquée.** Conserver `tokenizer-design-evaluation` comme page canonique de la porte 03, avec une narration centrée sur le compromis de conception, les coûts et une décision sous contraintes. Les mécanismes détaillés WordPiece/Unigramme sont intégrés à la page existante `tokenization-strategies.qmd`. Les études, métriques multilingues et ressources de recherche sont déplacées vers `tokenizer-multilingual-evaluation.qmd`. La trace Python d'inspection d'un tokenizer réel rejoint la page de pratique `exercises-text-data.qmd`. Il n'y a pas de deuxième leçon calendrier.
-
-**Relations principales :**
-
-- les choix de normalisation et de pré-tokenisation contraignent les unités disponibles ;
-- l'algorithme d'apprentissage construit un vocabulaire et des règles/paramètres de segmentation ;
-- l'encodage transforme un texte en séquence d'IDs ;
-- la taille du vocabulaire et la longueur de séquence ont des effets distincts sur les coûts ;
-- compression, mémoire, calcul et qualité en aval sont des axes de mesure distincts ;
-- les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
-
-**Résultat attendu.** Le lecteur peut concevoir une comparaison contrôlée de tokenizers, expliquer les différences de pipeline, mesurer la longueur et interpréter les compromis sans assimiler compression et qualité.
-
-**Décision de réutilisation résolue.** La page existante reste propriétaire de la porte et conserve son identité canonique. Son contenu est redistribué par fonction pédagogique, sans créer de copie calendrier : mécanismes dans `tokenization-strategies.qmd`, résultats empiriques dans `tokenizer-multilingual-evaluation.qmd`, pratique Python dans `exercises-text-data.qmd`.
+La présente synthèse conserve ci-dessous les reconstructions de sources et la comparaison page–sources. Les extractions détaillées restent dans `data/extractions/<source-id>.yml`.
 
 ## 2. Ressources ingérées et leur modèle
 
