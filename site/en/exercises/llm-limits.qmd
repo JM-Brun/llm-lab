@@ -26,6 +26,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:llm-limits-exercises"
 
 [Exercises and practice](../exercises.qmd).
 
+## Check your understanding
+
 Try to answer before opening the solutions. The goal is to manipulate the mental model, not to memorize labels.
 
 1. A model asserts a false statement in a confident tone. Is that necessarily an implementation defect, or a possible consequence of the training objective?
