@@ -50,6 +50,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional
 
 ## Day 06 — Fourier features and frequency scales {#fourier-features-day-06}
 
+This exercise uses a generic frequency-feature bank. It illustrates the Fourier-features idea; it is not the exact sinusoidal positional-encoding formula used by the Transformer.
+
 Suppose we want to represent the signal:
 
 $$
