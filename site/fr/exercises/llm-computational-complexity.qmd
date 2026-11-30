@@ -67,6 +67,38 @@ tags: ["type:exercise-hub", "destination:practice", "topic:llm-computational-com
 
    </details>
 
+## 6. Calculer une mémoire de cache KV
+
+Un modèle décodeur possède $L=32$ couches. On traite un batch de $B=4$ séquences de longueur conservée $T=2048$. Chaque couche utilise $n_{KV}=8$ têtes clé/valeur de dimension $d_{head}=128$. Le cache stocke chaque élément sur 16 bits, soit $s=2$ octets.
+
+1. Estimez la mémoire totale du cache KV avec
+   $$
+   M_{KV} \approx 2 L B T n_{KV} d_{head} s.
+   $$
+2. Le modèle passe à GQA avec $n_{KV}=2$, sans changer les autres paramètres. Quelle est la nouvelle mémoire et quel est le facteur de réduction ?
+3. En conservant GQA, le cache est ensuite quantifié sur 8 bits ($s=1$ octet). Quelle mémoire obtient-on ?
+4. Citez au moins deux coûts qui ne sont pas inclus dans cette estimation.
+
+<details>
+<summary>Afficher le corrigé détaillé</summary>
+
+1. En remplaçant les paramètres :
+   $$
+   M_{KV}=2\times32\times4\times2048\times8\times128\times2
+   =1\,073\,741\,824\text{ octets}=1\text{ GiB}.
+   $$
+2. Avec deux têtes K/V, la mémoire est divisée par quatre :
+   $$
+   M_{KV}=1\text{ GiB}\times\frac{2}{8}=256\text{ MiB}.
+   $$
+   La réduction vient du nombre de têtes K/V, pas du nombre de têtes de requête.
+3. Passer de 16 à 8 bits divise encore le nombre d'octets par élément par deux : $128\text{ MiB}$.
+4. Cette estimation ignore notamment les métadonnées et échelles de quantification, les surcoûts d'allocation/alignement, les autres activations temporaires, les poids du modèle et les mémoires de travail des kernels. Elle suppose aussi des séquences de même longueur et un cache plein pour chaque position comptée.
+
+**Critère de réussite :** retrouver les unités, distinguer l'effet de GQA de celui de la quantification et ne pas confondre mémoire du cache KV et mémoire totale d'inférence.
+
+</details>
+
 ::: {.language-switch}
 **Langue :** [Français](llm-computational-complexity.qmd) · [English](../../en/exercises/llm-computational-complexity.qmd)
 :::

@@ -44,6 +44,44 @@ Dividing logits by $0.5$ doubles them. Their exponentials change from $(6,2,1,1)
 
 </details>
 
+## 3. Calculate a contrastive-search score
+
+A single model proposes three candidates. For each one, we know its predicted probability and the maximum cosine similarity between its representation and those of the context tokens:
+
+| Candidate | $p_\theta(v\mid x_{<t})$ | Maximum similarity |
+|---|---:|---:|
+| A | 0.60 | 0.90 |
+| B | 0.30 | 0.10 |
+| C | 0.10 | 0.20 |
+
+We use the *contrastive search* score:
+
+$$
+s(v)=(1-\alpha)p_\theta(v\mid x_{<t})-\alpha\max_{j<t}\operatorname{sim}(h_v,h_{x_j}),
+\qquad \alpha=0.4.
+$$
+
+1. Calculate the score of each candidate and identify the selected one.
+2. Which candidate would greedy decoding select?
+3. Explain why this calculation is *contrastive search*, not *contrastive decoding* or *top-k sampling*.
+
+<details>
+<summary>Show the worked solution</summary>
+
+The scores are:
+
+- $s(A)=0.6\times0.60-0.4\times0.90=0$;
+- $s(B)=0.6\times0.30-0.4\times0.10=0.14$;
+- $s(C)=0.6\times0.10-0.4\times0.20=-0.02$.
+
+*Contrastive search* therefore selects **B**, whereas greedy decoding selects **A**, which has the highest probability. The similarity penalty favours a candidate that is less redundant with the context.
+
+This is *contrastive search*: one model supplies both candidate probabilities and representations. *Contrastive decoding* compares scores from an expert model and an amateur model, subject to a plausibility constraint; it does not rely on this representation-similarity penalty. *Top-k sampling* truncates the distribution to its $k$ most probable candidates and then samples among them, without optimizing this contrastive score.
+
+**Success criterion:** calculate the combined score and explicitly distinguish the three methods by their signals and selection rules.
+
+</details>
+
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/decoding-strategies.qmd) · [English](../../en/exercises/decoding-strategies.qmd)
 :::
