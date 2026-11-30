@@ -11,6 +11,8 @@
 
 Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d’autres, et que permet réellement de conclure une distribution rang–fréquence ?
 
+Les corpus de démonstration FR et EN sont deux textes indépendants, pas deux traductions d'un même extrait ; leurs comptages locaux ne doivent donc pas être comparés comme une mesure de différences entre langues.
+
 Cette question contient deux problèmes distincts :
 1. **Décrire les observations :** comment construire une distribution à partir d’un texte, avec une unité de comptage et des conventions explicites ?
 2. **Évaluer un modèle :** la décroissance observée des fréquences peut-elle être approximée par une loi de puissance, sur quelle plage et avec quelles limites ?
