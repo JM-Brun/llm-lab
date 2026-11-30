@@ -33,7 +33,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *Calendrier de l’Avent 2026 · Porte 1 · environ 15 minutes*
 
-Dans un texte, certains mots reviennent souvent, tandis que beaucoup d’autres n’apparaissent qu’une ou deux fois. Pour le vérifier, nous allons compter les mots d’un court extrait et les classer du plus fréquent au moins fréquent. Nous verrons ensuite si la façon dont les fréquences diminuent peut être décrite par une relation mathématique simple : la loi de Zipf. Et surtout, nous examinerons ce que cette relation permet — ou non — de conclure.
+Dans un texte, certains mots reviennent souvent, tandis que beaucoup d’autres n’apparaissent qu’une ou deux fois. Pour observer cette différence, nous allons compter les mots d’un court extrait, puis les classer selon leur fréquence. Nous utiliserons ensuite ce classement pour introduire la loi de Zipf, un modèle qui décrit approximativement la diminution de la fréquence quand le rang augmente. Nous examinerons aussi ce que ce modèle permet — et ne permet pas — de conclure.
 
 > **Prérequis** — aucune connaissance préalable en linguistique quantitative n'est nécessaire. Les notions de corpus, de type et d'occurrence sont introduites ici ; les logarithmes sont rappelés au moment où ils deviennent utiles.
 
@@ -47,7 +47,7 @@ Lisez ce texte avant de regarder les nombres :
 
 Un **corpus** est un ensemble de textes réunis pour une étude selon des critères explicites — par exemple une langue, un genre, une période et une source.
 
-Ce récit à la première personne rend visible l’effet du genre et du point de vue sur les fréquences. Il fournit un matériau pour apprendre à construire une distribution ; il ne permet pas, à lui seul, de conclure à une régularité générale.
+Le point de vue à la première personne se reflète dans les fréquences observées, notamment celle de « je ». Cet extrait fournit un exemple pour apprendre à construire une distribution ; il ne permet pas, à lui seul, de conclure à une régularité générale.
 
 ### Construire le corpus : quelles unités compter ?
 
@@ -80,7 +80,7 @@ La notion de type dépend elle aussi de la convention. Ici, « chante » et « c
 
 ### Le comptage et le classement
 
-Nous classons les formes de la plus fréquente à la moins fréquente. Le **rang 1** correspond à la première position, le rang 2 à la deuxième, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; les rangs suivants tiennent compte de toutes les formes déjà classées.
+Nous classons les formes par fréquence décroissante. La forme la plus fréquente reçoit le **rang 1**. Lorsque plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; les formes moins fréquentes reçoivent les rangs qui suivent ces positions.
 
 | Forme(s) | Occurrences par forme | Rang(s) |
 |---|---:|---:|
@@ -97,11 +97,11 @@ Le mot « je » arrive en tête parce que le récit est à la première personne
 
 Par exemple, « à » et « le » sont ex æquo : ensemble, ils occupent les rangs 4 et 5. Le comptage ne permet pas de les départager ; le groupe suivant commence donc au rang 6.
 
-Le tableau décrit ce texte, pas le français en général. Les 86 formes qui n’apparaissent qu’une fois sont appelées des **hapax**. Elles constituent une partie de la *longue traîne* : beaucoup de formes sont rares, même si quelques-unes reviennent très souvent. Avec seulement 217 occurrences, notre extrait est beaucoup trop court pour estimer de manière fiable un exposant de loi de puissance. La distribution dépend aussi du genre, du sujet, de la période, de la taille du corpus, des unités retenues et de la normalisation. **Cet exemple apprend à construire un classement ; il ne constitue pas un test de la loi de Zipf.**
+Le tableau décrit ce texte, pas le français en général. Les 86 formes qui n’apparaissent qu’une fois sont appelées des **hapax**. Elles illustrent la *longue traîne* : beaucoup de formes sont rares, même si quelques-unes reviennent très souvent. Avec seulement 217 occurrences, notre extrait est beaucoup trop court pour estimer de manière fiable un exposant de loi de puissance. La distribution dépend aussi du genre, du sujet, de la période, de la taille du corpus, des unités retenues et de la normalisation. **Cet exemple apprend à construire un classement ; il ne constitue pas un test de la loi de Zipf.**
 
 ## 2. La loi de Zipf : une approximation rang-fréquence
 
-Le classement nous indique quelles formes sont les plus fréquentes. Mais il ne nous dit pas encore comment leur fréquence diminue quand le rang augmente. Est-ce que cette diminution suit une forme mathématique régulière ? La loi de Zipf propose une approximation simple :
+Le classement permet d'identifier les formes les plus fréquentes et leur rang. Pour décrire quantitativement la diminution de fréquence quand le rang augmente, on peut utiliser une approximation simple : la loi de Zipf.
 
 $$
 f(r) \propto \frac{1}{r^\alpha}
@@ -114,7 +114,7 @@ où :
 - $\alpha$ est l'exposant de la loi, estimé à partir des données ;
 - le symbole $\propto$ signifie « proportionnel à ».
 
-Dans la forme classique, on prend souvent $\alpha$ proche de 1. On peut alors écrire, pour une constante $C$ dépendant du corpus :
+Dans la forme classique de la loi de Zipf, on fixe $\alpha = 1$. La relation devient alors, pour une constante $C$ dépendant du corpus :
 
 $$
 f(r) \approx \frac{C}{r}
@@ -164,7 +164,7 @@ La loi de Zipf-Mandelbrot ajoute un décalage aux premiers rangs et peut amélio
 
 La courbe présentée plus haut est **synthétique** : elle illustre la forme qu'aurait une distribution suivant exactement $f(r)=C r^{-\alpha}$. Elle n'est pas ajustée aux 217 occurrences de notre texte. Une représentation log–log approximativement linéaire peut suggérer une loi de puissance, mais ne suffit pas à la démontrer.
 
-Pour évaluer le modèle, il faut confronter ses prédictions aux fréquences observées, examiner les écarts et tenir compte de la méthode d'estimation. Des études sur des corpus beaucoup plus vastes fournissent des exemples de distributions proches de Zipf-Mandelbrot, mais dans des conditions précises. Les résultats multilingues et leur périmètre sont détaillés dans [l'approfondissement empirique](zipf-law-deep-dive.qmd#observations-multilingues).
+Pour évaluer le modèle, il faut confronter ses prédictions aux fréquences observées, examiner les écarts et tenir compte de la méthode d'estimation. Des études menées sur des corpus plus vastes ont observé des distributions proches de Zipf-Mandelbrot. Ces résultats dépendent toutefois des corpus étudiés et des méthodes d'analyse utilisées. Les résultats multilingues et leur périmètre sont détaillés dans [l'approfondissement empirique](zipf-law-deep-dive.qmd#observations-multilingues).
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
 
@@ -174,13 +174,13 @@ $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-Après le préfixe « La capitale de la France est… », la probabilité de produire « Paris » dépend du contexte et du découpage du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une unité rare dans l'ensemble du corpus peut être très probable après un préfixe précis ; une unité globalement fréquente peut être improbable dans ce contexte.
+Après le préfixe « La capitale de la France est… », la probabilité de la suite de tokens qui encode « Paris » dépend du contexte et du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une forme rare dans le corpus peut correspondre à une séquence de tokens très probable après un préfixe précis ; inversement, une forme fréquente peut être peu probable dans ce contexte.
 
-Les fréquences du corpus décrivent l'exposition aux unités pendant l'entraînement, mais ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. De même, BPE ne découle pas de la formule de Zipf : la tokenisation transforme les unités observées et définit une autre distribution à étudier. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
+Les fréquences observées dans les données d'entraînement décrivent la répartition globale des formes lexicales ; elles ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. BPE ne découle pas de la formule de Zipf : après tokenisation, on peut compter les fréquences des tokens produits. On obtient alors une distribution différente de celle des formes orthographiques. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
 
 ## 5. Une régularité, pas une loi universelle
 
-Une droite approximative sur un graphique logarithmique ne suffit pas à démontrer qu'un mécanisme de loi de puissance produit les données. Plusieurs difficultés doivent être prises en compte :
+Une droite approximative sur un graphique log–log ne suffit pas à établir que la distribution suit une loi de puissance. Plusieurs difficultés doivent être prises en compte :
 
 - **La dépendance entre rang et fréquence.** Si les deux sont estimés sur le même échantillon, une fluctuation aléatoire peut augmenter la fréquence observée d'un mot et le faire remonter dans le classement. Les deux axes ne sont alors pas indépendants.
 - **La longue traîne.** Les formes rares sont nombreuses, mais leurs fréquences sont difficiles à estimer avec précision dans un corpus fini.
@@ -194,7 +194,7 @@ La conclusion raisonnable est donc la suivante : **les fréquences lexicales pr�
 
 ## 6. Retour sur notre corpus : ce que ce petit texte nous a appris
 
-Nous avons défini une unité de comptage, construit une distribution de 217 occurrences et 125 types, puis introduit une relation mathématique candidate. Le petit texte nous apprend à mesurer et à classer ; il ne permet pas d'évaluer la qualité d'un ajustement de Zipf. Cette évaluation exige des corpus plus vastes, une méthode d'estimation explicite et l'examen des écarts au modèle.
+Nous avons défini une unité de comptage, construit une distribution à partir de 217 occurrences réparties entre 125 types, puis introduit un modèle mathématique possible. Ce court texte nous apprend à compter et à classer ; il ne permet pas d'évaluer la qualité d'un ajustement de Zipf. Cette évaluation exige des corpus plus vastes, une méthode d'estimation explicite et l'examen des écarts au modèle.
 
 ## S’exercer
 
@@ -204,7 +204,7 @@ Les calculs, questions de transfert et corrigés sont regroupés dans une page d
 
 ## L'idée à retenir
 
-La loi de Zipf est un modèle descriptif de la relation entre le rang d'une forme et sa fréquence. Son intérêt ne tient pas au constat que les fréquences sont inégales, mais à la forme quantitative qu'elle propose pour décrire leur décroissance. Cette description doit toujours être confrontée aux données, aux conventions de comptage et aux limites de l'estimation.
+La loi de Zipf est un modèle descriptif de la relation entre le rang d'une forme et sa fréquence. Son intérêt n'est pas simplement de constater que les fréquences sont inégales : elle propose une forme quantitative pour décrire leur décroissance. Cette description doit toujours être confrontée aux données, aux conventions de comptage et aux limites de l'estimation.
 
 ## Pour aller plus loin
 
