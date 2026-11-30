@@ -1,7 +1,7 @@
 ---
 title: "Exercises — Sinusoidal positional encoding"
 subtitle: "Questions, exercises, and worked answers"
-description-meta: "Questions and answer sketches on sinusoidal positional encoding and the frequency features in calendar Day 06."
+description-meta: "Questions and answer sketches associated with sinusoidal positional encoding."
 keywords: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional-encoding-exercises", "level:applied", "language:en", "status:published"]
 lang: en
 ---
@@ -9,9 +9,9 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/sinusoidal-positional-encoding-exercises"
-summary: "Questions and exercises on sinusoidal positional encoding and the frequency features in calendar Day 06."
-scope: "Collects the canonical sinusoidal positional-encoding checks and the Day 06 transfer exercise on Fourier features."
-purpose: "Apply relationships between frequencies, offsets and positional similarity, then distinguish a frequency representation from what a linear readout can reconstruct."
+summary: "Questions and answer sketches associated with sinusoidal positional encoding."
+scope: "Questions and answer sketches associated with sinusoidal positional encoding."
+purpose: "Apply the relationships between dimension, frequencies, offsets, positional similarity, and extrapolation."
 suggested_route:
   previous: null
   next: null
