@@ -67,6 +67,6 @@ We first use a linear readout supplied only with the features $\sin(2\pi x)$ and
 
 No. The initial feature bank provides direct access to the frequency with one cycle over the interval, but not to the frequency with eight cycles. We need to add at least the feature $\sin(16\pi x)$. A symmetric bank may add the pair $\sin(16\pi x),\cos(16\pi x)$.
 
-A linear readout can then reconstruct the signal by combining the first component with weight 1 and the second with weight 0.2. This demonstrates a property of this representation and linear readout; it does not mean that an MLP without these features would be unable to learn $g$.
+A linear readout can then reconstruct the signal by combining the first component with weight 1 and the second with weight $\frac{1}{5}$. This demonstrates a property of this representation and linear readout; it does not mean that an MLP without these features would be unable to learn $g$.
 
 </details>
