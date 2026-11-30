@@ -1,6 +1,6 @@
 # Knowledge architecture interoperability
 
-**Status:** implemented concept-relation contract; broader cross-graph bridge model remains in progress — reconciled 2026-11-23  
+**Status:** implemented concept-relation contract; broader cross-graph bridge model remains in progress — reconciled 2026-11-30  
 **Cross-repository reference:** [Wiki Knowledge architecture contract](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/architecture/cross-repository-knowledge-architecture.md)
 
 ## Purpose and boundary
@@ -152,7 +152,7 @@ Each relation type now declares:
 
 Every edge of a relation type marked `learning_dependency: true` must include a bilingual `rationale` mapping with non-empty `fr` and `en` values. This prevents a graph edge from silently becoming a curriculum dependency without an explicit pedagogical justification and keeps the public data contract bilingual.
 
-The initial ten relation types were annotated. The current main registry has since grown to 12 controlled relation types and 124 typed concept edges; re-run the edge inventory and review whenever the registry changes. `part-of` is declared transitive and acyclic; `prerequisite` is pedagogical, acyclic and learning-relevant but not automatically transitively expanded. All other current relation types are non-transitive and do not drive learning order. No inverse relation is currently declared.
+The initial ten relation types were annotated. The current main registry contains 12 controlled relation types and 147 typed concept edges. The edge-level semantic audit covers all 147 current assertions; re-run the exact-ID reconciliation and review whenever the registry changes. `part-of` is declared transitive and acyclic; `prerequisite` is pedagogical, acyclic and learning-relevant but not automatically transitively expanded. All other current relation types are non-transitive and do not drive learning order. No inverse relation is currently declared.
 
 ### Domain/range boundary
 
@@ -162,12 +162,12 @@ At present, every edge has canonical concepts as both endpoints. The validator c
 
 The existing CI entry point remains `uv run python site/tools/check_concept_registry.py`; `tests/knowledge/test_concept_registry.py` covers required relation metadata, learning-dependency invariants, relation-specific cycle policy, reciprocal inverse declarations and mandatory rationale. This validator remains the single semantic schema boundary; it is not a replacement for edge-level scientific review or rendered learner validation.
 
-This is a first contract increment, not proof that every current relation edge is semantically correct or that the rendered graph is pedagogically effective. The remaining manual review of the current edge inventory stays in #416.
+The relation contract and current 147-edge semantic review are complete. This is not proof that the rendered graph is pedagogically effective; manual touch-device validation remains in #416, screen-reader/navigation review in #584/#988, and learner comprehension in #447.
 
 
 ## Edge-level review
 
-The edge-level review is documented in [`docs/audits/concept-relation-edge-review.md`](audits/concept-relation-edge-review.md). It covers 66 retained assertions, while the current registry has 124; 58 current assertions remain outside that historical review. Refresh the review against current main, explicitly classify new/changed edges, and retain the non-exhaustive nature of conceptual relations. Rendered FR/EN graph UX, touch/screen-reader behavior and learner comprehension remain distinct validation tasks.
+The edge-level review is documented in [`docs/audits/concept-relation-edge-review.md`](audits/concept-relation-edge-review.md). It covers all 147 current assertions across 12 relation types, including the 25 tokenizer/text-encoding assertions reviewed in the 2026-11-27 delta. The exact-ID reconciliation excludes 13 historical expressions no longer present in the registry. Re-run the review against current main whenever relations change; retain the non-exhaustive nature of conceptual relations. Rendered FR/EN graph UX, touch/screen-reader behavior and learner comprehension remain distinct validation tasks.
 
 
 ## Cross-graph interoperability: remaining contract
