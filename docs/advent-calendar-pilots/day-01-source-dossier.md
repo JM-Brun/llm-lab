@@ -336,3 +336,19 @@ The merged PR description records successful validation: 845 tests passed, 1 ski
 This does **not** close the pedagogical acceptance gate. The novice-review decision section remains blank, and no real non-specialist read-through is recorded. Manual inspection of the deployed pages is also still required. Public availability and successful CI are not substitutes for learner evidence.
 
 The direct public URL fetch attempted on 2026-11-30 returned a web-cache miss for both languages; this does not establish a deployment failure. Verify through the live site/browser or the GitHub Pages deployment status before recording deployment confirmation.
+
+
+### Inspection visuelle des captures bilingues — 2026-11-30
+
+Les captures de l'audit navigateur du PR #1862 ont été récupérées depuis l'artefact `site-browser-review-40d4c41bc1e8ad3966c61a2143e49bd6be88644f` (rendu du 30 novembre, 15:53 UTC) : FR et EN, desktop 1440 px et mobile 390 px, thème clair. Cette inspection porte sur le rendu de prévisualisation du PR, pas sur les URL de production actuellement déployées.
+
+**Constat concret :** la figure de comparaison des exposants utilisait le même SVG anglais dans les deux pages. Dans la page française, le titre, les deux axes et la note sous le graphique restaient donc en anglais, malgré une légende française. C'est un défaut de localisation visible dans la capture FR desktop et mobile.
+
+**Correction préparée dans la branche `editorial/day01-localize-zipf-figure-fr` :**
+- ajout de `site/images/advent-zipf-alpha-comparison-fr.svg` avec titre, description accessible, axes, graduations et note en français ;
+- mise à jour de la page FR pour référencer cette figure localisée ;
+- conservation de la figure existante pour la page EN, sans duplication inutile de son contenu.
+
+Les captures montrent également que la figure est intégrée dans la colonne de contenu et que les pages conservent leur structure à 390 px ; l'audit automatisé précédent ne signalait aucun débordement horizontal. Cette inspection ponctuelle ne remplace pas la vérification des pages de production après déploiement. Après fusion du correctif, refaire le contrôle ciblé de la figure dans les deux langues, puis poursuivre la revue des tableaux, formules, liens Practice/Deepen et navigation.
+
+La lecture novice FR/EN n'a toujours pas été réalisée ; aucune décision d'acceptation éditoriale n'est enregistrée.
