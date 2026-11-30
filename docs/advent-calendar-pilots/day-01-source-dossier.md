@@ -76,6 +76,20 @@ Editorial constraints:
 - describe the stability result as applying to the analyzed long novels and their counting conventions;
 - distinguish the Heaps exponent from the Zipf–Mandelbrot offset parameter, even though the literature reuses the symbol beta.
 
+### Tria, Loreto and Servedio (2018)
+
+*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*. Entropy 20(10), 752. DOI: https://doi.org/10.3390/e20100752
+
+Supports:
+- an explicit derivation of the Zipf–Heaps exponent relation under random sampling from a strict Zipf distribution;
+- the asymptotic cases for the Heaps exponent under that model;
+- the warning that the relation depends on the sampling assumption, that finite-size effects matter, and that empirical distributions are not pure power laws over their full range.
+
+Editorial constraints:
+- present the relation as conditional on the random-sampling model, not as a universal identity;
+- do not apply the formula directly to the Zipf–Mandelbrot estimates in the multilingual table;
+- distinguish the asymptotic tail from the full empirical distribution.
+
 ### Font-Clos and Corral (2015)
 
 *Log-log Convexity of Type-Token Growth in Zipf's Systems*. Physical Review Letters 114, 238701. DOI: https://doi.org/10.1103/PhysRevLett.114.238701
