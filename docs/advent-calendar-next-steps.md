@@ -469,3 +469,13 @@ This log should record outcomes, not merely activity.
 ### Day 01 novice protocol refinement — 2026-11-30
 
 The novice-review protocol now requires one independent non-specialist read-through in **each language** before accepting both FR and EN versions. Reading time is measured separately from the post-reading interview, so the advertised ~15-minute duration is not inflated by diagnostic questions. One reader per language is only a formative usability signal, not a statistically representative evaluation. This change refines the evidence protocol; it does not claim that either read-through has occurred.
+
+
+## Day 01 — visual-review follow-up — 2026-11-30
+
+- Inspected the archived Playwright screenshots from PR #1862 for the FR and EN story pages at desktop (1440 px) and mobile (390 px), light theme. This is preview evidence, not a check of the currently deployed production URLs.
+- Found one concrete bilingual defect: the shared alpha-comparison SVG had an English title, axis labels and explanatory footer on the French page.
+- Prepared a focused correction in `editorial/day01-localize-zipf-figure-fr`: a French-localized SVG with French accessible title/description, axes, ticks and footer; the English page keeps the existing English asset.
+- No novice read-through has been performed. The decision record remains blank; Day 01 is not editorially accepted.
+- Remaining after this correction: run the existing PR checks; inspect the updated figure in both language previews; verify the latest Pages deployment and production URLs; complete the remaining visual review of tables, MathJax, callouts, Practice/Deepen links and navigation; obtain one independent novice read-through per language; record an explicit accept/revise decision.
+- Do not begin Day 02 before the bilingual novice gate and explicit decision are complete.

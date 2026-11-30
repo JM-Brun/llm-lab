@@ -168,7 +168,7 @@ $$
 
 Sur un graphique représentant $\log f(r)$ en fonction de $\log r$, cette relation devient une droite de pente $-\alpha$.
 
-![Comparaison de trois courbes de Zipf synthétiques, avec alpha égal à 0,7, 1 et 1,3, normalisées à la même fréquence au rang 1.](../images/advent-zipf-alpha-comparison.svg){#fig-advent-zipf-alpha-comparison fig-alt="Trois droites décroissantes sur des axes log-log. Elles partent toutes de la même valeur au rang 1. La courbe alpha égal à 0,7 décroît le moins vite, alpha égal à 1 est intermédiaire et alpha égal à 1,3 décroît le plus vite." width=95%}
+![Comparaison de trois courbes de Zipf synthétiques, avec alpha égal à 0,7, 1 et 1,3, normalisées à la même fréquence au rang 1.](../images/advent-zipf-alpha-comparison-fr.svg){#fig-advent-zipf-alpha-comparison fig-alt="Trois droites décroissantes sur des axes log-log. Elles partent toutes de la même valeur au rang 1. La courbe alpha égal à 0,7 décroît le moins vite, alpha égal à 1 est intermédiaire et alpha égal à 1,3 décroît le plus vite." width=95%}
 
 *Comparaison théorique : les courbes ont la même valeur au rang 1 ; seul l'exposant change. Elles ne sont ajustées à aucun corpus.*
 
