@@ -8,7 +8,7 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/exercises-attention"
-scope: "Practice on Q/K/V, weighted aggregation, score scaling and variance, causal masking, and multi-head attention."
+scope: "Practice on Q/K/V, weighted aggregation, score scaling and variance, causal masking, multi-head attention, and K/V sharing variants."
 purpose: "Work through the attention exercise collection independently of the conceptual lesson sequence, using preparation links, worked solutions, and transfer prompts."
 suggested_route:
   previous: null
@@ -16,7 +16,7 @@ suggested_route:
 hierarchy:
   parents: ["en/exercises"]
   children: []
-related: ["en/queries-keys-values", "en/scaled-dot-product-attention", "en/causal-masking", "en/attention-score-scaling", "en/cross-attention", "en/transformer-block-walkthrough"]
+related: ["en/queries-keys-values", "en/queries-keys-values-advanced", "en/scaled-dot-product-attention", "en/causal-masking", "en/attention-score-scaling", "en/cross-attention", "en/transformer-block-walkthrough"]
 tags: ["type:exercise-collection", "destination:practice", "topic:exercise-attention", "level:applied", "language:en", "status:published"]
 -->
 
@@ -470,6 +470,8 @@ G. Every model has as many query heads as key/value heads.
 <a id="at-f-kv-sharing-vs-projection-tying"></a>
 
 ### Exercise AT-F — Distinguish K/V head sharing from projection-parameter tying {#ex-attention-kv-sharing-vs-projection-tying}
+
+**Preparation:** [Q/K/V — mathematical formulation and variants](queries-keys-values-advanced.qmd), especially the distinction between head sharing and parameter tying.
 
 Consider an attention mechanism with $H_q=8$ query heads, $H_{kv}=2$ key/value heads, and a per-head width $d_h=64$.
 
