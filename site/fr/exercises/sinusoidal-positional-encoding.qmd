@@ -22,7 +22,7 @@ related: ["fr/sinusoidal-positional-encoding"]
 tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional-encoding-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
-[← Retour à la leçon : Encodage positionnel sinusoïdal](../sinusoidal-positional-encoding.qmd) 
+[← Retour à la leçon : Encodage positionnel sinusoïdal](../sinusoidal-positional-encoding.qmd)
 
 ## 8. Vérifier sa compréhension
 
