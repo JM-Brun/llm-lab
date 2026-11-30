@@ -33,36 +33,11 @@ Les exercices, questions de compréhension, calculs à réaliser et expériences
 - **Pratique :** [exercices Zipf](https://jm-brun.github.io/llm-lab/fr/exercises/zipf-law.html)
 - **Dossier source :** [day-01-source-dossier.md](day-01-source-dossier.md)
 
-## 1. Modèle conceptuel et progression de la page
+## 1. Modèle individuel — référence canonique
 
-**Question directrice.** Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d'autres, et que permet réellement de conclure une distribution rang–fréquence ?
+Le modèle conceptuel et pédagogique de la page a été extrait dans [day-01-model.md](day-01-model.md). Ce fichier est désormais son propriétaire : question directrice, progression argumentative, concepts canoniques, relations, résultats attendus, frontières éditoriales et métadonnées.
 
-**Intention pédagogique.** Partir d'un texte concret pour construire une description statistique de l'inégalité des fréquences, puis confronter cette description à la littérature et en borner les interprétations. Le texte de démonstration sert d'accroche et de corpus jouet ; il n'est pas un échantillon représentatif.
-
-| Étape | Idées / notions | Fonction dans le raisonnement |
-|---|---|---|
-| 1. Accroche empirique | texte, corpus, question sur « je » / « I » | Donner une raison d'observer avant de définir |
-| 2. Opérationnalisation | normalisation, type lexical, occurrence lexicale, token de tokenizer | Définir précisément l'unité comptée |
-| 3. Distribution | fréquence, rang, classement, longue traîne, hapax | Transformer un texte en distribution rang–fréquence |
-| 4. Modèle | loi de Zipf, (f(r) \approx C/r^\alpha) | Décrire la décroissance sans la déclarer exacte |
-| 5. Paramètres | échelle (C), exposant \(\alpha\), extension Zipf–Mandelbrot \(\beta\) | Lire l'effet de chaque paramètre sur la courbe |
-| 6. Lecture statistique | axes log–log, pente, résidus, estimation, erreur de rang | Distinguer apparence graphique et preuve statistique |
-| 7. Confrontation | corpus réels, variation interlinguistique, unités et genres | Montrer la portée et la dépendance au corpus |
-| 8. Lien LLM | fréquence lexicale marginale, fréquence après tokenisation, exposition d'entraînement, probabilité conditionnelle | Relier prudemment les fréquences aux données d'apprentissage |
-| 9. Limites et retour | explications proposées, diversité lexicale, causalité, représentativité | Répondre à la question initiale sans surinterpréter |
-
-**Relations principales :**
-
-- un corpus et une convention de segmentation déterminent les occurrences observées ;
-- les occurrences déterminent les fréquences ; le tri des fréquences détermine les rangs ;
-- le modèle de Zipf décrit approximativement la relation entre rang et fréquence ;
-- Zipf–Mandelbrot ajoute un décalage des rangs, sans être automatiquement un meilleur modèle ;
-- la fréquence marginale d'une unité dans un corpus n'est pas la probabilité conditionnelle du prochain token calculée par un LLM ;
-- le tokenizer transforme les unités textuelles en unités de modèle : les deux distributions ne sont donc pas interchangeables.
-
-**Résultat attendu.** Le lecteur sait lire une distribution rang–fréquence, expliquer ce que représentent ses paramètres, identifier les biais d'estimation et formuler une connexion LLM qui ne confond pas statistique de corpus et mécanisme prédictif.
-
-**Frontières éditoriales.** Les comparaisons contrôlées de corpus, l'estimation, les rééchantillonnages et les analyses de discours sont de la pratique. Les développements Zipf–Mandelbrot, données multilingues détaillées, repères historiques et applications étendues sont désormais regroupés dans `zipf-law-deep-dive.qmd`. Ne pas insérer Zipf dans le graphe computationnel du Transformer.
+La présente synthèse conserve ci-dessous les reconstructions de sources et la comparaison page–sources, qui restent utiles à la traçabilité. Les extractions détaillées demeurent dans `data/extractions/<source-id>.yml`.
 
 ## 2. Ressources ingérées et leur modèle
 
