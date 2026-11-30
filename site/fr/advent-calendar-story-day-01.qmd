@@ -159,7 +159,7 @@ La loi de Zipf-Mandelbrot ajoute un décalage aux premiers rangs et peut amélio
 
 ## 3. Du modèle mathématique aux données
 
-La courbe présentée plus haut est **synthétique** : elle illustre la forme qu'aurait une distribution suivant exactement \(f(r)=C r^{-\alpha}\). Elle n'est pas ajustée aux 217 occurrences de notre texte. Une représentation log–log approximativement linéaire peut suggérer une loi de puissance, mais ne suffit pas à la démontrer.
+La courbe présentée plus haut est **synthétique** : elle illustre la forme qu'aurait une distribution suivant exactement $f(r)=C r^{-\alpha}$. Elle n'est pas ajustée aux 217 occurrences de notre texte. Une représentation log–log approximativement linéaire peut suggérer une loi de puissance, mais ne suffit pas à la démontrer.
 
 Pour évaluer le modèle, il faut confronter ses prédictions aux fréquences observées, examiner les écarts et tenir compte de la méthode d'estimation. Des études sur des corpus beaucoup plus vastes fournissent des exemples de distributions proches de Zipf-Mandelbrot, mais dans des conditions précises. Les résultats multilingues et leur périmètre sont détaillés dans [l'approfondissement empirique](zipf-law-deep-dive.qmd#observations-multilingues).
 
