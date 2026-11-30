@@ -144,7 +144,7 @@ All values are mathematical consequences of the toy model, not corpus measuremen
 
 ## Visual provenance
 
-The file site/images/advent-zipf-rank-frequency.svg is an original vector diagram generated for this story. It plots the synthetic relation \(f(r)=1000/r\) on log-log axes. No external image is reused. The Quarto figure caption and its fig-alt screen-reader description are authored separately.
+The file `site/images/advent-zipf-alpha-comparison.svg` is an original vector diagram generated for this story. It compares three synthetic Zipf curves (`α = 0.7`, `1.0`, `1.3`) normalized to the same value at rank 1. No external image is reused. The Quarto figure caption and its fig-alt screen-reader description are authored separately. The empirical comparison figure is not copied: the page links to Figure 1 in Koplenig (2018).
 
 ## Validation completed and remaining review
 
@@ -218,3 +218,16 @@ The new commit still requires a complete CI rerun; no claim of a green final CI 
 - [ ] Perform a novice-reader review: can a reader identify the counted text, reproduce the normalization, distinguish lexical occurrences/types from tokenizer tokens, and understand why this tiny text does not establish Zipf’s law?
 - [ ] Check that no cultural-source identifiers or source links leak into rendered pages, metadata, navigation, search summaries or generated map labels; keep provenance confined to this dossier.
 - [ ] Record explicit editorial acceptance (or concrete revisions) before treating Day 01 as closed and moving to Day 02.
+
+
+## Editorial revision — 2026-11-30: counting units, corpus growth and LLM conditioning
+
+The main FR/EN stories now make the distinction explicit between lexical type, lexical occurrence, tokenizer token type (vocabulary ID) and tokenizer token occurrence (sequence position). The worked examples reuse the local corpus counts: French « je » (13 occurrences, one lexical type) and « aujourd'hui » (3 occurrences, one type); English “I” (13 occurrences, one type) and “everything” (one occurrence, one type). Token splits are clearly labelled hypothetical; no specific tokenizer output is claimed.
+
+The single synthetic Zipf curve has been replaced by an original comparison of alpha values 0.7, 1.0 and 1.3 at a common rank-1 normalization. For real data, the story links to Koplenig (2018), Figure 1, comparing one-million-token samples from BNC and DeReKo; the external figure itself is not copied.
+
+The text now answers the corpus-growth question conditionally: if a fixed Zipf-generating distribution is assumed, the theoretical exponent remains fixed while the count scale changes; empirical estimates can nevertheless vary as rare types, curvature, rank range and corpus composition change. Font-Clos et al. (2013) is cited for scaling stability within the analyzed books, not for a universal exponent.
+
+Heaps' law is introduced as a different question about vocabulary growth. Its exponent is written as beta_H to distinguish it from beta, the Zipf–Mandelbrot offset. The page also explains that marginal frequency aggregates contexts, whereas an autoregressive model predicts the next tokenizer token conditionally; a multi-token word sequence follows the chain rule.
+
+**Validation status for this revision:** source-level checks are in progress. Quarto rendering, desktop/mobile inspection, external/local link checks, and novice-reader validation must be repeated; earlier green checks recorded above apply to earlier revisions and are not evidence for this new head.
