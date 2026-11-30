@@ -89,15 +89,3 @@ A capability may be new from a user's perspective while arising from mechanisms 
 
 The questions and exercises for this lesson are collected on its [dedicated practice page](exercises/emergence.qmd).
 
-<details class="learning-resources">
-<summary>
-  <span class="learning-resources__title">Supplementary resources</span>
-  <span class="learning-resources__description">Experiment, explore further, and practise the ideas from this lesson.</span>
-</summary>
-<div class="learning-resources__content" markdown="1">
-
-
-
-
-</div>
-</details>
