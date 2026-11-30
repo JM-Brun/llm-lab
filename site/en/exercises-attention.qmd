@@ -492,7 +492,7 @@ Consider an attention mechanism with $H_q=8$ query heads, $H_{kv}=2$ key/value h
 
 1. This is **GQA**: several query heads (8) share an intermediate number of K/V heads (2). If all query heads shared one K/V head, it would be MQA.
 2. The cache must retain $2H_{kv}d_h=2\times2\times64=256$ scalars per position and layer. With 8 K/V heads, it would retain $2\times8\times64=1024$. In this example, the K/V cache is therefore four times smaller, for the same sequence length, batch size, and precision.
-3. No. Setting $W_K=W_V$ is **projection-parameter tying**, not a reduction in the number of K/V heads. If $H_{kv}$ remains 8, the cache still stores activations for 8 K heads and 8 V heads. Parameter tying alone therefore does not establish a cache reduction.
+3. No. Setting $W_K=W_V$ is **projection-parameter tying**, not a reduction in the number of K/V heads: $H_{kv}$ remains 8. It therefore does not, by itself, guarantee a cache reduction comparable to GQA/MQA. If the computations do make K and V identical, an implementation might be able to reuse their storage; that depends on the computation and implementation details, not on the head count alone.
 4. Head sharing reduces the number of K/V streams computed and stored for multiple query heads; parameter tying links projection weights without, by itself, implying fewer K/V streams.
 
 **Common error:** confusing model parameters with cached activations. Reducing the number of parameter matrices and reducing the number of stored K/V vectors are different operations.
