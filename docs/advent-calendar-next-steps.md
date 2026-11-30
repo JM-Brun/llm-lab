@@ -1,5 +1,18 @@
 # Advent calendar — remaining work and session handoff
 
+## Current correction — Day 08 PR state — 2026-12-01
+
+This update supersedes the earlier statement below that PR #1879 was “not mergeable”. The current GitHub PR metadata reports `mergeable: true`, but the PR is **not ready to merge**:
+
+- PR #1879 remains open at head `5e7b79b43b0416d1a17d4618bb8da6ccc654d964`.
+- Its recorded base SHA is `d13920a78ee0ca175d5777d36c538ae825967ea0`, which predates the merge of #1882 (`4e0d92521a71410635eba8b246d18473cf666e1f`). The branch still needs synchronization with current `main`.
+- Quarto and secret scanning passed; Python quality/domain checks passed. The test suite failed only on the two generated FR/EN learning-map freshness checks (845 passed, 2 failed, 1 skipped).
+- The correction in the FR/EN page source now distinguishes the moment/independence assumptions from the Gaussian simulation. The derivation is mathematically coherent under the stated assumptions, but the page/story review is not complete.
+- The canonical map generator still needs to run from a working checkout. Do not hand-edit generated fragments or merge while the required CI test suite fails.
+
+PR #1884, which records the earlier handoff, was merged as `e5dae992a05f415cc56ddbc32f20dae63bbc68c8`; CI, Quarto and secret scanning all passed on its head.
+
+
 ## Session handoff — Day 07 merge and Day 08 blocker — 2026-11-30
 
 This entry supersedes the earlier status notes below where Day 07 PR #1882 was described as open. The merge and the current default-branch state were verified directly.
@@ -24,8 +37,8 @@ Required action from a working checkout:
 1. Run `uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`.
 2. Synchronize the #1879 branch with current `main` (which now includes the Day 07 manifest correction), resolving any conflicts before regenerating if necessary.
 3. Inspect the generated FR and EN map fragments; commit only generator-produced outputs to the #1879 branch.
-3. Rerun the full CI and verify all checks on the updated PR head.
-4. Separately review the variance derivation, FR/EN rendered pages and the claim boundaries; green CI alone does not close the scientific/learner review.
+4. Rerun the full CI and verify all checks on the updated PR head.
+5. Separately review the variance derivation, FR/EN rendered pages and the claim boundaries; green CI alone does not close the scientific/learner review.
 
 The current execution environment has not produced a repository checkout on which the canonical generator can be run. Do not hand-edit generated files or merge #1879 before the freshness tests pass.
 
