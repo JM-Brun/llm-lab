@@ -38,6 +38,8 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 | 9. Connexion LLM | Fréquence marginale, tokenisation, exposition aux données, probabilité conditionnelle | Qu’est-ce que cela change pour les LLM ? | Ne pas confondre distribution de corpus et prédiction conditionnelle |
 | 10. Retour critique | Représentativité, causalité, diversité lexicale, limites | Que peut-on conclure ? | Formuler une conclusion circonscrite et défendable |
 
+**Convention de rang à expliciter dans la page :** classement par fréquence décroissante avec rangs de compétition. En cas d’ex æquo, les formes partagent l’intervalle de positions correspondant et le rang suivant tient compte de toutes les formes déjà classées (par exemple, deux formes aux rangs 4–5 sont suivies du rang 6). Cette convention doit correspondre aux tableaux FR et EN ; elle ne doit pas être laissée à deviner.
+
 ### 1.4 Noyau conceptuel et relations
 
 **Concepts canoniques explicitement associés à la page dans `data/concepts.yml` :**
