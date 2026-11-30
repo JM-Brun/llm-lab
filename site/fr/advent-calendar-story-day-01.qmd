@@ -25,7 +25,8 @@ tags: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overvie
 -->
 
 <!--
-Editorial model: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md#porte-01--pourquoi-le-mot-je-revient-il-si-souvent
+Conceptual model: docs/advent-calendar-pilots/day-01-model.md
+Collection model: docs/advent-calendar-model.md
 Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
@@ -79,7 +80,7 @@ La notion de type dépend elle aussi de la convention. Ici, « chante » et « c
 
 ### Le comptage et le classement
 
-Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Quand plusieurs formes ont la même fréquence, elles partagent plusieurs rangs.
+Nous classons les formes de la plus fréquente à la moins fréquente. Le **rang 1** correspond à la première position, le rang 2 à la deuxième, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; les rangs suivants tiennent compte de toutes les formes déjà classées.
 
 | Forme(s) | Occurrences par forme | Rang(s) |
 |---|---:|---:|
@@ -94,7 +95,7 @@ Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la su
 
 Le mot « je » arrive en tête parce que le récit est à la première personne. Ce résultat dépend du texte et de son point de vue : le rang n’est pas une propriété intrinsèque d’un mot.
 
-Plusieurs formes ont la même fréquence. Elles occupent alors un intervalle de rangs : « à » et « le » sont aux rangs 4 et 5, sans qu’il y ait de raison substantielle de privilégier l’une plutôt que l’autre. Le tableau indique donc des intervalles pour les ex æquo.
+Par exemple, « à » et « le » sont ex æquo : ensemble, ils occupent les rangs 4 et 5. Le comptage ne permet pas de les départager ; le groupe suivant commence donc au rang 6.
 
 Le tableau décrit ce texte, pas le français en général. Les 86 formes qui n’apparaissent qu’une fois sont appelées des **hapax**. Elles constituent une partie de la *longue traîne* : beaucoup de formes sont rares, même si quelques-unes reviennent très souvent. Avec seulement 217 occurrences, notre extrait est beaucoup trop court pour estimer de manière fiable un exposant de loi de puissance. La distribution dépend aussi du genre, du sujet, de la période, de la taille du corpus, des unités retenues et de la normalisation. **Cet exemple apprend à construire un classement ; il ne constitue pas un test de la loi de Zipf.**
 

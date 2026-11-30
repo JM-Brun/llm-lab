@@ -1,5 +1,21 @@
 # Advent calendar — remaining work and session handoff
 
+## Documentation ownership — Content / Meta model separation — 2026-11-30
+
+PR #1859 proposes an explicit two-level modeling contract:
+
+- Collection-level model: `docs/advent-calendar-model.md` — shared editorial content and metadata, plus the 24-door/page/issue index and concept crosswalk status.
+- Page-level model: one dedicated `docs/advent-calendar-pilots/day-NN-model.md` per story, with separate Content and Meta sections and a link to its day-specific issue.
+- Canonical manifest: `data/calendars/advent-2026.yml` remains the source of truth for door identity, title, question, issue, page IDs, editorial status and destinations.
+- Canonical concept registry: `data/concepts.yml` remains the source of truth for concept IDs, definitions and typed relations.
+- Existing consolidated source dossiers remain source-synthesis records; they are not substitutes for individual page models.
+
+Days 01–03 are the first individual-model pilots: `docs/advent-calendar-pilots/day-01-model.md`, `day-02-model.md` and `day-03-model.md`. Their FR/EN page metadata comments link to both the individual model and the collection model. The conceptual sections for Days 01–03 have been extracted from the old three-day synthesis document while its source reconstructions and page–source comparisons are preserved.
+
+The proposed collection index has explicit resource-to-concept links for only a subset of doors. A missing explicit link is **not** evidence that a concept is absent. Complete the crosswalk by reviewing each individual story and the canonical registry; do not infer IDs from titles or create duplicate concepts. Days 01–03 now have individual models; Days 04–24 need an existence audit before any new model is created.
+
+The ownership/documentation work does not change any story's scientific, visual, accessibility or learner-validation status.
+
 ## Current operational snapshot — 2026-11-30
 
 The calendar remains **in production, but not collection-validated or learner-validated**. Do not infer acceptance from public availability, merged content PRs or green CI.

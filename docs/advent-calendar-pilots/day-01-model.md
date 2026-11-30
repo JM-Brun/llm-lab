@@ -1,0 +1,146 @@
+# Modélisation conceptuelle — Porte 01 : loi de Zipf
+
+**Rôle :** modèle individuel de l’histoire du jour 01.  
+**Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
+**Issue propriétaire :** [#1653 — histoire Zipf](https://github.com/JM-Brun/llm-lab/issues/1653).  
+**Dossier de sources :** [day-01-source-dossier.md](day-01-source-dossier.md).
+
+## 1. Content — représentation de l’histoire
+
+### 1.1 Question directrice
+
+Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d’autres, et que permet réellement de conclure une distribution rang–fréquence ?
+
+Cette question contient deux problèmes distincts :
+1. **Décrire les observations :** comment construire une distribution à partir d’un texte, avec une unité de comptage et des conventions explicites ?
+2. **Évaluer un modèle :** la décroissance observée des fréquences peut-elle être approximée par une loi de puissance, sur quelle plage et avec quelles limites ?
+
+Le classement décroissant est une opération de construction. La loi de Zipf est une hypothèse descriptive supplémentaire sur la forme quantitative de la relation rang–fréquence. Un classement décroissant ne démontre donc pas une loi de Zipf.
+
+### 1.2 Intention pédagogique
+
+Partir d’un court texte à la première personne, observer la répétition de « je » (et de « I » dans la version anglaise), puis construire pas à pas une distribution de fréquences. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
+
+Le lecteur doit comprendre ce que les données décrivent, comment le modèle les résume et ce qu’il ne permet pas d’inférer. L’histoire ne doit pas transformer une régularité empirique en loi universelle ni une description statistique en explication causale.
+
+### 1.3 Progression argumentative
+
+| Étape | Objets et notions | Question à laquelle l’étape répond | Résultat cognitif attendu |
+|---|---|---|---|
+| 1. Accroche | Texte, corpus, fréquence intuitive de « je » / « I » | Pourquoi compter ce texte ? | Comprendre que les répétitions peuvent être décrites |
+| 2. Opérationnalisation | Normalisation, type lexical, occurrence lexicale, token de tokenizer | Qu’est-ce qui est compté ? | Distinguer unité linguistique et unité de modèle |
+| 3. Construction | Comptage, fréquence, classement, rang, ex æquo | Comment passe-t-on du texte au tableau ? | Construire et lire une distribution rang–fréquence |
+| 4. Observation | Hapax, longue traîne, concentration des fréquences | Que montre la distribution ? | Identifier la coexistence de quelques formes fréquentes et de nombreuses formes rares |
+| 5. Modèle | Loi de Zipf, `f(r) ∝ r^(-α)` | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
+| 6. Paramètres | `C`, `α`, puis `β` dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
+| 7. Lecture | Axes log–log, pente, résidus, estimation | Une droite apparente suffit-elle ? | Distinguer visualisation, ajustement et validation |
+| 8. Confrontation | Corpus réels, genre, langue, période, segmentation | La régularité est-elle stable ? | Relier la portée du résultat aux données et au protocole |
+| 9. Connexion LLM | Fréquence marginale, tokenisation, exposition aux données, probabilité conditionnelle | Qu’est-ce que cela change pour les LLM ? | Ne pas confondre distribution de corpus et prédiction conditionnelle |
+| 10. Retour critique | Représentativité, causalité, diversité lexicale, limites | Que peut-on conclure ? | Formuler une conclusion circonscrite et défendable |
+
+**Convention de rang à expliciter dans la page :** classement par fréquence décroissante avec rangs de compétition. En cas d’ex æquo, les formes partagent l’intervalle de positions correspondant et le rang suivant tient compte de toutes les formes déjà classées (par exemple, deux formes aux rangs 4–5 sont suivies du rang 6). Cette convention doit correspondre aux tableaux FR et EN ; elle ne doit pas être laissée à deviner.
+
+### 1.4 Noyau conceptuel et relations
+
+**Concepts canoniques explicitement associés à la page dans `data/concepts.yml` :**
+- `word-frequency-distribution` — distribution empirique des occurrences de formes lexicales dans un corpus défini ;
+- `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation.
+
+**Autres objets mobilisés dans l’explication, sans exiger une carte dédiée :**
+- corpus, convention de segmentation et normalisation ;
+- type lexical, occurrence lexicale et token de tokenizer ;
+- fréquence, rang, ex æquo, hapax et longue traîne ;
+- paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
+- fréquence marginale d’une unité et distribution conditionnelle du prochain token.
+
+Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définition locale suffit. Ne pas ajouter Zipf au graphe computationnel du Transformer.
+
+**Relations conceptuelles établies dans le registre :**
+- `zipf-law — approximates → word-frequency-distribution` ;
+- `conditional-distribution — contrasts-with → word-frequency-distribution`.
+
+Ces relations décrivent une approximation statistique et une distinction entre objets probabilistes. Elles ne définissent pas un ordre de prérequis.
+
+**Relations explicatives à préserver dans le récit :**
+- les conventions de segmentation et de normalisation déterminent les unités observées ;
+- les occurrences produisent les fréquences ; le tri de ces fréquences attribue les rangs ;
+- la loi de Zipf approxime la relation rang–fréquence, sans être garantie par le tri ;
+- Zipf–Mandelbrot ajoute un décalage qui peut améliorer certains ajustements, sans être universellement préférable ;
+- la fréquence marginale d’un corpus n’est pas la probabilité conditionnelle `pθ(x_t | x_<t)` calculée par un modèle ;
+- la tokenisation transforme les unités observées et définit une distribution différente.
+
+### 1.5 Résultat attendu pour le lecteur
+
+À la fin de l’histoire, le lecteur doit pouvoir :
+- expliquer pourquoi une distribution de fréquences dépend du texte et des conventions de comptage ;
+- distinguer type lexical, occurrence lexicale et token de tokenizer ;
+- lire un rang, une fréquence, un ex æquo et une longue traîne ;
+- expliquer la loi de Zipf comme approximation rang–fréquence ;
+- interpréter le rôle de `C` et `α`, et situer le rôle de `β` sans confondre les modèles ;
+- comprendre ce qu’un graphique log–log suggère et ce qu’il ne prouve pas ;
+- distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM.
+
+### 1.6 Frontières éditoriales
+
+| Destination | Contenu |
+|---|---|
+| Cette histoire Deepen | Corpus jouet, conventions, distribution rang–fréquence, intuition de Zipf, paramètres essentiels, lecture log–log, limites et connexion LLM prudente |
+| Deepen complémentaire | Zipf–Mandelbrot détaillée, études multilingues, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
+| Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
+| Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
+
+L’exemple travaillé de l’histoire sert à enseigner une opération. Les questions de transfert, calculs à réaliser et expériences restent dans Practice.
+
+### 1.7 Sources et traçabilité
+
+- Le dossier source détaillé est [day-01-source-dossier.md](day-01-source-dossier.md).
+- Les reconstructions des ressources ingérées et la comparaison de leurs apports sont conservées dans [le dossier historique des modèles des portes 01–03](first-three-days-pedagogical-models.md), sous la section des ressources de la porte 01.
+- Les extractions canoniques restent dans `data/extractions/<source-id>.yml`. Cette page ne les remplace pas et ne prétend pas reproduire le modèle des auteurs.
+- La relecture novice est définie dans [day-01-novice-review.md](day-01-novice-review.md). Son protocole n’est pas une preuve de réussite tant qu’il n’a pas été exécuté et documenté.
+
+## 2. Meta — métadonnées de la modélisation individuelle
+
+Les valeurs qui décrivent la porte (titre, question, pages, statut éditorial, domaine et destinations) restent détenues par le manifeste. Ce bloc identifie la modélisation et ses références ; il ne crée pas un deuxième manifeste.
+
+```yaml
+model:
+  id: advent-calendar-2026-day-01-zipf
+  kind: page-conceptual-model
+  version: 1
+  language: fr
+  status: in-progress
+  calendar:
+    id: llm-advent-2026
+    day: 1
+    manifest: data/calendars/advent-2026.yml
+    collection_model: docs/advent-calendar-model.md
+  ownership:
+    issue: 1653
+    lesson_pages:
+      - fr/advent-calendar-story-day-01
+      - en/advent-calendar-story-day-01
+    practice_pages:
+      - fr/exercises-zipf-law
+      - en/exercises-zipf-law
+  canonical_concepts:
+    - word-frequency-distribution
+    - zipf-law
+  related_models:
+    source_dossier: docs/advent-calendar-pilots/day-01-source-dossier.md
+    source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md
+    novice_review: docs/advent-calendar-pilots/day-01-novice-review.md
+  tags:
+    - type:page-model
+    - topic:zipfs-law
+    - calendar:advent-2026
+    - day:01
+    - language:fr
+    - status:in-progress
+```
+
+### 2.1 Règles de maintenance
+
+- Mettre à jour ce modèle lorsque la question, le raisonnement, les concepts mobilisés, les frontières éditoriales ou les destinations changent.
+- Mettre à jour les métadonnées uniquement à partir des propriétaires canoniques ; ne pas recopier le statut du manifeste comme preuve de validation.
+- Toute nouvelle relation conceptuelle doit être justifiée dans `data/concepts.yml`, avec un type déjà défini et une rationale lorsque le registre l’exige.
+- Une modification de contenu doit déclencher les validations pertinentes dans #1653 ; une modification de la cohérence des 24 portes relève de #1513.

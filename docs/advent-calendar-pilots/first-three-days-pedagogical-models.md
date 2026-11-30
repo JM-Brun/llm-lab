@@ -1,29 +1,21 @@
-# Modèles pédagogiques et dossiers de sources — portes 01 à 03
+# Dossiers de sources et comparaisons page–sources — portes 01 à 03
 
 **Édition :** calendrier scientifique 2026  
-**État :** modèle de travail pour les trois premières portes  
-**Règle :** ce document décrit les modèles des pages et les reconstructions des ressources déjà ingérées. Il ne constitue ni une nouvelle ontologie parallèle ni un nouveau parcours obligatoire.
+**État :** dossier historique des sources et comparaisons page–sources pour les trois premières portes  
+**Règle :** ce document conserve la synthèse historique des modèles de sources et des comparaisons page–sources des trois premières portes. Il ne constitue ni une nouvelle ontologie parallèle ni un nouveau parcours obligatoire. La modélisation de collection est désormais dans [advent-calendar-model.md](../advent-calendar-model.md). Le modèle individuel de la porte 01 est dans [day-01-model.md](day-01-model.md) ; les modèles individuels des portes 02 et 03 sont désormais dans day-02-model.md et day-03-model.md ; ce dossier conserve leurs reconstructions de sources et comparaisons page–sources.
 
-## Contrat commun
+## Rôle de ce dossier
 
-**Durée cible : environ 15 minutes par histoire.** Une durée de 10 à 20 minutes est acceptable si elle est justifiée par la complexité du sujet, le nombre d'étapes du raisonnement ou le temps nécessaire pour lire les figures, tableaux, équations et exemples. Une histoire de plus de 20 minutes doit normalement être redistribuée. Une histoire de moins de 10 minutes déclenche un diagnostic structurel : vérifier si le sujet est trop étroit ou insuffisamment intéressant pour une porte autonome, ou si le récit omet des étapes de raisonnement, des exemples travaillés, des visuels explicatifs ou une conclusion utile. Restructurer et approfondir lorsque le sujet le mérite ; rapprocher des notions connexes si cela construit une enquête cohérente. Si le sujet ne peut pas soutenir une histoire substantielle, le remplacer ou l'intégrer à une autre porte plutôt que de le rallonger artificiellement. Toute exception sous les 10 minutes doit être explicitement justifiée.
+Le contrat éditorial partagé, la structure Content / Meta et l’index des 24 portes sont désormais définis dans [advent-calendar-model.md](../advent-calendar-model.md).
 
-Le temps de lecture ne se déduit pas du seul nombre de mots : il faut tenir compte des visuels, du code et des calculs à suivre. Lorsque cela est possible, compléter l'estimation éditoriale par une relecture novice chronométrée.
+Ce dossier conserve les reconstructions des ressources ingérées, les comparaisons entre leurs apports et les pages, ainsi que les traces historiques utiles pour les portes 01 à 03. Il ne constitue plus le propriétaire des modèles conceptuels individuels.
 
-**Redistribution plutôt que suppression :** garder dans l'histoire la question, le raisonnement indispensable, un exemple travaillé cohérent et la conclusion. Déplacer les dérivations facultatives, revues de littérature, détails historiques et mécanismes techniques vers des pages canoniques existantes ou des approfondissements ciblés. Les questions, exercices et expériences guidées restent dans les pages de pratique dédiées.
+Pour chaque porte, le modèle de page est dans son fichier dédié :
+- [Porte 01](day-01-model.md)
+- [Porte 02](day-02-model.md)
+- [Porte 03](day-03-model.md)
 
-Chaque porte possède quatre objets distincts :
-
-1. **Modèle de la page** : question, intention, unités de connaissance, progression argumentative, résultat attendu et frontières.
-2. **Modèles des sources** : reconstruction de l'argument de chaque ressource, avec son niveau de complétude et ses limites d'inspection.
-3. **Comparaison page–sources** : apports repris, apports complémentaires, divergences, éléments volontairement écartés et lacunes.
-4. **Suivi** : une issue ouverte portant les défauts observés, les tâches ordonnées et la route de validation.
-
-Le modèle de la page est une représentation éditoriale dérivée de son contenu ; il ne doit pas être présenté comme un modèle formel écrit par l'auteur de la ressource. Les modèles sources restent ceux des extractions canoniques `data/extractions/<source-id>.yml`. Les résumés ci-dessous sont des vues de synthèse, pas des copies des extractions.
-
-Les exercices, questions de compréhension, calculs à réaliser et expériences guidées restent dans **S'exercer et expérimenter**. Une page du calendrier peut contenir un exemple démonstratif travaillé et une seule invitation discrète vers la page de pratique ; elle ne doit pas héberger une banque d'exercices.
-
----
+Les modèles sources détaillés restent dans les extractions canoniques `data/extractions/<source-id>.yml`. Les synthèses ci-dessous ne les remplacent pas et ne prétendent pas reproduire le modèle formel de leurs auteurs.
 
 # Porte 01 — Pourquoi le mot « je » revient-il si souvent ?
 
@@ -33,36 +25,11 @@ Les exercices, questions de compréhension, calculs à réaliser et expériences
 - **Pratique :** [exercices Zipf](https://jm-brun.github.io/llm-lab/fr/exercises/zipf-law.html)
 - **Dossier source :** [day-01-source-dossier.md](day-01-source-dossier.md)
 
-## 1. Modèle conceptuel et progression de la page
+## 1. Modèle individuel — référence canonique
 
-**Question directrice.** Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d'autres, et que permet réellement de conclure une distribution rang–fréquence ?
+Le modèle conceptuel et pédagogique de la page a été extrait dans [day-01-model.md](day-01-model.md). Ce fichier est désormais son propriétaire : question directrice, progression argumentative, concepts canoniques, relations, résultats attendus, frontières éditoriales et métadonnées.
 
-**Intention pédagogique.** Partir d'un texte concret pour construire une description statistique de l'inégalité des fréquences, puis confronter cette description à la littérature et en borner les interprétations. Le texte de démonstration sert d'accroche et de corpus jouet ; il n'est pas un échantillon représentatif.
-
-| Étape | Idées / notions | Fonction dans le raisonnement |
-|---|---|---|
-| 1. Accroche empirique | texte, corpus, question sur « je » / « I » | Donner une raison d'observer avant de définir |
-| 2. Opérationnalisation | normalisation, type lexical, occurrence lexicale, token de tokenizer | Définir précisément l'unité comptée |
-| 3. Distribution | fréquence, rang, classement, longue traîne, hapax | Transformer un texte en distribution rang–fréquence |
-| 4. Modèle | loi de Zipf, (f(r) \approx C/r^\alpha) | Décrire la décroissance sans la déclarer exacte |
-| 5. Paramètres | échelle (C), exposant \(\alpha\), extension Zipf–Mandelbrot \(\beta\) | Lire l'effet de chaque paramètre sur la courbe |
-| 6. Lecture statistique | axes log–log, pente, résidus, estimation, erreur de rang | Distinguer apparence graphique et preuve statistique |
-| 7. Confrontation | corpus réels, variation interlinguistique, unités et genres | Montrer la portée et la dépendance au corpus |
-| 8. Lien LLM | fréquence lexicale marginale, fréquence après tokenisation, exposition d'entraînement, probabilité conditionnelle | Relier prudemment les fréquences aux données d'apprentissage |
-| 9. Limites et retour | explications proposées, diversité lexicale, causalité, représentativité | Répondre à la question initiale sans surinterpréter |
-
-**Relations principales :**
-
-- un corpus et une convention de segmentation déterminent les occurrences observées ;
-- les occurrences déterminent les fréquences ; le tri des fréquences détermine les rangs ;
-- le modèle de Zipf décrit approximativement la relation entre rang et fréquence ;
-- Zipf–Mandelbrot ajoute un décalage des rangs, sans être automatiquement un meilleur modèle ;
-- la fréquence marginale d'une unité dans un corpus n'est pas la probabilité conditionnelle du prochain token calculée par un LLM ;
-- le tokenizer transforme les unités textuelles en unités de modèle : les deux distributions ne sont donc pas interchangeables.
-
-**Résultat attendu.** Le lecteur sait lire une distribution rang–fréquence, expliquer ce que représentent ses paramètres, identifier les biais d'estimation et formuler une connexion LLM qui ne confond pas statistique de corpus et mécanisme prédictif.
-
-**Frontières éditoriales.** Les comparaisons contrôlées de corpus, l'estimation, les rééchantillonnages et les analyses de discours sont de la pratique. Les développements Zipf–Mandelbrot, données multilingues détaillées, repères historiques et applications étendues sont désormais regroupés dans `zipf-law-deep-dive.qmd`. Ne pas insérer Zipf dans le graphe computationnel du Transformer.
+La présente synthèse conserve ci-dessous les reconstructions de sources et la comparaison page–sources, qui restent utiles à la traçabilité. Les extractions détaillées demeurent dans `data/extractions/<source-id>.yml`.
 
 ## 2. Ressources ingérées et leur modèle
 
@@ -82,7 +49,9 @@ Les exercices, questions de compréhension, calculs à réaliser et expériences
 - **Non-transfert :** ne pas importer dans la leçon les analyses d'estimation, bootstrap, corpus politiques ou linguistique quantitative avancée ; elles relèvent des exercices/labos.
 - **Point de vigilance central :** une distribution de fréquences marginales n'est ni le softmax du modèle ni sa distribution conditionnelle du prochain token.
 
-## 4. Route de progression
+## 4. Trace de travail historique — issue propriétaire
+
+Les tâches actives et leurs décisions sont suivies dans l’issue dédiée à la porte ; cette liste est conservée comme trace historique et ne constitue pas une seconde checklist à maintenir.
 
 1. Terminer les corrections de fond et de visualisation déjà listées dans #1653.
 2. Faire vérifier les comptes, les paramètres, les résidus et la distinction marginal/conditionnel dans les deux langues.
@@ -99,35 +68,11 @@ Les exercices, questions de compréhension, calculs à réaliser et expériences
 - **Issue :** [#1666](https://github.com/JM-Brun/llm-lab/issues/1666)
 - **Pratique :** [expérience de théorie de l'information](https://jm-brun.github.io/llm-lab/fr/experience-information-theory.html#surprisal-experiments) — les trois expériences de variation de probabilité, de contexte et de distribution y sont regroupées.
 
-## 1. Modèle conceptuel et progression de la page
+## 1. Modèle individuel — référence canonique
 
-**Question directrice.** Comment quantifier la surprise d'un token observé, et pourquoi cette quantité diffère-t-elle de l'incertitude d'une distribution avant observation ?
+Le modèle conceptuel et pédagogique de cette porte a été extrait dans [day-02-model.md](day-02-model.md). Ce fichier est désormais son propriétaire : question directrice, intention, progression argumentative, concepts mobilisés, relations, résultats attendus, frontières éditoriales et métadonnées.
 
-**Intention pédagogique.** Faire calculer une quantité à partir d'une probabilité prédictive explicite, puis distinguer l'information d'une issue observée de l'espérance de cette information.
-
-| Étape | Idées / notions | Fonction dans le raisonnement |
-|---|---|---|
-| 1. Situation prédictive | contexte (c), candidats, distribution (p(\cdot\mid c)) | Définir ce que le modèle croit possible avant l'observation |
-| 2. Issue observée | cible (x), probabilité attribuée (p(x\mid c)) | Séparer la distribution de l'événement effectivement réalisé |
-| 3. Information propre | (I(x\mid c)=-\log_b p(x\mid c)) | Quantifier le surprisal et introduire bits/nats |
-| 4. Propriétés | monotonie, non-négativité, additivité | Justifier le logarithme à partir de ses propriétés |
-| 5. Dépendance | probabilité conditionnelle, règle de chaîne | Passer d'événements indépendants à des séquences dépendantes |
-| 6. Incertitude avant observation | entropie comme espérance du surprisal | Distinguer valeur observée et moyenne prédictive |
-| 7. Séquences et LLM | somme des log-probabilités conditionnelles, score/NLL | Relier la théorie au score d'une séquence sans confondre les quantités |
-| 8. Limites | dépendance au modèle/distribution, zéro-probabilité, sémantique | Éviter d'interpréter la surprise comme émotion, vérité ou importance |
-
-**Relations principales :**
-
-- le contexte détermine la distribution prédictive ;
-- l'observation sélectionne une issue et sa probabilité ;
-- le surprisal est une fonction de cette probabilité ;
-- l'entropie est l'espérance du surprisal sur toutes les issues possibles ;
-- la règle de chaîne décompose la probabilité d'une séquence en probabilités conditionnelles ;
-- la somme des surprisals conditionnels donne l'information propre de la séquence ; sous un modèle de langage, elle correspond au score négatif associé aux tokens observés.
-
-**Résultat attendu.** Le lecteur peut calculer le surprisal d'une cible, calculer/interpréter l'entropie de la distribution, expliquer leur différence et relier la règle de chaîne au score d'une séquence.
-
-**Frontières éditoriales.** Ne pas confondre surprisal, entropie, entropie croisée, KL et loss d'entraînement. Ces notions sont liées mais ne sont pas synonymes. La page reste centrée sur le surprisal observé et l'incertitude prédictive ; les trois expériences guidées (variation de probabilité, de contexte et de distribution) sont dans `experience-information-theory.qmd`. Les dérivations avancées de codage, cross-entropy/KL ou compression ont leurs pages dédiées.
+La présente synthèse conserve ci-dessous les reconstructions de sources et la comparaison page–sources. Les extractions détaillées restent dans `data/extractions/<source-id>.yml`.
 
 ## 2. Ressources ingérées et leur modèle
 
@@ -146,7 +91,9 @@ Les exercices, questions de compréhension, calculs à réaliser et expériences
 - **À ne pas importer dans le récit principal :** développement complet de la compression optimale, KL, V-information, information mutuelle, Landauer ou distillation. Ces sujets sont des branches facultatives.
 - **Lacune à vérifier :** la page doit s'assurer que l'entropie est bien introduite comme espérance, avec le même support et la même distribution que le calcul du surprisal ; l'exemple ne doit pas laisser croire qu'une seule cible suffit à calculer l'entropie.
 
-## 4. Route de progression
+## 4. Trace de travail historique — issue propriétaire
+
+Les tâches actives et leurs décisions sont suivies dans l’issue dédiée à la porte ; cette liste est conservée comme trace historique et ne constitue pas une seconde checklist à maintenir.
 
 1. Valider les calculs et unités, notamment l'exemple numérique et l'entropie de la distribution.
 2. Revoir le passage surprisal → entropie → règle de chaîne, en explicitant à chaque fois la variable aléatoire et la distribution.
@@ -163,61 +110,11 @@ Les exercices, questions de compréhension, calculs à réaliser et expériences
 - **Issue :** [#1667](https://github.com/JM-Brun/llm-lab/issues/1667)
 - **Pratique / expérience :** [exercices sur les données textuelles](https://jm-brun.github.io/llm-lab/fr/exercises-text-data.html#tokenizer-huggingface-probe) — la trace Python d'inspection d'un tokenizer réel y est déplacée ; le récit ne conserve que le protocole et l'interprétation.
 
-## 1. Modèle conceptuel et progression de la page
+## 1. Modèle individuel — référence canonique
 
-**Question directrice.** Quel compromis existe entre taille du vocabulaire et longueur des séquences, et dans quelles conditions peut-on parler de compression ?
+Le modèle conceptuel et pédagogique de cette porte a été extrait dans [day-03-model.md](day-03-model.md). Ce fichier est désormais son propriétaire : question directrice, intention, progression argumentative, concepts mobilisés, relations, résultats attendus, frontières éditoriales et métadonnées.
 
-**Intention pédagogique.** Faire émerger un compromis à partir d'une décision concrète : deux tokenizers représentent les mêmes textes avec des longueurs différentes, mais la longueur seule ne suffit pas à choisir. La page doit conduire du problème à une comparaison reproductible, sans transformer le récit en catalogue d'algorithmes.
-
-**Progression actuellement observée dans la page (avant révision).**
-
-| Ordre actuel | Idées / notions | Fonction actuelle |
-|---|---|---|
-| 1. Mécanismes détaillés | WordPiece, score de paires, plus-long-match, Unigramme, Viterbi | Comparer les mécanismes de segmentation ; la page Stratégies de tokenisation porte déjà l'introduction générale |
-| 2. Taille et budget | taille du vocabulaire, matrice d'embedding, projection de sortie, tokens vs époques | Montrer le compromis entre séquence et coût du modèle |
-| 3. Protocole | corpus, versions, normalisation, tokens spéciaux, langues, qualité, latence et mémoire | Définir une comparaison reproductible |
-| 4. Mesures | nombre de tokens, fertilité, caractères/octets par token, couverture, qualité aval | Éviter de réduire la décision à une métrique |
-| 5. Évaluation empirique | études comparatives, équité multilingue, variation linguistique, limites des résultats | Contextualiser les preuves et leurs dénominateurs |
-| 6. Ressources | travaux, figures, vidéo, documentation et code | Donner des pistes facultatives après l'argument principal |
-
-**Progression narrative cible pour la porte.**
-
-| Étape | Idées / notions | Fonction dans le raisonnement |
-|---|---|---|
-| 1. Décision concrète | même corpus, deux segmentations, budget de contexte | Faire apparaître la tentation « moins de tokens = meilleur » |
-| 2. Mesure juste | texte identique, normalisation, versions, dénominateur | Définir ce qui peut être comparé |
-| 3. Relier aux mécanismes | pipeline, vocabulaire, pré-tokenisation, BPE/WordPiece/Unigramme | Expliquer les différences sans interrompre le récit par une dérivation algorithmique ; renvoyer à la page canonique Stratégies de tokenisation |
-| 4. Coûts couplés | longueur, taille du vocabulaire, embeddings, sortie, calcul | Montrer que le gain local peut déplacer le coût |
-| 5. Évaluation | qualité aval, langues, scripts, tâches et budgets | Distinguer efficacité intrinsèque et utilité réelle |
-| 6. Décision bornée | protocole, incertitude, reproductibilité, limites | Conclure selon un objectif explicite, pas par classement universel |
-
-Les prérequis Unicode/UTF-8 et pipeline général restent des liens vers les pages canoniques lorsque leur rappel n'est pas nécessaire à l'argument ; ils ne sont pas enseignés en détail dans cette page Deepen. Les détails WordPiece/Unigramme sont propriétaires de `tokenization-strategies.qmd`, les résultats d'études de `tokenizer-multilingual-evaluation.qmd` et la trace Python de `exercises-text-data.qmd`.
-
-**Relations principales :**
-
-- normalisation et pré-tokenisation contraignent les unités candidates ;
-- l'algorithme d'apprentissage construit un vocabulaire et des règles/paramètres de segmentation ;
-- l'encodage transforme un texte en séquence d'IDs ;
-- taille du vocabulaire et longueur de séquence ont des effets distincts sur les coûts ;
-- compression, mémoire, calcul et qualité en aval sont des axes distincts ;
-- les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
-
-**Résultat attendu.** Le lecteur peut concevoir une comparaison contrôlée, expliquer pourquoi les longueurs diffèrent et interpréter le compromis sans assimiler compression et qualité.
-
-**Décision éditoriale appliquée.** Conserver `tokenizer-design-evaluation` comme page canonique de la porte 03, avec une narration centrée sur le compromis de conception, les coûts et une décision sous contraintes. Les mécanismes détaillés WordPiece/Unigramme sont intégrés à la page existante `tokenization-strategies.qmd`. Les études, métriques multilingues et ressources de recherche sont déplacées vers `tokenizer-multilingual-evaluation.qmd`. La trace Python d'inspection d'un tokenizer réel rejoint la page de pratique `exercises-text-data.qmd`. Il n'y a pas de deuxième leçon calendrier.
-
-**Relations principales :**
-
-- les choix de normalisation et de pré-tokenisation contraignent les unités disponibles ;
-- l'algorithme d'apprentissage construit un vocabulaire et des règles/paramètres de segmentation ;
-- l'encodage transforme un texte en séquence d'IDs ;
-- la taille du vocabulaire et la longueur de séquence ont des effets distincts sur les coûts ;
-- compression, mémoire, calcul et qualité en aval sont des axes de mesure distincts ;
-- les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
-
-**Résultat attendu.** Le lecteur peut concevoir une comparaison contrôlée de tokenizers, expliquer les différences de pipeline, mesurer la longueur et interpréter les compromis sans assimiler compression et qualité.
-
-**Décision de réutilisation résolue.** La page existante reste propriétaire de la porte et conserve son identité canonique. Son contenu est redistribué par fonction pédagogique, sans créer de copie calendrier : mécanismes dans `tokenization-strategies.qmd`, résultats empiriques dans `tokenizer-multilingual-evaluation.qmd`, pratique Python dans `exercises-text-data.qmd`.
+La présente synthèse conserve ci-dessous les reconstructions de sources et la comparaison page–sources. Les extractions détaillées restent dans `data/extractions/<source-id>.yml`.
 
 ## 2. Ressources ingérées et leur modèle
 
@@ -240,7 +137,9 @@ Les prérequis Unicode/UTF-8 et pipeline général restent des liens vers les pa
 - **Risque de simplification :** « moins de tokens = meilleure compression = meilleur modèle » est faux comme conclusion générale. Les mesures et les résultats doivent garder leurs conditions expérimentales.
 - **Lacune à traiter :** fixer une unité de référence, un corpus comparable, les versions et paramètres des tokenizers, les règles de normalisation, puis séparer longueur, taille de vocabulaire, coût système et qualité aval.
 
-## 4. Route de progression
+## 4. Trace de travail historique — issue propriétaire
+
+Les tâches actives et leurs décisions sont suivies dans l’issue dédiée à la porte ; cette liste est conservée comme trace historique et ne constitue pas une seconde checklist à maintenir.
 
 1. Vérifier que l'ouverture narrative, l'exemple de segmentation et le tableau des coûts conduisent sans rupture vers le protocole de comparaison.
 2. Vérifier la cohérence entre le récit, la page Stratégies de tokenisation, l'approfondissement empirique et la page de pratique.
@@ -261,7 +160,7 @@ Le lien conceptuel est donc une comparaison de niveaux, pas une dépendance dire
 
 Aucun de ces trois sujets ne doit être injecté artificiellement dans le forward pass du Transformer. Les relations sont conceptuelles et statistiques, non une succession d'opérations d'exécution.
 
-## Contrôles transversaux avant clôture
+## Contrôles transversaux — propriétaire actuel : #1513
 
 - [ ] Les métamodèles restent synchronisés avec le contenu FR/EN et les pages canoniques réellement retenues.
 - [ ] Chaque ressource citée existe dans le catalogue et son `source_id` correspond à une extraction vérifiable.
