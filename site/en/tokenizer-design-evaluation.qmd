@@ -107,6 +107,8 @@ Output-logit computation introduces another trade-off. In standard causal traini
 
 We therefore cannot conclude that B is cheaper overall. Total cost also depends on hidden dimension, layers, weight tying, attention implementation, hardware throughput, and the number of tokens processed during training. The table identifies which terms change; it does not add unlike costs into one score.
 
+At inference, prompt length also determines the size of the **KV cache**. With architecture, batch size, and precision fixed, its memory grows linearly with cached positions (the prompt, then generated tokens): in this example, B's 80-position prompt cache would use about $2/3$ of A's 120-position prompt-cache memory. By contrast, the vocabulary projection remains proportional to $Vd$ for every generated token, so B makes that term four times larger. A tokenizer can therefore reduce context-cache memory while increasing per-token output cost. See [KV caching during generation](generation.qmd) and [the KV-cache memory formula](llm-computational-complexity.qmd#kv-cache-memory).
+
 #### Which budget is held fixed?
 
 The comparison changes with the experimental constraint:
@@ -162,6 +164,10 @@ A tokenizer choice should state the priority constraints and accepted trade-offs
 | Latency and throughput | Sequence length, tokenizer time, model time | Measure on the target hardware and batch |
 | Multilingual service | Metrics by language and text type | Do not let a global average hide disparities |
 | Task quality | Downstream scores by task and language | Compare under comparable budgets and protocols |
+
+::: {.callout-note title="A Pareto frontier, not a universal ranking"}
+For a fixed workload, each tokenizer maps to a vector of outcomes: prefill cost, KV-cache memory, output-projection cost, and downstream quality. Tokenizer A dominates B if every relevant cost is no higher, downstream quality is no lower, and at least one comparison is strict. The non-dominated choices form a **Pareto frontier**. Choosing among them requires explicit constraints (languages, latency, memory, quality) or weights for an aggregate score; those weights express a product objective, not an intrinsic property of the tokenizer.
+:::
 
 The right decision is not “choose the tokenizer that compresses best,” but **choose the tokenizer whose trade-offs match the intended system and use cases**, then test empirically whether those trade-offs hold.
 

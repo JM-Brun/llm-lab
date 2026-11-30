@@ -107,6 +107,8 @@ Le calcul des logits introduit un compromis supplémentaire. En entraînement ca
 
 On ne peut donc pas conclure que B est globalement moins cher. Le coût total dépend aussi de la dimension cachée, des couches, du partage des poids, de l'implémentation de l'attention, du débit matériel et du nombre de tokens traités pendant l'entraînement. Le tableau sert à repérer les termes qui changent, pas à additionner des coûts incomparables.
 
+À l'inférence, la longueur du prompt détermine aussi la taille du **cache KV**. À architecture, batch et précision fixés, sa mémoire croît linéairement avec le nombre de positions mises en cache (le prompt, puis les tokens générés) : dans cet exemple, le cache du prompt de B (80 positions) demanderait environ $2/3$ de la mémoire de celui de A (120 positions). En revanche, la projection sur le vocabulaire reste proportionnelle à $Vd$ pour chaque token généré : B multiplie ce terme par quatre. Un tokenizer peut donc réduire la mémoire du cache de contexte tout en augmentant le coût de sortie par token. Voir [le fonctionnement du cache KV en génération](generation.qmd) et [la formule de mémoire du cache](llm-computational-complexity.qmd#kv-cache-memory).
+
 #### Quel budget tient-on constant ?
 
 La comparaison change selon la contrainte expérimentale :
@@ -162,6 +164,10 @@ Un choix de tokenizer doit expliciter les contraintes prioritaires et les compro
 | Latence et débit | Longueur des séquences, temps de tokenisation et temps du modèle | Mesurer sur le matériel et le batch réellement visés |
 | Service multilingue | Métriques ventilées par langue et type de texte | Ne pas laisser la moyenne globale masquer les écarts |
 | Qualité d'une tâche | Scores en aval, par tâche et langue | Comparer à budgets et protocoles comparables |
+
+::: {.callout-note title="Une frontière de Pareto, pas un classement universel"}
+À charge de travail fixée, chaque tokenizer correspond à un vecteur de résultats : coût de préremplissage du contexte (prefill), mémoire du cache KV, coût de projection de sortie et qualité en aval. Un tokenizer A domine B si chacun de ses coûts pertinents est inférieur ou égal à celui de B, si sa qualité en aval est supérieure ou égale, et si au moins une de ces comparaisons est stricte. Les choix non dominés forment une **frontière de Pareto**. Choisir parmi eux exige d'expliciter les contraintes (langues, latence, mémoire, qualité) ou les poids d'un score agrégé ; ces poids expriment un objectif produit, pas une propriété intrinsèque du tokenizer.
+:::
 
 La bonne décision n'est donc pas « choisir le tokenizer qui compresse le mieux », mais **choisir celui dont les compromis correspondent au système et aux usages visés**, puis vérifier empiriquement que ces compromis tiennent.
 
