@@ -418,7 +418,7 @@ The audit inspected the current main README and AGENTS guidance, information arc
 ### Architectural decisions
 
 1. **Keep the existing canonical architecture.** docs/information-architecture.md remains authoritative for canonical owners, metadata and relation semantics. docs/llm-lab-knowledge-learning-architecture.md remains the product-level model of five learning spaces and their specialized models. The new documents are navigation and orientation aids, not replacement contracts.
-2. **Use progressive disclosure.** A newcomer starts with the README and project overview; a task-specific reader starts from the documentation index; detailed schemas, validators, skills and workflows are loaded only when relevant.
+2. **Use progressive disclosure.** A newcomer starts with the README and project overview; a task-specific reader starts from the documentation index; detailed schemas, validators, skills and workflows are loaded only when relevant. AGENTS.md must remain a small orientation/safety layer: the project overview and full context-loading guide are optional, not default context for every focused task.
 3. **Separate task routing from ownership.** The index routes to documents; canonical registries own data; workflows define procedures; skills distribute/coordinate responsibilities; validators enforce invariants.
 4. **Use task-scoped context for LLMs/SLMs.** Establish L0 orientation, L1 task contract, L2 conditional evidence and L3 cross-system review. These are context-selection levels, not a mandate to load every layer.
 5. **Do not claim a unified CLI.** The current pyproject.toml has no [project.scripts] entry point. Project Intelligence has runnable Python scripts (report_project_index.py, cross_graph_query.py) but its own documentation says a shared dispatcher is not implemented.
@@ -434,6 +434,7 @@ The audit inspected the current main README and AGENTS guidance, information arc
 - Updated [CONTRIBUTING.md](../CONTRIBUTING.md): directs new contributors to the project overview and task-oriented documentation index.
 - Updated [source-extraction](../.agents/skills/source-extraction/SKILL.md): distinguishes required Phase A context from conditional graph, visual-asset, audit and inventory references.
 - Updated [knowledge-change-workflow](../.agents/skills/knowledge-change-workflow/SKILL.md): narrows baseline inspection to directly affected owners and expands only for cross-owner changes or unresolved dependencies.
+- Kept the context guide optional for focused tasks in AGENTS.md and both coordinating skills, so the orientation layer does not itself become a new mandatory context burden.
 
 ### Verified facts and limits
 
