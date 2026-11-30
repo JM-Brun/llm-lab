@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["fr/positional-encoding"]
+related: ["fr/positional-encoding","fr/sinusoidal-positional-encoding-exercises"]
 tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-sine-wave", "level:overview", "language:fr", "status:planned"]
 -->
 
@@ -120,26 +120,9 @@ Trois précautions évitent de tirer des conclusions trop fortes.
 
 Le biais spectral n’est pas non plus une loi uniforme applicable à toute architecture, toute donnée ou tout régime d’entraînement. Les résultats cités décrivent des familles de réseaux et des conditions précises. Ils donnent un cadre pour raisonner, pas une prédiction automatique du comportement de chaque LLM.
 
-## À vous de jouer
+## S'exercer
 
-On souhaite représenter le signal :
-
-$$
-g(x)=\sin(2\pi x)+0{,}2\sin(16\pi x).
-$$
-
-On dispose d’abord d’une lecture linéaire alimentée uniquement par les caractéristiques $\sin(2\pi x)$ et $\cos(2\pi x)$.
-
-**Question :** cette représentation suffit-elle pour reconstruire exactement $g$ ? Quelle caractéristique faut-il ajouter pour rendre les deux composantes directement accessibles ?
-
-<details>
-<summary>Voir la solution</summary>
-
-Non. La banque initiale donne accès à la fréquence d’un cycle sur l’intervalle, mais pas directement à celle de huit cycles. Il faut ajouter au minimum la caractéristique $\sin(16\pi x)$. Une banque symétrique peut ajouter la paire $\sin(16\pi x),\cos(16\pi x)$.
-
-Une lecture linéaire peut alors reconstruire le signal en combinant la première composante avec un poids de 1 et la seconde avec un poids de 0,2. Cela démontre une propriété de cette représentation et de cette lecture linéaire ; cela ne signifie pas qu’un MLP sans ces caractéristiques serait incapable d’apprendre $g$.
-
-</details>
+La question de transfert sur la composition de fréquences et la lecture linéaire est regroupée dans la [page d'exercices dédiée à l'encodage positionnel sinusoïdal](exercises/sinusoidal-positional-encoding.qmd#fourier-features-day-06). Elle peut ainsi s'enrichir sans allonger cette histoire.
 
 ## Pour aller plus loin
 
