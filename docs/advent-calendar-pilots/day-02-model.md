@@ -23,9 +23,9 @@ Faire calculer le surprisal à partir d’une distribution prédictive explicite
 
 | Étape | Objets et notions | Question à laquelle l’étape répond | Résultat cognitif attendu |
 |---|---|---|---|
-| 1. Situation prédictive | Contexte c, candidats, distribution p(· | c) | Quelles issues sont possibles avant observation ? | Lire une distribution conditionnelle |
-| 2. Issue observée | Cible x, probabilité p(x | c) | Quelle issue s’est effectivement produite ? | Distinguer distribution et réalisation |
-| 3. Information propre | I(x | c) = -log_b p(x | c) | Comment quantifier l’information de cette issue ? | Calculer le surprisal et distinguer bits/nats |
+| 1. Situation prédictive | Contexte c, candidats, distribution p(· given c) | Quelles issues sont possibles avant observation ? | Lire une distribution conditionnelle |
+| 2. Issue observée | Cible x, probabilité p(x given c) | Quelle issue s’est effectivement produite ? | Distinguer distribution et réalisation |
+| 3. Information propre | I(x given c) = -log_b p(x given c) | Comment quantifier l’information de cette issue ? | Calculer le surprisal et distinguer bits/nats |
 | 4. Propriétés | Monotonie, non-négativité, additivité | Pourquoi utiliser un logarithme ? | Comprendre les propriétés qui motivent la définition |
 | 5. Dépendance | Probabilité conditionnelle, règle de chaîne | Comment traiter des événements dépendants ? | Décomposer une séquence sans supposer l’indépendance |
 | 6. Incertitude | Entropie comme espérance du surprisal | Quelle est l’incertitude avant observation ? | Distinguer une valeur observée de sa moyenne prédictive |
