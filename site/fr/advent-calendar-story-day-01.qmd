@@ -80,7 +80,7 @@ La notion de type dépend elle aussi de la convention. Ici, « chante » et « c
 
 ### Le comptage et le classement
 
-Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; le groupe de fréquence suivante reçoit les rangs qui viennent après ces positions.
+Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; le groupe de fréquence suivant reçoit les rangs qui viennent après ces positions.
 
 | Forme(s) | Occurrences par forme | Rang(s) |
 |---|---:|---:|
@@ -114,7 +114,7 @@ où :
 - $\alpha$ est l'exposant de la loi, estimé à partir des données ;
 - le symbole $\propto$ signifie « proportionnel à ».
 
-La forme classique de la loi de Zipf correspond à $\alpha = 1$. Dans les données, l'exposant estimé peut s'en écarter. Pour une constante $C$ dépendant du corpus, on écrit alors :
+Dans la forme classique de la loi de Zipf, on fixe $\alpha = 1$. La relation devient alors, pour une constante $C$ dépendant du corpus :
 
 $$
 f(r) \approx \frac{C}{r}
@@ -174,13 +174,13 @@ $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-Après le préfixe « La capitale de la France est… », la probabilité de la suite de tokens qui encode « Paris » dépend du contexte et du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une unité peu fréquente dans l'ensemble du corpus peut être très probable après un préfixe précis ; une unité globalement fréquente peut être improbable dans ce contexte.
+Après le préfixe « La capitale de la France est… », la probabilité de la suite de tokens qui encode « Paris » dépend du contexte et du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une forme rare dans le corpus peut correspondre à une séquence de tokens très probable après un préfixe précis ; inversement, une forme fréquente peut être peu probable dans ce contexte.
 
-Les fréquences observées dans les données d'entraînement décrivent la répartition globale des unités ; elles ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. BPE ne découle pas de la formule de Zipf : après tokenisation, on peut compter les fréquences des tokens produits. On obtient alors une distribution différente de celle des formes orthographiques. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
+Les fréquences observées dans les données d'entraînement décrivent la répartition globale des formes lexicales ; elles ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. BPE ne découle pas de la formule de Zipf : après tokenisation, on peut compter les fréquences des tokens produits. On obtient alors une distribution différente de celle des formes orthographiques. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
 
 ## 5. Une régularité, pas une loi universelle
 
-Une droite approximative sur un graphique log–log (où les deux axes sont logarithmiques) ne suffit pas à démontrer qu'un mécanisme de loi de puissance produit les données. Plusieurs difficultés doivent être prises en compte :
+Une droite approximative sur un graphique log–log ne suffit pas à établir que la distribution suit une loi de puissance. Plusieurs difficultés doivent être prises en compte :
 
 - **La dépendance entre rang et fréquence.** Si les deux sont estimés sur le même échantillon, une fluctuation aléatoire peut augmenter la fréquence observée d'un mot et le faire remonter dans le classement. Les deux axes ne sont alors pas indépendants.
 - **La longue traîne.** Les formes rares sont nombreuses, mais leurs fréquences sont difficiles à estimer avec précision dans un corpus fini.
