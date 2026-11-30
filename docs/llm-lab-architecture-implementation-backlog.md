@@ -478,3 +478,39 @@ This work is complete when:
 - Conditional context adds the relevant specialist contracts without weakening source, scientific, structural, bilingual or rendered-site quality gates.
 - The documentation makes a clear distinction between implemented, partial, proposed, deferred and unassessed capabilities.
 - The index and overview point to canonical sources and do not duplicate their data or detailed contracts.
+
+
+## 2026-11-30 — Specialist context-loading audit follow-up
+
+### Scope reviewed
+
+Re-reviewed the 19 specialist skills and 9 workflow Markdown files (including workflow templates) on the post-#1853 `main` snapshot. The review focused on unconditional reads, duplicated procedure, routing ambiguity and whether context profiles preserve specialist quality gates.
+
+### Findings and decisions
+
+- **No blanket shortening:** comprehensive skills such as whole-path learner feedback, learning-path excellence, project-level learning-resource audits, source extraction/integration, and page-group audits need broad evidence when their full-scope trigger is used. Their depth is not itself a context-loading defect.
+- **Conditional references retained:** architecture, source, visual-asset, rendered-site and scientific checks should be added only when their distinct evidence question is in scope. Existing skills already express many of these boundaries.
+- **Normative workflows retained:** the source-to-learning and knowledge-change workflows define ordered procedures and gates. Their procedural detail should not be copied into coordinating skills or removed merely to reduce word count.
+- **Targeted improvement:** `.agents/skills/build-path-audit/SKILL.md` now separates its mandatory baseline from conditional references. A milestone/code audit no longer implies loading all design, experiment, source-lineage, status and roadmap documentation; whole-route, provenance, experiment and harmonization audits retain the appropriate additional contracts.
+- **No new registry, inventory, workflow, graph or automation was introduced.**
+
+### Context-profile calibration
+
+The repository instructions were checked against actual skill scopes:
+
+| Scenario | Minimum specialist context | Conditional expansion |
+|---|---|---|
+| One Build milestone | Build audit skill, relevant curriculum contract, target page and immediate hand-off | Exact code/tests; resource registry; experiment or source provenance contracts only when implicated |
+| Whole Build route | Build audit skill, curriculum and both reader-facing route pages | All milestone code/tests and cross-route evidence |
+| Page-group audit | Audit router, page-group skill, target pages, route/page metadata | Page-content, editorial, scientific, architecture or rendered-site specialists for distinct findings |
+| Ordinary source ingestion | Source-extraction skill, Phase A workflow/protocol, source schema/taxonomy/catalogue and target extraction record | Computational graph, visual rights, concept/domain or comparison materials only when warranted |
+| Computational-source ingestion | Ordinary ingestion baseline | Computational schema and canonical spine, because dataflow semantics are in scope |
+
+This is a documentation-based calibration, not a measured token benchmark or an end-to-end task-success experiment. The next validation step is to run these profiles on representative live tasks and record actual context loaded, omitted-but-needed references, task correctness and preserved quality gates.
+
+### Remaining work
+
+- [ ] Execute one ordinary source-ingestion task under its context profile and record actual files consulted.
+- [ ] Execute one computational-source ingestion and verify that computational contracts are loaded only for that case.
+- [ ] Execute one bounded page-group audit and verify that source-ingestion materials are not loaded unnecessarily.
+- [ ] Compare task outcomes and validation coverage; revise profiles only when evidence identifies a missing or unnecessary reference.
