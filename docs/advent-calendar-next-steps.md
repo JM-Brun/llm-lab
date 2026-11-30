@@ -9,6 +9,12 @@ This entry supersedes the immediately preceding conversational handoff where Day
 - Day 09 = `softmax-and-statistical-physics`, “Softmax et physique d’une foule”, issue #1674.
 - Day 14 = `temperature-and-sampling`, issue #1679.
 
+### Day 07 — canonical destination correction in progress
+
+The source-level audit in [issue #1672](https://github.com/JM-Brun/llm-lab/issues/1672) confirms that the story's primary destination should be the existing core lesson `queries-keys-values`, not the advanced deep dive. The core FR/EN pages carry `type:concept-lesson`, `destination:understand`, `level:core` and explain the search/index/content mental model. The advanced FR/EN pages carry `type:deep-dive`, `destination:deepen`, `level:advanced` and explicitly assume that the Q/K/V roles and general attention computation are already known.
+
+[PR #1882](https://github.com/JM-Brun/llm-lab/pull/1882) updates the Day 07 manifest destinations to the core lesson in both languages; the advanced page remains optional deepening. The issue's stale canonical-owner wording has been corrected. Until PR #1882 merges, the manifest on `main` still points to the advanced page. Remaining gates: validate the manifest and rendered calendar links, then verify the story experiment, analogy limits, FR/EN parity, accessibility/mobile and novice transfer. Keep `page_status: reuse-audit`; no duplicate story lesson is authorized by this correction.
+
 ### Day 09 — reuse audit
 
 The bilingual canonical lessons were inspected directly:
