@@ -82,7 +82,7 @@ Editorial constraints:
 
 Supports:
 - a comparison of six language datasets and diachronic variation in Zipf and Zipf–Mandelbrot parameters;
-- an empirical comparison of British English (BNC) and German (DeReKo) distributions in Figure 1, using one-million-token samples for each;
+- an empirical comparison of British English (BNC) and German (DeReKo) distributions in Figure 1, using one-million-word samples (one million lexical occurrences) for each;
 - associations between Zipf–Mandelbrot parameters, vocabulary size and stylistic indicators, with important cross-linguistic differences.
 
 Editorial constraints:
@@ -224,7 +224,7 @@ The new commit still requires a complete CI rerun; no claim of a green final CI 
 
 The main FR/EN stories now make the distinction explicit between lexical type, lexical occurrence, tokenizer token type (vocabulary ID) and tokenizer token occurrence (sequence position). The worked examples reuse the local corpus counts: French « je » (13 occurrences, one lexical type) and « aujourd'hui » (3 occurrences, one type); English “I” (13 occurrences, one type) and “everything” (one occurrence, one type). Token splits are clearly labelled hypothetical; no specific tokenizer output is claimed.
 
-The single synthetic Zipf curve has been replaced by an original comparison of alpha values 0.7, 1.0 and 1.3 at a common rank-1 normalization. For real data, the story links to Koplenig (2018), Figure 1, comparing one-million-token samples from BNC and DeReKo; the external figure itself is not copied.
+The single synthetic Zipf curve has been replaced by an original comparison of alpha values 0.7, 1.0 and 1.3 at a common rank-1 normalization. For real data, the story links to Koplenig (2018), Figure 1, comparing one-million-word samples (one million lexical occurrences) from BNC and DeReKo; the external figure itself is not copied.
 
 The text now answers the corpus-growth question conditionally: if a fixed Zipf-generating distribution is assumed, the theoretical exponent remains fixed while the count scale changes; empirical estimates can nevertheless vary as rare types, curvature, rank range and corpus composition change. Font-Clos et al. (2013) is cited for scaling stability within the analyzed books, not for a universal exponent.
 
