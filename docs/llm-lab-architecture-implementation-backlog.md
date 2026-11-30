@@ -432,6 +432,7 @@ The audit inspected the current main README and AGENTS guidance, information arc
 - Updated [repository AGENTS.md](../AGENTS.md): points agents to the task index, overview and context-loading guide while preserving the existing security rules.
 - Streamlined [repository README.md](../README.md): keeps product orientation and essential setup while routing architecture and task discovery to the new entry points.
 - Updated [source-extraction](../.agents/skills/source-extraction/SKILL.md): distinguishes required Phase A context from conditional graph, visual-asset, audit and inventory references.
+- Updated [knowledge-change-workflow](../.agents/skills/knowledge-change-workflow/SKILL.md): narrows baseline inspection to directly affected owners and expands only for cross-owner changes or unresolved dependencies.
 
 ### Verified facts and limits
 
@@ -450,7 +451,7 @@ The audit inspected the current main README and AGENTS guidance, information arc
 - [ ] Verify the PR-head CI, secret scan and mergeability before marking this slice complete.
 
 **P1 — Reduce context overhead in specialist instructions**
-- [ ] Review the remaining 18 skills for unconditional broad-read instructions; change only demonstrated over-reading, preserving mandatory contract reads and specialist quality gates.
+- [ ] Review the remaining 17 skills for unconditional broad-read instructions; change only demonstrated over-reading, preserving mandatory contract reads and specialist quality gates.
 - [ ] Review the 9 workflow documents for duplicated procedural instructions versus links to owning schemas/skills; do not rewrite normative procedures merely to shorten them.
 - [ ] Add representative context-loading tests for one simple source ingestion, one computational-source ingestion and one page-group audit. Record which files were actually needed and whether the required checks were preserved.
 - [ ] Reconcile the task profiles with the current audit-skill-routing matrix and source-to-learning workflow after any routing changes.
