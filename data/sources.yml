@@ -2024,7 +2024,7 @@ sources:
     related:
       pages: [en/text-data, fr/text-data]
       concepts: [token]
-      audit_records: [docs/tokenization-embedding-source-audit.md, docs/source-reviews/tokenization-embeddings-source-migration-map-2026-11.md, docs/source-reviews/tokenization-embeddings-source-collection.md]
+      audit_records: [docs/source-reviews/bytebytego-how-llms-learn-from-internet-2025.md, docs/tokenization-embedding-source-audit.md, docs/source-reviews/tokenization-embeddings-source-migration-map-2026-11.md, docs/source-reviews/tokenization-embeddings-source-collection.md]
 
   - id: bytebytego-how-llms-see-world-2025
     title: "How LLMs See the World"
