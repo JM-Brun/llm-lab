@@ -558,3 +558,69 @@ The FR and EN statements now say that repeated IDs yield identical rows of the i
 ### 9.11 Revision-support metadata parity
 
 The bilingual lesson front matter already declares the stable \`revision-summary\` anchor and describes the recall support. After adding five active-recall cards to the dedicated Practice pages, the FR/EN \`revision_support\` notes were updated to mention those cards alongside the three answered lesson questions and the guided exploration. The metadata now describes the actual support available without moving cards or exercises back into the main lesson.
+
+
+
+### 9.12 Page-level diversity pilot — tokenization strategies (2026-11-30)
+
+**Selected page pair:** `site/{fr,en}/tokenization-strategies.qmd`. This is a deliberate extension from the initial Understand-only pilot perimeter to a Deepen page: its source set includes primary papers, official documentation, implementation repositories, courses, tutorials, blogs and visualizers. The purpose is to test the diversity protocol against a substantially different corpus, not to declare the wider Deepen area audited.
+
+#### Page contract and visible source set
+
+The page is an optional Deepen lesson on segmentation granularity, tokenizer pipeline components, BPE/WordPiece/Unigram, tokenizer training versus inference-time encoding, offsets/alignment, counterexamples and implementation resources. It explicitly stops before embedding lookup; the main Understand page and the tokenizer-design/evaluation page retain their separate responsibilities.
+
+A direct read of the current source registry finds **32 source records** whose `related.pages` includes the bilingual tokenization-strategies pair. This is an association/discovery set, not a 32-source bibliography and not a count of sources supporting individual claims.
+
+The two published language versions each contain **43 distinct URL strings** in the page source. Their link sets differ only in three locale-specific Hugging Face course URLs. Thirteen URL strings point to different timestamps of the same Karpathy video; other URLs include subpaths of the same repository/course, an image asset, and internal project issue/review links. Therefore URL count is not source count.
+
+The page directly links the two primary historical papers most relevant to its BPE distinction:
+- Gage (1994), *A New Algorithm for Data Compression*: the general byte-pair replacement/compression algorithm.
+- Sennrich, Haddow and Birch (2016), *Neural Machine Translation of Rare Words with Subword Units*: an NLP adaptation of pair merging for subword segmentation.
+
+The page explicitly distinguishes these from the later design choices of GPT-style byte-level BPE. Other visible resources are implementation/API documentation, code repositories, courses, interactive visualizers and tutorial/video explanations. They have different evidential roles and must not be counted as independent corroboration of the historical papers.
+
+#### Association-set profile
+
+| Dimension | Current associated records | Interpretation |
+|---|---:|---|
+| Source type | 9 blogs; 6 repositories; 5 papers; 4 courses; 3 documentation records; 2 videos; 2 tutorials; 1 book chapter | Broad format coverage, but not every associated record is a visible page reference |
+| Technical level | 17 intermediate; 9 introductory; 4 advanced; 2 mixed | Mixed audience and depth; the page's optional Deepen role is consistent with the presence of introductory entry resources and advanced technical references |
+| Language | 32 English | Source-language concentration is real; the bilingual project page is the translation/accessibility layer. No language quota is implied |
+| Scan status | 32 partially scanned | No associated source is represented as fully inspected |
+| Integration status | 19 integrated; 8 reviewed; 3 partially integrated; 1 deferred; 1 rejected | These are distinct editorial dispositions, not a quality score or a direct measure of source use |
+| Explicit collection membership | 23 `tokenization-embeddings`; 8 with no `collections` decision; 1 explicit empty list | Do not infer membership from tags, page links or thematic proximity; #1306 owns these decisions |
+
+The 32 records span several distinct evidence functions:
+
+| Function | Representative source records | Evidence boundary |
+|---|---|---|
+| Historical and mathematical foundations | Gage 1994; Sennrich et al. 2016 | Two different historical steps; neither alone specifies a modern production tokenizer |
+| Tokenizer pipeline and algorithm documentation | Hugging Face Tokenizers; SentencePiece; Hugging Face course | Official documentation/course material supports the documented components and examples, not universal behaviour across versions |
+| Inspectable implementations | OpenAI `tiktoken`; Karpathy `minbpe`; Hugging Face Tokenizers; SentencePiece; Raschka Chapter 2 | Repository/code references support bounded implementation inspection; linked code is not automatically executed or exhaustively tested |
+| Pedagogical explanations and visualizers | Karpathy video; Philip Müller; Cornell; Saurav P97; Vizuara; ByteByteGo; Mike X Cohen | Useful for teaching sequence, examples and interaction; visualizations are not proof of production tokenizer behaviour |
+| Evaluation and trade-offs | Goldman et al. 2024; Schmidt et al. 2024; TokCollate 2026; related multilingual-evaluation resources | These records are also associated with `tokenizer-design-evaluation`; their presence here is an adjacent cross-page relation, not evidence that the current mechanism lesson cites or relies on their empirical claims |
+
+#### Findings and limits
+
+1. **The protocol distinguishes association from citation.** The 32 `related.pages` records and 43 URL strings must not be presented as 32 independent sources. The page has a smaller set of direct references, and several links are multiple locators into one source identity.
+2. **The visible bibliography has complementary evidence classes.** Gage and Sennrich support distinct historical claims; official docs specify implementation/API behaviour; repositories expose inspectable code; tutorials and visualizers support intuition and exploration. These are complementary, not interchangeable.
+3. **The research papers associated with tokenizer evaluation belong primarily to the evaluation page.** Goldman, Schmidt and TokCollate are shared cross-page associations with `tokenizer-design-evaluation`; do not count them as direct evidence for BPE/WordPiece/Unigram mechanics unless a page-specific claim is mapped to their inspected material.
+4. **Source independence remains unknown.** Repeated authors/platforms and tutorial material may share upstream explanations. The current association inventory does not establish independent corroboration or replication.
+5. **All associated source records are partially scanned.** The source reviews preserve scope limits; no full-source inspection, code execution, benchmark reproduction or learner outcome is implied by the registry status.
+6. **Two dispositions need careful interpretation, not automatic deletion.** `jothi-moorthy-llm-processing-linkedin` is marked rejected, while `cornell-byte-pair-visualizer` is deferred. Both still have page associations; the former is not a visible page link, while the latter is linked as an optional visualizer. This is not sufficient by itself to remove either `related.pages` entry because the field also serves discovery/provenance. Their roles should remain explicit in any future relation audit.
+7. **Some visible URLs are subpages or alternate locators.** Hugging Face course chapter links, Tokenizers documentation subpages, the Gage bibliographic record, Raschka's book page and repository paths, and the course illustration asset should be reconciled to their canonical source identities without creating duplicate source records. Asset reuse remains under #156.
+
+#### Decision
+
+The diversity protocol transfers to this corpus: it separates the page's direct references, source-to-page discovery associations, evidence functions, inspection status, integration disposition and collection membership. It exposes concentration and role ambiguity without reducing quality to a source count.
+
+**No canonical source-page association is removed in this pass.** The current evidence does not prove that a particular association is a false positive; rejected/deferred integration status is not itself a relation error. No source, extraction, collection membership, concept relation, page content, route or locator contract is changed by this audit.
+
+#### Remaining work
+
+- [ ] Reconcile the visible external URL targets to canonical source IDs, especially documentation subpages and alternate repository/book URLs; keep image-asset rights under #156.
+- [ ] Map the page's central claims (BPE history, pipeline components, WordPiece/Unigram behaviour, offsets and implementation caveats) to the existing extraction/review locators. Reuse existing dossiers; do not create duplicate extractions.
+- [ ] Decide whether the rejected Jothi and deferred Cornell page associations are retained as discovery/audit provenance or should be narrowed under a future explicit relation-role convention. Do not remove them based only on integration status.
+- [ ] Keep source-independence claims unknown until provenance chains are inspected. Do not add a language quota or maximize diversity for its own sake.
+- [ ] Return to manual rendered-page and learner validation after this documentary pilot; source diversity does not establish pedagogical effectiveness.
+
