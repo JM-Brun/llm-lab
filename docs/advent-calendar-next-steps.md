@@ -34,6 +34,8 @@ The new Quarto browser artifact ([run 46392931134](https://github.com/JM-Brun/ll
 
 The same screenshots do not reproduce the previously suspected EN mobile breadcrumb/title collision: the breadcrumb wraps in its own region. Speculative CSS PR #1832 was closed without merge. The artifact does not render the unpublished Day 06 story pages.
 
+A further source review against the canonical sinusoidal-encoding deep dive identified a units distinction worth making explicit. The generic Fourier-feature expression uses $2\\pi b_j x$ with $b_j$ in cycles per coordinate unit, whereas the original Transformer's formula uses angular frequency $\\omega_i=10000^{-2i/d_{\\text{model}}}$ in radians per position. The FR/EN drafts now state the conversion $b_i=\\omega_i/(2\\pi)$ when $x=p$ is the integer position index. This is a scientific-precision improvement, not a change to the story's scope.
+
 Still not completed: rendered inspection of the story (it remains unpublished), keyboard/screen-reader review, manual mobile/desktop inspection, and non-specialist comprehension evidence. No manifest publication-state change is justified.
 
 ### Current execution order
