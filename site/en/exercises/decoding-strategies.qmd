@@ -56,10 +56,10 @@ A single model proposes three candidates. For each one, we know its predicted pr
 
 We use the *contrastive search* score:
 
-$
+$$
 s(v)=(1-\alpha)p_\theta(v\mid x_{<t})-\alpha\max_{j<t}\operatorname{sim}(h_v,h_{x_j}),
 \qquad \alpha=0.4.
-$
+$$
 
 1. Calculate the score of each candidate and identify the selected one.
 2. Which candidate would greedy decoding select?
