@@ -270,3 +270,111 @@ Aucun de ces trois sujets ne doit être injecté artificiellement dans le forwar
 - [ ] Les pages du calendrier ne contiennent pas de banque d'exercices ; elles pointent vers Practice.
 - [ ] Les branches d'approfondissement ne deviennent pas des prérequis cachés.
 - [ ] Les validations techniques, visuelles et pédagogiques sont enregistrées séparément.
+
+
+## Recentrage éditorial de la porte 01 — 30 novembre 2026
+
+### Décision de cadrage
+
+La question directrice ne doit plus être formulée comme une énigme sur la fréquence du mot « je ». Cet exemple dépend du point de vue narratif et du genre du texte ; il reste utile pour rendre le comptage concret, mais ne représente pas le phénomène général.
+
+> **Les mots ne sont pas utilisés avec la même fréquence : quelques formes apparaissent très souvent, tandis qu'un grand nombre d'autres sont rares. Comment mesurer cette inégalité, quelles régularités permettent de la modéliser et quelles conséquences a-t-elle pour l'analyse des textes et les modèles de langage ?**
+
+Titre proposé : **Pourquoi les mots ne sont-ils pas utilisés uniformément ?**
+
+Sous-titre proposé : **Des fréquences lexicales à la loi de Zipf, et de ses conséquences aux modèles de langage.**
+
+Précision de vocabulaire : les fréquences sont observées dans des corpus, et non dans une langue abstraite indépendamment de ses usages. Elles varient selon le genre, le domaine, la période, le registre, la composition du corpus, les unités retenues et les conventions de normalisation.
+
+### Fil intellectuel
+
+La page doit conduire à travers quatre niveaux sans les confondre :
+
+1. **Constat empirique — inégalité des fréquences.** Les occurrences lexicales ne se répartissent pas uniformément entre les formes ; quelques formes concentrent une part importante des occurrences, tandis que beaucoup sont rares.
+2. **Mesure — distribution rang-fréquence.** Définir les unités, compter les occurrences, classer les formes et observer la distribution. Le rang dépend du corpus et des conventions.
+3. **Modélisation — loi de Zipf.** Une loi de puissance fournit une approximation descriptive de nombreuses distributions rang-fréquence. Ses paramètres résument une forme observée ; ils ne sont ni universels ni, à eux seuls, une explication causale.
+4. **Conséquences — analyse et apprentissage.** L'inégalité des fréquences influe sur l'exposition aux formes, la couverture du vocabulaire et les statistiques exploitées en TAL. Pour les LLM, distinguer fréquence marginale dans un corpus et probabilité conditionnelle au contexte.
+
+La page doit séparer **décrire**, **modéliser** et **expliquer**. Une bonne adéquation à une courbe de Zipf n'identifie pas le mécanisme qui a produit la distribution. Les hypothèses linguistiques, cognitives, communicationnelles ou statistiques ne doivent être présentées comme des explications établies que si les sources les étayent et si leurs limites sont exposées.
+
+### Inventaire de conservation et redistribution
+
+La refonte est une redistribution éditoriale, pas une suppression. Chaque élément actuel doit avoir une destination explicite.
+
+| Élément actuel | Décision | Destination / traitement |
+|---|---|---|
+| Question centrée sur « je » | Remplacer | Nouvelle question générale ; conserver « je » comme illustration dépendante du récit à la première personne |
+| Texte d'exemple et définition du corpus | Conserver, resserrer | Garder le texte comme matériau concret ; préciser qu'il ne représente pas le français |
+| Normalisation et règles de comptage | Conserver en version compacte | Nécessaires à la reproductibilité et à la compréhension des fréquences |
+| Type lexical / occurrence / token de tokenizer | Conserver | Distinction structurante pour ne pas confondre statistique lexicale et unités du modèle |
+| Tableau des fréquences, ex æquo et longue traîne | Conserver en version synthétique | Montrer l'inégalité locale et la dépendance au corpus |
+| Limite du petit échantillon | Conserver | Le texte ne suffit pas à établir Zipf |
+| Formule de Zipf, rang, fréquence et intuition de α | Conserver | Cœur de la modélisation |
+| Détails de C, α, exemples numériques et log-log | Réduire | Garder l'intuition nécessaire ; déplacer les détails d'estimation et diagnostics vers le deep dive |
+| Zipf-Mandelbrot et rôle détaillé de β | Déplacer / résumer | Le deep dive couvre déjà le décalage, les courbes, les résidus et la stabilité des paramètres |
+| Tableau multilingue et valeurs Lavi-Rotbain & Arnon | Déplacer | Conserver les données, le contexte et les précautions dans le deep dive ; une phrase de synthèse peut rester dans la porte |
+| Histoire Estoup–Zipf–Mandelbrot | Déplacer | Deep dive |
+| Applications détaillées (audit, recherche, entraînement, textes générés) | Fusionner / déplacer | Deep dive ; la porte garde une synthèse des conséquences |
+| TF-IDF, BM25 et compression d'index | Déplacer les détails, conserver la nuance | Ce sont des méthodes exploitant des statistiques de fréquence, pas des calculs de Zipf |
+| BPE et segmentation subword | Relier plutôt que dupliquer | Renvoi vers Tokenization strategies ; garder une conséquence simple sur la représentation des formes rares |
+| Fréquence marginale vs probabilité conditionnelle pθ(x_t | x_<t) | Conserver | Lien conceptuel essentiel avec les LLM ; garder un exemple de contexte |
+| Limites statistiques et dépendance rang-fréquence | Synthétiser / approfondir | Avertissement dans la porte ; développement méthodologique dans le deep dive |
+| Retour au corpus et conclusion | Réécrire | Répondre à la nouvelle question : constat, mesure, modèle, conséquences, limites |
+| Exercices et comparaisons contrôlées | Ne pas intégrer | Page Practice et laboratoire #1605 |
+
+Aucune formule, donnée, source, figure ou précaution ne doit disparaître sans destination documentée. Les éléments déplacés doivent être retrouvables dans le deep dive ou une page canonique existante ; ne pas créer une page par paramètre ou application.
+
+### Architecture cible de l'article principal
+
+1. **Un constat : les fréquences lexicales sont inégales.** Poser le phénomène général ; préciser qu'on observe des corpus et non une langue abstraite.
+2. **Un exemple concret : compter dans un texte.** Utiliser le récit à la première personne pour introduire les unités, la normalisation, les types, les occurrences et le classement. Expliquer pourquoi « je » est fréquent dans cet exemple sans en faire la question générale.
+3. **Du classement à une régularité.** Montrer la longue traîne, introduire rang et fréquence, puis Zipf comme approximation.
+4. **Comment lire le modèle.** Expliquer α et la lecture log-log juste assez pour comprendre ce que le modèle résume ; préciser ce qu'un ajustement ne prouve pas.
+5. **Quelles conséquences pour les textes et les LLM ?** Synthèse concise : exposition inégale, formes rares et couverture, statistiques de recherche, distinction fréquence marginale / probabilité conditionnelle. Renvois vers Text data et Tokenization strategies.
+6. **Bilan et approfondissements.** Répondre à la question de départ ; renvoyer au deep dive pour variantes, données multilingues, histoire, usages détaillés et limites méthodologiques, et à Practice pour les exercices.
+
+Durée visée : environ 15 minutes. Il s'agit d'une enquête accessible, pas d'une revue exhaustive de Zipf.
+
+### Répartition des responsabilités entre pages
+
+- **Porte 01 :** inégalité des fréquences, démarche de comptage, rang-fréquence, intuition de Zipf, conséquences principales et lien conceptuel aux LLM.
+- **Deep dive Zipf :** Zipf-Mandelbrot, paramètres et courbes comparatives, données multilingues détaillées, histoire, applications développées, précautions d'estimation et critique des interprétations.
+- **Text data :** corpus, représentations textuelles et unités du pipeline ; ne pas y recopier la loi de Zipf.
+- **Tokenization strategies :** BPE, segmentation subword, vocabulaire et compromis de représentation ; ne pas prétendre que BPE dérive de Zipf.
+- **Practice :** estimation, comparaison de corpus, contrôle des facteurs de confusion, rééchantillonnage et résidus.
+- **Laboratoire #1605 :** ELTeC, extraction TEI, comptages, rangs, incertitude et rééchantillonnage.
+
+Les approfondissements restent facultatifs et ne deviennent pas des prérequis.
+
+### Ordre d'exécution
+
+1. Cartographier chaque paragraphe, formule, figure, donnée et source FR/EN vers sa destination (main, deep dive, page canonique, Practice ou laboratoire).
+2. Vérifier que le deep dive absorbe les développements déplacés sans devenir un dépôt désorganisé.
+3. Réécrire l'ossature FR : titre, sous-titre, accroche, transitions, intertitres et conclusion ; réutiliser les explications scientifiques existantes autant que possible.
+4. Redistribuer les développements, fusionner les répétitions et ajouter des renvois explicites.
+5. Synchroniser EN avec la même intention, architecture et frontière de contenu, sans traduction mécanique.
+6. Contrôler séparément les comptages validés (FR : 217 occurrences / 125 types ; EN : 196 / 127), équations, unités, valeurs, figures, références, ancres et liens. Ne pas forcer les comptages FR/EN à être identiques.
+7. Vérifier page-map, métadonnées, hiérarchie, relations, cartes/graphe, liens vers Text data et Tokenization, navigation FR/EN. Garder les métadonnées invisibles.
+8. Build Quarto et tests, inspection réelle desktop/mobile, puis relecture novice sans coaching et mesure de durée. Une CI verte ne vaut pas validation pédagogique.
+
+### Critères d'acceptation
+
+- Le lecteur peut reformuler le constat d'inégalité avant l'introduction de Zipf.
+- Il comprend que les fréquences observées dépendent du corpus, des unités et des conventions.
+- Il distingue constat empirique, modèle descriptif et hypothèses explicatives.
+- Il comprend rang, fréquence et α, ainsi que les limites de la loi.
+- « Je » reste un exemple illustratif, pas la motivation centrale ni une preuve de généralité.
+- Les conséquences pour les LLM sont concrètes sans confondre fréquence marginale et probabilité conditionnelle.
+- Les détails déplacés ont une destination documentée ; aucune information utile n'est supprimée.
+- Le deep dive développe les points qui exigent plus de données, de méthode ou de contexte sans répéter la leçon.
+- FR et EN partagent le même contrat pédagogique tout en conservant leurs comptages propres.
+- Exercices et laboratoire restent séparés de la leçon.
+
+### Points de vigilance
+
+- Ne pas présenter les fréquences comme des constantes universelles de la langue.
+- Ne pas faire du petit texte de 217 occurrences une preuve de la distribution générale.
+- Ne pas présenter Zipf comme une loi exacte ou une explication causale.
+- Ne pas confondre fréquence d'un mot, fréquence d'un token après segmentation et probabilité du prochain token.
+- Ne pas transformer les conséquences en catalogue d'applications.
+- Ne pas ajouter Heaps, hapax ou mesures de diversité à la porte principale ; leur éventuelle intégration au deep dive reste une décision distincte, conditionnée par un apport sourcé et non redondant.
