@@ -49,7 +49,9 @@ La présente synthèse conserve ci-dessous les reconstructions de sources et la 
 - **Non-transfert :** ne pas importer dans la leçon les analyses d'estimation, bootstrap, corpus politiques ou linguistique quantitative avancée ; elles relèvent des exercices/labos.
 - **Point de vigilance central :** une distribution de fréquences marginales n'est ni le softmax du modèle ni sa distribution conditionnelle du prochain token.
 
-## 4. Route de progression
+## 4. Trace de travail historique — issue propriétaire
+
+Les tâches actives et leurs décisions sont suivies dans l’issue dédiée à la porte ; cette liste est conservée comme trace historique et ne constitue pas une seconde checklist à maintenir.
 
 1. Terminer les corrections de fond et de visualisation déjà listées dans #1653.
 2. Faire vérifier les comptes, les paramètres, les résidus et la distinction marginal/conditionnel dans les deux langues.
@@ -89,7 +91,9 @@ La présente synthèse conserve ci-dessous les reconstructions de sources et la 
 - **À ne pas importer dans le récit principal :** développement complet de la compression optimale, KL, V-information, information mutuelle, Landauer ou distillation. Ces sujets sont des branches facultatives.
 - **Lacune à vérifier :** la page doit s'assurer que l'entropie est bien introduite comme espérance, avec le même support et la même distribution que le calcul du surprisal ; l'exemple ne doit pas laisser croire qu'une seule cible suffit à calculer l'entropie.
 
-## 4. Route de progression
+## 4. Trace de travail historique — issue propriétaire
+
+Les tâches actives et leurs décisions sont suivies dans l’issue dédiée à la porte ; cette liste est conservée comme trace historique et ne constitue pas une seconde checklist à maintenir.
 
 1. Valider les calculs et unités, notamment l'exemple numérique et l'entropie de la distribution.
 2. Revoir le passage surprisal → entropie → règle de chaîne, en explicitant à chaque fois la variable aléatoire et la distribution.
@@ -133,7 +137,9 @@ La présente synthèse conserve ci-dessous les reconstructions de sources et la 
 - **Risque de simplification :** « moins de tokens = meilleure compression = meilleur modèle » est faux comme conclusion générale. Les mesures et les résultats doivent garder leurs conditions expérimentales.
 - **Lacune à traiter :** fixer une unité de référence, un corpus comparable, les versions et paramètres des tokenizers, les règles de normalisation, puis séparer longueur, taille de vocabulaire, coût système et qualité aval.
 
-## 4. Route de progression
+## 4. Trace de travail historique — issue propriétaire
+
+Les tâches actives et leurs décisions sont suivies dans l’issue dédiée à la porte ; cette liste est conservée comme trace historique et ne constitue pas une seconde checklist à maintenir.
 
 1. Vérifier que l'ouverture narrative, l'exemple de segmentation et le tableau des coûts conduisent sans rupture vers le protocole de comparaison.
 2. Vérifier la cohérence entre le récit, la page Stratégies de tokenisation, l'approfondissement empirique et la page de pratique.
@@ -154,7 +160,7 @@ Le lien conceptuel est donc une comparaison de niveaux, pas une dépendance dire
 
 Aucun de ces trois sujets ne doit être injecté artificiellement dans le forward pass du Transformer. Les relations sont conceptuelles et statistiques, non une succession d'opérations d'exécution.
 
-## Contrôles transversaux avant clôture
+## Contrôles transversaux — propriétaire actuel : #1513
 
 - [ ] Les métamodèles restent synchronisés avec le contenu FR/EN et les pages canoniques réellement retenues.
 - [ ] Chaque ressource citée existe dans le catalogue et son `source_id` correspond à une extraction vérifiable.
