@@ -37,7 +37,7 @@ Ce n’est pas nécessairement un défaut de réalisation. L’objectif de préd
 
 </details>
 
-2. Une capacité passe de 0 % à 60 % entre deux tailles de modèles sur une métrique à seuil. Que faut-il examiner avant de conclure à une capacité émergente ?
+2. Une capacité semble passer de 0 % à 60 % entre deux tailles de modèles sur une métrique à seuil. Quelle observation permettrait de distinguer une amélioration graduelle d'une véritable transition qualitative, et que faut-il examiner avant de conclure à une capacité émergente ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
