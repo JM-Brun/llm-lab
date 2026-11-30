@@ -208,27 +208,38 @@ This count is a count of canonical page associations, **not** a count of sources
 
 These are the **three direct external references** visible in the inspected French lesson; the English lesson contains the corresponding bilingual references. They represent different evidence classes and are not interchangeable corroboration.
 
-### Other source associations
+### Other source associations — source-by-source dispositions
 
-The remaining 14 associations are not all errors. The current source catalogue and dossiers indicate several distinct intents:
+The 14 non-bibliographic associations were checked against their existing source reviews, the Q/K/V collection dossier, the FlashAttention review, the information-theory synthesis, the positional-embedding review, and the current bilingual lesson. Each receives one explicit role below. These are provenance/design/discovery associations, not direct citations.
 
-| Source record(s) | Likely association role | Required verification |
+| Source record | Verified role in relation to this page | Disposition |
 |---|---|---|
-| `nishanthan-k-qkv-transformers-devto`, `neha-kk-understanding-qkv-medium`, `codefinity-qkv-building-blocks`, `mbrenndoerfer-qkv-attention-mechanism`, `zsombor-vereslakos-attention-from-scratch-2026`, `jose-parreno-garcia-understanding-transformers-part-4-2026` | Q/K/V and attention teaching resources associated with the preceding Q/K/V learning corpus | Determine whether the Scaled Dot-Product Attention association records genuine reuse on this page or is only inherited thematic/cross-page context |
-| `jay-joshi-transformer-mathematics-attention`, `3blue1brown-attention-transformers-step-by-step-2024`, `jay-alammar-illustrated-gpt2` | Pedagogical synthesis inputs used to compare explanation order, geometry, and the architecture bridge | Preserve as review provenance; do not imply that the lesson directly cites them. The existing reviews state limits on uninspected figures, code, or video rendering |
-| `jay-alammar-illustrated-transformer`, `jay-alammar-how-transformer-llms-work-2025` | Broader Transformer/LLM orientation | Keep only if the page-specific contribution is explicit; otherwise prefer the more relevant architecture/QKV page association |
-| `the-ai-edge-how-flashattention-speeds-up-llm-attention` | Secondary FlashAttention explanation | Keep subordinate to Dao et al. and the focused project review; do not count as independent technical corroboration |
-| `wayland-zhang-information-theory-llm-2026` | Information-theory context adjacent to the page's attention-versus-mutual-information distinction | Verify whether it supports a specific claim or is only thematic; the lesson's mathematical distinction must remain grounded in the definition of mutual information |
-| `sebastian-raschka-understanding-positional-embeddings-2026` | Positional-information context adjacent to Q/K attention | Verify whether the relation belongs primarily on positional-encoding/contextual-representation pages instead |
+| `nishanthan-k-qkv-transformers-devto` | Introductory Q/K/V roles and attention flow; source also covers QK scores, scaling, softmax and weighted V aggregation | **Retain** as an adjacent Q/K/V prerequisite and pedagogical discovery source; not a citation for the canonical equation |
+| `neha-kk-understanding-qkv-medium` | Q/K/V roles and contextualization examples; the source review distinguishes the explanatory motivation from the mathematical operator | **Retain** as an adjacent prerequisite/discovery association; do not treat its uninspected image as evidence |
+| `codefinity-qkv-building-blocks` | Course-level Q/K/V definitions and the transition from projections to attention | **Retain** as adjacent Q/K/V teaching context; the dedicated page owns the full derivation |
+| `mbrenndoerfer-qkv-attention-mechanism` | Mathematical and implementation-oriented Q/K/V explanation; its scaling discussion is separately mapped to the attention-score-scaling page | **Retain** as adjacent construction context; use only the specifically mapped extraction for a claim |
+| `zsombor-veres-lakos-attention-from-scratch-2026` | Worked numerical sequence from QK scores through softmax and weighted V aggregation | **Retain** as an optional worked teaching alternative; its scalar sharpness multiplier is not the standard (1/\sqrt{d_k}) factor, and its unmasked toy example must not be generalized to causal GPT |
+| `jose-parreno-garcia-understanding-transformers-part-4-2026` | Matrix-oriented explanation of attention, cross-checked against Vaswani and the current page | **Retain** as a secondary pedagogical bridge; the source review confirms that the current lesson already provides the more complete mechanism |
+| `jay-joshi-transformer-mathematics-attention` | Geometric and mathematical explanation of projections, dot products, scaling, softmax and value aggregation | **Retain** as a reviewed comparison input; the source review identifies no missing claim or figure that justifies duplicating the current derivation |
+| `3blue1brown-attention-transformers-step-by-step-2024` | Visual explanation of attention computation and a different matrix convention | **Retain** as visual/pedagogical design provenance; do not imply that the lesson directly cites the video or that its convention is the only one |
+| `jay-alammar-illustrated-gpt2` | GPT-2 architecture and the placement of attention in the decoder | **Retain** as an architecture/context bridge; not a derivation of the scaled operator |
+| `jay-alammar-illustrated-transformer` | Visual overview of the Transformer attention architecture and its surrounding sublayers | **Retain** as an architecture teaching bridge; do not use it as proof of the operator |
+| `jay-alammar-how-transformer-llms-work-2025` | Broad LLM course material that situates attention in the model lifecycle and block | **Retain** as broad discovery context; not page-specific claim support |
+| `the-ai-edge-how-flashattention-speeds-up-llm-attention` | Secondary explanation of FlashAttention and IO efficiency; the learner page now links the primary Dao paper, focused project review and PyTorch API | **Retain** as secondary review provenance; subordinate to Dao et al. and never count as independent technical corroboration |
+| `wayland-zhang-information-theory-llm-2026` | Source-review input for the explicit distinction between attention weights and mutual information; the current FR/EN lesson contains the corresponding section and mathematical qualification | **Retain** as a conceptual guardrail/design input; the page does not cite Wayland as a primary source for mutual information |
+| `sebastian-raschka-understanding-positional-embeddings-2026` | Adjacent context on Q/K, attention-score matrices and causal masking within the wider positional-information pipeline | **Retain** as an adjacent positional/QK discovery association; the scaled-attention page does not teach RoPE and the source is not evidence for the base equation |
 
-This table is a **triage of association intent**, not a completed source-by-source decision. In particular, pedagogical design provenance, a topical association, a supplementary resource and a direct claim citation must remain distinguishable. A `related.pages` entry alone does not establish that the lesson cites, uses, or is supported by the source.
+#### Audit result
 
-### Remaining work
+- [x] Re-read the current `related.pages` field for all 17 source records, including the FR/EN page pair.
+- [x] Separate the three direct external references (Vaswani, Dao/FlashAttention, PyTorch SDPA) from the 14 pedagogical, implementation-context, cross-page or thematic associations.
+- [x] Assign one explicit role and disposition to each of the 14 non-bibliographic associations.
+- [x] Compare the French and English lesson references: both contain the same five external/project URLs (the three direct sources plus the FlashAttention review and benchmark protocol), with no URL-set difference.
+- [x] Verify that the information-theory association corresponds to the explicit attention-versus-mutual-information section present in both lesson versions.
+- [x] Reconcile the stale Karatsuba row: it was a dossier false positive, not a canonical `related.pages` relation. The Raschka visual-attention source is likewise not in the 17 page associations; its concept link is not a page link.
+- [x] Recompute the canonical count: **17 source records**, unchanged.
+- [x] Correct only the audit dossier. No current source-page association is demonstrated to be erroneous, so **no canonical relation is removed or rewritten**.
 
-- [ ] Inspect the exact `related.pages` and source-review context for all 17 records, including the English page and each relevant source dossier.
-- [ ] Assign one explicit role per association: direct claim citation, pedagogical design input, implementation/API contract, supplementary resource, cross-page Q/K/V association, or thematic discovery link.
-- [ ] Correct only demonstrably misplaced page associations; preserve legitimate multi-page relationships and audit history.
-- [ ] Recompute the count after corrections and update issue #1741. Do not change extraction, scan status, or concept links merely to reduce the count.
-- [ ] Run source-catalogue validation and bilingual Quarto/link checks after any registry change. Visual and learner validation remain separate gates.
+The source-by-source documentary audit is complete. It does not establish that the lesson has been visually inspected at all responsive breakpoints or validated with learners. Those remain separate human-validation gates.
 
 No source, extraction, scan status, concept, or page relation is changed by this triage. The next safe action is source-by-source verification, not automatic deletion of the 14 non-bibliographic associations.
