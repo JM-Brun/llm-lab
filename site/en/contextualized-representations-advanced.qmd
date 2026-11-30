@@ -26,9 +26,9 @@ tags: ["type:deep-dive", "destination:deepen", "topic:contextualized-representat
 {{< include ../includes/generated-guided-context-en-contextualized-representations-advanced.qmd >}}
 
 
-Consider two sentences: “The river bank eroded” and “The financial bank collapsed”. Under the simplifying assumption of one token per word, `bank` occupies the same position in both sentences and has the same ID. Its initial lookup is therefore identical. Yet in a causal decoder, the accessible prefixes differ.
+Consider two minimal pairs: “The river bank collapsed” and “The financial bank collapsed”. Only the prefix before `bank` changes; the `bank` token occupies the same position in both sentences, and the continuation `collapsed` is identical. Under the simplifying assumption of one token per word, `bank` has the same ID and lookup vector in both cases.
 
-How can the same starting point lead to different contextualized states? The diagram isolates what is held fixed and what changes. It is conceptual: no activations from a real model are measured here.
+In a causal decoder, the state at the `bank` position depends on the accessible prefix, not on the future suffix `collapsed`, which is masked. The contrast therefore isolates the effect of left context: how can the same starting point lead to different contextualized states? The diagram is conceptual; no activations from a real model are measured here.
 
 ![Two sentences contain the same bank token at the same position. The ID and lookup vector are shared; the causal prefixes differ and may lead to different hidden states.](../images/contextualized-bank-contrast.svg){#fig-contextualized-bank-contrast fig-alt="Both contexts contain bank at position three. The ID and lookup E[ID_bank] are identical, but the accessible prefixes The river and The financial differ; the contextualized states at that position may therefore differ." width=100%}
 
