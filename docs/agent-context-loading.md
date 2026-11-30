@@ -21,7 +21,7 @@ Do not read every architecture document, workflow, skill, registry or audit repo
 
 | Level | Load | Rule |
 |---|---|---|
-| **L0 — Orientation** | `AGENTS.md`, this guide or [documentation index](README.md), plus the user's request | Establish repository safety rules and find the task route. Do not load all architecture documents. |
+| **L0 — Orientation** | `AGENTS.md`, the user's request, and the [documentation index](README.md) only when repository-specific routing is needed | Establish safety rules and identify the task route. The project overview and this full guide are optional, not default context for every focused task. |
 | **L1 — Task contract** | One entry-point skill/workflow, the canonical owner(s), and the directly relevant schema/validator | Required for execution. |
 | **L2 — Conditional evidence** | Relevant existing records, prior audits, source dossiers, graph schemas, scientific references, templates, CI definitions or rendered pages | Load only when the task actually needs them. |
 | **L3 — Cross-system review** | Interoperability architecture, impact analysis and multiple specialist skills | Only for changes spanning owners or when the task explicitly asks for a system-wide audit. |
