@@ -47,7 +47,7 @@ Read this short account before looking at the numbers:
 
 A **corpus** is a collection of texts assembled for a study under explicit criteria—for example, language, genre, period, and source.
 
-This first-person account illustrates how viewpoint can affect word frequencies. It provides an example for learning how to construct a distribution; it cannot establish a general regularity by itself.
+The first-person viewpoint is reflected in the observed frequencies, especially that of “I”. This passage provides an example for learning how to construct a distribution; it cannot establish a general regularity by itself.
 
 ### Building the corpus: which units should we count?
 
