@@ -676,6 +676,8 @@ Cette section remplace les dénominateurs historiques « sept extractions » con
 
 Ces dispositions sont des décisions éditoriales item par item ; elles ne mesurent ni la qualité globale d'une source ni son degré d'indépendance. Les 19 items `already-covered` ne justifient pas de nouvelles sections. Les 19 `integrate-by-reference` appellent une référence ou une utilisation ciblée, pas nécessairement une reprise de contenu. Les trois clarifications et la correction doivent être vérifiées à leur destination avant de modifier le texte publié.
 
+Le champ `candidate_destinations` des items montre que **19 des 45 items**, provenant de **8 sources**, sont associés à la paire `tokenization-strategies` ; les 26 autres items sont destinés à d'autres pages ou à des sujets adjacents (évaluation des tokenizers, représentations/contextualisation, etc.). Ce nombre décrit une destination candidate dans les extractions, **pas** 19 citations présentes dans la page ni 19 preuves indépendantes. Les associations de source au niveau `related.pages`, les destinations candidates item-level et les références effectivement visibles dans le texte restent trois mesures distinctes.
+
 #### Audit des localisateurs
 
 Les 45 items ont des localisateurs répartis comme suit :
