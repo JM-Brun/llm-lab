@@ -62,21 +62,37 @@ Nous appliquons les conventions suivantes :
 
 Avec ces conventions, le texte contient **217 occurrences lexicales et 125 types orthographiques distincts**. Ces nombres sont reproductibles à partir du texte ci-dessus et des règles indiquées.
 
-### Type, occurrence lexicale et token de tokenizer : trois notions à distinguer
+### Type lexical, occurrence lexicale et token de tokenizer : trois niveaux de comptage
 
-Le mot *token* est utilisé dans deux contextes proches, mais différents.
+Il faut distinguer deux opérations : **compter les formes du texte** et **découper ce texte avec un tokenizer**.
 
-| Notion | Définition | Exemple |
+| Notion | Ce que l'on compte | Unité |
 |---|---|---|
-| **Type lexical** (*word type*) | Une forme orthographique distincte après normalisation | « je » est un type |
-| **Occurrence lexicale** (*word token*) | Une apparition concrète d'une forme dans le texte | « je » apparaît 13 fois : 13 occurrences |
-| **Token de tokenizer** (*model token*) | Une unité produite par un tokenizer et représentée par un identifiant dans le vocabulaire du modèle | La forme « je » peut être encodée par un ou plusieurs tokens de modèle selon le tokenizer |
+| **Type lexical** (*word type*) | Chaque forme orthographique distincte après normalisation, une seule fois | Une forme, par exemple « je » |
+| **Occurrence lexicale** (*word occurrence*) | Chaque apparition concrète d'une forme dans le texte | Une position dans le texte |
+| **Type de token** (*token type*) | Chaque identifiant distinct du vocabulaire du tokenizer | Un ID du vocabulaire |
+| **Occurrence de token** (*token occurrence*) | Chaque position occupée par un token après tokenisation | Une position dans la séquence du modèle |
 
-Les deux usages de *token* sont liés, mais ne sont pas interchangeables. Une occurrence lexicale est une position dans le texte ; un token de tokenizer est une unité de représentation. Un mot peut être découpé en plusieurs tokens de modèle, et un tokenizer peut aussi traiter la ponctuation, les espaces ou des fragments de mots comme des unités distinctes.
+Le mot *token* est donc ambigu : il peut désigner une unité du vocabulaire ou une occurrence de cette unité dans une séquence. Il ne faut pas non plus confondre *occurrence lexicale* et *occurrence de token*.
 
-La notion de type dépend elle aussi de la convention. Ici, « chante » et « chanter » seraient deux types ; une lemmatisation pourrait les rattacher au même lemme. Le passage en minuscules fusionne également les variantes dues à la casse.
+#### Reprenons les formes de notre extrait
 
-**À retenir :** avant de comparer des fréquences, il faut toujours préciser l'unité comptée, la source textuelle et la normalisation appliquée.
+| Forme du texte | Types lexicaux | Occurrences lexicales | Conséquence possible après tokenisation |
+|---|---:|---:|---|
+| « je » | 1 | 13 | Si chaque apparition est encodée par un seul token identique : 13 occurrences de ce token |
+| « aujourd'hui » | 1 | 3 | Si un tokenizer fictif la découpe en `[aujourd]` + `[']` + `[hui]` à chaque fois : 9 occurrences de tokens |
+
+Le second découpage est **un exemple construit pour illustrer le mécanisme**, pas le résultat annoncé d'un tokenizer particulier. Le découpage réel dépend du vocabulaire et des règles du tokenizer choisi.
+
+Ces exemples montrent les deux situations :
+
+- **Les comptages peuvent coïncider numériquement.** Si « je » est représenté par un seul token à chacune de ses 13 apparitions, on compte 13 occurrences lexicales et 13 occurrences de tokens. Le type lexical « je » et le type de token correspondant coïncident alors dans cet exemple.
+- **Ils peuvent diverger.** Une seule occurrence de « aujourd'hui » peut produire plusieurs occurrences de tokens. Le nombre d'occurrences de tokens devient alors supérieur au nombre d'occurrences lexicales.
+- **Les unités peuvent se recouper sans se confondre.** Un même fragment de token peut être réutilisé dans plusieurs formes lexicales — par exemple un fragment commun à « chante », « chanter » et « chanteur », si le tokenizer l'a appris. Les frontières des mots ne déterminent donc pas celles des tokens.
+
+La normalisation ajoute une autre distinction : ici, le passage en minuscules fusionne les variantes dues à la casse, tandis que « chante » et « chanter » restent deux types, car nous ne lemmatisons pas.
+
+**À retenir :** un type lexical est une forme de notre convention de comptage ; un type de token est une entrée du vocabulaire du tokenizer ; une occurrence est une position. Pour comparer leurs fréquences, il faut toujours préciser l'unité et la transformation appliquée.
 
 ### Le comptage et le classement
 
