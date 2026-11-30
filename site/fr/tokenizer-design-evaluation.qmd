@@ -165,10 +165,8 @@ Un choix de tokenizer doit expliciter les contraintes prioritaires et les compro
 | Service multilingue | Métriques ventilées par langue et type de texte | Ne pas laisser la moyenne globale masquer les écarts |
 | Qualité d'une tâche | Scores en aval, par tâche et langue | Comparer à budgets et protocoles comparables |
 
-
-
 ::: {.callout-note title="Une frontière de Pareto, pas un classement universel"}
-À charge de travail fixée, chaque tokenizer correspond à un vecteur de résultats : coût de préfill, mémoire du cache KV, coût de projection de sortie et qualité en aval. Un tokenizer A domine B si chacun de ses coûts pertinents est inférieur ou égal à celui de B, si sa qualité en aval est supérieure ou égale, et si au moins une de ces comparaisons est stricte. Les choix non dominés forment une **frontière de Pareto**. Choisir parmi eux exige d'expliciter les contraintes (langues, latence, mémoire, qualité) ou les poids d'un score agrégé ; ces poids expriment un objectif produit, pas une propriété intrinsèque du tokenizer.
+À charge de travail fixée, chaque tokenizer correspond à un vecteur de résultats : coût de préremplissage du contexte (prefill), mémoire du cache KV, coût de projection de sortie et qualité en aval. Un tokenizer A domine B si chacun de ses coûts pertinents est inférieur ou égal à celui de B, si sa qualité en aval est supérieure ou égale, et si au moins une de ces comparaisons est stricte. Les choix non dominés forment une **frontière de Pareto**. Choisir parmi eux exige d'expliciter les contraintes (langues, latence, mémoire, qualité) ou les poids d'un score agrégé ; ces poids expriment un objectif produit, pas une propriété intrinsèque du tokenizer.
 :::
 
 La bonne décision n'est donc pas « choisir le tokenizer qui compresse le mieux », mais **choisir celui dont les compromis correspondent au système et aux usages visés**, puis vérifier empiriquement que ces compromis tiennent.
