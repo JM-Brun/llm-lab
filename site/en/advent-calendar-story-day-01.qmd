@@ -62,21 +62,37 @@ We use the following conventions:
 
 Under these conventions, the text contains **196 lexical occurrences and 127 distinct orthographic types**. These figures can be reproduced from the text above and the rules just stated.
 
-### Type, lexical occurrence and tokenizer token: three distinct notions
+### Lexical type, lexical occurrence and tokenizer token: three levels of counting
 
-The word *token* is used in two related but different contexts.
+We need to distinguish two operations: **counting forms in the text** and **segmenting that text with a tokenizer**.
 
-| Notion | Definition | Example |
+| Notion | What is counted | Unit |
 |---|---|---|
-| **Lexical type** (*word type*) | A distinct orthographic form after normalization | “I” is a type |
-| **Lexical occurrence** (*word token*) | One concrete appearance of a form in the text | “I” appears 13 times: 13 occurrences |
-| **Tokenizer token** (*model token*) | A unit produced by a tokenizer and represented by an ID in the model vocabulary | The form “I” may be encoded as one or more model tokens, depending on the tokenizer |
+| **Lexical type** (*word type*) | Each distinct orthographic form after normalization, counted once | A form, such as “I” |
+| **Lexical occurrence** (*word occurrence*) | Each concrete appearance of a form in the text | A position in the text |
+| **Token type** (*model token type*) | Each distinct ID in the tokenizer vocabulary | A vocabulary ID |
+| **Token occurrence** (*model token occurrence*) | Each position occupied by a token after tokenization | A position in the model sequence |
 
-The two uses of *token* are related, but they are not interchangeable. A lexical occurrence is a position in the text; a tokenizer token is a representation unit. A word may be split into several model tokens, and a tokenizer may also treat punctuation, spaces or word fragments as separate units.
+The word *token* is therefore ambiguous: it can refer either to a vocabulary unit or to an occurrence of that unit in a sequence. A *lexical occurrence* and a *token occurrence* are not the same thing.
 
-The notion of type also depends on the convention. Here, “talk” and “talking” are two types; lemmatization could group them under one lemma. Lowercasing also merges variants that differ only in capitalization.
+#### Return to forms in our passage
 
-**Takeaway:** before comparing frequencies, always specify the counted unit, the text source and the normalization procedure.
+| Text form | Lexical types | Lexical occurrences | Possible result after tokenization |
+|---|---:|---:|---|
+| “I” | 1 | 13 | If each appearance is encoded by the same single token: 13 occurrences of that token |
+| “everything” | 1 | 1 | If a hypothetical tokenizer splits it into `[every]` + `[thing]`: 2 token occurrences |
+
+The second segmentation is **a constructed example to illustrate the mechanism**, not a claim about the output of a particular tokenizer. Actual segmentation depends on the tokenizer’s vocabulary and rules.
+
+These examples show two situations:
+
+- **The counts can coincide numerically.** If “I” is represented by one token at each of its 13 appearances, we count 13 lexical occurrences and 13 token occurrences. In this example, the lexical type “I” and the corresponding token type coincide.
+- **They can differ.** One occurrence of “everything” can produce several token occurrences. The number of token occurrences is then greater than the number of lexical occurrences.
+- **The units can overlap without being identical.** The same token fragment may be reused in several lexical forms—for example, a fragment shared by “talk”, “talking” and “talked”, if the tokenizer has learned it. Word boundaries therefore do not determine token boundaries.
+
+Normalization introduces another distinction: here, lowercasing merges variants that differ only in capitalization, while “talk” and “talking” remain two types because we do not lemmatize.
+
+**Takeaway:** a lexical type is a form under our counting convention; a token type is an entry in the tokenizer vocabulary; an occurrence is a position. To compare their frequencies, always specify the unit and the transformation applied.
 
 ### Count and rank
 
