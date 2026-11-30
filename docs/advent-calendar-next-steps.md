@@ -1,5 +1,28 @@
 # Advent calendar — remaining work and session handoff
 
+## Current operational snapshot — 2026-11-30
+
+The calendar remains **in production, but not collection-validated or learner-validated**. Do not infer acceptance from public availability, merged content PRs or green CI.
+
+### Changes since 2026-11-28
+
+- [PR #1822](https://github.com/JM-Brun/llm-lab/pull/1822) merged the corrected first-five handoff. Its 2026-11-28 status remains the baseline for the first-five page owners and the collection-level gate.
+- [PR #1823](https://github.com/JM-Brun/llm-lab/pull/1823) merged the immutable GPT-2 tokenizer revision and printed `transformers` version in the bilingual Practice probe. Day 03's tokenizer reproducibility placeholder is therefore resolved; do not repeat this edit.
+- [PR #1824](https://github.com/JM-Brun/llm-lab/pull/1824) is open for the separate `language-representation` Practice bridge. It is not calendar-specific and must not be counted as a Day 03 calendar completion.
+- [PR #1826](https://github.com/JM-Brun/llm-lab/pull/1826) moves the Day 06 Fourier-feature transfer question and worked answer from the bilingual story drafts into the existing bilingual sinusoidal positional-encoding Practice companion. The active manifest now records both `practice_page` destinations. No new exercise page or workflow is introduced. CI, Quarto/browser and secret-scanning checks are pending on the current head.
+- Day 06 remains `in-progress` in the editorial manifest and `planned` in the page front matter. The story is not added to the public render list; the public Practice page does not link back to an unpublished story.
+
+### Current execution order
+
+1. Check all required validations for PR #1826. Do not merge on source checks alone.
+2. Continue Day 06's scientific review and the checks in #1671: exact scope of Fourier features vs the original Transformer sinusoidal encoding, frequency/phase example, claims and sources, then rendered FR/EN, accessibility and novice evidence before publication.
+3. Preserve the first-five gate in #1664 and page-level issues #1653, #1666–#1669. In particular, manual responsive/accessibility review and actual novice observations remain outstanding; do not generalize one reader's evidence.
+4. Continue the 24-day canonical crosswalk in #1513 only after consuming page-owner decisions. Keep generation, observed-target scoring/evaluation and training distinct; Q/K/V remains inside Transformer blocks.
+
+The Practice destination change in #1826 closes only a content-placement/navigation subtask. It does not accept Day 06, close #1671, change the public calendar count, or make the collection release-ready.
+
+---
+
 ## Current operational snapshot — 2026-11-28
 
 The calendar remains **implemented but not collection-validated or learner-validated**. Published pages and green CI are not acceptance evidence.
