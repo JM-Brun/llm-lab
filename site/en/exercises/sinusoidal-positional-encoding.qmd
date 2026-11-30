@@ -18,11 +18,11 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["en/sinusoidal-positional-encoding","en/advent-calendar-story-day-06"]
+related: ["en/sinusoidal-positional-encoding"]
 tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional-encoding-exercises", "level:applied", "language:en", "status:published"]
 -->
 
-[← Back to the lesson: Sinusoidal positional encoding](../sinusoidal-positional-encoding.qmd) · [Back to the story: A sine wave and word order](../advent-calendar-story-day-06.qmd)
+[← Back to the lesson: Sinusoidal positional encoding](../sinusoidal-positional-encoding.qmd) 
 
 ## 8. Check your understanding
 
