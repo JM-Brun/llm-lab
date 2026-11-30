@@ -2,7 +2,7 @@
 
 ## Documentation ownership — Content / Meta model separation — 2026-11-30
 
-The calendar now has an explicit two-level modeling contract:
+PR #1859 proposes an explicit two-level modeling contract:
 
 - Collection-level model: `docs/advent-calendar-model.md` — shared editorial content and metadata, plus the 24-door/page/issue index and concept crosswalk status.
 - Page-level model: one dedicated `docs/advent-calendar-pilots/day-NN-model.md` per story, with separate Content and Meta sections and a link to its day-specific issue.
@@ -12,7 +12,7 @@ The calendar now has an explicit two-level modeling contract:
 
 Day 01 is the pilot: `docs/advent-calendar-pilots/day-01-model.md`. Its page metadata comments link to both the individual model and the collection model. The conceptual section for Day 01 has been removed from the old three-day synthesis document while its source reconstructions and page–source comparisons are preserved.
 
-The collection index currently has explicit resource-to-concept links for only a subset of doors. A missing explicit link is **not** evidence that a concept is absent. Complete the crosswalk by reviewing each individual story and the canonical registry; do not infer IDs from titles or create duplicate concepts. Day 02–03 models need extraction from the consolidated file; Days 04–24 need an existence audit before any new model is created.
+The proposed collection index has explicit resource-to-concept links for only a subset of doors. A missing explicit link is **not** evidence that a concept is absent. Complete the crosswalk by reviewing each individual story and the canonical registry; do not infer IDs from titles or create duplicate concepts. Day 02–03 models need extraction from the consolidated file; Days 04–24 need an existence audit before any new model is created.
 
 The ownership/documentation work does not change any story's scientific, visual, accessibility or learner-validation status.
 
