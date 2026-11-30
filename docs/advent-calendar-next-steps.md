@@ -10,9 +10,9 @@ PR #1859 proposes an explicit two-level modeling contract:
 - Canonical concept registry: `data/concepts.yml` remains the source of truth for concept IDs, definitions and typed relations.
 - Existing consolidated source dossiers remain source-synthesis records; they are not substitutes for individual page models.
 
-Day 01 is the pilot: `docs/advent-calendar-pilots/day-01-model.md`. Its page metadata comments link to both the individual model and the collection model. The conceptual section for Day 01 has been removed from the old three-day synthesis document while its source reconstructions and page–source comparisons are preserved.
+Day 01 is the pilot: `docs/advent-calendar-pilots/day-01-model.md`. Its page metadata comments link to both the individual model and the collection model. The conceptual sections for Days 01–03 have been extracted from the old three-day synthesis document while its source reconstructions and page–source comparisons are preserved.
 
-The proposed collection index has explicit resource-to-concept links for only a subset of doors. A missing explicit link is **not** evidence that a concept is absent. Complete the crosswalk by reviewing each individual story and the canonical registry; do not infer IDs from titles or create duplicate concepts. Day 02–03 models need extraction from the consolidated file; Days 04–24 need an existence audit before any new model is created.
+The proposed collection index has explicit resource-to-concept links for only a subset of doors. A missing explicit link is **not** evidence that a concept is absent. Complete the crosswalk by reviewing each individual story and the canonical registry; do not infer IDs from titles or create duplicate concepts. Days 01–03 now have individual models; Days 04–24 need an existence audit before any new model is created.
 
 The ownership/documentation work does not change any story's scientific, visual, accessibility or learner-validation status.
 
