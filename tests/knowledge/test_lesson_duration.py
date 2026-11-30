@@ -126,6 +126,26 @@ def test_core_route_lessons_stay_within_the_editorial_duration_budget(
         )
 
 
+@pytest.mark.parametrize("heading", ["## Approfondissements", "## Further exploration"])
+def test_estimator_excludes_localized_deepening_sections(heading: str) -> None:
+    sample = f"""## Main idea
+
+Required words stay here.
+
+{heading}
+
+Optional deepening words are excluded.
+
+```python
+x = 1
+y = 2
+```
+"""
+    estimate = estimate_lesson_duration(sample)
+    assert estimate.prose_words == 6  # Includes the required H2 heading.
+    assert estimate.code_lines == 0
+
+
 def test_estimator_counts_expanded_callouts() -> None:
     sample = """## Main idea
 
