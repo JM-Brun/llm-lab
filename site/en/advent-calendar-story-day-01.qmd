@@ -62,7 +62,7 @@ We use the following conventions:
 
 Under these conventions, the text contains **196 lexical occurrences and 127 distinct orthographic types**. These figures can be reproduced from the text above and the rules just stated. The French page uses a different passage, so its counts are not directly comparable and should not be used to compare the two languages.
 
-### Four counting units: types and occurrences in text and tokenization
+### Four counting units: types and occurrences before and after tokenization
 
 We need to distinguish two operations: **counting forms in the text** and **segmenting that text with a tokenizer**.
 
