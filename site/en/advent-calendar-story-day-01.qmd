@@ -199,7 +199,7 @@ At rank 1,000, the relative frequencies are approximately $0.0079$, $0.001$ and 
 
 ### Comparing real corpora
 
-We can also compare measured distributions. **Figure 1 in Koplenig (2018)** presents two examples: British English from the British National Corpus and German from the DeReKo corpus. The authors use a one-million-token sample for each; the points represent observations and the curves show Zipf and Zipf–Mandelbrot fits. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+We can also compare measured distributions. **Figure 1 in Koplenig (2018)** presents two examples: British English from the British National Corpus and German from the DeReKo corpus. The authors use a one-million-word sample (one million lexical occurrences) for each; the points represent observations and the curves show Zipf and Zipf–Mandelbrot fits. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
 
 This figure is useful for comparing real data and two models. By itself, it does not show that the observed differences are caused by language: corpus domains and counting conventions must also be considered.
 
