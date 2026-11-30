@@ -429,3 +429,82 @@ Les approfondissements restent facultatifs et ne deviennent pas des prérequis.
 - Ne pas confondre fréquence d'un mot, fréquence d'un token après segmentation et probabilité du prochain token.
 - Ne pas transformer les conséquences en catalogue d'applications.
 - Ne pas ajouter Heaps, hapax ou mesures de diversité à la porte principale ; leur éventuelle intégration au deep dive reste une décision distincte, conditionnée par un apport sourcé et non redondant.
+
+
+### Audit structurel des pages publiées avant refonte — 30 novembre 2026
+
+Les quatre pages FR/EN ont été relues intégralement sur la branche publiée (main). Cette cartographie décrit le contenu réellement présent ; elle complète l'inventaire conceptuel précédent et sert de contrat pour les déplacements. Elle ne constitue pas encore une modification des pages publiées.
+
+#### Diagnostic éditorial du contenu actuel
+
+Le défaut ne se limite pas au titre. L'ouverture annonce une question dont la réponse est déjà donnée par la composition du récit ; la première partie passe ensuite beaucoup de temps à confirmer cette évidence. La loi de Zipf arrive après cette démonstration, alors que la vraie question scientifique — la forme quantitative de la distribution et l'adéquation du modèle — devrait structurer le récit dès le début.
+
+Autre problème : le texte présente actuellement une courbe théorique synthétique, pas une estimation de Zipf sur son propre petit corpus. Il ne faut donc pas laisser croire que le récit a testé empiriquement la loi. Le petit texte sert à apprendre à définir les unités et construire un classement ; ses 217 occurrences (FR) et 196 occurrences (EN) sont beaucoup trop peu nombreuses pour une estimation fiable. L'article doit rendre cette séparation explicite : **exemple de comptage ≠ jeu de données permettant de valider Zipf**.
+
+Enfin, plusieurs développements sont présents à la fois dans la leçon et dans le deep dive : variante de Zipf-Mandelbrot, résultats multilingues, applications, usages des statistiques de recherche et analyse des distributions de textes générés. Le deep dive possède déjà les sections capables de les accueillir ; la leçon doit conserver les intuitions nécessaires et renvoyer vers elles, pas les reproduire.
+
+#### Cartographie de conservation par section — français et anglais
+
+| Contenu actuel (FR / EN) | Décision pour la leçon principale | Destination ou traitement |
+|---|---|---|
+| Titre « Pourquoi le mot “je” revient-il si souvent ? » / “Why does the word ‘I’ appear so often?” | Remplacer | Titre descriptif centré sur l'objet : « Des fréquences lexicales à la loi de Zipf » / “From lexical frequencies to Zipf’s law” (titre anglais à valider éditorialement) |
+| Accroche qui demande pourquoi les formes reviennent inégalement | Supprimer et reconstruire | Commencer par le problème de représentation : une fois les formes classées, quelle forme quantitative décrit la décroissance au-delà du simple fait que la courbe est décroissante ? |
+| Texte narratif FR / récit anglais | Conserver | Matériau de comptage ; expliquer que le choix du récit influe sur son classement et ne constitue pas une preuve de généralité |
+| Définition du corpus | Conserver, resserrer | Définition opérationnelle, critères de sélection |
+| Conventions de normalisation | Conserver | Contrat de reproductibilité ; les différences de détail entre les règles FR/EN doivent être explicites et ne pas être artificiellement harmonisées |
+| Comptes FR 217/125 et EN 196/127 | Conserver | Données locales vérifiées ; ne pas chercher à rendre les résultats identiques |
+| Type lexical / occurrence / token de tokenizer | Conserver | Distinction indispensable entre unité linguistique comptée et unité de modèle |
+| Tableaux de fréquences et ex æquo | Conserver en version compacte | Exemple de construction du classement ; éviter d'en faire la découverte ou le résultat central |
+| Commentaire « je/I » en tête car récit à la première personne | Conserver en une phrase | Démontrer la dépendance au corpus et au genre ; ne pas prolonger par une explication évidente |
+| « Beaucoup de formes n'apparaissent qu'une fois » | Conserver uniquement comme observation du tableau | Ne pas en faire le titre, la question directrice ou une énigme causale |
+| Avertissement : échantillon trop petit pour estimer un exposant | Conserver et rendre plus visible | Séparer explicitement l'exemple didactique de l'étude empirique de Zipf |
+| Présentation \(f(r)\propto r^{-\alpha}\), définitions et exemple numérique | Conserver | Cœur de la leçon ; préciser que le modèle porte sur la forme quantitative de la distribution |
+| Interprétation de \(\alpha\) et de \(C\) | Conserver en version compacte | Donner l'intuition de la pente et de l'échelle ; éviter la répétition de trois explications proches |
+| Passage log–log et dérivation | Conserver | Cœur mathématique accessible ; garder l'image synthétique en la légendant explicitement comme telle |
+| Section Zipf-Mandelbrot détaillée | Déplacer | Deep dive : section zipf-mandelbrot / zipf-mandelbrot-law ; dans la leçon, une phrase de renvoi suffit au plus |
+| Tableau des paramètres multilingues Lavi-Rotbain & Arnon et commentaires détaillés | Déplacer | Deep dive : section observations-multilingues / cross-linguistic-observations ; ne pas dupliquer les chiffres |
+| Puces corpus / recherche d'information / LLM | Réduire | Garder une synthèse très courte des implications, puis renvoyer au deep dive pour les cas détaillés |
+| Détails TF-IDF, BM25, indexation | Déplacer / garder une seule nuance | Deep dive : « À quoi sert-elle concrètement ? » / “What is it actually used for?” ; préserver la distinction entre Zipf et méthodes qui exploitent les fréquences |
+| Détails BPE et segmentation | Déplacer / relier | Deep dive pour le lien indirect ; page canonique Tokenization strategies pour les mécanismes de segmentation |
+| Fréquence marginale versus probabilité conditionnelle \(p_\theta(x_t\mid x_{<t})\) | Conserver, mais raccourcir légèrement | Lien LLM à forte valeur pédagogique ; garder l'exemple de continuation contextuelle, renvoyer au deep dive pour les développements |
+| Liste des cinq limites statistiques | Conserver en version synthétique | Donner les limites nécessaires à une lecture prudente ; éviter la répétition avec la critique détaillée |
+| Exemple Piantadosi (2014), sous-corpus indépendants, hexbin et résidus | Déplacer avec renvoi | Deep dive, dans une section dédiée à l'évaluation empirique/aux limites ; vérifier l'emplacement et l'ancre avant déplacement |
+| Retour sur le corpus | Réécrire | Revenir sur ce que l'exemple permet de dire et surtout sur ce qu'il ne permet pas de tester |
+| Exercices et corrigés | Garder le lien uniquement | Page Practice existante ; ne pas importer de questions dans la leçon |
+| Conclusion « quelques formes dominent / longue traîne » | Réécrire | Résumer l'objet réel : une distribution empirique, une forme mathématique candidate, une qualité d'approximation et des limites |
+| Bibliographie essentielle | Conserver une sélection minimale | Sources fondatrices et source de critique directement mobilisées dans la leçon ; les références historiques et comparatives détaillées restent dans le deep dive |
+
+#### Éléments spécifiques à ne pas perdre lors de la synchronisation FR/EN
+
+- Le corpus français et le corpus anglais sont deux textes différents, pas une traduction phrase à phrase. Leurs comptes, classements, règles de segmentation et formes d'exemple restent propres à chaque version.
+- FR : 217 occurrences, 125 types ; 86 hapax. EN : 196 occurrences, 127 types ; 98 hapax.
+- Les exemples « je » et “I” sont des illustrations du point de vue narratif. Ils ne constituent pas une comparaison entre langues.
+- Les règles de comptage doivent être vérifiées sur les textes intégraux après toute modification, car une retouche du récit peut invalider les comptes.
+- Les identifiants de figures (fig-advent-zipf-rank-frequency), les fichiers SVG distincts FR/EN, leurs textes alternatifs et leurs références croisées doivent être conservés ou mis à jour de façon cohérente.
+- Les ancres du deep dive utilisées dans les liens diffèrent entre FR et EN (#zipf-mandelbrot / #zipf-mandelbrot-law, #observations-multilingues / #cross-linguistic-observations). Toute modification doit préserver les cibles propres à chaque langue.
+- Les liens de navigation vers Practice, Text data, Tokenization, le calendrier et le sélecteur de langue doivent rester fonctionnels.
+- Les métadonnées YAML et PAGE-MAP sont des contrats de navigation et d'indexation ; mettre à jour title, summary, scope et purpose si leur sémantique change, sans exposer les métadonnées internes dans le rendu.
+
+#### Décision sur la preuve empirique
+
+Le matériel actuel permet de construire un exemple de distribution et de présenter Zipf comme modèle, mais il ne contient pas une estimation réelle de Zipf effectuée sur le petit corpus de la porte. La courbe de la leçon est synthétique. Le tableau Lavi-Rotbain & Arnon et la figure de Piantadosi sont des résultats externes, déjà développés dans le deep dive.
+
+La refonte ne doit donc pas inventer un ajustement sur les données du récit. Deux options sont recevables :
+
+1. garder la leçon comme une initiation à la construction et à la lecture du modèle, en indiquant clairement que l'évaluation empirique est approfondie dans le deep dive ;
+2. si l'on veut que la porte confronte elle-même Zipf à un corpus réel, ajouter une analyse sourcée, reproductible et suffisamment robuste, par exemple à partir du laboratoire ELTeC #1605. Cette option ne doit être retenue que si elle apporte un résultat compréhensible sans transformer la porte en protocole de recherche.
+
+**Décision provisoire recommandée : option 1.** Elle évite d'inventer une validation, conserve la durée de lecture et respecte la séparation entre le récit, le deep dive et le laboratoire. Une phrase de transition doit néanmoins signaler clairement où commence l'évaluation empirique plus avancée.
+
+#### Ordre d'exécution actualisé
+
+1. Valider le titre et la promesse sans question rhétorique évidente.
+2. Réécrire d'abord l'ouverture et le fil directeur : objet mesuré → rang → forme quantitative → modèle de Zipf → limites → implications.
+3. Réduire la section de comptage au rôle d'exemple méthodologique ; préserver le corpus et les nombres, puis vérifier les comptes.
+4. Garder la loi simple, l'intuition de \(\alpha\), la dérivation log–log et la figure synthétique.
+5. Déplacer les développements déjà couverts par le deep dive (Zipf-Mandelbrot, tableau multilingue, usages détaillés, figure Piantadosi) sans perte ni duplication ; créer une section empirique dans le deep dive uniquement si l'emplacement actuel ne suffit pas.
+6. Raccourcir le lien aux LLM sans supprimer la distinction marginal/conditionnel.
+7. Réécrire retour, conclusion, titres de sections et bibliographie.
+8. Appliquer le même contrat éditorial à l'anglais, sans traduire mécaniquement le texte français.
+9. Recalculer les comptes sur les deux textes modifiés, vérifier toutes les ancres, figures, liens et métadonnées.
+10. Build, contrôle visuel desktop/mobile, validation des liens et relecture novice chronométrée.
