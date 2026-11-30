@@ -5760,6 +5760,7 @@ sources:
       audiences: [beginner, learner]
     scan_status: partially-scanned
     integration_status: rejected
+    collections: []
     scan_history:
       - accessed_at: "2026-11-17"
         status: partially-scanned
