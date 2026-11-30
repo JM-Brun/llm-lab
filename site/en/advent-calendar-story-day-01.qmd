@@ -32,7 +32,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *LLM Lab Advent Calendar 2026 · Door 1 · about 15 minutes*
 
-A frequency distribution can be represented in several ways. Ranking forms by frequency necessarily produces a non-increasing sequence; that observation, partly built into the definition of rank, does not characterize the phenomenon. The interesting question concerns the quantitative shape of the decay: does a simple mathematical relation, such as Zipf’s law, describe the data, and within what limits? We will build a distribution from a short text and examine what the model can actually tell us.
+In a text, some words appear again and again, while many others occur only once or twice. To see this, we will count the words in a short passage and rank them from most frequent to least frequent. Then we will ask whether the way their frequencies decrease can be described by a simple mathematical relation: Zipf’s law. Most importantly, we will examine what this relation can—and cannot—tell us.
 
 > **Prerequisites** — no prior knowledge of quantitative linguistics is needed. Corpus, type and occurrence are introduced here; logarithms are recalled when they become useful.
 
@@ -79,6 +79,8 @@ The notion of type also depends on the convention. Here, “talk” and “talki
 
 ### Count and rank
 
+We assign **rank 1** to the most frequent form, rank 2 to the next, and so on. When several forms have the same frequency, they share a range of ranks.
+
 | Form(s) | Occurrences per form | Rank(s) |
 |---|---:|---:|
 | I | 13 | 1 |
@@ -95,11 +97,11 @@ The notion of type also depends on the convention. Here, “talk” and “talki
 
 Several forms have the same frequency. They occupy an interval of ranks: “my” and “what” share ranks 6–7, with no substantive reason to privilege one over the other. The table therefore gives rank intervals for ties.
 
-The table describes this text, not English in general. Its 196 occurrences are far too few to estimate a power-law exponent reliably. The distribution depends on genre, topic, period, corpus size, the units selected and normalization. **This example teaches how to construct a ranking; it is not a test of Zipf’s law.**
+The table describes this text, not English in general. The 98 forms that appear only once are called **hapax legomena**. They make up part of the *long tail*: many forms are rare, even though a few occur very often. With only 196 occurrences, our passage is far too short to estimate a power-law exponent reliably. The distribution also depends on genre, topic, period, corpus size, the units selected and normalization. **This example teaches how to construct a ranking; it is not a test of Zipf’s law.**
 
 ## 2. Zipf’s law: a rank-frequency approximation
 
-Sorting by frequency already guarantees that the sequence of frequencies is non-increasing. What the ranking does not guarantee is its precise shape: does frequency decay according to a power law, and with what slope? Zipf’s law proposes an approximation to this relation:
+The ranking tells us which forms are most frequent. But it does not yet tell us how their frequencies decrease as rank increases. Does this decrease follow a regular mathematical pattern? Zipf’s law proposes a simple approximation:
 
 $$
 f(r) \propto \frac{1}{r^\alpha}
