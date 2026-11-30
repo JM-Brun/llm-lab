@@ -67,6 +67,6 @@ On dispose d’abord d’une lecture linéaire alimentée uniquement par les car
 
 Non. La banque initiale donne accès à la fréquence d’un cycle sur l’intervalle, mais pas directement à celle de huit cycles. Il faut ajouter au minimum la caractéristique $\sin(16\pi x)$. Une banque symétrique peut ajouter la paire $\sin(16\pi x),\cos(16\pi x)$.
 
-Une lecture linéaire peut alors reconstruire le signal en combinant la première composante avec un poids de 1 et la seconde avec un poids de 0,2. Cela démontre une propriété de cette représentation et de cette lecture linéaire ; cela ne signifie pas qu’un MLP sans ces caractéristiques serait incapable d’apprendre $g$.
+Une lecture linéaire peut alors reconstruire le signal en combinant la première composante avec un poids de 1 et la seconde avec un poids de $\frac{1}{5}$. Cela démontre une propriété de cette représentation et de cette lecture linéaire ; cela ne signifie pas qu’un MLP sans ces caractéristiques serait incapable d’apprendre $g$.
 
 </details>
