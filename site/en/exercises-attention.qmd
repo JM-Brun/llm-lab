@@ -477,13 +477,14 @@ Consider an attention mechanism with $H_q=8$ query heads, $H_{kv}=2$ key/value h
 
 1. Is this MQA or GQA? Justify your answer from the number of K/V heads.
 2. For one position in one layer, how many K and V scalars must be retained in the KV cache, ignoring batch size and numeric dtype? Compare this with standard attention using 8 K/V heads.
-3. Now impose $W_K=W_V$, so the key and value projections share the same parameters. Is this, by itself, MQA or GQA? Must the number of K/V heads and the cache size decrease?
+3. Now consider bias-free projections applied to the same hidden state, and impose $W_K=W_V$. The K and V outputs are therefore identical. Is this, by itself, MQA or GQA? Does the number of K/V heads decrease? What storage reuse becomes possible in an implementation?
 4. Explain in one sentence the difference between sharing K/V heads and tying the parameters of the K and V projections.
 
 <details>
 <summary>Show hints</summary>
 
 - The cache stores K and V activations, not the projection matrices.
+- Here, the absence of bias and equality of the matrices make the two activations identical; distinguish possible storage reuse from the number of heads.
 - For each position, count $H_{kv}$ K vectors and $H_{kv}$ V vectors, each of width $d_h$.
 - Distinguish the number of K/V heads from the number of distinct parameter matrices.
 
@@ -494,7 +495,7 @@ Consider an attention mechanism with $H_q=8$ query heads, $H_{kv}=2$ key/value h
 
 1. This is **GQA**: several query heads (8) share an intermediate number of K/V heads (2). If all query heads shared one K/V head, it would be MQA.
 2. The cache must retain $2H_{kv}d_h=2\times2\times64=256$ scalars per position and layer. With 8 K/V heads, it would retain $2\times8\times64=1024$. In this example, the K/V cache is therefore four times smaller, for the same sequence length, batch size, and precision.
-3. No. Setting $W_K=W_V$ is **projection-parameter tying**, not a reduction in the number of K/V heads: $H_{kv}$ remains 8. It therefore does not, by itself, guarantee a cache reduction comparable to GQA/MQA. If the computations do make K and V identical, an implementation might be able to reuse their storage; that depends on the computation and implementation details, not on the head count alone.
+3. No. This is **projection-parameter tying**, not head sharing: $H_{kv}$ remains 8. In the bias-free setup here, the inputs and matrices are identical, so K and V are the same tensor. An implementation can therefore store one copy and reference it for both roles, potentially halving K/V-pair storage in this idealized case. This optimization still depends on the implementation; MQA/GQA work differently by reducing the number of K/V streams and hence the number of K/V heads.
 4. Head sharing reduces the number of K/V streams computed and stored for multiple query heads; parameter tying links projection weights without, by itself, implying fewer K/V streams.
 
 **Common error:** confusing model parameters with cached activations. Reducing the number of parameter matrices and reducing the number of stored K/V vectors are different operations.
