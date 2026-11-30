@@ -60,7 +60,7 @@ Nous appliquons les conventions suivantes :
 - aucune lemmatisation : les formes fléchies restent distinctes ;
 - les traits d’union sont traités comme des séparateurs.
 
-Avec ces conventions, le texte contient **217 occurrences lexicales et 125 types orthographiques distincts**. Ces nombres sont reproductibles à partir du texte ci-dessus et des règles indiquées.
+Avec ces conventions, le texte contient **217 occurrences lexicales et 125 types orthographiques distincts**. Ces nombres sont reproductibles à partir du texte ci-dessus et des règles indiquées. La version anglaise utilise un autre extrait : ses comptages ne sont donc pas directement comparables à ceux-ci et ne servent pas à comparer les deux langues.
 
 ### Type lexical, occurrence lexicale et token de tokenizer : trois niveaux de comptage
 
