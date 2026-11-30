@@ -299,6 +299,8 @@ La loi de Zipf est un modèle descriptif de la relation entre le rang d'une form
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — généralisation de la relation rang-fréquence.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — revue critique des régularités et des méthodes d'estimation.
 - Lavi-Rotbain, O. et Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — étude multilingue mobilisée dans la comparaison.
+- Font-Clos, F., Boleda, G. et Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033) — stabilité de la forme des distributions avec la longueur du texte et croissance du vocabulaire.
+- Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparaison de six corpus linguistiques et associations avec la richesse lexicale.
 
 La bibliographie historique et les études complémentaires sont regroupées dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sources).
 [Retour au calendrier de l’Avent](scientific-calendar.qmd).
