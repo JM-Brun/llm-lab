@@ -160,7 +160,7 @@ The Zipf-Mandelbrot law adds an offset to the first ranks and can improve the fi
 
 ## 3. From a mathematical model to observed data
 
-The curve shown above is **synthetic**: it illustrates the shape of a distribution that follows exactly (f(r)=C r^{-\alpha}). It is not fitted to the 196 occurrences in our text. An approximately straight line on log-log axes may suggest a power law, but it does not prove one.
+The curve shown above is **synthetic**: it illustrates the shape of a distribution that follows exactly $f(r)=C r^{-\alpha}$. It is not fitted to the 196 occurrences in our text. An approximately straight line on log-log axes may suggest a power law, but it does not prove one.
 
 Evaluating the model requires comparing its predictions with observed frequencies, examining deviations and accounting for the estimation method. Studies of much larger corpora provide examples of distributions close to Zipf-Mandelbrot under specific conditions. Their multilingual findings and scope are discussed in [the empirical deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
 
