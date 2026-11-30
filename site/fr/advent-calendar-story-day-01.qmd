@@ -77,18 +77,18 @@ Le mot *token* est donc ambigu : il peut désigner une unité du vocabulaire ou 
 
 #### Reprenons les formes de notre extrait
 
-| Forme du texte | Types lexicaux | Occurrences lexicales | Conséquence possible après tokenisation |
-|---|---:|---:|---|
-| « je » | 1 | 13 | Si chaque apparition est encodée par un seul token identique : 13 occurrences de ce token |
-| « aujourd'hui » | 1 | 3 | Si un tokenizer fictif la découpe en `[aujourd]` + `[']` + `[hui]` à chaque fois : 9 occurrences de tokens |
+| Forme du texte | Types lexicaux | Occurrences lexicales | Types de tokens (hypothèse) | Occurrences de tokens |
+|---|---:|---:|---:|---:|
+| « je » | 1 | 13 | 1 ID | 13 positions |
+| « aujourd'hui » | 1 | 3 | 3 IDs (`[aujourd]`, `[']`, `[hui]`) | 9 positions (3 par apparition) |
 
 Le second découpage est **un exemple construit pour illustrer le mécanisme**, pas le résultat annoncé d'un tokenizer particulier. Le découpage réel dépend du vocabulaire et des règles du tokenizer choisi.
 
 Ces exemples montrent les deux situations :
 
-- **Les comptages peuvent coïncider numériquement.** Si « je » est représenté par un seul token à chacune de ses 13 apparitions, on compte 13 occurrences lexicales et 13 occurrences de tokens. Le type lexical « je » et le type de token correspondant coïncident alors dans cet exemple.
-- **Ils peuvent diverger.** Une seule occurrence de « aujourd'hui » peut produire plusieurs occurrences de tokens. Le nombre d'occurrences de tokens devient alors supérieur au nombre d'occurrences lexicales.
-- **Les unités peuvent se recouper sans se confondre.** Un même fragment de token peut être réutilisé dans plusieurs formes lexicales — par exemple un fragment commun à « chante », « chanter » et « chanteur », si le tokenizer l'a appris. Les frontières des mots ne déterminent donc pas celles des tokens.
+- **Correspondance un-à-un possible.** Si « je » est toujours encodé par le même ID, un type lexical correspond ici à un type de token ; ses 13 occurrences donnent 13 occurrences de tokens. Les deux comptages d'occurrences coïncident numériquement.
+- **Un type lexical peut produire plusieurs types et occurrences de tokens.** Dans l'exemple fictif, « aujourd'hui » reste un seul type lexical, mais sa segmentation utilise trois IDs ; ses trois apparitions produisent donc neuf occurrences de tokens.
+- **Un type de token peut être partagé par plusieurs types lexicaux.** Un même fragment peut apparaître dans « chante », « chanter » et « chanteur », si le tokenizer l'a appris. La correspondance entre types lexicaux et types de tokens n'est donc pas nécessairement bijective. Les frontières des mots ne déterminent pas celles des tokens.
 
 La normalisation ajoute une autre distinction : ici, le passage en minuscules fusionne les variantes dues à la casse, tandis que « chante » et « chanter » restent deux types, car nous ne lemmatisons pas. Certains tokenizers intègrent aussi des espaces ou de la ponctuation dans leurs segments ; une même suite de lettres peut donc ne pas correspondre au même ID selon sa position dans le texte.
 
