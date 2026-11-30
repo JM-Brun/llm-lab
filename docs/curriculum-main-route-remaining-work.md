@@ -326,9 +326,9 @@ The `language-representation` page is a published concept bridge in the `text-in
 The existing `exercises/text-data.qmd` companion already tests the bridge's essential distinctions and is shared with the following `text-data` lesson. A separate exercise page would duplicate existing questions. The bilingual bridge now links to this shared Practice destination; the hub links back to both lessons. The English bridge also labels the Otis exchange as a contrastive example and retains the Romans prompt as the English running example.
 
 - Superseded [PR #1820](https://github.com/JM-Brun/llm-lab/pull/1820) and [PR #1824](https://github.com/JM-Brun/llm-lab/pull/1824) were based on an older main and must not be merged.
-- The replacement work is on branch `practice/language-representation-bridge-main-2026-11-30`; its new PR number and final-head checks must be recorded once opened.
+- The replacement work is on branch `practice/language-representation-bridge-main-2026-11-30`; the replacement is [PR #1827](https://github.com/JM-Brun/llm-lab/pull/1827), opened on 2026-11-30 from current main commit `7fc69190e8a9c67a6c29a6468f9c499366ac6977`.
 - The first #1824 Quarto/browser run passed and its artifact captured both language versions of the bridge and shared Practice pages. Its test suite nevertheless failed two map-artifact freshness assertions (843 passed, 2 failed, 1 skipped) because generated projections were stale relative to the branch's canonical page inventory. Do not count this as final validation.
-- The replacement branch was recreated from current main and the generated inline map data plus JSON fallback were synchronized from the current-main generated payload. The replacement PR must pass the full test suite and all required CI/Quarto/Secret Scanning checks before merge.
+- The replacement branch was recreated from current main and the generated inline map data plus JSON fallback were synchronized from the current-main generated payload. PR #1827 has its CI run in progress; the full test suite and Python quality/domain checks have started. Quarto and Secret Scanning must also pass on its final head before merge.
 
 ### Remaining work and ownership
 
