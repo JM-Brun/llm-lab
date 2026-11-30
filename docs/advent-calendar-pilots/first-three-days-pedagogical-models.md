@@ -1,29 +1,21 @@
-# Modèles pédagogiques et dossiers de sources — portes 01 à 03
+# Dossiers de sources et comparaisons page–sources — portes 01 à 03
 
 **Édition :** calendrier scientifique 2026  
 **État :** modèle de travail pour les trois premières portes  
 **Règle :** ce document conserve la synthèse historique des modèles de sources et des comparaisons page–sources des trois premières portes. Il ne constitue ni une nouvelle ontologie parallèle ni un nouveau parcours obligatoire. La modélisation de collection est désormais dans [advent-calendar-model.md](../advent-calendar-model.md). Le modèle individuel de la porte 01 est dans [day-01-model.md](day-01-model.md) ; les modèles individuels des portes 02 et 03 sont désormais dans day-02-model.md et day-03-model.md ; ce dossier conserve leurs reconstructions de sources et comparaisons page–sources.
 
-## Contrat commun
+## Rôle de ce dossier
 
-**Durée cible : environ 15 minutes par histoire.** Une durée de 10 à 20 minutes est acceptable si elle est justifiée par la complexité du sujet, le nombre d'étapes du raisonnement ou le temps nécessaire pour lire les figures, tableaux, équations et exemples. Une histoire de plus de 20 minutes doit normalement être redistribuée. Une histoire de moins de 10 minutes déclenche un diagnostic structurel : vérifier si le sujet est trop étroit ou insuffisamment intéressant pour une porte autonome, ou si le récit omet des étapes de raisonnement, des exemples travaillés, des visuels explicatifs ou une conclusion utile. Restructurer et approfondir lorsque le sujet le mérite ; rapprocher des notions connexes si cela construit une enquête cohérente. Si le sujet ne peut pas soutenir une histoire substantielle, le remplacer ou l'intégrer à une autre porte plutôt que de le rallonger artificiellement. Toute exception sous les 10 minutes doit être explicitement justifiée.
+Le contrat éditorial partagé, la structure Content / Meta et l’index des 24 portes sont désormais définis dans [advent-calendar-model.md](../advent-calendar-model.md).
 
-Le temps de lecture ne se déduit pas du seul nombre de mots : il faut tenir compte des visuels, du code et des calculs à suivre. Lorsque cela est possible, compléter l'estimation éditoriale par une relecture novice chronométrée.
+Ce dossier conserve les reconstructions des ressources ingérées, les comparaisons entre leurs apports et les pages, ainsi que les traces historiques utiles pour les portes 01 à 03. Il ne constitue plus le propriétaire des modèles conceptuels individuels.
 
-**Redistribution plutôt que suppression :** garder dans l'histoire la question, le raisonnement indispensable, un exemple travaillé cohérent et la conclusion. Déplacer les dérivations facultatives, revues de littérature, détails historiques et mécanismes techniques vers des pages canoniques existantes ou des approfondissements ciblés. Les questions, exercices et expériences guidées restent dans les pages de pratique dédiées.
+Pour chaque porte, le modèle de page est dans son fichier dédié :
+- [Porte 01](day-01-model.md)
+- [Porte 02](day-02-model.md)
+- [Porte 03](day-03-model.md)
 
-Chaque porte possède quatre objets distincts :
-
-1. **Modèle de la page** : question, intention, unités de connaissance, progression argumentative, résultat attendu et frontières.
-2. **Modèles des sources** : reconstruction de l'argument de chaque ressource, avec son niveau de complétude et ses limites d'inspection.
-3. **Comparaison page–sources** : apports repris, apports complémentaires, divergences, éléments volontairement écartés et lacunes.
-4. **Suivi** : une issue ouverte portant les défauts observés, les tâches ordonnées et la route de validation.
-
-Le modèle de la page est une représentation éditoriale dérivée de son contenu ; il ne doit pas être présenté comme un modèle formel écrit par l'auteur de la ressource. Les modèles sources restent ceux des extractions canoniques `data/extractions/<source-id>.yml`. Les résumés ci-dessous sont des vues de synthèse, pas des copies des extractions.
-
-Les exercices, questions de compréhension, calculs à réaliser et expériences guidées restent dans **S'exercer et expérimenter**. Une page du calendrier peut contenir un exemple démonstratif travaillé et une seule invitation discrète vers la page de pratique ; elle ne doit pas héberger une banque d'exercices.
-
----
+Les modèles sources détaillés restent dans les extractions canoniques `data/extractions/<source-id>.yml`. Les synthèses ci-dessous ne les remplacent pas et ne prétendent pas reproduire le modèle formel de leurs auteurs.
 
 # Porte 01 — Pourquoi le mot « je » revient-il si souvent ?
 
