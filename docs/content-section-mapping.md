@@ -101,7 +101,21 @@ The following published FR/EN page pairs were present in the current page-map re
 | `score-centering.qmd` / `en/score-centering.qmd` | Deepen | Research-level derivation of score-centering as an additive policy-gradient correction under sampler/trainer distribution mismatch. It is distinct from attention scores, group-advantage centering and importance sampling. | Keep optional and linked to gradients and post-training context. A bilingual companion already exists at `exercises/score-centering.qmd` with four transfer checks: new Bernoulli values, the on-policy case, the three meanings of centering, and the implementation boundary between `stat=ratio` and `stat=tv`. It complements rather than repeats the lesson's worked Bernoulli derivation; both directions are linked. |
 | `universal-artificial-intelligence.qmd` / `en/universal-artificial-intelligence.qmd` | Deepen | Mathematical foundations from Kolmogorov complexity to algorithmic probability, Solomonoff induction, AIXI and resource-bounded AIXI(t,l), emphasizing computability limits. | Keep as optional theoretical depth, not a required LLM mechanism. Preserve the distinctions between exact uncomputability and resource-bounded constructions; do not create exercises merely to mirror the page. |
 
-This reconciliation brings the current page-map inventory to 61 published learning pages per language (23 Understand, 8 Build, 30 Deepen). The existence of a companion page, its relationship to a lesson, and the visibility of its link are separate checks owned by [#1512](https://github.com/JM-Brun/llm-lab/issues/1512); this classification table does not certify those checks.
+The current generated PAGE-MAP projections, `site/learning-map-data-fr.json` and `site/learning-map-data-en.json`, each contain **157 page records**. Their destination counts are identical:
+
+| Destination | Published page records per language |
+|---|---:|
+| Understand | 24 |
+| Build | 8 |
+| Deepen | 35 |
+| Practice & experiment | 84 |
+| Orient | 3 |
+| Reference | 3 |
+| **Total** | **157** |
+
+For the three learning destinations Understand, Build and Deepen, this is **67 published page records per language** (24 + 8 + 35), not 61. The projections also include Practice, orientation and reference pages, which must not be folded into that learning-destination denominator. The 84 Practice records are themselves heterogeneous: 52 exercise hubs, 7 exercise collections, 3 experiment guides and 22 concept bridges (21 revision pages plus the entropy synthesis). They are therefore not a count of lesson companion pages and must not be substituted for the companion inventory owned by [#1512](https://github.com/JM-Brun/llm-lab/issues/1512). The 20 required Understand lessons in `data/guided-route.yml` remain a narrower denominator: the 24 Understand page records also include other published Understand pages, such as bridges and optional/supporting pages.
+
+The table above is a generated PAGE-MAP projection, not a count of bilingual lesson identities: French and English records are counted separately, and the shared `reference/references` record appears in both language projections. The editorial classification table in this document has a different grain and is not a substitute for the generated page inventory. Companion-page existence, lesson relationships, content parity and link visibility remain separate checks owned by [#1512](https://github.com/JM-Brun/llm-lab/issues/1512).
 
 ## 3. What belongs in the guided build
 
