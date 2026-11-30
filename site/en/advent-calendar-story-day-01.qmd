@@ -90,7 +90,7 @@ These examples show two situations:
 - **They can differ.** One occurrence of “everything” can produce several token occurrences. The number of token occurrences is then greater than the number of lexical occurrences.
 - **The units can overlap without being identical.** The same token fragment may be reused in several lexical forms—for example, a fragment shared by “talk”, “talking” and “talked”, if the tokenizer has learned it. Word boundaries therefore do not determine token boundaries.
 
-Normalization introduces another distinction: here, lowercasing merges variants that differ only in capitalization, while “talk” and “talking” remain two types because we do not lemmatize.
+Normalization introduces another distinction: here, lowercasing merges variants that differ only in capitalization, while “talk” and “talking” remain two types because we do not lemmatize. Some tokenizers also include spaces or punctuation in their segments, so the same sequence of letters may not map to the same ID in every position.
 
 **Takeaway:** a lexical type is a form under our counting convention; a token type is an entry in the tokenizer vocabulary; an occurrence is a position. To compare their frequencies, always specify the unit and the transformation applied.
 
