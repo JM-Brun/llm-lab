@@ -467,6 +467,40 @@ G. Every model has as many query heads as key/value heads.
 
 </details>
 
+<a id="at-f-kv-sharing-vs-projection-tying"></a>
+
+### Exercise AT-F — Distinguish K/V head sharing from projection-parameter tying {#ex-attention-kv-sharing-vs-projection-tying}
+
+Consider an attention mechanism with $H_q=8$ query heads, $H_{kv}=2$ key/value heads, and a per-head width $d_h=64$.
+
+1. Is this MQA or GQA? Justify your answer from the number of K/V heads.
+2. For one position in one layer, how many K and V scalars must be retained in the KV cache, ignoring batch size and numeric dtype? Compare this with standard attention using 8 K/V heads.
+3. Now impose $W_K=W_V$, so the key and value projections share the same parameters. Is this, by itself, MQA or GQA? Must the number of K/V heads and the cache size decrease?
+4. Explain in one sentence the difference between sharing K/V heads and tying the parameters of the K and V projections.
+
+<details>
+<summary>Show hints</summary>
+
+- The cache stores K and V activations, not the projection matrices.
+- For each position, count $H_{kv}$ K vectors and $H_{kv}$ V vectors, each of width $d_h$.
+- Distinguish the number of K/V heads from the number of distinct parameter matrices.
+
+</details>
+
+<details>
+<summary>Show the worked solution</summary>
+
+1. This is **GQA**: several query heads (8) share an intermediate number of K/V heads (2). If all query heads shared one K/V head, it would be MQA.
+2. The cache must retain $2H_{kv}d_h=2\times2\times64=256$ scalars per position and layer. With 8 K/V heads, it would retain $2\times8\times64=1024$. In this example, the K/V cache is therefore four times smaller, for the same sequence length, batch size, and precision.
+3. No. Setting $W_K=W_V$ is **projection-parameter tying**, not a reduction in the number of K/V heads. If $H_{kv}$ remains 8, the cache still stores activations for 8 K heads and 8 V heads. Parameter tying alone therefore does not establish a cache reduction.
+4. Head sharing reduces the number of K/V streams computed and stored for multiple query heads; parameter tying links projection weights without, by itself, implying fewer K/V streams.
+
+**Common error:** confusing model parameters with cached activations. Reducing the number of parameter matrices and reducing the number of stored K/V vectors are different operations.
+
+**Success criterion:** identify GQA, calculate the cache ratio, and explicitly distinguish head sharing from parameter tying.
+
+</details>
+
 <a id="at-d-score-scaling-variance"></a>
 
 ### Exercise AT-D — Why divide scores by √dₖ? {#ex-attention-score-scaling-variance}
@@ -505,7 +539,7 @@ In a trained Transformer, projected components are not necessarily independent, 
 
 **Success criterion:** derive the variance under the stated assumptions, calculate the scaling effect, and distinguish the theoretical result from its scope in a trained network.
 
-**Further work:** exercises on multi-head causal masking, normalization invariants and MQA/GQA variants will complete this collection.
+**Further work:** exercises on multi-head causal masking and normalization invariants can further extend this collection.
 
 ---
 
