@@ -1,7 +1,7 @@
 ---
-title: "Why does the word “I” appear so often?"
-subtitle: "From lexical frequencies to a statistical regularity"
-description-meta: "Build a small corpus, read a rank–frequency relation, and understand what it does—and does not—allow us to conclude."
+title: "From lexical frequencies to Zipf’s law"
+subtitle: "Measuring a distribution, evaluating a model, and understanding its limits"
+description-meta: "Build a rank-frequency distribution, understand Zipf’s law, and distinguish a descriptive model from empirical evidence."
 keywords: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/advent-calendar-story-day-01"
-summary: "Builds a small corpus, studies lexical frequencies, and explores Zipf’s law, its uses and limitations."
+summary: "Builds a frequency distribution, introduces Zipf’s law, and distinguishes its descriptive role from empirical validation."
 scope: "Introduces the counting units, builds a rank-frequency distribution, interprets Zipf’s law and its limitations, and moves variants, comparative data, history, and extended applications to a companion deep dive."
-purpose: "Build a small corpus, distinguish types from occurrences, read a rank-frequency relation, and avoid overinterpretation."
+purpose: "Build a rank-frequency distribution, understand the shape of Zipf’s model, and interpret its scope cautiously."
 domain: "text-tokenization"
 suggested_route:
   previous: null
@@ -32,13 +32,13 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *LLM Lab Advent Calendar 2026 · Door 1 · about 15 minutes*
 
-This lesson starts with a simple question: why do some forms appear much more often than others? We will build a small corpus, count its forms, and place the result alongside observations from much larger linguistic corpora.
+A frequency distribution can be represented in several ways. Ranking forms by frequency necessarily produces a non-increasing sequence; that observation, partly built into the definition of rank, does not characterize the phenomenon. The interesting question concerns the quantitative shape of the decay: does a simple mathematical relation, such as Zipf’s law, describe the data, and within what limits? We will build a distribution from a short text and examine what the model can actually tell us.
 
 > **Prerequisites** — no prior knowledge of quantitative linguistics is needed. Corpus, type and occurrence are introduced here; logarithms are recalled when they become useful.
 
-## 1. A question, a text, a corpus
+## 1. Building a frequency distribution
 
-**Question: why does the word “I” appear so often in this text?**
+The following text is a miniature corpus: it makes normalization, counting and ranking concrete. It is not a representative sample of English.
 
 Read this short account before looking at the numbers:
 
@@ -46,7 +46,7 @@ Read this short account before looking at the numbers:
 
 A **corpus** is a collection of texts assembled for a study under explicit criteria—for example, language, genre, period, and source.
 
-This first-person account makes the frequency of “I” visible. It is a deliberately revealing example, not a representative sample of English. We will define the units being counted, rank the forms by frequency, and compare this result with patterns observed in much larger corpora.
+This first-person account makes the effect of genre and viewpoint on frequency visible. It provides material for learning how to construct a distribution; it cannot establish a general regularity by itself.
 
 ### Building the corpus: which units should we count?
 
@@ -91,15 +91,15 @@ The notion of type also depends on the convention. Here, “talk” and “talki
 | an, could, days, idea, in, leave, myself, plan, saying, story, tell, then, this, us, we, why | 2 each | 14–29 |
 | 98 forms | 1 | 30–127 |
 
-The word “I” comes first, but this is not mysterious: the account is told in the first person. Frequency therefore also reflects the topic, viewpoint and genre of a text. That is exactly what this example helps us see: rank is not an intrinsic property of a word.
+“I” comes first because the account is told in the first person. The result depends on the text and its viewpoint: rank is not an intrinsic property of a word.
 
 Several forms have the same frequency. They occupy an interval of ranks: “my” and “what” share ranks 6–7, with no substantive reason to privilege one over the other. The table therefore gives rank intervals for ties.
 
-Our short text already shows a highly uneven distribution: “I” appears 13 times, while 98 forms appear only once. But this is not enough to establish Zipf’s law. Rank depends on the corpus, language, period, genre, size, content and normalization conventions. In a text about ancient Egypt, “papyrus” might move up the ranking; in an ordinary conversation, it would probably be much rarer. With only 196 occurrences, our sample is far too short to estimate a power-law exponent reliably.
+The table describes this text, not English in general. Its 196 occurrences are far too few to estimate a power-law exponent reliably. The distribution depends on genre, topic, period, corpus size, the units selected and normalization. **This example teaches how to construct a ranking; it is not a test of Zipf’s law.**
 
 ## 2. Zipf’s law: a rank-frequency approximation
 
-In large corpora, we often observe a regularity: a few forms are very frequent, while many forms are rare. Zipf’s law proposes a simple approximation of this distribution:
+Sorting by frequency already guarantees that the sequence of frequencies is non-increasing. What the ranking does not guarantee is its precise shape: does frequency decay according to a power law, and with what slope? Zipf’s law proposes an approximation to this relation:
 
 $$
 f(r) \propto \frac{1}{r^\alpha}
@@ -156,43 +156,25 @@ On a plot of $\log f(r)$ against $\log r$, this relation becomes a straight line
 
 ### An extension: Zipf-Mandelbrot
 
-The Zipf-Mandelbrot law shifts the rank:
+The Zipf-Mandelbrot law adds an offset to the first ranks and can improve the fit of some distributions. Its additional parameter and effects are examined in [the Zipf-Mandelbrot deep dive](zipf-law-deep-dive.qmd#zipf-mandelbrot-law).
 
-$$
-f(r) \propto \frac{1}{(r+\beta)^\alpha}.
-$$
+## 3. From a mathematical model to observed data
 
-It can describe the first few ranks more closely in some corpora. The parameter $\beta$ mainly changes their curvature, while $\alpha$ governs the asymptotic slope. This added flexibility must be evaluated against the data; it is not automatically preferable.
+The curve shown above is **synthetic**: it illustrates the shape of a distribution that follows exactly $f(r)=C r^{-\alpha}$. It is not fitted to the 196 occurrences in our text. An approximately straight line on log-log axes may suggest a power law, but it does not prove one.
 
-The derivation, comparison plots, and fitting caveats are collected in [the Zipf-Mandelbrot deep dive](zipf-law-deep-dive.qmd#zipf-mandelbrot-law).
+Evaluating the model requires comparing its predictions with observed frequencies, examining deviations and accounting for the estimation method. Studies of much larger corpora provide examples of distributions close to Zipf-Mandelbrot under specific conditions. Their multilingual findings and scope are discussed in [the empirical deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
 
-## 3. A regularity observed across languages
+## 4. Corpus frequency and LLM prediction
 
-The rank-frequency relation is not limited to English or French. Lavi-Rotbain and Arnon (2023) report distributions close to Zipf-Mandelbrot in child-directed speech corpora across several languages.
-
-Across the five languages studied, the estimated values of $\alpha$ range from 1.30 to 1.57, while those of $\beta$ range from 7.12 to 19.48. These values describe fits to child-directed speech corpora; they are neither language-specific constants nor values that can be generalized directly to all texts. They also depend on corpus size and composition, the counted unit, and normalization conventions. For the corpus details and comparison caveats, see [the multilingual observations and Zipf-Mandelbrot deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
-
-## 4. Why does this regularity matter for language science and LLMs?
-
-Zipf is primarily a **descriptive model**. It helps characterize frequency distributions; it does not by itself explain how a system learns or generates text.
-
-- **Corpora:** the rank-frequency curve describes how forms are concentrated and how long the rare-form tail is. A deviation does not prove that a corpus is defective.
-- **Information retrieval:** term frequencies affect indexing and ranking. TF-IDF and BM25 use these statistics through their own mechanisms; they do not calculate Zipf's law.
-- **Language models:** with the corpus and tokenizer held fixed, frequent units provide more opportunities for observation during training than rare ones. This describes a difference in exposure, not a guarantee of better representations or better performance. After tokenization, model units do not necessarily coincide with the lexical forms counted here. BPE is not derived from Zipf's formula.
-
-One distinction is essential. Zipf describes a **marginal frequency** in a corpus: how often a form appears across all contexts. An autoregressive model estimates a **context-conditional probability**:
+A rank-frequency distribution describes how often a form occurs in a corpus, across all contexts. This is a **marginal frequency**. An autoregressive model instead computes a **context-conditional probability**:
 
 $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-Consider the prefix “The capital of France is…”. The model computes a distribution over the next token; the probability of the continuation that spells “Paris” depends on this prefix and on the tokenizer’s segmentation. It cannot be read from the overall frequency of “Paris” in a corpus.
+After the prefix “The capital of France is…”, the probability of producing “Paris” depends on the context and the tokenizer’s segmentation. It cannot be inferred from the overall frequency of “Paris”. A unit that is rare across the corpus may be highly probable after a particular prefix; a globally frequent unit may be unlikely in that context.
 
-A token that is rare across the corpus may be highly probable after a particular prefix. Conversely, a globally frequent token may be unlikely in that context. These distributions answer different questions.
-
-For detailed applications, interpretation limits, and comparison examples, see [the companion deep dive](zipf-law-deep-dive.qmd).
-
-
+Corpus frequencies describe exposure to units during training, but they do not directly determine the conditional probabilities learned by the model. Nor does BPE follow from Zipf’s formula: tokenization transforms the observed units and defines another distribution to study. The mechanics of segmentation are introduced in the [tokenization strategies lesson](tokenization-strategies.qmd).
 
 ## 5. A regularity, not a universal law
 
@@ -204,17 +186,13 @@ An approximate straight line on logarithmic axes is not enough to prove that a p
 - **Linguistic conventions.** Inflected forms, compounds, contractions, characters and segmentation units change the number of types and their frequencies.
 - **Model choice.** A simple power law, a Zipf-Mandelbrot law or another model may describe the ends of the distribution differently.
 
-Piantadosi (2014, Fig. 1) provides an empirical example using the American National Corpus: a two-dimensional hexbin density plot displays observed frequencies alongside a Zipf-Mandelbrot fit, with ranks and frequencies estimated from two independent subcorpora. Dispersion increases in the long tail, and the residuals reveal structure that the fitted curve does not capture. [See Figure 1 and its method](https://doi.org/10.3758/S13423-014-0585-6).
-
-This split-sample procedure reduces the bias caused by correlated rank and frequency errors, but it does not solve every estimation problem.
+Estimation difficulties go beyond reading a plot. Piantadosi (2014), for example, discusses the value of separating samples used to estimate ranks and frequencies, while showing that residuals can retain structure. The method and figure are discussed in [the deep dive on empirical limits](zipf-law-deep-dive.qmd#empirical-evaluation).
 
 The reasonable conclusion is therefore: **lexical frequencies often exhibit a Zipf-like regularity, but their exact shape depends on the data, units and analysis method.**
 
 ## 6. Back to our corpus: what this small text taught us
 
-We built a corpus, chose a normalization, distinguished 196 occurrences from 127 types and established a ranking. We now know why that ranking is not an intrinsic property of words, why frequency ties complicate ranks and why such a short text cannot provide a robust exponent estimate.
-
-On a large corpus, the same procedure becomes a statistical analysis: count, rank, estimate parameters, compare observed frequencies with expected frequencies, and then inspect the deviations. The formula becomes useful only after these methodological choices.
+We defined a counting unit, constructed a distribution of 196 occurrences and 127 types, and introduced a candidate mathematical relation. The short text teaches us how to measure and rank; it cannot evaluate the quality of a Zipf fit. That evaluation requires larger corpora, an explicit estimation method and an examination of deviations from the model.
 
 ## Practise
 
@@ -224,7 +202,7 @@ Calculations, transfer questions and worked solutions live on a dedicated compan
 
 ## The takeaway
 
-Zipf’s law describes a frequent regularity in lexical-frequency distributions: a few forms dominate, while a long tail contains many rare forms. It is useful for corpus analysis, for understanding some challenges in natural-language processing and for studying distributions produced by models. But it never removes the need to define units, describe the data and test the quality of the fit.
+Zipf’s law is a descriptive model of the relation between a form’s rank and its frequency. Its interest is not the observation that frequencies are unequal, but the quantitative shape it proposes for their decay. That description must always be tested against data, counting conventions and the limits of estimation.
 
 ## Go further
 
