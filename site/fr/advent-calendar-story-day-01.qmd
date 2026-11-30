@@ -241,7 +241,9 @@ En probabilités, on peut représenter cette idée par une moyenne sur les conte
 
 $$
 P(W=w)=\sum_{h\in\mathcal H}P(W=w\mid h)P(h).
-$$
+$
+
+où $\mathcal H$ désigne l'ensemble des contextes considérés et $P(h)$ leur proportion dans le corpus.
 
 La fréquence marginale résume donc les probabilités conditionnelles rencontrées dans le corpus, pondérées par la fréquence de chaque contexte. Elle ne donne pas la probabilité dans un contexte particulier.
 
