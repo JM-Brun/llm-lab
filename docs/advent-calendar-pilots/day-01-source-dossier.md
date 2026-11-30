@@ -326,3 +326,13 @@ The explanatory text now states both directions at the type level: one lexical t
 The primary article by Lavi-Rotbain and Arnon (2023) reports Study 1 estimates for more than the five languages selected for the deep-dive comparison table. Its Table 1 includes additional languages (for example Polish at $\\alpha=1.16$), so the 1.30–1.57 interval must **not** be presented as the full range in the study. The Day 01 FR/EN wording now explicitly scopes this interval to the five languages shown in the deep-dive table and says it is a subset, not the article-wide range. This preserves the intended illustration without overstating the evidence.
 
 Primary source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9987348/ (Study 1, Table 1). The same paper notes a mean $\\alpha=1.38$, SD 0.13 and range 1.16–1.57 across the languages in its broader comparison; these are estimates for child-directed speech corpora and the authors' Zipfian fitting protocol, not intrinsic constants of languages.
+
+## Post-merge status — 2026-11-30
+
+PR [#1862](https://github.com/JM-Brun/llm-lab/pull/1862) was merged at 15:57 UTC in commit `2dd141943f8240acea63f19f1a2998f67eaa6d56`. The revised FR/EN content, four-unit counting model, generated-map heading updates, source research and novice-review prompts are integrated. The merge closes the branch synchronization and code-integration work.
+
+The merged PR description records successful validation: 845 tests passed, 1 skipped, 1 warning; Python quality/domain checks and secret scanning passed; full Quarto rendering, map/graph/timeline/local-link checks and the Playwright bilingual-page audit passed. The browser audit reported HTTP 200 for checked pages, no horizontal overflow, no unrendered MathJax expressions, zero Axe violations and no reported failures. The last handoff-only commit changed documentation rather than page content.
+
+This does **not** close the pedagogical acceptance gate. The novice-review decision section remains blank, and no real non-specialist read-through is recorded. Manual inspection of the deployed pages is also still required. Public availability and successful CI are not substitutes for learner evidence.
+
+The direct public URL fetch attempted on 2026-11-30 returned a web-cache miss for both languages; this does not establish a deployment failure. Verify through the live site/browser or the GitHub Pages deployment status before recording deployment confirmation.
