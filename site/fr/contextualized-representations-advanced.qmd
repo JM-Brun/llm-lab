@@ -131,7 +131,7 @@ La répétition de ces sous-couches fait évoluer les états cachés. La section
 
 Considérons :
 
-- “The river bank eroded.”
+- “The river bank collapsed.”
 - “The savings bank collapsed.”
 
 Pour isoler l'effet du contexte, on suppose un token *bank* unique et on place les deux occurrences à la même position (troisième mot, avec l'hypothèse simplificatrice d'un token par mot). Elles partagent donc le même ID, le même lookup initial et le même traitement positionnel à cette position, dans une architecture dont le mécanisme positionnel dépend de la position.
