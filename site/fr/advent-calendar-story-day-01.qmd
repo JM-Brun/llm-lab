@@ -32,7 +32,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *Calendrier de l’Avent 2026 · Porte 1 · environ 15 minutes*
 
-Une distribution de fréquences peut être représentée de plusieurs façons. Le classement des formes du plus fréquent au moins fréquent produit nécessairement une courbe décroissante ; ce constat ne suffit donc pas à caractériser le phénomène. La question intéressante porte sur la forme quantitative de cette décroissance : une relation mathématique simple, comme la loi de Zipf, décrit-elle correctement les données, et dans quelles limites ? Nous allons construire une distribution à partir d’un texte, puis examiner ce que le modèle permet réellement d’affirmer.
+Une distribution de fréquences peut être représentée de plusieurs façons. Le classement des formes par fréquence construit une suite non croissante ; ce constat, en partie imposé par la définition du rang, ne suffit donc pas à caractériser le phénomène. La question intéressante porte sur la forme quantitative de cette décroissance : une relation mathématique simple, comme la loi de Zipf, décrit-elle correctement les données, et dans quelles limites ? Nous allons construire une distribution à partir d’un texte, puis examiner ce que le modèle permet réellement d’affirmer.
 
 > **Prérequis** — aucune connaissance préalable en linguistique quantitative n'est nécessaire. Les notions de corpus, de type et d'occurrence sont introduites ici ; les logarithmes sont rappelés au moment où ils deviennent utiles.
 
@@ -98,7 +98,7 @@ Le tableau décrit ce texte, pas le français en général. Ses 217 occurrences 
 
 ## 2. La loi de Zipf : une approximation rang-fréquence
 
-Le tri par fréquence impose déjà que la courbe soit décroissante. Ce qui n’est pas garanti par le classement, c’est sa forme précise : la fréquence baisse-t-elle selon une loi de puissance, et avec quelle pente ? La loi de Zipf propose une approximation de cette relation :
+Le tri par fréquence impose déjà que la suite des fréquences soit non croissante. Ce qui n’est pas garanti par le classement, c’est sa forme précise : la fréquence baisse-t-elle selon une loi de puissance, et avec quelle pente ? La loi de Zipf propose une approximation de cette relation :
 
 $$
 f(r) \propto \frac{1}{r^\alpha}
