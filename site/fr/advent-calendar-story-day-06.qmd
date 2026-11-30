@@ -105,6 +105,8 @@ C’est une parenté d’idée avec les *Fourier features* : transformer une coo
 - les *Fourier features* étudiées par Tancik et ses coauteurs utilisent une transformation de coordonnées dont les fréquences sont échantillonnées selon une distribution ;
 - dans le Transformer, le vecteur positionnel est ajouté à l’embedding du token ; il ne remplace ni le contenu lexical ni le calcul de l’attention.
 
+Ce mécanisme n'est pas universel. D'autres modèles apprennent des embeddings positionnels absolus ; d'autres encodent les relations entre positions, par exemple avec des biais ajoutés aux scores d'attention ou avec **RoPE**, qui applique des rotations à $Q$ et $K$. La [leçon sur l'encodage positionnel](positional-encoding.qmd) compare ces mécanismes et leurs points d'injection.
+
 La sinusoïde ne signifie donc pas que le texte serait périodique. Elle fournit un système de coordonnées pour les positions. Le modèle combine ensuite ce signal avec le contenu des tokens et apprend, au cours de l’entraînement, quelles informations exploiter.
 
 La propriété algébrique qui relie un décalage fixe à une transformation linéaire de chaque paire est importante, mais elle est déjà dérivée dans la [leçon canonique sur l’encodage positionnel](positional-encoding.qmd). Ici, l’angle est différent : comprendre pourquoi une banque de fréquences peut être une représentation utile d’une coordonnée, et pourquoi le choix de ces fréquences influence ce qu’un réseau apprend facilement.
