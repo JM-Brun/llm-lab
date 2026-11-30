@@ -28,22 +28,29 @@ The audit must answer:
 6. Are the implementation, tests and scientific explanation consistent?
 7. Is the path reproducible without hidden state or unstated tooling?
 
-## Canonical project contracts
+## Canonical project contracts and task-scoped context
 
-Read the current versions relevant to the requested scope:
+Load the smallest set that can establish the requested Build contract. The following split is deliberate: a single-milestone audit must not inherit the reading burden of a whole-path or reproducibility audit.
 
-- `docs/learning-path.md`: distinction between Theory / Understand and Build; module objectives and evidence gates.
-- `site/fr/build-path.qmd` and `site/en/build-path.qmd`: reader-facing Build route.
-- `data/resources.yml`: canonical first-class implementation resource registry and bilingual references.
-- `docs/information-architecture.md`: ownership of pages, concepts, resources, curriculum and generated projections.
-- `docs/content-section-mapping.md`: Build destination boundaries and content ownership.
-- `docs/implementation-page-patterns.md`, `docs/page-template-system.md`: implementation documentation patterns and soft page-composition targets.
-- `docs/design-system.md` and `docs/reader-experience-and-editorial-method.md`: reader experience, shared visual patterns and editorial economy.
-- `docs/experiment-protocol.md`: requirements for controlled experiments and evidence.
-- `docs/project-status.md`, `docs/roadmap.md`: actual implementation status and planned work.
-- `src/llm_lab/`, `tests/`, `experiments/`, `reports/`: executable implementation, tests and experiment evidence.
+**Core baseline for every Build audit**
 
-Follow links from these documents to the specific milestone specifications and source files. If an expected path has moved, find its canonical owner rather than creating a duplicate.
+- `docs/learning-path.md`: distinguish Theory / Understand from Build; establish the relevant module objective, prerequisite and evidence contract.
+- `docs/information-architecture.md`: identify canonical ownership before changing page, resource or projection data.
+- The exact target milestone/page and its immediate incoming or outgoing hand-off, when one exists. Use the current reader-facing route as context; read both `site/fr/build-path.qmd` and `site/en/build-path.qmd` only for a whole-route audit or when route-level parity/navigation is in scope.
+
+**Load only when the task requires it**
+
+- `data/resources.yml` when the audit changes or verifies first-class implementation-resource identity or page/resource associations.
+- `docs/content-section-mapping.md` when destination boundaries or cross-space ownership are in question.
+- `docs/implementation-page-patterns.md` and `docs/page-template-system.md` when page structure, reusable implementation patterns or template conformance is in scope.
+- `docs/design-system.md` and `docs/reader-experience-and-editorial-method.md` for page harmonization, visual consistency or reader ergonomics—not for a code-only dependency check.
+- `docs/experiment-protocol.md`, plus the exact experiment definition/report, when experiments or empirical claims are in scope.
+- `docs/project-status.md` and `docs/roadmap.md` when verifying implementation maturity, planned milestones or roadmap consistency.
+- `docs/source-catalogue-schema.md`, `data/extractions/README.md` and `docs/source-lineage-architecture.md` only when code, implementation guidance or an experiment depends on external sources and provenance/reuse claims need review.
+
+Inspect only the affected paths under `src/llm_lab/`, `tests/`, `experiments/` and `reports/`. Expand to adjacent modules or broader suites when an actual dependency, regression risk or integration boundary requires it.
+
+Follow links from the selected canonical documents to the exact milestone specifications and source files. If an expected path has moved, find its canonical owner rather than creating a duplicate.
 
 ## Non-negotiable architecture
 
