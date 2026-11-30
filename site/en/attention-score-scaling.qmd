@@ -29,7 +29,7 @@ This page is an **advanced deep dive** into [scaled dot-product attention](scale
 
 **Practice:** [Attention exercises](exercises-attention.qmd), including the score-variance derivation.
 
-## Dot-product scale under Gaussian assumptions
+## Dot-product scale under independence assumptions
 
 Under the simplifying assumption that query and key components are zero-mean and unit-variance, each pair $(q_i,k_i)$ is independent, and these pairs are independent across dimensions, their dot product has variance $\sum_{i=1}^{d_k} \operatorname{Var}(q_i k_i) = d_k$ and standard deviation $\sqrt{d_k}$: for $d_k=64$, it is 8. Large differences between scores in a row can concentrate softmax and reduce its gradients. Dividing by $\sqrt{d_k}$ reduces this risk in the simplified model; neither saturation nor its absence is guaranteed for learned projections.
 
