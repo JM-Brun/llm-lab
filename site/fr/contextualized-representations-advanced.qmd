@@ -26,7 +26,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:contextualized-representat
 {{< include ../includes/generated-guided-context-fr-contextualized-representations-advanced.qmd >}}
 
 
-Considérons deux phrases minimales : « The river bank collapsed » et « The savings bank collapsed ». Seul le préfixe avant `bank` varie ; le token `bank` occupe la même position dans les deux phrases et la continuation `collapsed` est identique. Sous l'hypothèse simplificatrice d'un token par mot, `bank` possède le même ID et le même vecteur de lookup dans les deux cas.
+Considérons une paire minimale : « The river bank collapsed » et « The savings bank collapsed ». Seul le préfixe avant `bank` varie ; le token `bank` occupe la même position dans les deux phrases et la continuation `collapsed` est identique. Sous l'hypothèse simplificatrice d'un token par mot, `bank` possède le même ID et le même vecteur de lookup dans les deux cas.
 
 Dans un décodeur causal, l'état à la position de `bank` dépend du préfixe accessible, pas du suffixe futur `collapsed`, qui est masqué. Le contraste isole donc l'effet du contexte gauche : comment un même point de départ peut-il conduire à des états contextualisés différents ? Le schéma est conceptuel ; aucune activation d'un modèle réel n'est mesurée ici.
 
