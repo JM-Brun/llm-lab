@@ -240,13 +240,72 @@ After these decisions, the global integration status distribution is `deferred=1
 A direct count of the current 177 source records finds **8 empty `related.pages` arrays** and **6 empty `related.concepts` arrays**. These are not malformed references and should not be auto-filled. Review each against the source's role and evidence: some records are discovery-only, inaccessible, bibliography-only or intentionally not integrated; others may expose a genuine missing relation. The exact source IDs are visible in the canonical catalogue. This field-level count is distinct from the report's 7 sources without a concept link and 8 without a page destination.
 
 
-## Revalidation requested — 2026-11-30
+## Verified current snapshot — 2026-11-30
 
-The 2026-11-27 full-corpus inventory above is now historical. A direct current-main comparison of canonical source IDs and extraction filenames on 2026-11-30 finds **178 source records, 137 extraction YAML files and 41 sources without an extraction**. This is a raw identity/count comparison only: it does not establish current item totals, locator quality, destination integrity or source-inspection completeness.
+The opt-in inventory completed successfully on PR head `a0460c9cfe1e80527d3059791f61a888eb38710f`, workflow run [`46432444954`](https://github.com/JM-Brun/llm-lab/actions/runs/46432444954), attempt 1. The raw artifact is `extraction-locator-inventory-a0460c9cfe1e80527d3059791f61a888eb38710f` (artifact ID `15385134968`, archive SHA-256 `612a1a227b38e99802425dc6fbc31736999b1d868d3cdea306b7162b96b6896d); 90-day retention). It ran for 3 seconds on Linux x64, CPython 3.12.16, PyYAML 6.0.3 and uv 0.13.7. The exact command and execution metadata are retained in the artifact's `extraction-locator-inventory-metadata.json`.
 
-The existing opt-in locator inventory must be rerun against this PR head using the `[inventory]` title trigger. Inspect the resulting artifact and execution metadata before replacing any 2026-11-27 figures. In particular:
+### Corpus and structural identity
 
-- Do not extrapolate the prior 639-item count to the new 137-file corpus.
-- Recompute the complete locator-type/value-shape distribution and destination/field inventory.
-- Preserve the exact head SHA, workflow run/attempt, artifact identity/hash, command and runtime metadata.
-- Keep the report observational; do not introduce a type-specific hard validation gate or infer claim support from locator presence.
+| Measure | Current value | Interpretation |
+|---|---:|---|
+| Canonical source records | 179 | Unique IDs in `data/sources.yml` |
+| Extraction YAML files | 138 | One extraction record per file |
+| Extraction items | 654 | Items parsed by the locator inventory |
+| Sources without extraction | 41 | Review/disposition queue, not automatically an error |
+| Integrated sources without extraction | 18 | Require explicit no-extraction rationale; do not create empty files |
+| Sources without extraction with no audit reference | 0 | All 41 have at least one `related.audit_records` reference |
+| Unknown extraction source IDs | 0 | Every extraction identity resolves |
+| Filename/source-ID mismatches | 0 | Every extraction filename matches its declared source ID |
+| Malformed records/items | 0 | No YAML or record-structure errors |
+
+The 41 no-extraction sources have this integration-status distribution: `integrated=18`, `reviewed=6`, `deferred=10`, `partially-integrated=7`, `not-reviewed=0`. The 18 integrated cases are not 18 automatic extraction tasks. The direct source-by-source review and dispositions are tracked in #1211.
+
+### Locator-shape inventory
+
+All 654 items have mapping-shaped locators with non-empty required `type` and `value`. The run found zero items without locators, scalar locators, unsupported locator shapes, non-mapping extraction records, missing/invalid required fields or YAML/record errors.
+
+| Locator type | Count | Observed value forms / note |
+|---|---:|---|
+| `section` | 554 | 465 opaque text, 48 section-like, 25 line-reference-like, 16 page-number-like |
+| `page` | 28 | 18 HTTP(S) URLs, 10 page-number-like |
+| `timestamp` | 14 | timestamp-like |
+| `chapter` | 11 | timestamp-like |
+| `page-section` | 8 | opaque text |
+| `heading` | 7 | opaque text |
+| `figure` | 6 | 5 opaque text, 1 section-like |
+| `file` | 5 | opaque text |
+| `paragraph` | 4 | opaque text |
+| `comment` | 4 | opaque text |
+| `article` | 3 | opaque text |
+| `abstract` | 2 | opaque text |
+| `code` | 2 | opaque text |
+| `external-source` | 2 | opaque text |
+| `table` | 2 | 1 opaque text, 1 section-like |
+| `code-symbol` | 1 | opaque text |
+| `external-code` | 1 | opaque text |
+
+Locator mappings use keys `label,type,value` in 546 cases and `type,value` in 108 cases; `label` remains optional. The broad `section` category and mixed `page` values remain the main semantic-review targets. These are observational shapes, not structural failures. Do not introduce a type-specific hard validator from these distributions alone.
+
+### Destination and field inventory
+
+The companion destination inventory in the same run reports:
+
+- 179 source records, 138 extraction files and 654 items.
+- 536 items with `candidate_destinations`; 0 unknown extraction source IDs, 0 filename mismatches and 0 malformed records/items.
+- `candidate_destinations.pages`: 536 records; `candidate_destinations.concepts`: 466 records; `candidate_destinations.route_ids`: 212 mappings. These are editorial candidate fields, not canonical route memberships.
+- `source.related.pages`: 178 records, 764 references, 118 unique page IDs, 0 invalid entries.
+- `source.related.concepts`: 178 records, 701 references, 112 unique concept IDs, 0 invalid entries.
+- `classification.concept_ids`: 178 records, 690 references, 110 unique concept IDs, 0 invalid entries.
+- 387 source-local teaching-route steps; these remain source-local reconstructions, not canonical learning-route memberships.
+
+The presence counts above do not establish that a field is required for every item or source. Candidate destinations, mapped concepts, target resources and source-local routes must remain distinct from canonical page/concept/route relations.
+
+### Interpretation and next work
+
+This run supersedes the 2026-11-27 inventory (136 files / 639 items). It establishes structural locator shape and source-ID concordance for the measured 138-file snapshot. It does **not** establish external locator resolution, source inspection completeness, claim support, scientific correctness or independent corroboration.
+
+Next:
+1. Complete the source-specific disposition review of the 18 integrated/no-extraction records, reusing existing audits and documenting any genuine rationale gap; do not create empty or duplicate extractions.
+2. Inspect representative `section` and `page` locators semantically before considering a future grammar.
+3. Keep unknown publication dates/licences and unresolved asset rights unchanged without source-specific evidence.
+4. Keep collection membership with #1306 and epistemic relation semantics with #416/#512.
