@@ -204,13 +204,13 @@
       "domain": null,
       "scope": "Explains why neural networks use numerical objects to process language, what learned vectors make computable, and why representations are subsequently context-dependent. Concrete tokenization, detailed lookup, vector geometry, and Transformer mechanisms remain in their dedicated lessons.",
       "summary": "Introduces the motivation for numerical language representations and distinguishes identifiers from learned vectors and contextualized states.",
-      "purpose": "Explain why an integer identifier is not enough to represent a token for neural computation, distinguish a lookup address from a learned vector, and connect initial representations to contextualized states.",
+      "purpose": "Explain why language must be represented by mathematical objects a network can manipulate, how learned vectors make linguistic regularities usable by the network, and why context subsequently transforms these representations.",
       "covered_stages": [],
       "section_headings": [
-        "1. The problem: moving from symbols to computation",
-        "2. An identifier is not a representation of meaning",
-        "3. The learned vector: an object the network can compute with",
-        "4. What vector representations make possible",
+        "1. Why make language computable?",
+        "2. Why is an integer label not enough?",
+        "3. Why represent units with vectors?",
+        "4. How does this help model meaning?",
         "5. Why must context still transform these vectors?",
         "6. Where the learning path goes next"
       ],
@@ -223,7 +223,8 @@
       "related": [
         "en/text-data",
         "en/embedding-space",
-        "en/contextualized-representations"
+        "en/contextualized-representations",
+        "en/text-data-exercises"
       ],
       "rank": 9
     },
@@ -530,7 +531,7 @@
         "Why this is not fine-tuning",
         "Where does adaptation happen?",
         "What ICL enables — and its limits",
-        "Key points"
+        "What does a demonstration actually communicate?"
       ],
       "route": {
         "previous": "en/generation",
@@ -635,7 +636,7 @@
       "domain": null,
       "scope": "Traces an ID sequence through lookup: sequence position, ID, selected row, and resulting initial vector. Distinguishes this result from positional processing and contextualized states.",
       "summary": "Follows an ID sequence to the initial vectors selected from the embedding matrix, preserving their order and repeated IDs.",
-      "purpose": "Given an ID sequence, retrieve the selected rows and vectors in order, explain why repeated IDs share the same vector with a fixed table, and predict the effect of coordinated renumbering.",
+      "purpose": "Given an ID sequence, retrieve the selected rows and vectors in order, explain why repeated IDs share the same vector with a fixed table, and place lookup before positional processing and contextualization.",
       "covered_stages": [],
       "section_headings": [
         "Start with the prefix supplied to the model",
@@ -699,7 +700,8 @@
         "en/llm-evolution",
         "en/llm-limits",
         "en/rag-memory-boundaries",
-        "en/document-retrieval"
+        "en/document-retrieval",
+        "en/context-engineering-exercises"
       ],
       "rank": 42
     },
@@ -1064,7 +1066,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 119
+      "rank": 123
     },
     {
       "id": "en/build-path",
@@ -1559,7 +1561,8 @@
       ],
       "children": [],
       "related": [
-        "en/transformer"
+        "en/transformer",
+        "en/tensors-exercises"
       ],
       "rank": 35
     },
@@ -1741,7 +1744,8 @@
       "related": [
         "en/queries-keys-values",
         "en/scaled-dot-product-attention",
-        "en/causal-masking"
+        "en/causal-masking",
+        "en/rope-exercises"
       ],
       "rank": 50
     },
@@ -2009,7 +2013,8 @@
       "related": [
         "en/rag-memory-boundaries",
         "en/context-engineering",
-        "en/in-context-learning"
+        "en/in-context-learning",
+        "en/document-retrieval-exercises"
       ],
       "rank": 62
     },
@@ -2123,7 +2128,7 @@
         "en/scaling-laws",
         "en/hybrid-llm-architectures-exercises"
       ],
-      "rank": 113
+      "rank": 117
     },
     {
       "id": "en/jepa-platonic-representation",
@@ -2160,7 +2165,7 @@
         "en/llm-limits",
         "en/jepa-platonic-representation-exercises"
       ],
-      "rank": 114
+      "rank": 118
     },
     {
       "id": "en/llm-evolution",
@@ -2205,7 +2210,7 @@
         "en/experimental-evaluation",
         "en/llm-evolution-exercises"
       ],
-      "rank": 115
+      "rank": 119
     },
     {
       "id": "en/multimodal-architectures",
@@ -2242,7 +2247,7 @@
         "en/transformer-architectures",
         "en/llm-evolution"
       ],
-      "rank": 116
+      "rank": 120
     },
     {
       "id": "en/next-concept-modeling",
@@ -2280,7 +2285,7 @@
         "en/llm-computational-complexity",
         "en/transformer-architectures"
       ],
-      "rank": 117
+      "rank": 121
     },
     {
       "id": "en/rag-memory-boundaries",
@@ -2320,7 +2325,7 @@
         "en/post-training",
         "en/document-retrieval"
       ],
-      "rank": 118
+      "rank": 122
     },
     {
       "id": "en/scaling-laws",
@@ -2351,7 +2356,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 142
+      "rank": 146
     },
     {
       "id": "en/score-centering",
@@ -2383,9 +2388,10 @@
       "children": [],
       "related": [
         "en/gradients",
-        "en/llm-evolution"
+        "en/llm-evolution",
+        "en/score-centering-exercises"
       ],
-      "rank": 143
+      "rank": 147
     },
     {
       "id": "en/surprisal-information-content",
@@ -2424,7 +2430,7 @@
         "en/language-modeling-math",
         "en/experience-information-theory"
       ],
-      "rank": 144
+      "rank": 148
     },
     {
       "id": "en/tokenization-and-tokenizers",
@@ -2465,7 +2471,7 @@
         "en/exercises-text-data",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 145
+      "rank": 149
     },
     {
       "id": "en/tokenization-strategies",
@@ -2505,7 +2511,7 @@
         "en/training-examples",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 146
+      "rank": 150
     },
     {
       "id": "en/tokenizer-design-evaluation",
@@ -2545,7 +2551,7 @@
         "en/unicode-text",
         "en/exercises-text-data"
       ],
-      "rank": 147
+      "rank": 151
     },
     {
       "id": "en/tokenizer-multilingual-evaluation",
@@ -2581,7 +2587,7 @@
         "en/text-data",
         "en/scaling-laws"
       ],
-      "rank": 148
+      "rank": 152
     },
     {
       "id": "en/unicode-text",
@@ -2615,7 +2621,7 @@
       "related": [
         "en/text-data"
       ],
-      "rank": 149
+      "rank": 153
     },
     {
       "id": "en/universal-artificial-intelligence",
@@ -2650,9 +2656,10 @@
       "related": [
         "en/entropy",
         "en/cross-entropy",
-        "en/llm-computational-complexity"
+        "en/llm-computational-complexity",
+        "en/universal-artificial-intelligence-exercises"
       ],
-      "rank": 150
+      "rank": 154
     },
     {
       "id": "en/zipf-law-deep-dive",
@@ -2689,7 +2696,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 151
+      "rank": 155
     },
     {
       "id": "en/exercises",
@@ -3378,7 +3385,7 @@
     },
     {
       "id": "en/decoding-strategies-exercises",
-      "title": "Question — Decoding strategies",
+      "title": "Questions — Decoding strategies",
       "href": "exercises/decoding-strategies.html",
       "language": "en",
       "destination": "practice",
@@ -3386,12 +3393,12 @@
       "type": "exercise-hub",
       "topic": "decoding-strategies-exercises",
       "domain": null,
-      "scope": "A comprehension question about the difference between local distribution transformation and search over multiple sequences.",
-      "summary": "A comprehension question about the difference between local distribution transformation and search over multiple sequences.",
+      "scope": "Comprehension questions and worked answers about decoding strategies.",
+      "summary": "Comprehension questions about decoding strategies.",
       "purpose": "Distinguish local distribution transformations from search methods over multiple sequences.",
       "covered_stages": [],
       "section_headings": [
-        "Comprehension question"
+        "Check your understanding"
       ],
       "route": {
         "previous": null,
@@ -3403,6 +3410,39 @@
         "en/decoding-strategies"
       ],
       "rank": 73
+    },
+    {
+      "id": "en/document-retrieval-exercises",
+      "title": "Exercises — Document Retrieval",
+      "href": "exercises/document-retrieval.html",
+      "language": "en",
+      "destination": "practice",
+      "level": "applied",
+      "type": "exercise-hub",
+      "topic": "document-retrieval-exercises",
+      "domain": null,
+      "scope": "Tests candidate recall, reranking limits, MRR interpretation, and the separation between retrieval and context handoff.",
+      "summary": "Four transfer questions associated with the Document Retrieval deep dive.",
+      "purpose": "Check that readers can diagnose which stage of a search or RAG pipeline loses relevant information.",
+      "covered_stages": [],
+      "section_headings": [
+        "Check your understanding",
+        "1. Measure candidate recall",
+        "2. The reranker's limit",
+        "3. Calculate MRR@5",
+        "4. Retrieval succeeds, handoff fails"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "en/document-retrieval",
+        "en/rag-memory-boundaries"
+      ],
+      "rank": 74
     },
     {
       "id": "en/embedding-space-exercises",
@@ -3433,7 +3473,7 @@
       "related": [
         "en/embedding-space"
       ],
-      "rank": 74
+      "rank": 75
     },
     {
       "id": "en/embeddings-deep-dive-exercises",
@@ -3449,7 +3489,10 @@
       "summary": "A protocol for exploring an embedding dataset with Embedding Atlas, metadata, and reproducibility checks.",
       "purpose": "Examine what projections, neighbourhoods, clusters, and metadata do and do not show, separating original-space geometry from 2D visualization.",
       "covered_stages": [],
-      "section_headings": [],
+      "section_headings": [
+        "Check your understanding",
+        "Experiment protocol"
+      ],
       "route": {
         "previous": null,
         "next": null
@@ -3459,7 +3502,7 @@
       "related": [
         "en/embeddings-deep-dive"
       ],
-      "rank": 75
+      "rank": 76
     },
     {
       "id": "en/emergence-exercises",
@@ -3471,7 +3514,7 @@
       "type": "exercise-hub",
       "topic": "emergence-exercises",
       "domain": null,
-      "scope": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
+      "scope": "Collects the lesson’s open-ended self-check questions and experimental-design prompts without duplicating its conceptual explanation.",
       "summary": "Self-check questions and exercises associated with the Emergent capabilities lesson.",
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
@@ -3487,7 +3530,7 @@
       "related": [
         "en/emergence"
       ],
-      "rank": 76
+      "rank": 77
     },
     {
       "id": "en/entropy-exercises",
@@ -3517,7 +3560,7 @@
       "related": [
         "en/entropy"
       ],
-      "rank": 77
+      "rank": 78
     },
     {
       "id": "en/generation-exercises",
@@ -3547,7 +3590,7 @@
         "en/generation",
         "en/exercises-generation"
       ],
-      "rank": 78
+      "rank": 79
     },
     {
       "id": "en/gpt-config-walkthrough-exercises",
@@ -3575,7 +3618,7 @@
       "related": [
         "en/gpt-config-walkthrough"
       ],
-      "rank": 79
+      "rank": 80
     },
     {
       "id": "en/gpt-generation-walkthrough-exercises",
@@ -3603,7 +3646,7 @@
       "related": [
         "en/gpt-generation-walkthrough"
       ],
-      "rank": 80
+      "rank": 81
     },
     {
       "id": "en/gpt-model-walkthrough-exercises",
@@ -3631,7 +3674,7 @@
       "related": [
         "en/gpt-model-walkthrough"
       ],
-      "rank": 81
+      "rank": 82
     },
     {
       "id": "en/gpt-ops-walkthrough-exercises",
@@ -3659,7 +3702,7 @@
       "related": [
         "en/gpt-ops-walkthrough"
       ],
-      "rank": 82
+      "rank": 83
     },
     {
       "id": "en/gradients-exercises",
@@ -3677,7 +3720,8 @@
       "covered_stages": [],
       "section_headings": [
         "Check your understanding",
-        "How do updates compare at equal loss?"
+        "How do updates compare at equal loss?",
+        "One SGD step on the output projection"
       ],
       "route": {
         "previous": null,
@@ -3689,7 +3733,7 @@
         "en/gradients",
         "en/cross-entropy"
       ],
-      "rank": 83
+      "rank": 84
     },
     {
       "id": "en/hybrid-llm-architectures-exercises",
@@ -3718,7 +3762,7 @@
       "related": [
         "en/hybrid-llm-architectures"
       ],
-      "rank": 84
+      "rank": 85
     },
     {
       "id": "en/in-context-learning-exercises",
@@ -3746,7 +3790,7 @@
       "related": [
         "en/in-context-learning"
       ],
-      "rank": 85
+      "rank": 86
     },
     {
       "id": "en/jepa-platonic-representation-exercises",
@@ -3778,7 +3822,7 @@
       "related": [
         "en/jepa-platonic-representation"
       ],
-      "rank": 86
+      "rank": 87
     },
     {
       "id": "en/likelihood-exercises",
@@ -3809,7 +3853,7 @@
         "en/likelihood",
         "en/generation"
       ],
-      "rank": 87
+      "rank": 88
     },
     {
       "id": "en/llm-computational-complexity-exercises",
@@ -3837,7 +3881,7 @@
       "related": [
         "en/llm-computational-complexity"
       ],
-      "rank": 88
+      "rank": 89
     },
     {
       "id": "en/llm-evolution-exercises",
@@ -3849,7 +3893,7 @@
       "type": "exercise-hub",
       "topic": "llm-evolution-exercises",
       "domain": null,
-      "scope": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
+      "scope": "Collects open-ended questions for classifying model changes across independent axes and justifying the distinctions.",
       "summary": "Self-check questions and exercises associated with the Evolution of language models lesson.",
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
@@ -3865,7 +3909,7 @@
       "related": [
         "en/llm-evolution"
       ],
-      "rank": 89
+      "rank": 90
     },
     {
       "id": "en/llm-limits-exercises",
@@ -3891,7 +3935,7 @@
       "related": [
         "en/llm-limits"
       ],
-      "rank": 90
+      "rank": 91
     },
     {
       "id": "en/llm-overview-exercises",
@@ -3917,7 +3961,7 @@
       "related": [
         "en/llm-overview"
       ],
-      "rank": 91
+      "rank": 92
     },
     {
       "id": "en/logits-exercises",
@@ -3949,7 +3993,7 @@
         "en/transformer",
         "en/scaled-dot-product-attention"
       ],
-      "rank": 92
+      "rank": 93
     },
     {
       "id": "en/loss-exercises",
@@ -3979,7 +4023,7 @@
       "related": [
         "en/loss"
       ],
-      "rank": 93
+      "rank": 94
     },
     {
       "id": "en/multimodal-architectures-exercises",
@@ -3996,6 +4040,7 @@
       "purpose": "Analyse a multimodal architecture without conflating understanding, generation, components, and performance evidence.",
       "covered_stages": [],
       "section_headings": [
+        "Check your understanding",
         "Questions to ask when reading an architecture"
       ],
       "route": {
@@ -4007,7 +4052,7 @@
       "related": [
         "en/multimodal-architectures"
       ],
-      "rank": 94
+      "rank": 95
     },
     {
       "id": "en/next-concept-modeling-exercises",
@@ -4035,7 +4080,7 @@
       "related": [
         "en/next-concept-modeling"
       ],
-      "rank": 95
+      "rank": 96
     },
     {
       "id": "en/positional-encoding-exercises",
@@ -4065,7 +4110,7 @@
       "related": [
         "en/positional-encoding"
       ],
-      "rank": 96
+      "rank": 97
     },
     {
       "id": "en/probabilities-exercises",
@@ -4096,7 +4141,7 @@
         "en/exercises-generation",
         "en/decoding-strategies"
       ],
-      "rank": 97
+      "rank": 98
     },
     {
       "id": "en/queries-keys-values-exercises",
@@ -4125,7 +4170,7 @@
         "en/queries-keys-values",
         "en/exercises-attention"
       ],
-      "rank": 98
+      "rank": 99
     },
     {
       "id": "en/rag-memory-boundaries-exercises",
@@ -4160,7 +4205,7 @@
         "en/context-engineering",
         "en/in-context-learning"
       ],
-      "rank": 99
+      "rank": 100
     },
     {
       "id": "en/rope-exercises",
@@ -4188,7 +4233,7 @@
       "related": [
         "en/rope"
       ],
-      "rank": 100
+      "rank": 101
     },
     {
       "id": "en/scaled-dot-product-attention-exercises",
@@ -4217,7 +4262,39 @@
       "related": [
         "en/scaled-dot-product-attention"
       ],
-      "rank": 101
+      "rank": 102
+    },
+    {
+      "id": "en/score-centering-exercises",
+      "title": "Exercises — Score Centering",
+      "href": "exercises/score-centering.html",
+      "language": "en",
+      "destination": "practice",
+      "level": "applied",
+      "type": "exercise-hub",
+      "topic": "score-centering-exercises",
+      "domain": null,
+      "scope": "Calculates a correction for new probabilities, tests the on-policy case, distinguishes three operations called centering, and interprets the stat=ratio/stat=tv boundary.",
+      "summary": "Four transfer questions associated with the Score Centering deep dive.",
+      "purpose": "Checks transfer without repeating the Bernoulli derivation already worked through in the lesson.",
+      "covered_stages": [],
+      "section_headings": [
+        "Check your understanding",
+        "1. Calculate centering for new values",
+        "2. Recover the on-policy case",
+        "3. Distinguish three kinds of “centering”",
+        "4. Interpret the stat=ratio / stat=tv boundary"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "en/score-centering"
+      ],
+      "rank": 103
     },
     {
       "id": "en/sinusoidal-positional-encoding-exercises",
@@ -4245,7 +4322,39 @@
       "related": [
         "en/sinusoidal-positional-encoding"
       ],
-      "rank": 102
+      "rank": 104
+    },
+    {
+      "id": "en/tensors-exercises",
+      "title": "Exercises — Tensor Shapes in a Transformer",
+      "href": "exercises/tensors.html",
+      "language": "en",
+      "destination": "practice",
+      "level": "applied",
+      "type": "exercise-hub",
+      "topic": "tensors-exercises",
+      "domain": null,
+      "scope": "Tests the shapes produced by lookup and projection, multi-head reshaping, softmax-axis semantics, and the parameter cost of embedding and output matrices.",
+      "summary": "Four transfer exercises associated with the reference on tensor shapes and axes in a Transformer.",
+      "purpose": "Check that readers can track dimensions in a new calculation without confusing shape compatibility with semantic correctness.",
+      "covered_stages": [],
+      "section_headings": [
+        "Check your understanding",
+        "1. Lookup and output projection",
+        "2. Splitting into heads",
+        "3. Softmax over the wrong axis",
+        "4. Embedding cost and tied weights"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "en/tensors"
+      ],
+      "rank": 105
     },
     {
       "id": "en/text-data-exercises",
@@ -4257,9 +4366,9 @@
       "type": "exercise-hub",
       "topic": "text-data-exercises",
       "domain": null,
-      "scope": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
-      "summary": "Self-check questions and exercises associated with the Text and data lesson.",
-      "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
+      "scope": "Collects the shared checks for the conceptual bridge Why represent language numerically? and the Text and data lesson: identifiers, initial vectors, and contextualization. Extended tokenization, lookup, and windowing exercises remain in their dedicated collections.",
+      "summary": "Self-check questions and exercises shared by the language-representation bridge and the Text and data lesson.",
+      "purpose": "Check the shared distinctions between symbolic representation, token ID, initial vector, and contextualized state, then apply the concepts specific to turning text into data.",
       "covered_stages": [],
       "section_headings": [
         "Check your understanding",
@@ -4274,10 +4383,11 @@
       "parents": [],
       "children": [],
       "related": [
+        "en/language-representation",
         "en/text-data",
         "en/embedding-space"
       ],
-      "rank": 103
+      "rank": 106
     },
     {
       "id": "en/tokenization-strategies-exercises",
@@ -4295,6 +4405,8 @@
       "covered_stages": [],
       "section_headings": [
         "Check your understanding",
+        "Diagnose the tokenizer-pipeline components",
+        "Diagnostic cases that expose trade-offs",
         "Experiment: compare multiple tokenizers"
       ],
       "route": {
@@ -4306,7 +4418,7 @@
       "related": [
         "en/tokenization-strategies"
       ],
-      "rank": 104
+      "rank": 107
     },
     {
       "id": "en/training-examples-exercises",
@@ -4318,8 +4430,8 @@
       "type": "exercise-hub",
       "topic": "training-examples-exercises",
       "domain": null,
-      "scope": "Collects six questions and transfer scenarios without duplicating the lesson’s conceptual explanation.",
-      "summary": "Six progressive exercises on alignment, teacher forcing, masks, packing, padding, and logits dimensions.",
+      "scope": "Collects six exercises, transfer scenarios, and a debugging checklist without duplicating the lesson’s conceptual explanation.",
+      "summary": "Six progressive exercises and a debugging checklist on alignment, teacher forcing, masks, packing, padding, and logits dimensions.",
       "purpose": "Check token alignment, causality, mask roles, document boundaries, loss reduction, and logits dimensions.",
       "covered_stages": [],
       "section_headings": [
@@ -4339,7 +4451,7 @@
       "related": [
         "en/training-examples"
       ],
-      "rank": 105
+      "rank": 108
     },
     {
       "id": "en/training-loop-exercises",
@@ -4368,7 +4480,7 @@
       "related": [
         "en/training-loop"
       ],
-      "rank": 106
+      "rank": 109
     },
     {
       "id": "en/transformer-architectures-exercises",
@@ -4396,7 +4508,7 @@
       "related": [
         "en/transformer-architectures"
       ],
-      "rank": 107
+      "rank": 110
     },
     {
       "id": "en/transformer-block-walkthrough-exercises",
@@ -4424,7 +4536,7 @@
       "related": [
         "en/transformer-block-walkthrough"
       ],
-      "rank": 108
+      "rank": 111
     },
     {
       "id": "en/transformer-exercises",
@@ -4455,7 +4567,7 @@
         "en/transformer",
         "en/transformer-history"
       ],
-      "rank": 109
+      "rank": 112
     },
     {
       "id": "en/unicode-text-exercises",
@@ -4483,7 +4595,40 @@
       "related": [
         "en/unicode-text"
       ],
-      "rank": 110
+      "rank": 113
+    },
+    {
+      "id": "en/universal-artificial-intelligence-exercises",
+      "title": "Exercises — Universal Artificial Intelligence",
+      "href": "exercises/universal-artificial-intelligence.html",
+      "language": "en",
+      "destination": "practice",
+      "level": "applied",
+      "type": "exercise-hub",
+      "topic": "universal-artificial-intelligence-exercises",
+      "domain": null,
+      "scope": "Checks the distinctions between Kolmogorov complexity, the universal mixture, Solomonoff induction, ideal AIXI and computable AIXI(t,l), including computational limits and theoretical remedies.",
+      "summary": "Seven comprehension questions associated with the Universal Artificial Intelligence deep dive.",
+      "purpose": "Check that readers can state the definitions and limits without conflating a computable upper bound, an ideal object, and a computable approximation.",
+      "covered_stages": [],
+      "section_headings": [
+        "Check your understanding",
+        "1. Kolmogorov complexity and computable bounds",
+        "2. Complexity and the universal mixture",
+        "3. From prediction to decision",
+        "4. The two bounds in AIXI(t,l)",
+        "5. Ideal object and computable approximation"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "en/universal-artificial-intelligence"
+      ],
+      "rank": 114
     },
     {
       "id": "en/zipf-law-exercises",
@@ -4515,7 +4660,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 111
+      "rank": 115
     },
     {
       "id": "en/experience-information-theory",
@@ -4551,7 +4696,7 @@
         "en/revision-information-theory",
         "en/surprisal-information-content"
       ],
-      "rank": 112
+      "rank": 116
     },
     {
       "id": "en/revision-causal-masking",
@@ -4581,7 +4726,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 120
+      "rank": 124
     },
     {
       "id": "en/revision-context-engineering",
@@ -4611,7 +4756,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 121
+      "rank": 125
     },
     {
       "id": "en/revision-contextualized-representations",
@@ -4642,7 +4787,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 122
+      "rank": 126
     },
     {
       "id": "en/revision-cross-entropy",
@@ -4672,7 +4817,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 123
+      "rank": 127
     },
     {
       "id": "en/revision-embedding-space",
@@ -4702,7 +4847,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 124
+      "rank": 128
     },
     {
       "id": "en/revision-entropy",
@@ -4734,7 +4879,7 @@
       "related": [
         "en/entropy-synthesis"
       ],
-      "rank": 125
+      "rank": 129
     },
     {
       "id": "en/revision-gradients",
@@ -4764,7 +4909,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 126
+      "rank": 130
     },
     {
       "id": "en/revision-in-context-learning",
@@ -4794,7 +4939,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 127
+      "rank": 131
     },
     {
       "id": "en/revision-inference-generation",
@@ -4825,7 +4970,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 128
+      "rank": 132
     },
     {
       "id": "en/revision-information-theory",
@@ -4858,7 +5003,7 @@
       "related": [
         "en/experience-information-theory"
       ],
-      "rank": 129
+      "rank": 133
     },
     {
       "id": "en/revision-language-representation",
@@ -4872,7 +5017,7 @@
       "domain": null,
       "scope": "A recall sheet on the motivation for numerical language representations and the roles of IDs, initial embeddings, and contextualized states.",
       "summary": "",
-      "purpose": "Reconstruct why a network needs numerical representations and distinguish the three objects handled at the beginning of the learning path.",
+      "purpose": "Reconstruct why a network needs learnable numerical representations to exploit linguistic regularities, then distinguish IDs, initial embeddings, and contextualized states.",
       "revision_of": [
         "en/language-representation"
       ],
@@ -4892,7 +5037,7 @@
         "en/revision-text-data",
         "en/revision-embedding-space"
       ],
-      "rank": 130
+      "rank": 134
     },
     {
       "id": "en/revision-llm-overview",
@@ -4922,7 +5067,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 131
+      "rank": 135
     },
     {
       "id": "en/revision-logits",
@@ -4952,7 +5097,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 136
     },
     {
       "id": "en/revision-loss",
@@ -4982,7 +5127,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 133
+      "rank": 137
     },
     {
       "id": "en/revision-positional-encoding",
@@ -5014,7 +5159,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 134
+      "rank": 138
     },
     {
       "id": "en/revision-probabilites",
@@ -5044,7 +5189,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 139
     },
     {
       "id": "en/revision-queries-keys-values",
@@ -5075,7 +5220,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 140
     },
     {
       "id": "en/revision-scaled-dot-product-attention",
@@ -5105,7 +5250,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 141
     },
     {
       "id": "en/revision-text-data",
@@ -5139,7 +5284,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 142
     },
     {
       "id": "en/revision-training-loop",
@@ -5169,7 +5314,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 143
     },
     {
       "id": "en/revision-transformer",
@@ -5199,7 +5344,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 144
     },
     {
       "id": "en/revision-vraisemblance",
@@ -5229,7 +5374,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 141
+      "rank": 145
     },
     {
       "id": "reference/references",
@@ -5260,7 +5405,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 156
     }
   ],
   "navigation": [
