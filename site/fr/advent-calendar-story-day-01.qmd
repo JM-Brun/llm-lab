@@ -198,7 +198,7 @@ Au rang 1 000, les fréquences relatives sont respectivement d'environ $0{,}0079
 
 ### Comparer des corpus réels
 
-On peut aussi comparer des distributions mesurées. La **figure 1 de Koplenig (2018)** présente deux exemples : l'anglais britannique du British National Corpus et l'allemand du corpus DeReKo. Les auteurs utilisent un échantillon d'un million de tokens pour chacun ; les points représentent les observations et les courbes les ajustements de Zipf et de Zipf–Mandelbrot. [Consulter l'article et sa figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+On peut aussi comparer des distributions mesurées. La **figure 1 de Koplenig (2018)** présente deux exemples : l'anglais britannique du British National Corpus et l'allemand du corpus DeReKo. Les auteurs utilisent un échantillon d'un million d'occurrences lexicales (mots) pour chacun ; les points représentent les observations et les courbes les ajustements de Zipf et de Zipf–Mandelbrot. [Consulter l'article et sa figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
 
 Cette figure est utile pour comparer des données réelles et deux modèles. Elle ne permet pas, à elle seule, d'attribuer les différences observées à la langue : les corpus, leurs domaines et leurs conventions doivent aussi être pris en compte.
 
