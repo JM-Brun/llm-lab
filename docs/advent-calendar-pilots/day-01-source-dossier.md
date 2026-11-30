@@ -98,7 +98,7 @@ Editorial constraints:
 - Conditional probability: probability of the next model token given the preceding token sequence.
 - Tokenizer token type: vocabulary ID; token occurrence: a position in a tokenized sequence.
 
-The page uses beta_H for the Heaps exponent to avoid confusing it with beta, the offset parameter in the Zipf–Mandelbrot formula.
+The page uses beta_H for the Heaps exponent to avoid confusing it with beta, the offset parameter in the Zipf–Mandelbrot formula. The type-token ratio (TTR) is explicitly defined with *token* in its corpus-linguistic sense (a lexical occurrence), not as a tokenizer token.
 
 ## Claim-to-source ledger
 
@@ -111,7 +111,13 @@ The page uses beta_H for the Heaps exponent to avoid confusing it with beta, the
 | Independent corpus splits reduce correlated errors but do not remove every estimation bias | Piantadosi 2014; Pilgrim and Hills 2021 | Avoid presenting splitting as a complete solution; note residual uncertainty in rare-word ranks |
 | Multiple syntactic/semantic factors may contribute | Lestrade 2017 | Proposed explanation, not settled consensus |
 | Rare forms have fewer observed training examples in a fixed corpus | Direct consequence of lower count | Do not claim that frequency alone determines model performance |
-| Word-frequency counts differ from tokenizer-token counts | Definition of lexical type vs model token | Avoid drifting into a tokenization explanation |
+| Lexical type, lexical occurrence, tokenizer token type and token occurrence are four different counting units | Corpus-linguistic type/token distinction plus tokenizer vocabulary and sequence positions | Counts can coincide numerically under one-token-per-occurrence encoding, but need not |
+| The rescaled frequency-distribution shape can remain stable as text length grows within a source | Font-Clos, Boleda and Corral 2013, analyzed long novels | Applies to their samples and scaling analysis; not a universal language exponent |
+| Zipf–Mandelbrot parameters differ across language corpora and can associate with vocabulary and style measures | Koplenig 2018 | Associations are corpus- and language-dependent, not causal or intrinsic language constants |
+| Child-directed speech corpora show Zipf–Mandelbrot alpha estimates from 1.30 to 1.57 across five languages | Lavi-Rotbain and Arnon 2023, study 1 | Specific genre, corpus sizes and model; not directly interchangeable with simple Zipf alpha |
+| Marginal frequency is an average over context-conditioned probabilities | Law of total probability | Context variable is written as h to avoid collision with the Zipf scale constant C |
+| A multi-token word sequence has a probability given by successive next-token conditionals | Chain rule of probability | The model predicts tokenizer tokens, not lexical words as indivisible units |
+| Vocabulary growth and type-token ratio depend on sample length | Heaps scaling; Font-Clos et al. 2013 | Heaps exponent is distinct from the Zipf and Zipf–Mandelbrot parameters |
 
 ## Numerical example verification
 
@@ -228,6 +234,6 @@ The single synthetic Zipf curve has been replaced by an original comparison of a
 
 The text now answers the corpus-growth question conditionally: if a fixed Zipf-generating distribution is assumed, the theoretical exponent remains fixed while the count scale changes; empirical estimates can nevertheless vary as rare types, curvature, rank range and corpus composition change. Font-Clos et al. (2013) is cited for scaling stability within the analyzed books, not for a universal exponent.
 
-Heaps' law is introduced as a different question about vocabulary growth. Its exponent is written as beta_H to distinguish it from beta, the Zipf–Mandelbrot offset. The page also explains that marginal frequency aggregates contexts, whereas an autoregressive model predicts the next tokenizer token conditionally; a multi-token word sequence follows the chain rule.
+Heaps' law is introduced as a different question about vocabulary growth. Its exponent is written as beta_H to distinguish it from beta, the Zipf–Mandelbrot offset. The page also explains that marginal frequency aggregates contexts, whereas an autoregressive model predicts the next tokenizer token conditionally; a multi-token word sequence follows the chain rule. The context set is denoted by script H in the marginalization formula to avoid reusing C, the Zipf scale constant.
 
 **Validation status for this revision:** source-level checks are in progress. Quarto rendering, desktop/mobile inspection, external/local link checks, and novice-reader validation must be repeated; earlier green checks recorded above apply to earlier revisions and are not evidence for this new head.
