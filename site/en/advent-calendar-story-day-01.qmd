@@ -25,7 +25,8 @@ tags: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overvie
 -->
 
 <!--
-Editorial model: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md#porte-01--pourquoi-le-mot-je-revient-il-si-souvent
+Conceptual model: docs/advent-calendar-pilots/day-01-model.md
+Collection model: docs/advent-calendar-model.md
 Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
