@@ -28,7 +28,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:zipf-law-deep-dive", "leve
 The calendar story introduced the rank-frequency relation and its limits. This companion gathers the material that benefits from more room: richer models, cross-corpus comparisons, historical context, and practical uses in language technology.
 :::
 
-**Return to the story:** [Why does the word “I” appear so often?](advent-calendar-story-day-01.qmd).
+**Return to the story:** [From lexical frequencies to Zipf’s law](advent-calendar-story-day-01.qmd).
 
 ## The Zipf-Mandelbrot law {#zipf-mandelbrot-law}
 
@@ -78,6 +78,18 @@ These results show two things:
 **Caution when interpreting the table.** These figures concern speech addressed to children, not all written or spoken texts in each language. The corpora differ in size and are not identical in their properties. The comparison illustrates a cross-linguistic regularity in a specific empirical setting; it does not rank languages by some supposed “compliance with Zipf”.
 
 The study also found that the parameters depend on sample size and the choice of linguistic unit. The authors used a minimum threshold of 100,000 occurrences for their main estimates. They define a word by its orthographic form, aggregate conversations by language and randomly assign ranks to tied forms. Their result is described as *near-Zipfian*: an empirical approximation, not an exact power law. This is another reason not to draw general conclusions from our 196-occurrence text.
+
+## Evaluating a rank-frequency fit {#empirical-evaluation}
+
+A curve that looks linear on log-log axes is not enough to establish that a power law describes the data well. We must examine observed frequencies, deviations from the model, the selected rank range and parameter stability. Very rare forms are particularly difficult to estimate in a finite corpus.
+
+A methodological problem arises when ranks and frequencies are estimated from the same sample: a fluctuation that increases a form’s observed frequency can also move it up the ranking. Errors on the two axes are then dependent. Some apparent agreement with a rank-frequency relation may therefore come from the ranking procedure itself.
+
+Piantadosi (2014, Figure 1) illustrates this difficulty using the American National Corpus. The figure compares observed frequencies with a Zipf-Mandelbrot fit through a two-dimensional hexbin histogram. Ranks and frequencies are estimated from two independent subcorpora. Dispersion increases in the long tail, and the residuals retain structure that the fitted curve does not capture. [Read the paper and see Figure 1](https://doi.org/10.3758/S13423-014-0585-6).
+
+Splitting the subcorpora reduces bias associated with correlated rank and frequency errors; it does not solve every estimation problem. A sound evaluation should also compare residuals, check sensitivity to the rank range and avoid automatically preferring a more flexible model.
+
+**Takeaway:** a log-log plot is a representation tool. Model quality is judged by comparison with data and the robustness of the fit, not by the appearance of a straight line alone.
 
 ## A history older than its name
 
