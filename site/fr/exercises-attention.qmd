@@ -8,7 +8,7 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/exercises-attention"
-scope: "Exercices sur Q/K/V, l'agrégation pondérée, la mise à l'échelle et la variance des scores, le masque causal et l'attention multi-têtes."
+scope: "Exercices sur Q/K/V, l'agrégation pondérée, la mise à l'échelle et la variance des scores, le masque causal, l'attention multi-têtes et les variantes de partage K/V."
 purpose: "Travailler la collection d'exercices attention indépendamment du parcours conceptuel, avec des prérequis, des corrigés détaillés et des questions de transfert."
 suggested_route:
   previous: null
@@ -16,7 +16,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/exercises"]
   children: []
-related: ["fr/queries-keys-values", "fr/scaled-dot-product-attention", "fr/causal-masking", "fr/attention-score-scaling", "fr/cross-attention", "fr/transformer-block-walkthrough"]
+related: ["fr/queries-keys-values", "fr/queries-keys-values-advanced", "fr/scaled-dot-product-attention", "fr/causal-masking", "fr/attention-score-scaling", "fr/cross-attention", "fr/transformer-block-walkthrough"]
 tags: ["type:exercise-collection", "destination:practice", "topic:exercise-attention", "level:applied", "language:fr", "status:published"]
 -->
 
@@ -470,6 +470,8 @@ G. Tous les modèles ont autant de têtes de requête que de têtes clés/valeur
 <a id="at-f-kv-sharing-vs-projection-tying"></a>
 
 ### Exercice AT-F — Distinguer partage des têtes K/V et partage des paramètres {#ex-attention-kv-sharing-vs-projection-tying}
+
+**Préparation :** [Q/K/V — formulation mathématique et variantes](queries-keys-values-advanced.qmd), notamment la distinction entre partage des têtes et partage des paramètres.
 
 On considère un mécanisme d'attention avec $H_q=8$ têtes de requête, $H_{kv}=2$ têtes clé/valeur et une largeur par tête $d_h=64$.
 
