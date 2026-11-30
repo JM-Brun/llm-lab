@@ -46,3 +46,27 @@ tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional
 ::: {.language-switch}
 **Langue:** [Français](../../fr/exercises/sinusoidal-positional-encoding.qmd) · [English](../../en/exercises/sinusoidal-positional-encoding.qmd)
 :::
+
+
+## Porte 06 — Caractéristiques de Fourier et échelles fréquentielles {#fourier-features-day-06}
+
+Cet exercice utilise une banque générique de caractéristiques fréquentielles. Il illustre l'idée des *Fourier features* ; il ne reproduit pas la formule exacte de l'encodage positionnel sinusoïdal du Transformer.
+
+On souhaite représenter le signal :
+
+$$
+g(x)=\sin(2\pi x)+\frac{1}{5}\sin(16\pi x).
+$$
+
+On dispose d’abord d’une lecture linéaire alimentée uniquement par les caractéristiques $\sin(2\pi x)$ et $\cos(2\pi x)$.
+
+**Question :** cette représentation suffit-elle pour reconstruire exactement $g$ ? Quelle caractéristique faut-il ajouter pour rendre les deux composantes directement accessibles ?
+
+<details>
+<summary>Afficher la solution</summary>
+
+Non. La banque initiale donne accès à la fréquence d’un cycle sur l’intervalle, mais pas directement à celle de huit cycles. Il faut ajouter au minimum la caractéristique $\sin(16\pi x)$. Une banque symétrique peut ajouter la paire $\sin(16\pi x),\cos(16\pi x)$.
+
+Une lecture linéaire peut alors reconstruire le signal en combinant la première composante avec un poids de 1 et la seconde avec un poids de $\frac{1}{5}$. Cela démontre une propriété de cette représentation et de cette lecture linéaire ; cela ne signifie pas qu’un MLP sans ces caractéristiques serait incapable d’apprendre $g$.
+
+</details>

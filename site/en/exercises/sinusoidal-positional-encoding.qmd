@@ -46,3 +46,27 @@ tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/sinusoidal-positional-encoding.qmd) · [English](../../en/exercises/sinusoidal-positional-encoding.qmd)
 :::
+
+
+## Day 06 — Fourier features and frequency scales {#fourier-features-day-06}
+
+This exercise uses a generic frequency-feature bank. It illustrates the Fourier-features idea; it is not the exact sinusoidal positional-encoding formula used by the Transformer.
+
+Suppose we want to represent the signal:
+
+$$
+g(x)=\sin(2\pi x)+\frac{1}{5}\sin(16\pi x).
+$$
+
+We first use a linear readout supplied only with the features $\sin(2\pi x)$ and $\cos(2\pi x)$.
+
+**Question:** is this representation sufficient to reconstruct $g$ exactly? Which feature should we add to make both components directly accessible?
+
+<details>
+<summary>Show the solution</summary>
+
+No. The initial feature bank provides direct access to the frequency with one cycle over the interval, but not to the frequency with eight cycles. We need to add at least the feature $\sin(16\pi x)$. A symmetric bank may add the pair $\sin(16\pi x),\cos(16\pi x)$.
+
+A linear readout can then reconstruct the signal by combining the first component with weight 1 and the second with weight $\frac{1}{5}$. This demonstrates a property of this representation and linear readout; it does not mean that an MLP without these features would be unable to learn $g$.
+
+</details>
