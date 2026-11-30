@@ -217,10 +217,10 @@ Des différences empiriques entre langues sont observées, mais $\alpha$ n'est p
 La **richesse lexicale** pose une autre question : combien de types distincts observe-t-on quand le nombre d'occurrences augmente ? La loi de Heaps décrit souvent cette croissance par :
 
 $$
-V(N)\approx K N^\beta, \qquad 0<\beta<1,
+V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
 $$
 
-où $N$ est le nombre d'occurrences lexicales et $V(N)$ le nombre de types distincts observés. La loi de Zipf décrit, elle, la fréquence d'un type en fonction de son rang. Les exposants $\alpha$ et $\beta$ ne mesurent donc pas la même chose. Des relations entre eux peuvent être dérivées sous certaines hypothèses, et des corrélations empiriques ont été observées, mais il n'existe pas de correspondance universelle simple. La taille du vocabulaire dépend aussi de la longueur échantillonnée : comparer directement des rapports type–occurrence sans contrôler $N$ peut être trompeur.
+où $N$ est le nombre d'occurrences lexicales et $V(N)$ le nombre de types distincts observés. La loi de Zipf décrit, elle, la fréquence d'un type en fonction de son rang. Les exposants $\alpha$ et $\beta_H$ ne mesurent donc pas la même chose. Le symbole $\beta$ est aussi utilisé pour le décalage de la loi de Zipf–Mandelbrot : $\beta_H$ désigne ici l'exposant de Heaps et ne doit pas être confondu avec ce paramètre. Des relations entre les exposants de Zipf et de Heaps peuvent être dérivées sous certaines hypothèses, et des corrélations empiriques ont été observées, mais il n'existe pas de correspondance universelle simple. La taille du vocabulaire dépend aussi de la longueur échantillonnée : comparer directement des rapports type–occurrence sans contrôler $N$ peut être trompeur.
 
 Koplenig (2018) observe justement des associations entre les paramètres de Zipf–Mandelbrot, la taille du vocabulaire et des indicateurs stylistiques, mais leur importance varie selon les langues. [L'étude complète](https://doi.org/10.1515/cllt-2014-0049) et le tableau multilingue de [l'approfondissement](zipf-law-deep-dive.qmd#observations-multilingues) permettent d'examiner ces résultats.
 
