@@ -32,7 +32,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *Calendrier de l’Avent 2026 · Porte 1 · environ 15 minutes*
 
-Une distribution de fréquences peut être représentée de plusieurs façons. Le classement des formes par fréquence construit une suite non croissante ; ce constat, en partie imposé par la définition du rang, ne suffit donc pas à caractériser le phénomène. La question intéressante porte sur la forme quantitative de cette décroissance : une relation mathématique simple, comme la loi de Zipf, décrit-elle correctement les données, et dans quelles limites ? Nous allons construire une distribution à partir d’un texte, puis examiner ce que le modèle permet réellement d’affirmer.
+Dans un texte, certains mots reviennent souvent, tandis que beaucoup d’autres n’apparaissent qu’une ou deux fois. Pour le vérifier, nous allons compter les mots d’un court extrait et les classer du plus fréquent au moins fréquent. Nous verrons ensuite si la façon dont les fréquences diminuent peut être décrite par une relation mathématique simple : la loi de Zipf. Et surtout, nous examinerons ce que cette relation permet — ou non — de conclure.
 
 > **Prérequis** — aucune connaissance préalable en linguistique quantitative n'est nécessaire. Les notions de corpus, de type et d'occurrence sont introduites ici ; les logarithmes sont rappelés au moment où ils deviennent utiles.
 
@@ -79,6 +79,8 @@ La notion de type dépend elle aussi de la convention. Ici, « chante » et « c
 
 ### Le comptage et le classement
 
+Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Quand plusieurs formes ont la même fréquence, elles partagent plusieurs rangs.
+
 | Forme(s) | Occurrences par forme | Rang(s) |
 |---|---:|---:|
 | je | 13 | 1 |
@@ -94,11 +96,11 @@ Le mot « je » arrive en tête parce que le récit est à la première personne
 
 Plusieurs formes ont la même fréquence. Elles occupent alors un intervalle de rangs : « à » et « le » sont aux rangs 4 et 5, sans qu’il y ait de raison substantielle de privilégier l’une plutôt que l’autre. Le tableau indique donc des intervalles pour les ex æquo.
 
-Le tableau décrit ce texte, pas le français en général. Ses 217 occurrences sont beaucoup trop peu nombreuses pour estimer de manière fiable un exposant de loi de puissance. La distribution dépend notamment du genre, du sujet, de la période, de la taille du corpus, des unités retenues et de la normalisation. **Cet exemple apprend à construire un classement ; il ne constitue pas un test de la loi de Zipf.**
+Le tableau décrit ce texte, pas le français en général. Les 86 formes qui n’apparaissent qu’une fois sont appelées des **hapax**. Elles constituent une partie de la *longue traîne* : beaucoup de formes sont rares, même si quelques-unes reviennent très souvent. Avec seulement 217 occurrences, notre extrait est beaucoup trop court pour estimer de manière fiable un exposant de loi de puissance. La distribution dépend aussi du genre, du sujet, de la période, de la taille du corpus, des unités retenues et de la normalisation. **Cet exemple apprend à construire un classement ; il ne constitue pas un test de la loi de Zipf.**
 
 ## 2. La loi de Zipf : une approximation rang-fréquence
 
-Le tri par fréquence impose déjà que la suite des fréquences soit non croissante. Ce qui n’est pas garanti par le classement, c’est sa forme précise : la fréquence baisse-t-elle selon une loi de puissance, et avec quelle pente ? La loi de Zipf propose une approximation de cette relation :
+Le classement nous indique quelles formes sont les plus fréquentes. Mais il ne nous dit pas encore comment leur fréquence diminue quand le rang augmente. Est-ce que cette diminution suit une forme mathématique régulière ? La loi de Zipf propose une approximation simple :
 
 $$
 f(r) \propto \frac{1}{r^\alpha}
