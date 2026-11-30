@@ -97,3 +97,48 @@ La conclusion ci-dessus est **spécifique à la modélisation des contributions 
 Elle ne constitue pas une interdiction générale d'étendre PAGE-MAP v1. L'audit distinct du contrat PAGE-MAP daté du 27 novembre autorise en principe des extensions additives facultatives, si chaque champ est documenté, validé et testé dans ses consommateurs. Son cas d'usage `estimated_reading_minutes` répond à une autre question éditoriale et doit suivre son propre contrat et sa propre calibration.
 
 Il faut donc appliquer une règle de décision par usage : **ne pas ajouter un champ parce qu'une dimension éditoriale est intéressante ; l'ajouter uniquement si aucune représentation existante ne répond au besoin et si tous ses consommateurs sont explicitement pris en charge.** Les décisions « pas de champ pour les contributions » et « extension facultative possible pour une durée de lecture » sont compatibles.
+
+
+## 7. Comparaison transversale des contributions — audit de synthèse (2026-11-30)
+
+**Nature de cette section :** comparaison des vingt lignes de la matrice et des dossiers de synthèse qu'elles référencent. Elle identifie les frontières conceptuelles à préserver et les transitions qui méritent une attention éditoriale. Ce n'est pas une nouvelle relecture indépendante de chaque page ni une certification de leur rendu ; les preuves page/FR/EN restent dans les dossiers cités par ligne.
+
+### 7.1 Les frontières qui donnent sa cohérence au parcours
+
+| Frontière | Ce que la première page établit | Ce que la suivante doit ajouter — sans répéter | Risque de confusion à contrôler |
+|---|---|---|---|
+| `text-data` → `embedding-space` | Le tokenizer transforme le texte en unités et IDs ; l'ID est une adresse dans un vocabulaire, pas une coordonnée numérique. | Le lookup associe cet ID à une ligne vectorielle ; l'égalité des occurrences à table fixée et l'invariance sous renumérotation cohérente sont des propriétés du contrat d'indexation. | Prendre la valeur numérique de l'ID pour une grandeur, ou attribuer au seul tableau d'embeddings l'invariance du modèle complet alors que les autres structures indexées par vocabulaire doivent aussi être permutées. |
+| `embedding-space` → `positional-encoding` → `contextualized-representations` | Le lookup fournit un vecteur initial ; il ne constitue pas encore un état dépendant du contexte. | L'information positionnelle introduit une information d'ordre ; les blocs transforment ensuite les états en fonction des positions accessibles. | Confondre position et visibilité causale, ou appeler « contextualisé » le vecteur de lookup initial. La contextualisation ne garantit ni une géométrie sémantique particulière ni une interprétation causale d'une tête. |
+| `transformer` → `queries-keys-values` → `scaled-dot-product-attention` → `causal-masking` | Le bloc combine sous-couches d'attention et MLP ; l'entraînement exploite le parallélisme sur les positions tandis que la génération reste autorégressive. | Q/K calculent les compatibilités, V porte le contenu agrégé ; l'opérateur sépare scores, scaling, masque, softmax sur les clés et agrégation ; le masque causal définit les positions accessibles. | Traiter Q/K/V comme trois flux indépendants, interpréter les poids comme explication/attribution, confondre softmax d'attention et softmax vocabulaire, ou confondre masque d'attention et masque de loss. |
+| `logits` → `probabilities` → `entropy` | Les logits sont des scores non normalisés par classe du vocabulaire ; softmax produit une distribution. | L'entropie caractérise la dispersion de toute la distribution prédictive. | Lire un logit comme une probabilité, une distribution normalisée comme une garantie de calibration/vérité, ou une faible entropie comme une certitude correcte. |
+| `entropy` → `generation` / `likelihood` / `cross-entropy` | L'entropie porte sur la distribution prédictive complète. | La génération sélectionne un token ; le scoring évalue la probabilité d'une cible observée sur un préfixe de référence ; la cross-entropy exprime le coût d'une cible sous la distribution prédite. | Confondre surprisal d'une cible, entropie prédictive et cross-entropy ; traiter le décodage glouton local comme un maximum de vraisemblance de séquence ; présenter génération et scoring comme une même opération. |
+| `cross-entropy` → `loss` → `gradients` → `training-loop` | La cross-entropy donne la pénalité associée à une cible et une distribution prédite. | La loss définit quelles positions cibles sont agrégées et comment ; les gradients propagent la dérivée ; l'optimiseur met ensuite à jour les paramètres, puis une nouvelle passe avant recalcule les prédictions. | Confondre pénalité locale et objectif agrégé, décalage cible et contexte, masque de loss et masque causal, gradient et mise à jour des paramètres. |
+| `generation` / `likelihood` → `in-context-learning` / `context-engineering` | Génération et scoring réutilisent la même distribution conditionnelle mais suivent des préfixes et objectifs différents. | ICL étudie l'adaptation conditionnée par des démonstrations à paramètres fixes ; l'ingénierie du contexte traite la sélection, l'organisation, la transmission et l'accès aux informations dans un système. | Transformer l'ordre de lecture en dépendance computationnelle ; assimiler ICL à fine-tuning ou RAG ; confondre informations stockées/récupérées, séquence effectivement transmise et positions visibles par le modèle. |
+
+### 7.2 Redondances apparentes qui sont en réalité des distinctions nécessaires
+
+Les récurrences suivantes ne justifient pas de fusionner les pages : elles correspondent à des objets ou niveaux différents et doivent être maintenues explicitement.
+
+- **Softmax et normalisation** apparaissent dans l'attention, la distribution sur le vocabulaire et la cross-entropy, mais leurs axes, leurs objets et leurs conséquences diffèrent.
+- **Les masques** apparaissent dans l'attention causale et l'objectif d'apprentissage ; le premier contraint l'information accessible au calcul, le second détermine quelles prédictions contribuent à la loss.
+- **Les préfixes** interviennent dans la contextualisation, la génération, le scoring et l'ICL ; il faut distinguer préfixe accessible, préfixe généré et préfixe de référence.
+- **L'incertitude et les probabilités** traversent logits, probabilités, entropie, surprisal et cross-entropy ; les objets mathématiques ne sont pas interchangeables.
+- **Les paramètres** sont présents dans l'architecture, l'ICL, le scoring et l'entraînement ; « paramètres fixes pendant l'usage » et « paramètres modifiés par l'optimiseur » décrivent des régimes distincts.
+
+### 7.3 Transitions et risques à conserver dans les revues de page
+
+1. **Contrat tokenizer–poids.** La matrice place correctement l'ID et le lookup dans des pages voisines. L'invariance par renumérotation est utile comme conséquence du contrat, mais son développement est actuellement distribué entre text-data, Practice et fiche de révision. Ne pas déplacer toute la démonstration dans le cœur d'embedding-space sans constater un besoin de compréhension dans cette leçon.
+2. **Position versus causalité.** C'est une frontière transversale particulièrement importante : l'encodage positionnel renseigne sur l'ordre ; le masque détermine la visibilité ; la contextualisation dépend du préfixe accessible. Garder les trois étapes distinctes plutôt que créer une relation de prérequis artificielle.
+3. **Distribution prédictive comme point de branchement.** Génération, scoring, évaluation et entraînement réutilisent une distribution conditionnelle commune, mais leurs cibles, boucles et effets sur les paramètres diffèrent. Le parcours de lecture ne doit pas être interprété comme un ordre d'exécution ou un DAG de dépendances computationnelles.
+4. **Context-use est un niveau système/pédagogique.** ICL et context engineering sont des usages et méthodes de conditionnement du modèle, non des opérations supplémentaires du forward pass. Leur position dans le parcours est une progression de compréhension, pas une étape de calcul.
+5. **Contribution de la page versus preuve de source.** Les conséquences dérivées par le projet (par exemple une propriété d'invariance ou un gradient indirect) doivent rester explicitement marquées comme telles, avec prémisses et raisonnement ; elles ne doivent pas être attribuées à une source qui n'énonce pas ce résultat.
+
+### 7.4 Résultat de cette comparaison
+
+- **Aucune fusion de leçons ni nouveau concept/edge/étape de route n'est justifié par cette comparaison.**
+- Les distinctions les plus structurantes sont déjà représentées dans les vingt contributions et dans le [graphe computationnel et ses branches](../canonical-computational-spine.md).
+- Les répétitions identifiées sont majoritairement des réapparitions d'un même mot pour des objets différents ; elles constituent des garde-fous pédagogiques, pas des doublons à supprimer.
+- Le contrôle éditorial utile consiste à vérifier que chaque page explicite sa frontière avec la page voisine, sans reprendre tout son contenu. Les points 1–5 ci-dessus servent de critères ciblés pour les prochaines revues rendues.
+- Cette comparaison ne ferme pas les contrôles de rendu FR/EN, mobile, clavier, lecteur d'écran ou compréhension par les apprenants. Elle ne modifie pas le statut de ces contrôles.
+
+Aucune modification de PAGE-MAP, du registre de concepts, du parcours ou du graphe computationnel n'est proposée.
