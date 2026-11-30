@@ -124,6 +124,9 @@ days:
       en: "en/advent-calendar-story-day-06"
     page_status: in-progress
     lesson_scope: "Caractéristiques de Fourier, échelles fréquentielles et biais spectral, avec le codage positionnel comme application."
+    practice_page:
+      fr: "fr/sinusoidal-positional-encoding-exercises"
+      en: "en/sinusoidal-positional-encoding-exercises"
     experiment: "Tracer plusieurs composantes sinusoïdales et comparer leurs variations selon la position."
   - day: 7
     id: attention-as-retrieval

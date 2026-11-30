@@ -1,5 +1,54 @@
 # Advent calendar — remaining work and session handoff
 
+## Current operational snapshot — 2026-11-30
+
+The calendar remains **in production, but not collection-validated or learner-validated**. Do not infer acceptance from public availability, merged content PRs or green CI.
+
+### Changes since 2026-11-28
+
+- [PR #1822](https://github.com/JM-Brun/llm-lab/pull/1822) merged the corrected first-five handoff. Its 2026-11-28 status remains the baseline for the first-five page owners and the collection-level gate.
+- [PR #1823](https://github.com/JM-Brun/llm-lab/pull/1823) merged the immutable GPT-2 tokenizer revision and printed `transformers` version in the bilingual Practice probe. Day 03's tokenizer reproducibility placeholder is therefore resolved; do not repeat this edit.
+- [PR #1824](https://github.com/JM-Brun/llm-lab/pull/1824) is open for the separate `language-representation` Practice bridge. It is not calendar-specific and must not be counted as a Day 03 calendar completion.
+- [PR #1826](https://github.com/JM-Brun/llm-lab/pull/1826) moves the Day 06 Fourier-feature transfer question and worked answer from the bilingual story drafts into the existing bilingual sinusoidal positional-encoding Practice companion. The active manifest now records both `practice_page` destinations. No new exercise page or workflow is introduced. CI, Quarto/browser and secret-scanning checks are pending on the current head.
+- Day 06 remains `in-progress` in the editorial manifest and `planned` in the page front matter. The story is not added to the public render list; the public Practice page does not link back to an unpublished story.
+
+### PR #1826 validation and scientific review update — 2026-11-30
+
+The initial CI attempt failed the two bilingual generated-map freshness tests because the Practice page's map-facing `summary`, `scope` and `purpose` had been changed without regenerating the map. Those metadata values were restored.
+
+A subsequent run on PR head `e2d4df05fdfff0d18916c4bb78577700dbc78e91` completed with **843 passed, 2 failed, 1 skipped**. The remaining failures are again the two generated-map freshness tests. This time the generator's expected payload includes the new Day 06 Practice section heading and the related-page projection. The earlier conclusion that map regeneration was unnecessary was incorrect. Regenerate the bilingual map artifacts with the repository's canonical command (`uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`); do not hand-edit generated files. Then rerun the full CI suite.
+
+The same head has a successful Quarto site workflow and successful secret scanning. The full CI workflow is failed due to the two map freshness assertions; it is not green. GitHub currently reports `mergeable: true` but `mergeable_state: unstable`; the required CI suite is not green, so do not merge.
+
+The Day 06 scientific review also records:
+- the numerical one-cycle/eight-cycle comparison is consistent with the stated zero-phase sine functions;
+- the generic Fourier-feature mapping is distinguished from the original Transformer's fixed sinusoidal encoding;
+- the story explicitly notes learned absolute embeddings, relative score biases and RoPE as alternatives, and links to the canonical overview;
+- Rahaman et al.'s frequency-dependent learning-speed result is described as a learning bias, not a representational impossibility; Tancik et al.'s result is bounded to coordinate-based MLPs and low-dimensional function-learning tasks.
+
+The successful Quarto run's browser artifact ([run 46384804945](https://github.com/JM-Brun/llm-lab/actions/runs/46384804945)) was also inspected manually. It contains only the existing FR/EN Practice companion pages, not the unpublished story. At desktop (1440 px) and mobile (390 px), all four cases returned HTTP 200, showed all 19 MathJax expressions rendered, and had no horizontal overflow. The Day 06 heading is present in the page TOC, its anchor is keyboard-focusable, and the native solution disclosure is keyboard-operable. However, the EN mobile breadcrumb crowds/overlaps the page title. The desktop keyboard audit also records MathJax 4 TypeErrors in `addSpeech`/`tabKey` when focusing math (8 EN, 4 FR); keyboard traversal stops after 11 of 75 expected focusable elements. Axe reports zero violations but one incomplete check. Treat these as unresolved responsive/accessibility anomalies, not as a pass. A baseline comparison is needed before attributing the MathJax errors to this change.
+
+On the latest inspected head (`e8b7c98d818fb121114e93a62b66870181274737`), CI again completed with **843 passed, 2 failed, 1 skipped**. The only failures remain the FR/EN generated-map freshness assertions: the expected payload contains the new Day 06 Practice section heading and the related-page link. Quarto site/browser and secret scanning passed. The canonical generator command is documented above; generated artifacts must be produced by `site/tools/build_learning_map.py`, not edited manually.
+
+The new Quarto browser artifact ([run 46392931134](https://github.com/JM-Brun/llm-lab/actions/runs/46392931134)) confirms HTTP 200 in all four FR/EN desktop/mobile Practice cases, all 20 MathJax expressions rendered, and no horizontal overflow. Replacing decimal `0.2` with exact `1/5` did not resolve the keyboard problem: traversal still reaches only 11 of 76 expected focusable elements in both desktop languages; FR reports 8 MathJax page errors, EN reports none. Axe has zero violations and one incomplete check. Treat keyboard/screen-reader accessibility as unresolved.
+
+The same screenshots do not reproduce the previously suspected EN mobile breadcrumb/title collision: the breadcrumb wraps in its own region. Speculative CSS PR #1832 was closed without merge. The artifact does not render the unpublished Day 06 story pages.
+
+A further source review against the canonical sinusoidal-encoding deep dive identified a units distinction worth making explicit. The generic Fourier-feature expression uses $2\\pi b_j x$ with $b_j$ in cycles per coordinate unit, whereas the original Transformer's formula uses angular frequency $\\omega_i=10000^{-2i/d_{\\text{model}}}$ in radians per position. The FR/EN drafts now state the conversion $b_i=\\omega_i/(2\\pi)$ when $x=p$ is the integer position index. This is a scientific-precision improvement, not a change to the story's scope.
+
+Still not completed: rendered inspection of the story (it remains unpublished), keyboard/screen-reader review, manual mobile/desktop inspection, and non-specialist comprehension evidence. No manifest publication-state change is justified.
+
+### Current execution order
+
+1. Check all required validations for PR #1826. Do not merge on source checks alone.
+2. Continue Day 06's scientific review and the checks in #1671: exact scope of Fourier features vs the original Transformer sinusoidal encoding, frequency/phase example, claims and sources, then rendered FR/EN, accessibility and novice evidence before publication.
+3. Preserve the first-five gate in #1664 and page-level issues #1653, #1666–#1669. In particular, manual responsive/accessibility review and actual novice observations remain outstanding; do not generalize one reader's evidence.
+4. Continue the 24-day canonical crosswalk in #1513 only after consuming page-owner decisions. Keep generation, observed-target scoring/evaluation and training distinct; Q/K/V remains inside Transformer blocks.
+
+The Practice destination change in #1826 closes only a content-placement/navigation subtask. It does not accept Day 06, close #1671, change the public calendar count, or make the collection release-ready.
+
+---
+
 ## Current operational snapshot — 2026-11-28
 
 The calendar remains **implemented but not collection-validated or learner-validated**. Published pages and green CI are not acceptance evidence.
@@ -10,6 +59,7 @@ The calendar remains **implemented but not collection-validated or learner-valid
 - The first-five FR/EN source comparison is documented in a new comment on [#1664](https://github.com/JM-Brun/llm-lab/issues/1664). It is explicitly source-level, not a rendered or learner review.
 - [PR #1816](https://github.com/JM-Brun/llm-lab/pull/1816) is merged. The canonical Day 04 FR/EN pages now include the XOR visual and four-case worked calculation. All required checks, including Quarto/browser, passed.
 - [PR #1817](https://github.com/JM-Brun/llm-lab/pull/1817) is merged. It brings the controlled *bank* contrast to the opening of the canonical Day 05 FR/EN pages and adds a conceptual diagram. All required checks, including Quarto/browser, passed.
+- [PR #1831](https://github.com/JM-Brun/llm-lab/pull/1831) is merged (squash commit `5a2815bf8115f486cbbe7772408e9acf6c483115`). The Day 05 *bank* example now holds the continuation fixed (`collapsed`) and varies only the left context. FR/EN CI, Quarto/browser and secret scanning passed; browser artifacts show no overflow, no page errors, zero Axe violations and complete desktop keyboard focus traversal.
 - [PR #1819](https://github.com/JM-Brun/llm-lab/pull/1819) is merged (squash commit `a75b1a0f9ba4bf48ddf2c884f54cded4a1432db2`). Day 03 now points to the existing published bilingual `exercises-text-data` collection through `practice_page` and exposes its tokenizer-inspection anchor in a dedicated Practice section; no new exercise page was created. CI, Quarto site and secret scanning all passed.
 - Days 04–05 reuse their canonical Deepen pages. No duplicate calendar pages, concepts, computational nodes, prerequisite edges or per-concept workflows were introduced.
 
@@ -21,7 +71,7 @@ The calendar remains **implemented but not collection-validated or learner-valid
 | 02 — Surprisal | Quantitative core and manifest wording aligned; not accepted | Scientific/rendered/novice review in #1666 |
 | 03 — Tokenizer | Narrative and cost boundaries implemented; reuse audit open | Mobile/browser, anchors, rights, reproducibility and novice review in #1667 |
 | 04 — Geometry | XOR visual and worked calculation merged via #1816 | Mobile/accessibility, sources and novice review in #1668 |
-| 05 — Contextualization | Story-led opening and controlled-context diagram merged via #1817 | Mobile/accessibility, anchor and novice review in #1669 |
+| 05 — Contextualization | Story-led opening, conceptual diagram and fixed-continuation minimal pair merged via #1817 and #1831 | Independent novice review and remaining manual acceptance evidence in #1669 |
 
 Days 01–03 remain complementary statistical perspectives, **not prerequisites**: marginal lexical frequency, conditional surprisal and tokenizer segmentation answer different questions. Days 04–05 need distinct concrete contrasts but must not duplicate canonical explanations.
 

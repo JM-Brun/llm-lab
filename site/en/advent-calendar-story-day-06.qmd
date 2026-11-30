@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["en/positional-encoding"]
+related: ["en/positional-encoding","en/sinusoidal-positional-encoding-exercises"]
 tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-sine-wave", "level:overview", "language:en", "status:planned"]
 -->
 
@@ -36,26 +36,25 @@ One idea is to transform the coordinate into several sinusoidal features. This i
 
 ## One coordinate, several scales
 
-Consider a normalized coordinate $x \in [0,1]$ and the function:
+Consider a normalized coordinate $x \in [0,1]$ and two zero-phase sinusoidal components:
 
 $$
-f(x)=\sin(16\pi x).
+s_1(x)=\sin(2\pi x),\qquad s_8(x)=\sin(16\pi x).
 $$
 
-This function completes eight oscillations over the interval [0,1]. A few values make this visible:
+The first completes one cycle over the interval; the second completes eight. The table compares their values at the same positions. Decimal values are rounded to three places.
 
-| $x$ | $16\pi x$ | $f(x)$ |
-|---:|---:|---:|
-| 0 | 0 | 0 |
-| $1/32$ | $\pi/2$ | 1 |
-| $1/16$ | $\pi$ | 0 |
-| $3/32$ | $3\pi/2$ | -1 |
-| $1/8$ | $2\pi$ | 0 |
+| $x$ | $2\pi x$ | $s_1(x)$ | $16\pi x$ | $s_8(x)$ |
+|---:|---:|---:|---:|---:|
+| $0$ | $0$ | $0$ | $0$ | $0$ |
+| $1/32$ | $\pi/16$ | $0.195$ | $\pi/2$ | $1$ |
+| $1/16$ | $\pi/8$ | $0.383$ | $\pi$ | $0$ |
+| $3/32$ | $3\pi/16$ | $0.556$ | $3\pi/2$ | $-1$ |
+| $1/8$ | $\pi/4$ | $0.707$ | $2\pi$ | $0$ |
 
-A linear readout of the number $x$ alone cannot reproduce this oscillation exactly. But if the input already contains the feature $\sin(16\pi x)$, a simple linear readout can recover $f(x)$ exactly: it only needs a weight of 1 on that coordinate.
+A linear readout of the number $x$ alone cannot reproduce these oscillations exactly. But if the input already contains the feature $s_8(x)$, a linear readout can recover that component exactly: it only needs a weight of 1.
 
 This small example does not prove that a nonlinear network cannot learn the function from $x$. It shows something more specific: **the chosen representation determines which variations are directly accessible to a given readout**.
-
 ![Two frequencies over the same interval: one slow oscillation and eight rapid oscillations.](../images/advent-frequency-scales.svg){#fig-advent-frequency-scales width=95%}
 
 *The coordinate $x$ spans the same interval in both panels. Only the frequency changes.*
@@ -86,7 +85,7 @@ $$
 ].
 $$
 
-Each frequency $b_j$, measured in cycles per unit of $x$, provides a pair of coordinates. Low frequencies change slowly as $x$ varies; high frequencies change more quickly. The representation therefore gives the model several “clocks” that do not tick at the same rate.
+Each frequency $b_j$, measured in cycles per unit of $x$, provides a zero-phase pair: at $x=0$, the sine is 0 and the cosine is 1. With $m$ frequencies, the mapping has $2m$ scalar features. The original Transformer therefore uses $d_{\text{model}}/2$ sine/cosine pairs in a positional vector of even dimension $d_{\text{model}}$. Note the units: when $x=p$ is the integer position index, the original formula uses angular frequencies $\omega_i=10000^{-2i/d_{\text{model}}}$ in radians per position. In the $\sin(2\pi b_i x)$ convention used here, this corresponds to $b_i=\omega_i/(2\pi)$ cycles per position. Low frequencies change slowly as $x$ varies; high frequencies change more quickly. The representation therefore gives the model several “clocks” that do not tick at the same rate.
 
 We can think of the frequency choice as a choice of resolution:
 
@@ -106,6 +105,8 @@ This is an idea related to *Fourier features*: transform a coordinate into a vec
 - the *Fourier features* studied by Tancik and co-authors use a coordinate mapping whose frequencies are sampled from a distribution;
 - in the Transformer, the positional vector is added to the token embedding; it does not replace lexical content or the attention computation.
 
+This mechanism is not universal. Other models learn absolute positional embeddings; others encode relations between positions, for example through biases added to attention scores or through **RoPE**, which applies rotations to $Q$ and $K$. The [positional-encoding lesson](positional-encoding.qmd) compares these mechanisms and their points of injection.
+
 The sine wave does not mean that text is periodic. It provides a coordinate system for positions. The model then combines this signal with token content and learns during training which information to use.
 
 The algebraic property that relates a fixed offset to a linear transformation of each pair is important, but it is already derived in the [canonical positional-encoding lesson](positional-encoding.qmd). This story takes a different angle: why a bank of frequencies can be a useful representation of a coordinate, and why the choice of those frequencies influences what a network learns easily.
@@ -120,26 +121,9 @@ Three cautions prevent overly strong conclusions.
 
 Nor is spectral bias a uniform law that applies to every architecture, dataset or training regime. The cited results describe particular network families and settings. They provide a framework for reasoning, not an automatic prediction of every LLM's behaviour.
 
-## Try it
+## Practice
 
-Suppose we want to represent the signal:
-
-$$
-g(x)=\sin(2\pi x)+0.2\sin(16\pi x).
-$$
-
-We first use a linear readout supplied only with the features $\sin(2\pi x)$ and $\cos(2\pi x)$.
-
-**Question:** is this representation sufficient to reconstruct $g$ exactly? Which feature should we add to make both components directly accessible?
-
-<details>
-<summary>Show the solution</summary>
-
-No. The initial feature bank provides direct access to the frequency with one cycle over the interval, but not to the frequency with eight cycles. We need to add at least the feature $\sin(16\pi x)$. A symmetric bank may add the pair $\sin(16\pi x),\cos(16\pi x)$.
-
-A linear readout can then reconstruct the signal by combining the first component with weight 1 and the second with weight 0.2. This demonstrates a property of this representation and linear readout; it does not mean that an MLP without these features would be unable to learn $g$.
-
-</details>
+The transfer question on combining frequency components with a linear readout is collected in the [dedicated sinusoidal positional-encoding exercises](exercises/sinusoidal-positional-encoding.qmd#fourier-features-day-06). This keeps the story concise while allowing the practice material to grow independently.
 
 ## Further reading
 
