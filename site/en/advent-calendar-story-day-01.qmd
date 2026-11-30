@@ -115,7 +115,7 @@ where:
 - $\alpha$ is the exponent of the law, estimated from data;
 - $\propto$ means “is proportional to”.
 
-The classical form of Zipf’s law corresponds to $\alpha = 1$. In observed data, the estimated exponent may differ from 1. For a corpus-dependent constant $C$, we can write:
+In the classical form of Zipf’s law, we set $\alpha = 1$. The relation then becomes, for a corpus-dependent constant $C$:
 
 $$
 f(r) \approx \frac{C}{r}
@@ -175,13 +175,13 @@ $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-After the prefix “The capital of France is…”, the probability of the token sequence encoding “Paris” depends on the context and the tokenizer. It cannot be inferred from the overall frequency of “Paris”. A unit that is infrequent across the corpus may be highly probable after a particular prefix; a globally frequent unit may be unlikely in that context.
+After the prefix “The capital of France is…”, the probability of the token sequence encoding “Paris” depends on the context and the tokenizer. It cannot be inferred from the overall frequency of “Paris”. A form that is rare in the corpus may correspond to a token sequence that is highly probable after a particular prefix; conversely, a frequent form may be unlikely in that context.
 
-Frequencies observed in training data describe the overall distribution of units; they do not directly determine the conditional probabilities learned by the model. BPE does not follow from Zipf’s formula: after tokenization, we can count the frequencies of the resulting tokenizer tokens. This gives us a distribution that differs from the one over orthographic forms. The mechanics of segmentation are introduced in the [tokenization strategies lesson](tokenization-strategies.qmd).
+Frequencies observed in training data describe the overall distribution of lexical forms; they do not directly determine the conditional probabilities learned by the model. BPE does not follow from Zipf’s formula: after tokenization, we can count the frequencies of the resulting tokenizer tokens. This gives us a distribution that differs from the one over orthographic forms. The mechanics of segmentation are introduced in the [tokenization strategies lesson](tokenization-strategies.qmd).
 
 ## 5. A regularity, not a universal law
 
-An approximate straight line on a log-log plot (with both axes logarithmic) is not enough to prove that a power-law mechanism generated the data. Several difficulties must be considered:
+An approximate straight line on a log-log plot is not enough to establish that the distribution follows a power law. Several difficulties must be considered:
 
 - **Dependence between rank and frequency.** If both are estimated from the same sample, a random fluctuation can increase a word’s observed frequency and move it up the ranking. The two axes are then not independent.
 - **The long tail.** Rare forms are numerous, but their frequencies are difficult to estimate precisely in a finite corpus.
