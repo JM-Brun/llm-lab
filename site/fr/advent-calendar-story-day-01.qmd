@@ -60,23 +60,39 @@ Nous appliquons les conventions suivantes :
 - aucune lemmatisation : les formes fléchies restent distinctes ;
 - les traits d’union sont traités comme des séparateurs.
 
-Avec ces conventions, le texte contient **217 occurrences lexicales et 125 types orthographiques distincts**. Ces nombres sont reproductibles à partir du texte ci-dessus et des règles indiquées.
+Avec ces conventions, le texte contient **217 occurrences lexicales et 125 types orthographiques distincts**. Ces nombres sont reproductibles à partir du texte ci-dessus et des règles indiquées. La version anglaise utilise un autre extrait : ses comptages ne sont donc pas directement comparables à ceux-ci et ne servent pas à comparer les deux langues.
 
-### Type, occurrence lexicale et token de tokenizer : trois notions à distinguer
+### Quatre unités de comptage : types et occurrences avant et après tokenisation
 
-Le mot *token* est utilisé dans deux contextes proches, mais différents.
+Il faut distinguer deux opérations : **compter les formes du texte** et **découper ce texte avec un tokenizer**.
 
-| Notion | Définition | Exemple |
+| Notion | Ce que l'on compte | Unité |
 |---|---|---|
-| **Type lexical** (*word type*) | Une forme orthographique distincte après normalisation | « je » est un type |
-| **Occurrence lexicale** (*word token*) | Une apparition concrète d'une forme dans le texte | « je » apparaît 13 fois : 13 occurrences |
-| **Token de tokenizer** (*model token*) | Une unité produite par un tokenizer et représentée par un identifiant dans le vocabulaire du modèle | La forme « je » peut être encodée par un ou plusieurs tokens de modèle selon le tokenizer |
+| **Type lexical** (*word type*) | Chaque forme orthographique distincte après normalisation, une seule fois | Une forme, par exemple « je » |
+| **Occurrence lexicale** (*word occurrence*) | Chaque apparition concrète d'une forme dans le texte | Une position dans le texte |
+| **Type de token** (*token type*) | Chaque identifiant distinct du vocabulaire du tokenizer | Un ID du vocabulaire |
+| **Occurrence de token** (*token occurrence*) | Chaque position occupée par un token après tokenisation | Une position dans la séquence du modèle |
 
-Les deux usages de *token* sont liés, mais ne sont pas interchangeables. Une occurrence lexicale est une position dans le texte ; un token de tokenizer est une unité de représentation. Un mot peut être découpé en plusieurs tokens de modèle, et un tokenizer peut aussi traiter la ponctuation, les espaces ou des fragments de mots comme des unités distinctes.
+Le mot *token* est donc ambigu : il peut désigner une unité du vocabulaire ou une occurrence de cette unité dans une séquence. Il ne faut pas non plus confondre *occurrence lexicale* et *occurrence de token*.
 
-La notion de type dépend elle aussi de la convention. Ici, « chante » et « chanter » seraient deux types ; une lemmatisation pourrait les rattacher au même lemme. Le passage en minuscules fusionne également les variantes dues à la casse.
+#### Reprenons les formes de notre extrait
 
-**À retenir :** avant de comparer des fréquences, il faut toujours préciser l'unité comptée, la source textuelle et la normalisation appliquée.
+| Forme du texte | Types lexicaux | Occurrences lexicales | Types de tokens (hypothèse) | Occurrences de tokens |
+|---|---:|---:|---:|---:|
+| « je » | 1 | 13 | 1 ID | 13 positions |
+| « aujourd'hui » | 1 | 3 | 3 IDs (`[aujourd]`, `[']`, `[hui]`) | 9 positions (3 par apparition) |
+
+Le second découpage est **un exemple construit pour illustrer le mécanisme**, pas le résultat annoncé d'un tokenizer particulier. Le découpage réel dépend du vocabulaire et des règles du tokenizer choisi.
+
+Ces exemples montrent les deux situations :
+
+- **Correspondance un-à-un possible.** Si « je » est toujours encodé par le même ID, un type lexical correspond ici à un type de token ; ses 13 occurrences donnent 13 occurrences de tokens. Les deux comptages d'occurrences coïncident numériquement.
+- **Un type lexical peut produire plusieurs types et occurrences de tokens.** Dans l'exemple fictif, « aujourd'hui » reste un seul type lexical, mais sa segmentation utilise trois IDs ; ses trois apparitions produisent donc neuf occurrences de tokens.
+- **Un type de token peut être partagé par plusieurs types lexicaux.** Un même fragment peut apparaître dans « chante », « chanter » et « chanteur », si le tokenizer l'a appris. La correspondance entre types lexicaux et types de tokens n'est donc pas nécessairement bijective. Les frontières des mots ne déterminent pas celles des tokens.
+
+La normalisation ajoute une autre distinction : ici, le passage en minuscules fusionne les variantes dues à la casse, tandis que « chante » et « chanter » restent deux types, car nous ne lemmatisons pas. Certains tokenizers intègrent aussi des espaces ou de la ponctuation dans leurs segments ; une même suite de lettres peut donc ne pas correspondre au même ID selon sa position dans le texte.
+
+**À retenir :** un type lexical est une forme de notre convention de comptage ; un type de token est une entrée du vocabulaire du tokenizer ; une occurrence est une position. Pour comparer leurs fréquences, il faut toujours préciser l'unité et la transformation appliquée.
 
 ### Le comptage et le classement
 
@@ -152,9 +168,9 @@ $$
 
 Sur un graphique représentant $\log f(r)$ en fonction de $\log r$, cette relation devient une droite de pente $-\alpha$.
 
-![Courbe rang-fréquence illustrative selon la loi de Zipf avec alpha égal à un.](../images/advent-zipf-rank-frequency-fr.svg){#fig-advent-zipf-rank-frequency fig-alt="Sur des axes logarithmiques, la courbe synthétique f(r)=1000/r descend de 1 000 occurrences au rang 1 à 1 occurrence au rang 1 000 ; sa pente vaut −1." width=95%}
+![Comparaison de trois courbes de Zipf synthétiques, avec alpha égal à 0,7, 1 et 1,3, normalisées à la même fréquence au rang 1.](../images/advent-zipf-alpha-comparison.svg){#fig-advent-zipf-alpha-comparison fig-alt="Trois droites décroissantes sur des axes log-log. Elles partent toutes de la même valeur au rang 1. La courbe alpha égal à 0,7 décroît le moins vite, alpha égal à 1 est intermédiaire et alpha égal à 1,3 décroît le plus vite." width=95%}
 
-*Cette courbe est synthétique : elle montre la forme de la relation, pas une distribution mesurée dans un corpus réel.*
+*Comparaison théorique : les courbes ont la même valeur au rang 1 ; seul l'exposant change. Elles ne sont ajustées à aucun corpus.*
 
 ### Une extension : Zipf-Mandelbrot
 
@@ -162,21 +178,114 @@ La loi de Zipf-Mandelbrot ajoute un décalage aux premiers rangs et peut amélio
 
 ## 3. Du modèle mathématique aux données
 
-La courbe présentée plus haut est **synthétique** : elle illustre la forme qu'aurait une distribution suivant exactement $f(r)=C r^{-\alpha}$. Elle n'est pas ajustée aux 217 occurrences de notre texte. Une représentation log–log approximativement linéaire peut suggérer une loi de puissance, mais ne suffit pas à la démontrer.
+La courbe précédente montre ce que produit mathématiquement une loi de puissance. Pour savoir si elle décrit un corpus, il faut confronter le modèle aux fréquences observées et examiner les écarts. Une droite sur un graphique log–log ne suffit pas à démontrer une loi de puissance.
 
-Pour évaluer le modèle, il faut confronter ses prédictions aux fréquences observées, examiner les écarts et tenir compte de la méthode d'estimation. Des études menées sur des corpus plus vastes ont observé des distributions proches de Zipf-Mandelbrot. Ces résultats dépendent toutefois des corpus étudiés et des méthodes d'analyse utilisées. Les résultats multilingues et leur périmètre sont détaillés dans [l'approfondissement empirique](zipf-law-deep-dive.qmd#observations-multilingues).
+### Comparer plusieurs valeurs de l'exposant
+
+Dans la figure, les trois courbes sont normalisées par leur valeur au rang 1 :
+
+$$
+\frac{f(r)}{f(1)}=r^{-\alpha}.
+$$
+
+Cette normalisation permet d'isoler l'effet de $\alpha$ :
+
+- avec $\alpha=0{,}7$, la fréquence décroît plus lentement et la longue traîne est relativement plus présente ;
+- avec $\alpha=1$, doubler le rang divise la fréquence par deux ;
+- avec $\alpha=1{,}3$, la fréquence décroît plus rapidement et les premiers rangs dominent davantage.
+
+Au rang 1 000, les fréquences relatives sont respectivement d'environ $0{,}0079$, $0{,}001$ et $0{,}00013$. Ces nombres sont des valeurs théoriques, pas des observations linguistiques. Dans un corpus réel, le facteur d'échelle $C$ dépend aussi du nombre d'occurrences et de la normalisation choisie.
+
+### Comparer des corpus réels
+
+On peut aussi comparer des distributions mesurées. La **figure 1 de Koplenig (2018)** présente deux exemples : l'anglais britannique du British National Corpus et l'allemand du corpus DeReKo. Les auteurs utilisent un échantillon d'un million d'occurrences lexicales (mots) pour chacun ; les points représentent les observations et les courbes les ajustements de Zipf et de Zipf–Mandelbrot. [Consulter l'article et sa figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+
+Cette figure est utile pour comparer des données réelles et deux modèles. Elle ne permet pas, à elle seule, d'attribuer les différences observées à la langue : les corpus, leurs domaines et leurs conventions doivent aussi être pris en compte.
+
+### Si le corpus grandit, l'exposant converge-t-il ?
+
+**Pas nécessairement vers 1, ni vers une valeur universelle.** Dans le cas idéal où les données sont produites par une même distribution de Zipf, avec un exposant fixe, augmenter la taille de l'échantillon augmente les fréquences brutes — donc l'échelle $C$ — mais ne change pas l'exposant théorique $\alpha$. Les fréquences relatives, elles, restent en moyenne comparables. Si le modèle est correct et l'estimateur cohérent — c'est-à-dire si son estimation converge vers le paramètre vrai lorsque l'échantillon grandit — l'estimation de $\alpha$ peut se stabiliser autour de cet exposant sous-jacent. Cette convergence n'est toutefois pas garantie si la loi de puissance n'est qu'une approximation sur une plage limitée.
+
+Dans les données réelles, l'ajout de texte révèle de nouvelles formes rares et étend la longue traîne. La courbe peut aussi présenter une courbure ou plusieurs régimes. L'estimation de $\alpha$ peut donc varier avec la taille de l'échantillon, la plage de rangs retenue et la méthode d'ajustement. Font-Clos, Boleda et Corral (2013) montrent, sur plusieurs longs romans, une stabilité de la forme après remise à l'échelle, tout en soulignant que la pente apparente peut dépendre de la plage observée. La **figure 2** de leur article montre des distributions remises à l'échelle pour plusieurs longueurs d'un même livre qui se superposent : elle illustre l'effet de taille à source constante, pas une loi universelle entre langues. [Lire leur étude sur l'échelle et la loi de Heaps](https://doi.org/10.1088/1367-2630/15/9/093033).
+
+Pour tester une éventuelle stabilisation, il faudrait comparer des échantillons emboîtés d'un même corpus, garder les mêmes unités, la même méthode et une plage de rangs comparable, puis suivre l'estimation de $\alpha$ et son incertitude en fonction de la taille. Si le corpus change de genre, de période ou de domaine à mesure qu'il grandit, on ne mesure plus seulement un effet de taille.
+
+### L'exposant dépend-il de la langue et de sa richesse lexicale ?
+
+Des différences empiriques entre langues sont observées, mais $\alpha$ n'est pas une constante intrinsèque d'une langue. Il résume l'ajustement d'un modèle à un corpus, une unité de comptage et une méthode donnés. Dans les cinq langues retenues dans le tableau comparatif de l'approfondissement, les estimations de $\alpha$ vont de 1,30 (japonais) à 1,57 (anglais britannique) pour des corpus de langage adressé aux enfants. Il s'agit d'un sous-ensemble des langues étudiées, pas de l'étendue complète des estimations de l'article. Cette fourchette illustre des différences observées dans un protocole donné ; elle ne définit pas une valeur propre et stable à chaque langue. [Le tableau comparatif](zipf-law-deep-dive.qmd#observations-multilingues) permet d'examiner les cinq langues et leurs corpus.
+
+La **richesse lexicale** pose une autre question : combien de types distincts observe-t-on quand le nombre d'occurrences augmente ? La loi de Heaps décrit souvent cette croissance par :
+
+$$
+V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
+$$
+
+où $N$ est le nombre d'occurrences lexicales et $V(N)$ le nombre de types distincts observés.
+
+| Loi | Question | Quantité décrite |
+|---|---|---|
+| **Zipf** | Quelle fréquence a le type de rang $r$ ? | $f(r)$ |
+| **Heaps** | Combien de types distincts observe-t-on après $N$ occurrences ? | $V(N)$ |
+
+La loi de Zipf décrit donc la fréquence d'un type en fonction de son rang ; la loi de Heaps décrit la croissance du vocabulaire quand le corpus s'allonge.
+
+Sous une hypothèse idéale de **tirages aléatoires indépendants** à partir d'une distribution de Zipf stricte, et dans la limite d'un système très grand, une relation peut être dérivée :
+
+$$
+\beta_H =
+\begin{cases}
+1/\alpha, & \alpha>1,\\
+1, & 0<\alpha\leq 1.
+\end{cases}
+$$
+
+Cette relation est une conséquence de ce modèle de tirage, pas une identité générale entre les deux lois. Elle dépend de la distribution supposée, de la définition des unités et de la limite asymptotique considérée. Le cas $\beta_H=1$ correspond à une croissance linéaire du vocabulaire, à la frontière du régime sous-linéaire usuel ; il montre qu'on ne peut pas déduire automatiquement une loi de Heaps sous-linéaire de la loi de Zipf, notamment lorsque $\alpha$ est proche de 1. Dans les textes réels, où la courbe n'est pas une puissance pure sur toute la plage, ce lien peut au mieux décrire un régime asymptotique — hauts rangs, formes rares et séquences longues. Tria, Loreto et Servedio (2018) soulignent que le résultat dépend de la procédure de tirage et que les effets de taille finie peuvent modifier la relation. Les exposants $\alpha$ et $\beta_H$ ne mesurent donc pas la même chose. Le symbole $\beta$ est aussi utilisé pour le décalage de la loi de Zipf–Mandelbrot : $\beta_H$ désigne ici l'exposant de Heaps et ne doit pas être confondu avec ce paramètre. Font-Clos et Corral (2015) montrent toutefois qu'avec une définition soigneuse du système de Zipf, la croissance du nombre de types peut être convexe en échelle log–log plutôt que suivre une unique loi de Heaps ; ils observent un comportement proche dans de vrais livres. Les effets de taille finie comptent donc. La relation $\beta_H=1/\alpha$ ne doit pas être utilisée comme une règle universelle. [Lire leur étude sur la convexité de la croissance type-token](https://doi.org/10.1103/PhysRevLett.114.238701). Le rapport type-token (TTR) — où *token* désigne ici une occurrence lexicale et non un token de tokenizer — vaut $V(N)/N$. Il dépend lui aussi de la longueur : lorsque $V(N)$ croît de façon sous-linéaire, le TTR tend à diminuer avec $N$, même si la source reste la même. Il faut donc contrôler la taille des échantillons avant de comparer cette mesure.
+
+Koplenig (2018) observe justement des associations entre les paramètres de Zipf–Mandelbrot, la taille du vocabulaire et des indicateurs stylistiques, mais leur importance varie selon les langues. [L'étude complète](https://doi.org/10.1515/cllt-2014-0049) et le tableau multilingue de [l'approfondissement](zipf-law-deep-dive.qmd#observations-multilingues) permettent d'examiner ces résultats.
+
+Pour évaluer un ajustement, il faut donc examiner les fréquences observées, les écarts au modèle, la plage de rangs retenue et la stabilité des paramètres. Les formes très rares sont particulièrement difficiles à estimer dans un corpus fini.
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
 
-La distribution rang–fréquence décrit combien de fois une forme apparaît dans un corpus, tous contextes confondus. C'est une **fréquence marginale**. Un modèle autorégressif calcule au contraire une probabilité **conditionnelle au contexte** :
+La distribution rang–fréquence décrit combien de fois une forme apparaît dans un corpus, **tous contextes confondus**. Pour notre extrait, « je » apparaît 13 fois sur 217 occurrences lexicales, soit environ 6 %. Cette proportion est une fréquence marginale : elle agrège les apparitions de « je » dans toutes les situations du récit.
+
+En probabilités, on peut représenter cette idée comme une moyenne sur les contextes $h$ observés dans les données :
+
+$$
+P_{\text{data}}(W=w)=\sum_{h\in\mathcal H}P_{\text{data}}(W=w\mid h)P_{\text{data}}(h).
+$$
+
+où $\mathcal H$ désigne les contextes considérés et $P_{\text{data}}(h)$ leur proportion dans le corpus.
+
+La fréquence marginale résume donc les probabilités conditionnelles empiriques observées dans le corpus, pondérées par la fréquence de chaque contexte. Elle ne donne pas la probabilité dans un contexte particulier.
+
+Un modèle autorégressif calcule au contraire, à chaque position, une probabilité **conditionnelle au contexte précédent** :
 
 $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-Après le préfixe « La capitale de la France est… », la probabilité de la suite de tokens qui encode « Paris » dépend du contexte et du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une forme rare dans le corpus peut correspondre à une séquence de tokens très probable après un préfixe précis ; inversement, une forme fréquente peut être peu probable dans ce contexte.
+::: {.callout-important title="La distinction clé"}
+- **Fréquence marginale** : « Combien de fois cette forme apparaît-elle dans l'ensemble du corpus ? »
+- **Probabilité conditionnelle** : « Après ce préfixe précis, quelle est la probabilité du prochain token ? »
 
-Les fréquences observées dans les données d'entraînement décrivent la répartition globale des formes lexicales ; elles ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. BPE ne découle pas de la formule de Zipf : après tokenisation, on peut compter les fréquences des tokens produits. On obtient alors une distribution différente de celle des formes orthographiques. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
+La première agrège les contextes ; la seconde dépend du préfixe courant.
+:::
+
+Prenons un exemple distinct de notre extrait : « Paris » peut être relativement rare dans un corpus général, mais devenir très probable après le préfixe « La capitale de la France est… ». À l'inverse, une forme très fréquente dans le corpus, comme « de », n'est pas nécessairement probable après ce même préfixe. **Une fréquence globale ne permet donc pas de déduire une probabilité locale.**
+
+Le modèle prédit des tokens, pas directement des mots orthographiques. Si « Paris » est encodé par plusieurs tokens $t_1,\ldots,t_m$, la probabilité de la séquence complète après un contexte $c$ se décompose selon la règle de chaîne :
+
+$$
+P_\theta(t_1,\ldots,t_m\mid c)
+=\prod_{j=1}^{m}P_\theta(t_j\mid c,t_{<j}).
+$$
+
+Si le tokenizer encode « Paris » par un seul token, cette expression se réduit à une seule probabilité conditionnelle. S'il le découpe, chaque morceau est prédit à son tour, en tenant compte du contexte et des morceaux déjà produits.
+
+C'est précisément ce que l'apprentissage autorégressif cherche à ajuster : les probabilités du prochain token en fonction du préfixe. Les fréquences du corpus influencent les exemples rencontrés pendant l'entraînement, mais elles ne déterminent pas directement les probabilités conditionnelles apprises. Deux formes de même fréquence marginale peuvent avoir des répartitions très différentes selon les contextes.
+
+Enfin, la tokenisation transforme les unités observées : après segmentation, on peut compter les occurrences de tokens et construire une autre distribution rang–fréquence. Elle n'est ni identique à la distribution des formes orthographiques, ni déduite de la formule de Zipf. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
 
 ## 5. Une régularité, pas une loi universelle
 
@@ -218,6 +327,10 @@ La loi de Zipf est un modèle descriptif de la relation entre le rang d'une form
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — généralisation de la relation rang-fréquence.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — revue critique des régularités et des méthodes d'estimation.
 - Lavi-Rotbain, O. et Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — étude multilingue mobilisée dans la comparaison.
+- Font-Clos, F., Boleda, G. et Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033) — stabilité de la forme des distributions avec la longueur du texte et croissance du vocabulaire.
+- Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparaison de six corpus linguistiques et associations avec la richesse lexicale.
+- Font-Clos, F. et Corral, Á. (2015), [*Log-log Convexity of Type-Token Growth in Zipf's Systems*](https://doi.org/10.1103/PhysRevLett.114.238701) — contre-exemple à une relation Zipf–Heaps universelle sous certaines définitions du système.
+- Tria, F., Loreto, V. et Servedio, V. D. P. (2018), [*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*](https://doi.org/10.3390/e20100752) — dérivation conditionnelle de la relation entre les exposants et limites de l'hypothèse d'échantillonnage.
 
 La bibliographie historique et les études complémentaires sont regroupées dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sources).
 [Retour au calendrier de l’Avent](scientific-calendar.qmd).

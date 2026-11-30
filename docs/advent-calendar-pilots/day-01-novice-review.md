@@ -37,7 +37,14 @@ Ask openly first. Do not show the expected answer until the reader has responded
 4. **Transfer calculation:** With \(C=12,000\) and \(\alpha=1\), what frequency does the model predict at rank 6? Can you explain the calculation? This rank is deliberately different from the article's challenge so the question still tests transfer if the reader opened the solution.
 5. **Limits:** Name one reason not to treat the formula as an exact law for every word or every corpus.
 6. **LLM connection:** What is one cautious implication of unequal lexical frequencies for language-model training data? What cannot be concluded from the Zipf curve alone?
-7. **Terminology:** In this story, what does *token* mean? How is that different from a tokenizer token in an LLM?
+7. **Counting units:** Explain the difference between a lexical type, a lexical occurrence, a tokenizer token type and a tokenizer token occurrence. Give one case where the counts can coincide and one where they diverge. In the type-token ratio (TTR), what does *token* mean?
+8. **Marginal vs conditional:** The story counts 13 occurrences of « je » in 217 lexical occurrences (French) or 13 occurrences of “I” in 196 lexical occurrences (English). What does this marginal frequency tell us? Why does it not tell us the probability of the form after a particular prefix?
+9. **Corpus growth:** If we keep adding text, must the estimated Zipf exponent converge to 1? Explain the role of the corpus source, rank range and fitting method.
+10. **Zipf vs Heaps:** What question does Zipf's law answer, and what different question does Heaps' law answer? Under which assumptions can their exponents be related, and why is that relation not universal?
+
+
+
+Questions 8–10 are additional diagnostic prompts introduced with the 2026-11-30 revision. Record the reader's reasoning and misconceptions separately; do not silently add them to the original 12-point score until the scoring rubric is revised and piloted.
 
 ## 3. Score comprehension
 
@@ -50,7 +57,7 @@ Score each item from 0 to 2. Record the reader's own words and do not infer unde
 | Log-log plot | Misreads axes or treats the line as proof | Understands one axis or the approximate trend | Explains axes and the limits of a straight-line interpretation |
 | Empirical limits | Treats Zipf as exact/universal | Mentions variation without a reason | Gives a relevant limitation or estimation caveat |
 | LLM implication | Makes an unsupported performance claim | Recognizes rare forms are less represented | Gives a cautious training-data implication and states a limit |
-| Lexical/model token distinction | Conflates the two | Understands they differ but cannot explain how | Distinguishes lexical occurrence from tokenizer unit |
+| Counting units | Conflates forms, positions and token IDs | Distinguishes some levels but cannot explain the mapping | Distinguishes lexical/token types and occurrences, including coincidence and divergence |
 
 Maximum: 12 points. Treat this as diagnostic evidence, not a statistically meaningful score. With one reader, do not generalize to the whole audience.
 

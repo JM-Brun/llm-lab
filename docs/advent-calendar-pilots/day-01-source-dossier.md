@@ -59,6 +59,75 @@ https://archive.org/details/humanbehaviorpri00zipf
 
 Historical source for Zipf's popularization and broader framing. The draft does not attribute a modern exact statistical test or a universal causal mechanism to Zipf.
 
+## Supplementary research and claims — 2026-11-30
+
+### Font-Clos, Boleda and Corral (2013)
+
+*A scaling law beyond Zipf's law and its relation to Heaps' law*, New Journal of Physics 15, 093033. DOI: https://doi.org/10.1088/1367-2630/15/9/093033
+
+Supports:
+- the distinction between text length, absolute word frequencies and vocabulary size;
+- a scaling analysis in which the frequency-distribution shape is stable with text length for each analyzed book after rescaling;
+- the warning that an apparent power-law exponent can vary with sample length when the observed distribution is curved or contains more than one regime;
+- the relationship between the frequency distribution and vocabulary growth, with Heaps' law as one possible approximation under additional assumptions.
+
+Editorial constraints:
+- do not claim that every corpus has the same scaling function or a universal exponent;
+- describe the stability result as applying to the analyzed long novels and their counting conventions;
+- distinguish the Heaps exponent from the Zipf–Mandelbrot offset parameter, even though the literature reuses the symbol beta.
+
+### Tria, Loreto and Servedio (2018)
+
+*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*. Entropy 20(10), 752. DOI: https://doi.org/10.3390/e20100752
+
+Supports:
+- an explicit derivation of the Zipf–Heaps exponent relation under random sampling from a strict Zipf distribution;
+- the asymptotic cases for the Heaps exponent under that model;
+- the warning that the relation depends on the sampling assumption, that finite-size effects matter, and that empirical distributions are not pure power laws over their full range.
+
+Editorial constraints:
+- present the relation as conditional on the random-sampling model, not as a universal identity;
+- do not apply the formula directly to the Zipf–Mandelbrot estimates in the multilingual table;
+- distinguish the asymptotic tail from the full empirical distribution.
+
+### Font-Clos and Corral (2015)
+
+*Log-log Convexity of Type-Token Growth in Zipf's Systems*. Physical Review Letters 114, 238701. DOI: https://doi.org/10.1103/PhysRevLett.114.238701
+
+Supports:
+- a critical qualification to the often-assumed derivation of Heaps' law from Zipf's law;
+- the result that a carefully defined Zipfian random system can produce convex type-growth curves on log-log axes rather than a single Heaps power law;
+- the observation that real books show similar type-growth behavior to the random systems studied.
+
+Editorial constraints:
+- present beta_H = 1/alpha only as a result under explicit random-sampling and asymptotic assumptions;
+- do not present a universal one-to-one mapping between Zipf and Heaps exponents;
+- mention finite-size effects and the definition of the sampling process.
+
+### Koplenig (2018)
+
+*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes — a large-scale corpus analysis*. DOI: https://doi.org/10.1515/cllt-2014-0049
+
+Supports:
+- a comparison of six language datasets and diachronic variation in Zipf and Zipf–Mandelbrot parameters;
+- an empirical comparison of British English (BNC) and German (DeReKo) distributions in Figure 1, using one-million-word samples (one million lexical occurrences) for each;
+- associations between Zipf–Mandelbrot parameters, vocabulary size and stylistic indicators, with important cross-linguistic differences.
+
+Editorial constraints:
+- do not interpret alpha as an intrinsic, immutable constant of a language;
+- distinguish the Zipf–Mandelbrot exponent from the simple Zipf exponent when comparing estimates;
+- do not equate correlation with vocabulary size and a causal or universal relationship.
+
+### Concepts and quantities to keep separate
+
+- Zipf: frequency of a type as a function of its rank, f(r).
+- Heaps: number of distinct types as a function of the number of occurrences, V(N).
+- Marginal frequency: corpus-wide aggregation across contexts.
+- Conditional probability: probability of the next model token given the preceding token sequence.
+- Tokenizer token type: vocabulary ID; token occurrence: a position in a tokenized sequence.
+
+The page uses beta_H for the Heaps exponent to avoid confusing it with beta, the offset parameter in the Zipf–Mandelbrot formula. The type-token ratio (TTR) is explicitly defined with *token* in its corpus-linguistic sense (a lexical occurrence), not as a tokenizer token.
+
 ## Claim-to-source ledger
 
 | Draft claim | Source / basis | Qualification |
@@ -70,7 +139,15 @@ Historical source for Zipf's popularization and broader framing. The draft does 
 | Independent corpus splits reduce correlated errors but do not remove every estimation bias | Piantadosi 2014; Pilgrim and Hills 2021 | Avoid presenting splitting as a complete solution; note residual uncertainty in rare-word ranks |
 | Multiple syntactic/semantic factors may contribute | Lestrade 2017 | Proposed explanation, not settled consensus |
 | Rare forms have fewer observed training examples in a fixed corpus | Direct consequence of lower count | Do not claim that frequency alone determines model performance |
-| Word-frequency counts differ from tokenizer-token counts | Definition of lexical type vs model token | Avoid drifting into a tokenization explanation |
+| Lexical type, lexical occurrence, tokenizer token type and token occurrence are four different counting units | Corpus-linguistic type/token distinction plus tokenizer vocabulary and sequence positions | Counts can coincide numerically under one-token-per-occurrence encoding, but need not |
+| The rescaled frequency-distribution shape can remain stable as text length grows within a source | Font-Clos, Boleda and Corral 2013, analyzed long novels | Applies to their samples and scaling analysis; not a universal language exponent |
+| Zipf–Mandelbrot parameters differ across language corpora and can associate with vocabulary and style measures | Koplenig 2018 | Associations are corpus- and language-dependent, not causal or intrinsic language constants |
+| Child-directed speech corpora show Zipf–Mandelbrot alpha estimates from 1.30 to 1.57 across five languages | Lavi-Rotbain and Arnon 2023, study 1 | Specific genre, corpus sizes and model; not directly interchangeable with simple Zipf alpha |
+| Marginal frequency is an average over context-conditioned probabilities | Law of total probability | Context variable is written as h to avoid collision with the Zipf scale constant C |
+| A multi-token word sequence has a probability given by successive next-token conditionals | Chain rule of probability | The model predicts tokenizer tokens, not lexical words as indivisible units |
+| Vocabulary growth and type-token ratio depend on sample length | Heaps scaling; Font-Clos et al. 2013 | Heaps exponent is distinct from the Zipf and Zipf–Mandelbrot parameters |
+| Under independent random sampling from a strict Zipf distribution, a Zipf–Heaps exponent relation can be derived | Font-Clos et al. 2013; Zipf/Heaps derivations | In the infinite-system limit and under stated assumptions; not a universal identity |
+| A carefully defined Zipf system can produce convex type-growth curves rather than a single Heaps power law | Font-Clos and Corral 2015 | Counterexample to treating the Zipf–Heaps exponent relation as universal; finite-size and sampling definitions matter |
 
 ## Numerical example verification
 
@@ -96,14 +173,14 @@ All values are mathematical consequences of the toy model, not corpus measuremen
 ## Scope and non-claims
 
 - The first-person pronouns « je » and “I” are hooks arising from the deliberately first-person demonstration text. Their high frequency is a property of this text's viewpoint, not a universal claim about either language.
-- The draft distinguishes lexical word types/tokens from model tokenizer tokens, explicitly disambiguating the two meanings of *token*.
+- The draft distinguishes lexical types, lexical occurrences, tokenizer token types and tokenizer token occurrences. It shows when counts can coincide numerically (one token per lexical occurrence) and when they diverge (one lexical occurrence split into several tokens), while marking hypothetical segmentations as illustrative only.
 - The story does not claim that Zipf's law is exact, universal, or a complete causal explanation.
 - The draft does not infer a model's tokenization strategy or rare-word capability from a lexical rank-frequency curve.
 - The synthetic plot is illustrative, not fitted to a corpus.
 
 ## Visual provenance
 
-The file site/images/advent-zipf-rank-frequency.svg is an original vector diagram generated for this story. It plots the synthetic relation \(f(r)=1000/r\) on log-log axes. No external image is reused. The Quarto figure caption and its fig-alt screen-reader description are authored separately.
+The file `site/images/advent-zipf-alpha-comparison.svg` is an original vector diagram generated for this story. It compares three synthetic Zipf curves (`α = 0.7`, `1.0`, `1.3`) normalized to the same value at rank 1. No external image is reused. The Quarto figure caption and its fig-alt screen-reader description are authored separately. The empirical comparison figures are not copied: the page links to Figure 1 in Koplenig (2018) for cross-corpus comparison and Figure 2 in Font-Clos et al. (2013) for the effect of text length within a source.
 
 ## Validation completed and remaining review
 
@@ -177,3 +254,75 @@ The new commit still requires a complete CI rerun; no claim of a green final CI 
 - [ ] Perform a novice-reader review: can a reader identify the counted text, reproduce the normalization, distinguish lexical occurrences/types from tokenizer tokens, and understand why this tiny text does not establish Zipf’s law?
 - [ ] Check that no cultural-source identifiers or source links leak into rendered pages, metadata, navigation, search summaries or generated map labels; keep provenance confined to this dossier.
 - [ ] Record explicit editorial acceptance (or concrete revisions) before treating Day 01 as closed and moving to Day 02.
+
+
+## Editorial revision — 2026-11-30: counting units, corpus growth and LLM conditioning
+
+The main FR/EN stories now make the distinction explicit between lexical type, lexical occurrence, tokenizer token type (vocabulary ID) and tokenizer token occurrence (sequence position). The worked examples reuse the local corpus counts: French « je » (13 occurrences, one lexical type) and « aujourd'hui » (3 occurrences, one type); English “I” (13 occurrences, one type) and “everything” (one occurrence, one type). Token splits are clearly labelled hypothetical; no specific tokenizer output is claimed.
+
+The single synthetic Zipf curve has been replaced by an original comparison of alpha values 0.7, 1.0 and 1.3 at a common rank-1 normalization. For real data, the story links to Koplenig (2018), Figure 1, comparing one-million-word samples (one million lexical occurrences) from BNC and DeReKo; the external figure itself is not copied.
+
+The text now answers the corpus-growth question conditionally: if a fixed Zipf-generating distribution is assumed, the theoretical exponent remains fixed while the count scale changes; empirical estimates can nevertheless vary as rare types, curvature, rank range and corpus composition change. Font-Clos et al. (2013) is cited for scaling stability within the analyzed books, not for a universal exponent.
+
+Heaps' law is introduced as a different question about vocabulary growth. Its exponent is written as beta_H to distinguish it from beta, the Zipf–Mandelbrot offset. The page also explains that marginal frequency aggregates contexts, whereas an autoregressive model predicts the next tokenizer token conditionally; a multi-token word sequence follows the chain rule. The context set is denoted by script H in the marginalization formula to avoid reusing C, the Zipf scale constant.
+
+**Validation status for this revision:** see the dated execution record below. Do not treat checks from earlier heads as validation of the current revision.
+
+### Remaining work and validation handoff — 2026-11-30, 16:21 CET
+
+**Current code state**
+
+- Branch: `editorial/day-01-units-zipf-context`.
+- PR: [#1862](https://github.com/JM-Brun/llm-lab/pull/1862), open, not merged; GitHub currently reports it as mergeable.
+- Head observed for this status check: `e834330c403622f17fe32519b27ff5b5a1077495`.
+- The PR contains the FR/EN story revisions, the individual Content/Meta model, source dossier and novice-review protocol updates, plus synchronized generated learning-map headings.
+- Public deployment and editorial acceptance are separate gates. The PR being mergeable does not mean the story has passed the novice review or is accepted.
+
+**Latest checks on that head**
+
+| Check | Run | Observed state |
+|---|---:|---|
+| Secret scanning | 3748 | Passed |
+| Python quality and domain checks | CI run 8772 | In progress at last inspection |
+| Test suite | CI run 8772 | In progress at last inspection |
+| Quarto site and browser audit | run 8037 | In progress at last inspection |
+
+The two opt-in repository-scale jobs were skipped, as expected; they are not required for this editorial change. Do not report the latest CI or Quarto run as green until all required jobs complete successfully. If the branch advances, repeat this status check against the new head.
+
+**Branch synchronization finding (checked after the status above):** comparison with current `main` reports the PR branch as **diverged**, 77 commits ahead and 6 behind. The six commits on `main` touch three other documentation files (`docs/extraction-locator-inventory.md`, `docs/source-reviews/tokenization-embeddings-source-collection.md`, and `docs/source-syntheses/scaled-dot-product-attention-learning-page-pilot-2026-11.md`); the comparison shows no path overlap with the nine files in this PR. This reduces the apparent conflict risk but does not replace a real synchronization. **Before merge, bring the branch up to date with `main` and recheck the complete diff and required checks.** GitHub currently reports the PR as not mergeable, so do not treat it as merge-ready.
+
+Latest check observation for the then-current PR head `2d9c9fabd0dd201e9dbfb0d5243e5b80ef0d3094`: secret scanning passed; Python quality/domain checks passed; the test suite was still running; Quarto full-site render/browser audit was still running. These results belong to that head only. The synchronization and this documentation update will require a fresh validation run.
+
+**Remaining work, in execution order**
+
+1. **Finish automated validation.** Confirm all required jobs for the current PR head: test suite, Python quality/domain checks, Quarto build, browser audit and secret scanning. Diagnose failures against the actual logs; do not infer that a failure is harmless merely because it concerns generated material.
+2. **Inspect the rendered bilingual pages.** Review the actual FR and EN output at desktop and mobile widths. Check section order, table overflow, rank ties, chart axes/legend/normalization, SVG accessibility text, MathJax rendering (especially the marginalization formula and conditional next-token formula), callout styling, and the Practice/Deepen links.
+3. **Verify the counting examples.** Re-run or independently reproduce the orthographic counts using the documented tokenization convention. Confirm the examples for « je », « aujourd'hui », “I” and “everything”, including the mapping from lexical occurrences to the hypothetical tokenizer splits. Make clear that the French and English passages are independent toy corpora, not a controlled language comparison.
+4. **Verify empirical-source interpretation.** Recheck the cited passages and figures in Font-Clos et al. (2013), Koplenig (2018), and Lavi-Rotbain & Arnon (2023). Confirm sample units, figure numbers, model family (Zipf vs Zipf–Mandelbrot), fitted rank range and the stated 1.30–1.57 range. Preserve the distinction between an observed corpus-specific estimate and an intrinsic language constant. The external figures are linked, not reproduced.
+5. **Check the mathematical explanation.** Ensure the fixed-distribution statement is conditional on the assumed model; distinguish the theoretical exponent from a finite-sample estimate; do not imply that increasing corpus size alone forces an empirical estimate to converge if the corpus mixture or fitting range changes. Check the Heaps notation and avoid confusing its exponent with the Zipf–Mandelbrot offset.
+6. **Check the LLM bridge.** Confirm that marginal frequency is presented as an aggregation over contexts, that the context variable does not collide with the Zipf scale constant, and that the autoregressive model predicts the next tokenizer token conditioned on the prefix. For a word split into multiple tokens, verify the chain-rule explanation and avoid presenting the lexical word as a single model event.
+7. **Run the novice protocol for real.** Recruit a non-specialist reader; do not provide expected answers in advance. Record reading time, rereads, unfamiliar terms, actual answers to questions 1–10, observed misconceptions and concrete revisions. The six-dimension score remains a 12-point diagnostic; questions 8–10 are additional prompts and must not silently be counted in that score.
+8. **Record an explicit decision.** Complete section 6 of `day-01-novice-review.md` with evidence and choose “accepted” or “revise and retest”. CI success is not a substitute for this editorial gate.
+9. **Close the ownership record.** Update issue #1653 and the Content/Meta model only when the corresponding work is actually complete. After PR merge, confirm the deployed FR/EN pages and update the calendar-level issue #1513 if the shared calendar status or index needs to change.
+
+**Do not begin Day 02 or mark Day 01 editorially accepted until steps 2–8 are complete.** The current state is a technically reviewed draft under PR, not a completed novice-validated story.
+
+
+### Editorial clarification — four counting units and mapping cardinality
+
+A final pass over the bilingual pages found that the heading said “three levels” although the section actually distinguishes four units. The heading and both generated learning-map fragments now say **four counting units**. More importantly, the worked-example table now separates token *types* (vocabulary IDs) from token *occurrences* (sequence positions):
+
+- French « je »: one lexical type, 13 lexical occurrences; under the explicitly hypothetical one-ID encoding, one token type and 13 token occurrences.
+- French « aujourd'hui »: one lexical type, 3 lexical occurrences; under the hypothetical three-ID split, three token types and 9 token occurrences.
+- English “I”: one lexical type, 13 lexical occurrences; under the one-ID illustration, one token type and 13 token occurrences.
+- English “everything”: one lexical type, one lexical occurrence; under the hypothetical two-ID split, two token types and two token occurrences.
+
+The explanatory text now states both directions at the type level: one lexical type may map to several token IDs, while one token ID (for example a shared subword) may occur in several lexical types. At the occurrence level, one lexical occurrence may generate one or several token positions. These examples remain illustrative, not claims about the output of a named tokenizer. The individual Content model now records the non-bijective mapping explicitly.
+
+
+
+### Primary-source verification — multilingual alpha range
+
+The primary article by Lavi-Rotbain and Arnon (2023) reports Study 1 estimates for more than the five languages selected for the deep-dive comparison table. Its Table 1 includes additional languages (for example Polish at $\\alpha=1.16$), so the 1.30–1.57 interval must **not** be presented as the full range in the study. The Day 01 FR/EN wording now explicitly scopes this interval to the five languages shown in the deep-dive table and says it is a subset, not the article-wide range. This preserves the intended illustration without overstating the evidence.
+
+Primary source: https://pmc.ncbi.nlm.nih.gov/articles/PMC9987348/ (Study 1, Table 1). The same paper notes a mean $\\alpha=1.38$, SD 0.13 and range 1.16–1.57 across the languages in its broader comparison; these are estimates for child-directed speech corpora and the authors' Zipfian fitting protocol, not intrinsic constants of languages.

@@ -11,6 +11,8 @@
 
 Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d’autres, et que permet réellement de conclure une distribution rang–fréquence ?
 
+Les corpus de démonstration FR et EN sont deux textes indépendants, pas deux traductions d'un même extrait ; leurs comptages locaux ne doivent donc pas être comparés comme une mesure de différences entre langues.
+
 Cette question contient deux problèmes distincts :
 1. **Décrire les observations :** comment construire une distribution à partir d’un texte, avec une unité de comptage et des conventions explicites ?
 2. **Évaluer un modèle :** la décroissance observée des fréquences peut-elle être approximée par une loi de puissance, sur quelle plage et avec quelles limites ?
@@ -28,14 +30,14 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 | Étape | Objets et notions | Question à laquelle l’étape répond | Résultat cognitif attendu |
 |---|---|---|---|
 | 1. Accroche | Texte, corpus, fréquence intuitive de « je » / « I » | Pourquoi compter ce texte ? | Comprendre que les répétitions peuvent être décrites |
-| 2. Opérationnalisation | Normalisation, type lexical, occurrence lexicale, token de tokenizer | Qu’est-ce qui est compté ? | Distinguer unité linguistique et unité de modèle |
+| 2. Opérationnalisation | Normalisation, type lexical, occurrence lexicale, type de token et occurrence de token | Qu’est-ce qui est compté à chaque niveau ? | Distinguer formes, positions lexicales, IDs du vocabulaire et positions dans la séquence tokenisée |
 | 3. Construction | Comptage, fréquence, classement, rang, ex æquo | Comment passe-t-on du texte au tableau ? | Construire et lire une distribution rang–fréquence |
 | 4. Observation | Hapax, longue traîne, concentration des fréquences | Que montre la distribution ? | Identifier la coexistence de quelques formes fréquentes et de nombreuses formes rares |
 | 5. Modèle | Loi de Zipf, `f(r) ∝ r^(-α)` | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
 | 6. Paramètres | `C`, `α`, puis `β` dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
 | 7. Lecture | Axes log–log, pente, résidus, estimation | Une droite apparente suffit-elle ? | Distinguer visualisation, ajustement et validation |
-| 8. Confrontation | Corpus réels, genre, langue, période, segmentation | La régularité est-elle stable ? | Relier la portée du résultat aux données et au protocole |
-| 9. Connexion LLM | Fréquence marginale, tokenisation, exposition aux données, probabilité conditionnelle | Qu’est-ce que cela change pour les LLM ? | Ne pas confondre distribution de corpus et prédiction conditionnelle |
+| 8. Confrontation | Corpus réels, taille d’échantillon, genre, langue, période, segmentation, exposant estimé | La forme et l’exposant se stabilisent-ils quand le corpus grandit ? | Distinguer effet d’échelle, effet de composition et incertitude d’estimation |
+| 9. Connexion LLM | Fréquence marginale, distribution des tokens, contexte, probabilité conditionnelle et règle de chaîne | Qu’est-ce que le modèle prédit réellement ? | Distinguer fréquence agrégée, probabilité du prochain token et probabilité d’une séquence multi-token |
 | 10. Retour critique | Représentativité, causalité, diversité lexicale, limites | Que peut-on conclure ? | Formuler une conclusion circonscrite et défendable |
 
 **Convention de rang à expliciter dans la page :** classement par fréquence décroissante avec rangs de compétition. En cas d’ex æquo, les formes partagent l’intervalle de positions correspondant et le rang suivant tient compte de toutes les formes déjà classées (par exemple, deux formes aux rangs 4–5 sont suivies du rang 6). Cette convention doit correspondre aux tableaux FR et EN ; elle ne doit pas être laissée à deviner.
@@ -48,10 +50,13 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 
 **Autres objets mobilisés dans l’explication, sans exiger une carte dédiée :**
 - corpus, convention de segmentation et normalisation ;
-- type lexical, occurrence lexicale et token de tokenizer ;
+- type lexical, occurrence lexicale, type de token et occurrence de token ;
 - fréquence, rang, ex æquo, hapax et longue traîne ;
 - paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
-- fréquence marginale d’une unité et distribution conditionnelle du prochain token.
+- fréquence marginale d’une forme, moyenne des probabilités conditionnelles sur les contextes, et distribution conditionnelle du prochain token ;
+- loi de Heaps comme description de la croissance du nombre de types avec la longueur du corpus, distincte de la loi de Zipf ;
+- relation théorique possible entre les exposants Zipf et Heaps sous échantillonnage aléatoire idéal, et contre-exemples montrant que cette relation n'est pas universelle ;
+- rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer, avec sa dépendance à la taille de l'échantillon.
 
 Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définition locale suffit. Ne pas ajouter Zipf au graphe computationnel du Transformer.
 
@@ -66,25 +71,29 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - les occurrences produisent les fréquences ; le tri de ces fréquences attribue les rangs ;
 - la loi de Zipf approxime la relation rang–fréquence, sans être garantie par le tri ;
 - Zipf–Mandelbrot ajoute un décalage qui peut améliorer certains ajustements, sans être universellement préférable ;
-- la fréquence marginale d’un corpus n’est pas la probabilité conditionnelle `pθ(x_t | x_<t)` calculée par un modèle ;
-- la tokenisation transforme les unités observées et définit une distribution différente.
+- la fréquence marginale est une agrégation sur les contextes, tandis que le modèle estime `pθ(x_t | x_<t)` pour un préfixe donné ;
+- si un mot est encodé par plusieurs tokens, sa probabilité conditionnelle est le produit des probabilités successives selon la règle de chaîne ;
+- la tokenisation transforme les unités observées et définit une distribution différente ;
+- la correspondance entre types lexicaux et types de tokens n'est pas nécessairement bijective : un type lexical peut produire plusieurs IDs, et un même ID de sous-mot peut être partagé par plusieurs types lexicaux ; au niveau des occurrences, une occurrence lexicale produit une ou plusieurs positions de tokens.
 
 ### 1.5 Résultat attendu pour le lecteur
 
 À la fin de l’histoire, le lecteur doit pouvoir :
 - expliquer pourquoi une distribution de fréquences dépend du texte et des conventions de comptage ;
-- distinguer type lexical, occurrence lexicale et token de tokenizer ;
+- distinguer type lexical, occurrence lexicale, type de token et occurrence de token, et expliquer quand leurs comptages coïncident ou divergent ;
 - lire un rang, une fréquence, un ex æquo et une longue traîne ;
 - expliquer la loi de Zipf comme approximation rang–fréquence ;
 - interpréter le rôle de `C` et `α`, et situer le rôle de `β` sans confondre les modèles ;
 - comprendre ce qu’un graphique log–log suggère et ce qu’il ne prouve pas ;
-- distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM.
+- distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM ;
+- expliquer pourquoi l’exposant de Zipf peut dépendre de l’échantillon et de la méthode sans converger vers une constante universelle ;
+- distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps.
 
 ### 1.6 Frontières éditoriales
 
 | Destination | Contenu |
 |---|---|
-| Cette histoire Deepen | Corpus jouet, conventions, distribution rang–fréquence, intuition de Zipf, paramètres essentiels, lecture log–log, limites et connexion LLM prudente |
+| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, taille du corpus, diversité lexicale, lecture log–log, fréquence marginale et prédiction conditionnelle |
 | Deepen complémentaire | Zipf–Mandelbrot détaillée, études multilingues, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
 | Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
 | Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
@@ -106,7 +115,7 @@ Les valeurs qui décrivent la porte (titre, question, pages, statut éditorial, 
 model:
   id: advent-calendar-2026-day-01-zipf
   kind: page-conceptual-model
-  version: 1
+  version: 2
   language: fr
   status: in-progress
   calendar:

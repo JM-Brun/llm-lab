@@ -60,23 +60,39 @@ We use the following conventions:
 - do not lemmatize: inflected forms remain distinct;
 - treat hyphens as separators.
 
-Under these conventions, the text contains **196 lexical occurrences and 127 distinct orthographic types**. These figures can be reproduced from the text above and the rules just stated.
+Under these conventions, the text contains **196 lexical occurrences and 127 distinct orthographic types**. These figures can be reproduced from the text above and the rules just stated. The French page uses a different passage, so its counts are not directly comparable and should not be used to compare the two languages.
 
-### Type, lexical occurrence and tokenizer token: three distinct notions
+### Four counting units: types and occurrences before and after tokenization
 
-The word *token* is used in two related but different contexts.
+We need to distinguish two operations: **counting forms in the text** and **segmenting that text with a tokenizer**.
 
-| Notion | Definition | Example |
+| Notion | What is counted | Unit |
 |---|---|---|
-| **Lexical type** (*word type*) | A distinct orthographic form after normalization | “I” is a type |
-| **Lexical occurrence** (*word token*) | One concrete appearance of a form in the text | “I” appears 13 times: 13 occurrences |
-| **Tokenizer token** (*model token*) | A unit produced by a tokenizer and represented by an ID in the model vocabulary | The form “I” may be encoded as one or more model tokens, depending on the tokenizer |
+| **Lexical type** (*word type*) | Each distinct orthographic form after normalization, counted once | A form, such as “I” |
+| **Lexical occurrence** (*word occurrence*) | Each concrete appearance of a form in the text | A position in the text |
+| **Token type** (*model token type*) | Each distinct ID in the tokenizer vocabulary | A vocabulary ID |
+| **Token occurrence** (*model token occurrence*) | Each position occupied by a token after tokenization | A position in the model sequence |
 
-The two uses of *token* are related, but they are not interchangeable. A lexical occurrence is a position in the text; a tokenizer token is a representation unit. A word may be split into several model tokens, and a tokenizer may also treat punctuation, spaces or word fragments as separate units.
+The word *token* is therefore ambiguous: it can refer either to a vocabulary unit or to an occurrence of that unit in a sequence. A *lexical occurrence* and a *token occurrence* are not the same thing.
 
-The notion of type also depends on the convention. Here, “talk” and “talking” are two types; lemmatization could group them under one lemma. Lowercasing also merges variants that differ only in capitalization.
+#### Return to forms in our passage
 
-**Takeaway:** before comparing frequencies, always specify the counted unit, the text source and the normalization procedure.
+| Text form | Lexical types | Lexical occurrences | Token types (hypothetical) | Token occurrences |
+|---|---:|---:|---:|---:|
+| “I” | 1 | 13 | 1 ID | 13 positions |
+| “everything” | 1 | 1 | 2 IDs (`[every]`, `[thing]`) | 2 positions |
+
+The second segmentation is **a constructed example to illustrate the mechanism**, not a claim about the output of a particular tokenizer. Actual segmentation depends on the tokenizer’s vocabulary and rules.
+
+These examples show two situations:
+
+- **A one-to-one mapping is possible.** If “I” is always encoded by the same ID, one lexical type corresponds here to one token type; its 13 appearances produce 13 token occurrences. The occurrence counts therefore coincide numerically.
+- **One lexical type can produce several token types and occurrences.** In the hypothetical example, “everything” remains one lexical type, but its segmentation uses two IDs; its single appearance therefore produces two token occurrences.
+- **One token type can be shared by several lexical types.** The same fragment may appear in “talk”, “talking” and “talked”, if the tokenizer has learned it. The mapping between lexical types and token types is therefore not necessarily one-to-one. Word boundaries do not determine token boundaries.
+
+Normalization introduces another distinction: here, lowercasing merges variants that differ only in capitalization, while “talk” and “talking” remain two types because we do not lemmatize. Some tokenizers also include spaces or punctuation in their segments, so the same sequence of letters may not map to the same ID in every position.
+
+**Takeaway:** a lexical type is a form under our counting convention; a token type is an entry in the tokenizer vocabulary; an occurrence is a position. To compare their frequencies, always specify the unit and the transformation applied.
 
 ### Count and rank
 
@@ -153,9 +169,9 @@ $$
 
 On a plot of $\log f(r)$ against $\log r$, this relation becomes a straight line with slope $-\alpha$.
 
-![Illustrative rank-frequency curve under Zipf's law with alpha equal to one.](../images/advent-zipf-rank-frequency.svg){#fig-advent-zipf-rank-frequency fig-alt="On logarithmic axes, the synthetic curve f(r)=1000/r falls from 1,000 occurrences at rank 1 to 1 occurrence at rank 1,000; its slope is −1." width=95%}
+![Comparison of three synthetic Zipf curves with alpha equal to 0.7, 1 and 1.3, normalized to the same frequency at rank 1.](../images/advent-zipf-alpha-comparison.svg){#fig-advent-zipf-alpha-comparison fig-alt="Three descending straight lines on log-log axes. They all start at the same value at rank 1. The alpha 0.7 curve declines most slowly, alpha 1 is intermediate, and alpha 1.3 declines most rapidly." width=95%}
 
-*This curve is synthetic: it shows the shape of the relation, not a distribution measured in a real corpus.*
+*Theoretical comparison: all curves have the same value at rank 1; only the exponent changes. None is fitted to a corpus.*
 
 ### An extension: Zipf-Mandelbrot
 
@@ -163,21 +179,114 @@ The Zipf-Mandelbrot law adds an offset to the first ranks and can improve the fi
 
 ## 3. From a mathematical model to observed data
 
-The curve shown above is **synthetic**: it illustrates the shape of a distribution that follows exactly $f(r)=C r^{-\alpha}$. It is not fitted to the 196 occurrences in our text. An approximately straight line on log-log axes may suggest a power law, but it does not prove one.
+The previous curve shows what a power law produces mathematically. To determine whether it describes a corpus, we must compare the model with observed frequencies and examine the deviations. A straight line on a log-log plot is not enough to establish a power law.
 
-Evaluating the model requires comparing its predictions with observed frequencies, examining deviations and accounting for the estimation method. Studies of larger corpora have observed distributions close to Zipf-Mandelbrot. These findings depend, however, on the corpora and analytical methods used. Their multilingual findings and scope are discussed in [the empirical deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
+### Comparing different exponent values
+
+In the figure, all three curves are normalized by their value at rank 1:
+
+$$
+\frac{f(r)}{f(1)}=r^{-\alpha}.
+$$
+
+This normalization isolates the effect of $\alpha$:
+
+- with $\alpha=0.7$, frequency decreases more slowly and the long tail is relatively more prominent;
+- with $\alpha=1$, doubling the rank halves the frequency;
+- with $\alpha=1.3$, frequency decreases more rapidly and the highest ranks dominate more strongly.
+
+At rank 1,000, the relative frequencies are approximately $0.0079$, $0.001$ and $0.00013$, respectively. These are theoretical values, not linguistic observations. In a real corpus, the scale factor $C$ also depends on the number of occurrences and the chosen normalization.
+
+### Comparing real corpora
+
+We can also compare measured distributions. **Figure 1 in Koplenig (2018)** presents two examples: British English from the British National Corpus and German from the DeReKo corpus. The authors use a one-million-word sample (one million lexical occurrences) for each; the points represent observations and the curves show Zipf and Zipf–Mandelbrot fits. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+
+This figure is useful for comparing real data and two models. By itself, it does not show that the observed differences are caused by language: corpus domains and counting conventions must also be considered.
+
+### If the corpus grows, does the exponent converge?
+
+**Not necessarily to 1, or to any universal value.** In the ideal case where data are generated by the same Zipf distribution with a fixed exponent, increasing the sample size increases raw frequencies—and therefore the scale factor $C$—but does not change the theoretical exponent $\alpha$. Relative frequencies remain comparable on average. If the model is correctly specified and the estimator is consistent—that is, if its estimate converges to the true parameter as the sample grows—the estimate of $\alpha$ can stabilize around that underlying exponent. This convergence is not guaranteed when a power law is only an approximation over a limited range.
+
+In real data, adding text reveals new rare forms and extends the long tail. The curve may also be curved or contain several regimes. The estimate of $\alpha$ can therefore vary with sample size, the selected rank range and the fitting method. Font-Clos, Boleda and Corral (2013) show, across several long novels, that the rescaled distribution shape remains stable, while also explaining how the apparent slope can depend on the observed range. **Figure 2** in their paper shows rescaled distributions for several lengths of the same book collapsing onto one curve: it illustrates a size effect with the source held constant, not a universal law across languages. [Read their study on scaling and Heaps’ law](https://doi.org/10.1088/1367-2630/15/9/093033).
+
+To test whether an estimate stabilizes, we would compare nested samples from the same corpus, keep the same units, fitting method and a comparable rank range, then track the estimate of $\alpha$ and its uncertainty as sample size increases. If the corpus changes in genre, period or domain as it grows, we are no longer measuring a size effect alone.
+
+### Does the exponent depend on language and lexical richness?
+
+Empirical differences between languages have been observed, but $\alpha$ is not an intrinsic constant of a language. It summarizes the fit of a model to a particular corpus, counting unit and estimation method. For the five languages selected in the deep-dive comparison table, Lavi-Rotbain and Arnon’s (2023) estimated $\alpha$ values range from 1.30 (Japanese) to 1.57 (British English) in child-directed speech corpora. This is a subset of the languages studied, not the full range of estimates reported in the paper. The range illustrates differences observed under one protocol; it does not define a stable, intrinsic value for each language. [The comparison table](zipf-law-deep-dive.qmd#cross-linguistic-observations) shows the five languages and their corpora. These are Zipf–Mandelbrot parameters, not values directly interchangeable with a simple Zipf fit.
+
+**Lexical richness** asks a different question: how many distinct types do we observe as the number of occurrences grows? Heaps’ law often describes this growth as:
+
+$$
+V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
+$$
+
+where $N$ is the number of lexical occurrences and $V(N)$ is the number of distinct types observed.
+
+| Law | Question | Quantity described |
+|---|---|---|
+| **Zipf** | How frequent is the type at rank $r$? | $f(r)$ |
+| **Heaps** | How many distinct types have appeared after $N$ occurrences? | $V(N)$ |
+
+Zipf’s law therefore describes a type’s frequency as a function of its rank; Heaps’ law describes vocabulary growth as the corpus gets longer.
+
+Under an idealized assumption of **independent random sampling** from a strict Zipf distribution, and in the limit of a very large system, one can derive a relationship:
+
+$$
+\beta_H =
+\begin{cases}
+1/\alpha, & \alpha>1,\\
+1, & 0<\alpha\leq 1.
+\end{cases}
+$$
+
+This relationship follows from that sampling model; it is not a general identity between the two laws. It depends on the assumed distribution, the definition of the counted units and the asymptotic limit. The case $\beta_H=1$ corresponds to linear vocabulary growth, at the boundary of the usual sublinear Heaps regime; it shows that a sublinear Heaps law cannot automatically be deduced from Zipf’s law, especially when $\alpha$ is close to 1. In real texts, where the curve is not a pure power law across the full range, this link may at best describe an asymptotic regime—high ranks, rare forms and long sequences. Tria, Loreto and Servedio (2018) also emphasize that the result depends on the sampling procedure and that finite-size effects can change the relationship. The exponents $\alpha$ and $\beta_H$ therefore measure different things. The symbol $\beta$ is also used for the offset in the Zipf–Mandelbrot law: $\beta_H$ here denotes the Heaps exponent and must not be confused with that offset parameter. Font-Clos and Corral (2015), however, show that with a careful definition of a Zipf system, type growth can be convex on log-log axes rather than following one Heaps power law; they observe similar behavior in real books. Finite-size effects therefore matter. The relation $\beta_H=1/\alpha$ must not be used as a universal rule. [Read their study on log-log convexity of type-token growth](https://doi.org/10.1103/PhysRevLett.114.238701). The type-token ratio (TTR)—where *token* here means a lexical occurrence, not a tokenizer token—is $V(N)/N$. It also depends on length: when $V(N)$ grows sublinearly, TTR tends to decrease as $N$ increases, even if the source remains the same. Sample size must therefore be controlled before comparing this measure.
+
+Koplenig (2018) indeed finds associations between Zipf–Mandelbrot parameters, vocabulary size and stylistic indicators, but their strength varies across languages. [Read the full study](https://doi.org/10.1515/cllt-2014-0049) and consult the multilingual table in the [deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
+
+To evaluate a fit, we must therefore examine observed frequencies, deviations from the model, the selected rank range and parameter stability. Very rare forms are particularly difficult to estimate in a finite corpus.
 
 ## 4. Corpus frequency and LLM prediction
 
-A rank-frequency distribution describes how often a form occurs in a corpus, across all contexts. This is a **marginal frequency**. An autoregressive model instead computes a **context-conditional probability**:
+A rank-frequency distribution describes how often a form occurs in a corpus, **across all contexts**. In our passage, “I” appears 13 times among 196 lexical occurrences, or about 6.6%. This proportion is a marginal frequency: it aggregates the appearances of “I” across all situations in the story.
+
+In probability terms, this idea can be represented as an average over contexts $h$ observed in the data:
+
+$$
+P_{\text{data}}(W=w)=\sum_{h\in\mathcal H}P_{\text{data}}(W=w\mid h)P_{\text{data}}(h).
+$$
+
+where $\mathcal H$ denotes the contexts considered and $P_{\text{data}}(h)$ their proportion in the corpus.
+
+The marginal frequency therefore summarizes the empirical conditional probabilities observed in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context.
+
+An autoregressive model instead computes, at each position, a probability **conditional on the preceding context**:
 
 $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-After the prefix “The capital of France is…”, the probability of the token sequence encoding “Paris” depends on the context and the tokenizer. It cannot be inferred from the overall frequency of “Paris”. A form that is rare in the corpus may correspond to a token sequence that is highly probable after a particular prefix; conversely, a frequent form may be unlikely in that context.
+::: {.callout-important title="The key distinction"}
+- **Marginal frequency**: “How often does this form appear across the whole corpus?”
+- **Conditional probability**: “Given this exact prefix, how probable is the next token?”
 
-Frequencies observed in training data describe the overall distribution of lexical forms; they do not directly determine the conditional probabilities learned by the model. BPE does not follow from Zipf’s formula: after tokenization, we can count the frequencies of the resulting tokenizer tokens. This gives us a distribution that differs from the one over orthographic forms. The mechanics of segmentation are introduced in the [tokenization strategies lesson](tokenization-strategies.qmd).
+The first aggregates across contexts; the second depends on the current prefix.
+:::
+
+Consider an example separate from our passage: “Paris” may be relatively rare in a general corpus, but become highly probable after the prefix “The capital of France is…”. Conversely, a form that is very frequent in the corpus, such as “the”, is not necessarily probable after that same prefix. **An overall frequency therefore does not determine a local probability.**
+
+The model predicts tokens, not orthographic words directly. If “Paris” is encoded as several tokens $t_1,\ldots,t_m$, the probability of the complete sequence after a context $c$ decomposes according to the chain rule:
+
+$$
+P_\theta(t_1,\ldots,t_m\mid c)
+=\prod_{j=1}^{m}P_\theta(t_j\mid c,t_{<j}).
+$$
+
+If the tokenizer encodes “Paris” as a single token, this expression reduces to one conditional probability. If it splits the word, each piece is predicted in turn, taking the context and previously produced pieces into account.
+
+This is precisely what autoregressive training aims to fit: the probabilities of the next token given the prefix. Corpus frequencies influence which examples are encountered during training, but they do not directly determine the conditional probabilities learned. Two forms with the same marginal frequency can have very different distributions across contexts.
+
+Finally, tokenization transforms the units being observed: after segmentation, we can count token occurrences and build another rank-frequency distribution. It is neither identical to the distribution over orthographic forms nor derived from Zipf’s formula. The mechanics of segmentation are introduced in the [tokenization strategies lesson](tokenization-strategies.qmd).
 
 ## 5. A regularity, not a universal law
 
@@ -219,6 +328,10 @@ Zipf’s law is a descriptive model of the relation between a form’s rank and 
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — extension of the rank-frequency relation.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — critical review of regularities and estimation methods.
 - Lavi-Rotbain, O. and Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — multilingual study used in the comparison.
+- Font-Clos, F., Boleda, G. and Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033) — stability of the frequency-distribution shape as text length grows and vocabulary growth.
+- Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparison of six language corpora and associations with lexical richness.
+- Font-Clos, F. and Corral, Á. (2015), [*Log-log Convexity of Type-Token Growth in Zipf's Systems*](https://doi.org/10.1103/PhysRevLett.114.238701) — counterexample to a universal Zipf–Heaps relation under certain definitions of the system.
+- Tria, F., Loreto, V. and Servedio, V. D. P. (2018), [*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*](https://doi.org/10.3390/e20100752) — conditional derivation of the exponent relation and limitations of the sampling assumption.
 
 Historical bibliography and additional studies are collected in the [Zipf's law deep dive](zipf-law-deep-dive.qmd#sources).
 [Back to the Advent Calendar](scientific-calendar.qmd).
