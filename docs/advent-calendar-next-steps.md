@@ -1,5 +1,60 @@
 # Advent calendar — remaining work and session handoff
 
+## Session handoff — Day 09 scope audit and PR #1879 — 2026-11-30 23:12 CET
+
+This entry supersedes the immediately preceding conversational handoff where Day 09 was incorrectly described as Q/K/V. The canonical manifest confirms:
+
+- Day 07 = `attention-as-retrieval`, Q/K/V, issue #1672.
+- Day 08 = `attention-score-scaling`, issue #1673.
+- Day 09 = `softmax-and-statistical-physics`, “Softmax et physique d’une foule”, issue #1674.
+- Day 14 = `temperature-and-sampling`, issue #1679.
+
+### Day 09 — reuse audit
+
+The bilingual canonical lessons were inspected directly:
+
+- `site/{fr}/probabilites.qmd` / `site/{en}/probabilities.qmd`: softmax definition, normalization, calibration, truth, and distinction between attention and vocabulary softmax.
+- `site/{fr,en}/entropy.qmd`: predictive entropy, a worked four-outcome example, and the effect of temperature on entropy.
+- `site/{fr,en}/decoding-strategies.qmd`: temperature scaling, limits, numerical examples and an interactive explorer.
+
+The proposed Day 09 destination files and `docs/advent-calendar-pilots/day-09-model.md` do not exist on current `main`. The manifest's `page_status: create` is a proposal, not proof of implementation or approval to draft.
+
+The audit is recorded in [issue #1674](https://github.com/JM-Brun/llm-lab/issues/1674). A distinct story is potentially justified by the Boltzmann/Gibbs distribution and partition function, not by repeating softmax or the operational temperature treatment:
+
+- (p_i=e^{-\beta E_i}/Z), (Z=\sum_i e^{-\beta E_i}).
+- For dimensionless logits, the formal mapping is (E_i=-z_i), (k_B=1), (eta=1/T). This is a mathematical correspondence, not a claim that logits are physical energies or that token sampling is thermodynamic equilibrium.
+- Reuse (z=(\ln6,\ln2,0,0)), for which (Z=10) and (p=(0.6,0.2,0.1,0.1)), to derive (H(p)=\ln Z-\mathbb E_p[z]) at (T=1). This adds a partition-function/entropy connection without duplicating the existing example.
+- Keep temperature-based sampling sweeps with Day 14 and Practice. The “crowd” metaphor must not be presented as a universal model of human decision-making.
+
+**Next gate:** approve the distinct partition-function story scope before creating the Day 09 Content/Meta model or writing its FR/EN page. Then build a source-to-claim dossier and separate Practice experiment. Do not publish or change the manifest status until scientific, rendered, accessibility and novice gates are met.
+
+### PR #1879 — generated-map freshness blocker
+
+[PR #1879](https://github.com/JM-Brun/llm-lab/pull/1879) corrects the variance assumptions for scaled dot-product attention in FR/EN. On head `5e7b79b43b0416d1a17d4618bb8da6ccc654d964`:
+
+- Quarto site: passed.
+- Secret scanning: passed.
+- Python quality/domain checks: passed.
+- Test suite: 845 passed, 2 failed, 1 skipped (98.27% coverage).
+
+The two failures are only the FR/EN generated learning-map freshness checks. The page metadata changed but the generated map fragments have not yet been regenerated. The prescribed command is:
+
+```bash
+uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py
+```
+
+The current session could not execute this command because the working runtime could not resolve github.com to obtain a repository checkout. Generated files were deliberately not hand-edited. A contributor with a working checkout must run the canonical generator, commit both generated map fragments to the PR branch, and rerun CI. Do not merge before CI passes. Scientific review, rendered inspection and novice comprehension remain separate gates.
+
+### Corrected execution order
+
+1. Regenerate the map fragments and rerun CI for PR #1879; then complete scientific and rendered FR/EN review.
+2. Resolve the Day 09 distinct-scope decision in #1674 before creating a page model or story draft.
+3. Continue the calendar doors in numerical production order, consuming page-level issue decisions and preserving independent-reader semantics.
+4. Keep #1513 as collection-level owner; do not duplicate individual issue checklists or infer learner acceptance from CI/publication.
+
+---
+
+
 ## Documentation ownership — Content / Meta model separation — 2026-11-30
 
 PR #1859 proposes an explicit two-level modeling contract:
