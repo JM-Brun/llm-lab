@@ -980,6 +980,12 @@ details.spot-the-fallacy .fallacy-content {
     margin-bottom: .9rem;
     font-size: .78rem;
   }
+
+  /* Long bilingual page trails must wrap before they collide with the title. */
+  .quarto-title-breadcrumbs .breadcrumb-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Contextual concept links are inline learning affordances, not page-classification badges. */
