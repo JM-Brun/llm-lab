@@ -2,7 +2,7 @@
 <details data-attention-intervention lang="fr">
   <summary>Atelier facultatif · Que se passe-t-il si on change Q, K, V ou l'accès à une position ?</summary>
   <div class="mt-3">
-    <p id="attention-intervention">On suit une requête q = (1 ; 1) dans une tête jouet. Les deux positions A et B sont accessibles dans l'exemple de départ. Les vecteurs sont choisis pour l’exercice. Les décimales sont arrondies à trois chiffres.</p>
+    <p id="attention-intervention">On suit une requête q = (1 ; 1) dans une tête jouet. Les deux positions A et B sont accessibles dans l'exemple de départ. Les vecteurs sont choisis pour l’exercice. L’intervention sur q modifie directement ce vecteur, sans réentraîner W_Q. Les décimales sont arrondies à trois chiffres.</p>
     <div class="mb-3" data-attention-controls hidden>
       <p>Avant de modifier q ou B, prédisez ce qui changera dans les scores, les poids et les contributions à la sortie.</p>
       <label for="attention-intervention-choice-fr">Intervention</label>
