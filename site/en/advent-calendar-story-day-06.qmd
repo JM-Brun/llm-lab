@@ -85,7 +85,7 @@ $$
 ].
 $$
 
-Each frequency $b_j$, measured in cycles per unit of $x$, provides a zero-phase pair: at $x=0$, the sine is 0 and the cosine is 1. With $m$ frequencies, the mapping has $2m$ scalar features. The original Transformer therefore uses $d_{\text{model}}/2$ sine/cosine pairs in a positional vector of even dimension $d_{\text{model}}$. Low frequencies change slowly as $x$ varies; high frequencies change more quickly. The representation therefore gives the model several “clocks” that do not tick at the same rate.
+Each frequency $b_j$, measured in cycles per unit of $x$, provides a zero-phase pair: at $x=0$, the sine is 0 and the cosine is 1. With $m$ frequencies, the mapping has $2m$ scalar features. The original Transformer therefore uses $d_{\text{model}}/2$ sine/cosine pairs in a positional vector of even dimension $d_{\text{model}}$. Note the units: when $x=p$ is the integer position index, the original formula uses angular frequencies $\omega_i=10000^{-2i/d_{\text{model}}}$ in radians per position. In the $\sin(2\pi b_i x)$ convention used here, this corresponds to $b_i=\omega_i/(2\pi)$ cycles per position. Low frequencies change slowly as $x$ varies; high frequencies change more quickly. The representation therefore gives the model several “clocks” that do not tick at the same rate.
 
 We can think of the frequency choice as a choice of resolution:
 
