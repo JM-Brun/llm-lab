@@ -50,6 +50,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional
 
 ## Porte 06 — Caractéristiques de Fourier et échelles fréquentielles {#fourier-features-day-06}
 
+Cet exercice utilise une banque générique de caractéristiques fréquentielles. Il illustre l'idée des *Fourier features* ; il ne reproduit pas la formule exacte de l'encodage positionnel sinusoïdal du Transformer.
+
 On souhaite représenter le signal :
 
 $$
