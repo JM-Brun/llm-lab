@@ -55,6 +55,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
 - fréquence marginale d’une forme, moyenne des probabilités conditionnelles sur les contextes, et distribution conditionnelle du prochain token ;
 - loi de Heaps comme description de la croissance du nombre de types avec la longueur du corpus, distincte de la loi de Zipf ;
+- relation théorique possible entre les exposants Zipf et Heaps sous échantillonnage aléatoire idéal, et contre-exemples montrant que cette relation n'est pas universelle ;
 - rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer, avec sa dépendance à la taille de l'échantillon.
 
 Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définition locale suffit. Ne pas ajouter Zipf au graphe computationnel du Transformer.
