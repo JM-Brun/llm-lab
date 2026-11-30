@@ -431,6 +431,7 @@ The audit inspected the current main README and AGENTS guidance, information arc
 - Added [docs/agent-context-loading.md](agent-context-loading.md): L0–L3 context policy and task profiles for source ingestion, integration, page/path audits, learning-page changes, graph architecture, Project Intelligence and CI/tooling.
 - Updated [repository AGENTS.md](../AGENTS.md): points agents to the task index, overview and context-loading guide while preserving the existing security rules.
 - Streamlined [repository README.md](../README.md): keeps product orientation and essential setup while routing architecture and task discovery to the new entry points.
+- Updated [CONTRIBUTING.md](../CONTRIBUTING.md): directs new contributors to the project overview and task-oriented documentation index.
 - Updated [source-extraction](../.agents/skills/source-extraction/SKILL.md): distinguishes required Phase A context from conditional graph, visual-asset, audit and inventory references.
 - Updated [knowledge-change-workflow](../.agents/skills/knowledge-change-workflow/SKILL.md): narrows baseline inspection to directly affected owners and expands only for cross-owner changes or unresolved dependencies.
 
