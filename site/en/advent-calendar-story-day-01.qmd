@@ -221,7 +221,14 @@ $$
 V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
 $$
 
-where $N$ is the number of lexical occurrences and $V(N)$ is the number of distinct types observed. Zipf’s law instead describes the frequency of a type as a function of its rank. The exponents $\alpha$ and $\beta_H$ therefore measure different things. The symbol $\beta$ is also used for the offset in the Zipf–Mandelbrot law: $\beta_H$ here denotes the Heaps exponent and must not be confused with that offset parameter. Relationships between Zipf and Heaps exponents can be derived under specific assumptions, and empirical correlations have been observed, but there is no simple universal correspondence. Vocabulary size also depends on sample length: directly comparing type–occurrence ratios without controlling $N$ can be misleading.
+where $N$ is the number of lexical occurrences and $V(N)$ is the number of distinct types observed.
+
+| Law | Question | Quantity described |
+|---|---|---|
+| **Zipf** | How frequent is the type at rank $r$? | $f(r)$ |
+| **Heaps** | How many distinct types have appeared after $N$ occurrences? | $V(N)$ |
+
+Zipf’s law therefore describes a type’s frequency as a function of its rank; Heaps’ law describes vocabulary growth as the corpus gets longer. The exponents $\alpha$ and $\beta_H$ therefore measure different things. The symbol $\beta$ is also used for the offset in the Zipf–Mandelbrot law: $\beta_H$ here denotes the Heaps exponent and must not be confused with that offset parameter. Relationships between Zipf and Heaps exponents can be derived under specific assumptions, and empirical correlations have been observed, but there is no simple universal correspondence. The type–token ratio (TTR), equal to $V(N)/N$, also depends on length: when $V(N)$ grows sublinearly, TTR tends to decrease as $N$ increases, even if the source remains the same. Sample size must therefore be controlled before comparing this measure.
 
 Koplenig (2018) indeed finds associations between Zipf–Mandelbrot parameters, vocabulary size and stylistic indicators, but their strength varies across languages. [Read the full study](https://doi.org/10.1515/cllt-2014-0049) and consult the multilingual table in the [deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
 
