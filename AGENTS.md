@@ -1,4 +1,13 @@
-# Security rules for AI coding agents
+# Repository orientation and security rules for AI coding agents
+
+## Project orientation and context loading
+- When repository-specific routing is needed, start with [the task-oriented documentation index](docs/README.md) and select the smallest relevant entry point.
+- Read [the project overview](docs/project-overview.md) only when you need a project-wide orientation; it is not required for every focused change.
+- For ambiguous, multi-owner or cross-system work, consult [the agent context-loading guide](docs/agent-context-loading.md). For a focused task, use its specialist skill/workflow, canonical owner and validator directly.
+- [Information architecture](docs/information-architecture.md) remains authoritative for canonical ownership and metadata governance. The overview and index are navigation aids, not replacement contracts.
+- Do not read every skill, workflow, registry or architecture document by default. Do not treat dated handoffs as current state; inspect the current branch and owning source before acting.
+
+## Security rules for AI coding agents
 
 ## Secrets and credentials
 - Never hardcode passwords, API keys, access tokens, private keys, connection strings, or other credentials in source code, documentation, examples, tests, logs, or commit messages.

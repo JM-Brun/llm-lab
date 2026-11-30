@@ -9,7 +9,7 @@ description: Route and coordinate additions or changes to LLM Lab knowledge, pag
 
 Coordinate a coherent change to the existing LLM Lab knowledge system. Use this skill when the user asks to add knowledge, connect topics, add or restructure a page, integrate a synthesis, or improve how sources support the project.
 
-This is an **orchestration skill**, not a replacement for specialist work. Its normative procedure is [the knowledge-change workflow](../../../docs/workflows/knowledge-change-workflow.md). Read that document before substantial work.
+This is an **orchestration skill**, not a replacement for specialist work. Its normative procedure is [the knowledge-change workflow](../../../docs/workflows/knowledge-change-workflow.md). Read that document before substantial work. When the requested change is ambiguous or spans multiple owners, use the [agent context-loading guide](../../../docs/agent-context-loading.md) to select the smallest sufficient context. Focused changes should follow the specialist skill and directly relevant canonical contracts.
 
 ## Route to the right specialist
 
@@ -28,7 +28,7 @@ Use `audit-skill-routing` for audit requests that do not fit a direct addition/i
 
 ## Required sequence
 
-1. **Baseline:** inspect current branch/commit, existing issues/PRs, canonical docs, registries, relevant pages and existing source dossiers. Never rely on a prior summary as current repository state.
+1. **Baseline:** inspect the current branch/commit and relevant open issues/PRs; identify the canonical owner, directly affected registries, pages and source dossiers. Expand the baseline only when the change crosses owners or an unresolved dependency requires it. Never rely on a prior summary as current repository state.
 2. **Learner problem:** state the specific learner question or research capability the change serves.
 3. **Smallest intervention:** test correction, existing-page improvement, complementary section, link/reference, then new page—in that order.
 4. **Ownership:** identify the one canonical owner for every concept, page, source, resource, route and generated projection.

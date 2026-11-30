@@ -406,3 +406,75 @@ This section supersedes the earlier **20:04 UTC** statement that PRs #1771, #177
 - [#1774 — workflow and skill architecture contracts](https://github.com/JM-Brun/llm-lab/pull/1774) was merged at 20:13 UTC. Static link checks passed. The final PR-head runs are now verified: test suite and Python quality succeeded, Quarto site & browser audit succeeded, and secret scanning succeeded; the two opt-in full-corpus/scale jobs were skipped. These results are recorded in #1773.
 
 The three PRs in the earlier snapshot are therefore no longer open. This refresh does **not** claim a complete repository-wide open-PR inventory; refresh that separately before the next hand-off. The static ownership/delegation matrix, link/path checks and six representative routing cases are now documented in #1773. The only remaining evidence limitation is actual runtime skill activation, which requires invocation traces and is not established by static repository checks. The two opt-in full-corpus/scale jobs remain skipped by design for this change.
+
+## Documentation discoverability and agent context loading — 2026-11-30
+
+### Scope and audit basis
+
+This work addresses the project-wide documentation problem: LLM Lab now contains multiple learner-facing spaces, source and project metadata, specialized graph families, Project Intelligence tools, workflows and agent skills. Newcomers should not need to read the complete documentation to understand the project; an agent should not need to load every registry, graph schema or skill to ingest one source or audit one page group.
+
+The audit inspected the current main README and AGENTS guidance, information architecture, knowledge/learning ecosystem architecture, architecture backlog, Project Intelligence documentation, site-tooling guide, source-to-learning workflow, source-extraction skill, audit routing skill and representative specialist skills. It also checked the current pyproject.toml, the recursive repository tree and the relevant pull-request state. This was a bounded documentary/code inspection, not a full repository link audit, test run, Quarto build or browser review.
+
+### Architectural decisions
+
+1. **Keep the existing canonical architecture.** docs/information-architecture.md remains authoritative for canonical owners, metadata and relation semantics. docs/llm-lab-knowledge-learning-architecture.md remains the product-level model of five learning spaces and their specialized models. The new documents are navigation and orientation aids, not replacement contracts.
+2. **Use progressive disclosure.** A newcomer starts with the README and project overview; a task-specific reader starts from the documentation index; detailed schemas, validators, skills and workflows are loaded only when relevant. AGENTS.md must remain a small orientation/safety layer: the project overview and full context-loading guide are optional, not default context for every focused task.
+3. **Separate task routing from ownership.** The index routes to documents; canonical registries own data; workflows define procedures; skills distribute/coordinate responsibilities; validators enforce invariants.
+4. **Use task-scoped context for LLMs/SLMs.** Establish L0 orientation, L1 task contract, L2 conditional evidence and L3 cross-system review. These are context-selection levels, not a mandate to load every layer.
+5. **Do not claim a unified CLI.** The current pyproject.toml has no [project.scripts] entry point. Project Intelligence has runnable Python scripts (report_project_index.py, cross_graph_query.py) but its own documentation says a shared dispatcher is not implemented.
+6. **Keep maturity explicit.** Page-based revision relationships exist, but non-page revision aids are not supported; Practice has dedicated pages but no complete canonical activity registry; annual Stories editions exist as editorial work but no generalized collection/edition registry is established; ProjectIndex and cross-graph querying are partial read-only capabilities, not a complete project-wide intelligence/diagnostics platform.
+
+### Changes made on branch docs/project-documentation-entrypoints
+
+- Added [docs/README.md](README.md): task-oriented documentation index, high-level architecture map, canonical-owner pointers and agent entry points.
+- Added [docs/project-overview.md](project-overview.md): concise product definition and inventory of learner-facing spaces, content, metadata, graph families, tools, workflows and implementation limits.
+- Added [docs/agent-context-loading.md](agent-context-loading.md): L0–L3 context policy and task profiles for source ingestion, integration, page/path audits, learning-page changes, graph architecture, Project Intelligence and CI/tooling.
+- Updated [repository AGENTS.md](../AGENTS.md): points agents to the task index, overview and context-loading guide while preserving the existing security rules.
+- Streamlined [repository README.md](../README.md): keeps product orientation and essential setup while routing architecture and task discovery to the new entry points.
+- Updated [CONTRIBUTING.md](../CONTRIBUTING.md): directs new contributors to the project overview and task-oriented documentation index.
+- Updated [source-extraction](../.agents/skills/source-extraction/SKILL.md): distinguishes required Phase A context from conditional graph, visual-asset, audit and inventory references.
+- Updated [knowledge-change-workflow](../.agents/skills/knowledge-change-workflow/SKILL.md): narrows baseline inspection to directly affected owners and expands only for cross-owner changes or unresolved dependencies.
+- Kept the context guide optional for focused tasks in AGENTS.md and both coordinating skills, so the orientation layer does not itself become a new mandatory context burden.
+
+### Verified facts and limits
+
+- The inspected tree contains 19 specialist skill files and 9 workflow Markdown files under docs/workflows/; these are dated orientation counts, not canonical metrics.
+- ProjectIndex, the coverage report and the opt-in concept-centred cross-graph query are implemented for a bounded subset. They must not be described as complete cross-family coverage or a recommendation engine.
+- The current project package does not expose a unified installed CLI. Individual Python scripts remain usable.
+- The attached conceptual-spine note is aligned with the existing computational architecture: the prediction distribution is shared by generation, observed-token scoring and training, while those branches remain operationally distinct. It does not justify merging the computational, knowledge, page and pedagogical graphs.
+
+### Remaining work
+
+**P0 — Validate and complete this documentation slice**
+- [ ] Run a repository-aware local-link audit over the new index, overview, README and AGENTS files.
+- [ ] Run the existing documentation/static checks and inspect the complete diff.
+- [ ] Run Python quality/tests and the relevant metadata validators; no code or canonical registry changes are intended, but shared CI remains the acceptance gate.
+- [ ] Render the Quarto site if the repository CI policy requires it for documentation changes; inspect any generated-link impact.
+- [ ] Verify the PR-head CI, secret scan and mergeability before marking this slice complete.
+
+**P1 — Reduce context overhead in specialist instructions**
+- [ ] Review the remaining 17 skills for unconditional broad-read instructions; change only demonstrated over-reading, preserving mandatory contract reads and specialist quality gates.
+- [ ] Review the 9 workflow documents for duplicated procedural instructions versus links to owning schemas/skills; do not rewrite normative procedures merely to shorten them.
+- [ ] Add representative context-loading tests for one simple source ingestion, one computational-source ingestion and one page-group audit. Record which files were actually needed and whether the required checks were preserved.
+- [ ] Reconcile the task profiles with the current audit-skill-routing matrix and source-to-learning workflow after any routing changes.
+
+**P1 — Improve discoverability without creating a second registry**
+- [ ] Check whether the existing ProjectIndex/read-only scripts can produce a deterministic inventory of skills, workflows, validators, canonical registries and their documentation entry points; do not create a parallel hand-maintained catalogue.
+- [ ] If useful, add a generated capability inventory only after defining its source fields, ownership and tests.
+- [ ] Clarify the current CLI/script distinction in the relevant tooling documentation and keep the overview synchronized with verified packaging state.
+
+**P2 — Ongoing maintenance**
+- [ ] Add documentation-reference checks to the existing shared CI entry point only if a concrete failure mode and stable scope are established.
+- [ ] Detect unindexed new workflows/skills and dangling documentation references without creating a workflow per concept or per document.
+- [ ] Define a lightweight review trigger: changes to canonical owners, skill routing, workflow contracts or tool entry points must update the documentation index/overview where appropriate.
+- [ ] Keep historical audits and dated handoffs as evidence; do not turn them into competing current-state dashboards.
+
+### Acceptance criteria
+
+This work is complete when:
+- A newcomer can identify the project's purpose, five spaces and main components from the README and overview without reading the full architecture.
+- A contributor can find the canonical owner, workflow, skill and validator for a task from the documentation index.
+- A model can perform a straightforward ingestion or page-group audit using the task-specific context profile rather than loading all project documentation.
+- Conditional context adds the relevant specialist contracts without weakening source, scientific, structural, bilingual or rendered-site quality gates.
+- The documentation makes a clear distinction between implemented, partial, proposed, deferred and unassessed capabilities.
+- The index and overview point to canonical sources and do not duplicate their data or detailed contracts.
