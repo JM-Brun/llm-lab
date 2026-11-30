@@ -37,7 +37,14 @@ Ask openly first. Do not show the expected answer until the reader has responded
 4. **Transfer calculation:** With \(C=12,000\) and \(\alpha=1\), what frequency does the model predict at rank 6? Can you explain the calculation? This rank is deliberately different from the article's challenge so the question still tests transfer if the reader opened the solution.
 5. **Limits:** Name one reason not to treat the formula as an exact law for every word or every corpus.
 6. **LLM connection:** What is one cautious implication of unequal lexical frequencies for language-model training data? What cannot be concluded from the Zipf curve alone?
-7. **Terminology:** In this story, what does *token* mean? How is that different from a tokenizer token in an LLM?
+7. **Counting units:** Explain the difference between a lexical type, a lexical occurrence, a tokenizer token type and a tokenizer token occurrence. Give one case where the counts can coincide and one where they diverge.
+8. **Marginal vs conditional:** The story counts 13 occurrences of « je » in 217 lexical occurrences. What does this marginal frequency tell us? Why does it not tell us the probability of « je » after a particular prefix?
+9. **Corpus growth:** If we keep adding text, must the estimated Zipf exponent converge to 1? Explain the role of the corpus source, rank range and fitting method.
+10. **Zipf vs Heaps:** What question does Zipf's law answer, and what different question does Heaps' law answer?
+
+
+
+Questions 8–10 are additional diagnostic prompts introduced with the 2026-11-30 revision. Record the reader's reasoning and misconceptions separately; do not silently add them to the original 12-point score until the scoring rubric is revised and piloted.
 
 ## 3. Score comprehension
 
