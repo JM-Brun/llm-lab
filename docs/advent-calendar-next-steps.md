@@ -18,7 +18,7 @@ The initial CI attempt failed the two bilingual generated-map freshness tests be
 
 A subsequent run on PR head `e2d4df05fdfff0d18916c4bb78577700dbc78e91` completed with **843 passed, 2 failed, 1 skipped**. The remaining failures are again the two generated-map freshness tests. This time the generator's expected payload includes the new Day 06 Practice section heading and the related-page projection. The earlier conclusion that map regeneration was unnecessary was incorrect. Regenerate the bilingual map artifacts with the repository's canonical command (`uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`); do not hand-edit generated files. Then rerun the full CI suite.
 
-The same head has a successful Quarto site workflow and successful secret scanning. The full CI workflow is failed due to the two map freshness assertions; it is not green. The PR currently reports `mergeable: false`; inspect the current merge state before attempting any merge.
+The same head has a successful Quarto site workflow and successful secret scanning. The full CI workflow is failed due to the two map freshness assertions; it is not green. GitHub currently reports `mergeable: true` but `mergeable_state: unstable`; the required CI suite is not green, so do not merge.
 
 The Day 06 scientific review also records:
 - the numerical one-cycle/eight-cycle comparison is consistent with the stated zero-phase sine functions;
