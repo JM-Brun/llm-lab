@@ -8,7 +8,7 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/attention-score-scaling"
-scope: "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under Gaussian assumptions, the effect of score spread on softmax concentration and its gradients, a numerical simulation, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture."
+scope: "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under component-independence assumptions, a Gaussian simulation, the effect of score spread on softmax concentration and its gradients, a numerical simulation, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture."
 purpose: "Readers should be able to derive the order of magnitude sqrt(d_k) for the standard deviation of raw scores, explain why dividing by sqrt(d_k) brings variance close to one in the simplified model, and state what this argument does not guarantee for learned projections."
 domain: "architectures-mechanisms"
 suggested_route:
@@ -31,7 +31,7 @@ This page is an **advanced deep dive** into [scaled dot-product attention](scale
 
 ## Dot-product scale under Gaussian assumptions
 
-Under the simplifying assumption that all query and key components are independent, zero-mean, and unit-variance, their dot product has variance $\sum_{i=1}^{d_k} \operatorname{Var}(q_i k_i) = d_k$ and standard deviation $\sqrt{d_k}$: for $d_k=64$, it is 8. Large differences between scores in a row can concentrate softmax and reduce its gradients. Dividing by $\sqrt{d_k}$ reduces this risk in the simplified model; neither saturation nor its absence is guaranteed for learned projections.
+Under the simplifying assumption that query and key components are zero-mean and unit-variance, each pair $(q_i,k_i)$ is independent, and these pairs are independent across dimensions, their dot product has variance $\sum_{i=1}^{d_k} \operatorname{Var}(q_i k_i) = d_k$ and standard deviation $\sqrt{d_k}$: for $d_k=64$, it is 8. Large differences between scores in a row can concentrate softmax and reduce its gradients. Dividing by $\sqrt{d_k}$ reduces this risk in the simplified model; neither saturation nor its absence is guaranteed for learned projections.
 
 ### Derive the variance, one step at a time {#derive-variance}
 
@@ -40,14 +40,14 @@ $$
 q\cdot k=\sum_{i=1}^{d_k}q_i k_i.
 $$
 
-The assumptions give, for each dimension, $\mathbb{E}[q_i]=\mathbb{E}[k_i]=0$, $\mathbb{E}[q_i^2]=\mathbb{E}[k_i^2]=1$, and independence between $q_i$ and $k_i$. Therefore:
+Assume, for each dimension, $\mathbb{E}[q_i]=\mathbb{E}[k_i]=0$, $\mathbb{E}[q_i^2]=\mathbb{E}[k_i^2]=1$, independence between $q_i$ and $k_i$, and independence of the pairs across dimensions. Therefore:
 
 1. **Mean of one term:** $\mathbb{E}[q_i k_i]=\mathbb{E}[q_i]\mathbb{E}[k_i]=0$.
 2. **Variance of one term:** $\operatorname{Var}(q_i k_i)=\mathbb{E}[q_i^2 k_i^2]=\mathbb{E}[q_i^2]\mathbb{E}[k_i^2]=1$.
 3. **Variance of the sum:** terms are independent across dimensions, so their covariances are zero and $\operatorname{Var}(q\cdot k)=d_k$.
 4. **After scaling:** $\operatorname{Var}((q\cdot k)/\sqrt{d_k})=d_k/d_k=1$.
 
-The factor $1/\sqrt{d_k}$ therefore stabilizes the variance scale in this model. It does not force every score to be close to zero or guarantee a particular softmax distribution.
+No Gaussian assumption is needed for this derivation: the conditions concern the stated moments and independence relations. Dependence between dimension-pairs would introduce covariance terms. The factor $1/\sqrt{d_k}$ therefore stabilizes the variance scale in this model. It does not force every score to be close to zero or guarantee a particular softmax distribution.
 
 | Dimension $d_k$ | Raw theoretical variance | Raw standard deviation | Standard deviation after division by $\sqrt{d_k}$ |
 |---:|---:|---:|---:|
@@ -90,7 +90,7 @@ assert np.isclose(std_scaled, 1.0, atol=0.05)
 ```
 :::
 ::: {.micro-workbench-footer}
-In this simulation, dividing by $\sqrt{d_k}$ brings score variance approximately to one. It measures neither softmax weights nor gradients.
+The simulation uses independent standard Gaussian vectors to illustrate the theoretical prediction; Gaussianity is not required by the derivation. Dividing by $\sqrt{d_k}$ brings score variance approximately to one. It measures neither softmax weights nor gradients.
 :::
 :::
 
