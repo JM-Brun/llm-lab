@@ -641,3 +641,74 @@ The diversity protocol transfers to this corpus: it separates the page's direct 
 - [ ] Keep source-independence claims unknown until provenance chains are inspected. Do not add a language quota or maximize diversity for its own sake.
 - [ ] Return to manual rendered-page and learner validation after this documentary pilot; source diversity does not establish pedagogical effectiveness.
 
+
+
+### 9.13 Reconciliation des 12 extractions de la collection — 2026-11-30
+
+Cette section remplace les dénominateurs historiques « sept extractions » conservés dans certains handoffs. Le rapport canonique exécuté dans le job CI de la PR #1874 confirme **32 sources membres, 12 fichiers d'extraction et 45 items atomiques** pour `tokenization-embeddings`. Le rapprochement nominatif du registre `data/sources.yml` avec `data/extractions/` retrouve exactement les 12 fichiers ci-dessous.
+
+| Source ID | Items | Contribution principale / décision dominante |
+|---|---:|---|
+| `andrej-karpathy-gpt-tokenizer-video` | 5 | Walkthrough byte-level BPE, pré-tokenisation et tokens spéciaux ; transcription partielle, pas de revue audiovisuelle |
+| `sebastian-raschka-llms-from-scratch-ch02` | 3 | Vocabulaire, IDs, encode/decode et frontière tokenizer jouet / tokenizer pré-entraîné |
+| `philip-gage-byte-pair-compression-1994` | 3 | Source primaire historique sur la compression par paires d'octets ; ne spécifie pas le BPE NLP moderne |
+| `ali-tokenizer-choice-llm-training-2024` | 5 | Protocole d'évaluation intrinsèque/extrinsèque et résultats dépendants du modèle ; destination principale : évaluation |
+| `mikolov-word2vec-2013` | 5 | CBOW, Skip-gram et softmax hiérarchique ; contexte historique des représentations, pas une spécification de tokenizer |
+| `ethayarajh-contextualized-representations-2019` | 4 | Mesures géométriques de contextualité et anisotropie, avec portée liée aux modèles étudiés |
+| `li-bert-flow-sentence-embeddings-2020` | 5 | Embeddings de phrases BERT et normalizing flow ; résultats et protocole propres à l'étude |
+| `karpathy-minbpe` | 2 | Comparaison pédagogique Basic/Regex/GPT4Tokenizer et politique des tokens spéciaux ; inspection statique |
+| `google-sentencepiece-documentation` | 2 | Distinction toolkit / algorithme et traitement du texte brut/espaces ; documentation et configuration dépendantes de version |
+| `bytebytego-how-llms-see-world-2025` | 2 | Exemples de frontières de tokens et dimension multilingue ; localisateurs historiques sans sous-sections stables |
+| `vizuara-tokenization-from-scratch-bpe` | 1 | Parcours pédagogique interactif ; ne constitue pas une trace de comportement de production |
+| `jose-parreno-garcia-llms-explained-part-3-tokenization-training-2025` | 8 | Explication large reliant tokenisation, entraînement, génération et coût ; plusieurs formulations sont explicitement qualifiées/corrigées ou différées |
+
+#### Distribution des décisions enregistrées
+
+| Disposition des items | Nombre |
+|---|---:|
+| `already-covered` | 19 |
+| `integrate-by-reference` | 19 |
+| `clarify` | 3 |
+| `defer` | 2 |
+| `cite` | 1 |
+| `correct` | 1 |
+| **Total** | **45** |
+
+Ces dispositions sont des décisions éditoriales item par item ; elles ne mesurent ni la qualité globale d'une source ni son degré d'indépendance. Les 19 items `already-covered` ne justifient pas de nouvelles sections. Les 19 `integrate-by-reference` appellent une référence ou une utilisation ciblée, pas nécessairement une reprise de contenu. Les trois clarifications et la correction doivent être vérifiées à leur destination avant de modifier le texte publié.
+
+Le champ `candidate_destinations` des items montre que **19 des 45 items**, provenant de **8 sources**, sont associés à la paire `tokenization-strategies` ; les 26 autres items sont destinés à d'autres pages ou à des sujets adjacents (évaluation des tokenizers, représentations/contextualisation, etc.). Ce nombre décrit une destination candidate dans les extractions, **pas** 19 citations présentes dans la page ni 19 preuves indépendantes. Les associations de source au niveau `related.pages`, les destinations candidates item-level et les références effectivement visibles dans le texte restent trois mesures distinctes.
+
+#### Audit des localisateurs
+
+Les 45 items ont des localisateurs répartis comme suit :
+
+- 5 `timestamp` (transcription de la vidéo Karpathy) ;
+- 39 `section` ;
+- 1 `code-symbol` (variantes minbpe).
+
+La plupart des articles scientifiques disposent de références précises aux sections, pages, tableaux, figures ou équations (Gage, Ali et al., Mikolov et al., Ethayarajh, Li et al.). Les localisateurs qui méritent une reprise ciblée sont ceux qui ne permettent pas de retrouver rapidement un passage unique :
+
+- les trois entrées Raschka désignent des ensembles de sections du chapitre 2 plutôt qu'un sous-titre ou un notebook précis ;
+- les deux entrées SentencePiece pointent vers « overview » et « normalization documentation » sans version/page exacte ;
+- les deux entrées ByteByteGo indiquent explicitement que la revue antérieure n'a pas conservé d'ancre stable ;
+- l'entrée Vizuara décrit une progression de cours sans unité précise (chapitre, notebook ou figure).
+
+Les huit localisateurs de José Parreño sont des titres de sections d'article ; ils sont plus discriminants que « article body », mais il reste à vérifier leur stabilité et à ajouter des pages/ancres uniquement si l'édition consultée les expose. Les timestamps Karpathy sont localisables dans la transcription consultée, mais ne remplacent pas une inspection audiovisuelle ; le statut partiel doit rester visible.
+
+**Ne pas réécrire en masse les localisateurs.** Prioriser ceux qui sont effectivement utilisés pour justifier une affirmation de la page, vérifier l'édition et le support consultés, puis améliorer le localisateur seulement si un repère stable existe. Une référence large mais honnête est préférable à une précision inventée.
+
+#### Décisions d'expérimentation
+
+**SentencePiece v0.2.3 — no-go pour une exécution upstream dans le périmètre pédagogique actuel.** L'audit statique épinglé au commit `eafd99cf3b8bfa5101c2c5f42aab2cc39947938` et les documentations officielles suffisent pour les affirmations actuellement retenues : SentencePiece est un toolkit pouvant utiliser plusieurs familles de modèles, et le traitement du texte brut/espaces relève de conventions de tokenizer. Les pages ne prétendent pas démontrer par exécution les sorties exactes de normalisation, byte fallback, N-best/sampling ou de décodage pour une configuration donnée. Exécuter les tests upstream maintenant ajouterait une maintenance d'environnement sans fermer une lacune de preuve nécessaire à ces affirmations. Réouvrir ce choix si une page ou un laboratoire affirme un comportement précis dépendant de ces options ; dans ce cas, épingler version, configuration, commandes et résultats.
+
+**Comparaison comportementale tiktoken/minbpe/Hugging Face — no-go en l'absence d'une hypothèse discriminante.** Les audits statiques établissent déjà leurs finalités et niveaux d'abstraction différents : bibliothèque native et encodages nommés (tiktoken), implémentation didactique de variantes (minbpe), pipeline configurable et bindings dépendants de version (Hugging Face). Une comparaison globale risquerait de comparer des objets non équivalents. Ne lancer une expérience que pour répondre à une question concrète (par exemple l'effet d'une frontière de pré-tokenisation ou la sémantique d'un token spécial), avec versions et configurations épinglées, entrées communes et sorties attendues définies avant exécution. Aucun benchmark de vitesse ou de qualité n'est justifié à ce stade.
+
+#### Travail restant, ordre d'exécution
+
+1. **P0 — localisateurs utilisés par la page :** relier les affirmations effectivement présentes dans `tokenization-strategies` à leurs items ou dossiers d'audit, puis vérifier d'abord les huit localisateurs larges listés ci-dessus lorsqu'ils sont réellement mobilisés. Ne pas traiter les 45 items comme 45 citations de la page.
+2. **P1 — dispositions correctives :** vérifier la traduction éditoriale des items `clarify` / `correct` de Gage et José Parreño, et que les limites d'étude d'Ali, Ethayarajh et Li restent attribuées à leurs modèles/protocoles.
+3. **P1 — 20 sources sans extraction :** conserver leur disposition et leur rôle dans le registre ; ne créer une extraction que si une affirmation précise ne peut être étayée par la revue existante et qu'un item atomique nouveau apporte une valeur réelle.
+4. **P2 — vidéo et visualiseurs :** garder visibles les limites de transcription Karpathy, d'inspection audiovisuelle et de reproduction des visualiseurs ; les ressources pédagogiques n'établissent pas les comportements de production.
+5. **Après stabilisation du contenu :** vérifier les liens FR/EN et les projections du graphe sur le commit intégré, puis laisser les contrôles de rendu/accessibilité et de validation apprenant suivre leurs propriétaires (#483/#447).
+
+Les tâches d'appartenance restent sous #1306 ; le rapprochement source/extraction et l'inventaire global des localisateurs restent sous #1211/#1226. Cette section n'ajoute ni registre canonique, ni concept, ni relation, ni workflow. Elle réconcilie le dossier de collection avec le dénominateur actuel et explicite les arbitrages d'exécution.
