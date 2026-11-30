@@ -250,15 +250,15 @@ To evaluate a fit, we must therefore examine observed frequencies, deviations fr
 
 A rank-frequency distribution describes how often a form occurs in a corpus, **across all contexts**. In our passage, “I” appears 13 times among 196 lexical occurrences, or about 6.6%. This proportion is a marginal frequency: it aggregates the appearances of “I” across all situations in the story.
 
-In probability terms, this idea can be represented as an average over contexts $c$:
+In probability terms, this idea can be represented as an average over contexts $h$ observed in the data:
 
 $$
-P(W=w)=\sum_{h\in\mathcal H}P(W=w\mid h)P(h).
+P_{\text{data}}(W=w)=\sum_{h\in\mathcal H}P_{\text{data}}(W=w\mid h)P_{\text{data}}(h).
 $$
 
-where $\mathcal H$ denotes the set of contexts considered and $P(h)$ their proportion in the corpus.
+where $\mathcal H$ denotes the contexts considered and $P_{\text{data}}(h)$ their proportion in the corpus.
 
-The marginal frequency therefore summarizes the conditional probabilities encountered in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context.
+The marginal frequency therefore summarizes the empirical conditional probabilities observed in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context.
 
 An autoregressive model instead computes, at each position, a probability **conditional on the preceding context**:
 
