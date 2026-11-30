@@ -8,7 +8,7 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/exercises-transformer"
-scope: "Exercices sur les formes d'un bloc Transformer, la normalisation, le comptage des paramètres et le raisonnement architectural."
+scope: "Exercices sur la lecture du schéma Transformer de 2017, les formes d'un bloc pré-LN, la normalisation, le comptage des paramètres et le raisonnement architectural."
 purpose: "Travailler la collection d'exercices transformer indépendamment du parcours conceptuel, avec des prérequis, des corrigés détaillés et des questions de transfert."
 suggested_route:
   previous: null
@@ -26,7 +26,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 **Notions préalables :** [synthèse Transformer](transformer.qmd), [espace des embeddings](embedding-space.qmd), [position et RoPE](positional-encoding.qmd).
 
-**Périmètre actuel :** trois exercices formatifs progressifs, aux identifiants stables TF-A, TF-B et TF-C partagés avec la version anglaise, couvrent le suivi des formes et un calcul de normalisation à la main dans le bloc de référence pré-LN, le comptage des paramètres de ce bloc, puis le diagnostic d'affirmations et la prédiction d'interventions contrôlées. Les exercices sur les variantes d'architecture (post-LN, RMSNorm, MQA/GQA, attention fenêtrée) restent à construire. Ordre conseillé : TF-A, puis TF-B, puis TF-C.
+**Périmètre actuel :** trois exercices formatifs progressifs, TF-A, TF-B et TF-C, couvrent le suivi des formes et un calcul de normalisation à la main dans le bloc de référence pré-LN, le comptage des paramètres de ce bloc, puis le diagnostic d'affirmations et la prédiction d'interventions contrôlées. TF-D est une activité distincte de lecture du schéma Transformer de 2017 et de comparaison avec GPT. Les exercices sur les variantes d'architecture (post-LN, RMSNorm, MQA/GQA, attention fenêtrée) restent à construire. Ordre conseillé pour la progression du bloc : TF-A, puis TF-B, puis TF-C ; TF-D peut être abordé séparément après la synthèse Transformer et la comparaison des architectures.
 
 <a id="exercice-tf-d-lire-le-transformer-original-et-le-comparer-a-gpt"></a>
 

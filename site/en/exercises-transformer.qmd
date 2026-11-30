@@ -8,7 +8,7 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/exercises-transformer"
-scope: "Practice on Transformer-block shapes, normalization, parameter counts, and architectural reasoning."
+scope: "Practice on reading the 2017 Transformer diagram, pre-LN block shapes, normalization, parameter counts, and architectural reasoning."
 purpose: "Work through the transformer exercise collection independently of the conceptual lesson sequence, using preparation links, worked solutions, and transfer prompts."
 suggested_route:
   previous: null
@@ -26,7 +26,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 **Prerequisites:** [Transformer overview](transformer.qmd), [embedding space](embedding-space.qmd), [position and RoPE](positional-encoding.qmd).
 
-**Current scope:** three progressive formative exercises, with stable IDs TF-A, TF-B and TF-C shared with the French version, cover shape tracing and a by-hand normalization computation in the reference pre-LN block, counting that block's parameters, then claim diagnosis and controlled-intervention prediction. Exercises on architecture variants (post-LN, RMSNorm, MQA/GQA, windowed attention) remain to be developed. Suggested order: TF-A, then TF-B, then TF-C.
+**Current scope:** three progressive formative exercises, TF-A, TF-B and TF-C, cover shape tracing and a by-hand normalization computation in the reference pre-LN block, counting that block's parameters, then claim diagnosis and controlled-intervention prediction. TF-D is a separate activity for reading the 2017 Transformer diagram and comparing it with GPT. Exercises on architecture variants (post-LN, RMSNorm, MQA/GQA, windowed attention) remain to be developed. Suggested order for the block progression: TF-A, then TF-B, then TF-C; TF-D can be taken separately after the Transformer overview and architecture comparison.
 
 <a id="exercise-tf-d-read-the-original-transformer-and-compare-it-with-gpt"></a>
 

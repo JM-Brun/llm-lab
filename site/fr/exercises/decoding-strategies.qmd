@@ -44,6 +44,44 @@ Diviser les logits par $0{,}5$ les double. Les exponentielles passent de $(6,2,1
 
 </details>
 
+## 3. Calculer un score de contrastive search
+
+Un modèle unique propose trois candidats. Pour chacun, on connaît sa probabilité prédite et la similarité cosinus maximale entre sa représentation et celles des tokens du contexte :
+
+| Candidat | $p_\theta(v\mid x_{<t})$ | Similarité maximale |
+|---|---:|---:|
+| A | 0,60 | 0,90 |
+| B | 0,30 | 0,10 |
+| C | 0,10 | 0,20 |
+
+On utilise le score de *contrastive search* :
+
+$$
+s(v)=(1-\alpha)p_\theta(v\mid x_{<t})-\alpha\max_{j<t}\operatorname{sim}(h_v,h_{x_j}),
+\qquad \alpha=0{,}4.
+$$
+
+1. Calculez le score des trois candidats et indiquez celui qui est sélectionné.
+2. Quel candidat choisirait le décodage glouton ?
+3. Expliquez pourquoi ce calcul relève du *contrastive search*, et non du *contrastive decoding* ou du *top-k sampling*.
+
+<details>
+<summary>Afficher le corrigé</summary>
+
+Les scores sont :
+
+- $s(A)=0{,}6\times0{,}60-0{,}4\times0{,}90=0$ ;
+- $s(B)=0{,}6\times0{,}30-0{,}4\times0{,}10=0{,}14$ ;
+- $s(C)=0{,}6\times0{,}10-0{,}4\times0{,}20=-0{,}02$.
+
+Le *contrastive search* choisit donc **B**, alors que le décodage glouton choisit **A**, qui a la probabilité la plus élevée. La pénalité de similarité favorise ici un candidat moins redondant avec le contexte.
+
+Il s'agit de *contrastive search* : un seul modèle fournit les probabilités et les représentations des candidats. Le *contrastive decoding* compare les scores d'un modèle expert et d'un modèle amateur, avec une contrainte de plausibilité ; il ne repose pas sur cette pénalité de similarité des représentations. Le *top-k sampling* tronque la distribution aux $k$ candidats les plus probables puis échantillonne parmi eux, sans optimiser ce score contrastif.
+
+**Critère de réussite :** calculer le score combiné et distinguer explicitement les trois méthodes par leurs signaux et leur mode de sélection.
+
+</details>
+
 ::: {.language-switch}
 **Langue:** [Français](../../fr/exercises/decoding-strategies.qmd) · [English](../../en/exercises/decoding-strategies.qmd)
 :::
