@@ -37,7 +37,7 @@ It is not necessarily an implementation defect. The prediction objective assigns
 
 </details>
 
-2. A measured ability jumps from 0% to 60% between two model sizes under a thresholded metric. What should be examined before concluding to an emergent ability?
+2. An ability appears to jump from 0% to 60% between two model sizes under a thresholded metric. What observation would distinguish gradual improvement from a genuine qualitative transition, and what should be examined before concluding that the ability is emergent?
 
 <details>
 <summary>Show the reasoning</summary>
