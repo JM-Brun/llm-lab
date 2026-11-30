@@ -330,6 +330,7 @@ Zipf’s law is a descriptive model of the relation between a form’s rank and 
 - Lavi-Rotbain, O. and Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — multilingual study used in the comparison.
 - Font-Clos, F., Boleda, G. and Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033) — stability of the frequency-distribution shape as text length grows and vocabulary growth.
 - Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparison of six language corpora and associations with lexical richness.
+- Font-Clos, F. and Corral, Á. (2015), [*Log-log Convexity of Type-Token Growth in Zipf's Systems*](https://doi.org/10.1103/PhysRevLett.114.238701) — counterexample to a universal Zipf–Heaps relation under certain definitions of the system.
 
 Historical bibliography and additional studies are collected in the [Zipf's law deep dive](zipf-law-deep-dive.qmd#sources).
 [Back to the Advent Calendar](scientific-calendar.qmd).
