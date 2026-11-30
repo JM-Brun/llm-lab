@@ -56,10 +56,10 @@ Un modèle unique propose trois candidats. Pour chacun, on connaît sa probabili
 
 On utilise le score de *contrastive search* :
 
-$
+$$
 s(v)=(1-\alpha)p_\theta(v\mid x_{<t})-\alpha\max_{j<t}\operatorname{sim}(h_v,h_{x_j}),
 \qquad \alpha=0{,}4.
-$
+$$
 
 1. Calculez le score des trois candidats et indiquez celui qui est sélectionné.
 2. Quel candidat choisirait le décodage glouton ?
