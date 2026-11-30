@@ -443,3 +443,14 @@ This log should record outcomes, not merely activity.
 - **Validation state:** on the previous branch commit, the full Quarto build and secret scan passed; CI identified stale bilingual map data. The map payloads have now been regenerated from current `main` and include 145 records per language. The latest commit still requires fresh CI, Quarto, browser, responsive and accessibility validation.
 - **Open gate:** merge and deployment only after required checks pass. Then obtain an actual non-specialist read-through and record reading time, comprehension evidence, observed confusion and an explicit accept/revise decision. Do not begin Day 02 before that editorial gate.
 - **Exact next action:** finish the fresh CI, Quarto, browser, responsive and accessibility validation for PR #1593; merge only when required checks pass. After deployment, run the Day 01 novice-review protocol before advancing PR #1596.
+
+
+## 17. Session completion log — Day 01 Zipf revision handoff
+
+- **Date:** 2026-11-30
+- **Branch / PR:** `editorial/day-01-units-zipf-context`, PR #1862; head observed `e834330c403622f17fe32519b27ff5b5a1077495`.
+- **Files changed:** `docs/advent-calendar-pilots/day-01-source-dossier.md`; issue #1653.
+- **Work completed:** consolidated the remaining validation and acceptance tasks into the source dossier, with an ordered checklist spanning CI, bilingual rendering, counting reproducibility, source verification, mathematical claims, the LLM probability bridge and actual novice testing. Updated the per-day issue with the same current status and linked the durable handoff.
+- **Validation state:** secret scanning passed (run 3748). Test suite and Python quality/domain checks (CI run 8772), plus Quarto site/browser audit (run 8037), were still in progress at the last inspection. The PR remains open and unmerged. Earlier passing checks apply to earlier heads only.
+- **Open gate:** no real novice review or editorial acceptance decision has been recorded. Desktop/mobile visual inspection remains outstanding even if the automated browser job passes.
+- **Exact next action:** finish the required checks on the latest PR head; then inspect rendered FR/EN pages and run the novice protocol. Do not mark Day 01 accepted or start Day 02 before the explicit decision.
