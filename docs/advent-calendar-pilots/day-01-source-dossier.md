@@ -289,6 +289,10 @@ Heaps' law is introduced as a different question about vocabulary growth. Its ex
 
 The two opt-in repository-scale jobs were skipped, as expected; they are not required for this editorial change. Do not report the latest CI or Quarto run as green until all required jobs complete successfully. If the branch advances, repeat this status check against the new head.
 
+**Branch synchronization finding (checked after the status above):** comparison with current `main` reports the PR branch as **diverged**, 77 commits ahead and 6 behind. The six commits on `main` touch three other documentation files (`docs/extraction-locator-inventory.md`, `docs/source-reviews/tokenization-embeddings-source-collection.md`, and `docs/source-syntheses/scaled-dot-product-attention-learning-page-pilot-2026-11.md`); the comparison shows no path overlap with the nine files in this PR. This reduces the apparent conflict risk but does not replace a real synchronization. **Before merge, bring the branch up to date with `main` and recheck the complete diff and required checks.** GitHub currently reports the PR as not mergeable, so do not treat it as merge-ready.
+
+Latest check observation for the then-current PR head `2d9c9fabd0dd201e9dbfb0d5243e5b80ef0d3094`: secret scanning passed; Python quality/domain checks passed; the test suite was still running; Quarto full-site render/browser audit was still running. These results belong to that head only. The synchronization and this documentation update will require a fresh validation run.
+
 **Remaining work, in execution order**
 
 1. **Finish automated validation.** Confirm all required jobs for the current PR head: test suite, Python quality/domain checks, Quarto build, browser audit and secret scanning. Diagnose failures against the actual logs; do not infer that a failure is harmless merely because it concerns generated material.
