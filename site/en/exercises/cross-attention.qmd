@@ -35,6 +35,29 @@ Q is projected from decoder states, because those are the positions doing the re
 
 </details>
 
+## 2. Distinguish masks in self-attention and cross-attention
+
+A decoder processes a batch of $B=2$ target sequences of length $T=3$. The encoder provides $S=5$ source positions for each example. Cross-attention uses $H=4$ heads.
+
+1. What is the shape of the score tensor before softmax, keeping the batch and head axes?
+2. For the first example, the fifth source position is padding. Which part of the score tensor must be masked?
+3. Should a causal mask be applied to source positions in standard cross-attention? Where does causal masking apply?
+4. Why would the answer differ if the architecture made source information available progressively?
+
+<details>
+<summary>Show the worked answer</summary>
+
+1. Each target query compares one target position with every source position. The shape is therefore $(B,H,T,S)=(2,4,3,5)$.
+2. For the first example, scores associated with the fifth source position are masked for every target position and every head. The padding mask is broadcast over the $H$ and $T$ axes; it must not mask valid source positions.
+3. No. In the standard encoder-decoder, the full source is available before target generation. A source-padding mask may exclude nonexistent positions, but the causal mask applies to decoder self-attention to prevent access to future target tokens.
+4. If the architecture reveals source information incrementally or imposes a streaming constraint, cross-attention may need an additional mask encoding that availability. This is not the standard causal mask for target self-attention; the rule depends on the source-access protocol.
+
+**Success criterion:** derive the $(B,H,T,S)$ shape and distinguish source padding, target causal masking, and any progressive source-availability constraint.
+
+</details>
+
+**For an applied transfer on Q/K/V provenance and projections**, see [AT — transfer Q/K/V to cross-attention](../exercises-attention.qmd#ex-attention-cross-attention-transfer) in the Attention collection.
+
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/cross-attention.qmd) · [English](cross-attention.qmd)
 :::
