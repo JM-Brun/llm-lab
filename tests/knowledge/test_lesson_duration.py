@@ -142,7 +142,7 @@ y = 2
 ```
 """
     estimate = estimate_lesson_duration(sample)
-    assert estimate.prose_words == 4
+    assert estimate.prose_words == 6  # Includes the required H2 heading.
     assert estimate.code_lines == 0
 
 
