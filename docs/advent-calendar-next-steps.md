@@ -464,3 +464,8 @@ This log should record outcomes, not merely activity.
 - **Deployment verification:** not confirmed in this session. Direct retrieval of the public FR/EN URLs failed in the web cache, which is not evidence that the site is unavailable. Recheck the published pages through a browser or Pages deployment status.
 - **Editorial status:** still **not accepted**. No actual novice read-through, recorded observations, or explicit accept/revise decision is present in `day-01-novice-review.md`. Manual inspection of the deployed pages is also still required.
 - **Next actions:** (1) inspect the actual deployed FR/EN pages on desktop and mobile; (2) recruit a non-specialist reader and complete questions 1–10 without coaching; (3) record reading time, misunderstandings, changes and explicit decision; (4) update issue #1653 and collection issue #1513 only when their respective evidence warrants it. Do not start Day 02 before the Day 01 editorial decision.
+
+
+### Day 01 novice protocol refinement — 2026-11-30
+
+The novice-review protocol now requires one independent non-specialist read-through in **each language** before accepting both FR and EN versions. Reading time is measured separately from the post-reading interview, so the advertised ~15-minute duration is not inflated by diagnostic questions. One reader per language is only a formative usability signal, not a statistically representative evaluation. This change refines the evidence protocol; it does not claim that either read-through has occurred.
