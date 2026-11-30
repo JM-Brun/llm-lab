@@ -47,6 +47,14 @@ Chaque histoire doit :
 - Les approfondissements supplémentaires sont des branches facultatives. Ils ne doivent pas fragmenter artificiellement une histoire en pages ou cartes par paramètre.
 - Les sources et leurs extractions restent dans leurs propriétaires canoniques ; la modélisation de page synthétise leur contribution sans recopier les extractions.
 
+Chaque histoire possède quatre objets documentaires complémentaires, avec des responsabilités distinctes :
+1. **Modèle de page** : question, intention, concepts, progression argumentative, résultat attendu et frontières (une page Content / Meta par histoire).
+2. **Modèles des sources** : reconstruction de l’argument de chaque ressource, avec son niveau de complétude et ses limites d’inspection ; les extractions canoniques restent la source détaillée.
+3. **Comparaison page–sources** : apports repris, apports complémentaires, divergences, éléments écartés et lacunes.
+4. **Issue de suivi** : défauts observés, tâches ordonnées, décisions et preuves de validation propres à la page.
+
+La modélisation de collection décrit le contrat commun et indexe ces objets ; elle ne recopie pas les modèles de page ni les checklists des issues individuelles.
+
 La redistribution doit préserver les informations utiles, les citations, la provenance des figures, les ancres et les backlinks. Déplacer ne signifie pas supprimer.
 
 ### 1.4 Cycle de production et validation
