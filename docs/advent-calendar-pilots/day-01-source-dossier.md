@@ -59,6 +59,47 @@ https://archive.org/details/humanbehaviorpri00zipf
 
 Historical source for Zipf's popularization and broader framing. The draft does not attribute a modern exact statistical test or a universal causal mechanism to Zipf.
 
+## Supplementary research and claims — 2026-11-30
+
+### Font-Clos, Boleda and Corral (2013)
+
+*A scaling law beyond Zipf's law and its relation to Heaps' law*, New Journal of Physics 15, 093033. DOI: https://doi.org/10.1088/1367-2630/15/9/093033
+
+Supports:
+- the distinction between text length, absolute word frequencies and vocabulary size;
+- a scaling analysis in which the frequency-distribution shape is stable with text length for each analyzed book after rescaling;
+- the warning that an apparent power-law exponent can vary with sample length when the observed distribution is curved or contains more than one regime;
+- the relationship between the frequency distribution and vocabulary growth, with Heaps' law as one possible approximation under additional assumptions.
+
+Editorial constraints:
+- do not claim that every corpus has the same scaling function or a universal exponent;
+- describe the stability result as applying to the analyzed long novels and their counting conventions;
+- distinguish the Heaps exponent from the Zipf–Mandelbrot offset parameter, even though the literature reuses the symbol beta.
+
+### Koplenig (2018)
+
+*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes — a large-scale corpus analysis*. DOI: https://doi.org/10.1515/cllt-2014-0049
+
+Supports:
+- a comparison of six language datasets and diachronic variation in Zipf and Zipf–Mandelbrot parameters;
+- an empirical comparison of British English (BNC) and German (DeReKo) distributions in Figure 1, using one-million-token samples for each;
+- associations between Zipf–Mandelbrot parameters, vocabulary size and stylistic indicators, with important cross-linguistic differences.
+
+Editorial constraints:
+- do not interpret alpha as an intrinsic, immutable constant of a language;
+- distinguish the Zipf–Mandelbrot exponent from the simple Zipf exponent when comparing estimates;
+- do not equate correlation with vocabulary size and a causal or universal relationship.
+
+### Concepts and quantities to keep separate
+
+- Zipf: frequency of a type as a function of its rank, f(r).
+- Heaps: number of distinct types as a function of the number of occurrences, V(N).
+- Marginal frequency: corpus-wide aggregation across contexts.
+- Conditional probability: probability of the next model token given the preceding token sequence.
+- Tokenizer token type: vocabulary ID; token occurrence: a position in a tokenized sequence.
+
+The page uses beta_H for the Heaps exponent to avoid confusing it with beta, the offset parameter in the Zipf–Mandelbrot formula.
+
 ## Claim-to-source ledger
 
 | Draft claim | Source / basis | Qualification |
@@ -96,7 +137,7 @@ All values are mathematical consequences of the toy model, not corpus measuremen
 ## Scope and non-claims
 
 - The first-person pronouns « je » and “I” are hooks arising from the deliberately first-person demonstration text. Their high frequency is a property of this text's viewpoint, not a universal claim about either language.
-- The draft distinguishes lexical word types/tokens from model tokenizer tokens, explicitly disambiguating the two meanings of *token*.
+- The draft distinguishes lexical types, lexical occurrences, tokenizer token types and tokenizer token occurrences. It shows when counts can coincide numerically (one token per lexical occurrence) and when they diverge (one lexical occurrence split into several tokens), while marking hypothetical segmentations as illustrative only.
 - The story does not claim that Zipf's law is exact, universal, or a complete causal explanation.
 - The draft does not infer a model's tokenization strategy or rare-word capability from a lexical rank-frequency curve.
 - The synthetic plot is illustrative, not fitted to a corpus.
