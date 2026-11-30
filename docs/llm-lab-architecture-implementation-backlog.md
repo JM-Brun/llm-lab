@@ -514,12 +514,9 @@ The repository instructions were checked against actual skill scopes:
 
 This is a documentation-based calibration, not a measured token benchmark or an end-to-end task-success experiment. The next validation step is to run these profiles on representative live tasks and record actual context loaded, omitted-but-needed references, task correctness and preserved quality gates.
 
-### Remaining work
+### Follow-up
 
-- [ ] Execute one ordinary source-ingestion task under its context profile and record actual files consulted.
-- [ ] Execute one computational-source ingestion and verify that computational contracts are loaded only for that case.
-- [ ] Execute one bounded page-group audit and verify that source-ingestion materials are not loaded unnecessarily.
-- [ ] Compare task outcomes and validation coverage; revise profiles only when evidence identifies a missing or unnecessary reference.
+The initial three proposed experiments are retained and expanded in the dated follow-up section below. That section is the current checklist and adds secondary context profiles, evidence requirements, execution order and completion criteria.
 
 
 ## 2026-11-30 — Follow-up after specialist context review
