@@ -333,7 +333,7 @@ Autres options recevables, à départager lors de la réécriture de la page :
 
 Exemple de logique d'ouverture (à adapter au texte et aux figures réels, pas à recopier mécaniquement) :
 
-> Compter les mots d'un texte produit un tableau de fréquences. Les classer du plus fréquent au moins fréquent donne une courbe décroissante — ce que le classement garantit déjà. Mais quelle est la forme précise de cette décroissance ? Peut-elle être décrite par une relation mathématique simple, et cette relation résiste-t-elle lorsqu'on change de texte ou de corpus ?
+> Compter les mots d'un texte produit un tableau de fréquences. Les classer du plus fréquent au moins fréquent produit une suite de fréquences non croissante — ce que le classement garantit déjà. Mais quelle est la forme précise de cette décroissance ? Peut-elle être décrite par une relation mathématique simple, et cette relation résiste-t-elle lorsqu'on change de texte ou de corpus ?
 >
 > La loi de Zipf propose une réponse sous la forme d'une relation entre le rang d'une forme et sa fréquence. Il reste à voir ce que cette relation décrit réellement, comment l'évaluer et où elle cesse d'être une bonne approximation.
 
@@ -353,7 +353,7 @@ La refonte est une redistribution éditoriale, pas une suppression. Chaque élé
 | Type lexical / occurrence / token de tokenizer | Conserver | Distinction structurante entre statistique lexicale et unités du modèle |
 | Tableau des fréquences, ex æquo et longue traîne | Conserver en version synthétique | Décrire la distribution locale ; ne pas en faire une révélation en soi |
 | Limite du petit échantillon | Conserver | Le texte motive la méthode, mais ne valide pas une régularité générale |
-| Rang et fréquence | Conserver en explicitant la tautologie du tri | Le classement produit une courbe décroissante ; l'objet intéressant est la forme quantitative de la décroissance |
+| Rang et fréquence | Conserver en explicitant la tautologie du tri | Le classement produit une suite de fréquences non croissante ; l'objet intéressant est la forme quantitative de la décroissance |
 | Formule de Zipf, rang, fréquence et intuition de α | Conserver | Cœur de la modélisation |
 | Paramètres C et α, exemple numérique et lecture log–log | Conserver l'intuition, réduire les détails | Faire comprendre l'échelle et la pente ; déplacer estimation et diagnostics avancés vers le deep dive |
 | Ajustement, résidus et limites de l'inférence | Synthétiser / approfondir | Un avertissement concret dans la porte ; méthodes et biais dans le deep dive |
