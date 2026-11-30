@@ -76,6 +76,20 @@ Editorial constraints:
 - describe the stability result as applying to the analyzed long novels and their counting conventions;
 - distinguish the Heaps exponent from the Zipf–Mandelbrot offset parameter, even though the literature reuses the symbol beta.
 
+### Font-Clos and Corral (2015)
+
+*Log-log Convexity of Type-Token Growth in Zipf's Systems*. Physical Review Letters 114, 238701. DOI: https://doi.org/10.1103/PhysRevLett.114.238701
+
+Supports:
+- a critical qualification to the often-assumed derivation of Heaps' law from Zipf's law;
+- the result that a carefully defined Zipfian random system can produce convex type-growth curves on log-log axes rather than a single Heaps power law;
+- the observation that real books show similar type-growth behavior to the random systems studied.
+
+Editorial constraints:
+- present beta_H = 1/alpha only as a result under explicit random-sampling and asymptotic assumptions;
+- do not present a universal one-to-one mapping between Zipf and Heaps exponents;
+- mention finite-size effects and the definition of the sampling process.
+
 ### Koplenig (2018)
 
 *Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes — a large-scale corpus analysis*. DOI: https://doi.org/10.1515/cllt-2014-0049
@@ -118,6 +132,8 @@ The page uses beta_H for the Heaps exponent to avoid confusing it with beta, the
 | Marginal frequency is an average over context-conditioned probabilities | Law of total probability | Context variable is written as h to avoid collision with the Zipf scale constant C |
 | A multi-token word sequence has a probability given by successive next-token conditionals | Chain rule of probability | The model predicts tokenizer tokens, not lexical words as indivisible units |
 | Vocabulary growth and type-token ratio depend on sample length | Heaps scaling; Font-Clos et al. 2013 | Heaps exponent is distinct from the Zipf and Zipf–Mandelbrot parameters |
+| Under independent random sampling from a strict Zipf distribution, a Zipf–Heaps exponent relation can be derived | Font-Clos et al. 2013; Zipf/Heaps derivations | In the infinite-system limit and under stated assumptions; not a universal identity |
+| A carefully defined Zipf system can produce convex type-growth curves rather than a single Heaps power law | Font-Clos and Corral 2015 | Counterexample to treating the Zipf–Heaps exponent relation as universal; finite-size and sampling definitions matter |
 
 ## Numerical example verification
 
