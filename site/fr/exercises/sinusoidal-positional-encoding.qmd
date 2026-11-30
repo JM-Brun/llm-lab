@@ -55,7 +55,7 @@ Cet exercice utilise une banque générique de caractéristiques fréquentielles
 On souhaite représenter le signal :
 
 $$
-g(x)=\sin(2\pi x)+0{,}2\sin(16\pi x).
+g(x)=\sin(2\pi x)+\frac{1}{5}\sin(16\pi x).
 $$
 
 On dispose d’abord d’une lecture linéaire alimentée uniquement par les caractéristiques $\sin(2\pi x)$ et $\cos(2\pi x)$.
