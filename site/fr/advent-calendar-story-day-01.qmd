@@ -62,7 +62,7 @@ Nous appliquons les conventions suivantes :
 
 Avec ces conventions, le texte contient **217 occurrences lexicales et 125 types orthographiques distincts**. Ces nombres sont reproductibles à partir du texte ci-dessus et des règles indiquées. La version anglaise utilise un autre extrait : ses comptages ne sont donc pas directement comparables à ceux-ci et ne servent pas à comparer les deux langues.
 
-### Quatre unités de comptage : types et occurrences, côté texte et tokenizer
+### Quatre unités de comptage : types et occurrences avant et après tokenisation
 
 Il faut distinguer deux opérations : **compter les formes du texte** et **découper ce texte avec un tokenizer**.
 
