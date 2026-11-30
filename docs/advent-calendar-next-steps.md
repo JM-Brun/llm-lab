@@ -51,6 +51,7 @@ The calendar remains **implemented but not collection-validated or learner-valid
 - The first-five FR/EN source comparison is documented in a new comment on [#1664](https://github.com/JM-Brun/llm-lab/issues/1664). It is explicitly source-level, not a rendered or learner review.
 - [PR #1816](https://github.com/JM-Brun/llm-lab/pull/1816) is merged. The canonical Day 04 FR/EN pages now include the XOR visual and four-case worked calculation. All required checks, including Quarto/browser, passed.
 - [PR #1817](https://github.com/JM-Brun/llm-lab/pull/1817) is merged. It brings the controlled *bank* contrast to the opening of the canonical Day 05 FR/EN pages and adds a conceptual diagram. All required checks, including Quarto/browser, passed.
+- [PR #1831](https://github.com/JM-Brun/llm-lab/pull/1831) is merged (squash commit `5a2815bf8115f486cbbe7772408e9acf6c483115`). The Day 05 *bank* example now holds the continuation fixed (`collapsed`) and varies only the left context. FR/EN CI, Quarto/browser and secret scanning passed; browser artifacts show no overflow, no page errors, zero Axe violations and complete desktop keyboard focus traversal.
 - [PR #1819](https://github.com/JM-Brun/llm-lab/pull/1819) is merged (squash commit `a75b1a0f9ba4bf48ddf2c884f54cded4a1432db2`). Day 03 now points to the existing published bilingual `exercises-text-data` collection through `practice_page` and exposes its tokenizer-inspection anchor in a dedicated Practice section; no new exercise page was created. CI, Quarto site and secret scanning all passed.
 - Days 04–05 reuse their canonical Deepen pages. No duplicate calendar pages, concepts, computational nodes, prerequisite edges or per-concept workflows were introduced.
 
@@ -62,7 +63,7 @@ The calendar remains **implemented but not collection-validated or learner-valid
 | 02 — Surprisal | Quantitative core and manifest wording aligned; not accepted | Scientific/rendered/novice review in #1666 |
 | 03 — Tokenizer | Narrative and cost boundaries implemented; reuse audit open | Mobile/browser, anchors, rights, reproducibility and novice review in #1667 |
 | 04 — Geometry | XOR visual and worked calculation merged via #1816 | Mobile/accessibility, sources and novice review in #1668 |
-| 05 — Contextualization | Story-led opening and controlled-context diagram merged via #1817 | Mobile/accessibility, anchor and novice review in #1669 |
+| 05 — Contextualization | Story-led opening, conceptual diagram and fixed-continuation minimal pair merged via #1817 and #1831 | Independent novice review and remaining manual acceptance evidence in #1669 |
 
 Days 01–03 remain complementary statistical perspectives, **not prerequisites**: marginal lexical frequency, conditional surprisal and tokenizer segmentation answer different questions. Days 04–05 need distinct concrete contrasts but must not duplicate canonical explanations.
 
