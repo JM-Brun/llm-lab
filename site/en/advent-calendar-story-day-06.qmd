@@ -105,6 +105,8 @@ This is an idea related to *Fourier features*: transform a coordinate into a vec
 - the *Fourier features* studied by Tancik and co-authors use a coordinate mapping whose frequencies are sampled from a distribution;
 - in the Transformer, the positional vector is added to the token embedding; it does not replace lexical content or the attention computation.
 
+This mechanism is not universal. Other models learn absolute positional embeddings; others encode relations between positions, for example through biases added to attention scores or through **RoPE**, which applies rotations to $Q$ and $K$. The [positional-encoding lesson](positional-encoding.qmd) compares these mechanisms and their points of injection.
+
 The sine wave does not mean that text is periodic. It provides a coordinate system for positions. The model then combines this signal with token content and learns during training which information to use.
 
 The algebraic property that relates a fixed offset to a linear transformation of each pair is important, but it is already derived in the [canonical positional-encoding lesson](positional-encoding.qmd). This story takes a different angle: why a bank of frequencies can be a useful representation of a coordinate, and why the choice of those frequencies influences what a network learns easily.
