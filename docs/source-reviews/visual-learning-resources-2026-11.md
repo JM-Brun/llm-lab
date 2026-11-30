@@ -149,7 +149,7 @@ A bilingual destination-link audit was performed for the seven source records cu
 | Bbycroft LLM Visualization | No learner-visible link found in the inspected `tensors` / `transformer-explainer` destinations | Keep as an optional candidate. Do not add a second interactive explainer merely to satisfy a source count; reconsider only if a distinct learner task needs the 3D walkthrough. |
 | TensorFlow Playground | No learner-visible link found in the inspected `gradients` and dedicated exercise destinations | Keep as an optional generic neural-network experiment, not an LLM/Transformer resource. Link only from Practice if a specific experiment on feature/hidden-layer/regularization effects is designed. |
 
-The first four records already have bilingual learner-visible links despite their older `partially-integrated` status. This change completes the intended reference-level integration for Grootendorst. The source remains `partially-scanned`; only its integration status is updated because the intended supplementary use is now explicit. No extraction is justified for this secondary visual guide. Bbycroft and TensorFlow remain deliberately unlinked pending a concrete pedagogical need.
+Five records now have a complete, explicit reference-level integration: Brij Pandey, Modular, Raschka, Daily Dose and Grootendorst. Their `integration_status` is therefore set to `integrated`; their `scan_status` remains `partially-scanned`, because link integration does not imply exhaustive source inspection. No extraction is justified for these secondary/official supplementary resources. Bbycroft and TensorFlow remain deliberately unlinked pending a concrete pedagogical need.
 
 ### Remaining actions
 
