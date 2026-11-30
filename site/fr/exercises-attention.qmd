@@ -477,13 +477,14 @@ On considère un mécanisme d'attention avec $H_q=8$ têtes de requête, $H_{kv}
 
 1. S'agit-il de MQA ou de GQA ? Justifiez à partir du nombre de têtes K/V.
 2. Pour une position et une couche, combien de scalaires K et V faut-il conserver dans le cache KV, en ignorant le batch et le type numérique ? Comparez avec une attention standard à 8 têtes K/V.
-3. On impose maintenant $W_K=W_V$, c'est-à-dire que les projections clé et valeur partagent les mêmes paramètres. Est-ce, à lui seul, du MQA ou du GQA ? Le nombre de têtes K/V et la taille du cache diminuent-ils nécessairement ?
+3. On considère maintenant des projections sans biais, appliquées au même état caché, et l'on impose $W_K=W_V$. Les sorties K et V sont donc identiques. Est-ce, à lui seul, du MQA ou du GQA ? Le nombre de têtes K/V diminue-t-il ? Quel partage de stockage devient possible dans une implémentation ?
 4. Expliquez en une phrase la différence entre partager des têtes K/V et lier les paramètres des projections K et V.
 
 <details>
 <summary>Afficher les indices</summary>
 
 - Le cache conserve les activations K et V, pas les matrices de projection.
+- Ici, l'absence de biais et l'égalité des matrices impliquent que les deux activations sont identiques ; distinguez le partage de stockage possible du nombre de têtes.
 - Pour chaque position, il faut compter $H_{kv}$ vecteurs K et $H_{kv}$ vecteurs V, chacun de largeur $d_h$.
 - Distinguez le nombre de têtes K/V du nombre de matrices de paramètres distinctes.
 
@@ -494,7 +495,7 @@ On considère un mécanisme d'attention avec $H_q=8$ têtes de requête, $H_{kv}
 
 1. C'est de la **GQA** : plusieurs têtes de requête (8) partagent un nombre intermédiaire de têtes K/V (2). Avec une seule tête K/V partagée par toutes les requêtes, on parlerait de MQA.
 2. Il faut conserver $2H_{kv}d_h=2\times2\times64=256$ scalaires par position et par couche. Avec 8 têtes K/V, il en faudrait $2\times8\times64=1024$. Dans cet exemple, le cache K/V est donc quatre fois plus petit, à longueur, batch et précision identiques.
-3. Non. L'égalité $W_K=W_V$ est un **partage de paramètres de projection**, pas une réduction du nombre de têtes K/V : $H_{kv}$ reste égal à 8. Elle ne garantit donc pas, à elle seule, une réduction du cache comparable à GQA/MQA. Si les calculs rendent effectivement K et V identiques, une implémentation pourrait éventuellement mutualiser leur stockage ; cela dépend des détails de calcul et d'implémentation, pas du seul nombre de têtes.
+3. Non. C'est un **partage des paramètres de projection**, pas un partage de têtes : $H_{kv}$ reste égal à 8. Dans le cadre sans biais posé ici, l'entrée et les matrices étant identiques, K et V sont le même tenseur. Une implémentation peut donc stocker une seule copie et la référencer pour les deux rôles, ce qui peut réduire de moitié le stockage du couple K/V dans ce cas idéal. Cette optimisation dépend toutefois de l'implémentation ; MQA/GQA agit autrement, en réduisant le nombre de flux K/V et donc le nombre de têtes K/V.
 4. Le partage de têtes réduit le nombre de flux K/V calculés et stockés pour plusieurs têtes de requête ; le partage de paramètres lie les poids des projections, sans impliquer à lui seul une réduction du nombre de flux K/V.
 
 **Erreur fréquente :** confondre poids du modèle et activations mises en cache. Réduire le nombre de matrices de paramètres et réduire le nombre de vecteurs K/V stockés sont deux opérations différentes.
