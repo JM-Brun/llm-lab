@@ -39,7 +39,6 @@ Un Transformer peut utiliser un encodeur, un décodeur ou les deux. Ce choix dé
 - **Décodeur seul :** utilise une attention causale pour prolonger un préfixe ; GPT en est l'exemple pédagogique central ici.
 - **Trois notions distinctes :** architecture (organisation du calcul), objectif d'entraînement (ce qui est optimisé) et tâche (ce que le système doit accomplir).
 
-**Question rapide :** pouvez-vous expliquer quel contexte chaque architecture autorise et pourquoi l'objectif de prédiction ne définit pas à lui seul l'architecture ?
 :::
 
 Cette comparaison est facultative : pour suivre le fil principal, passer directement du [panorama des LLM](llm-overview.qmd) à la [génération](generation.qmd).
