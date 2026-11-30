@@ -467,6 +467,40 @@ G. Tous les modèles ont autant de têtes de requête que de têtes clés/valeur
 
 </details>
 
+<a id="at-f-kv-sharing-vs-projection-tying"></a>
+
+### Exercice AT-F — Distinguer partage des têtes K/V et partage des paramètres {#ex-attention-kv-sharing-vs-projection-tying}
+
+On considère un mécanisme d'attention avec $H_q=8$ têtes de requête, $H_{kv}=2$ têtes clé/valeur et une largeur par tête $d_h=64$.
+
+1. S'agit-il de MQA ou de GQA ? Justifiez à partir du nombre de têtes K/V.
+2. Pour une position et une couche, combien de scalaires K et V faut-il conserver dans le cache KV, en ignorant le batch et le type numérique ? Comparez avec une attention standard à 8 têtes K/V.
+3. On impose maintenant $W_K=W_V$, c'est-à-dire que les projections clé et valeur partagent les mêmes paramètres. Est-ce, à lui seul, du MQA ou du GQA ? Le nombre de têtes K/V et la taille du cache diminuent-ils nécessairement ?
+4. Expliquez en une phrase la différence entre partager des têtes K/V et lier les paramètres des projections K et V.
+
+<details>
+<summary>Afficher les indices</summary>
+
+- Le cache conserve les activations K et V, pas les matrices de projection.
+- Pour chaque position, il faut compter $H_{kv}$ vecteurs K et $H_{kv}$ vecteurs V, chacun de largeur $d_h$.
+- Distinguez le nombre de têtes K/V du nombre de matrices de paramètres distinctes.
+
+</details>
+
+<details>
+<summary>Afficher le corrigé détaillé</summary>
+
+1. C'est de la **GQA** : plusieurs têtes de requête (8) partagent un nombre intermédiaire de têtes K/V (2). Avec une seule tête K/V partagée par toutes les requêtes, on parlerait de MQA.
+2. Il faut conserver $2H_{kv}d_h=2\times2\times64=256$ scalaires par position et par couche. Avec 8 têtes K/V, il en faudrait $2\times8\times64=1024$. Dans cet exemple, le cache K/V est donc quatre fois plus petit, à longueur, batch et précision identiques.
+3. Non. L'égalité $W_K=W_V$ est un **partage de paramètres de projection**, pas une réduction du nombre de têtes K/V. Si $H_{kv}$ reste égal à 8, le cache conserve toujours les activations de 8 têtes K et 8 têtes V. Le partage de paramètres ne suffit donc pas à établir une réduction du cache.
+4. Le partage de têtes réduit le nombre de flux K/V calculés et stockés pour plusieurs têtes de requête ; le partage de paramètres lie les poids des projections, sans impliquer à lui seul une réduction du nombre de flux K/V.
+
+**Erreur fréquente :** confondre poids du modèle et activations mises en cache. Réduire le nombre de matrices de paramètres et réduire le nombre de vecteurs K/V stockés sont deux opérations différentes.
+
+**Critère de réussite :** identifier GQA, calculer le rapport de cache et distinguer explicitement partage des têtes et partage des paramètres.
+
+</details>
+
 <a id="at-d-score-scaling-variance"></a>
 
 ### Exercice AT-D — Pourquoi diviser les scores par √dₖ ? {#ex-attention-score-scaling-variance}
@@ -505,7 +539,7 @@ Dans un Transformer entraîné, les composantes projetées ne sont pas nécessai
 
 **Critère de réussite :** dériver la variance sous les hypothèses données, calculer l'effet du facteur d'échelle et distinguer le résultat théorique de sa portée dans un réseau entraîné.
 
-**Pour aller plus loin :** les exercices sur le masque causal multi-têtes, les invariants de normalisation et les variantes MQA/GQA complèteront cette collection.
+**Pour aller plus loin :** des exercices sur le masque causal multi-têtes et les invariants de normalisation pourront encore compléter cette collection.
 
 ---
 
