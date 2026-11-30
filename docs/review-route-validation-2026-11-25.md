@@ -1,11 +1,32 @@
 # Review-route validation and remaining work
 
-**Status:** implementation audit and execution plan  
-**Snapshot:** 2026-11-25  
+**Status:** content audit reconciled; duration and structure follow-ups remain  
+**Snapshot:** 2026-11-30  
 **Owner:** [issue #1541](https://github.com/JM-Brun/llm-lab/issues/1541)  
 **Contract:** [parallel Review-route contract](parallel-review-route-contract.md)
 
 This document coordinates the remaining work on the reader-facing Review route. It is deliberately **not** a second curriculum matrix, revision-resource registry, or page inventory. The route and lesson identities remain owned by the existing canonical sources below.
+
+## Current status reconciliation — 2026-11-30
+
+This section supersedes earlier dated “remaining scope” notes below where later merged evidence has completed that work. The historical notes are retained to preserve the audit trail.
+
+| Workstream | Current evidence | Status / boundary |
+|---|---|---|
+| Core Review topology and lesson mapping | Canonical nine-stage / 20-lesson route, generated bilingual Review projection, typed aid links and structural tests | Implemented; do not create another curriculum or mapping registry |
+| Review companion source inventory | 20 FR/EN companion pairs inspected; all 40 have `revision-essentials`, `revision-check` and answer disclosures; three pairs have bilingual visual-recall blocks; no explicit deck marker or dedicated deck file found | First source-level inventory complete; this does not prove all prompts are semantically sufficient or that generic Q/A cannot function as flashcards |
+| Scientific caveats | Targeted FR/EN page-level audit across all 20 core lesson pairs, recorded in merged [PR #1783](https://github.com/JM-Brun/llm-lab/pull/1783) and [PR #1784](https://github.com/JM-Brun/llm-lab/pull/1784) | Complete at page level; not a line-by-line audit of every equation, cited paper or source claim |
+| Duration measurement | Corrected estimator and optional-content contract merged in [PR #1781](https://github.com/JM-Brun/llm-lab/pull/1781); corrected source estimate: FR Generation 15.5 min and FR Training loop 15.5 min; no lesson above 25 min | 10–15 min remains advisory; do not pad short focused lessons or split the two marginal cases without timed learner-path evidence |
+| Lesson structure and callout density | No completed all-20 structural editorial pass is evidenced by the merged work above | Remaining content-first review under #1541; use a flexible pattern, not a rigid template |
+| Rendered/mobile/accessibility review | Earlier plans and automated checks exist, but project sequencing now defers presentation and accessibility work until content is stable and visual redesign is complete | Not an acceptance gate for this content phase; do not claim manual validation |
+| Learner pilot | Existing protocol only; no independent participant or outcome evidenced; blocked by #483 | Keep #447 blocked until its prerequisite manual gate is complete |
+
+### Remaining work in this phase
+
+1. Complete the content-level consistency pass across the 20 core lessons: opening context/objective, continuous explanation, integrated example, conclusion/transition, and callout density. Preserve caveats beside the claims they qualify; avoid imposing a mechanical page template.
+2. Perform a focused timed review of the mandatory reading paths for FR Generation and FR Training loop. The estimator is a screening heuristic, not a measured reading session. Retain both pages unless observed reading shows a genuine burden or independent learning outcomes justify a split.
+3. Keep source-specific verification, rendered/accessibility review and independent learner validation as separate workstreams with their existing owners. Do not treat this targeted caveat audit as a general claim-verification guarantee.
+
 
 ## 1. Existing sources and inventories — reuse, do not duplicate
 
