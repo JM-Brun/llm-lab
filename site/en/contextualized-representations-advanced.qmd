@@ -26,7 +26,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:contextualized-representat
 {{< include ../includes/generated-guided-context-en-contextualized-representations-advanced.qmd >}}
 
 
-Consider two minimal pairs: “The river bank collapsed” and “The financial bank collapsed”. Only the prefix before `bank` changes; the `bank` token occupies the same position in both sentences, and the continuation `collapsed` is identical. Under the simplifying assumption of one token per word, `bank` has the same ID and lookup vector in both cases.
+Consider a minimal pair: “The river bank collapsed” and “The financial bank collapsed”. Only the prefix before `bank` changes; the `bank` token occupies the same position in both sentences, and the continuation `collapsed` is identical. Under the simplifying assumption of one token per word, `bank` has the same ID and lookup vector in both cases.
 
 In a causal decoder, the state at the `bank` position depends on the accessible prefix, not on the future suffix `collapsed`, which is masked. The contrast therefore isolates the effect of left context: how can the same starting point lead to different contextualized states? The diagram is conceptual; no activations from a real model are measured here.
 
