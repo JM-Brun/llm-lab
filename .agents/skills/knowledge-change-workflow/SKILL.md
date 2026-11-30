@@ -9,7 +9,7 @@ description: Route and coordinate additions or changes to LLM Lab knowledge, pag
 
 Coordinate a coherent change to the existing LLM Lab knowledge system. Use this skill when the user asks to add knowledge, connect topics, add or restructure a page, integrate a synthesis, or improve how sources support the project.
 
-This is an **orchestration skill**, not a replacement for specialist work. Its normative procedure is [the knowledge-change workflow](../../../docs/workflows/knowledge-change-workflow.md). Read that document before substantial work. Use the [agent context-loading guide](../../../docs/agent-context-loading.md) to load only the canonical owners, schemas, evidence and specialist skills relevant to the requested change.
+This is an **orchestration skill**, not a replacement for specialist work. Its normative procedure is [the knowledge-change workflow](../../../docs/workflows/knowledge-change-workflow.md). Read that document before substantial work. When the requested change is ambiguous or spans multiple owners, use the [agent context-loading guide](../../../docs/agent-context-loading.md) to select the smallest sufficient context. Focused changes should follow the specialist skill and directly relevant canonical contracts.
 
 ## Route to the right specialist
 
