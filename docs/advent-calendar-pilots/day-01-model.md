@@ -73,7 +73,8 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - Zipf–Mandelbrot ajoute un décalage qui peut améliorer certains ajustements, sans être universellement préférable ;
 - la fréquence marginale est une agrégation sur les contextes, tandis que le modèle estime `pθ(x_t | x_<t)` pour un préfixe donné ;
 - si un mot est encodé par plusieurs tokens, sa probabilité conditionnelle est le produit des probabilités successives selon la règle de chaîne ;
-- la tokenisation transforme les unités observées et définit une distribution différente.
+- la tokenisation transforme les unités observées et définit une distribution différente ;
+- la correspondance entre types lexicaux et types de tokens n'est pas nécessairement bijective : un type lexical peut produire plusieurs IDs, et un même ID de sous-mot peut être partagé par plusieurs types lexicaux ; au niveau des occurrences, une occurrence lexicale produit une ou plusieurs positions de tokens.
 
 ### 1.5 Résultat attendu pour le lecteur
 
