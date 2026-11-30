@@ -99,7 +99,6 @@ Model size alone does not explain performance either. Data quality, diversity, a
 - **Emergence:** an apparent discontinuity depends on the metric, thresholds, compared models, and protocol.
 - **Method:** frame limitations as testable hypotheses and examine them with baselines, controls, and evaluation suited to the intended use.
 
-**Quick question:** what observation would distinguish measured improvement from a genuine qualitative transition?
 :::
 
 ## Primary sources and their role

@@ -99,7 +99,6 @@ La taille du modèle ne suffit pas non plus à expliquer ses performances. La qu
 - **Émergence :** une rupture apparente dépend de la métrique, des seuils, des modèles comparés et du protocole.
 - **Méthode :** formuler les limites comme des hypothèses testables et les examiner avec des baselines, des contrôles et une évaluation adaptée à l'usage.
 
-**Question rapide :** quelle observation permettrait de distinguer une amélioration mesurée d'une véritable transition qualitative ?
 :::
 
 ## Sources principales et rôle

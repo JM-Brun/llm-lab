@@ -32,6 +32,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:transformer-architect
 2. Which operation particularly distinguishes an encoder–decoder from a decoder-only model?
 3. Does next-token prediction define every Transformer?
 4. Is a Transformer necessarily an LLM?
+5. Compare the context accessible to an encoder-only, decoder-only, and encoder–decoder model. Why is the prediction objective not enough to define the architecture?
 
 <details>
 <summary>Show the worked answers</summary>
@@ -40,6 +41,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:transformer-architect
 2. The encoder–decoder's decoder has cross-attention to representations produced by the encoder.
 3. No. Next-token prediction is a typical objective for autoregressive decoders, not a property of all Transformers.
 4. No. Architecture alone does not determine model scale or whether it qualifies as an LLM.
+5. An encoder-only model generally uses bidirectional attention over the full input. A decoder-only model is restricted to its prefix by causal attention. In an encoder–decoder model, the decoder combines its causal context with the encoder's representations through cross-attention. The objective describes what is optimized; the architecture describes how computation is organized and which information flows are allowed.
 
 </details>
 
