@@ -248,9 +248,16 @@ The marginal frequency therefore summarizes the conditional probabilities encoun
 
 An autoregressive model instead computes, at each position, a probability **conditional on the preceding context**:
 
-$$
+$
 p_\theta(x_t\mid x_{<t}).
-$$
+$
+
+::: {.callout-important title="The key distinction"}
+- **Marginal frequency**: “How often does this form appear across the whole corpus?”
+- **Conditional probability**: “Given this exact prefix, how probable is the next token?”
+
+The first aggregates across contexts; the second depends on the current prefix.
+:::
 
 Consider an example separate from our passage: “Paris” may be relatively rare in a general corpus, but become highly probable after the prefix “The capital of France is…”. Conversely, a form that is very frequent in the corpus, such as “the”, is not necessarily probable after that same prefix. **An overall frequency therefore does not determine a local probability.**
 
