@@ -212,7 +212,7 @@ Pour tester une éventuelle stabilisation, il faudrait comparer des échantillon
 
 ### L'exposant dépend-il de la langue et de sa richesse lexicale ?
 
-Des différences empiriques entre langues sont observées, mais $\alpha$ n'est pas une constante intrinsèque d'une langue. Il résume l'ajustement d'un modèle à un corpus, une unité de comptage et une méthode donnés. L'approfondissement présente par exemple des estimations Zipf–Mandelbrot pour cinq langues dans des corpus de langage adressé aux enfants ; ces valeurs ne doivent pas être confondues avec une mesure universelle de chaque langue.
+Des différences empiriques entre langues sont observées, mais $\alpha$ n'est pas une constante intrinsèque d'une langue. Il résume l'ajustement d'un modèle à un corpus, une unité de comptage et une méthode donnés. Dans l'étude de Lavi-Rotbain et Arnon (2023), les estimations de $\alpha$ vont de 1,30 (japonais) à 1,57 (anglais britannique) pour des corpus de langage adressé aux enfants. Cette fourchette illustre des différences observées dans un protocole donné ; elle ne définit pas une valeur propre et stable à chaque langue. [Le tableau comparatif](zipf-law-deep-dive.qmd#observations-multilingues) permet d'examiner les cinq langues et leurs corpus.
 
 La **richesse lexicale** pose une autre question : combien de types distincts observe-t-on quand le nombre d'occurrences augmente ? La loi de Heaps décrit souvent cette croissance par :
 
