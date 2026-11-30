@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["en/positional-encoding"]
+related: ["en/positional-encoding","en/sinusoidal-positional-encoding-exercises"]
 tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-sine-wave", "level:overview", "language:en", "status:planned"]
 -->
 
@@ -120,26 +120,9 @@ Three cautions prevent overly strong conclusions.
 
 Nor is spectral bias a uniform law that applies to every architecture, dataset or training regime. The cited results describe particular network families and settings. They provide a framework for reasoning, not an automatic prediction of every LLM's behaviour.
 
-## Try it
+## Practice
 
-Suppose we want to represent the signal:
-
-$$
-g(x)=\sin(2\pi x)+0.2\sin(16\pi x).
-$$
-
-We first use a linear readout supplied only with the features $\sin(2\pi x)$ and $\cos(2\pi x)$.
-
-**Question:** is this representation sufficient to reconstruct $g$ exactly? Which feature should we add to make both components directly accessible?
-
-<details>
-<summary>Show the solution</summary>
-
-No. The initial feature bank provides direct access to the frequency with one cycle over the interval, but not to the frequency with eight cycles. We need to add at least the feature $\sin(16\pi x)$. A symmetric bank may add the pair $\sin(16\pi x),\cos(16\pi x)$.
-
-A linear readout can then reconstruct the signal by combining the first component with weight 1 and the second with weight 0.2. This demonstrates a property of this representation and linear readout; it does not mean that an MLP without these features would be unable to learn $g$.
-
-</details>
+The transfer question on combining frequency components with a linear readout is collected in the [dedicated sinusoidal positional-encoding exercises](exercises/sinusoidal-positional-encoding.qmd#fourier-features-day-06). This keeps the story concise while allowing the practice material to grow independently.
 
 ## Further reading
 
