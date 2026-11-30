@@ -286,6 +286,49 @@ All 654 items have mapping-shaped locators with non-empty required `type` and `v
 
 Locator mappings use keys `label,type,value` in 546 cases and `type,value` in 108 cases; `label` remains optional. The broad `section` category and mixed `page` values remain the main semantic-review targets. These are observational shapes, not structural failures. Do not introduce a type-specific hard validator from these distributions alone.
 
+### Stratified semantic sample across all observed locator families — 2026-11-30
+
+A targeted manual sample was taken from the 2026-11-30 inventory artifact. It covers **all 17 observed locator types and all 23 observed type × value-shape combinations**, with one representative extraction item per combination. This is a coverage-oriented sample, not a random sample or a prevalence estimate. The item IDs make each observation reproducible.
+
+| Locator type | Observed shape | Representative item | Observed value |
+|---|---|---|---|
+| `abstract` | opaque text | `gerstmayr-et-al-meceng-benchmark-2026:benchmark-design` | `Benchmark description` |
+| `article` | opaque text | `sebastian-raschka-full-to-hybrid-attention-2026:architecture-trend` | `From Full to Hybrid Attention in LLMs` |
+| `chapter` | timestamp-like | `andrej-karpathy-deep-dive-llms-chatgpt:end-to-end-lifecycle` | `00:01:00-03:21:46` |
+| `code` | opaque text | `harvardnlp-annotated-transformer:buffer-implementation` | `PositionalEncoding.__init__ and PositionalEncoding.forward` |
+| `code-symbol` | opaque text | `karpathy-minbpe:implementation-layers` | `BasicTokenizer, RegexTokenizer, GPT4Tokenizer` |
+| `comment` | opaque text | `deliriumm-llms-do-not-guess-they-optimize-2026:comment-sampling-not-guessing` | `Visible reply by @X_differentials on the mirrored post` |
+| `external-code` | opaque text | `sebastian-raschka-understanding-positional-embeddings-2026:qwen3-notebook-implementation` | `rasbt/LLMs-from-scratch/...ipynb; code cells 10, 11, 13 and 15` |
+| `external-source` | opaque text | `the-ai-edge-how-flashattention-speeds-up-llm-attention:io-not-compute-elimination` | `Dao et al. 2022, abstract and IO analysis` |
+| `figure` | opaque text | `neha-kk-understanding-qkv-medium:figure-1-self-attention` | `Fig. 1 caption` |
+| `figure` | section-like | `nie-et-al-memonce-2026:reported-1m-results` | `Figure 1; Figure 4; Section 4` |
+| `file` | opaque text | `clare-nie-memonce-implementation:released-post-training-checkpoint` | `README.md, Download Checkpoint; eval/post-training/inference.py` |
+| `heading` | opaque text | `notion-intelligence-compression-summary:compression-as-intelligence` | `AI and Compression` |
+| `page` | HTTP URL | `huggingface-llm-course:course-architecture` | `https://huggingface.co/learn/llm-course/` |
+| `page` | page-number-like | `zsombor-veres-lakos-attention-from-scratch-2026:meeting-analogy` | `1–2` |
+| `page-section` | opaque text | `rissanen-langdon-arithmetic-coding-1979:probability-derived-ideal-length` | `pp. 150–152, especially Eqs. (1)–(5) and accompanying discussion` |
+| `paragraph` | opaque text | `maor-farid-large-mechanical-model-brep-geometry-2026:predictive-compression` | `Post body, paragraph 1` |
+| `section` | line-reference-like | `codefinity-qkv-building-blocks:role-definitions` | `Definition, lines 19–24` |
+| `section` | opaque text | `ahia-do-all-languages-cost-the-same-2023:token-count-as-cost-unit` | `§2.1–2.2 and §3.2, pp. 9905–9906` |
+| `section` | page-number-like | `balestriero-lecun-contrastive-non-contrastive-ssl-spectral-2022:pairwise-relation-guidance` | `1` |
+| `section` | section-like | `ahia-do-all-languages-cost-the-same-2023:api-cost-disparity` | `§4.2, pp. 9907–9908; Figures 4–5 and Appendix Figure 11` |
+| `table` | opaque text | `jiang-et-al-mistral-7b-2023:gqa-swa-model-configuration` | `Table 1` |
+| `table` | section-like | `nie-et-al-memonce-2026:representation-transfer` | `Table 5, Section 4.4` |
+| `timestamp` | timestamp-like | `3blue1brown-cross-entropy-compression-intelligence-part-2-2026:mismatched-codebook-cost` | `05:41–10:22` |
+
+#### Findings from the sample
+
+1. **The structural contract remains compatible with every sampled family.** Each sampled item uses a mapping locator with a non-empty `type` and `value`. No sampled case justifies changing the validator's required fields or making `label` mandatory.
+2. **The `page` family is heterogeneous.** The current inventory has 18 URL-shaped and 10 page-number-like values. The earlier preliminary statement that all `page` values are HTTP(S) is superseded; this observation does not by itself establish that either form is invalid.
+3. **Some types deliberately contain composite anchors.** `figure` and `table` can combine a figure/table identifier with a section reference; `page-section` also combines page, equation and section information.
+4. **`section` is a broad textual family.** The sample confirms line references, page numbers, section labels and opaque multi-part descriptions. A single regular expression would risk rejecting legitimate historical forms.
+5. **External pointers are descriptive, not necessarily URLs.** `external-source` and `external-code` values rely on source identity and surrounding provenance fields; the locator string alone does not establish a resolvable external target.
+6. **Time and code anchors have distinct observed roles.** `chapter` and `timestamp` both use time ranges; `code` and `code-symbol` identify different code-level anchors. Their overlap is not sufficient reason to merge types.
+
+This sample is limited to the recorded extraction text and locator values. It does not open every external source, verify that a locator resolves to the intended passage, validate source support, or assess independent corroboration.
+
+**Decision:** retain the current open locator vocabulary and structural contract. Keep type-specific semantics, URL resolution, locator specificity and unknown/additional fields as report-only review topics. Any future tightening requires source-specific evidence, representative valid/invalid/legacy fixtures and a full-corpus compatibility run; this sample alone is not a migration or schema-change justification.
+
 ### Destination and field inventory
 
 The companion destination inventory in the same run reports:
