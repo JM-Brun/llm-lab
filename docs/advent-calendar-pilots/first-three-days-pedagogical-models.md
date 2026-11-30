@@ -1,7 +1,7 @@
 # Dossiers de sources et comparaisons page–sources — portes 01 à 03
 
 **Édition :** calendrier scientifique 2026  
-**État :** modèle de travail pour les trois premières portes  
+**État :** dossier historique des sources et comparaisons page–sources pour les trois premières portes  
 **Règle :** ce document conserve la synthèse historique des modèles de sources et des comparaisons page–sources des trois premières portes. Il ne constitue ni une nouvelle ontologie parallèle ni un nouveau parcours obligatoire. La modélisation de collection est désormais dans [advent-calendar-model.md](../advent-calendar-model.md). Le modèle individuel de la porte 01 est dans [day-01-model.md](day-01-model.md) ; les modèles individuels des portes 02 et 03 sont désormais dans day-02-model.md et day-03-model.md ; ce dossier conserve leurs reconstructions de sources et comparaisons page–sources.
 
 ## Rôle de ce dossier
