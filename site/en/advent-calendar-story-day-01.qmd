@@ -77,18 +77,18 @@ The word *token* is therefore ambiguous: it can refer either to a vocabulary uni
 
 #### Return to forms in our passage
 
-| Text form | Lexical types | Lexical occurrences | Possible result after tokenization |
-|---|---:|---:|---|
-| “I” | 1 | 13 | If each appearance is encoded by the same single token: 13 occurrences of that token |
-| “everything” | 1 | 1 | If a hypothetical tokenizer splits it into `[every]` + `[thing]`: 2 token occurrences |
+| Text form | Lexical types | Lexical occurrences | Token types (hypothetical) | Token occurrences |
+|---|---:|---:|---:|---:|
+| “I” | 1 | 13 | 1 ID | 13 positions |
+| “everything” | 1 | 1 | 2 IDs (`[every]`, `[thing]`) | 2 positions |
 
 The second segmentation is **a constructed example to illustrate the mechanism**, not a claim about the output of a particular tokenizer. Actual segmentation depends on the tokenizer’s vocabulary and rules.
 
 These examples show two situations:
 
-- **The counts can coincide numerically.** If “I” is represented by one token at each of its 13 appearances, we count 13 lexical occurrences and 13 token occurrences. In this example, the lexical type “I” and the corresponding token type coincide.
-- **They can differ.** One occurrence of “everything” can produce several token occurrences. The number of token occurrences is then greater than the number of lexical occurrences.
-- **The units can overlap without being identical.** The same token fragment may be reused in several lexical forms—for example, a fragment shared by “talk”, “talking” and “talked”, if the tokenizer has learned it. Word boundaries therefore do not determine token boundaries.
+- **A one-to-one mapping is possible.** If “I” is always encoded by the same ID, one lexical type corresponds here to one token type; its 13 appearances produce 13 token occurrences. The occurrence counts therefore coincide numerically.
+- **One lexical type can produce several token types and occurrences.** In the hypothetical example, “everything” remains one lexical type, but its segmentation uses two IDs; its single appearance therefore produces two token occurrences.
+- **One token type can be shared by several lexical types.** The same fragment may appear in “talk”, “talking” and “talked”, if the tokenizer has learned it. The mapping between lexical types and token types is therefore not necessarily one-to-one. Word boundaries do not determine token boundaries.
 
 Normalization introduces another distinction: here, lowercasing merges variants that differ only in capitalization, while “talk” and “talking” remain two types because we do not lemmatize. Some tokenizers also include spaces or punctuation in their segments, so the same sequence of letters may not map to the same ID in every position.
 
