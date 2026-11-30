@@ -220,3 +220,45 @@ The association is interpreted as a discovery/cross-reference relation. It does 
 - No new source, concept, lesson, route stage, collection or registry is created.
 
 This is a source-record correction and a dossier update only. It does not change the public lesson text or claim that rendered, accessibility or learner validation has been performed.
+
+
+## Canonical source-relation reconciliation — 2026-11-30
+
+A fresh parse of the current `data/sources.yml` finds **17 source records** whose `related.pages` includes the bilingual Scaled Dot-Product Attention page. The earlier 16-entry count in issue #1741 is superseded.
+
+This count is a count of canonical page associations, **not** a count of sources cited by the learner-facing lesson or of independent evidence supporting its claims.
+
+### Direct references visible in the learner-facing lesson
+
+| Canonical source | Role on the page | Evidence boundary |
+|---|---|---|
+| `vaswani-et-al-attention-is-all-you-need-2017` | Direct reference for the scaled dot-product attention formulation | Primary mathematical source; the focused review is limited to the relevant sections/equations/figures and does not claim a full-paper re-audit |
+| `dao-et-al-flashattention-2022` | Optional deepening resource for IO-aware exact dense attention | Primary algorithm paper; supports the optimization discussion, not a change to the mathematical definition of attention |
+| `pytorch-scaled-dot-product-attention-api` | Optional implementation/API reference | Version-sensitive API contract; not a primary mathematical source |
+
+These are the **three direct external references** visible in the inspected French lesson; the English lesson contains the corresponding bilingual references. They represent different evidence classes and are not interchangeable corroboration.
+
+### Other source associations
+
+The remaining 14 associations are not all errors. The current source catalogue and dossiers indicate several distinct intents:
+
+| Source record(s) | Likely association role | Required verification |
+|---|---|---|
+| `nishanthan-k-qkv-transformers-devto`, `neha-kk-understanding-qkv-medium`, `codefinity-qkv-building-blocks`, `mbrenndoerfer-qkv-attention-mechanism`, `zsombor-vereslakos-attention-from-scratch-2026`, `jose-parreno-garcia-understanding-transformers-part-4-2026` | Q/K/V and attention teaching resources associated with the preceding Q/K/V learning corpus | Determine whether the Scaled Dot-Product Attention association records genuine reuse on this page or is only inherited thematic/cross-page context |
+| `jay-joshi-transformer-mathematics-attention`, `3blue1brown-attention-transformers-step-by-step-2024`, `jay-alammar-illustrated-gpt2` | Pedagogical synthesis inputs used to compare explanation order, geometry, and the architecture bridge | Preserve as review provenance; do not imply that the lesson directly cites them. The existing reviews state limits on uninspected figures, code, or video rendering |
+| `jay-alammar-illustrated-transformer`, `jay-alammar-how-transformer-llms-work-2025` | Broader Transformer/LLM orientation | Keep only if the page-specific contribution is explicit; otherwise prefer the more relevant architecture/QKV page association |
+| `the-ai-edge-how-flashattention-speeds-up-llm-attention` | Secondary FlashAttention explanation | Keep subordinate to Dao et al. and the focused project review; do not count as independent technical corroboration |
+| `wayland-zhang-information-theory-llm-2026` | Information-theory context adjacent to the page's attention-versus-mutual-information distinction | Verify whether it supports a specific claim or is only thematic; the lesson's mathematical distinction must remain grounded in the definition of mutual information |
+| `sebastian-raschka-understanding-positional-embeddings-2026` | Positional-information context adjacent to Q/K attention | Verify whether the relation belongs primarily on positional-encoding/contextual-representation pages instead |
+
+This table is a **triage of association intent**, not a completed source-by-source decision. In particular, pedagogical design provenance, a topical association, a supplementary resource and a direct claim citation must remain distinguishable. A `related.pages` entry alone does not establish that the lesson cites, uses, or is supported by the source.
+
+### Remaining work
+
+- [ ] Inspect the exact `related.pages` and source-review context for all 17 records, including the English page and each relevant source dossier.
+- [ ] Assign one explicit role per association: direct claim citation, pedagogical design input, implementation/API contract, supplementary resource, cross-page Q/K/V association, or thematic discovery link.
+- [ ] Correct only demonstrably misplaced page associations; preserve legitimate multi-page relationships and audit history.
+- [ ] Recompute the count after corrections and update issue #1741. Do not change extraction, scan status, or concept links merely to reduce the count.
+- [ ] Run source-catalogue validation and bilingual Quarto/link checks after any registry change. Visual and learner validation remain separate gates.
+
+No source, extraction, scan status, concept, or page relation is changed by this triage. The next safe action is source-by-source verification, not automatic deletion of the 14 non-bibliographic associations.
