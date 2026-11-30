@@ -28,7 +28,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:zipf-law-deep-dive", "leve
 La leçon du calendrier a établi la relation rang–fréquence et ses limites. Cet approfondissement rassemble les éléments qui demandent davantage de recul : modèles plus flexibles, comparaison entre corpus, histoire et usages dans les systèmes de traitement du langage.
 :::
 
-**Retour à l'histoire :** [Pourquoi le mot « je » revient-il si souvent ?](advent-calendar-story-day-01.qmd).
+**Retour à l'histoire :** [Des fréquences lexicales à la loi de Zipf](advent-calendar-story-day-01.qmd).
 
 ## La loi de Zipf-Mandelbrot {#zipf-mandelbrot}
 
@@ -78,6 +78,18 @@ Ces résultats montrent deux choses :
 **Attention à l'interprétation.** Ces chiffres concernent le langage adressé aux enfants, pas l'ensemble des textes écrits ou parlés de chaque langue. Les corpus n'ont ni la même taille ni exactement les mêmes propriétés. La comparaison illustre une régularité translinguistique dans un cadre expérimental précis ; elle ne permet pas de classer les langues selon une prétendue « conformité à Zipf ».
 
 L'étude a également montré que les paramètres dépendent de la taille des échantillons et du choix de l'unité linguistique. Les auteurs ont notamment retenu un seuil minimal de 100 000 occurrences pour leurs estimations principales. Ils définissent un mot par sa forme orthographique, agrègent les conversations par langue et attribuent aléatoirement les rangs aux formes ex æquo. Leur résultat est qualifié de *near-Zipfian* : il s'agit d'une proximité empirique, pas d'une loi de puissance exacte. C'est une raison supplémentaire de ne pas tirer de conclusion générale à partir de notre texte de 217 occurrences.
+
+## Évaluer un ajustement rang–fréquence {#evaluation-empirique}
+
+Une courbe qui semble linéaire en échelle log–log ne suffit pas à établir qu'une loi de puissance décrit correctement les données. Il faut examiner les fréquences observées, les écarts au modèle, la plage de rangs retenue et la stabilité des paramètres. Les formes très rares sont particulièrement difficiles à estimer dans un corpus fini.
+
+Un problème méthodologique apparaît lorsque rangs et fréquences sont estimés sur le même échantillon : une fluctuation qui augmente la fréquence observée d'une forme peut aussi la faire remonter dans le classement. Les erreurs des deux axes sont alors dépendantes. Une partie de l'accord apparent avec une relation rang–fréquence peut donc provenir de la procédure de classement elle-même.
+
+Piantadosi (2014, figure 1) illustre cette difficulté avec l'American National Corpus. La figure compare les fréquences observées à un ajustement de Zipf–Mandelbrot au moyen d'un histogramme bidimensionnel en hexagones. Les rangs et fréquences sont estimés à partir de deux sous-corpus indépendants. La dispersion augmente dans la longue traîne et les résidus conservent des structures que la courbe ajustée ne capture pas. [Consulter l'article et la figure 1](https://doi.org/10.3758/S13423-014-0585-6).
+
+La séparation des sous-corpus réduit le biais associé aux erreurs corrélées entre rang et fréquence ; elle ne résout pas toutes les difficultés d'estimation. Une évaluation sérieuse doit aussi comparer les résidus, vérifier la sensibilité à la plage de rangs et éviter de préférer automatiquement un modèle plus flexible.
+
+**À retenir :** le graphique log–log est un outil de représentation. La qualité d'un modèle se juge sur sa confrontation aux données et sur la robustesse de l'ajustement, pas sur l'apparence d'une droite seule.
 
 ## Une histoire plus ancienne que son nom
 
