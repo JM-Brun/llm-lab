@@ -22,7 +22,8 @@ The advanced FR/EN pages remain optional deepening resources; no new Q/K/V lesso
 Required action from a working checkout:
 
 1. Run `uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`.
-2. Inspect the generated FR and EN map fragments; commit only generator-produced outputs to the #1879 branch.
+2. Synchronize the #1879 branch with current `main` (which now includes the Day 07 manifest correction), resolving any conflicts before regenerating if necessary.
+3. Inspect the generated FR and EN map fragments; commit only generator-produced outputs to the #1879 branch.
 3. Rerun the full CI and verify all checks on the updated PR head.
 4. Separately review the variance derivation, FR/EN rendered pages and the claim boundaries; green CI alone does not close the scientific/learner review.
 
