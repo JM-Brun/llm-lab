@@ -1,7 +1,7 @@
 # Understand hors parcours canonique — réconciliation Understand → Practice
 
 **Date :** 2026-11-30  
-**Périmètre :** trois pages publiées classées Understand dans `docs/content-section-mapping.md`, mais hors des 20 leçons requises du parcours canonique : `transformer-architectures`, `llm-limits` et `post-training`.  
+**Périmètre :** trois pages publiées classées Understand hors des 20 leçons requises du parcours canonique (`transformer-architectures`, `llm-limits`, `post-training`), plus le pont `language-representation`, qui appartient à l'étape `text-input` sans être compté parmi les 20 leçons canoniques.  
 **Méthode :** inspection des sources Quarto FR/EN, des métadonnées PAGE-MAP, des liens vers les compagnons, des questions, des corrigés et des tâches de transfert.  
 **Limite de preuve :** audit source uniquement. Il ne certifie ni le rendu Quarto, ni l'accessibilité clavier/lecteur d'écran, ni l'efficacité auprès d'apprenants.
 
@@ -12,6 +12,7 @@
 | `transformer-architectures` | `exercises/transformer-architectures.qmd` ; activité exécutable distincte `transformer-explainer.qmd` | Une question rapide de synthèse dans le rappel ; quatre questions et corrigés déjà présents dans le compagnon | Déplacer la question de synthèse dans le compagnon comme cinquième question. Garder l'activité BERT/GPT-2/T5 séparée : elle constitue une expérimentation, pas un substitut au compagnon de vérification. |
 | `llm-limits` | `exercises/llm-limits.qmd` | Une question rapide sur la distinction entre amélioration mesurée et transition qualitative ; le compagnon contient déjà une question sur l'émergence à métrique à seuil | Supprimer la question de la leçon et élargir la question 2 du compagnon pour conserver explicitement la distinction et le critère d'observation. Ne pas créer une cinquième question redondante. |
 | `post-training` | `exercises/post-training.qmd` | Aucun auto-test ou exercice learner-directed supplémentaire identifié dans le corps de la leçon ; lien explicite vers le compagnon | Aucun déplacement nécessaire. Le compagnon contient quatre questions de compréhension et un scénario de choix d'intervention. |
+| `language-representation` (pont de parcours) | Compagnon partagé `exercises/text-data.qmd`, également utilisé par `text-data` | Questions de cadrage et titres explicatifs dans la leçon ; pas de tâche d'auto-évaluation autonome supplémentaire | Conserver le partage : le compagnon vérifie les distinctions communes ID / vecteur initial / contextualisation. Ne pas créer un doublon ni modifier le dénominateur des 20 leçons canoniques. |
 
 ## Détail par page
 
@@ -40,7 +41,7 @@
 - Les réponses distinguent notamment contexte transmis, positions supervisées, paramètres mis à jour et provenance du template.
 - Aucun déplacement de contenu n'a été effectué sur cette paire.
 
-## Parité et conservation
+### 4. Pont langage–représentation\n\n- La page est déclarée `type:concept-bridge`, `destination:understand`, `level:overview` et publiée dans les deux langues.\n- Elle appartient à l'étape `text-input` du parcours, mais n'est pas l'une des 20 leçons canoniques contrôlées par #1739. Ce dénominateur reste inchangé.\n- Les questions de ses sections (« pourquoi rendre le langage calculable ? », « pourquoi un numéro ne suffit-il pas ? ») servent à structurer l'explication ; elles ne constituent pas des exercices à déplacer.\n- Les deux versions renvoient à `exercises/text-data.qmd`, compagnon partagé avec la leçon `text-data`. Les vérifications portent sur les identifiants, les vecteurs initiaux et la contextualisation ; les tâches étendues de tokenization, lookup et fenêtres restent dans leurs collections propres.\n- Le partage est justifié par les distinctions conceptuelles communes et a été intégré dans #1827, fusionnée le 30 novembre : liens visibles FR/EN, références PAGE-MAP réciproques et liens de retour. Aucun nouveau compagnon n'est nécessaire.\n\n## Parité et conservation
 
 - Les deux langues ont reçu les mêmes changements de structure et de portée.
 - La paire Architectures Transformer passe de quatre à cinq questions ; le nouveau corrigé compare explicitement les trois flux d'information.
@@ -52,7 +53,7 @@
 
 ## Vérifications restantes
 
-1. Contrôler le rendu FR/EN des six pages source du lot (quatre pages modifiées et les deux pages Post-entraînement inspectées sans modification), ainsi que l'activité exécutable liée, sur desktop et mobile.
+1. Contrôler le rendu FR/EN des quatre paires leçon–Practice du lot : Architectures Transformer, Limites des LLM, Post-entraînement et le pont langage–représentation avec son compagnon partagé Texte et données. Deux paires ont été modifiées ; les deux autres ont été contrôlées en lecture seule. Inclure l'activité exécutable `transformer-explainer` dans le contrôle des liens et du rendu.
 2. Vérifier au clavier l'accès aux liens et l'ouverture des corrigés ; compléter l'audit lecteur d'écran.
 3. Vérifier les ancres et liens locaux après rendu Quarto.
 4. Faire relire la progression et la difficulté des cinq questions Architectures Transformer et des quatre questions Limites des LLM par des apprenants.
