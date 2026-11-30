@@ -247,9 +247,16 @@ La fréquence marginale résume donc les probabilités conditionnelles rencontr�
 
 Un modèle autorégressif calcule au contraire, à chaque position, une probabilité **conditionnelle au contexte précédent** :
 
-$$
+$
 p_\theta(x_t\mid x_{<t}).
-$$
+$
+
+::: {.callout-important title="La distinction clé"}
+- **Fréquence marginale** : « Combien de fois cette forme apparaît-elle dans l'ensemble du corpus ? »
+- **Probabilité conditionnelle** : « Après ce préfixe précis, quelle est la probabilité du prochain token ? »
+
+La première agrège les contextes ; la seconde dépend du préfixe courant.
+:::
 
 Prenons un exemple distinct de notre extrait : « Paris » peut être relativement rare dans un corpus général, mais devenir très probable après le préfixe « La capitale de la France est… ». À l'inverse, une forme très fréquente dans le corpus, comme « de », n'est pas nécessairement probable après ce même préfixe. **Une fréquence globale ne permet donc pas de déduire une probabilité locale.**
 
