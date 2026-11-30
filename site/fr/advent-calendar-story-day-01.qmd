@@ -90,7 +90,7 @@ Ces exemples montrent les deux situations :
 - **Ils peuvent diverger.** Une seule occurrence de « aujourd'hui » peut produire plusieurs occurrences de tokens. Le nombre d'occurrences de tokens devient alors supérieur au nombre d'occurrences lexicales.
 - **Les unités peuvent se recouper sans se confondre.** Un même fragment de token peut être réutilisé dans plusieurs formes lexicales — par exemple un fragment commun à « chante », « chanter » et « chanteur », si le tokenizer l'a appris. Les frontières des mots ne déterminent donc pas celles des tokens.
 
-La normalisation ajoute une autre distinction : ici, le passage en minuscules fusionne les variantes dues à la casse, tandis que « chante » et « chanter » restent deux types, car nous ne lemmatisons pas.
+La normalisation ajoute une autre distinction : ici, le passage en minuscules fusionne les variantes dues à la casse, tandis que « chante » et « chanter » restent deux types, car nous ne lemmatisons pas. Certains tokenizers intègrent aussi des espaces ou de la ponctuation dans leurs segments ; une même suite de lettres peut donc ne pas correspondre au même ID selon sa position dans le texte.
 
 **À retenir :** un type lexical est une forme de notre convention de comptage ; un type de token est une entrée du vocabulaire du tokenizer ; une occurrence est une position. Pour comparer leurs fréquences, il faut toujours préciser l'unité et la transformation appliquée.
 
