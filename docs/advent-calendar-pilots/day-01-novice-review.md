@@ -57,7 +57,7 @@ Score each item from 0 to 2. Record the reader's own words and do not infer unde
 | Log-log plot | Misreads axes or treats the line as proof | Understands one axis or the approximate trend | Explains axes and the limits of a straight-line interpretation |
 | Empirical limits | Treats Zipf as exact/universal | Mentions variation without a reason | Gives a relevant limitation or estimation caveat |
 | LLM implication | Makes an unsupported performance claim | Recognizes rare forms are less represented | Gives a cautious training-data implication and states a limit |
-| Lexical/model token distinction | Conflates the two | Understands they differ but cannot explain how | Distinguishes lexical occurrence from tokenizer unit |
+| Counting units | Conflates forms, positions and token IDs | Distinguishes some levels but cannot explain the mapping | Distinguishes lexical/token types and occurrences, including coincidence and divergence |
 
 Maximum: 12 points. Treat this as diagnostic evidence, not a statistically meaningful score. With one reader, do not generalize to the whole audience.
 
