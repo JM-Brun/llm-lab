@@ -31,8 +31,8 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 | 2. Opérationnalisation | Normalisation, type lexical, occurrence lexicale, token de tokenizer | Qu’est-ce qui est compté ? | Distinguer unité linguistique et unité de modèle |
 | 3. Construction | Comptage, fréquence, classement, rang, ex æquo | Comment passe-t-on du texte au tableau ? | Construire et lire une distribution rang–fréquence |
 | 4. Observation | Hapax, longue traîne, concentration des fréquences | Que montre la distribution ? | Identifier la coexistence de quelques formes fréquentes et de nombreuses formes rares |
-| 5. Modèle | Loi de Zipf, (f(r) propto r^{-\alpha}) | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
-| 6. Paramètres | (C), (alpha), puis (eta) dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
+| 5. Modèle | Loi de Zipf, `f(r) ∝ r^(-α)` | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
+| 6. Paramètres | `C`, `α`, puis `β` dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
 | 7. Lecture | Axes log–log, pente, résidus, estimation | Une droite apparente suffit-elle ? | Distinguer visualisation, ajustement et validation |
 | 8. Confrontation | Corpus réels, genre, langue, période, segmentation | La régularité est-elle stable ? | Relier la portée du résultat aux données et au protocole |
 | 9. Connexion LLM | Fréquence marginale, tokenisation, exposition aux données, probabilité conditionnelle | Qu’est-ce que cela change pour les LLM ? | Ne pas confondre distribution de corpus et prédiction conditionnelle |
@@ -50,7 +50,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - corpus, convention de segmentation et normalisation ;
 - type lexical, occurrence lexicale et token de tokenizer ;
 - fréquence, rang, ex æquo, hapax et longue traîne ;
-- paramètres (C), (alpha), (eta), axes logarithmiques, pente et résidus ;
+- paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
 - fréquence marginale d’une unité et distribution conditionnelle du prochain token.
 
 Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définition locale suffit. Ne pas ajouter Zipf au graphe computationnel du Transformer.
@@ -66,7 +66,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - les occurrences produisent les fréquences ; le tri de ces fréquences attribue les rangs ;
 - la loi de Zipf approxime la relation rang–fréquence, sans être garantie par le tri ;
 - Zipf–Mandelbrot ajoute un décalage qui peut améliorer certains ajustements, sans être universellement préférable ;
-- la fréquence marginale d’un corpus n’est pas la probabilité conditionnelle (p_\theta(x_t\mid x_{<t})) calculée par un modèle ;
+- la fréquence marginale d’un corpus n’est pas la probabilité conditionnelle `pθ(x_t | x_<t)` calculée par un modèle ;
 - la tokenisation transforme les unités observées et définit une distribution différente.
 
 ### 1.5 Résultat attendu pour le lecteur
@@ -76,7 +76,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - distinguer type lexical, occurrence lexicale et token de tokenizer ;
 - lire un rang, une fréquence, un ex æquo et une longue traîne ;
 - expliquer la loi de Zipf comme approximation rang–fréquence ;
-- interpréter le rôle de (C) et (alpha), et situer le rôle de (eta) sans confondre les modèles ;
+- interpréter le rôle de `C` et `α`, et situer le rôle de `β` sans confondre les modèles ;
 - comprendre ce qu’un graphique log–log suggère et ce qu’il ne prouve pas ;
 - distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM.
 
