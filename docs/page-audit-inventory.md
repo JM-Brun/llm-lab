@@ -2271,3 +2271,33 @@ Audit de destination FR/EN des quatre dernières leçons Understand : vraisembla
 Les quatre leçons ont des destinations Practice dédiées et des apports distinctifs déjà présents. Aucune modification de leçon ou de parcours n'est justifiée par cet audit source. Une différence de structure de titres entre les pages Loss FR/EN est documentée : le calcul à trois tokens est un sous-titre séparé en français et un passage inline en anglais, sans perte de contenu mathématique.
 
 Avec les lots 1 à 7, les **20/20 leçons Understand** disposent maintenant d'une matrice de destination source → claim → FR/EN → présence/placement sur la branche PR #1814. Cela ne certifie pas les ancres déployées, le rendu responsive, le clavier, l'accessibilité manuelle ou la compréhension réelle. Ces contrôles restent des portes de validation distinctes.
+
+
+## 2026-11-30: concept bridge `language-representation` — shared Practice destination (revalidated on current main)
+
+**Scope.** Revalidated the bilingual concept bridge in the `text-input` stage, the following `text-data` lesson, and the existing bilingual `exercises/text-data.qmd` companion. This pass rebases the source changes on the current main and regenerates the affected bilingual learning-map projections from the current generated payload, rather than carrying forward the stale projections from the superseded PR #1820/#1824.
+
+### Confirmed decisions and changes
+
+- Keep `language-representation` as a published `concept-bridge`, not a new canonical concept lesson. The 20 canonical Understand lessons counted by #1739 remain a separate denominator.
+- Reuse `exercises/text-data.qmd` as the shared Practice destination for the bridge and the following `text-data` lesson. Existing checks already cover arbitrary token IDs, repeated-ID lookup invariance, initial vectors and contextualized states. Do not duplicate those questions in a new exercise page.
+- Add a visible link-only Practice section to both bridge pages, reciprocal PAGE-MAP `related` references, and return links from the shared hub to both lessons.
+- Clarify the English example: Otis is a contrastive example of context-dependent meaning; the Romans question remains the English overview/Text and data running prompt. The French running example is unchanged.
+- Synchronize the FR/EN generated inline map data and JSON fallback from the current main inline payload, updating only the bridge and shared Practice page records plus the bridge's source-derived six content headings. The JSON fallback is brought back into parity with the inline data payload.
+- No new route stage, computational edge, concept ID, metadata field, workflow, exercise page or navigation system is introduced.
+
+### Validation evidence and limits
+
+- Source-level FR/EN metadata and relative links are checked against the exact page paths.
+- The six bridge content headings are derived from the source heading parser; the link-only Practice section is after the six-heading cap and does not become a content heading.
+- The generated map payloads preserve the current-main page inventory and existing concept/navigation data; only the affected page records are changed.
+- The prior PR #1824 rendered successfully in Quarto and passed Secret Scanning; its Chromium artifact includes desktop/mobile captures for both bridge pages and the shared Practice hubs. However, its test suite failed on two stale-map-artifact assertions because the branch was behind current main. Those results are not used as final-head validation for this rebased pass.
+- The current main commit `7fc69190e8a9c67a6c29a6468f9c499366ac6977` passed Python quality/domain checks, the full test suite, Quarto rendering and Secret Scanning on 2026-11-30. The replacement PR must independently pass the same checks on its final head before merge.
+- No manual screen-reader or learner validation is claimed. These remain separate gates under #584 and #447.
+
+### Remaining work
+
+1. Validate the replacement PR on its final head: map-artifact freshness, full test suite, Quarto, browser audit and Secret Scanning.
+2. After merge, verify the deployed FR/EN bridge and Practice links and inspect the deployed anchors.
+3. Continue the complete lesson→Practice conservation inventory under #1512; this bounded bridge correction does not close it.
+4. Keep keyboard/mobile, manual screen-reader and learner checks under #584/#447; do not infer them from Chromium screenshots or automated accessibility checks.
