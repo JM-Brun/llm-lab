@@ -238,3 +238,15 @@ After these decisions, the global integration status distribution is `deferred=1
 #### Empty relation arrays — direct source-catalogue count
 
 A direct count of the current 177 source records finds **8 empty `related.pages` arrays** and **6 empty `related.concepts` arrays**. These are not malformed references and should not be auto-filled. Review each against the source's role and evidence: some records are discovery-only, inaccessible, bibliography-only or intentionally not integrated; others may expose a genuine missing relation. The exact source IDs are visible in the canonical catalogue. This field-level count is distinct from the report's 7 sources without a concept link and 8 without a page destination.
+
+
+## Revalidation requested — 2026-11-30
+
+The 2026-11-27 full-corpus inventory above is now historical. A direct current-main comparison of canonical source IDs and extraction filenames on 2026-11-30 finds **178 source records, 137 extraction YAML files and 41 sources without an extraction**. This is a raw identity/count comparison only: it does not establish current item totals, locator quality, destination integrity or source-inspection completeness.
+
+The existing opt-in locator inventory must be rerun against this PR head using the `[inventory]` title trigger. Inspect the resulting artifact and execution metadata before replacing any 2026-11-27 figures. In particular:
+
+- Do not extrapolate the prior 639-item count to the new 137-file corpus.
+- Recompute the complete locator-type/value-shape distribution and destination/field inventory.
+- Preserve the exact head SHA, workflow run/attempt, artifact identity/hash, command and runtime metadata.
+- Keep the report observational; do not introduce a type-specific hard validation gate or infer claim support from locator presence.
