@@ -737,7 +737,7 @@ The 45-item extraction audit records 19 items from eight sources with `candidate
 - Gage `reported-benchmark` is not reproduced numerically. The paper is cited for historical context; no compression ratio, runtime, or superiority claim is made.
 - ByteByteGo `non-obvious-token-boundaries` is not cited in these pages. The whitespace/punctuation table is an LLM Lab explanatory example and must not be retro-attributed to ByteByteGo.
 - Vizuara `interactive-bpe-learning` is not cited in these pages; its course progression remains a candidate resource, not support for a published mechanism claim.
-- The four José Parreño items (`tokenization`, `tokenizer-families`, `token-count-confusion`, `encoding-decoding`) are not cited or used as evidence in the current tokenization-strategies pages. In particular, the page does not repeat the article's “13 trillion tokens” statement and does not conflate tokenizer encode/decode with an encoder–decoder Transformer. No correction is needed in the lesson on this basis.
+- The four José Parreño items (`tokenization`, `tokenizer-families`, `token-count-confusion`, `encoding-decoding`) are not cited or used as evidence in the current tokenization-strategies pages. The token-count confusion is addressed independently in the bilingual `corpus-preparation` pages through an explicit distinction between training-token occurrences, vocabulary size, and model parameters; they do not import the article's “13 trillion tokens” figure. The proposed probability-knobs analogy does not appear in `language-modeling-math`, and the encoding/decoding item is not used to describe Transformer architecture. No unsupported claim needs correction in `tokenization-strategies` on this basis.
 
 #### Scope and remaining work
 
