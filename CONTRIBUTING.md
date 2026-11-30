@@ -1,5 +1,7 @@
 # Contributing
 
+New to the repository? Start with the [project overview](docs/project-overview.md) and [task-oriented documentation index](docs/README.md); this guide covers the practical contribution process.
+
 **Start here:** [Contributor guiding principles](docs/contributor-guiding-principles.md) — the short decision-making rules for teaching quality, scientific rigour, code, experiments, accessibility, design, and bilingual parity. For the repository's source-of-truth map, metadata ownership, graph semantics, and maintenance responsibilities, use [Information architecture and metadata governance](docs/information-architecture.md).
 
 Use the [page-template guide](docs/page-template-guide.md) and [page archetype implementation map](docs/site-page-design-system.md) when creating or substantially restructuring a page. They connect reusable starting structures to the existing metadata taxonomy, editorial method, and visual design system; they are soft targets, not mandatory section checklists.
