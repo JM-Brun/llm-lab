@@ -12,6 +12,20 @@ The calendar remains **in production, but not collection-validated or learner-va
 - [PR #1826](https://github.com/JM-Brun/llm-lab/pull/1826) moves the Day 06 Fourier-feature transfer question and worked answer from the bilingual story drafts into the existing bilingual sinusoidal positional-encoding Practice companion. The active manifest now records both `practice_page` destinations. No new exercise page or workflow is introduced. CI, Quarto/browser and secret-scanning checks are pending on the current head.
 - Day 06 remains `in-progress` in the editorial manifest and `planned` in the page front matter. The story is not added to the public render list; the public Practice page does not link back to an unpublished story.
 
+### PR #1826 validation and scientific review update — 2026-11-30
+
+The first CI attempt on the initial PR head failed only the two bilingual generated-map freshness tests (843 passed, 2 failed, 1 skipped). The Practice page's map-facing `summary`, `scope` and `purpose` had been changed without rebuilding generated map artifacts. The correction restores those canonical metadata values while retaining the Day 06 exercise content; do not regenerate or hand-edit the map artifacts for this change.
+
+On the latest head at the time of this note (`21c7c390a93a2589429079bd3861231f9368ba23`), Python quality/domain checks and secret scanning have passed. The test suite and Quarto/browser audit are still running; do not treat the earlier CI failure as unresolved, nor claim the latest rerun is green until its final conclusion is available.
+
+The Day 06 scientific review also now records:
+- the numerical one-cycle/eight-cycle comparison and its values are consistent with the stated zero-phase sine functions;
+- the generic Fourier-feature mapping is distinguished from the original Transformer's fixed sinusoidal encoding;
+- the story explicitly notes that learned absolute embeddings, relative score biases and RoPE are alternatives, and links to the canonical overview;
+- Rahaman et al.'s frequency-dependent learning-speed result is described as a learning bias, not a representational impossibility; Tancik et al.'s result is bounded to coordinate-based MLPs and low-dimensional function-learning tasks.
+
+Still not completed: rendered inspection of the story (it remains unpublished), keyboard/screen-reader review, manual mobile/desktop inspection, and non-specialist comprehension evidence. No manifest publication-state change is justified.
+
 ### Current execution order
 
 1. Check all required validations for PR #1826. Do not merge on source checks alone.
