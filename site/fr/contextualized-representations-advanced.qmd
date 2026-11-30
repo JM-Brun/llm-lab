@@ -26,11 +26,11 @@ tags: ["type:deep-dive", "destination:deepen", "topic:contextualized-representat
 {{< include ../includes/generated-guided-context-fr-contextualized-representations-advanced.qmd >}}
 
 
-Considérons deux phrases : « The river bank eroded » et « The financial bank collapsed ». Sous l'hypothèse simplificatrice d'un token par mot, `bank` occupe la même position dans les deux phrases et possède le même ID. Le lookup initial est donc identique. Pourtant, dans un décodeur causal, les préfixes accessibles diffèrent.
+Considérons une paire minimale : « The river bank collapsed » et « The savings bank collapsed ». Seul le préfixe avant `bank` varie ; le token `bank` occupe la même position dans les deux phrases et la continuation `collapsed` est identique. Sous l'hypothèse simplificatrice d'un token par mot, `bank` possède le même ID et le même vecteur de lookup dans les deux cas.
 
-Comment un même point de départ peut-il conduire à des états contextualisés différents ? Le schéma isole les facteurs maintenus constants et celui qui varie. Il est conceptuel : aucune activation d'un modèle réel n'est mesurée ici.
+Dans un décodeur causal, l'état à la position de `bank` dépend du préfixe accessible, pas du suffixe futur `collapsed`, qui est masqué. Le contraste isole donc l'effet du contexte gauche : comment un même point de départ peut-il conduire à des états contextualisés différents ? Le schéma est conceptuel ; aucune activation d'un modèle réel n'est mesurée ici.
 
-![Deux phrases contiennent le même token bank à la même position. L'ID et le vecteur de lookup sont partagés ; les préfixes causaux diffèrent et peuvent conduire à des états cachés différents.](../images/contextualized-bank-contrast.svg){#fig-contextualized-bank-contrast fig-alt="Les deux contextes contiennent bank en position trois. L'ID et le lookup E[ID_bank] sont identiques, mais les préfixes accessibles The river et The financial diffèrent ; les états contextualisés à cette position peuvent donc différer." width=100%}
+![Deux phrases contiennent le même token bank à la même position. L'ID et le vecteur de lookup sont partagés ; les préfixes causaux diffèrent et peuvent conduire à des états cachés différents.](../images/contextualized-bank-contrast.svg){#fig-contextualized-bank-contrast fig-alt="Les deux contextes contiennent bank en position trois. L'ID et le lookup E[ID_bank] sont identiques, mais les préfixes accessibles The river et The savings diffèrent ; les états contextualisés à cette position peuvent donc différer." width=100%}
 
 **Prérequis :** distinguer l'ID d'un token, son vecteur de lookup et l'état caché produit par le réseau.
 
@@ -131,12 +131,12 @@ La répétition de ces sous-couches fait évoluer les états cachés. La section
 
 Considérons :
 
-- “The river bank eroded.”
-- “The financial bank collapsed.”
+- “The river bank collapsed.”
+- “The savings bank collapsed.”
 
 Pour isoler l'effet du contexte, on suppose un token *bank* unique et on place les deux occurrences à la même position (troisième mot, avec l'hypothèse simplificatrice d'un token par mot). Elles partagent donc le même ID, le même lookup initial et le même traitement positionnel à cette position, dans une architecture dont le mécanisme positionnel dépend de la position.
 
-Dans un décodeur causal, la différence de représentation à cette position peut alors provenir du préfixe accessible (*The river* ou *The financial*), et non d'une différence de position absolue. Dans un autre exemple, position et contexte peuvent tous deux contribuer à la différence.
+Dans un décodeur causal, la différence de représentation à cette position peut alors provenir du préfixe accessible (*The river* ou *The savings*), et non d'une différence de position absolue. Dans un autre exemple, position et contexte peuvent tous deux contribuer à la différence.
 
 Cette comparaison est un dispositif pédagogique contrôlé, pas une affirmation selon laquelle le modèle encode les sens humains dans des régions géométriques nettement séparées.
 
