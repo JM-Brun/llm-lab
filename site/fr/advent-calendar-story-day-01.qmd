@@ -249,15 +249,15 @@ Pour évaluer un ajustement, il faut donc examiner les fréquences observées, l
 
 La distribution rang–fréquence décrit combien de fois une forme apparaît dans un corpus, **tous contextes confondus**. Pour notre extrait, « je » apparaît 13 fois sur 217 occurrences lexicales, soit environ 6 %. Cette proportion est une fréquence marginale : elle agrège les apparitions de « je » dans toutes les situations du récit.
 
-En probabilités, on peut représenter cette idée par une moyenne sur les contextes $c$ :
+En probabilités, on peut représenter cette idée comme une moyenne sur les contextes $h$ observés dans les données :
 
 $$
-P(W=w)=\sum_{h\in\mathcal H}P(W=w\mid h)P(h).
+P_{\text{data}}(W=w)=\sum_{h\in\mathcal H}P_{\text{data}}(W=w\mid h)P_{\text{data}}(h).
 $$
 
-où $\mathcal H$ désigne l'ensemble des contextes considérés et $P(h)$ leur proportion dans le corpus.
+où $\mathcal H$ désigne les contextes considérés et $P_{\text{data}}(h)$ leur proportion dans le corpus.
 
-La fréquence marginale résume donc les probabilités conditionnelles rencontrées dans le corpus, pondérées par la fréquence de chaque contexte. Elle ne donne pas la probabilité dans un contexte particulier.
+La fréquence marginale résume donc les probabilités conditionnelles empiriques observées dans le corpus, pondérées par la fréquence de chaque contexte. Elle ne donne pas la probabilité dans un contexte particulier.
 
 Un modèle autorégressif calcule au contraire, à chaque position, une probabilité **conditionnelle au contexte précédent** :
 
