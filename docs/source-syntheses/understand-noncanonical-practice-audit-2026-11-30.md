@@ -52,7 +52,7 @@
 
 ## Vérifications restantes
 
-1. Contrôler le rendu FR/EN des huit pages modifiées ou concernées (trois leçons et trois compagnons, plus les pages de référence liées) sur desktop et mobile.
+1. Contrôler le rendu FR/EN des six pages source du lot (quatre pages modifiées et les deux pages Post-entraînement inspectées sans modification), ainsi que l'activité exécutable liée, sur desktop et mobile.
 2. Vérifier au clavier l'accès aux liens et l'ouverture des corrigés ; compléter l'audit lecteur d'écran.
 3. Vérifier les ancres et liens locaux après rendu Quarto.
 4. Faire relire la progression et la difficulté des cinq questions Architectures Transformer et des quatre questions Limites des LLM par des apprenants.
