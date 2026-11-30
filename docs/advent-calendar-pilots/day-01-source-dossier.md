@@ -266,4 +266,39 @@ The text now answers the corpus-growth question conditionally: if a fixed Zipf-g
 
 Heaps' law is introduced as a different question about vocabulary growth. Its exponent is written as beta_H to distinguish it from beta, the Zipf–Mandelbrot offset. The page also explains that marginal frequency aggregates contexts, whereas an autoregressive model predicts the next tokenizer token conditionally; a multi-token word sequence follows the chain rule. The context set is denoted by script H in the marginalization formula to avoid reusing C, the Zipf scale constant.
 
-**Validation status for this revision:** source-level checks are in progress. Quarto rendering, desktop/mobile inspection, external/local link checks, and novice-reader validation must be repeated; earlier green checks recorded above apply to earlier revisions and are not evidence for this new head.
+**Validation status for this revision:** see the dated execution record below. Do not treat checks from earlier heads as validation of the current revision.
+
+### Remaining work and validation handoff — 2026-11-30, 16:21 CET
+
+**Current code state**
+
+- Branch: `editorial/day-01-units-zipf-context`.
+- PR: [#1862](https://github.com/JM-Brun/llm-lab/pull/1862), open, not merged; GitHub currently reports it as mergeable.
+- Head observed for this status check: `e834330c403622f17fe32519b27ff5b5a1077495`.
+- The PR contains the FR/EN story revisions, the individual Content/Meta model, source dossier and novice-review protocol updates, plus synchronized generated learning-map headings.
+- Public deployment and editorial acceptance are separate gates. The PR being mergeable does not mean the story has passed the novice review or is accepted.
+
+**Latest checks on that head**
+
+| Check | Run | Observed state |
+|---|---:|---|
+| Secret scanning | 3748 | Passed |
+| Python quality and domain checks | CI run 8772 | In progress at last inspection |
+| Test suite | CI run 8772 | In progress at last inspection |
+| Quarto site and browser audit | run 8037 | In progress at last inspection |
+
+The two opt-in repository-scale jobs were skipped, as expected; they are not required for this editorial change. Do not report the latest CI or Quarto run as green until all required jobs complete successfully. If the branch advances, repeat this status check against the new head.
+
+**Remaining work, in execution order**
+
+1. **Finish automated validation.** Confirm all required jobs for the current PR head: test suite, Python quality/domain checks, Quarto build, browser audit and secret scanning. Diagnose failures against the actual logs; do not infer that a failure is harmless merely because it concerns generated material.
+2. **Inspect the rendered bilingual pages.** Review the actual FR and EN output at desktop and mobile widths. Check section order, table overflow, rank ties, chart axes/legend/normalization, SVG accessibility text, MathJax rendering (especially the marginalization formula and conditional next-token formula), callout styling, and the Practice/Deepen links.
+3. **Verify the counting examples.** Re-run or independently reproduce the orthographic counts using the documented tokenization convention. Confirm the examples for « je », « aujourd'hui », “I” and “everything”, including the mapping from lexical occurrences to the hypothetical tokenizer splits. Make clear that the French and English passages are independent toy corpora, not a controlled language comparison.
+4. **Verify empirical-source interpretation.** Recheck the cited passages and figures in Font-Clos et al. (2013), Koplenig (2018), and Lavi-Rotbain & Arnon (2023). Confirm sample units, figure numbers, model family (Zipf vs Zipf–Mandelbrot), fitted rank range and the stated 1.30–1.57 range. Preserve the distinction between an observed corpus-specific estimate and an intrinsic language constant. The external figures are linked, not reproduced.
+5. **Check the mathematical explanation.** Ensure the fixed-distribution statement is conditional on the assumed model; distinguish the theoretical exponent from a finite-sample estimate; do not imply that increasing corpus size alone forces an empirical estimate to converge if the corpus mixture or fitting range changes. Check the Heaps notation and avoid confusing its exponent with the Zipf–Mandelbrot offset.
+6. **Check the LLM bridge.** Confirm that marginal frequency is presented as an aggregation over contexts, that the context variable does not collide with the Zipf scale constant, and that the autoregressive model predicts the next tokenizer token conditioned on the prefix. For a word split into multiple tokens, verify the chain-rule explanation and avoid presenting the lexical word as a single model event.
+7. **Run the novice protocol for real.** Recruit a non-specialist reader; do not provide expected answers in advance. Record reading time, rereads, unfamiliar terms, actual answers to questions 1–10, observed misconceptions and concrete revisions. The six-dimension score remains a 12-point diagnostic; questions 8–10 are additional prompts and must not silently be counted in that score.
+8. **Record an explicit decision.** Complete section 6 of `day-01-novice-review.md` with evidence and choose “accepted” or “revise and retest”. CI success is not a substitute for this editorial gate.
+9. **Close the ownership record.** Update issue #1653 and the Content/Meta model only when the corresponding work is actually complete. After PR merge, confirm the deployed FR/EN pages and update the calendar-level issue #1513 if the shared calendar status or index needs to change.
+
+**Do not begin Day 02 or mark Day 01 editorially accepted until steps 2–8 are complete.** The current state is a technically reviewed draft under PR, not a completed novice-validated story.
