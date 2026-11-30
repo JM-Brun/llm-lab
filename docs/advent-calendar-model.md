@@ -29,6 +29,17 @@ Le contrat de base est :
 
 La page derrière la porte est l’histoire elle-même. La page d’accueil du calendrier présente les portes, leurs titres et leurs accroches ; elle ne duplique pas leur contenu.
 
+#### Contrat des modèles individuels Content / Meta
+
+Chaque histoire possède une page de modélisation distincte, liée à son issue. Cette page comporte deux parties dont les informations doivent se correspondre :
+
+- **Content** décrit ce que l’histoire enseigne réellement : question directrice, intention, progression argumentative, concepts canoniques mobilisés, relations utiles, résultats attendus, frontières éditoriales et sources.
+- **Meta** identifie ce contenu et ses propriétaires : identifiant stable du modèle, édition et numéro de porte, issue, identifiants des pages FR/EN, destinations Practice, références au manifeste et au registre de concepts, modèles de sources associés, statut documentaire et tags internes.
+
+La partie Meta ne doit pas introduire de notion absente du Content ni réécrire les définitions canoniques. Réciproquement, le Content ne doit pas inventer des identifiants ou des statuts. Les champs descriptifs du jour restent dans le manifeste ; les concepts et relations restent dans le registre ; l’issue reste propriétaire du suivi et des décisions.
+
+Chaque changement substantiel du Content doit déclencher une vérification de cohérence de la Meta et, si nécessaire, des références canoniques.
+
 Chaque histoire doit :
 1. poser une question directrice qui crée un véritable enjeu ;
 2. introduire les notions au moment où le raisonnement en a besoin ;
