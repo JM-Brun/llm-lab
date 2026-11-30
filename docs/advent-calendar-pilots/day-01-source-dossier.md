@@ -150,7 +150,7 @@ All values are mathematical consequences of the toy model, not corpus measuremen
 
 ## Visual provenance
 
-The file `site/images/advent-zipf-alpha-comparison.svg` is an original vector diagram generated for this story. It compares three synthetic Zipf curves (`α = 0.7`, `1.0`, `1.3`) normalized to the same value at rank 1. No external image is reused. The Quarto figure caption and its fig-alt screen-reader description are authored separately. The empirical comparison figure is not copied: the page links to Figure 1 in Koplenig (2018).
+The file `site/images/advent-zipf-alpha-comparison.svg` is an original vector diagram generated for this story. It compares three synthetic Zipf curves (`α = 0.7`, `1.0`, `1.3`) normalized to the same value at rank 1. No external image is reused. The Quarto figure caption and its fig-alt screen-reader description are authored separately. The empirical comparison figures are not copied: the page links to Figure 1 in Koplenig (2018) for cross-corpus comparison and Figure 2 in Font-Clos et al. (2013) for the effect of text length within a source.
 
 ## Validation completed and remaining review
 
