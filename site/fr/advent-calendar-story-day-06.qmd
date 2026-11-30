@@ -36,26 +36,25 @@ Une idée consiste à transformer cette coordonnée en plusieurs caractéristiqu
 
 ## Une même coordonnée, plusieurs échelles
 
-Considérons une coordonnée normalisée $x \in [0,1]$ et la fonction :
+Considérons une coordonnée normalisée $x \in [0,1]$ et deux composantes sinusoïdales à phase nulle :
 
 $$
-f(x)=\sin(16\pi x).
+s_1(x)=\sin(2\pi x),\qquad s_8(x)=\sin(16\pi x).
 $$
 
-Cette fonction effectue huit oscillations sur l’intervalle [0,1]. Quelques valeurs suffisent à le voir :
+La première effectue un cycle sur l'intervalle ; la seconde en effectue huit. Le tableau compare leurs valeurs aux mêmes positions. Les valeurs décimales sont arrondies à trois chiffres.
 
-| $x$ | $16\pi x$ | $f(x)$ |
-|---:|---:|---:|
-| 0 | 0 | 0 |
-| $1/32$ | $\pi/2$ | 1 |
-| $1/16$ | $\pi$ | 0 |
-| $3/32$ | $3\pi/2$ | -1 |
-| $1/8$ | $2\pi$ | 0 |
+| $x$ | $2\pi x$ | $s_1(x)$ | $16\pi x$ | $s_8(x)$ |
+|---:|---:|---:|---:|---:|
+| $0$ | $0$ | $0$ | $0$ | $0$ |
+| $1/32$ | $\pi/16$ | $0{,}195$ | $\pi/2$ | $1$ |
+| $1/16$ | $\pi/8$ | $0{,}383$ | $\pi$ | $0$ |
+| $3/32$ | $3\pi/16$ | $0{,}556$ | $3\pi/2$ | $-1$ |
+| $1/8$ | $\pi/4$ | $0{,}707$ | $2\pi$ | $0$ |
 
-Une lecture linéaire du seul nombre $x$ ne peut pas reproduire exactement cette oscillation. En revanche, si l’entrée contient déjà la caractéristique $\sin(16\pi x)$, une simple lecture linéaire peut retrouver $f(x)$ exactement : il suffit de lui donner un poids égal à 1 sur cette coordonnée.
+Une lecture linéaire du seul nombre $x$ ne peut pas reproduire exactement ces oscillations. En revanche, si l'entrée contient déjà la caractéristique $s_8(x)$, une lecture linéaire peut retrouver cette composante exactement : il suffit de lui donner un poids égal à 1.
 
 Ce petit exemple ne prouve pas qu’un réseau non linéaire serait incapable d’apprendre cette fonction à partir de $x$. Il montre autre chose : **la représentation choisie détermine quelles variations sont directement accessibles à une lecture donnée**.
-
 ![Deux fréquences appliquées au même intervalle : une oscillation lente et huit oscillations rapides.](../images/advent-frequency-scales.svg){#fig-advent-frequency-scales width=95%}
 
 *La coordonnée $x$ parcourt le même intervalle dans les deux panneaux. Seule la fréquence change.*
@@ -86,7 +85,7 @@ $$
 ].
 $$
 
-Chaque fréquence $b_j$, exprimée en cycles par unité de $x$, fournit une paire de coordonnées. Les basses fréquences changent lentement lorsque $x$ varie ; les hautes fréquences changent plus rapidement. La représentation donne donc au modèle plusieurs « horloges » qui ne battent pas au même rythme.
+Chaque fréquence $b_j$, exprimée en cycles par unité de $x$, fournit une paire de coordonnées à phase nulle : à $x=0$, le sinus vaut 0 et le cosinus vaut 1. Avec $m$ fréquences, la représentation contient $2m$ caractéristiques scalaires. Dans le Transformer original, un vecteur de dimension $d_{\text{model}}$ utilise ainsi $d_{\text{model}}/2$ paires sinus–cosinus (pour une dimension paire). Les basses fréquences changent lentement lorsque $x$ varie ; les hautes fréquences changent plus rapidement. La représentation donne donc au modèle plusieurs « horloges » qui ne battent pas au même rythme.
 
 On peut voir le choix de ces fréquences comme un choix de résolution :
 
