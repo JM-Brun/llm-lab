@@ -241,7 +241,7 @@ A rank-frequency distribution describes how often a form occurs in a corpus, **a
 In probability terms, this idea can be represented as an average over contexts $c$:
 
 $$
-P(W=w)=\sum_c P(W=w\mid C=c)P(C=c).
+P(W=w)=\sum_{h\in\mathcal H}P(W=w\mid h)P(h).
 $$
 
 The marginal frequency therefore summarizes the conditional probabilities encountered in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context.
