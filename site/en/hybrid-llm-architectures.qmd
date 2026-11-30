@@ -214,5 +214,10 @@ The questions and exercises for this lesson are collected on its [dedicated prac
 
 
 
+
+### Further reading
+
+- [Maarten Grootendorst — A Visual Guide to Mixture of Experts (MoE)](https://www.maartengrootendorst.com/blog/moe/) — a secondary visual explanation of experts, sparse routing, capacity and load balancing; use it for intuition, not as primary evidence for model-specific performance claims.
+
 </div>
 </details>

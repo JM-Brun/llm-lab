@@ -133,3 +133,27 @@ Primary/official destinations consulted:
 - Inference: https://handbook.modular.com/ ; https://github.com/modular/llm-inference-handbook
 - Neuronpedia: https://www.neuronpedia.org/ ; https://docs.neuronpedia.org/
 - Embedding Atlas: https://apple.github.io/embedding-atlas/ ; https://machinelearning.apple.com/research/embedding-atlas ; https://github.com/apple/embedding-atlas
+
+
+## Repository link reconciliation — 2026-11-30
+
+A bilingual destination-link audit was performed for the seven source records currently marked `partially-integrated` in the no-extraction queue. The check distinguishes a canonical `related.pages` association from an actual learner-visible link in the page content; one must not be inferred from the other.
+
+| Source | Visible FR/EN destination | Decision |
+|---|---|---|
+| Brij Pandey inference-path diagram | `generation.qmd` | Already linked in both languages as a secondary overview; do not reproduce the supplied figure. |
+| Modular LLM Inference Handbook | `generation.qmd` | Already linked in both languages for batching, prefix caching and inference metrics; keep vendor/version and workload caveats. |
+| Sebastian Raschka attention variants | `transformer-block-walkthrough.qmd` | Already linked in both languages beside the MHA/MQA/GQA/MLA and sparse/local references. |
+| Daily Dose visual guide to bi-/cross-encoders and ColBERT | `cosine-similarity.qmd` | Already linked in both languages as a concise secondary visual overview; the primary ColBERT papers remain the technical evidence. |
+| Maarten Grootendorst MoE guide | `hybrid-llm-architectures.qmd` | Added a bilingual supplementary link and canonical page associations in this change. Its role is intuition for experts/routing/capacity/load balancing, not primary evidence. |
+| Bbycroft LLM Visualization | No learner-visible link found in the inspected `tensors` / `transformer-explainer` destinations | Keep as an optional candidate. Do not add a second interactive explainer merely to satisfy a source count; reconsider only if a distinct learner task needs the 3D walkthrough. |
+| TensorFlow Playground | No learner-visible link found in the inspected `gradients` and dedicated exercise destinations | Keep as an optional generic neural-network experiment, not an LLM/Transformer resource. Link only from Practice if a specific experiment on feature/hidden-layer/regularization effects is designed. |
+
+Five records now have a complete, explicit reference-level integration: Brij Pandey, Modular, Raschka, Daily Dose and Grootendorst. Their `integration_status` is therefore set to `integrated`; their `scan_status` remains `partially-scanned`, because link integration does not imply exhaustive source inspection. No extraction is justified for these secondary/official supplementary resources. Bbycroft and TensorFlow remain deliberately unlinked pending a concrete pedagogical need.
+
+### Remaining actions
+
+- [ ] Decide whether the Bbycroft 3D walkthrough adds a distinct learning operation beyond the existing Transformer Explainer; otherwise document a no-link disposition.
+- [ ] Decide whether TensorFlow Playground belongs in a dedicated Practice experiment; do not insert it into the core LLM learning route.
+- [ ] Reconcile the remaining source-level `partially-integrated` statuses against actual page links and intended contributions before changing any status.
+- [ ] Preserve the distinction between page association, visible citation/resource link, extraction, and source-backed claim attribution.

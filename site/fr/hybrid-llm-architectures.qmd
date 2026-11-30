@@ -214,5 +214,10 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 
 
 
+
+### Pour approfondir
+
+- [Maarten Grootendorst — A Visual Guide to Mixture of Experts (MoE)](https://www.maartengrootendorst.com/blog/moe/) — une explication visuelle secondaire des experts, du routage parcimonieux, de la capacité et de l'équilibrage de charge ; à utiliser pour l'intuition, pas comme preuve primaire de performances propres à un modèle.
+
 </div>
 </details>
