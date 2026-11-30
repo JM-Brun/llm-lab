@@ -14,14 +14,16 @@ The calendar remains **in production, but not collection-validated or learner-va
 
 ### PR #1826 validation and scientific review update — 2026-11-30
 
-The first CI attempt on the initial PR head failed only the two bilingual generated-map freshness tests (843 passed, 2 failed, 1 skipped). The Practice page's map-facing `summary`, `scope` and `purpose` had been changed without rebuilding generated map artifacts. The correction restores those canonical metadata values while retaining the Day 06 exercise content; do not regenerate or hand-edit the map artifacts for this change.
+The initial CI attempt failed the two bilingual generated-map freshness tests because the Practice page's map-facing `summary`, `scope` and `purpose` had been changed without regenerating the map. Those metadata values were restored.
 
-On the latest head at the time of this note (`21c7c390a93a2589429079bd3861231f9368ba23`), Python quality/domain checks and secret scanning have passed. The test suite and Quarto/browser audit are still running; do not treat the earlier CI failure as unresolved, nor claim the latest rerun is green until its final conclusion is available.
+A subsequent run on PR head `e2d4df05fdfff0d18916c4bb78577700dbc78e91` completed with **843 passed, 2 failed, 1 skipped**. The remaining failures are again the two generated-map freshness tests. This time the generator's expected payload includes the new Day 06 Practice section heading and the related-page projection. The earlier conclusion that map regeneration was unnecessary was incorrect. Regenerate the bilingual map artifacts with the repository's canonical command (`uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`); do not hand-edit generated files. Then rerun the full CI suite.
 
-The Day 06 scientific review also now records:
-- the numerical one-cycle/eight-cycle comparison and its values are consistent with the stated zero-phase sine functions;
+The same head has a successful Quarto site workflow and successful secret scanning. The full CI workflow is failed due to the two map freshness assertions; it is not green. The PR currently reports `mergeable: false`; inspect the current merge state before attempting any merge.
+
+The Day 06 scientific review also records:
+- the numerical one-cycle/eight-cycle comparison is consistent with the stated zero-phase sine functions;
 - the generic Fourier-feature mapping is distinguished from the original Transformer's fixed sinusoidal encoding;
-- the story explicitly notes that learned absolute embeddings, relative score biases and RoPE are alternatives, and links to the canonical overview;
+- the story explicitly notes learned absolute embeddings, relative score biases and RoPE as alternatives, and links to the canonical overview;
 - Rahaman et al.'s frequency-dependent learning-speed result is described as a learning bias, not a representational impossibility; Tancik et al.'s result is bounded to coordinate-based MLPs and low-dimensional function-learning tasks.
 
 Still not completed: rendered inspection of the story (it remains unpublished), keyboard/screen-reader review, manual mobile/desktop inspection, and non-specialist comprehension evidence. No manifest publication-state change is justified.
