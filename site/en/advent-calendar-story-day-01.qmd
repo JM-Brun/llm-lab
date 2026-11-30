@@ -32,7 +32,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *LLM Lab Advent Calendar 2026 · Door 1 · about 15 minutes*
 
-A frequency distribution can be represented in several ways. Ranking forms from most to least frequent necessarily produces a decreasing curve; that observation alone does not characterize the phenomenon. The interesting question concerns the quantitative shape of the decay: does a simple mathematical relation, such as Zipf’s law, describe the data, and within what limits? We will build a distribution from a short text and examine what the model can actually tell us.
+A frequency distribution can be represented in several ways. Ranking forms by frequency necessarily produces a non-increasing sequence; that observation, partly built into the definition of rank, does not characterize the phenomenon. The interesting question concerns the quantitative shape of the decay: does a simple mathematical relation, such as Zipf’s law, describe the data, and within what limits? We will build a distribution from a short text and examine what the model can actually tell us.
 
 > **Prerequisites** — no prior knowledge of quantitative linguistics is needed. Corpus, type and occurrence are introduced here; logarithms are recalled when they become useful.
 
@@ -99,7 +99,7 @@ The table describes this text, not English in general. Its 196 occurrences are f
 
 ## 2. Zipf’s law: a rank-frequency approximation
 
-Sorting by frequency already guarantees that the curve is decreasing. What the ranking does not guarantee is its precise shape: does frequency decay according to a power law, and with what slope? Zipf’s law proposes an approximation to this relation:
+Sorting by frequency already guarantees that the sequence of frequencies is non-increasing. What the ranking does not guarantee is its precise shape: does frequency decay according to a power law, and with what slope? Zipf’s law proposes an approximation to this relation:
 
 $$
 f(r) \propto \frac{1}{r^\alpha}
