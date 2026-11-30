@@ -26,6 +26,8 @@ The Day 06 scientific review also records:
 - the story explicitly notes learned absolute embeddings, relative score biases and RoPE as alternatives, and links to the canonical overview;
 - Rahaman et al.'s frequency-dependent learning-speed result is described as a learning bias, not a representational impossibility; Tancik et al.'s result is bounded to coordinate-based MLPs and low-dimensional function-learning tasks.
 
+The successful Quarto run's browser artifact ([run 46384804945](https://github.com/JM-Brun/llm-lab/actions/runs/46384804945)) was also inspected manually. It contains only the existing FR/EN Practice companion pages, not the unpublished story. At desktop (1440 px) and mobile (390 px), all four cases returned HTTP 200, showed all 19 MathJax expressions rendered, and had no horizontal overflow. The Day 06 heading is present in the page TOC, its anchor is keyboard-focusable, and the native solution disclosure is keyboard-operable. However, the EN mobile breadcrumb crowds/overlaps the page title. The desktop keyboard audit also records MathJax 4 TypeErrors in `addSpeech`/`tabKey` when focusing math (8 EN, 4 FR); keyboard traversal stops after 11 of 75 expected focusable elements. Axe reports zero violations but one incomplete check. Treat these as unresolved responsive/accessibility anomalies, not as a pass. A baseline comparison is needed before attributing the MathJax errors to this change.
+
 Still not completed: rendered inspection of the story (it remains unpublished), keyboard/screen-reader review, manual mobile/desktop inspection, and non-specialist comprehension evidence. No manifest publication-state change is justified.
 
 ### Current execution order
