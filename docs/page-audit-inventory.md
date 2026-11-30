@@ -2301,3 +2301,29 @@ Avec les lots 1 à 7, les **20/20 leçons Understand** disposent maintenant d'un
 2. After merge, verify the deployed FR/EN bridge and Practice links and inspect the deployed anchors.
 3. Continue the complete lesson→Practice conservation inventory under #1512; this bounded bridge correction does not close it.
 4. Keep keyboard/mobile, manual screen-reader and learner checks under #584/#447; do not infer them from Chromium screenshots or automated accessibility checks.
+
+
+## 2026-11-30: final validation — shared Practice destination for the language-representation bridge
+
+[PR #1827](https://github.com/JM-Brun/llm-lab/pull/1827) merged as `c7429a01dbd8e666945fe75c098ad1c422fb67d6`.
+
+### Final-head checks
+
+- Python quality/domain checks: passed.
+- Full test suite: **845 passed, 1 skipped**, 98.27% coverage; one existing warning.
+- Quarto full-site render: passed.
+- Browser audit: passed for the rendered bilingual bridge/Practice pages and concept navigation; learning-map controls, knowledge-graph export, timeline parity and local links also passed.
+- Secret Scanning: passed.
+
+### Generated map reconciliation
+
+The current-main JSON fallback and generated inline map payload were not in parity before this change: **91 of 157 page records** differed. The PR regenerated the JSON fallback using the canonical learning-map renderer output and restored full JSON/inline parity. This explains why the JSON diff includes records beyond the two pages directly edited in source: the additional changes reconcile pre-existing generated-data drift (including ranks, relationships and source-derived metadata/headings), not new authored content. The inline generated payload itself changes only for the bridge's relation and source-heading projection.
+
+### Remaining validation boundary
+
+The PR browser audit is based on the PR-rendered site. It does not certify the public Pages deployment, manual screen-reader behavior, or learner outcomes. Remaining work is therefore:
+
+1. After deployment, verify the public FR/EN bridge → shared Practice links, return links and generated anchors.
+2. Continue the complete lesson→Practice conservation inventory and semantic bilingual parity under #1512.
+3. Perform manual keyboard, touch/mobile and screen-reader checks under #584, coordinating breadcrumb semantics with #988.
+4. Run the independent learner protocol under #447 only after the #483 accessibility gate; record observations and uncertainty rather than inferring general efficacy from one participant.
