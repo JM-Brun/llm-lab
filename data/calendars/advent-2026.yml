@@ -81,8 +81,8 @@ days:
     id: geometry-of-meaning
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1668"
     door:
-      fr: "Le sens peut-il avoir une direction ?"
-      en: "Can meaning have a direction?"
+      fr: "Une direction dans les activations révèle-t-elle une idée ?"
+      en: "Does a direction in activation space reveal an idea?"
     question:
       fr: "Que peut-on réellement déduire de la géométrie des représentations vectorielles ?"
       en: "What can we actually infer from the geometry of vector representations?"
@@ -91,7 +91,7 @@ days:
       fr: "fr/linearite-embeddings"
       en: "en/embedding-linearity"
     page_status: reuse-audit
-    lesson_scope: "Relations linéaires dans les espaces de représentation, analogies célèbres et limites empiriques."
+    lesson_scope: "Distinguer représentation linéaire, décodabilité et usage fonctionnel ; utiliser XOR pour montrer la dépendance à la représentation, puis examiner superposition, limites des probes et preuves causales."
     experiment: "Comparer des directions et des similarités en explicitant les limites de l’interprétation."
   - day: 5
     id: contextual-meaning
