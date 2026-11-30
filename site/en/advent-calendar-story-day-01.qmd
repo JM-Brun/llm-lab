@@ -80,7 +80,7 @@ The notion of type also depends on the convention. Here, “talk” and “talki
 
 ### Count and rank
 
-We assign **rank 1** to the most frequent form, rank 2 to the next, and so on. If several forms have the same frequency, they occupy the corresponding positions together; the next frequency group receives the ranks that follow those positions.
+We rank forms in decreasing order of frequency. The most frequent form receives **rank 1**. When several forms have the same frequency, they occupy the corresponding positions together; less frequent forms receive the ranks that follow those positions.
 
 | Form(s) | Occurrences per form | Rank(s) |
 |---|---:|---:|
