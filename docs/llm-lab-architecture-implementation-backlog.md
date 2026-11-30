@@ -452,16 +452,22 @@ The audit inspected the current main README and AGENTS guidance, information arc
 - [ ] Render the Quarto site if the repository CI policy requires it for documentation changes; inspect any generated-link impact.
 - [ ] Verify the PR-head CI, secret scan and mergeability before marking this slice complete.
 
-**P1 — Reduce context overhead in specialist instructions**
-- [ ] Review the remaining 17 skills for unconditional broad-read instructions; change only demonstrated over-reading, preserving mandatory contract reads and specialist quality gates.
-- [ ] Review the 9 workflow documents for duplicated procedural instructions versus links to owning schemas/skills; do not rewrite normative procedures merely to shorten them.
-- [ ] Add representative context-loading tests for one simple source ingestion, one computational-source ingestion and one page-group audit. Record which files were actually needed and whether the required checks were preserved.
-- [ ] Reconcile the task profiles with the current audit-skill-routing matrix and source-to-learning workflow after any routing changes.
+**P1 — Validate task-scoped context profiles**
+- [x] Review all 19 specialist skills for unconditional broad-read instructions; retain comprehensive evidence requirements where the full-scope audit requires them. This is a bounded documentation review, not a proof that every possible task profile is optimal.
+- [x] Review all 9 workflow Markdown documents (including templates) for duplicated procedure and routing ambiguity. No normative workflow was shortened merely to reduce context size.
+- [x] Reconcile the profiles with the current audit-skill-routing approach and source-to-learning workflow at the documentation level.
+- [ ] Execute one ordinary source-ingestion task and record the actual files consulted, required outputs and Phase A checks.
+- [ ] Execute one computational-source ingestion; verify that the computational graph schema/canonical spine is loaded only when the source's dataflow semantics require it.
+- [ ] Execute one bounded page-group audit; verify that the page-group skill, route/page metadata and target pages suffice without loading source-ingestion materials.
+- [ ] Execute representative concept-relation, ProjectIndex coverage-query and calendar-story tasks against the remaining profiles in `docs/agent-context-loading.md`.
+- [ ] For each run, record the context loaded, references deliberately omitted, missing-but-needed references, task correctness, preserved validation gates and any unnecessary reads. Do not equate fewer files or tokens with better performance if correctness or evidence coverage declines.
+- [ ] Update profiles only from observed failures or unnecessary reads; repeat affected tasks after each material change.
 
 **P1 — Improve discoverability without creating a second registry**
-- [ ] Check whether the existing ProjectIndex/read-only scripts can produce a deterministic inventory of skills, workflows, validators, canonical registries and their documentation entry points; do not create a parallel hand-maintained catalogue.
-- [ ] If useful, add a generated capability inventory only after defining its source fields, ownership and tests.
-- [ ] Clarify the current CLI/script distinction in the relevant tooling documentation and keep the overview synchronized with verified packaging state.
+- [ ] Inspect the existing ProjectIndex/read-only scripts and their canonical input models to determine whether they can expose a deterministic inventory of skills, workflows, validators, canonical registries and documentation entry points.
+- [ ] Define the required inventory fields, canonical owners, coverage boundaries and freshness behavior before implementing anything.
+- [ ] If the existing index can support it without distorting its purpose, add a generated capability projection with tests. Otherwise document the limitation and retain direct links from the documentation index; do not create a parallel hand-maintained catalogue or a new registry.
+- [x] Clarify the current CLI/script distinction in the tooling documentation and project overview: the inspected default branch has individual Python scripts but no unified installed CLI entry point. Recheck packaging state if a CLI implementation is merged later.
 
 **P2 — Ongoing maintenance**
 - [ ] Add documentation-reference checks to the existing shared CI entry point only if a concrete failure mode and stable scope are established.
@@ -478,3 +484,66 @@ This work is complete when:
 - Conditional context adds the relevant specialist contracts without weakening source, scientific, structural, bilingual or rendered-site quality gates.
 - The documentation makes a clear distinction between implemented, partial, proposed, deferred and unassessed capabilities.
 - The index and overview point to canonical sources and do not duplicate their data or detailed contracts.
+
+
+## 2026-11-30 — Specialist context-loading audit follow-up
+
+### Scope reviewed
+
+Re-reviewed the 19 specialist skills and 9 workflow Markdown files (including workflow templates) on the post-#1853 `main` snapshot. The review focused on unconditional reads, duplicated procedure, routing ambiguity and whether context profiles preserve specialist quality gates.
+
+### Findings and decisions
+
+- **No blanket shortening:** comprehensive skills such as whole-path learner feedback, learning-path excellence, project-level learning-resource audits, source extraction/integration, and page-group audits need broad evidence when their full-scope trigger is used. Their depth is not itself a context-loading defect.
+- **Conditional references retained:** architecture, source, visual-asset, rendered-site and scientific checks should be added only when their distinct evidence question is in scope. Existing skills already express many of these boundaries.
+- **Normative workflows retained:** the source-to-learning and knowledge-change workflows define ordered procedures and gates. Their procedural detail should not be copied into coordinating skills or removed merely to reduce word count.
+- **Targeted improvement:** `.agents/skills/build-path-audit/SKILL.md` now separates its mandatory baseline from conditional references. A milestone/code audit no longer implies loading all design, experiment, source-lineage, status and roadmap documentation; whole-route, provenance, experiment and harmonization audits retain the appropriate additional contracts.
+- **No new registry, inventory, workflow, graph or automation was introduced.**
+
+### Context-profile calibration
+
+The repository instructions were checked against actual skill scopes:
+
+| Scenario | Minimum specialist context | Conditional expansion |
+|---|---|---|
+| One Build milestone | Build audit skill, relevant curriculum contract, target page and immediate hand-off | Exact code/tests; resource registry; experiment or source provenance contracts only when implicated |
+| Whole Build route | Build audit skill, curriculum and both reader-facing route pages | All milestone code/tests and cross-route evidence |
+| Page-group audit | Audit router, page-group skill, target pages, route/page metadata | Page-content, editorial, scientific, architecture or rendered-site specialists for distinct findings |
+| Ordinary source ingestion | Source-extraction skill, Phase A workflow/protocol, source schema/taxonomy/catalogue and target extraction record | Computational graph, visual rights, concept/domain or comparison materials only when warranted |
+| Computational-source ingestion | Ordinary ingestion baseline | Computational schema and canonical spine, because dataflow semantics are in scope |
+
+This is a documentation-based calibration, not a measured token benchmark or an end-to-end task-success experiment. The next validation step is to run these profiles on representative live tasks and record actual context loaded, omitted-but-needed references, task correctness and preserved quality gates.
+
+### Follow-up
+
+The initial three proposed experiments are retained and expanded in the dated follow-up section below. That section is the current checklist and adds secondary context profiles, evidence requirements, execution order and completion criteria.
+
+
+## 2026-11-30 — Follow-up after specialist context review
+
+### Current status
+
+- PR [#1854](https://github.com/JM-Brun/llm-lab/pull/1854) contains the targeted Build Path Audit context split. Its CI, secret-scanning and Quarto checks all completed successfully on head `55003684dbfdb8ae61a17d557391b55d3616da4d`. The PR was still open at the time of this update; passing checks do not mean it has been merged.
+- The 19-skill / 9-workflow documentary review is complete for the inspected repository snapshot. It identified no justification for a broad rewrite. One concrete over-broad baseline in `.agents/skills/build-path-audit/SKILL.md` was changed in PR #1854.
+- The context profiles in `docs/agent-context-loading.md` have been reconciled at the documentation level, but they have **not** yet been validated through controlled end-to-end task runs.
+- The ProjectIndex/capability-inventory question remains exploratory. No new inventory or registry has been created.
+- The current CLI statement is a snapshot of the inspected default branch, not a permanent architectural constraint: individual Python scripts exist, while a unified installed entry point was not found.
+
+### Remaining work — execution order
+
+1. **Close the documentation change safely:** review and merge PR #1854 after confirming the intended diff and checks remain green. If it is not merged, keep the Build context refinement explicitly pending.
+2. **Run the three primary context-profile experiments:** ordinary source ingestion, computational-source ingestion, and bounded page-group audit. Use representative real project tasks, not synthetic checklist-only walkthroughs.
+3. **Run the secondary profile checks:** concept-relation revision, ProjectIndex coverage query, and calendar-story addition. These exercise different canonical owners and test that the context guide does not route every task through the same generic architecture bundle.
+4. **Capture evidence consistently:** for every experiment, record task statement, starting commit, selected skill/workflow, exact files read, conditional references loaded or omitted, outputs changed, validators/tests run, correctness review, missing evidence and unnecessary context. Keep the record concise and link it from this backlog.
+5. **Revise only demonstrated defects:** if a profile omits a required owner or quality gate, correct the routing/profile; if it loads irrelevant material, narrow the condition. Re-run the affected case. Do not optimize on file count or token count alone.
+6. **Assess ProjectIndex feasibility:** inspect its actual source coverage and canonical inputs before deciding whether a capability projection belongs there. The output must be deterministic, generated from existing owners, explicit about partial coverage, tested, and non-authoritative. If those conditions cannot be met, keep the simple documentation index.
+7. **Add low-cost maintenance only after evidence:** consider one shared documentation check for broken local references or unindexed skills/workflows only if the existing CI structure supports it and a concrete failure mode has been observed. No per-page/per-concept workflow.
+
+### Evidence expected before declaring this work complete
+
+- PR #1854 is merged and its final checks are green.
+- All six context-profile scenarios in `docs/agent-context-loading.md` have either a recorded successful test or an explicit reason for deferral.
+- The three primary scenarios demonstrate correct task routing and preserve their specialist quality gates.
+- Any discovered context-profile defects have been corrected and retested; no speculative broad rewrite remains.
+- A documented decision records whether ProjectIndex can safely support a generated capability projection or whether the existing task-oriented documentation index is sufficient.
+- The final hand-off distinguishes verified behavior from assumptions, untested profiles and partial tool coverage.
