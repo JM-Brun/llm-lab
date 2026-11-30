@@ -89,15 +89,3 @@ Une capacité peut être nouvelle du point de vue de l'usage tout en résultant 
 
 Les questions et exercices de cette leçon sont regroupés sur sa [page d’exercices dédiée](exercises/emergence.qmd).
 
-<details class="learning-resources">
-<summary>
-  <span class="learning-resources__title">Ressources complémentaires</span>
-  <span class="learning-resources__description">Expérimenter, approfondir et s'exercer sur les notions de cette leçon.</span>
-</summary>
-<div class="learning-resources__content" markdown="1">
-
-
-
-
-</div>
-</details>
