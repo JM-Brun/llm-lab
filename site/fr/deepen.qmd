@@ -168,6 +168,7 @@ Le parcours principal présente la génération autorégressive et ses opératio
 - [Lois d'échelle : paramètres, données et calcul](scaling-laws.qmd) — relations empiriques entre ressources d'entraînement et perte, et limites d'extrapolation.
 - [Émergence](emergence.qmd) — amélioration graduelle, effets de seuil liés aux métriques et véritables discontinuités.
 - [JEPA et l'hypothèse de représentation platonique](jepa-platonic-representation.qmd) — graphes de paires positives, bonnes et mauvaises vues, théorème de convergence conditionnel et lecture qualifiée des preuves d'alignement intermodal.
+- [Réécriture des poids par un LLM](https://arxiv.org/abs/2611.21885) — étude de cas sur l'édition directe des poids sans gradients, les tests appariés et la réparation d'une copie corrompue ; résultats prometteurs sur Qwen3.5-27B, mais aucune boucle récursive n'est démontrée. [Commentaire de Mayank Kejriwal](https://aiscientist.substack.com/p/language-models-can-rewrite-their) (28 novembre 2026).
 
 Distinguer systématiquement observations, hypothèses explicatives et conclusions dépendantes du protocole.
 

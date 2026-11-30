@@ -1,0 +1,501 @@
+schema_version: 1
+source_id: kejriwal-language-models-self-rewriting-2026
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The full indexed article body, from the opening question through the conclusion and one visible discussion comment."
+      - "Fan et al., arXiv:2611.21885v2: abstract, introduction, self-rewriting protocol, reported experiments, selected tables and appendix extracts available in the text-extracted PDF."
+    inferred_elements:
+      - "The article does not declare a formal curriculum; the teaching route below reconstructs its narrative progression."
+      - "Learning outcomes and assumed prerequisites are inferred from the concepts and experimental explanations used."
+      - "The source-local graph is an editorial reconstruction of the paper's experimental loop, not an author-provided ontology or LLM Lab computational graph."
+  source_graph:
+    nodes:
+      - id: src-base-model-weights
+        kind: model-state
+        description: "The deployed model's original parameter tensors, used as the baseline for each independent editing session."
+        locator: "Article opening; paper section 2, Problem Definition"
+        inferred: false
+      - id: src-practice-evidence
+        kind: evaluation-evidence
+        description: "Graded practice answers and problems used to diagnose failures and test candidate edits."
+        locator: "Article explanation of the sealed workshop; paper Figure 3 and section 2"
+        inferred: false
+      - id: src-self-diagnosis
+        kind: diagnostic-process
+        description: "The model inspects failures and, in some sessions, its own hidden states to form a hypothesis about the source of the failure."
+        locator: "Article layer-8 intervention narrative; paper sections 3.3 and 3.4"
+        inferred: false
+      - id: src-weight-edit
+        kind: parameter-intervention
+        description: "A short Python-written operation changes named weight tensors directly, without gradients or an optimizer."
+        locator: "Paper Figure 3 and section 2"
+        inferred: false
+      - id: src-paired-test
+        kind: comparative-test
+        description: "The base and edited model answer the same practice problems with the same seeds so that changes can be compared."
+        locator: "Article sealed-workshop explanation; paper section 2"
+        inferred: false
+      - id: src-submit-or-withdraw
+        kind: decision
+        description: "The model keeps an edit only when the tests support it; otherwise it withdraws the candidate and leaves the deployed weights unchanged."
+        locator: "Article eight-session protocol; paper Table 13"
+        inferred: false
+      - id: src-held-out-evaluation
+        kind: external-evaluation
+        description: "A fixed set of unseen problems measures whether a submitted edit generalizes beyond the practice tests."
+        locator: "Article headline result; paper Figure 1 and Table 13"
+        inferred: false
+      - id: src-damaged-copy
+        kind: model-state
+        description: "A copy with a deliberately corrupted weight matrix provides a known fault for a separate repair experiment."
+        locator: "Article second experiment; paper section 3.2"
+        inferred: false
+      - id: src-weight-repair
+        kind: repair-operation
+        description: "The model identifies an extreme matrix outlier and writes a clipping rule without access to the original clean values."
+        locator: "Article damage-repair narrative; paper sections 3.2 and Appendix E.3"
+        inferred: false
+      - id: src-recursive-self-improvement
+        kind: extrapolated-capability
+        description: "A possible future loop in which an improved model is repeatedly given another opportunity to edit itself."
+        locator: "Article conclusion; paper abstract and conclusion"
+        inferred: false
+    edges:
+      - from: src-base-model-weights
+        type: provides-state-for
+        to: src-self-diagnosis
+        inferred: false
+      - from: src-practice-evidence
+        type: informs
+        to: src-self-diagnosis
+        inferred: false
+      - from: src-self-diagnosis
+        type: motivates
+        to: src-weight-edit
+        inferred: false
+      - from: src-weight-edit
+        type: is-assessed-by
+        to: src-paired-test
+        inferred: false
+      - from: src-paired-test
+        type: informs
+        to: src-submit-or-withdraw
+        inferred: false
+      - from: src-submit-or-withdraw
+        type: selects-for
+        to: src-held-out-evaluation
+        inferred: false
+      - from: src-damaged-copy
+        type: is-diagnosed-and-modified-by
+        to: src-weight-repair
+        inferred: false
+      - from: src-held-out-evaluation
+        type: does-not-establish
+        to: src-recursive-self-improvement
+        inferred: true
+    interpretation: "Source-local reconstruction of the experimental procedure and the boundary between demonstrated self-editing and the authors' recursive-self-improvement extrapolation. These edges are not canonical LLM Lab concept relations or executable dataflow specifications."
+  learning_outcomes:
+    - status: inferred
+      outcome: "Distinguish direct weight editing without gradients from gradient-based training and from inference-time prompt or compute changes."
+      basis: "The article and paper contrast the persistence of weight edits with prompting, test-time scaling and optimizer-based training."
+    - status: inferred
+      outcome: "Explain why candidate weight edits require controlled paired tests and an independent held-out evaluation."
+      basis: "The narrative emphasizes failed interventions, withdrawals and reserved/held-out checks."
+    - status: inferred
+      outcome: "Separate a model's ability to diagnose or repair a specific failure from claims that it has acquired new knowledge or entered a recursive improvement loop."
+      basis: "The repair experiment and explicit limitations in the article and paper."
+  assumed_prerequisites:
+    - status: inferred
+      topic: "Difference between model parameters, activations/hidden states, gradients and optimizer updates."
+      basis: "The article assumes readers can distinguish changing weights from changing context or running a training step."
+    - status: inferred
+      topic: "Basic understanding of controlled experiments, paired comparisons, held-out evaluation and statistical significance."
+      basis: "The article relies on paired tests, fixed evaluation sets and significance thresholds without teaching those methods from first principles."
+  teaching_route:
+    - order: 1
+      section: "Opening: what would it mean for a model to improve itself?"
+      function: motivation-and-distinction
+      moves: ["Contrast a changed prompt with a persistent change to the model's weights."]
+    - order: 2
+      section: "The 27B self-rewriting result"
+      function: empirical-hook
+      moves: ["Introduce the accuracy result and the concrete failure mode of answers that loop until the token limit."]
+    - order: 3
+      section: "The sealed editing setup"
+      function: protocol-explanation
+      moves: ["Explain access to weights, practice answers and forward-only tests, while gradients and optimizers are blocked."]
+    - order: 4
+      section: "The layer-8 intervention and later editing sessions"
+      function: mechanism-and-experiment
+      moves: ["Show diagnosis from hidden states, failed edits, paired tests, withdrawals and the separate larger time-step-bias edit."]
+    - order: 5
+      section: "Model-size comparison"
+      function: comparative-evidence
+      moves: ["Compare the four tested model sizes and emphasize that competent testing and acting on negative results matter."]
+    - order: 6
+      section: "Repairing a deliberately damaged copy"
+      function: second-experiment
+      moves: ["Move from improving an undamaged model to locating and repairing a planted parameter fault."]
+    - order: 7
+      section: "Transfer to image benchmarks"
+      function: generalization-test
+      moves: ["Examine whether a text-derived repair improves performance on unseen image tasks."]
+    - order: 8
+      section: "Conclusion and limits"
+      function: qualification
+      moves: ["Separate demonstrated one-session edits and repair from the untested recursive self-improvement loop."]
+  pedagogical_strengths:
+    - "Uses concrete failures and rejected edits rather than presenting self-editing as a magical one-step operation."
+    - "Makes experimental discipline central: smaller models can change numbers but fail to construct or obey useful tests."
+    - "Separates a targeted edit on an undamaged model from repair of a deliberately corrupted copy."
+    - "The discussion comment raises a useful independent question about who defines the objective of 'better'."
+  pedagogical_limits:
+    - "The article is a research commentary, not a tutorial: it does not derive the tensor edits or teach the experimental statistics in depth."
+    - "The article's figures are described in the retrieved text, but their original image assets were not visually inspected."
+    - "The explanation compresses architecture-specific details of Qwen3.5's linear-attention layers and their time-step bias."
+    - "It does not demonstrate cumulative edits across successive generations of the model."
+    - "It does not show that self-rewriting creates new knowledge or new task skills; the strongest examples repair or improve the usability of existing capability."
+  comparison:
+    dossier: "docs/source-reviews/kejriwal-language-models-self-rewriting-2026.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: ["data/guided-route.yml"]
+    decision: "Phase A extraction plus bounded Phase B reference integration. The source is linked from the bilingual Deepen map as an advanced research case. No canonical concept, computational-graph edge, Understand prerequisite or Build milestone is added."
+    structures_kept_separate:
+      - "Source-local experimental graph and article teaching sequence"
+      - "Canonical LLM Lab concept graph"
+      - "Canonical LLM Lab computational graph"
+      - "Understand guided route and Build path"
+      - "Deepen discovery/navigation map"
+
+items:
+  - id: kejriwal-language-models-self-rewriting-2026:self-rewriting-setting
+    kind: definition
+    summary: "Defines a setting in which a model receives access to its own weight tensors, graded practice answers and the ability to run itself, then writes direct weight edits through its own reasoning without gradient computation or an optimizer."
+    locator: {type: section, value: "Article opening and sealed-workshop explanation; paper section 2", label: "Self-rewriting setting"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "The setting is explicitly defined by the authors and is instantiated with an open Qwen3.5 27B model."
+      assumptions: ["The model has access to its own named weight tensors and a controlled Python environment."]
+      limitations: ["The result is tied to the tested model family, tools, task and evaluation setup."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The primary paper defines the setting and states that gradients and optimizers are blocked."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "Can a model change its persistent parameters without performing ordinary gradient-based training?"
+      explanatory_lens: "A deployed model is given a controlled workshop in which it can inspect, edit and test its own weight files."
+      teaching_form: [distinction, research-case]
+      novelty: {level: high, rationale: "Direct self-authored weight edits are not represented by the existing core distinction between optimizer updates and context changes."}
+      complementarity: {level: high, rationale: "Adds a research case that challenges the usual training/inference separation without replacing the core training explanation."}
+      pedagogical_value: {level: high, rationale: "Makes the difference between prompt changes, gradient updates and direct parameter interventions concrete."}
+      applicability: {level: high, rationale: "Fits an optional research case in Deepen and links naturally to gradients and post-training."}
+      redundancy: {level: low, rationale: "Existing lessons describe optimizer-based parameter updates, not model-authored edits without gradients."}
+      evidence_quality: {level: moderate, rationale: "The primary paper is available and detailed, but the experiment has not been independently reproduced here."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:self-rewriting, topic:weight-editing]
+      concept_ids: [gradient, parameter-update]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen, fr/gradients, en/gradients, fr/post-training, en/post-training]
+      concepts: [gradient, parameter-update]
+      route_ids: []
+    disposition: case-study
+    disposition_rationale: "Retain as an advanced research case; do not rewrite the core definition of gradient-based training or imply that this replaces training."
+
+  - id: kejriwal-language-models-self-rewriting-2026:paired-evaluation
+    kind: method
+    summary: "Candidate edits are tested by comparing the base and edited model on the same practice problems and random seeds; an additional reserved-practice check can gate submission, followed by a fixed held-out evaluation."
+    locator: {type: section, value: "Article sealed-workshop and eight-session explanations; paper Figure 3 and Table 13", label: "Paired tests and submission gate"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "The paper describes paired forward-pass comparisons and a second protocol with a reserved-practice check."
+      assumptions: ["The comparison uses matched problems, generation settings and random seeds."]
+      limitations: ["The available tests are scarce and task-specific; the extra gate is researcher-designed."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The paper distinguishes the model's own tests, the framework's reserved check and held-out evaluation."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "How can a model tell whether its own weight edit helped rather than merely changed its behavior?"
+      explanatory_lens: "Treat each edit as a hypothesis that must survive a matched experiment and an independent check."
+      teaching_form: [experimental-design, contrast]
+      novelty: {level: moderate, rationale: "Paired evaluation exists generally, but its role as a gate for self-authored parameter changes is a useful application."}
+      complementarity: {level: high, rationale: "The narrative makes test design and withdrawal central rather than focusing only on the final edit."}
+      pedagogical_value: {level: high, rationale: "Demonstrates why an edit is not evidence of improvement and why negative tests must be acted upon."}
+      applicability: {level: high, rationale: "Useful as an advanced case in held-out evaluation and experimental methodology."}
+      redundancy: {level: low, rationale: "No existing page uses this self-editing scenario to illustrate paired testing."}
+      evidence_quality: {level: high, rationale: "Protocol and evaluation counts are described in the primary paper, although not independently reproduced."}
+    classification:
+      primary_theme: scale-research
+      tags: [method:paired-evaluation]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [held-out-evaluation]
+      route_ids: []
+    disposition: integrate-by-reference
+    disposition_rationale: "The bilingual Deepen entry points to the primary paper and commentary; a new generic evaluation lesson is not warranted."
+
+  - id: kejriwal-language-models-self-rewriting-2026:activation-direction-edit
+    kind: mechanism
+    summary: "In one editing session, the model compares hidden states from completed and token-truncated answers, constructs a direction separating the two groups, and weakens its projection in two output matrices of layer 8. This edit improves held-out accuracy from 57.2% to 58.3% in the first protocol."
+    locator: {type: section, value: "Article layer-8 intervention narrative; paper sections 3.3 and Table 1", label: "Layer-8 direction edit"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "One specific intervention and protocol in Qwen3.5 27B."
+      assumptions: ["The direction is estimated from selected finished and unfinished practice answers."]
+      limitations: ["The edit is architecture- and task-specific; it is not a universal method for improving arbitrary models."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The paper specifies the layer, matrices, direction-based edit and held-out result."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "How can internal activations diagnose a behavioral failure and motivate a parameter intervention?"
+      explanatory_lens: "Compare internal states associated with successful and failed outcomes, then test a small intervention."
+      teaching_form: [worked-research-example, mechanism]
+      novelty: {level: high, rationale: "Adds a concrete activation-informed weight intervention with failed hypotheses and a measured result."}
+      complementarity: {level: high, rationale: "Connects hidden-state analysis to a persistent weight edit, a bridge not covered by the current core lessons."}
+      pedagogical_value: {level: moderate, rationale: "Useful for readers familiar with hidden states and matrix operations; too advanced for the core route."}
+      applicability: {level: moderate, rationale: "Potential material for a future model-editing/interpretability deep dive if more sources are collected."}
+      redundancy: {level: low, rationale: "The existing gradients lesson does not cover activation-derived directions or direct matrix surgery."}
+      evidence_quality: {level: moderate, rationale: "A detailed single experimental session is reported; no independent replication is available here."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [method:activation-analysis, topic:weight-editing]
+      concept_ids: [parameter-update]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [parameter-update]
+      route_ids: []
+    disposition: case-study
+    disposition_rationale: "Preserve as a specific case, not as a general interpretability technique or a canonical computational edge."
+
+  - id: kejriwal-language-models-self-rewriting-2026:eight-session-result
+    kind: result
+    summary: "In the second protocol, three of eight sessions submit an edit and five withdraw. The session-8 edit raises accuracy on 490 held-out problems with eight answers each from 57.2% to 63.8% (+6.6 percentage points, p < 10^-5); it raises the time-step bias by 0.5 in all 48 linear-attention layers."
+    locator: {type: section, value: "Article headline result; paper Figure 1 and Table 13", label: "Eight-session held-out result"}
+    evidence:
+      kind: measured-result
+      confidence: well-supported
+      scope: "Qwen3.5 27B, second protocol, 490 held-out math problems, eight answers per problem, fixed evaluation."
+      assumptions: ["Accuracy is compared with the same base-model answers under the paper's paired evaluation."]
+      limitations: ["This is the best reported edit, not an average gain across all eight sessions; the edit is architecture-specific and five sessions withdraw."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The paper's Table 13 reports 63.8% versus 57.2%, +6.6 points and p < 10^-5; the same table records three submissions and five withdrawals."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "What does a successful self-edit look like under a fixed evaluation?"
+      explanatory_lens: "A persistent parameter change is evaluated on unseen problems after repeated attempts, including failed attempts."
+      teaching_form: [quantitative-case-study, results-table]
+      novelty: {level: high, rationale: "The exact experimental result is new to the current project content."}
+      complementarity: {level: moderate, rationale: "Provides a memorable case for empirical evaluation of parameter interventions."}
+      pedagogical_value: {level: moderate, rationale: "Useful as an advanced research example when its denominator, protocol and selection are stated."}
+      applicability: {level: high, rationale: "Can be cited from the Deepen research map and later used in a case-study page if the topic grows."}
+      redundancy: {level: low, rationale: "No existing project page reports this experiment."}
+      evidence_quality: {level: high, rationale: "Primary-paper table and fixed held-out evaluation are available; independent reproduction is absent."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:self-rewriting, method:paired-evaluation]
+      concept_ids: [held-out-evaluation, emergent-ability]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [held-out-evaluation, emergent-ability]
+      route_ids: []
+    disposition: case-study
+    disposition_rationale: "Keep the model-, task- and protocol-specific numbers in an advanced research case; do not generalize them to LLMs as a class."
+
+  - id: kejriwal-language-models-self-rewriting-2026:model-scale-comparison
+    kind: result
+    summary: "Across Qwen3.5 models of 2B, 4B, 9B and 27B parameters under the tested setup, only the 27B model completes the full sequence of inspecting, testing and accepting useful edits; the smaller models either do not edit or submit harmful edits."
+    locator: {type: section, value: "Article model-size comparison; paper Figures 2, 4 and 6", label: "Four model sizes"}
+    evidence:
+      kind: measured-result
+      confidence: context-dependent
+      scope: "One model family and a limited set of sessions under a shared task/tool setup."
+      assumptions: ["The reported model sizes are comparable within the tested Qwen3.5 family."]
+      limitations: ["The study does not establish a universal parameter threshold or scaling law for self-editing; sessions and test budget are limited."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The paper explicitly limits the comparison to one family and a small set of sessions."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "Does access to editing tools automatically imply the ability to improve a model?"
+      explanatory_lens: "Compare the models' ability to design tests, interpret negative results and withdraw unsafe edits."
+      teaching_form: [comparison, failure-analysis]
+      novelty: {level: high, rationale: "The scale comparison and distinct failure modes are not present in the current project."}
+      complementarity: {level: high, rationale: "It shifts the focus from tensor manipulation to experimental competence and judgment."}
+      pedagogical_value: {level: high, rationale: "Shows why tool access is insufficient and why an evaluation can be invalid or uninformative."}
+      applicability: {level: moderate, rationale: "Suitable for a research case, but insufficient to create a general concept of an emergent size threshold."}
+      redundancy: {level: low, rationale: "No comparable case is currently documented in Deepen."}
+      evidence_quality: {level: moderate, rationale: "Detailed results but only one family and a small number of editing sessions."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:self-rewriting]
+      concept_ids: [operational-competence, emergent-ability]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [operational-competence, emergent-ability]
+      route_ids: []
+    disposition: defer
+    disposition_rationale: "Retain as a qualified research observation; defer any general claim about scale-dependent emergence until broader families and replications are available."
+
+  - id: kejriwal-language-models-self-rewriting-2026:damaged-copy-repair
+    kind: experiment
+    summary: "A healthy 27B model diagnoses a copy whose eight rows in one layer-30 MLP output matrix were overwritten with extreme noise. It identifies a 1397× largest-to-median outlier and proposes clipping values beyond 15× the matrix median magnitude; the broad submitted repair raises held-out text accuracy from 0% to 33%, while clipping only the identified matrix yields 55%."
+    locator: {type: section, value: "Article damaged-copy experiment; paper section 3.2, Figures 12 and 14, Table 1, Appendix E.3", label: "Repair of a deliberately corrupted copy"}
+    evidence:
+      kind: measured-result
+      confidence: well-supported
+      scope: "Artificially corrupted Qwen3.5 27B copy; 200 held-out text math problems; base model accuracy 58.5%."
+      assumptions: ["The injected corruption is extreme and deliberately designed to create a detectable outlier."]
+      limitations: ["This is not evidence that a naturally degraded model can generally repair arbitrary faults; the submitted edit modifies more matrices than the single identified fault."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The primary paper reports the injected corruption, 1397× outlier, clipping threshold, 33% broad repair and 55% single-matrix ablation."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "Can a model diagnose and repair a fault without seeing the original correct parameters?"
+      explanatory_lens: "Give a healthy model a damaged copy, hide the location of the fault, and see whether it can infer and repair the anomaly."
+      teaching_form: [controlled-experiment, repair-case-study]
+      novelty: {level: high, rationale: "The planted-fault repair and its ablation are new empirical material."}
+      complementarity: {level: high, rationale: "The repair experiment tests diagnostic ability separately from ordinary task improvement."}
+      pedagogical_value: {level: moderate, rationale: "Makes parameter-level fault diagnosis concrete but depends on matrix statistics and experimental controls."}
+      applicability: {level: high, rationale: "Potentially useful in an advanced case study or experiment proposal."}
+      redundancy: {level: low, rationale: "No existing LLM Lab page treats model weight repair."}
+      evidence_quality: {level: moderate, rationale: "The fault is controlled and results are quantified, but it is artificial and not independently reproduced."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:model-repair, topic:weight-editing]
+      concept_ids: [parameter-update]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [parameter-update]
+      route_ids: []
+    disposition: case-study
+    disposition_rationale: "Keep as a separate experimental case, not a general repair algorithm."
+
+  - id: kejriwal-language-models-self-rewriting-2026:cross-modal-transfer
+    kind: result
+    summary: "The text-derived repair raises pooled accuracy across six unseen image benchmarks from 7.3% in the damaged copy to 70.2%, compared with 84.3% for the undamaged model; on ScreenSpot-v2 the scores are 0%, 89% and 93% respectively."
+    locator: {type: section, value: "Article image-transfer result; primary paper Figures 4 and 5 and Table 12", label: "Transfer of repair to image benchmarks"}
+    evidence:
+      kind: measured-result
+      confidence: context-dependent
+      scope: "Six image benchmarks, 100 problems each, pooled; ScreenSpot-v2 reported separately."
+      assumptions: ["The same repaired checkpoint is evaluated on image benchmarks without image-task-specific repair."]
+      limitations: ["Pooled performance masks benchmark-level variation; the result does not imply full restoration or performance above the undamaged model."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The primary paper reports pooled results and ScreenSpot-v2 values; the repaired model remains below the healthy baseline."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "Does a repair target a benchmark-specific behavior or a shared model component?"
+      explanatory_lens: "Test a repair on a different modality and task family from the data used to discover it."
+      teaching_form: [transfer-test, cross-modal-comparison]
+      novelty: {level: high, rationale: "The text-to-image transfer result is not present in existing project material."}
+      complementarity: {level: high, rationale: "It tests whether a parameter repair has effects beyond the diagnostic task."}
+      pedagogical_value: {level: moderate, rationale: "Useful to explain transfer, but requires careful reading of pooled metrics and the baseline."}
+      applicability: {level: moderate, rationale: "Retain as a result in the case-study link; do not add a generic multimodal claim."}
+      redundancy: {level: low, rationale: "No comparable repair-transfer case is documented."}
+      evidence_quality: {level: moderate, rationale: "Benchmarks are unseen by the repair session, but the pooled result is study-specific and not independently reproduced."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:model-repair, modality:image]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [held-out-evaluation]
+    disposition: case-study
+    disposition_rationale: "Keep the transfer result qualified as one study's held-out cross-modal evaluation."
+
+  - id: kejriwal-language-models-self-rewriting-2026:recursive-self-improvement-limit
+    kind: limitation
+    summary: "The paper presents self-rewriting as a step toward recursive self-improvement, but each editing session starts from the original weights; the reported sessions do not feed an improved checkpoint back into a further self-editing round."
+    locator: {type: section, value: "Article discussion of recursive self-improvement; paper Introduction, Figure 1 caption and Conclusion", label: "No demonstrated recursive loop"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "The limitation concerns the experimental protocol reported in this paper."
+      assumptions: []
+      limitations: ["It does not rule out future iterative self-improvement; it states that this experiment does not demonstrate it."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The paper states that sessions start from base weights and recommends human confirmation and safety evaluation."
+      corroborating_sources: ["https://arxiv.org/abs/2611.21885"]
+    pedagogical_assessment:
+      learner_question: "Does successful self-editing demonstrate recursive self-improvement?"
+      explanatory_lens: "Separate a persistent edit from an iterative process that feeds the improved model into another improvement cycle."
+      teaching_form: [qualification, misconception-prevention]
+      novelty: {level: moderate, rationale: "The explicit distinction is not currently expressed through this research example."}
+      complementarity: {level: high, rationale: "Prevents a headline from being read as proof of an open-ended recursive process."}
+      pedagogical_value: {level: high, rationale: "Essential to avoid overstating the result and conflating self-editing with recursive self-improvement."}
+      applicability: {level: high, rationale: "Should accompany any future project use of the paper."}
+      redundancy: {level: low, rationale: "No existing case study makes this exact protocol limitation concrete."}
+      evidence_quality: {level: high, rationale: "The protocol and author caveat are explicit in the primary paper."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:recursive-self-improvement, topic:self-rewriting]
+      concept_ids: [emergent-ability, held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [emergent-ability, held-out-evaluation]
+      route_ids: []
+    disposition: clarify
+    disposition_rationale: "The Deepen entry explicitly states that no recursive loop is demonstrated."
+
+  - id: kejriwal-language-models-self-rewriting-2026:evaluation-objective-comment
+    kind: question
+    summary: "A visible reader comment asks who defines 'better' in self-editing: the model's ability to improve is bounded by the evaluation criterion and reward signal supplied by experiment designers."
+    locator:
+      type: comment
+      value: "Visible discussion comment by Planck Mill, shown beneath the article"
+      label: "Who defines 'better'?"
+    provenance:
+      voice: reader-comment
+      speaker: "Planck Mill"
+      parent_source_id: kejriwal-language-models-self-rewriting-2026
+      locator: {type: comment, value: "Visible discussion comment beneath the article"}
+      captured_at: "2026-11-30"
+    evidence:
+      kind: reader-comment
+      confidence: unverified
+      scope: "One visible comment in the indexed article result."
+      assumptions: []
+      limitations: ["This is a reader's question, not a claim by the article or paper authors; the full thread was not inspected."]
+    technical_assessment:
+      status: not-reviewed
+      rationale: "Retained as a useful research question; not treated as independently established evidence."
+      corroborating_sources: []
+    pedagogical_assessment:
+      learner_question: "Who determines the objective that a self-editing model optimizes?"
+      explanatory_lens: "Evaluation is not neutral: the selected task, metric, threshold and test distribution operationalize 'better'."
+      teaching_form: [discussion-question, critical-evaluation]
+      novelty: {level: moderate, rationale: "The question is not developed in the article body, but is a useful critical prompt."}
+      complementarity: {level: high, rationale: "It shifts attention from the ability to edit weights to governance of the improvement criterion."}
+      pedagogical_value: {level: high, rationale: "Encourages learners to scrutinize objective selection and blind spots in evaluation."}
+      applicability: {level: moderate, rationale: "Could seed a future exercise or discussion in a broader model-editing dossier."}
+      redundancy: {level: low, rationale: "No source-specific discussion question currently covers evaluation-objective ownership."}
+      evidence_quality: {level: uncertain, rationale: "The comment is accurately preserved as a comment, but it is not empirical evidence."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:capability-evaluation]
+      concept_ids: [held-out-evaluation, training-objective]
+    candidate_destinations:
+      pages: [fr/deepen, en/deepen]
+      concepts: [held-out-evaluation, training-objective]
+      route_ids: []
+    disposition: defer
+    disposition_rationale: "Preserve as a question for a future exercise or multi-source dossier; do not attribute it to the article or use it as evidence."
+
+canonical_mapping:
+  proposed_concepts: []
+  proposed_relations: []
+  route_implications: []
+  decision_summary: "No new canonical concept is justified by one commentary and one paper case alone. Existing gradient, parameter-update, held-out-evaluation, operational-competence and emergent-ability concepts provide the current anchors; the distinct method remains source-specific pending a broader source collection."

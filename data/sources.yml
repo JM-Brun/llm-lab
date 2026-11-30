@@ -8316,3 +8316,50 @@ sources:
       pages: [fr/llm-overview, en/llm-overview, fr/decoding-strategies, en/decoding-strategies, fr/rag-memory-boundaries, en/rag-memory-boundaries, fr/llm-limits, en/llm-limits]
       concepts: [next-token-prediction, training-objective, decoding-policy, persistent-memory, context-injection, retrieval-augmented-generation, operational-competence, held-out-evaluation]
       audit_records: [docs/source-reviews/lin-2026-six-llm-misconceptions-source-review.md, docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md]
+
+  - id: kejriwal-language-models-self-rewriting-2026
+    title: "Language Models Can Rewrite Their Own Weights"
+    creators: ["Mayank Kejriwal"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://aiscientist.substack.com/p/language-models-can-rewrite-their"
+    publisher: "AI Scientist (Substack)"
+    publication_date: "2026-11-28"
+    updated_date: null
+    language: en
+    version: "Article as retrieved 2026-11-30; discusses arXiv:2611.21885v2"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [architectures-mechanisms, probabilistic-foundations-training]
+      tags: [topic:self-rewriting, topic:weight-editing, topic:model-repair, topic:recursive-self-improvement, method:activation-analysis, method:paired-evaluation]
+      concept_ids: [gradient, parameter-update, held-out-evaluation, emergent-ability, operational-competence]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, benchmark, pedagogy]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: partially-integrated
+    collections: []
+    scan_history:
+      - accessed_at: "2026-11-30"
+        status: partially-scanned
+        inspected_scope:
+          - "Article text reconstructed from the indexed full-body result for the exact Substack URL, including its opening, experimental narrative, limitations and visible discussion comment"
+          - "Primary work identified as Fan et al., arXiv:2611.21885v2 (18 November 2026); inspected its abstract, introduction, protocol description, reported results and selected appendix/table extracts through a text-extracted PDF mirror"
+          - "Compared candidate destinations with the current bilingual Deepen map, the core Gradients lessons and the Post-training lessons"
+        limitations:
+          - "Direct Substack page retrieval returned a cache miss; article text was available through the indexed full-body result rather than a direct page response."
+          - "The primary paper was inspected through a text-extracted PDF mirror; the official arXiv HTML/PDF page was not directly retrieved in this pass."
+          - "Figures and charts were represented in extracted text but their original image bytes were not visually inspected; no visual reuse or reconstruction is proposed."
+          - "The article's linked references and supplementary material were not exhaustively audited."
+          - "Only the visible reader comment about evaluation criteria was captured; the full discussion thread was not inspected."
+          - "No independent reproduction of the experiments was performed."
+          - "The article and paper do not establish a general recursive self-improvement loop; repeated sessions restart from the original weights."
+          - "The blog's text, figures, code and data reuse permissions remain unverified; use link-only attribution."
+    related:
+      pages: [fr/deepen, en/deepen, fr/gradients, en/gradients, fr/post-training, en/post-training]
+      concepts: [gradient, parameter-update, held-out-evaluation, emergent-ability, operational-competence]
+      audit_records: [docs/source-reviews/kejriwal-language-models-self-rewriting-2026.md]
