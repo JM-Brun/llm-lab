@@ -91,7 +91,7 @@ Prioritize in this order:
 4. Terminology and sentence-level clarity.
 5. Cosmetic preferences that do not affect comprehension.
 
-After changing article content, rerun the FR/EN Quarto preview, link checks and relevant browser/accessibility checks. Keep the pages planned and outside the public render list until acceptance.
+After changing article content, rerun the FR/EN Quarto preview, link checks and relevant browser/accessibility checks. The FR/EN reading pages are already publicly available; publication is not editorial acceptance. Keep their status explicitly in-progress until the novice review and decision record are complete.
 
 ## 6. Decision record
 
