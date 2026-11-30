@@ -1,5 +1,49 @@
 # Advent calendar — remaining work and session handoff
 
+## Session handoff — Day 07 merge and Day 08 blocker — 2026-11-30
+
+This entry supersedes the earlier status notes below where Day 07 PR #1882 was described as open. The merge and the current default-branch state were verified directly.
+
+### Day 07 — canonical destination corrected and merged
+
+[PR #1882](https://github.com/JM-Brun/llm-lab/pull/1882) was squash-merged as `4e0d92521a71410635eba8b246d18473cf666e1f`. The current `main` manifest was re-read after merge and now points to:
+
+- FR: `fr/queries-keys-values`
+- EN: `en/queries-keys-values`
+
+The advanced FR/EN pages remain optional deepening resources; no new Q/K/V lesson was created. All three PR checks on the head completed successfully: CI, Quarto site and secret scanning. The merge commit itself did not yet expose separate workflow runs at the time of this check.
+
+**Still open for Day 07:** the story-level outcome and experiment have not been validated. Verify the analogy's boundary against the exact matrix computation; do not imply that attention weights encode semantic relevance or causal explanations; check the controlled Q/K/V perturbation against the Practice companion; then review FR/EN, accessibility/mobile and novice transfer. Keep `page_status: reuse-audit` until these checks justify a different status. See [#1672](https://github.com/JM-Brun/llm-lab/issues/1672).
+
+### Day 08 — PR #1879 remains blocked
+
+[PR #1879](https://github.com/JM-Brun/llm-lab/pull/1879) is still open and not mergeable. On head `5e7b79b43b0416d1a17d4618bb8da6ccc654d964`, Quarto and secret scanning passed, but CI failed on the two generated-map freshness tests. The failure is not resolved by the Day 07 merge.
+
+Required action from a working checkout:
+
+1. Run `uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`.
+2. Inspect the generated FR and EN map fragments; commit only generator-produced outputs to the #1879 branch.
+3. Rerun the full CI and verify all checks on the updated PR head.
+4. Separately review the variance derivation, FR/EN rendered pages and the claim boundaries; green CI alone does not close the scientific/learner review.
+
+The current execution environment has not produced a repository checkout on which the canonical generator can be run. Do not hand-edit generated files or merge #1879 before the freshness tests pass.
+
+### Day 09 — decision still required before authoring
+
+The reuse audit remains valid: the existing probability, entropy and decoding lessons already cover softmax, entropy and temperature. A distinct story may be justified by the Boltzmann/Gibbs distribution and partition function, including the identity relating entropy to the log-partition function and expected logit. The correspondence `E_i=-z_i`, `k_B=1`, `β=1/T` must be explicitly framed as mathematical, not physical identity.
+
+**Do not create** `day-09-model.md` or the proposed FR/EN story pages until the distinctive outcome and boundary with Day 14 are approved in [#1674](https://github.com/JM-Brun/llm-lab/issues/1674). Parameter sweeps remain in Practice; Day 14 retains the operational temperature/sampling treatment. The proposed page_status `create` is not authorization to draft or publish.
+
+### Immediate execution order
+
+1. From a working checkout, regenerate the FR/EN learning-map fragments for #1879 and rerun CI.
+2. Complete Day 08 scientific and rendered review before merge.
+3. Continue Day 07 story/experiment review without duplicating the canonical Q/K/V lesson.
+4. Resolve Day 09's distinct-scope decision before creating its Content/Meta model or page.
+5. Keep #1513 as collection-level owner; do not infer learner validation from merged PRs or green CI.
+
+---
+
 ## Session handoff — Day 09 scope audit and PR #1879 — 2026-11-30 23:12 CET
 
 This entry supersedes the immediately preceding conversational handoff where Day 09 was incorrectly described as Q/K/V. The canonical manifest confirms:
