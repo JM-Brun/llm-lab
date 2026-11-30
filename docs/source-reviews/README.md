@@ -50,6 +50,12 @@ The tokenization collection now distinguishes source-specific meta-representatio
 
 The current concept model adds 21 tokenization-specific concepts and typed relations; five new source extractions complement the existing Karpathy extraction and the source-specific Hugging Face/tiktoken reviews. Use the cross-source synthesis for the comparative concept spine. The extraction records retain source-local graphs and teaching routes; the canonical concept registry remains a separate project-level model. Existing reviews remain the representation of record where a new extraction would duplicate already-audited claims or exceed the evidence.
 
+## Model editing and research on model capabilities
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Mayank Kejriwal — “Language Models Can Rewrite Their Own Weights” | Gradient-free self-editing, activation-informed weight interventions, paired evaluation, repair of a deliberately corrupted copy, and limits of recursive-self-improvement claims | [Source review](kejriwal-language-models-self-rewriting-2026.md) · [Structured extraction](../../data/extractions/kejriwal-language-models-self-rewriting-2026.yml) · [Primary paper](https://arxiv.org/abs/2611.21885) | Partial indexed scan of the commentary and text-extracted primary-paper material; figures, code/data, full discussion and reuse rights remain uninspected; linked as an optional Deepen research case |
+
 ## Introductory overviews and social-media explainers
 
 | Review | Scope | Entry point | Current state |
