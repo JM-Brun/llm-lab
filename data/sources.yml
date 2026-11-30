@@ -4834,7 +4834,7 @@ sources:
       contribution_types: [architecture, visualization, pedagogy]
       audiences: [learner, practitioner, educator]
     scan_status: partially-scanned
-    integration_status: partially-integrated
+    integration_status: integrated
     collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-16"
@@ -4842,7 +4842,7 @@ sources:
         inspected_scope: ["Official article outline and indexed sections on experts, routing, capacity and load balancing"]
         limitations: ["Full article equations and linked primary papers not audited.", "No independent reproduction of routing examples.", "Figure reuse rights not established."]
     related:
-      pages: [fr/transformer-architectures, en/transformer-architectures, fr/transformer]
+      pages: [fr/hybrid-llm-architectures, en/hybrid-llm-architectures, fr/transformer-architectures, en/transformer-architectures, fr/transformer]
       concepts: []
       audit_records: [docs/source-reviews/visual-learning-resources-2026-11.md]
 
