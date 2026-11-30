@@ -139,8 +139,8 @@ days:
       en: "How does a query retrieve relevant information from values?"
     deepen_domain: "Attention, position et architectures"
     lesson_page:
-      fr: "fr/queries-keys-values-advanced"
-      en: "en/queries-keys-values-advanced"
+      fr: "fr/queries-keys-values"
+      en: "en/queries-keys-values"
     page_status: reuse-audit
     lesson_scope: "Lecture de Q/K/V par l’analogie recherche–index–contenu, puis formalisation et limites de l’analogie."
     experiment: "Modifier Q, K ou V séparément et prédire l’effet sur les poids et la sortie."
