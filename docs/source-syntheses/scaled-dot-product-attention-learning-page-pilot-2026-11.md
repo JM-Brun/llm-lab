@@ -182,45 +182,15 @@ The FR and EN lesson sources were inspected directly. This is a source-file veri
 **Presence semantics:** explicit means the current page states the contribution; implicit means related teaching content exists but the source-specific contribution is not attributed or named; absent means the current page does not teach the contribution. These are dossier-level verification labels, not canonical extraction statuses.
 
 
-### 7.8 Individual disposition of current `related.pages` associations — 2026-11-30
+### 7.8 Individual disposition of current `related.pages` associations — corrected 2026-11-30
 
-A fresh scan of the current `data/sources.yml` finds **18 source records** whose `related.pages` include the bilingual scaled-dot-product-attention page pair. This supersedes the earlier count of 16 from 2026-11-27. The count is a count of associated source records, not a count of citations, construction sources, or independent evidence families.
+The corrected count is **17 source records** whose `related.pages` contains the bilingual Scaled Dot-Product Attention page pair. This is a count of page associations, not a count of citations, construction sources, or independent evidence families. The canonical reconciliation immediately below records the 17 IDs and their roles.
 
-The association is interpreted as a discovery/cross-reference relation. It does not assert that the source was read for this page, cited by it, or supports one of its claims. The following dispositions therefore distinguish direct evidence, pedagogical/contextual relevance, and a demonstrably incorrect association.
+The previous draft's count of 18 and its `djamchid-karatsuba` row were incorrect. The current `djamchid-karatsuba` source record has `related.audit_records` but no `related.pages`; it is not associated with Scaled Dot-Product Attention and requires no removal. The same check must inspect the `related.pages` field specifically: `concept_ids` and `audit_records` are not page associations.
 
-| Canonical source ID | Current contribution relevant to this page | Disposition |
-|---|---|---|
-| `nishanthan-k-qkv-transformers-devto` | Introductory Q/K/V roles and attention context; primarily owned by the Q/K/V lesson | Keep as an adjacent prerequisite/discovery link; not evidence for the scaled operator |
-| `neha-kk-understanding-qkv-medium` | Q/K/V roles and contextualization examples; primarily owned by Q/K/V/contextualized-representation lessons | Keep as an adjacent prerequisite/discovery link; not direct operator evidence |
-| `codefinity-qkv-building-blocks` | Course-level Q/K/V introduction | Keep as an adjacent prerequisite/discovery link; not direct operator evidence |
-| `mbrenndoerfer-qkv-attention-mechanism` | Mathematical and implementation-oriented Q/K/V explanation; the scale derivation is separately mapped to the attention-score-scaling page | Keep as adjacent construction context; use only the specifically mapped extraction for a claim |
-| `zsombor-veres-lakos-attention-from-scratch-2026` | Attention-from-scratch explanation and implementation-oriented walkthrough | Keep as a pedagogical/implementation discovery resource; no claim that code was executed |
-| `jay-joshi-transformer-mathematics-attention` | Numerical and geometric explanation of the attention mechanism | Keep as a pedagogical construction resource; not primary mathematical evidence |
-| `jay-alammar-illustrated-transformer` | Visual overview of the Transformer attention architecture | Keep as an architectural/visual teaching bridge; do not use it as proof of the operator |
-| `jay-alammar-illustrated-gpt2` | GPT-2 architecture and attention placement in the model | Keep as an architecture/context bridge; not a derivation of the operator |
-| `jay-alammar-how-transformer-llms-work-2025` | Broad Transformer/LLM course material | Keep as broad discovery context; no page-specific claim support is inferred |
-| `3blue1brown-attention-transformers-step-by-step-2024` | Visual explanation of attention computation | Keep as a pedagogical/visual construction resource; distinguish its column-vector convention from the page's row-query convention |
-| `vaswani-et-al-attention-is-all-you-need-2017` | Original scaled dot-product attention definition and multi-head formulation | Keep as primary mathematical evidence; the page's main external foundation |
-| `pytorch-scaled-dot-product-attention-api` | PyTorch SDPA function contract and implementation-specific mask/dropout/backend semantics | Keep as official API evidence; not a general mathematical proof or evidence of the backend used at runtime |
-| `dao-et-al-flashattention-2022` | Exact IO-aware attention algorithm, online softmax, IO analysis and paper-specific empirical results | Keep for the optional FlashAttention/IO-efficiency part only; not a second derivation of base attention |
-| `the-ai-edge-how-flashattention-speeds-up-llm-attention` | Secondary explanation of FlashAttention | Keep as a secondary explanatory bridge; the inspected scope is limited to the courtesy excerpt and table of contents |
-| `wayland-zhang-information-theory-llm-2026` | Information-theoretic treatment of entropy, cross-entropy, mutual information and V-information | Keep only as a broad cross-reference if useful for the wider LLM information-theory cluster; it is not evidence for the scaled-attention operator |
-| `sebastian-raschka-understanding-positional-embeddings-2026` | Positional embeddings, Q/K rotation and positional effects on attention | Keep as an adjacent architecture/deepening link; its primary page ownership is positional encoding/RoPE |
-| `jose-parreno-garcia-understanding-transformers-part-4-2026` | Matrix-oriented pedagogical explanation of attention | Keep as a pedagogical construction/discovery resource; do not elevate it above the primary formulation |
-| `djamchid-karatsuba` | Integer multiplication and Karatsuba recursion; no attention or Transformer contribution | **Remove the erroneous page association.** It is a demonstrable cross-topic false positive, not a useful discovery link |
+A second potential false positive is `raschka-visual-attention-variants`: its `concepts` includes `scaled-dot-product-attention`, but its `related.pages` currently points to Q/K/V, Generation and Transformer Block, not Scaled Dot-Product Attention. It is therefore not part of the 17-record count.
 
-#### Integration decision
-
-- The 18 records must not be reported as an 18-source bibliography or as 18 corroborating sources.
-- The claim-evidence map in §7.4 remains authoritative for what actually supports the page's mathematical and API claims.
-- The four Q/K/V-focused sources remain associated as prerequisite/discovery resources, not as evidence for the scaled-dot-product equation.
-- The two FlashAttention records support a bounded optional implementation-efficiency topic, not the base attention operator.
-- The information-theory and positional-embedding records are adjacent cross-references; they should not appear in the page bibliography unless the page makes a claim they specifically support.
-- The Karatsuba association is removed from the canonical source record. Its own source identity, extraction/review history and Karatsuba destinations remain untouched.
-- No new source, concept, lesson, route stage, collection or registry is created.
-
-This is a source-record correction and a dossier update only. It does not change the public lesson text or claim that rendered, accessibility or learner validation has been performed.
-
+**Disposition:** no canonical source-page relation needs to be removed on the basis of this reconciliation. Preserve the 17 existing associations and their distinct roles. Do not infer direct citation, claim support, prerequisite status or pedagogical dependency from a `related.pages` entry alone. No source identity, extraction, scan status, concept relation or public lesson is changed by this correction.
 
 ## Canonical source-relation reconciliation — 2026-11-30
 
