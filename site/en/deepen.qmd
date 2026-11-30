@@ -167,6 +167,7 @@ The core route introduces autoregressive generation and its minimum operations. 
 - [Scaling laws: parameters, data, and compute](scaling-laws.qmd) — empirical relationships between training resources and loss, and limits to extrapolation.
 - [Emergence](emergence.qmd) — gradual improvement, metric-induced thresholds, and genuine discontinuities.
 - [From shared observations to shared representations: JEPA and the Platonic Representation Hypothesis](jepa-platonic-representation.qmd) — positive-pair graphs, good versus bad views, a conditional convergence theorem, and a qualified reading of cross-modal alignment evidence.
+- [Language Models Can Rewrite Their Own Weights](https://arxiv.org/abs/2611.21885) — a research case study in direct weight editing without gradients, paired tests, and repair of a corrupted copy. Results on Qwen3.5-27B are promising, but no recursive loop is demonstrated. [Mayank Kejriwal's commentary](https://aiscientist.substack.com/p/language-models-can-rewrite-their) (28 November 2026).
 
 Always distinguish observations, explanatory hypotheses, and conclusions that depend on the protocol.
 
