@@ -307,3 +307,42 @@ The four scoring/training lessons are documented in [batch 7](source-syntheses/u
 6. **P2 — #447 learner validation:** remains gated by #483; after accessibility review, test route reconstruction and branch distinctions and use observed confusion to justify any route change.
 
 **Decision rule:** improve the main route through demonstrated continuity, explicit learning outcomes, complete bilingual destination evidence and reduced cognitive load. Do not add a stage, page, graph edge, metadata field or navigation widget merely because it appears structurally convenient.
+
+
+## Status update — 2026-11-30 (supersedes earlier snapshots)
+
+### Integrated architectural and route work
+
+- [x] **Canonical computational spine:** the shared conditional distribution and sibling uses (generation, observed-target scoring/evaluation, training) remain the architectural reference. Do not turn the three branches into one mandatory execution sequence.
+- [x] **Nine-stage guided route:** PR #1821 corrected the integration plan's stale eight-stage description. The current reader-facing route includes `context-use`; this is an application-level learning stage, not a Transformer operation or a computational dependency between inference and scoring.
+- [x] **Understand destination evidence:** PR #1814 is merged. The 20 canonical Understand lessons have source-level destination evidence in batches 1–7. This does not close rendered-anchor, accessibility or learner-validation gates.
+- [x] **Recent Practice migrations:** PRs #1810, #1811 and #1813 are merged. PR #1813 passed final-head Python/domain checks, full tests, Quarto/browser review and Secret Scanning.
+- [x] **Current-main baseline:** commit `7fc69190e8a9c67a6c29a6468f9c499366ac6977` passed Python quality/domain checks, the full test suite, Quarto rendering and Secret Scanning on 2026-11-30.
+
+### Language-representation bridge — bounded integration
+
+The `language-representation` page is a published concept bridge in the `text-input` stage, not a 21st canonical concept lesson. Its core distinction is the transition from symbolic text to arbitrary token IDs, learned initial vectors and occurrence-specific contextualized states.
+
+The existing `exercises/text-data.qmd` companion already tests the bridge's essential distinctions and is shared with the following `text-data` lesson. A separate exercise page would duplicate existing questions. The bilingual bridge now links to this shared Practice destination; the hub links back to both lessons. The English bridge also labels the Otis exchange as a contrastive example and retains the Romans prompt as the English running example.
+
+- Superseded [PR #1820](https://github.com/JM-Brun/llm-lab/pull/1820) and [PR #1824](https://github.com/JM-Brun/llm-lab/pull/1824) were based on an older main and must not be merged.
+- The replacement work is on branch `practice/language-representation-bridge-main-2026-11-30`; its new PR number and final-head checks must be recorded once opened.
+- The first #1824 Quarto/browser run passed and its artifact captured both language versions of the bridge and shared Practice pages. Its test suite nevertheless failed two map-artifact freshness assertions (843 passed, 2 failed, 1 skipped) because generated projections were stale relative to the branch's canonical page inventory. Do not count this as final validation.
+- The replacement branch was recreated from current main and the generated inline map data plus JSON fallback were synchronized from the current-main generated payload. The replacement PR must pass the full test suite and all required CI/Quarto/Secret Scanning checks before merge.
+
+### Remaining work and ownership
+
+| Priority | Work remaining | Owning issue / evidence |
+|---|---|---|
+| P0 | Validate and merge the rebased language-representation Practice link integration; then verify deployed FR/EN links and anchors. | #1512, #584; replacement PR |
+| P1 | Complete the bilingual lesson→Practice conservation inventory after all recent migrations. Check that genuinely learner-directed assessment moved, while explanations, worked demonstrations and operational checklists remain in Understand/Build where appropriate. | #1512 |
+| P1 | Verify all 20 Understand destination records against rendered FR/EN anchors and substantive page content. Reuse batches 1–7; do not repeat source-ingestion work. | #1739 |
+| P1 | Complete the section-level source→destination conservation matrix and measure required rendered reading time in FR/EN before splitting or shortening lessons. | #1208, #280 |
+| P1 | Inspect the prediction → inference / scoring → training branches in rendered order. Preserve the shared conditional distribution and distinguish observed prefixes from generated prefixes. | #584; computational-spine registry |
+| P2 | Perform actual FR/EN keyboard, touch/mobile and screen-reader review, including breadcrumb semantics and generated maps. Chromium screenshots and automated axe/DOM checks are supporting evidence only. | #584; coordinate shared navigation with #988 |
+| P2 | Run the learner protocol: reconstruct the three uses of the distribution, locate Practice and Deepen destinations, and report real confusion before changing route order. Include the eight Q/K/V activities and record authoring/maintenance cost. | #447; Q/K/V feedback |
+| P2 | Continue the six-case common-misconceptions pilot only where evidence shows a real gap; reuse existing destinations rather than adding a parallel course. | #1633 |
+
+### Closure rule
+
+Do not close #1512, #584, #1739, #1208/#280 or #447 merely because a PR passes CI or the page counts match. Each issue closes only against its own evidence: source conservation, deployed anchors, rendered navigation, accessibility, learner outcomes and maintenance cost. Do not add a route stage, concept, graph edge, workflow or navigation widget without a demonstrated learning need.
