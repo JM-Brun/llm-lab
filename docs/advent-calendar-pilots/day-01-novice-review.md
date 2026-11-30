@@ -4,14 +4,17 @@
 
 **Target reader:** someone comfortable reading a short popular-science article but not already familiar with Zipf's law, rank-frequency plots or language-model training. Do not choose a specialist in statistical linguistics or NLP as the only test reader.
 
-**Time budget:** about 15–20 minutes including the short post-reading questions. The article now targets approximately 15 minutes; measure the actual reading time rather than assuming the estimate is correct.
+**Language coverage:** run at least one independent novice read-through in French and one in English before accepting both versions. The readers may be different people. A single-language test cannot establish that the other version is equally understandable.
+
+**Time budget:** the story targets approximately 15 minutes of reading. Measure reading time separately from the post-reading interview: questions and discussion are not part of the advertised reading duration. Record both durations rather than combining them.
 
 ## 1. Set up the test
 
 - Ask the reader to open either the French or English page, whichever they naturally prefer.
 - Do not explain Zipf's law, the graph, the formula, or the LLM connection beforehand.
 - Ask them to read the story once, without coaching. They may use the page normally, including opening the solution disclosure.
-- Record the language, start/end time, whether they opened the solution, and any points where they paused, reread, or expressed uncertainty.
+- Record the language, reading start/end time, whether they opened the solution, and any points where they paused, reread, or expressed uncertainty.
+- Stop the reading timer before asking questions; then record the interview duration separately.
 - Do not correct misunderstandings during the read.
 
 Use a simple observation log:
@@ -21,7 +24,8 @@ Use a simple observation log:
 | Reader profile (non-identifying) | |
 | Language | |
 | Start / end time | |
-| Time spent reading | |
+| Time spent reading (excluding questions) | |
+| Time spent on post-reading questions | |
 | Opened worked solution? | |
 | Pauses or rereads | |
 | Unfamiliar terms | |
@@ -63,14 +67,14 @@ Maximum: 12 points. Treat this as diagnostic evidence, not a statistically meani
 
 ## 4. Acceptance criteria
 
-The story can be accepted after revision when:
+The two language versions can be accepted after revision when each has been tested by at least one non-specialist reader. The evidence from one reader is a usability signal, not a population-level estimate.
 
 - The reader can state the central idea without repeating the title or a sentence verbatim.
 - The reader can interpret rank and frequency and solve a transfer calculation at a new rank, with at most a small clarification.
 - The reader understands that a log-log straight line is evidence for an approximate relation over a range, not proof of a universal exact law.
 - The reader can state one qualified implication for training data without claiming that lexical frequency alone determines model performance.
 - The distinction between lexical occurrence and tokenizer token is not a source of persistent confusion.
-- The observed reading time is reasonably close to the advertised duration, or the duration estimate is corrected.
+- The observed reading time (excluding the interview) is reasonably close to the advertised duration, or the duration estimate is corrected.
 - No critical ambiguity, mathematical error, inaccessible interaction or broken navigation remains.
 
 A low score is not a reason to coach the reader until they pass. It is evidence to revise the explanation, figure, example or vocabulary and then test again.
@@ -99,7 +103,8 @@ Complete after the test:
 
 - **Date:**
 - **Language tested:**
-- **Observed reading time:**
+- **Observed reading time (excluding interview):**
+- **Interview duration:**
 - **Comprehension summary:**
 - **Critical misunderstandings:**
 - **Changes required:**
