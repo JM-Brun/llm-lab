@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" role="img" aria-labelledby="title desc">
   <title id="title">Same token ID and position, different causal prefixes</title>
-  <desc id="desc">Two rows compare the same bank token at position three. In each row, the token ID and lookup vector are identical, but the accessible prefix differs: The river in context A and The financial in context B. Both the token representation and accessible context enter the causal block; the resulting hidden states may differ. This is conceptual, not measured activation data.</desc>
+  <desc id="desc">Two rows compare the same bank token at position three. In each row, the token ID and lookup vector are identical, but the accessible prefix differs: The river in context A and The savings in context B. Both the token representation and accessible context enter the causal block; the resulting hidden states may differ. This is conceptual, not measured activation data.</desc>
   <defs>
     <style>
       .panel{fill:#fbfcfb;stroke:#cbd5ce;stroke-width:2}
@@ -40,7 +40,7 @@
   <rect x="435" y="313" width="260" height="60" rx="9" class="block"/>
   <rect x="790" y="313" width="280" height="60" rx="9" class="state"/>
   <text x="78" y="299" class="small">Context B</text>
-  <text x="78" y="323" class="label">The financial …</text>
+  <text x="78" y="323" class="label">The savings …</text>
   <text x="200" y="377" text-anchor="middle" class="small">Same token · same position</text>
   <text x="200" y="401" text-anchor="middle" class="math">t=3 · ID_bank · E[ID_bank]</text>
   <text x="565" y="351" text-anchor="middle" class="math">F_ℓ</text>
