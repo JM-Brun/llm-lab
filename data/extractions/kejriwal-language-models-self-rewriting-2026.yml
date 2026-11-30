@@ -232,7 +232,7 @@ items:
       evidence_quality: {level: high, rationale: "Protocol and evaluation counts are described in the primary paper, although not independently reproduced."}
     classification:
       primary_theme: scale-research
-      tags: [method:paired-evaluation, topic:held-out-evaluation]
+      tags: [method:paired-evaluation]
       concept_ids: [held-out-evaluation]
     candidate_destinations:
       pages: [fr/deepen, en/deepen]
@@ -337,7 +337,7 @@ items:
       evidence_quality: {level: moderate, rationale: "Detailed results but only one family and a small number of editing sessions."}
     classification:
       primary_theme: scale-research
-      tags: [topic:self-rewriting, topic:operational-competence]
+      tags: [topic:self-rewriting]
       concept_ids: [operational-competence, emergent-ability]
     candidate_destinations:
       pages: [fr/deepen, en/deepen]
@@ -490,6 +490,7 @@ items:
     candidate_destinations:
       pages: [fr/deepen, en/deepen]
       concepts: [held-out-evaluation, training-objective]
+      route_ids: []
     disposition: defer
     disposition_rationale: "Preserve as a question for a future exercise or multi-source dossier; do not attribute it to the article or use it as evidence."
 
