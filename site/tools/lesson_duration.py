@@ -23,8 +23,8 @@ EXCLUDE_FROM_READING_TIME = re.compile(
     re.IGNORECASE,
 )
 END_OF_CORE = re.compile(
-    r"^##\s+(?:exercices|exercises|approfondir|deep(?:en|er)|"
-    r"références|references|pour aller plus loin|further reading)\b.*$",
+    r"^##\s+(?:exercices|exercises|approfondir|approfondissements?|deep(?:en|er)|"
+    r"références|references|pour aller plus loin|further reading|further exploration)\b.*$",
     re.IGNORECASE | re.MULTILINE,
 )
 FENCED_BLOCK = re.compile(
