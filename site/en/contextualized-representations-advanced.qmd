@@ -131,7 +131,7 @@ Repeating these sublayers evolves hidden states. Section 2 formalizes dependenci
 
 Consider:
 
-- “The river bank eroded.”
+- “The river bank collapsed.”
 - “The savings bank collapsed.”
 
 To isolate the effect of context, assume a single *bank* token and place both occurrences at the same position (the third word, under the simplifying assumption of one token per word). They therefore share the same ID, initial lookup, and positional treatment at that position, in an architecture whose positional mechanism depends on position.
