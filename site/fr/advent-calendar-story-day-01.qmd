@@ -80,7 +80,7 @@ La notion de type dépend elle aussi de la convention. Ici, « chante » et « c
 
 ### Le comptage et le classement
 
-Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; les rangs suivants tiennent compte de toutes les formes déjà classées.
+Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; le groupe de fréquence suivante reçoit les rangs qui viennent après ces positions.
 
 | Forme(s) | Occurrences par forme | Rang(s) |
 |---|---:|---:|
@@ -114,7 +114,7 @@ où :
 - $\alpha$ est l'exposant de la loi, estimé à partir des données ;
 - le symbole $\propto$ signifie « proportionnel à ».
 
-Dans la forme classique, on prend souvent $\alpha$ proche de 1. On peut alors écrire, pour une constante $C$ dépendant du corpus :
+La forme classique de la loi de Zipf correspond à $\alpha = 1$. Dans les données, l'exposant estimé peut s'en écarter. Pour une constante $C$ dépendant du corpus, on écrit alors :
 
 $$
 f(r) \approx \frac{C}{r}
@@ -174,13 +174,13 @@ $$
 p_\theta(x_t\mid x_{<t}).
 $$
 
-Après le préfixe « La capitale de la France est… », la probabilité de la suite de tokens qui encode « Paris » dépend du contexte et du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une unité rare dans l'ensemble du corpus peut être très probable après un préfixe précis ; une unité globalement fréquente peut être improbable dans ce contexte.
+Après le préfixe « La capitale de la France est… », la probabilité de la suite de tokens qui encode « Paris » dépend du contexte et du tokenizer. Elle ne se déduit pas de la fréquence globale de « Paris ». Une unité peu fréquente dans l'ensemble du corpus peut être très probable après un préfixe précis ; une unité globalement fréquente peut être improbable dans ce contexte.
 
-Les fréquences mesurées dans un corpus d'entraînement indiquent à quelle fréquence les unités y apparaissent, mais elles ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. BPE ne découle pas de la formule de Zipf : après tokenisation, on peut compter les fréquences des tokens produits. On obtient alors une distribution différente de celle des formes orthographiques. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
+Les fréquences observées dans les données d'entraînement décrivent la répartition globale des unités ; elles ne déterminent pas directement les probabilités conditionnelles apprises par le modèle. BPE ne découle pas de la formule de Zipf : après tokenisation, on peut compter les fréquences des tokens produits. On obtient alors une distribution différente de celle des formes orthographiques. Les mécanismes de segmentation sont présentés dans la leçon sur les [stratégies de tokenisation](tokenization-strategies.qmd).
 
 ## 5. Une régularité, pas une loi universelle
 
-Une droite approximative sur un graphique logarithmique ne suffit pas à démontrer qu'un mécanisme de loi de puissance produit les données. Plusieurs difficultés doivent être prises en compte :
+Une droite approximative sur un graphique log–log (où les deux axes sont logarithmiques) ne suffit pas à démontrer qu'un mécanisme de loi de puissance produit les données. Plusieurs difficultés doivent être prises en compte :
 
 - **La dépendance entre rang et fréquence.** Si les deux sont estimés sur le même échantillon, une fluctuation aléatoire peut augmenter la fréquence observée d'un mot et le faire remonter dans le classement. Les deux axes ne sont alors pas indépendants.
 - **La longue traîne.** Les formes rares sont nombreuses, mais leurs fréquences sont difficiles à estimer avec précision dans un corpus fini.
@@ -194,7 +194,7 @@ La conclusion raisonnable est donc la suivante : **les fréquences lexicales pr�
 
 ## 6. Retour sur notre corpus : ce que ce petit texte nous a appris
 
-Nous avons défini une unité de comptage, construit une distribution de 217 occurrences et 125 types, puis introduit un modèle mathématique possible. Ce court texte nous apprend à compter et à classer ; il ne permet pas d'évaluer la qualité d'un ajustement de Zipf. Cette évaluation exige des corpus plus vastes, une méthode d'estimation explicite et l'examen des écarts au modèle.
+Nous avons défini une unité de comptage, construit une distribution à partir de 217 occurrences réparties entre 125 types, puis introduit un modèle mathématique possible. Ce court texte nous apprend à compter et à classer ; il ne permet pas d'évaluer la qualité d'un ajustement de Zipf. Cette évaluation exige des corpus plus vastes, une méthode d'estimation explicite et l'examen des écarts au modèle.
 
 ## S’exercer
 
