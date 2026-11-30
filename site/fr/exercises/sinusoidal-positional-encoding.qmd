@@ -1,7 +1,7 @@
 ---
 title: "Exercices — Encodage positionnel sinusoïdal"
 subtitle: "Questions, exercices et éléments de réponse"
-description-meta: "Questions et éléments de réponse sur l'encodage positionnel sinusoïdal et les caractéristiques fréquentielles de la porte 06 du calendrier."
+description-meta: "Questions et éléments de réponse associés à l'encodage positionnel sinusoïdal."
 keywords: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional-encoding-exercises", "level:applied", "language:fr", "status:published"]
 lang: fr
 ---
@@ -9,9 +9,9 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/sinusoidal-positional-encoding-exercises"
-summary: "Questions et exercices sur l'encodage positionnel sinusoïdal et les caractéristiques fréquentielles de la porte 06."
-scope: "Regroupe les questions de la leçon canonique sur l'encodage positionnel sinusoïdal et l'exercice de transfert de la porte 06 sur les caractéristiques de Fourier."
-purpose: "Appliquer les relations entre fréquences, décalages et similarité positionnelle, puis distinguer une représentation fréquentielle de ce qu'une lecture linéaire peut reconstruire."
+summary: "Questions et éléments de réponse associés à l'encodage positionnel sinusoïdal."
+scope: "Questions et éléments de réponse associés à l'encodage positionnel sinusoïdal."
+purpose: "Appliquer les relations entre dimension, fréquences, décalages, similarité positionnelle et extrapolation."
 suggested_route:
   previous: null
   next: null
