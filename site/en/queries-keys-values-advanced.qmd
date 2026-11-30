@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: ["en/queries-keys-values"]
   children: []
-related: ["en/scaled-dot-product-attention", "en/cross-attention", "en/transformer-block-walkthrough", "en/tensors", "en/gradients"]
+related: ["en/scaled-dot-product-attention", "en/cross-attention", "en/transformer-block-walkthrough", "en/tensors", "en/gradients", "en/exercises-attention"]
 tags: ["type:deep-dive", "destination:deepen", "topic:queries-keys-values-advanced", "level:advanced", "language:en", "status:published"]
 -->
 
@@ -159,6 +159,7 @@ For the broader role of context in hidden states, see [contextualized representa
 - [Compute scores and aggregate values](scaled-dot-product-attention.qmd) — the complete attention calculation.
 - [Cross-attention](cross-attention.qmd) — distinct provenance of queries, keys, and values.
 - [Transformer-block walkthrough](transformer-block-walkthrough.qmd) — how heads are organized in an implementation.
+- [Practise Q/K/V and attention](exercises-attention.qmd) — projections, multi-head shapes, gradients, and transfer to cross-attention.
 
 ::: {.language-switch}
 **Language:** [Français](../fr/queries-keys-values-advanced.qmd) · [English](queries-keys-values-advanced.qmd)

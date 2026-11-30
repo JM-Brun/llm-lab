@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/queries-keys-values"]
   children: []
-related: ["fr/scaled-dot-product-attention", "fr/cross-attention", "fr/transformer-block-walkthrough", "fr/tensors", "fr/gradients"]
+related: ["fr/scaled-dot-product-attention", "fr/cross-attention", "fr/transformer-block-walkthrough", "fr/tensors", "fr/gradients", "fr/exercises-attention"]
 tags: ["type:deep-dive", "destination:deepen", "topic:queries-keys-values-advanced", "level:advanced", "language:fr", "status:published"]
 -->
 
@@ -159,6 +159,7 @@ Pour approfondir la place du contexte dans les états cachés, voir [Représenta
 - [Calculer les scores et agréger les valeurs](scaled-dot-product-attention.qmd) — calcul complet de l'attention.
 - [Attention croisée](cross-attention.qmd) — provenance distincte des requêtes, clés et valeurs.
 - [Visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) — organisation concrète des têtes dans une implémentation.
+- [S’exercer sur Q/K/V et l’attention](exercises-attention.qmd) — projections, formes multi-têtes, gradients et transfert vers l’attention croisée.
 
 ::: {.language-switch}
 **Langue :** [Français](queries-keys-values-advanced.qmd) · [English](../en/queries-keys-values-advanced.qmd)
