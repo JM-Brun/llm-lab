@@ -421,6 +421,7 @@ sources:
       audiences: [researcher, practitioner]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [tokenization-embeddings]
     scan_history:
       - accessed_at: "2026-10-30"
         status: partially-scanned
@@ -519,6 +520,7 @@ sources:
       audiences: [researcher, practitioner]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [tokenization-embeddings]
     scan_history:
       - accessed_at: "2026-10-30"
         status: partially-scanned
@@ -567,6 +569,7 @@ sources:
       audiences: [researcher, practitioner]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [tokenization-embeddings]
     scan_history:
       - accessed_at: "2026-11-02"
         status: partially-scanned
@@ -616,6 +619,7 @@ sources:
       audiences: [researcher, practitioner]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [tokenization-embeddings]
     scan_history:
       - accessed_at: "2026-11-02"
         status: partially-scanned
@@ -858,6 +862,7 @@ sources:
       audiences: [researcher, practitioner]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [tokenization-embeddings]
     scan_history:
       - accessed_at: "2026-11-02"
         status: partially-scanned
