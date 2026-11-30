@@ -80,7 +80,7 @@ La notion de type dépend elle aussi de la convention. Ici, « chante » et « c
 
 ### Le comptage et le classement
 
-Nous attribuons le **rang 1** à la forme la plus fréquente, le rang 2 à la suivante, et ainsi de suite. Si plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; le groupe de fréquence suivant reçoit les rangs qui viennent après ces positions.
+Nous classons les formes par fréquence décroissante. La forme la plus fréquente reçoit le **rang 1**. Lorsque plusieurs formes ont la même fréquence, elles occupent ensemble les positions correspondantes ; les formes moins fréquentes reçoivent les rangs qui suivent ces positions.
 
 | Forme(s) | Occurrences par forme | Rang(s) |
 |---|---:|---:|
