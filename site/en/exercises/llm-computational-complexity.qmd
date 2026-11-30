@@ -72,9 +72,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:llm-computational-com
 A decoder model has $L=32$ layers. We process a batch of $B=4$ sequences, each with a retained length of $T=2048$. Each layer uses $n_{KV}=8$ key/value heads of dimension $d_{head}=128$. The cache stores each element in 16-bit precision, so $s=2$ bytes.
 
 1. Estimate total KV-cache memory using
-   $
+   $$
    M_{KV} \approx 2 L B T n_{KV} d_{head} s.
-   $
+   $$
 2. The model switches to GQA with $n_{KV}=2$, with all other quantities unchanged. What is the new memory and reduction factor?
 3. Keeping GQA, the cache is then quantized to 8 bits ($s=1$ byte). What memory do you obtain?
 4. Name at least two costs omitted from this estimate.
@@ -83,14 +83,14 @@ A decoder model has $L=32$ layers. We process a batch of $B=4$ sequences, each w
 <summary>Show the worked solution</summary>
 
 1. Substituting the values:
-   $
+   $$
    M_{KV}=2\times32\times4\times2048\times8\times128\times2
    =1\,073\,741\,824\text{ bytes}=1\text{ GiB}.
-   $
+   $$
 2. With two K/V heads, memory is reduced by a factor of four:
-   $
+   $$
    M_{KV}=1\text{ GiB}\times\frac{2}{8}=256\text{ MiB}.
-   $
+   $$
    The reduction comes from the number of K/V heads, not the number of query heads.
 3. Moving from 16 to 8 bits halves the bytes per element again: $128\text{ MiB}$.
 4. This estimate omits, among other things, quantization metadata and scales, allocation/alignment overhead, other temporary activations, model weights, and kernel workspaces. It also assumes equal sequence lengths and a full cache for every counted position.
