@@ -98,7 +98,7 @@
         - [Designing and evaluating a tokenizer](tokenizer-design-evaluation.html)
         - [Evaluating tokenizers: cost, performance, and multilingual equity](tokenizer-multilingual-evaluation.html)
       - Language statistics
-        - [Why does the word “I” appear so often?](advent-calendar-story-day-01.html)
+        - [From lexical frequencies to Zipf’s law](advent-calendar-story-day-01.html)
         - [Beyond Zipf’s law: data, uses, and limits](zipf-law-deep-dive.html)
     - Probabilistic formalization and the training chain
       - [How many bits of surprise does an event contain?](surprisal-information-content.html)
