@@ -18,11 +18,11 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["fr/sinusoidal-positional-encoding","fr/advent-calendar-story-day-06"]
+related: ["fr/sinusoidal-positional-encoding"]
 tags: ["type:exercise-hub", "destination:practice", "topic:sinusoidal-positional-encoding-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
-[← Retour à la leçon : Encodage positionnel sinusoïdal](../sinusoidal-positional-encoding.qmd) · [Retour à l'histoire : Une sinusoïde et l’ordre des mots](../advent-calendar-story-day-06.qmd)
+[← Retour à la leçon : Encodage positionnel sinusoïdal](../sinusoidal-positional-encoding.qmd) 
 
 ## 8. Vérifier sa compréhension
 
