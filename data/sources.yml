@@ -7062,7 +7062,6 @@ sources:
           - "The article's browser interaction, visual accessibility and surrounding site were not independently tested. Linked claims and comments were not audited."
           - "No permission to reuse the source's illustrations, prose or JavaScript was established."
     related:
-      pages: [fr/scaled-dot-product-attention, en/scaled-dot-product-attention]
       audit_records: [docs/interactive-explanatory-lesson-pattern.md]
 
   - id: sebastian-raschka-pretraining-not-plateauing-2026
