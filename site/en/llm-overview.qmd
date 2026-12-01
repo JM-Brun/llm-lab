@@ -156,7 +156,7 @@ Describing a model means answering three questions:
 
 [Questions and exercises for this overview](exercises/llm-overview.qmd).
 
-::: {.callout-note collapse="true" title="Broaden the overview: transfer and applications"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Broaden the overview: transfer and applications"}
 
 ## Why can prediction support varied tasks? {#transformers-changed}
 
