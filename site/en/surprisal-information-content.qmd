@@ -1,7 +1,7 @@
 ---
 title: "How many bits of surprise does an event contain?"
-subtitle: "Self-information, surprisal, and conditional probabilities"
-description-meta: "Understand why a rare event carries more information in Shannon's sense, distinguish surprisal from entropy, and connect these ideas to next-token prediction."
+subtitle: "From the next token to surprisal: following an LLM's scoring branch"
+description-meta: "Understand how a predictive distribution measures the information of an observed token, how token surprisals add up across a sequence, and how surprisal differs from entropy and loss."
 keywords: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/surprisal-information-content"
-summary: "Explains surprisal through a worked toy predictive distribution, then connects it to entropy, conditional probabilities, and sequence scoring."
-scope: "Defines I(x)=-log p(x), explains additivity for independent events and the chain rule for dependent sequences, then distinguishes observed surprisal from predictive entropy."
-purpose: "Calculate the surprisal of an observed token, distinguish it from predictive entropy, and decompose a sequence score."
+summary: "Follows the scoring branch of the computational spine: from the predictive distribution to the surprisal of an observed token and then to a sequence score."
+scope: "Defines self-information, its units and properties, introduces conditional probabilities, distinguishes surprisal from entropy, and connects the chain rule to NLL and LLM evaluation."
+purpose: "Understand how an LLM assigns a probability to an observed target and how that probability becomes a local measure and then a sequence score."
 domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["en/deepen"]
   children: []
-related: ["en/entropy", "en/likelihood", "en/cross-entropy", "en/language-modeling-math", "en/experience-information-theory"]
+related: ["en/entropy", "en/likelihood", "en/cross-entropy", "en/language-modeling-math", "en/experience-information-theory", "en/logits"]
 tags: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:en", "status:published"]
 -->
 
@@ -33,40 +33,77 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *LLM Lab Advent Calendar 2026 · Door 2 · about 15 minutes*
 
-## Surprise is not an emotion
+## Starting point: a model predicts the next token
 
-A model completes the prefix “The capital of France is…” by producing a probability distribution over possible continuations. Suppose it assigns the following fictitious values. In this example, each label represents exactly one token; a real tokenizer may segment these strings differently.
+An autoregressive language model does not directly produce “the next word.” Given a tokenized context, it computes a probability distribution over the tokens that could continue it. LLM Lab's shared predictive core can be summarized as:
+
+$$
+p_\\theta(x_t\\mid x_{<t})
+=
+\\operatorname{softmax}\\bigl(f_\\theta(x_{<t})\\bigr).
+$$
+
+The context passes through a parameterized forward pass $f_\\theta$. This produces **logits**, which softmax converts into a conditional distribution. That distribution is shared by three distinct operations:
+
+- **Generation:** decoding selects a token from the distribution and feeds it back into the context to predict the continuation.
+- **Scoring and evaluation:** the model receives an observed prefix and assigns a probability to the token that actually follows. This measures the probabilistic fit of the prediction to the observation, without updating parameters.
+- **Training:** probabilities assigned to target tokens are used to compute a loss; its gradients are then used to update the parameters.
+
+These branches share the same predictive mechanism, but they are not one execution loop. This page follows the **scoring branch**: how do we move from a predicted distribution to a measure of an observation, and then to a score for an entire sequence?
+
+## From a probability to the information of an observation
+
+Consider a fictional example. A model completes the prefix “The capital of France is…” and produces the following distribution. Here, each label represents exactly one token; a real tokenizer may segment these strings differently.
 
 | Candidate token | Predicted probability |
 |---|---:|
-| `Paris` | $0.80$ |
-| `Lyon` | $0.10$ |
-| `Marseille` | $0.05$ |
-| `Lille` | $0.05$ |
+| \`Paris\` | $0.80$ |
+| \`Lyon\` | $0.10$ |
+| \`Marseille\` | $0.05$ |
+| \`Lille\` | $0.05$ |
 
 ![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Illustrative predictive distribution: Paris receives 80% probability, Lyon 10%, and Marseille and Lille 5% each. The observed target Lyon has 3.32 bits of surprisal, while the distribution entropy is about 1.02 bits." width=95%}
 
-Suppose the observed text nevertheless continues with `Lyon`. The model assigned this token probability $0.10$. Its surprisal is:
+Suppose the observed text nevertheless continues with \`Lyon\`. The probability $0.10$ indicates that the model assigned relatively little probability to this outcome. But how can we quantify how unexpected it was?
+
+Information theory associates an amount of information with each outcome. This quantity is called **self-information**, also known as *surprisal*. It converts an event's probability into an information measure:
 
 $$
-I(\text{Lyon}\mid c)=-\log_2(0.10)\approx 3.32\text{ bits}.
+I(x)=-\\log_b p(x),
 $$
 
-This number describes **the outcome that occurred**. It does not, by itself, describe the distribution's average uncertainty before the outcome was known. That second question is about entropy, which we will calculate below.
-
-Information theory measures neither an emotion, nor the truth of a sentence, nor its semantic richness. It quantifies a probabilistic property relative to an explicitly chosen distribution.
-
-## Measuring the self-information of an event
-
-For an event $x$ with probability $p(x)\in(0,1]$ and a base $b>1$, its self-information is defined as:
+where $p(x)\\in(0,1]$ and the base $b>1$ determines the unit. For our target:
 
 $$
-I(x)=-\log_b p(x).
+I(\\text{Lyon}\\mid c)
+=-\\log_2(0.10)
+\\approx 3.32\\text{ bits}.
 $$
 
-The base $b$ determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartleys.
+Surprisal quantifies the information associated with **this observed outcome**, relative to the chosen distribution. The lower its probability, the higher its surprisal. It measures neither an emotion, nor the truth of a sentence, nor its semantic richness.
 
-| Probability | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
+## Why a negative logarithm? And which unit?
+
+The definition has three useful properties.
+
+1. **Inverse monotonicity:** as probability decreases, surprisal increases.
+2. **Non-negativity:** for $p(x)\\in(0,1]$, $I(x)\\geq 0$.
+3. **Additivity for independent events:** if $X$ and $Y$ are independent,
+
+$$
+\\begin{aligned}
+I(x,y)
+&=-\\log_2 p(x,y)\\\\
+&=-\\log_2\\bigl(p(x)p(y)\\bigr)\\\\
+&=I(x)+I(y).
+\\end{aligned}
+$$
+
+The logarithm turns a product of probabilities into a sum of information. This direct additivity holds for independent events; for dependent events, we must account for conditioning, as we will see with the chain rule.
+
+The logarithm base determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartleys.
+
+| Probability | Bits ($-\\log_2 p$) | Nats ($-\\ln p$) | Hartleys ($-\\log_{10}p$) |
 |---:|---:|---:|---:|
 | $1$ | $0$ | $0$ | $0$ |
 | $1/2$ | $1$ | $0.693$ | $0.301$ |
@@ -75,60 +112,95 @@ The base $b$ determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartl
 | $1/16$ | $4$ | $2.773$ | $1.204$ |
 | $1/100$ | $6.644$ | $4.605$ | $2$ |
 
-Decimal values are rounded to three places; the columns express the same information in three different units.
+Decimal values are rounded to three places; the columns express the same information in three different units. A certain event has zero surprisal. In the idealized model, an event with zero probability has infinite surprisal; in practice, this means the model rules out an observation it nevertheless needs to account for.
 
-A certain event contributes zero bits under this definition: it does not reduce uncertainty about what will happen. An event with probability zero has infinite surprisal in the idealized model; in practice, this often signals that a model assigns zero probability to an observation it must nevertheless account for.
+## Context determines probability — and therefore surprisal
 
-## Why use a negative logarithm?
-
-The definition has three useful properties.
-
-1. **Inverse monotonicity:** as probability decreases, self-information increases.
-2. **Non-negativity:** for $p(x)\in(0,1]$, $I(x)\geq 0$.
-3. **Additivity for independent events:** if $X$ and $Y$ are independent,
+Surprisal is not a property attached to an isolated token. For a language model, the relevant quantity is conditional on the context:
 
 $$
-\begin{aligned}
-I(x,y)
-&=-\log_2 p(x,y)\\
-&=-\log_2\bigl(p(x)p(y)\bigr)\\
-&=I(x)+I(y).
-\end{aligned}
+I_\\theta(y\\mid c)=-\\log_b p_\\theta(y\\mid c).
 $$
 
-The logarithm turns products of probabilities into sums of information. This direct additivity holds for independent events; for dependent events, the chain rule uses conditional probabilities.
+Consider the token \`Paris\` in two fictional contexts.
 
-## From events to sequences: the chain rule
+| Context | Predicted probability of \`Paris\` | Surprisal |
+|---|---:|---:|
+| “The capital of France is…” | $0.80$ | $-\\log_2(0.80)\\approx0.32$ bits |
+| “The capital of Japan is…” | $0.01$ | $-\\log_2(0.01)\\approx6.64$ bits |
 
-For any two events:
+The token is the same, but its surprisal differs because the conditional distributions change with context. Global frequency is therefore insufficient to predict local surprisal: a word that is common in a corpus may be unexpected after a particular prefix, while a globally rare form may be strongly expected in a specialized construction.
 
-$$
-p(x,y)=p(x)\,p(y\mid x).
-$$
+## From surprisal to entropy: moving from one outcome to all possible outcomes
 
-Their joint self-information is therefore:
+So far, we have calculated the surprisal of one particular outcome: \`Lyon\`. Before we know which token will be observed, however, we can ask a different question: what is the average surprisal expected under the model's distribution? This is what **entropy** measures.
 
-$$
-I(x,y)=I(x)+I(y\mid x),
-$$
-
-where $I(y\mid x)=-\log_2 p(y\mid x)$ is the information contributed by $y$ once $x$ is known.
-
-The same relation extends to a sequence:
+For a conditional distribution $p_\\theta(\\cdot\\mid c)$ over vocabulary $\\mathcal V$:
 
 $$
-p(x_1,\ldots,x_T)
-=\prod_{t=1}^{T}p(x_t\mid x_{<t}),
+H_b(X\\mid c)
+=
+\\mathbb E_{X\\sim p_\\theta(\\cdot\\mid c)}
+\\left[-\\log_b p_\\theta(X\\mid c)\\right]
+=
+-\\sum_{v\\in\\mathcal V}
+p_\\theta(v\\mid c)\\log_b p_\\theta(v\\mid c).
 $$
 
-and taking the negative logarithm gives:
+Entropy is the expected surprisal when the outcome is drawn from this distribution. For our example, multiply each outcome's surprisal by its probability, then add the contributions:
+
+| Token | Probability | Surprisal | Contribution $p(x)I(x)$ |
+|---|---:|---:|---:|
+| \`Paris\` | $0.80$ | $0.32$ bits | $0.26$ bits |
+| \`Lyon\` | $0.10$ | $3.32$ bits | $0.33$ bits |
+| \`Marseille\` | $0.05$ | $4.32$ bits | $0.22$ bits |
+| \`Lille\` | $0.05$ | $4.32$ bits | $0.22$ bits |
+
+Therefore,
 
 $$
-I(x_1,\ldots,x_T)
-=\sum_{t=1}^{T}-\log_2 p(x_t\mid x_{<t}).
+H(X\\mid c)
+\\approx0.26+0.33+0.22+0.22
+\\approx1.02\\text{ bits}.
 $$
 
-A sequence's self-information is therefore the sum of its elements' conditional surprisals. Do not replace these conditional probabilities with marginal probabilities: the context changes the prediction.
+Entropy (about $1.02$ bits) is lower than the surprisal of \`Lyon\` ($3.32$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas Lyon's surprisal concerns only one outcome. A rare outcome can contribute substantially to the average, but its weight remains small.
+
+Keep the distinction in mind: **surprisal = the score of an observed outcome; entropy = the expected surprisal under a distribution.** A very unlikely target can have high surprisal even when the full distribution has low entropy. For more, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson.
+
+## From an observed token to a sequence: the chain rule
+
+A text is a sequence of dependent tokens: the probability of the next token depends on the preceding tokens. For any two events:
+
+$$
+p(x,y)=p(x)\\,p(y\\mid x).
+$$
+
+Taking the negative logarithm gives:
+
+$$
+I(x,y)=I(x)+I(y\\mid x),
+$$
+
+where $I(y\\mid x)=-\\log_2 p(y\\mid x)$ is the information contributed by $y$ once $x$ is known.
+
+For a sequence of $T$ tokens, the chain rule gives:
+
+$$
+p(x_1,\\ldots,x_T)
+=
+\\prod_{t=1}^{T}p(x_t\\mid x_{<t}),
+$$
+
+and therefore:
+
+$$
+-\\log_2 p(x_1,\\ldots,x_T)
+=
+\\sum_{t=1}^{T}-\\log_2 p(x_t\\mid x_{<t}).
+$$
+
+A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. Do not replace these conditional probabilities with marginal probabilities: the context changes the prediction.
 
 ### Example: three observed tokens
 
@@ -143,127 +215,87 @@ Suppose a model assigns the following conditional probabilities to the tokens th
 The probability of the observed sequence is:
 
 $$
-p(x_1,x_2,x_3)=\frac12\times\frac14\times\frac18=\frac1{64}.
+p(x_1,x_2,x_3)
+=
+\\frac12\\times\\frac14\\times\\frac18
+=
+\\frac1{64}.
 $$
 
 Its total surprisal is therefore:
 
 $$
--\log_2(1/64)=6\text{ bits}=1+2+3.
+-\\log_2(1/64)=6\\text{ bits}=1+2+3.
 $$
 
-The six bits describe this sequence's score under the model being considered. They are not the entropy of the model's distribution.
+These six bits describe the score of this sequence under the model being considered. They are not the entropy of the model's distribution.
 
-## The same event can have different surprisal in different contexts
+## Back to the computational spine: from surprisal to NLL
 
-Surprisal is not a property attached to a token alone. It depends on the probability the model assigns to it **in a particular context**.
-
-Consider the token `Paris` in two fictional contexts. The values below are chosen for explanation; they are not outputs from a real model.
-
-| Context | Predicted probability of `Paris` | Surprisal |
-|---|---:|---:|
-| “The capital of France is…” | $0.80$ | $-\log_2(0.80)\approx0.32$ bits |
-| “The capital of Japan is…” | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
-
-The token is the same, but its information content differs sharply because the conditional distributions differ. We therefore cannot assign `Paris` one unique surprisal independently of context.
-
-This also explains why global frequency is insufficient to predict local surprisal. A word that is common in a corpus may be unexpected after a particular prefix; a globally rare form may be strongly expected in a specialized construction.
-
-
-
-### Calculate the entropy of our toy distribution
-
-We can now calculate the entropy of the distribution from the opening example. Multiply each outcome's surprisal by its probability, then add the contributions:
-
-| Token | Probability | Surprisal | Contribution $p(x)I(x)$ |
-|---|---:|---:|---:|
-| `Paris` | $0.80$ | $0.32$ bits | $0.26$ bits |
-| `Lyon` | $0.10$ | $3.32$ bits | $0.33$ bits |
-| `Marseille` | $0.05$ | $4.32$ bits | $0.22$ bits |
-| `Lille` | $0.05$ | $4.32$ bits | $0.22$ bits |
-
-Therefore,
+In the predictive core of the computational spine, the tokenized context passes through the Transformer's forward pass and produces logits $z_v$. Softmax converts them into probabilities:
 
 $$
-H(X\mid c)\approx0.26+0.33+0.22+0.22
-\approx1.02\text{ bits}.
+p_\\theta(v\\mid c)
+=
+\\frac{\\exp(z_v)}
+{\\sum_{u\\in\\mathcal V}\\exp(z_u)}.
 $$
 
-Entropy is lower than the surprisal of the observed outcome `Lyon` (about 3.32 bits). There is no contradiction: entropy is the probability-weighted average over all possible outcomes, whereas Lyon's surprisal concerns one particular outcome. Rare events can contribute substantially, but their contributions are weighted by their low probabilities.
-
-## Observed surprisal and predictive entropy: two different questions
-
-Fix a context $c$. A language model produces a distribution over possible tokens:
+The scoring branch then uses the actually observed target token $y$. Given observed prefixes (*teacher forcing*), we extract $p_\\theta(y\\mid c)$ and calculate:
 
 $$
-p_\theta(v\mid c),\qquad v\in\mathcal V.
+I_\\theta(y\\mid c)
+=
+-\\log_2 p_\\theta(y\\mid c).
 $$
 
-Two quantities must be distinguished.
-
-- **Surprisal of the observed token:** if the actual target is $y$, then $-\log p_\theta(y\mid c)$ scores that particular event.
-- **Predictive entropy:** $H(p_\theta(\cdot\mid c))$ averages surprisal over all possible tokens according to the predicted distribution.
+This is the target's local surprisal. If we use the natural logarithm rather than base 2, its negative is the local contribution to negative log-likelihood. Summing over evaluated positions gives the sequence **negative log-likelihood** (NLL):
 
 $$
-H_b(X\mid c)
-=-\sum_{v\in\mathcal V}p_\theta(v\mid c)
-\log_b p_\theta(v\mid c).
+\\operatorname{NLL}(x_{1:T})
+=
+-\\sum_{t=1}^{T}
+\\ln p_\\theta(x_t\\mid x_{<t}).
 $$
 
-Surprisal is a value associated with an observed outcome. Entropy is an expectation before we know which outcome will be observed. A very unlikely target can have high surprisal even when the full distribution has low entropy.
+NLL is therefore the total surprisal expressed in nats when the natural logarithm is used. It measures the probabilistic cost of the observed sequence under the model.
 
-For this distinction, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson. [Likelihood](likelihood.qmd) formalizes the score of an observed sequence, while [cross-entropy](cross-entropy.qmd) connects a target distribution to a predicted distribution.
+This operation must not be confused with the other two branches of the computational spine:
 
-## From logits to surprisal: the scoring branch of the computational spine
+- **Generation:** the decoding strategy selects a token from the distribution and feeds it back into the context. It does not need to calculate that token's surprisal.
+- **Scoring and evaluation:** observed prefixes and targets are used to calculate probabilities, surprisals, and NLL. Evaluation aggregates scores without changing parameters.
+- **Training:** aggregated NLL — often averaged over target tokens — forms the loss. Differentiating it provides the gradients used to update the parameters.
 
-In LLM Lab's computational spine, the tokenized context passes through the Transformer's forward pass, which produces **logits**: one unnormalized real-valued score per vocabulary token. Softmax converts them into a conditional distribution:
+The predictive probability is shared; the operations that follow distinguish generation, evaluation, and training. For the transition from scores to a distribution, see [Logits: from scores to a distribution](logits.qmd). A common shift of all logits leaves softmax unchanged: surprisal depends on the normalized probability, not on an isolated logit.
 
-$$
-p_\theta(v\mid c)=\frac{\exp(z_v)}{\sum_{u\in\mathcal V}\exp(z_u)}.
-$$
+[Likelihood](likelihood.qmd) formalizes the score of an observed sequence; [cross-entropy](cross-entropy.qmd) connects a target distribution to a predicted distribution and explains average evaluation over a dataset.
 
-This distribution is shared by three operations:
+## Comparing sequences: sum, average, and tokenization
 
-- **Generation:** a decoding strategy selects a token and feeds it back into the context. Surprisal is not required for this selection.
-- **Scoring and evaluation:** the model receives observed prefixes (*teacher forcing*). For each target $y$, we extract $p_\theta(y\mid c)$; its logarithm gives the local log-likelihood, and its negative gives surprisal. Summing over evaluated positions gives the sequence negative log-likelihood (NLL). Evaluation aggregates these scores without updating parameters.
-- **Training:** the aggregated NLL — often averaged over target tokens — forms the loss; differentiating it provides the gradients used to update the parameters.
-
-This page follows the scoring branch: from the predictive distribution to a target's surprisal and then to a sequence score.
-
-The surprisal of the observed target $y$ is then computed from its probability:
+The sum of conditional surprisals gives a sequence's total surprisal. But a longer sequence generally accumulates more contributions. To compare sequences of different lengths, one sometimes examines average surprisal per token:
 
 $$
-I_\theta(y\mid c)=-\log_2 p_\theta(y\mid c).
+\\overline I(x_{1:T})
+=
+\\frac{1}{T}
+\\sum_{t=1}^{T}
+-\\log_2 p_\\theta(x_t\\mid x_{<t}).
 $$
 
-A common shift of all logits leaves the softmax distribution unchanged: surprisal depends on the normalized probability, not on an isolated logit. For details, see [Logits: from scores to a distribution](logits.qmd).
+This average facilitates some comparisons, but it does not solve everything: different tokenizers may split the same text into different numbers of tokens. Average surprisal “per token” is therefore comparable only when the tokenizer, normalization, and evaluated positions are specified. Measures per character or byte can also be reported.
 
-## Comparing sequences: sum, average, and tokenization unit
-
-The sum of conditional surprisals gives the total surprisal of a sequence and corresponds, up to sign, to its log-likelihood. But a longer sequence generally accumulates more contributions. To compare sequences of different lengths, one sometimes examines average surprisal per token:
-
-$$
-\overline I(x_{1:T})=\frac{1}{T}\sum_{t=1}^{T}-\log_2 p_\theta(x_t\mid x_{<t}).
-$$
-
-This average facilitates some comparisons, but it does not solve everything. Different tokenizers may split the same text into different numbers and units; average surprisal “per token” is then not directly comparable. The tokenizer, normalization, evaluated positions, and, where relevant, character- or byte-normalized measures must be specified.
-
-We must also distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer questions at different levels. The [Cross-entropy](cross-entropy.qmd) page covers average model evaluation over examples; here, we have studied the information cost of one observation under a conditional distribution.
-
-
+We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. Perplexity also depends on the base used for cross-entropy: with entropy in nats, it is $\\exp(H)$; with entropy in bits, it is $2^H$.
 
 ## What surprisal does — and does not — tell us about an LLM
 
-In an autoregressive model, the conditional surprisal of an observed token is one local contribution to the sequence's negative log-likelihood, using the chosen logarithm base. Adding these contributions gives the sequence score, subject to the conventions used for the evaluated positions.
+Surprisal and NLL measure a model's probabilistic fit to observations, for a given context, model, tokenization, and set of evaluated positions. They help explain:
 
-This perspective helps explain:
-
-- why a token that is frequent in a given context often receives lower surprisal;
+- why a token expected in a context often receives lower surprisal;
 - why a continuation that is unexpected under the model receives higher surprisal;
-- how local scores add up along a sequence;
-- why tokenization matters: text is split into different units by different tokenizers, so “surprisal per token” is not directly comparable unless the unit is specified.
+- how local contributions add up to form a sequence score;
+- why “per token” comparisons depend on the tokenizer and the chosen unit.
 
-But surprisal is not a direct measure of answer quality. A false statement that is common under the model may have low surprisal; a true but rare formulation may have high surprisal. It measures probabilistic fit to an observation, not truth.
+But surprisal is not a direct measure of an answer's quality, truth, or relevance. A false statement that is common under the model may have low surprisal; a true but rare formulation may have high surprisal. It measures probabilistic fit to the observation, not truth.
 
 ## Experiment
 
@@ -271,12 +303,13 @@ To manipulate distributions and distinguish observed surprisal, entropy, and rel
 
 ## Takeaways
 
-- An event's self-information is $I(x)=-\log p(x)$.
-- A lower probability corresponds to higher surprisal.
-- The logarithm base determines the unit: bits (base 2), nats (base $e$), and hartleys (base 10).
-- Sequence surprisal decomposes into a sum of conditional surprisals.
-- Observed surprisal is not predictive entropy.
-- For an LLM, these quantities depend on context, model, and tokenization unit.
+- The computational spine starts with a context, computes a predictive distribution, and branches into generation, scoring/evaluation, and training.
+- An event's self-information — or surprisal — is $I(x)=-\\log p(x)$.
+- Lower probability corresponds to higher surprisal; the logarithm base determines the unit.
+- Entropy is the expected surprisal under a distribution, not the score of one particular outcome.
+- The chain rule decomposes a sequence score into a sum of conditional surprisals.
+- In the scoring branch, these contributions form NLL; in the training branch, aggregated NLL is used as the loss.
+- These measures assess probabilistic fit to observations, not their truth.
 
 ## Sources and further reading
 
