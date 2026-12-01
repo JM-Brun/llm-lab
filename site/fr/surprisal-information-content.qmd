@@ -280,16 +280,16 @@ $$
 
 La NLL est donc le surprisal total exprimé en nats lorsque le logarithme naturel est utilisé. Elle mesure le coût probabiliste de la séquence observée sous le modèle.
 
-Sur un corpus contenant $N$ positions évaluées, la moyenne des NLL locales donne l'entropie croisée empirique par token :
+Sur un corpus contenant $N$ positions évaluées, la moyenne des NLL locales donne l'entropie croisée empirique conditionnelle par token. Pour chaque position $i$, notons $c_i$ le contexte réellement fourni au modèle : il comprend le préfixe disponible dans l'exemple considéré, sans concaténer artificiellement les documents ou séquences indépendants.
 
-$$
-\widehat H(p_{\text{data}},p_\theta)
+$
+\widehat H_{\mathrm{emp}}(p_{\mathrm{data}},p_\theta)
 =
 -\frac{1}{N}\sum_{i=1}^{N}
-\ln p_\theta(x_i\mid x_{<i}).
-$$
+\ln p_\theta(x_i\mid c_i).
+$
 
-Cette moyenne évalue les probabilités du modèle sur des observations issues des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
+Cette moyenne évalue les probabilités du modèle sur les cibles observées et leurs contextes issus des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
 
 Cette opération ne doit pas être confondue avec les deux autres branches du fil rouge :
 
