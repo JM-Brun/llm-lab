@@ -27,6 +27,8 @@ Suivre la [méthode de synthèse des sources](../source-synthesis-method.md). Co
 - [Pilote pédagogique — attention à produit scalaire](scaled-dot-product-attention-learning-page-pilot-2026-11.md) — deuxième test du workflow de production sur une page mathématique et computationnelle, avec distinction des axes, des intermédiaires et des ressources Practice.
 - [Pilote source-to-code — Transformer Block Walkthrough](transformer-block-walkthrough-source-audit-2026-11.md) — troisième archétype, centré sur la traçabilité entre publications, implémentation NumPy et tests ; reconnaissance initiale, ingestion des six sources encore ouverte.
 
+- [Réconciliation inter-pilotes des dépendances de sources](source-diversity-cross-pilot-reconciliation-2026-12-01.md) — comparaison des identités et chevauchements Q/K/V, attention à produit scalaire et tokenization, sans confondre citations, collections et associations.
+
 ## Structure suggérée
 
 1. **Question et périmètre** — pages canoniques, prérequis et position dans le parcours.
