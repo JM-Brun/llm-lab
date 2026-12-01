@@ -47,7 +47,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 **Concepts canoniques explicitement associés à la page dans `data/concepts.yml` :**
 - `word-frequency-distribution` — distribution empirique des occurrences de formes lexicales dans un corpus défini ;
 - `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation ;
-- `heaps-law` — régularité distincte décrivant la croissance du nombre de types avec le nombre d'occurrences, développée dans le deep dive.
+- `heaps-law` — régularité distincte décrivant la croissance du nombre de types avec le nombre d'occurrences, développée dans `heaps-law-deep-dive` ;
 
 **Autres objets mobilisés dans l’explication, sans exiger une carte dédiée :**
 - corpus, convention de segmentation et normalisation ;
@@ -96,7 +96,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 | Destination | Contenu |
 |---|---|
 | Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, courbes reconstruites à partir de paramètres publiés, repère de taille d’échantillon, lecture log–log, fréquence marginale et prédiction conditionnelle |
-| Deepen complémentaire | Zipf–Mandelbrot détaillée, données multilingues, effets de taille, stabilité des estimations, dérivation de Heaps et relation entre exposants, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
+| Deepen complémentaire | Zipf–Mandelbrot détaillée, données multilingues, effets de taille, stabilité des estimations, histoire et applications : `zipf-law-deep-dive` ; croissance du nombre de types, loi de Heaps et relation conditionnelle entre exposants : `heaps-law-deep-dive` ; distinction entre fréquence, taille du vocabulaire, richesse lexicale et dépendance du TTR à la longueur : `lexical-richness-deep-dive` |
 | Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
 | Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
 
