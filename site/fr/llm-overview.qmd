@@ -152,7 +152,7 @@ Le **pré-entraînement** apprend des régularités à partir de grands corpus. 
 
 [Questions et exercices associés au panorama](exercises/llm-overview.qmd).
 
-::: {.callout-note collapse="true" title="Élargir le panorama : transfert et applications"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Élargir le panorama : transfert et applications"}
 
 ## Pourquoi la prédiction peut-elle soutenir des tâches variées ? {#transformers-changed}
 
