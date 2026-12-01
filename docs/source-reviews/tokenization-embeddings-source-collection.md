@@ -712,3 +712,41 @@ Les huit localisateurs de José Parreño sont des titres de sections d'article ;
 5. **Après stabilisation du contenu :** vérifier les liens FR/EN et les projections du graphe sur le commit intégré, puis laisser les contrôles de rendu/accessibilité et de validation apprenant suivre leurs propriétaires (#483/#447).
 
 Les tâches d'appartenance restent sous #1306 ; le rapprochement source/extraction et l'inventaire global des localisateurs restent sous #1211/#1226. Cette section n'ajoute ni registre canonique, ni concept, ni relation, ni workflow. Elle réconcilie le dossier de collection avec le dénominateur actuel et explicite les arbitrages d'exécution.
+
+
+### 9.14 Affirmation-to-evidence crosswalk for the bilingual tokenization-strategies pages — 2026-12-01
+
+The 45-item extraction audit records 19 items from eight sources with `candidate_destinations` including `tokenization-strategies`. A candidate destination is not proof that the page cites or uses that item. This crosswalk narrows the evidence to claims and references actually present in the current bilingual pages. It does not turn all 19 items into citations.
+
+| Published claim / page location | Evidence actually used | Locator and evidence boundary | Decision |
+|---|---|---|---|
+| BPE training learns merges; encoding later reuses the learned order (section “Tokenizer training versus encoding at inference”) | Karpathy tokenizer walkthrough, item `bpe-training-encoding` | Transcript timestamp 23:50–57:36. The extraction is transcript-based; the audiovisual work was not reviewed in full. Do not generalize its implementation conventions to every tokenizer. | Supported at the stated level. Keep the training/encoding distinction and the partial-scan qualification. |
+| Regex pre-tokenization partitions input before BPE (pipeline and checkpoint examples) | Karpathy walkthrough, item `pretokenization`; Hugging Face Course Chapter 6, normalization/pre-tokenization material | Karpathy transcript 57:36–1:11:38; exact regex behavior is implementation/version-specific and the extraction does not reproduce the full GPT-2/GPT-4 patterns. The checkpoint table is explicitly attributed to the Hugging Face course and is labelled pre-tokenizer output, not final token IDs. | Supported with the existing qualifications. Do not present the transcript as validation of exact regex outputs. |
+| Special-token spellings are distinct from ordinary merges; API allow-lists control parsing | Karpathy walkthrough, item `special-tokens`; minbpe item `special-token-policy`; tiktoken encoding API | Karpathy transcript 1:18:15–1:28:42; minbpe locator: `exercise.md`, step 4 and `RegexTokenizer.encode`; tiktoken API is linked directly in the page. These are implementation-specific examples, not a universal API contract. | Supported. Preserve the warning about untrusted input and intentional insertion by a trusted formatting layer. |
+| A minimal BPE implementation is not equivalent to a model-compatible tokenizer (implementation comparison) | minbpe item `implementation-layers`; existing tiktoken/minbpe/Hugging Face implementation audit | Code-symbol locator: `BasicTokenizer`, `RegexTokenizer`, `GPT4Tokenizer`. Static inspection only; no execution or cross-library compatibility test. | Supported as an implementation-boundary comparison only. Do not imply behavioral equivalence or measured compatibility. |
+| SentencePiece is a toolkit supporting multiple model families, not one algorithm | SentencePiece documentation, item `library-versus-algorithm`; official SentencePiece project documentation | Locator: overview and supported-model information. The locator is broad and the documentation is mutable; configuration and behavior depend on version/model. | Supported for the category distinction. No claim is made about every option or exact runtime output. |
+| SentencePiece uses raw text and treats whitespace as a tokenizer convention | SentencePiece documentation, item `raw-text-and-whitespace` | Locator: overview and normalization documentation. This remains a broad section locator; no stable narrower anchor was recovered in the existing audit. | Retain the bounded statement. Do not add claims about exact normalization, byte fallback, sampling or decoding behavior. |
+| A teaching tokenizer and a pretrained GPT-2 tokenizer are distinct paths (Raschka resource caveat) | Raschka Chapter 2 item `toy-versus-pretrained-tokenizer`; existing Chapter 2 source audit | Locator: Chapter 2 simple-tokenizer and pretrained-GPT-2-tokenizer sections. The page links to the specific BPE notebooks and tests, but the inspected upstream revision was not recovered; keep `revision: null`. No fresh execution is claimed. | Supported as a distinction. Do not upgrade revision provenance or claim exhaustive compatibility. |
+| Historical byte-pair compression differs from NLP subword BPE (section “Historical distinction”) | Gage (1994), item `byte-pair-substitution`; Sennrich et al. (2016), historical source audit | Gage locator: §1 Theory, Listing 1, pp. 1 and 7; it supports the pair-replacement compression description, not a GPT tokenizer specification. Sennrich is an abstract-level historical check for subword segmentation in NMT; it is not evidence for GPT-style byte-level BPE. | Supported with the current distinction. Keep the two historical steps separate. |
+
+#### Candidate items deliberately not treated as evidence for current page claims
+
+- Karpathy `unicode-bytes` is primarily owned by the Unicode/UTF-8 lesson; the video is an optional resource here, not the proof for the Unicode lesson's detailed byte examples.
+- Karpathy `sentencepiece-multimodal` remains deferred. The optional video timestamp is a pointer to an out-of-scope extension, not a multimodal-tokenization claim in this page.
+- Gage `blockwise-processing-and-decoding` is not described in the published historical paragraph. The page does not claim the blockwise memory layout or stack-expansion details.
+- Gage `reported-benchmark` is not reproduced numerically. The paper is cited for historical context; no compression ratio, runtime, or superiority claim is made.
+- ByteByteGo `non-obvious-token-boundaries` is not cited in these pages. The whitespace/punctuation table is an LLM Lab explanatory example and must not be retro-attributed to ByteByteGo.
+- Vizuara `interactive-bpe-learning` is not cited in these pages; its course progression remains a candidate resource, not support for a published mechanism claim.
+- The four José Parreño items (`tokenization`, `tokenizer-families`, `token-count-confusion`, `encoding-decoding`) are not cited or used as evidence in the current tokenization-strategies pages. The token-count confusion is addressed independently in the bilingual `corpus-preparation` pages through an explicit distinction between training-token occurrences, vocabulary size, and model parameters; they do not import the article's “13 trillion tokens” figure. The proposed probability-knobs analogy does not appear in `language-modeling-math`, and the encoding/decoding item is not used to describe Transformer architecture. No unsupported claim needs correction in `tokenization-strategies` on this basis.
+
+#### Scope and remaining work
+
+This crosswalk establishes the evidence actually used by the current tokenization-strategies pages; it does not certify every claim in the broader tokenization hub or tokenizer-design-evaluation pages. The 19 candidate-destination count remains a source-graph measure, not a citation count. The current bilingual pages preserve the same core distinctions and qualifications in the inspected sections.
+
+Remaining work is limited to:
+1. Recheck the two broad SentencePiece locators only if a future page claim needs a more specific behavior or option; otherwise keep the honest overview-level locator.
+2. Recover an immutable Raschka revision only if historical Git evidence makes it possible; do not substitute the current upstream head.
+3. Verify FR/EN local links and graph projections on the commit that integrates the crosswalk.
+4. Keep visual-asset rights under #156 and rendered/manual/learner validation under #483/#447.
+
+No page text, extraction item, source identity, concept, relation, collection membership, or experiment is changed by this crosswalk.
