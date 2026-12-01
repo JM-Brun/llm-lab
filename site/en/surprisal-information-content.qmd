@@ -122,7 +122,7 @@ The logarithm base determines the unit: $2$ for bits, $e$ for nats, and $10$ for
 | $1/16$ | $4$ | $2.773$ | $1.204$ |
 | $1/100$ | $6.644$ | $4.605$ | $2$ |
 
-Decimal values are rounded to three places; the columns express the same information in three different units. A certain event has zero surprisal. In the idealized model, an event with zero probability has infinite surprisal; in practice, this means the model rules out an observation it nevertheless needs to account for.
+Decimal values are rounded to three places; the columns express the same information in three different units. A certain event has zero surprisal. In the idealized model, an event with zero probability has infinite surprisal. With finite logits and no masking, however, softmax assigns strictly positive probability to every vocabulary token; a zero corresponds to explicit exclusion (masking) or may arise through numerical underflow.
 
 ## Context determines probability — and therefore surprisal
 
@@ -271,6 +271,17 @@ $$
 $$
 
 NLL is therefore the total surprisal expressed in nats when the natural logarithm is used. It measures the probabilistic cost of the observed sequence under the model.
+
+For a corpus containing $N$ evaluated positions, the mean local NLL gives the empirical per-token cross-entropy:
+
+$
+\\widehat H(p_{\\text{data}},p_\\theta)
+=
+-\\frac{1}{N}\\sum_{i=1}^{N}
+\\ln p_\\theta(x_i\\mid x_{<i}).
+$
+
+This average evaluates the model's probabilities on observations drawn from the data. It must not be confused with the model's own entropy $H(p_\\theta)$, which is the expected surprisal when tokens are themselves drawn from the model's predictive distribution.
 
 This operation must not be confused with the other two branches of the computational spine:
 
