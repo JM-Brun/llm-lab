@@ -23,7 +23,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-generat
 
 [← Retour à la visite guidée : la génération](../gpt-generation-walkthrough.qmd)
 
-## Exercices
+## Vérifier l'idée essentielle
+
+Répondez d'abord sans ouvrir le corrigé ; les questions vérifient les invariants de la boucle de génération et les effets du décodage.
 
 1. Avec un prompt de 16 tokens, `context_length=16` et 4 tokens à générer : combien de passes avant sont exécutées, et avec quelles longueurs de fenêtre ?
 2. Pourquoi la sortie d'un modèle non entraîné est-elle incohérente, et pourquoi est-ce un résultat **attendu** plutôt qu'un bug ?
