@@ -8,7 +8,7 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/attention-score-scaling"
-scope: "Approfondit la justification du facteur 1/√dk de l'attention à produit scalaire : variance des produits scalaires sous hypothèses d'indépendance des composantes, simulation gaussienne, effet des écarts de scores sur la concentration du softmax et ses gradients, simulation numérique et limites du modèle simplifié ; ne reprend ni le calcul complet de l'attention, ni la contrainte causale, ni l'architecture multi-tête."
+scope: "Approfondit la justification du facteur 1/√dk de l'attention à produit scalaire : variance des produits scalaires sous hypothèses d'indépendance des composantes, simulation gaussienne reproductible, effet des écarts de scores sur la concentration du softmax et ses gradients et limites du modèle simplifié ; ne reprend ni le calcul complet de l'attention, ni la contrainte causale, ni l'architecture multi-tête."
 purpose: "Le lecteur doit pouvoir dériver l'ordre de grandeur √dk de l'écart-type des scores bruts, expliquer pourquoi la division par √dk ramène la variance proche de l'unité dans le modèle simplifié, et énoncer ce que ce raisonnement ne garantit pas pour des projections apprises."
 domain: "architectures-mechanisms"
 suggested_route:
