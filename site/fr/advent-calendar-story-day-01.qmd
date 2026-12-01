@@ -211,7 +211,7 @@ Une autre comparaison permet de visualiser les paramètres estimés dans cinq la
 
 *Ces courbes sont calculées à partir des paramètres du modèle publiés, puis normalisées par la fréquence au rang 1. Elles ne représentent pas les fréquences brutes observées ni un nouvel ajustement aux données. Les effectifs et les paramètres sont détaillés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues).*
 
-Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. Ce nombre fournit un repère concret, pas un seuil universel : la taille nécessaire dépend de la diversité du corpus, de la plage de rangs analysée, de la méthode d'estimation et de l'incertitude recherchée. Les auteurs comparent des corpus de 353 104 à plus de 6,3 millions d'occurrences ; leurs exposants de Zipf–Mandelbrot varient de 1,30 à 1,57 dans les cinq langues retenues ici. Ces valeurs ne sont pas directement interchangeables avec un exposant de Zipf simple.
+Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. À titre d'échelle, ce corpus de référence est environ **460 fois plus grand** que notre extrait de 217 occurrences. Ce nombre fournit un repère concret, pas un seuil universel : la taille nécessaire dépend de la diversité du corpus, de la plage de rangs analysée, de la méthode d'estimation et de l'incertitude recherchée. Les auteurs comparent des corpus de 353 104 à plus de 6,3 millions d'occurrences ; leurs exposants de Zipf–Mandelbrot varient de 1,30 à 1,57 dans les cinq langues retenues ici. Ces valeurs ne sont pas directement interchangeables avec un exposant de Zipf simple.
 
 ### Vérifier la stabilité d'une estimation
 
