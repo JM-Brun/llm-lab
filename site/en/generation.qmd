@@ -147,11 +147,7 @@ A low temperature concentrates probability on the leading token; a high temperat
 
 **Top-k** and **top-p** filters discard the least probable candidates before the draw; beam search and contrastive decoding follow other logics. The basic loop can be understood without them; their trade-offs are compared in [decoding strategies](decoding-strategies.qmd), and an [introduction by Nishanthan K](https://dev.to/nishanthan-k/core-elements-of-large-language-models-llms-tokens-context-windows-temperature-and-sampling-2m45) gives a first overview.
 
-::: {.callout-warning title="Common misconceptions"}
-- **“The model always picks the best token.”** The model does not pick: it supplies a distribution. Under sampling, “Aqueducts” can come out although “They” is more probable.
-- **“A high probability guarantees a correct token.”** The distribution reflects learned regularities, not the state of the world. A model can give 0.6 to a false continuation.
-- **“Repetitions are a bug.”** They can come from the decoding rule, greedy selection in particular, with no programming error.
-:::
+Three misconceptions are worth avoiding: the model does not choose a token—it supplies a distribution and the decoding rule decides; a high probability does not guarantee a correct continuation (a false continuation can receive 0.6); repetition can result from greedy selection without indicating a bug.
 
 ## From the prompt to subsequent tokens: prefill and decode
 

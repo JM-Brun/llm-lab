@@ -149,11 +149,7 @@ Une température basse concentre la probabilité sur le token de tête ; une tem
 
 Les filtres **top-k** et **top-p** écartent les candidats les moins probables avant le tirage ; la recherche par faisceau (*beam search*) et le décodage contrastif suivent d'autres logiques. La boucle de base se comprend sans eux ; leurs compromis sont comparés dans les [stratégies de décodage](decoding-strategies.qmd), et une [introduction de Nishanthan K](https://dev.to/nishanthan-k/core-elements-of-large-language-models-llms-tokens-context-windows-temperature-and-sampling-2m45) en donne un premier aperçu.
 
-::: {.callout-warning title="Idées reçues"}
-- **« Le modèle choisit toujours le meilleur token. »** Le modèle ne choisit pas : il fournit une distribution. Avec l'échantillonnage, « Je » peut sortir alors que « Vous » est plus probable.
-- **« Une probabilité élevée garantit un token correct. »** La distribution reflète des régularités apprises, pas l'état du monde. Un modèle peut donner 0,6 à une suite fausse.
-- **« Les répétitions sont un bug. »** Elles peuvent venir de la règle de décodage, la sélection gloutonne en particulier, sans erreur de programme.
-:::
+Trois erreurs sont à éviter : le modèle ne choisit pas le token — il fournit une distribution, puis la règle de décodage tranche ; une probabilité élevée ne garantit pas que la suite soit correcte (une suite fausse peut recevoir 0,6) ; une répétition peut venir de la sélection gloutonne sans signaler un bug.
 
 ## Du prompt aux tokens suivants : prefill et decode
 
