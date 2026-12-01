@@ -21,7 +21,7 @@ related: ["en/gpt-generation-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-generation-exercises", "level:applied", "language:en", "status:published"]
 -->
 
-[← Back to the guided tour: Génération du GPT](../gpt-generation-walkthrough.qmd)
+[← Back to the guided tour: generation](../gpt-generation-walkthrough.qmd)
 
 ## Exercises
 
