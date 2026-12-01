@@ -1439,9 +1439,9 @@ relations:
     rationale:
       fr: "La distribution conditionnelle représente les probabilités du prochain token conditionnées par un contexte ; la distribution lexicale décrit les fréquences marginales observées dans un corpus."
       en: "The conditional distribution represents next-token probabilities given a context; the lexical distribution describes marginal frequencies observed in a corpus."
-  - from: zipf-law
+  - from: heaps-law
     type: contrasts-with
-    to: heaps-law
+    to: zipf-law
     rationale:
       fr: "Zipf décrit la fréquence d'un type en fonction de son rang ; Heaps décrit la croissance du nombre de types en fonction du nombre d'occurrences. Les deux régularités portent sur des quantités différentes et ne sont reliées que sous des hypothèses particulières."
       en: "Zipf describes a type's frequency as a function of rank; Heaps describes the growth in the number of types as a function of occurrence count. The two regularities concern different quantities and are linked only under specific assumptions."
