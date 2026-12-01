@@ -88,29 +88,6 @@ Cette illustration originale s'inspire de [Ethayarajh (2019), *How Contextual ar
 
 Les dépendances entre positions ne se limitent pas à l’ambiguïté d’un mot : elles peuvent aussi concerner la référence d’un pronom. Cet exemple demande davantage d’analyse linguistique et est réservé à l’[approfondissement sur les représentations contextualisées](contextualized-representations-advanced.qmd).
 
-## Distinguer les étapes et les représentations
-
-| Objet | De quoi dépend-il ? | Dépend-il du contexte ? |
-|---|---|---|
-| ID du token | Vocabulaire et règles du tokenizer | Un token fixé garde son ID dans ce vocabulaire. Le découpage du texte, par exemple avec ou sans espace initial, peut changer le token obtenu. |
-| Vecteur de plongement initial du token (embedding) | Ligne sélectionnée dans la matrice de plongements | Non, pour une matrice et un ID fixes |
-| État caché à la couche $\ell$ | État de la couche précédente, information positionnelle et tokens accessibles selon le masque | Oui, en général |
-
-Deux confusions fréquentes viennent du mélange de ces étapes :
-
-- **« Le lookup comprend la phrase. »** Non. Il sélectionne une ligne apprise ; le contexte est intégré par les opérations ultérieures du réseau.
-- **« Le même token doit toujours avoir le même état caché. »** Non. Le lookup initial peut être identique alors que la position et le contexte modifient les représentations suivantes.
-
-Cela ne garantit pas non plus que le modèle représente les sens interprétés par un humain sous forme de groupes géométriques nettement séparés. La contextualisation est un mécanisme de calcul, pas la garantie d'une géométrie sémantique particulière.
-
-::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
-- **Même ID, même lookup :** avec une matrice fixe, les deux occurrences sélectionnent la même ligne.
-- **Position :** l'architecture introduit l'ordre selon son mécanisme (embedding absolu, RoPE, etc.).
-- **Contexte :** chaque bloc transforme l'état d'une position à partir des tokens auxquels elle peut accéder.
-- **Résultat :** les états cachés peuvent différer, sans garantir une représentation géométrique nette des « sens » humains.
-:::
-
-
 
 Le fil rouge se prolonge ensuite avec « Vous savez, moi je ne crois pas… ». Les tokens ajoutés occupent de nouvelles positions ; ils peuvent influer sur les états calculés à ces positions et aux suivantes, sans modifier les états déjà calculés aux positions antérieures dans un GPT causal.
 
@@ -134,6 +111,29 @@ Elle permet aussi de distinguer deux sources de variation :
 - l'**état caché** dépend des transformations successives et des informations auxquelles la position a accès.
 
 La page d'[exercices dédiée](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary) propose de tester cette frontière avec des cas concrets.
+
+
+## Distinguer les étapes et les représentations
+
+| Objet | De quoi dépend-il ? | Dépend-il du contexte ? |
+|---|---|---|
+| ID du token | Vocabulaire et règles du tokenizer | Un token fixé garde son ID dans ce vocabulaire. Le découpage du texte, par exemple avec ou sans espace initial, peut changer le token obtenu. |
+| Vecteur de plongement initial du token (embedding) | Ligne sélectionnée dans la matrice de plongements | Non, pour une matrice et un ID fixes |
+| État caché à la couche $\ell$ | État de la couche précédente, information positionnelle et tokens accessibles selon le masque | Oui, en général |
+
+Deux confusions fréquentes viennent du mélange de ces étapes :
+
+- **« Le lookup comprend la phrase. »** Non. Il sélectionne une ligne apprise ; le contexte est intégré par les opérations ultérieures du réseau.
+- **« Le même token doit toujours avoir le même état caché. »** Non. Le lookup initial peut être identique alors que la position et le contexte modifient les représentations suivantes.
+
+Cela ne garantit pas non plus que le modèle représente les sens interprétés par un humain sous forme de groupes géométriques nettement séparés. La contextualisation est un mécanisme de calcul, pas la garantie d'une géométrie sémantique particulière.
+
+::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
+- **Même ID, même lookup :** avec une matrice fixe, les deux occurrences sélectionnent la même ligne.
+- **Position :** l'architecture introduit l'ordre selon son mécanisme (embedding absolu, RoPE, etc.).
+- **Contexte :** chaque bloc transforme l'état d'une position à partir des tokens auxquels elle peut accéder.
+- **Résultat :** les états cachés peuvent différer, sans garantir une représentation géométrique nette des « sens » humains.
+:::
 
 ## Où se situe cette étape dans le modèle ?
 
