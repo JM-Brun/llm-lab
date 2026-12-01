@@ -53,18 +53,28 @@ These branches share the same predictive mechanism, but they are not one executi
 
 ## From a probability to the information of an observation
 
-Consider a fictional example. A model completes the prefix “The capital of France is…” and produces the following distribution. Here, each label represents exactly one token; a real tokenizer may segment these strings differently.
+Let us return to the recurring narrative example used throughout the learning path. The prompt supplied to the model is:
+
+> “C'est une bonne situation, ça, scribe ?”
+
+The observed continuation begins:
+
+> “Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation…”
+
+The first text is the **context**; the second is an **observation** that the model must be able to score. We are not asking the model to freely choose a continuation: for scoring, the prefix and continuation are known. We want to know what probability the model assigns to the token that begins that continuation.
+
+To make the calculation concrete, consider a toy distribution over four candidate tokens. The labels are readable renderings, not token IDs or claims about the segmentation of a particular tokenizer. The probabilities are fictional: they do not come from running GPT-2 or another model.
 
 | Candidate token | Predicted probability |
 |---|---:|
-| `Paris` | $0.80$ |
-| `Lyon` | $0.10$ |
-| `Marseille` | $0.05$ |
-| `Lille` | $0.05$ |
+| \`Je\` | $0.70$ |
+| \`Vous\` | $0.10$ |
+| \`C'est\` | $0.15$ |
+| \`Non\` | $0.05$ |
 
-![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Illustrative predictive distribution: Paris receives 80% probability, Lyon 10%, and Marseille and Lille 5% each. The observed target Lyon has 3.32 bits of surprisal, while the distribution entropy is about 1.02 bits." width=95%}
+![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Toy distribution over the candidate tokens Je, Vous, C'est and Non. The observed token Vous receives an illustrative probability of 10%, or 3.32 bits of surprisal; the distribution's mean entropy is about 1.32 bits." width=95%}
 
-Suppose the observed text nevertheless continues with `Lyon`. The probability $0.10$ indicates that the model assigned relatively little probability to this outcome. But how can we quantify how unexpected it was?
+The observed token that begins “Vous savez…” receives only $0.10$ here. This indicates that the continuation was not strongly favored by the toy model. But how can we quantify how unexpected it was?
 
 Information theory associates an amount of information with each outcome. This quantity is called **self-information**, also known as *surprisal*. It converts an event's probability into an information measure:
 
@@ -72,10 +82,10 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-where $p(x)\in(0,1]$ and the base $b>1$ determines the unit. For our target:
+where $p(x)\in(0,1]$ and the base $b>1$ determines the unit. For the target token in our example:
 
 $$
-I(\text{Lyon}\mid c)
+I(\text{Vous}\mid c)
 =-\log_2(0.10)
 \approx 3.32\text{ bits}.
 $$
@@ -122,14 +132,16 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Consider the token `Paris` in two fictional contexts.
+Now consider the exact GPT-2 token \`" situation"\` in the two contexts from our running example:
 
-| Context | Predicted probability of `Paris` | Surprisal |
-|---|---:|---:|
-| “The capital of France is…” | $0.80$ | $-\log_2(0.80)\approx0.32$ bits |
-| “The capital of Japan is…” | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
+| Prefix before the target | Use in the sentence | Fictional probability of token \`" situation"\` | Fictional surprisal |
+|---|---|---:|---:|
+| “C'est une bonne…” | A job or profession | $0.40$ | $-\log_2(0.40)\approx1.32$ bits |
+| “…de bonne ou de mauvaise…” | Circumstances or conditions | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
 
-The token is the same, but its surprisal differs because the conditional distributions change with context. Global frequency is therefore insufficient to predict local surprisal: a word that is common in a corpus may be unexpected after a particular prefix, while a globally rare form may be strongly expected in a specialized construction.
+The GPT-2 tokenizer examined in the [Text and data](text-data.qmd#the-text-to-model-path) lesson encodes the exact fragment \`" situation"\` as ID \`3074\` in the initial prompt. This ID belongs to that tokenizer and that exact fragment; it is not a property of the word across all models. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
+
+The same token can therefore receive different probabilities depending on the prefix. This is the key point: surprisal is not attached to the visible word, but to a target evaluated **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
 
 ## From surprisal to entropy: moving from one outcome to all possible outcomes
 
@@ -151,20 +163,20 @@ Entropy is the expected surprisal when the outcome is drawn from this distributi
 
 | Token | Probability | Surprisal | Contribution $p(x)I(x)$ |
 |---|---:|---:|---:|
-| `Paris` | $0.80$ | $0.32$ bits | $0.26$ bits |
-| `Lyon` | $0.10$ | $3.32$ bits | $0.33$ bits |
-| `Marseille` | $0.05$ | $4.32$ bits | $0.22$ bits |
-| `Lille` | $0.05$ | $4.32$ bits | $0.22$ bits |
+| `Je` | $0.70$ | $0.51$ bits | $0.36$ bits |
+| `Vous` | $0.10$ | $3.32$ bits | $0.33$ bits |
+| `C'est` | $0.15$ | $2.74$ bits | $0.41$ bits |
+| `Non` | $0.05$ | $4.32$ bits | $0.22$ bits |
 
 Therefore,
 
 $$
 H(X\mid c)
-\approx0.26+0.33+0.22+0.22
-\approx1.02\text{ bits}.
+\approx0.36+0.33+0.41+0.22
+\approx1.32\text{ bits}.
 $$
 
-Entropy (about $1.02$ bits) is lower than the surprisal of `Lyon` ($3.32$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas Lyon's surprisal concerns only one outcome. A rare outcome can contribute substantially to the average, but its weight remains small.
+Entropy (about $1.32$ bits) is lower than the surprisal of `Vous` ($3.32$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas the surprisal of token `Vous` concerns only one outcome. A rare outcome can contribute substantially to the average, but its weight remains small.
 
 Keep the distinction in mind: **surprisal = the score of an observed outcome; entropy = the expected surprisal under a distribution.** A very unlikely target can have high surprisal even when the full distribution has low entropy. For more, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson.
 
@@ -200,7 +212,7 @@ $$
 \sum_{t=1}^{T}-\log_2 p(x_t\mid x_{<t}).
 $$
 
-A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. Do not replace these conditional probabilities with marginal probabilities: the context changes the prediction.
+A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. For the complete observed continuation in our running example — preserved in the [first calendar story](advent-calendar-story-day-01.qmd) — each token is evaluated after the prefix that precedes it. Do not replace these conditional probabilities with marginal probabilities: the context changes at every position.
 
 ### Example: three observed tokens
 
@@ -241,7 +253,7 @@ p_\theta(v\mid c)
 {\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
 
-The scoring branch then uses the actually observed target token $y$. Given observed prefixes (*teacher forcing*), we extract $p_\theta(y\mid c)$ and calculate:
+The scoring branch then uses the actually observed target tokens. To evaluate the continuation “Vous savez…”, the model is successively given the observed prefixes — this is *teacher forcing* — and at each position we extract the probability of the next token actually present in the text. For the first target token $y$, we calculate:
 
 $$
 I_\theta(y\mid c)
