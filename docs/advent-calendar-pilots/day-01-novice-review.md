@@ -37,9 +37,9 @@ Ask openly first. Do not show the expected answer until the reader has responded
 
 1. **Main idea:** In your own words, what does the story say about how often words occur?
 2. **Building the ranking:** In the small count table in the story, why is “je” / “I” at rank 1, and what would make its rank change?
-3. **Graph:** What do the horizontal and vertical axes represent? What does a roughly straight line on log-log axes suggest, and what does it not prove?
+3. **Graphs:** What do the horizontal and vertical axes represent? What does a roughly straight line on log-log axes suggest, and what does it not prove? In the five-language comparison, are the curves raw observed frequencies or reconstructed model curves? What can that comparison show, and what can it not establish?
 4. **Transfer calculation:** With \(C=12,000\) and \(\alpha=1\), what frequency does the model predict at rank 6? Can you explain the calculation? This rank is deliberately different from the article's challenge so the question still tests transfer if the reader opened the solution.
-5. **Limits:** Name one reason not to treat the formula as an exact law for every word or every corpus.
+5. **Limits and sample size:** Name one reason not to treat the formula as an exact law for every word or every corpus. What does the 100,000-occurrence reference represent, and why is it not a universal minimum?
 6. **LLM connection:** What is one cautious implication of unequal lexical frequencies for language-model training data? What cannot be concluded from the Zipf curve alone?
 7. **Counting units:** Explain the difference between a lexical type, a lexical occurrence, a tokenizer token type and a tokenizer token occurrence. Give one case where the counts can coincide and one where they diverge. In the type-token ratio (TTR), what does *token* mean?
 8. **Marginal vs conditional:** The story counts 13 occurrences of « je » in 217 lexical occurrences (French) or 13 occurrences of “I” in 196 lexical occurrences (English). What does this marginal frequency tell us? Why does it not tell us the probability of the form after a particular prefix?
@@ -58,8 +58,8 @@ Score each item from 0 to 2. Record the reader's own words and do not infer unde
 |---|---|---|---|
 | Main idea | Cannot describe the imbalance | Recognizes frequent vs rare words, but not the rank-frequency idea | Explains the unequal distribution and rank-frequency relation |
 | Formula | Cannot interpret (r), (C), or (f(r)) | Understands some symbols but cannot use the relation | Correctly explains and applies the toy formula |
-| Log-log plot | Misreads axes or treats the line as proof | Understands one axis or the approximate trend | Explains axes and the limits of a straight-line interpretation |
-| Empirical limits | Treats Zipf as exact/universal | Mentions variation without a reason | Gives a relevant limitation or estimation caveat |
+| Log-log plot | Misreads axes, treats the line as proof, or mistakes fitted curves for raw data | Understands axes or the approximate trend but not the provenance of the multilingual curves | Explains axes, identifies reconstructed model curves and states what they can and cannot show |
+| Empirical limits | Treats Zipf as exact/universal or treats 100,000 as a guaranteed threshold | Mentions variation or sample size without explaining the limitation | Gives a relevant estimation caveat and explains why 100,000 is a study-specific reference, not a universal cutoff |
 | LLM implication | Makes an unsupported performance claim | Recognizes rare forms are less represented | Gives a cautious training-data implication and states a limit |
 | Counting units | Conflates forms, positions and token IDs | Distinguishes some levels but cannot explain the mapping | Distinguishes lexical/token types and occurrences, including coincidence and divergence |
 
@@ -72,6 +72,7 @@ The two language versions can be accepted after revision when each has been test
 - The reader can state the central idea without repeating the title or a sentence verbatim.
 - The reader can interpret rank and frequency and solve a transfer calculation at a new rank, with at most a small clarification.
 - The reader understands that a log-log straight line is evidence for an approximate relation over a range, not proof of a universal exact law.
+- The reader distinguishes observed corpus frequencies from the reconstructed Zipf–Mandelbrot model curves and does not interpret 100,000 occurrences as a universal threshold.
 - The reader can state one qualified implication for training data without claiming that lexical frequency alone determines model performance.
 - The distinction between lexical occurrence and tokenizer token is not a source of persistent confusion.
 - The observed reading time (excluding the interview) is reasonably close to the advertised duration, or the duration estimate is corrected.
