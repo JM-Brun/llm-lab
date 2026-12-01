@@ -18,9 +18,9 @@ suggested_route:
   previous: null
   next: null
 hierarchy:
-  parents: ["en/zipf-law-deep-dive"]
+  parents: ["en/advent-calendar-story-day-01"]
   children: []
-related: ["en/zipf-law-deep-dive", "en/lexical-richness-deep-dive", "en/exercises-zipf-law"]
+related: ["en/lexical-richness-deep-dive", "en/exercises-zipf-law"]
 tags: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advanced", "language:en", "status:published"]
 -->
 
