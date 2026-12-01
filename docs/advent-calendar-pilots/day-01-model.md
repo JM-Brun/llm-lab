@@ -9,7 +9,7 @@
 
 ### 1.1 Question directrice
 
-Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d’autres, et que permet réellement de conclure une distribution rang–fréquence ?
+Quelle forme mathématique décrit la décroissance des fréquences lexicales avec le rang, sur quelle plage l’approximation est-elle pertinente, et que permet réellement de conclure cet ajustement ?
 
 Les corpus de démonstration FR et EN sont deux textes indépendants, pas deux traductions d'un même extrait ; leurs comptages locaux ne doivent donc pas être comparés comme une mesure de différences entre langues.
 
@@ -21,7 +21,7 @@ Le classement décroissant est une opération de construction. La loi de Zipf es
 
 ### 1.2 Intention pédagogique
 
-Partir d’un court texte à la première personne, observer la répétition de « je » (et de « I » dans la version anglaise), puis construire pas à pas une distribution de fréquences. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
+Partir d’un court texte à la première personne comme support de comptage, puis déplacer rapidement l’attention vers la question scientifique : le tri construit une courbe décroissante, mais ne démontre pas une loi de puissance. Le lecteur construit la distribution, distingue données et modèle, puis confronte les courbes synthétiques à des paramètres estimés sur des corpus publiés. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
 
 Le lecteur doit comprendre ce que les données décrivent, comment le modèle les résume et ce qu’il ne permet pas d’inférer. L’histoire ne doit pas transformer une régularité empirique en loi universelle ni une description statistique en explication causale.
 
@@ -36,7 +36,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 | 5. Modèle | Loi de Zipf, `f(r) ∝ r^(-α)` | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
 | 6. Paramètres | `C`, `α`, puis `β` dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
 | 7. Lecture | Axes log–log, pente, résidus, estimation | Une droite apparente suffit-elle ? | Distinguer visualisation, ajustement et validation |
-| 8. Confrontation | Corpus réels, taille d’échantillon, genre, langue, période, segmentation, exposant estimé | La forme et l’exposant se stabilisent-ils quand le corpus grandit ? | Distinguer effet d’échelle, effet de composition et incertitude d’estimation |
+| 8. Confrontation | Courbes de corpus publiés, tailles d’échantillon, langue, unité et paramètres estimés | Que montrent les modèles ajustés, et que ne permettent-ils pas de comparer ? | Lire une comparaison multilingue sans confondre courbe reconstruite et fréquences observées ; situer le repère de 100 000 occurrences sans en faire un seuil universel |
 | 9. Connexion LLM | Fréquence marginale, distribution des tokens, contexte, probabilité conditionnelle et règle de chaîne | Qu’est-ce que le modèle prédit réellement ? | Distinguer fréquence agrégée, probabilité du prochain token et probabilité d’une séquence multi-token |
 | 10. Retour critique | Représentativité, causalité, diversité lexicale, limites | Que peut-on conclure ? | Formuler une conclusion circonscrite et défendable |
 
@@ -93,7 +93,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 
 | Destination | Contenu |
 |---|---|
-| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, taille du corpus, diversité lexicale, lecture log–log, fréquence marginale et prédiction conditionnelle |
+| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, courbes reconstruites à partir de paramètres publiés, repère de taille d’échantillon, lecture log–log, fréquence marginale et prédiction conditionnelle |
 | Deepen complémentaire | Zipf–Mandelbrot détaillée, études multilingues, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
 | Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
 | Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
@@ -115,7 +115,7 @@ Les valeurs qui décrivent la porte (titre, question, pages, statut éditorial, 
 model:
   id: advent-calendar-2026-day-01-zipf
   kind: page-conceptual-model
-  version: 2
+  version: 3
   language: fr
   status: in-progress
   calendar:
@@ -134,6 +134,12 @@ model:
   canonical_concepts:
     - word-frequency-distribution
     - zipf-law
+  empirical_evidence:
+    - source: Lavi-Rotbain and Arnon (2023)
+      use: reconstructed Zipf-Mandelbrot curves from published alpha/beta estimates; not raw observations
+      page: fr/zipf-law-deep-dive#observations-multilingues
+    - source: Koplenig (2018)
+      use: published rank-frequency observations and fits for two one-million-occurrence samples
   related_models:
     source_dossier: docs/advent-calendar-pilots/day-01-source-dossier.md
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md
