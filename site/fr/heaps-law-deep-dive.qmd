@@ -1,0 +1,95 @@
+---
+title: "La loi de Heaps : comment le vocabulaire grandit"
+subtitle: "Croissance des types, taille du corpus et relation conditionnelle avec Zipf"
+description-meta: "Approfondissement sur la loi de Heaps, la croissance du vocabulaire, l'exposant β_H et les hypothèses qui relient parfois Heaps à Zipf."
+keywords: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advanced", "language:fr", "status:published"]
+lang: fr
+toc: true
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/heaps-law-deep-dive"
+summary: "Étudie la croissance du nombre de types lexicaux avec la taille du corpus et les conditions du lien théorique entre les lois de Heaps et de Zipf."
+scope: "Définit V(N), K et β_H ; distingue croissance lexicale et distribution rang-fréquence ; examine le lien asymptotique sous échantillonnage indépendant, ses hypothèses, les effets de taille finie et les contre-exemples."
+purpose: "Comprendre ce que mesure la loi de Heaps et pourquoi la relation entre ses paramètres et ceux de Zipf dépend d'hypothèses précises."
+domain: "text-tokenization"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: ["fr/zipf-law-deep-dive"]
+  children: []
+related: ["fr/zipf-law-deep-dive", "fr/lexical-richness-deep-dive", "fr/exercises-zipf-law"]
+tags: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advanced", "language:fr", "status:published"]
+-->
+
+::: {.chapter-lead}
+La loi de Zipf décrit la fréquence d'une forme en fonction de son rang. La loi de Heaps décrit un autre phénomène : la croissance du nombre de formes distinctes quand on ajoute des occurrences au corpus. Les deux lois portent sur des quantités différentes ; leur relation éventuelle dépend du modèle de génération et des hypothèses de calcul.
+:::
+
+**Retour à l'article principal :** [Des fréquences lexicales à la loi de Zipf](advent-calendar-story-day-01.qmd).  
+**Approfondir la mesure de la diversité lexicale :** [Richesse lexicale et rapport type-token](lexical-richness-deep-dive.qmd).
+
+## La croissance du vocabulaire
+
+La **richesse lexicale** peut d'abord être abordée par une question de comptage : combien de types distincts observe-t-on quand le nombre d'occurrences augmente ? La loi de Heaps décrit souvent cette croissance par :
+
+$$
+V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
+$$
+
+où $N$ est le nombre d'occurrences lexicales et $V(N)$ le nombre de types distincts observés. $K$ est un facteur d'échelle ; $\beta_H$ décrit la croissance sous-linéaire du nombre de types sur la plage où cette approximation est pertinente. Ces paramètres dépendent du corpus, des unités et du régime observé : ils ne constituent pas des constantes universelles d'une langue.
+
+| Loi | Question | Quantité décrite |
+|---|---|---|
+| **Zipf** | Quelle fréquence a le type de rang $r$ ? | $f(r)$ |
+| **Heaps** | Combien de types distincts observe-t-on après $N$ occurrences ? | $V(N)$ |
+
+La loi de Zipf décrit donc la fréquence d'un type en fonction de son rang ; la loi de Heaps décrit la croissance du vocabulaire quand le corpus s'allonge.
+
+## Dans quelles conditions les deux lois sont-elles reliées ?
+
+La **richesse lexicale** pose une autre question : combien de types distincts observe-t-on quand le nombre d'occurrences augmente ? La loi de Heaps décrit souvent cette croissance par :
+
+$$
+V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
+$$
+
+où $N$ est le nombre d'occurrences lexicales et $V(N)$ le nombre de types distincts observés.
+
+| Loi | Question | Quantité décrite |
+|---|---|---|
+| **Zipf** | Quelle fréquence a le type de rang $r$ ? | $f(r)$ |
+| **Heaps** | Combien de types distincts observe-t-on après $N$ occurrences ? | $V(N)$ |
+
+La loi de Zipf décrit donc la fréquence d'un type en fonction de son rang ; la loi de Heaps décrit la croissance du vocabulaire quand le corpus s'allonge.
+
+Sous une hypothèse idéale de **tirages aléatoires indépendants** à partir d'une distribution de Zipf stricte, et dans la limite d'un système très grand, une relation peut être dérivée :
+
+$$
+\beta_H =
+\begin{cases}
+1/\alpha, & \alpha>1,\\
+1, & 0<\alpha\leq 1.
+\end{cases}
+$$
+
+Cette relation est une conséquence de ce modèle de tirage, pas une identité générale entre les deux lois. Elle dépend de la distribution supposée, de la définition des unités et de la limite asymptotique considérée. Le cas $\beta_H=1$ correspond à une croissance linéaire du vocabulaire, à la frontière du régime sous-linéaire usuel ; il montre qu'on ne peut pas déduire automatiquement une loi de Heaps sous-linéaire de la loi de Zipf, notamment lorsque $\alpha$ est proche de 1. Dans les textes réels, où la courbe n'est pas une puissance pure sur toute la plage, ce lien peut au mieux décrire un régime asymptotique — hauts rangs, formes rares et séquences longues. Tria, Loreto et Servedio (2018) soulignent que le résultat dépend de la procédure de tirage et que les effets de taille finie peuvent modifier la relation. Les exposants $\alpha$ et $\beta_H$ ne mesurent donc pas la même chose. Le symbole $\beta$ est aussi utilisé pour le décalage de la loi de Zipf–Mandelbrot : $\beta_H$ désigne ici l'exposant de Heaps et ne doit pas être confondu avec ce paramètre. Font-Clos et Corral (2015) montrent toutefois qu'avec une définition soigneuse du système de Zipf, la croissance du nombre de types peut être convexe en échelle log–log plutôt que suivre une unique loi de Heaps ; ils observent un comportement proche dans de vrais livres. Les effets de taille finie comptent donc. La relation $\beta_H=1/\alpha$ ne doit pas être utilisée comme une règle universelle. [Lire leur étude sur la convexité de la croissance type-token](https://doi.org/10.1103/PhysRevLett.114.238701).
+
+## Pourquoi la relation n'est-elle pas universelle ?
+
+
+La relation entre les exposants ne doit pas être interprétée comme une identité générale. Elle dépend de la procédure de tirage, de la distribution supposée, de la définition des unités et de la limite asymptotique. Tria, Loreto et Servedio (2018) soulignent le rôle de la procédure de génération et des effets de taille finie. Font-Clos et Corral (2015) montrent qu'avec une définition soigneuse d'un système de Zipf, la croissance du nombre de types peut être convexe en échelle log–log plutôt que suivre une loi de Heaps unique ; ils observent un comportement proche dans de vrais livres. Les effets de taille finie comptent donc.
+
+**À retenir :** les exposants $\alpha$ et $\beta_H$ ne mesurent pas la même chose. La relation $\beta_H=1/\alpha$ ne doit pas être utilisée comme une règle universelle.
+
+## Sources
+
+- Font-Clos, F., Boleda, G. et Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033).
+- Tria, F., Loreto, V. et Servedio, V. D. P. (2018), [*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*](https://doi.org/10.3390/e20100752).
+- Font-Clos, F. et Corral, Á. (2015), [*Log-log Convexity of Type-Token Growth in Zipf's Systems*](https://doi.org/10.1103/PhysRevLett.114.238701).
+
+::: {.language-switch}
+**Langue :** [Français](heaps-law-deep-dive.qmd) · [English](../en/heaps-law-deep-dive.qmd)
+:::
