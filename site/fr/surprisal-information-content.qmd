@@ -124,7 +124,7 @@ La base du logarithme fixe l'unité : $2$ pour les bits, $e$ pour les nats et $1
 | $1/16$ | $4$ | $2{,}773$ | $1{,}204$ |
 | $1/100$ | $6{,}644$ | $4{,}605$ | $2$ |
 
-Les valeurs décimales sont arrondies à trois décimales ; les colonnes expriment la même information dans trois unités différentes. Un événement certain a un surprisal nul. Dans le modèle idéal, un événement de probabilité nulle a un surprisal infini ; en pratique, cela signifie que le modèle exclut une observation qu'il doit pourtant prendre en compte.
+Les valeurs décimales sont arrondies à trois décimales ; les colonnes expriment la même information dans trois unités différentes. Un événement certain a un surprisal nul. Dans le modèle idéal, un événement de probabilité nulle a un surprisal infini. Avec des logits finis et sans masquage, une softmax attribue toutefois une probabilité strictement positive à chaque token du vocabulaire ; un zéro correspond à une exclusion explicite (masquage) ou peut apparaître par sous-flux numérique.
 
 ## Le contexte détermine la probabilité — donc le surprisal
 
@@ -273,6 +273,17 @@ $$
 $$
 
 La NLL est donc le surprisal total exprimé en nats lorsque le logarithme naturel est utilisé. Elle mesure le coût probabiliste de la séquence observée sous le modèle.
+
+Sur un corpus contenant $N$ positions évaluées, la moyenne des NLL locales donne l'entropie croisée empirique par token :
+
+$
+\\widehat H(p_{\\text{data}},p_\\theta)
+=
+-\\frac{1}{N}\\sum_{i=1}^{N}
+\\ln p_\\theta(x_i\\mid x_{<i}).
+$
+
+Cette moyenne évalue les probabilités du modèle sur des observations issues des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
 
 Cette opération ne doit pas être confondue avec les deux autres branches du fil rouge :
 
