@@ -12,7 +12,7 @@
 | Companion QMD files | 51 | 51 | Exact |
 | PAGE-MAP companion IDs | 51 | 51 | Present and language-qualified |
 | Companion return links | 51 | 51 | Present |
-| Learning-page links to companion | 51 | 51 | Present in normal reading flow |
+| Associated source-page links to companion | 51 | 51 | Present in normal reading flow |
 | Links found only inside collapsed resource blocks | 0 | 0 | None |
 
 The catalogue, Quarto render list and nested Practice navigation were independently reconciled on current `main`: each language has the same 51 companion destinations in all three projections. The standalone experimental-evaluation guide and the catalogue index remain outside the 51-page companion denominator. The 84 PAGE-MAP records with `destination:practice` are a different grain and are not used as a substitute.
@@ -77,14 +77,14 @@ All 51 companion pairs were inspected. The following table records the companion
 
 ## 3. Interpretation of shared and non-canonical relationships
 
-The 51 entries are unique companion destinations, not 51 mandatory one-to-one prerequisite edges. Preserve these distinctions:
+The 51 entries are unique companion destinations, not 51 mandatory one-to-one lesson edges. Two destinations deliberately sit outside a simple lesson-to-companion mapping (the calendar story and the revision bridge). Preserve these distinctions:
 
 - **Shared destination:** `text-data` also serves the `language-representation` bridge. This is intentional and was reconciled in #1827/#1834; do not create a duplicate companion.
 - **Thematic practice collections:** Generation and Attention companions link to broader collections. A collection link is not a second per-lesson companion.
 - **Integrated transfer:** `document-retrieval` has a focused companion and a separate end-to-end RAG/memory companion. Keep both; they test different scopes.
 - **Calendar activity:** the Zipf companion belongs to the Day 01 story and the Zipf activity; it is not evidence for a new canonical Understand lesson.
 - **Revision bridge:** `compression-revision` has its own practice companion but is not an additional core lesson.
-- **Cross-topic `related` metadata:** multiple related IDs provide context and discovery. They do not replace the first explicit return link or imply that every related page shares the companion.
+- **Cross-topic `related` metadata:** multiple related IDs provide context and discovery. They do not replace the explicit return link to the associated lesson, story or revision page, or imply that every related page shares the companion.
 
 The two localized filenames (`probabilites` / `probabilities` and `vraisemblance` / `likelihood`) are intentional and all lesson links use the corresponding language-specific path.
 
