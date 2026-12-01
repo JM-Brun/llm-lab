@@ -214,11 +214,9 @@ A second comparison helps visualize estimated parameters across five languages. 
 
 In this study, the main estimates use at least **100,000 lexical occurrences**. This provides a concrete reference point, not a universal threshold: the required size depends on corpus diversity, the rank range analyzed, the estimation method and the desired uncertainty. The authors compare corpora ranging from 353,104 to more than 6.3 million occurrences; the Zipf–Mandelbrot exponents for the five languages shown here range from 1.30 to 1.57. These values are not directly interchangeable with an exponent from a simple Zipf fit.
 
-### Corpus size and lexical diversity
+### Checking estimate stability
 
-A corpus of 196 occurrences lets us construct a distribution, but not estimate its exponent reliably. One study of child-directed speech uses at least 100,000 occurrences for its main estimates; Koplenig (2018), for example, compares samples of one million occurrences. These are methodological reference points, not universal thresholds. The required size also depends on corpus diversity, rank range, counted unit, fitting method and desired uncertainty.
-
-In Lavi-Rotbain and Arnon’s (2023) comparison, the five corpora shown here yield Zipf–Mandelbrot exponents between 1.30 and 1.57. These values are not intrinsic constants of the languages and are not directly interchangeable with a simple Zipf exponent. Detailed data and stability analyses are presented in the [deep dive](zipf-law-deep-dive.qmd#sample-size-and-language).
+The 100,000-occurrence reference does not guarantee reliability by itself. To check whether an exponent is usable, compare nested samples from the same corpus, keeping the units, conventions, method and rank range fixed. Track the estimate of $\alpha$, its uncertainty and the residuals. If added text reveals new rare forms or several regimes, a single straight line may remain inadequate. Heaps’ law describes the growth in the number of types as occurrences accumulate: it answers a different question from Zipf’s law. The assumptions linking their exponents are examined in the [deep dive on sample size and lexical richness](zipf-law-deep-dive.qmd#sample-size-and-language).
 
 
 ## 4. Corpus frequency and LLM prediction
