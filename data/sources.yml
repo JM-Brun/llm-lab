@@ -1442,6 +1442,7 @@ sources:
       audiences: [researcher, practitioner]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-10-30"
         status: partially-scanned
@@ -3842,6 +3843,7 @@ sources:
       audiences: [learner, practitioner, educator, researcher]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-11-10"
         status: partially-scanned
@@ -3880,6 +3882,7 @@ sources:
       audiences: [learner, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-11-10"
         status: partially-scanned
@@ -4575,6 +4578,7 @@ sources:
       audiences: [learner, practitioner, researcher, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-11-16"
         status: partially-scanned
@@ -4622,6 +4626,7 @@ sources:
       audiences: [practitioner, researcher, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-11-16"
         status: partially-scanned
