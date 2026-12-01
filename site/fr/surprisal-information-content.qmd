@@ -261,7 +261,7 @@ p_\theta(v\mid c)
 {\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
 
-La branche scoring utilise ensuite les tokens cibles réellement observés. Pour évaluer la continuation « Vous savez… », le modèle reçoit successivement les préfixes observés : c'est le *teacher forcing*. À chaque position, le préfixe fourni contient le contexte initial et les tokens précédents de la continuation réelle, plutôt que des tokens générés par le modèle. Cette procédure permet de scorer une séquence connue ; elle ne met pas à jour les paramètres. Pour le premier token cible $y$, on calcule :
+La branche scoring utilise ensuite les tokens cibles réellement observés. On parle souvent de *scoring avec teacher forcing* : à chaque position, le modèle est conditionné par le contexte initial et les tokens précédents de la continuation réelle, plutôt que par des tokens générés par le modèle. Dans un Transformer causal, ces positions n'ont pas besoin d'être traitées une à une : le contexte et les tokens observés de la continuation peuvent être fournis ensemble lors d'un seul *forward pass*, avec un décalage d'une position entre entrées et cibles et un masque causal qui empêche l'accès aux tokens futurs. Cette procédure permet de scorer une séquence connue ; elle ne met pas à jour les paramètres. Pour le premier token cible $y$, on calcule :
 
 $$
 I_\theta(y\mid c)
