@@ -24,11 +24,11 @@ days:
     id: zipf-law
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1653"
     door:
-      fr: "Pourquoi le mot « je » revient-il si souvent ?"
-      en: "Why does the word “I” appear so often?"
+      fr: "Quelle forme suit la distribution des fréquences lexicales ?"
+      en: "What shape does the distribution of word frequencies follow?"
     question:
-      fr: "Quelle régularité statistique se cache derrière le classement des fréquences lexicales ?"
-      en: "What statistical regularity hides behind word-frequency rankings?"
+      fr: "Quelle loi mathématique peut approximer la décroissance des fréquences selon leur rang, et dans quelles limites ?"
+      en: "What mathematical law can approximate the decline in frequency with rank, and within what limits?"
     deepen_domain: "Texte, langage et statistiques"
     lesson_page:
       fr: "fr/advent-calendar-story-day-01"
