@@ -2480,12 +2480,12 @@
       "purpose": "Calculate the surprisal of an observed token, distinguish it from predictive entropy, and decompose a sequence score.",
       "covered_stages": [],
       "section_headings": [
-        "Surprise is not an emotion",
-        "Measuring the self-information of an event",
-        "Why use a negative logarithm?",
-        "From events to sequences: the chain rule",
-        "Example: three observed tokens",
-        "The same event can have different surprisal in different contexts"
+        "Starting point: a model predicts the next token",
+        "From a probability to the information of an observation",
+        "Why a negative logarithm? And which unit?",
+        "Context determines probability — and therefore surprisal",
+        "From surprisal to entropy: moving from one outcome to all possible outcomes",
+        "From an observed token to a sequence: the chain rule"
       ],
       "route": {
         "previous": null,
