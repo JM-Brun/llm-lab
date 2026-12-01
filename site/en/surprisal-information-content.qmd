@@ -307,7 +307,7 @@ $$
 
 This average facilitates some comparisons, but it does not solve everything: different tokenizers may split the same text into different numbers of tokens. Average surprisal “per token” is therefore comparable only when the tokenizer, normalization, and evaluated positions are specified. Measures per character or byte can also be reported.
 
-We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. Perplexity also depends on the base used for cross-entropy: with entropy in nats, it is $\exp(H)$; with entropy in bits, it is $2^H$.
+We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. **Perplexity** exponentiates average cross-entropy: when mean NLL is expressed in nats, $\operatorname{PPL}=\exp(\overline{\operatorname{NLL}})$; when it is expressed in bits, $\operatorname{PPL}=2^{\overline{I}}$.
 
 ## What surprisal does — and does not — tell us about an LLM
 
