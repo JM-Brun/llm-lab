@@ -3789,7 +3789,7 @@ sources:
       audiences: [learner, practitioner, researcher, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
-    collections: [qkv-attention]
+    collections: [qkv-attention, positional-encoding]
     scan_history:
       - accessed_at: "2026-11-10"
         status: partially-scanned
