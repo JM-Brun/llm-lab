@@ -121,13 +121,13 @@ Les deux travaux ne justifient donc pas une règle universelle du type « les la
 
 Un modèle peut reproduire le format sans avoir identifié la règle pertinente. Il peut aussi être sensible à l'ordre des exemples, aux exemples contradictoires ou à des détails non pertinents. L'ICL ne garantit donc ni une généralisation correcte ni une compréhension de la tâche au sens humain.
 
-::: {.callout-note collapse="true" title="Approfondissement : hypothèses mécanistes"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Approfondissement : hypothèses mécanistes"}
 Le calcul conditionné par les exemples décrit le comportement observable. Les recherches sur les mécanismes de cette adaptation examinent la reconnaissance de motifs, l'inférence sur la règle qui a généré les exemples, l'apprentissage implicite d'algorithmes pendant le préentraînement et les circuits d'attention qui facilitent la copie ou l'association entre exemples.
 
 Les *induction heads* sont un mécanisme étudié dans certains Transformers : une tête peut exploiter l'information écrite par une tête précédente pour retrouver une occurrence antérieure du token courant et reprendre le token qui la suivait. Olsson et al. (2022) apportent des preuves mécanistes et causales fortes dans de petits Transformers *attention-only*, notamment par ablation directe. Pour les modèles plus grands avec MLP, leur hypothèse d'un rôle majoritaire des induction heads repose surtout sur des indices indirects et corrélationnels ; les auteurs la présentent comme préliminaire, pas comme une conclusion établie.
 :::
 
-::: {.callout-note collapse="true" title="Approfondissement : une explication par inférence bayésienne"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Approfondissement : une explication par inférence bayésienne"}
 Xie et al. (2022) proposent un cadre théorique dans lequel les documents de préentraînement partagent un **concept latent** $\theta$. Les exemples du prompt partagent eux aussi un concept $\theta^*$. Le modèle peut alors exploiter le prompt en inférant ce concept à partir des exemples et en calculant une distribution prédictive qui marginalise les concepts possibles.
 
 Le résultat est formalisé sous des hypothèses explicites, notamment une distribution de préentraînement construite comme un mélange de modèles de Markov cachés (HMM), une structure de délimiteurs et une condition de distinguabilité entre concepts. Les auteurs montrent aussi que la longueur des exemples d'entrée peut apporter de l'information, au-delà de la seule correspondance entrée-sortie.
@@ -137,7 +137,7 @@ Leurs expériences sur GINC, un jeu de données synthétique construit à partir
 Voir [Xie et al. (2022), ICLR](https://openreview.net/forum?id=RdJVFCHjUMI).
 :::
 
-::: {.callout-note collapse="true" title="Approfondissement : étudier l'ICL expérimentalement"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Approfondissement : étudier l'ICL expérimentalement"}
 
 Pour distinguer apprentissage de la règle et simple imitation :
 

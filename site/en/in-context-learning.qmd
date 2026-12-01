@@ -121,13 +121,13 @@ The two papers therefore do not support a universal rule such as “correct labe
 
 A model may reproduce a format without identifying the relevant rule. It may also be sensitive to example order, contradictory demonstrations, or irrelevant details. ICL therefore guarantees neither correct generalization nor human-like understanding of the task.
 
-::: {.callout-note collapse="true" title="Further exploration: mechanistic hypotheses"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Further exploration: mechanistic hypotheses"}
 Computing a continuation conditioned on the examples describes the observable behavior. Research on the mechanisms behind this adaptation examines pattern recognition, inference about the rule that generated the examples, implicit learning of algorithms during pretraining, and attention circuits that facilitate copying or associations between examples.
 
 *Induction heads* are a mechanism studied in some Transformers: one head can use information written by a previous head to find an earlier occurrence of the current token and retrieve the token that followed it. Olsson et al. (2022) provide strong mechanistic and causal evidence in small *attention-only* Transformers, including direct ablations. For larger models with MLPs, their hypothesis that induction heads explain most ICL relies mainly on indirect and correlational evidence; the authors describe it as preliminary rather than established.
 :::
 
-::: {.callout-note collapse="true" title="Further exploration: a Bayesian-inference explanation"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Further exploration: a Bayesian-inference explanation"}
 Xie et al. (2022) propose a theoretical framework in which pretraining documents share a **latent concept** $\theta$. Prompt examples share a concept $\theta^*$ as well. The model can then use the prompt by inferring this concept from the examples and computing a predictive distribution that marginalizes over possible concepts.
 
 The result is formalized under explicit assumptions, including a pretraining distribution built as a mixture of hidden Markov models (HMMs), a delimiter structure, and a distinguishability condition between concepts. The authors also show that the length of input examples can provide information beyond the input-output mapping alone.
@@ -137,7 +137,7 @@ Their experiments on GINC, a synthetic dataset constructed from mixtures of HMMs
 See [Xie et al. (2022), ICLR](https://openreview.net/forum?id=RdJVFCHjUMI).
 :::
 
-::: {.callout-note collapse="true" title="Further exploration: experimental study of ICL"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Further exploration: experimental study of ICL"}
 
 To distinguish rule learning from simple imitation:
 
