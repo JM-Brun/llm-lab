@@ -1,6 +1,6 @@
 ---
-title: "How many bits of surprise does an event contain?"
-subtitle: "From the next token to surprisal: following an LLM's scoring branch"
+title: "Measuring the unexpected: from the next token to surprisal"
+subtitle: "From the probability of an observed target to a sequence score"
 description-meta: "Understand how a predictive distribution measures the information of an observed token, how token surprisals add up across a sequence, and how surprisal differs from entropy and loss."
 keywords: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:en", "status:published"]
 lang: en
@@ -53,13 +53,13 @@ These branches share the same predictive mechanism, but they are not one executi
 
 ## From a probability to the information of an observation
 
-Let us return to the recurring narrative example used throughout the learning path. The prompt supplied to the model is:
+Let us return to the recurring French example used throughout the learning path. The prompt supplied to the model is:
 
-> “C'est une bonne situation, ça, scribe ?”
+> “C'est une bonne situation, ça, scribe ?” *(roughly: “Is this a good situation, scribe?”)*
 
 The observed continuation begins:
 
-> “Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation…”
+> “Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation…” *(roughly: “You know, I don't think there are good or bad situations…”)*
 
 The first text is the **context**; the second is an **observation** that the model must be able to score. We are not asking the model to freely choose a continuation: for scoring, the prefix and continuation are known. We want to know what probability the model assigns to the token that begins that continuation.
 
@@ -132,16 +132,16 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Now consider the exact GPT-2 token `" situation"` in the two contexts from our running example:
+Now consider the visible form `situation` in the two contexts from our running example. In the initial prompt, the GPT-2 tokenizer verified in the French [Text and data lesson](../fr/text-data.qmd#le-parcours-du-texte-au-modèle) encodes the exact fragment `" situation"` (including its leading space) as ID `3074`:
 
 | Prefix before the target | Use in the sentence | Fictional probability of token `" situation"` | Fictional surprisal |
 |---|---|---:|---:|
 | “C'est une bonne…” | A job or profession | $0.40$ | $-\log_2(0.40)\approx1.32$ bits |
 | “…de bonne ou de mauvaise…” | Circumstances or conditions | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
 
-The GPT-2 tokenizer examined in the [Text and data](text-data.qmd#the-text-to-model-path) lesson encodes the exact fragment `" situation"` as ID `3074` in the initial prompt. This ID belongs to that tokenizer and that exact fragment; it is not a property of the word across all models. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
+This ID belongs to GPT-2 and that exact fragment; it is not a property of the word across all models. To compare both occurrences rigorously, the tokenization of the complete continuation must be checked: if they produce the same ID, we are comparing the same token under two different prefixes; if the tokenizer segments them differently, we must compare the probability of the corresponding token sequence. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
 
-The same token can therefore receive different probabilities depending on the prefix. This is the key point: surprisal is not attached to the visible word, but to a target evaluated **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
+When segmentation is identical, the same token can receive different probabilities depending on the prefix. This is the key point: surprisal is not attached to the visible word, but to a target evaluated **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
 
 ## From surprisal to entropy: moving from one outcome to all possible outcomes
 
@@ -212,7 +212,7 @@ $$
 \sum_{t=1}^{T}-\log_2 p(x_t\mid x_{<t}).
 $$
 
-A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. For the complete observed continuation in our running example — preserved in the [first calendar story](advent-calendar-story-day-01.qmd) — each token is evaluated after the prefix that precedes it. Do not replace these conditional probabilities with marginal probabilities: the context changes at every position.
+A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. For the complete observed continuation in our running example — preserved in the [French first calendar story](../fr/advent-calendar-story-day-01.qmd) — each token is evaluated after the prefix that precedes it. Do not replace these conditional probabilities with marginal probabilities: the context changes at every position.
 
 ### Example: three observed tokens
 
