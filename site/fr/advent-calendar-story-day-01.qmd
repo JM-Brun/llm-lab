@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*Calendrier de l’Avent 2026 · Porte 1 · environ 15 minutes*
+*Calendrier de l’Avent 2026 · Porte 1 · environ 20 minutes*
 
 Un classement de formes lexicales produit toujours une suite de fréquences décroissantes : c’est la conséquence du tri. La question scientifique commence après cette opération : **quelle forme mathématique décrit cette décroissance, et sur quelle plage de rangs le modèle est-il pertinent ?** Nous allons construire une distribution à partir d’un court extrait, distinguer observation et modèle, puis confronter cette première intuition à des résultats publiés sur des corpus plus vastes.
 
