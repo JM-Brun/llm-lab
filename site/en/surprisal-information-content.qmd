@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["en/deepen"]
   children: []
-related: ["en/entropy", "en/likelihood", "en/cross-entropy", "en/language-modeling-math", "en/experience-information-theory", "en/logits"]
+related: ["en/entropy", "en/likelihood", "en/cross-entropy", "en/language-modeling-math", "en/experience-information-theory", "en/logits", "en/probabilities"]
 tags: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:en", "status:published"]
 -->
 
