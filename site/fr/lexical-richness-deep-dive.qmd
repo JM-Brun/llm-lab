@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/advent-calendar-story-day-01"]
   children: []
-related: ["fr/heaps-law-deep-dive", "fr/exercises-zipf-law"]
+related: ["fr/zipf-law-deep-dive", "fr/heaps-law-deep-dive"]
 tags: ["type:deep-dive", "destination:deepen", "topic:lexical-richness", "level:advanced", "language:fr", "status:published"]
 -->
 
@@ -63,7 +63,7 @@ La page conserve ici les mesures et associations explicitement documentées dans
 
 - [La loi de Zipf](zipf-law-deep-dive.qmd) décrit la fréquence d'une forme en fonction de son rang.
 - [La loi de Heaps](heaps-law-deep-dive.qmd) décrit la croissance du nombre de types distincts avec le nombre d'occurrences.
-- [Les exercices Zipf](exercises-zipf-law.qmd) permettent de construire et d'examiner une distribution rang–fréquence.
+- [L'approfondissement Zipf](zipf-law-deep-dive.qmd) examine les modèles, comparaisons de corpus et limites empiriques.
 
 ## Sources
 
