@@ -100,6 +100,8 @@
       - Language statistics
         - [From lexical frequencies to Zipf’s law](advent-calendar-story-day-01.html)
         - [Beyond Zipf’s law: data, uses, and limits](zipf-law-deep-dive.html)
+        - [Heaps’ law: how vocabulary grows](heaps-law-deep-dive.html)
+        - [Lexical richness: what is actually measured?](lexical-richness-deep-dive.html)
     - Probabilistic formalization and the training chain
       - [How many bits of surprise does an event contain?](surprisal-information-content.html)
       - [The mathematics of language modeling](language-modeling-math.html)
