@@ -1058,7 +1058,15 @@ concepts:
       fr: "Régularité empirique décrivant la croissance du nombre de types lexicaux distincts V(N) en fonction du nombre d'occurrences lexicales N, souvent approchée sur une plage donnée par V(N) ≈ K N^{β_H}, avec 0 < β_H < 1 dans le régime sous-linéaire usuel. L'exposant dépend du corpus, des unités et du régime observé ; la loi décrit la croissance du vocabulaire et non la fréquence d'un type en fonction de son rang."
       en: "Empirical regularity describing the growth in the number of distinct lexical types V(N) as a function of lexical occurrences N, often approximated over a given range by V(N) ≈ K N^{β_H}, with 0 < β_H < 1 in the usual sublinear regime. The exponent depends on the corpus, counted units and observed regime; the law describes vocabulary growth, not a type's frequency as a function of rank."
     domains: [probabilistic-foundations-training, text-tokenization]
-    resources: [fr/advent-calendar-story-day-01, en/advent-calendar-story-day-01, fr/zipf-law-deep-dive, en/zipf-law-deep-dive]
+    resources: [fr/advent-calendar-story-day-01, en/advent-calendar-story-day-01, fr/heaps-law-deep-dive, en/heaps-law-deep-dive]
+  - id: lexical-richness
+    importance: supporting
+    labels: {fr: "Richesse lexicale", en: "Lexical richness"}
+    definitions:
+      fr: "Objet d'analyse portant sur la variété des formes lexicales observées dans un texte ou un corpus. Il ne se confond ni avec la fréquence d'une forme selon son rang (Zipf), ni avec le seul nombre de types distincts observés à une taille donnée ; toute mesure doit préciser l'unité et le protocole de comparaison, notamment la longueur."
+      en: "An object of analysis concerning the variety of lexical forms observed in a text or corpus. It is distinct from a form's frequency as a function of rank (Zipf) and from the raw number of distinct types observed at one sample size; any measure must specify the counted unit and comparison protocol, especially text length."
+    domains: [probabilistic-foundations-training, text-tokenization]
+    resources: [fr/lexical-richness-deep-dive, en/lexical-richness-deep-dive]
 
 relation_types:
   represented-by:
