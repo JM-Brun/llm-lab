@@ -208,7 +208,7 @@ A full Newton step solves $H_k d_k = \nabla_\theta\mathcal{L}(\theta_k)$ and upd
 
 ### Additional implementation resources
 
-::: {.callout-note title="What if you do not have a local GPU?"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="What if you do not have a local GPU?"}
 The training loop does not inherently depend on the machine that runs it. Once the program has been smoke-tested locally, you can run it on a managed GPU with Hugging Face Jobs: Python training code stays separate from the launcher, which selects the image, GPU, timeout and persistent storage. See the [bilingual remote-training recipe](https://github.com/JM-Brun/llm-lab/tree/main/experiments/huggingface-jobs) for the workflow, commands and limitations. This is optional and does not replace an independent validation loss.
 :::
 
