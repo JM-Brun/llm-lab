@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*LLM Lab Advent Calendar 2026 · Door 1 · about 15 minutes*
+*LLM Lab Advent Calendar 2026 · Door 1 · about 20 minutes*
 
 Ranking lexical forms by frequency always produces a non-increasing sequence: that is a consequence of sorting. The scientific question begins after that operation: **what mathematical form describes this decline, and over which rank range is the model useful?** We will build a distribution from a short passage, distinguish observations from models, and then compare this first intuition with published results from much larger corpora.
 
