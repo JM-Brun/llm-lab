@@ -215,7 +215,7 @@ Dans cette étude, les estimations principales reposent sur au moins **100 000 o
 
 ### Vérifier la stabilité d'une estimation
 
-Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. **Deux questions voisines doivent rester distinctes :** la loi de Heaps décrit la croissance du nombre de types quand les occurrences s'accumulent ([approfondir la loi de Heaps](heaps-law-deep-dive.qmd)) ; la richesse lexicale concerne la manière de caractériser la diversité du vocabulaire ([approfondir la richesse lexicale](lexical-richness-deep-dive.qmd)).
+Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. **Deux questions voisines doivent rester distinctes :** la loi de Heaps décrit la croissance du nombre de types quand les occurrences s'accumulent ; la richesse lexicale concerne la manière de caractériser la diversité du vocabulaire.
 
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
