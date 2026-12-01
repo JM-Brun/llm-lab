@@ -63,7 +63,7 @@ La continuation observée commence ainsi :
 
 Le premier texte est le **contexte** ; le second est une **observation** que le modèle doit pouvoir évaluer. Il ne s'agit pas de demander au modèle de choisir librement une suite : pour le scoring, le préfixe et la continuation sont connus. Nous cherchons à savoir quelle probabilité le modèle attribue effectivement au token qui commence cette continuation.
 
-Pour rendre le calcul concret, considérons une distribution jouet sur quatre tokens candidats. Les libellés sont des rendus lisibles, pas des IDs ni une affirmation sur le découpage d'un tokenizer particulier. Les probabilités sont fictives : elles ne proviennent pas d'une exécution de GPT-2 ou d'un autre modèle.
+Pour rendre le calcul concret, considérons une distribution jouet sur quatre tokens candidats. Dans cet exemple simplifié, nous supposons que le début de la continuation est représenté par un seul token rendu lisiblement par `Vous` ; ce n'est pas une affirmation sur le découpage réel de GPT-2. Les libellés ne sont pas des IDs. Les probabilités sont fictives : elles ne proviennent pas d'une exécution de GPT-2 ou d'un autre modèle.
 
 | Token candidat | Probabilité prédite |
 |---|---:|
@@ -143,7 +143,7 @@ Considérons maintenant la forme visible `situation` dans les deux contextes du 
 
 Cet ID est propre à GPT-2 et à ce fragment exact ; il ne constitue pas une propriété du mot dans tous les modèles. Pour comparer rigoureusement les deux occurrences, il faut vérifier le découpage de la continuation complète : si elles produisent le même ID, on compare le même token sous deux préfixes différents ; si le tokenizer les segmente différemment, il faut comparer la probabilité de la séquence de tokens correspondante. Les probabilités du tableau restent **fictives** : elles isolent l'effet du contexte et ne sont pas des scores mesurés avec GPT-2.
 
-Lorsque la segmentation est identique, le même token peut recevoir des probabilités différentes selon le préfixe. C'est précisément le point important : le surprisal n'est pas attaché au mot visible, mais à une cible évaluée **conditionnellement à son contexte**. La fréquence globale ne suffit pas à prédire ce surprisal local. Pour retrouver les étapes entre texte, token, ID et représentation, voir aussi [Pourquoi représenter le langage numériquement ?](language-representation.qmd).
+Lorsque la segmentation est identique, le même token peut recevoir des probabilités différentes selon le préfixe. Même si son ID et son embedding initial sont identiques, le *forward pass* traite des contextes différents et peut donc produire des logits et une probabilité différents pour cette cible. Le surprisal n'est pas attaché au mot visible : il mesure une cible **conditionnellement à son contexte**. La fréquence globale ne suffit pas à prédire ce surprisal local. Pour retrouver les étapes entre texte, token, ID et représentation, voir aussi [Pourquoi représenter le langage numériquement ?](language-representation.qmd).
 
 ## Du surprisal à l'entropie : passer d'une issue à toutes les issues possibles
 
