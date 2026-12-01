@@ -7873,7 +7873,7 @@ sources:
       contribution_types: [architecture, experiment, benchmark, pedagogy]
       audiences: [practitioner, researcher, educator]
     scan_status: partially-scanned
-    integration_status: reviewed
+    integration_status: deferred
     collections: []
     scan_history:
       - accessed_at: "2026-11-27"

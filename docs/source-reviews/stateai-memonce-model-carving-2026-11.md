@@ -221,3 +221,9 @@ Implementation details inspected:
 A useful nuance from the code: a gate reaching zero schedules removal; the graph is changed at the scheduled removal point. A pending removal can be cancelled if the gate reopens before that point. The topology is frozen for cooldown. This is more precise than describing every zero crossing as immediate permanent deletion.
 
 No environment was installed and no training or benchmark was run. The code inspection therefore supports implementation traceability, not independent reproduction. The repository and extraction are registered as `kaden-zheng-model-carving-implementation` and `data/extractions/kaden-zheng-model-carving-implementation.yml`.
+
+## Newsletter source disposition — 2026-12-01
+
+The newsletter record `stateai-self-pruning-transformers-memonce-2026-11-23` is a discovery/index source, not a substitute for its linked primary papers. The complete Substack body remains inaccessible. Only the indexed introduction, headline summary and contents list were inspected; the two headline papers (Model Carving and MemOnce) were separately reviewed from their primary arXiv texts. The other thirteen listed items remain discovery leads, not reviewed evidence.
+
+**Disposition:** retain the newsletter as `scan_status: partially-scanned` and set `integration_status: deferred`. Do not create a newsletter extraction. Keep the two paper reviews/extractions attributed to their own canonical primary-source records. Revisit the newsletter only if its full body becomes accessible or a specific claim requires attribution to the newsletter itself. Before promoting any of the thirteen remaining references, inspect and disposition each independently. This is a source-specific deferral, not a claim that the newsletter has been fully reviewed.
