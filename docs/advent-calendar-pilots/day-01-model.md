@@ -65,6 +65,7 @@ Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définit
 - `zipf-law — approximates → word-frequency-distribution` ;
 - `conditional-distribution — contrasts-with → word-frequency-distribution`.
 - `heaps-law — contrasts-with → zipf-law` (ordre canonique du registre pour cette relation symétrique).
+- `lexical-richness — contrasts-with → zipf-law` : la variété du vocabulaire et la distribution rang–fréquence sont deux objets distincts ; une courbe de Zipf ne mesure pas directement la richesse lexicale.
 
 Ces relations décrivent une approximation statistique et une distinction entre objets probabilistes. Elles ne définissent pas un ordre de prérequis.
 
