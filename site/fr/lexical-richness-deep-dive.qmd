@@ -61,7 +61,7 @@ La page conserve ici les mesures et associations explicitement documentées dans
 
 ## Liens avec les autres phénomènes
 
-- [La loi de Zipf](zipf-law-deep-dive.qmd) décrit la fréquence d'une forme en fonction de son rang.
+- [L'histoire principale sur Zipf](advent-calendar-story-day-01.qmd) construit la distribution rang–fréquence et interprète son exposant.
 - [La loi de Heaps](heaps-law-deep-dive.qmd) décrit la croissance du nombre de types distincts avec le nombre d'occurrences.
 - [L'approfondissement Zipf](zipf-law-deep-dive.qmd) examine les modèles, comparaisons de corpus et limites empiriques.
 
