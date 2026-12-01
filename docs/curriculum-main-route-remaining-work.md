@@ -372,3 +372,40 @@ The positional-encoding stage outcome in `data/guided-route.yml` was reconciled 
 - [x] Verify final-head CI, Quarto site rendering/browser audit and Secret Scanning: all three workflow runs completed successfully (CI #8894, Quarto #8135, Secret Scanning #3870).
 
 This closes the wording discrepancy only. It does not establish learner comprehension, manual screen-reader/touch accessibility, or full deployed-site verification. Continue those checks under #584/#988 and learner validation under #447 (still gated by #483). Do not reopen the positional-encoding scientific audit absent a regression.
+
+
+
+## Backlog reconciliation — 2026-12-01: defer human gates, continue technical work
+
+This section supersedes earlier priority snapshots below that still describe #483, #584 or #1208 as open. Their non-human deliverables have been completed and reconciled; human observations have been transferred to dedicated deferred issues. No human validation is claimed.
+
+### Issues closed by scope
+
+- [#483](https://github.com/JM-Brun/llm-lab/issues/483) closed: Q/K/V rendered evidence, current-main screenshots, published-artifact structure and conservative third-party media dispositions are documented. Manual keyboard, touch and screen-reader observations are transferred to [#1901](https://github.com/JM-Brun/llm-lab/issues/1901).
+- [#584](https://github.com/JM-Brun/llm-lab/issues/584) closed: the reader-facing computational spine, bilingual crosswalk, route and Practice references, source audits and relevant automated/rendered evidence are integrated. Manual screen-reader and breadcrumb observations are transferred to #1901. Graph-specific interaction remains with #416; global navigation remains with #988; concept-to-code remains with #78.
+- [#1208](https://github.com/JM-Brun/llm-lab/issues/1208) closed: bilingual panorama restructuring, conservation and ownership, extracted-module repairs, current-main source checks, published-artifact inspection and reading-time semantics are reconciled. The learner review is transferred to [#1902](https://github.com/JM-Brun/llm-lab/issues/1902).
+
+### Deferred human validation — not a blocker for technical progress
+
+| Issue | Deferred observation | Dependency / boundary |
+|---|---|---|
+| [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) | Q/K/V full keyboard cycle, real touch interaction, screen-reader exposure of localized diagrams; screen-reader order and native breadcrumb ancestry for the computational spine | Reuse existing browser and artifact evidence; coordinate shared navigation with #988 |
+| [#1902](https://github.com/JM-Brun/llm-lab/issues/1902) | Learner review of the overview and extracted modules, including perceived duration, conceptual distinctions and navigation | Separate from automated checks and from the text-to-attention study |
+| [#447](https://github.com/JM-Brun/llm-lab/issues/447) | Independent text-to-attention learner pilot | Remains gated by the Q/K/V manual accessibility session in #1901 |
+
+These tasks are deferred for lack of time. Continue source audits, content corrections, metadata/route reconciliation and automated checks without waiting for them. Do not mark the human gates complete or create duplicate browser infrastructure.
+
+### Current technical evidence and remaining ownership
+
+- **Understand destinations:** 20/20 canonical lessons have source-level FR/EN destination evidence through #1739. Continue only the remaining rendered-anchor/transition checks; do not repeat the source inventory.
+- **Practice destinations:** the inventory covers 51/51 companion destinations in both languages and has been reconciled with the generated catalogue/navigation. Do not recreate the inventory; pursue only concrete unresolved rendered or semantic defects.
+- **Source diversity:** #1741 remains the owner of the source-corpus comparison method and its pilots. Preserve the distinctions between visible citations, construction resources, claim evidence, thematic associations and independent corroboration. Do not treat URL counts as independent-source counts.
+- **Canonical route:** `data/guided-route.yml` remains the only ordered Understand route. The computational graph, concept graph, Review projection, Build path and Practice catalogue retain separate contracts.
+- **Generation / scoring / training:** keep the shared conditional distribution as the common computational boundary and the three uses as sibling branches. Do not restore a linear execution chain or introduce route prerequisites from graph edges.
+
+### Next execution rule
+
+1. Continue with the next concrete source-level or rendered-structure defect in the canonical Understand route, reusing `docs/page-audit-inventory.md` and the existing source-synthesis dossiers.
+2. Prefer bilingual parity, broken transitions, missing prerequisites or scientifically misleading boundaries over cosmetic edits.
+3. For each finding, verify that it is not already covered by a merged PR or a canonical owner issue before changing content.
+4. Keep #1901, #1902 and #447 open as deferred human work; they do not block technical backlog progress.
