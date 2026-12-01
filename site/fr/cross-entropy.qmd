@@ -145,7 +145,7 @@ Le cas one-hot suffit pour calculer la pénalité d'un token observé. Pour une 
 
 ::::: {.callout-note collapse="true" title="Afficher les exemples de code" data-reading-time="exclude"}
 
-::: {.callout-note collapse="true" title="Implémentation NumPy et tests (approfondissement)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Implémentation NumPy et tests (approfondissement)"}
 L'[implémentation de référence NumPy](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/losses.py) et ses [tests unitaires](https://github.com/JM-Brun/llm-lab/blob/main/tests/unit/test_losses.py) couvrent volontairement un cas restreint : des logits de forme $(B,C)$, une cible entière par ligne et la **moyenne non pondérée sur les lignes**. La perte utilise le logarithme naturel et s'exprime donc en nats. La fonction de gradient renvoie la dérivée de cette même perte moyenne par rapport aux logits, et non par rapport aux paramètres d'un modèle.
 
 Cette référence ne met **pas** en œuvre le décalage des entrées/cibles d'une séquence, les masques de tokens ou `ignore_index`, les cibles souples, les poids de classes, ni la perplexité. Pour la modélisation du langage au niveau token, l'appelant doit aligner les logits et les cibles et sélectionner les positions cibles valides avant d'utiliser cette fonction ligne par ligne. Cette implémentation ne doit pas être confondue avec une loss complète d'entraînement d'un LLM.
@@ -153,7 +153,7 @@ Cette référence ne met **pas** en œuvre le décalage des entrées/cibles d'un
 Les tests vérifient une valeur connue, l'accord avec des différences finies centrées, la stabilité pour de grands logits, l'invariance à l'ajout d'une constante par ligne, la somme nulle des gradients par ligne, l'absence de mutation des entrées et le rejet des entrées invalides. Ils étayent le périmètre annoncé de cette référence ; ils ne valident ni le masquage ni l'alignement des séquences, qui ne sont pas implémentés ici.
 :::
 
-::: {.callout-note collapse="true" title="Exemple PyTorch : logits, cibles et positions ignorées"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Exemple PyTorch facultatif : logits, cibles et positions ignorées"}
 L'exemple autonome suivant utilise la forme de sortie courante d'un modèle de langage, `(B,T,V)`, puis aplatit les deux premières dimensions car `CrossEntropyLoss` attend les classes dans la deuxième dimension. Les cibles sont supposées **déjà alignées** sur les logits : ce code ne construit pas le décalage autorégressif des entrées et cibles.
 
 ```python
