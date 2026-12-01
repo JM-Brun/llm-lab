@@ -2469,7 +2469,7 @@
     },
     {
       "id": "fr/surprisal-information-content",
-      "title": "Combien de bits contient la surprise d’un événement ?",
+      "title": "Mesurer l'inattendu : du prochain token au surprisal",
       "href": "surprisal-information-content.html",
       "language": "fr",
       "destination": "deepen",
@@ -2482,12 +2482,12 @@
       "purpose": "Calculer le surprisal d'un token observé, distinguer cette valeur de l'entropie prédictive et décomposer le score d'une séquence.",
       "covered_stages": [],
       "section_headings": [
-        "Une surprise n'est pas une émotion",
-        "Mesurer l'information propre d'un événement",
-        "Pourquoi utiliser un logarithme négatif ?",
-        "Des événements aux séquences : la règle de chaîne",
-        "Exemple : trois tokens observés",
-        "Le même événement peut surprendre différemment selon le contexte"
+        "Le point de départ : un modèle prédit le prochain token",
+        "D'une probabilité à l'information d'une observation",
+        "Pourquoi un logarithme négatif ? Et dans quelle unité ?",
+        "Le contexte détermine la probabilité — donc le surprisal",
+        "Du surprisal à l'entropie : passer d'une issue à toutes les issues possibles",
+        "D'un token observé à une séquence : la règle de chaîne"
       ],
       "route": {
         "previous": null,
@@ -2502,7 +2502,8 @@
         "fr/vraisemblance",
         "fr/cross-entropy",
         "fr/language-modeling-math",
-        "fr/experience-information-theory"
+        "fr/experience-information-theory",
+        "fr/logits"
       ],
       "rank": 149
     },

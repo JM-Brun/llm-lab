@@ -1,6 +1,6 @@
 ---
-title: "How many bits of surprise does an event contain?"
-subtitle: "From the next token to surprisal: following an LLM's scoring branch"
+title: "Measuring the unexpected: from the next token to surprisal"
+subtitle: "From the probability of an observed target to a sequence score"
 description-meta: "Understand how a predictive distribution measures the information of an observed token, how token surprisals add up across a sequence, and how surprisal differs from entropy and loss."
 keywords: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:en", "status:published"]
 lang: en
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/surprisal-information-content"
-summary: "Follows the scoring branch of the computational spine: from the predictive distribution to the surprisal of an observed token and then to a sequence score."
-scope: "Defines self-information, its units and properties, introduces conditional probabilities, distinguishes surprisal from entropy, and connects the chain rule to NLL and LLM evaluation."
-purpose: "Understand how an LLM assigns a probability to an observed target and how that probability becomes a local measure and then a sequence score."
+summary: "Explains surprisal through a worked toy predictive distribution, then connects it to entropy, conditional probabilities, and sequence scoring."
+scope: "Defines I(x)=-log p(x), explains additivity for independent events and the chain rule for dependent sequences, then distinguishes observed surprisal from predictive entropy."
+purpose: "Calculate the surprisal of an observed token, distinguish it from predictive entropy, and decompose a sequence score."
 domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
@@ -38,7 +38,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 An autoregressive language model does not directly produce “the next word.” Given a tokenized context, it computes a probability distribution over the tokens that could continue it. LLM Lab's shared predictive core can be summarized as:
 
 $$
-p_\theta(x_t\mid x_{<t})
+p_\theta(\cdot\mid x_{<t})
 =
 \operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
 $$
@@ -53,18 +53,28 @@ These branches share the same predictive mechanism, but they are not one executi
 
 ## From a probability to the information of an observation
 
-Consider a fictional example. A model completes the prefix “The capital of France is…” and produces the following distribution. Here, each label represents exactly one token; a real tokenizer may segment these strings differently.
+Let us return to the recurring French example used throughout the learning path. The prompt supplied to the model is:
+
+> “C'est une bonne situation, ça, scribe ?” *(roughly: “Is this a good situation, scribe?”)*
+
+The observed continuation begins:
+
+> “Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation…” *(roughly: “You know, I don't think there are good or bad situations…”)*
+
+The first text is the **context**; the second is an **observation** that the model must be able to score. We are not asking the model to freely choose a continuation: for scoring, the prefix and continuation are known. We want to know what probability the model assigns to the token that begins that continuation.
+
+To make the calculation concrete, consider a toy distribution over four candidate tokens. In this simplified example, we assume the beginning of the continuation is represented by one token rendered as `Vous`; this is not a claim about GPT-2's actual segmentation. The labels are not token IDs. The probabilities are fictional: they do not come from running GPT-2 or another model.
 
 | Candidate token | Predicted probability |
 |---|---:|
-| `Paris` | $0.80$ |
-| `Lyon` | $0.10$ |
-| `Marseille` | $0.05$ |
-| `Lille` | $0.05$ |
+| `Je` | $0.70$ |
+| `Vous` | $0.10$ |
+| `C'est` | $0.15$ |
+| `Non` | $0.05$ |
 
-![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Illustrative predictive distribution: Paris receives 80% probability, Lyon 10%, and Marseille and Lille 5% each. The observed target Lyon has 3.32 bits of surprisal, while the distribution entropy is about 1.02 bits." width=95%}
+![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Toy distribution over the candidate tokens Je, Vous, C'est and Non. The observed token Vous receives an illustrative probability of 10%, or 3.32 bits of surprisal; the distribution's mean entropy is about 1.32 bits." width=95%}
 
-Suppose the observed text nevertheless continues with `Lyon`. The probability $0.10$ indicates that the model assigned relatively little probability to this outcome. But how can we quantify how unexpected it was?
+The observed token that begins “Vous savez…” receives only $0.10$ here. This indicates that the continuation was not strongly favored by the toy model. But how can we quantify how unexpected it was?
 
 Information theory associates an amount of information with each outcome. This quantity is called **self-information**, also known as *surprisal*. It converts an event's probability into an information measure:
 
@@ -72,10 +82,10 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-where $p(x)\in(0,1]$ and the base $b>1$ determines the unit. For our target:
+where $p(x)\in(0,1]$ and the base $b>1$ determines the unit. For the target token in our example:
 
 $$
-I(\text{Lyon}\mid c)
+I(\text{Vous}\mid c)
 =-\log_2(0.10)
 \approx 3.32\text{ bits}.
 $$
@@ -112,7 +122,7 @@ The logarithm base determines the unit: $2$ for bits, $e$ for nats, and $10$ for
 | $1/16$ | $4$ | $2.773$ | $1.204$ |
 | $1/100$ | $6.644$ | $4.605$ | $2$ |
 
-Decimal values are rounded to three places; the columns express the same information in three different units. A certain event has zero surprisal. In the idealized model, an event with zero probability has infinite surprisal; in practice, this means the model rules out an observation it nevertheless needs to account for.
+Decimal values are rounded to three places; the columns express the same information in three different units. A certain event has zero surprisal. In the idealized model, an event with zero probability has infinite surprisal. With finite logits and no masking, however, softmax assigns strictly positive probability to every vocabulary token; a zero corresponds to explicit exclusion (masking) or may arise through numerical underflow.
 
 ## Context determines probability — and therefore surprisal
 
@@ -122,18 +132,20 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Consider the token `Paris` in two fictional contexts.
+Now consider the visible form `situation` in the two contexts from our running example. In the initial prompt, the GPT-2 tokenizer verified in the French [Text and data lesson](../fr/text-data.qmd#le-parcours-du-texte-au-modèle) encodes the exact fragment `" situation"` (including its leading space) as ID `3074`:
 
-| Context | Predicted probability of `Paris` | Surprisal |
-|---|---:|---:|
-| “The capital of France is…” | $0.80$ | $-\log_2(0.80)\approx0.32$ bits |
-| “The capital of Japan is…” | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
+| Prefix before the target | Use in the sentence | Fictional probability of token `" situation"` | Fictional surprisal |
+|---|---|---:|---:|
+| “C'est une bonne…” | A job or profession | $0.40$ | $-\log_2(0.40)\approx1.32$ bits |
+| “…de bonne ou de mauvaise…” | Circumstances or conditions | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
 
-The token is the same, but its surprisal differs because the conditional distributions change with context. Global frequency is therefore insufficient to predict local surprisal: a word that is common in a corpus may be unexpected after a particular prefix, while a globally rare form may be strongly expected in a specialized construction.
+This ID belongs to GPT-2 and that exact fragment; it is not a property of the word across all models. To compare both occurrences rigorously, the tokenization of the complete continuation must be checked: if they produce the same ID, we are comparing the same token under two different prefixes; if the tokenizer segments them differently, we must compare the probability of the corresponding token sequence. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
+
+When segmentation is identical, the same token can receive different probabilities depending on the prefix. Even if its ID and initial embedding are identical, the forward pass processes different contexts and can therefore produce different logits and a different probability for that target. Surprisal is not attached to the visible word: it measures a target **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
 
 ## From surprisal to entropy: moving from one outcome to all possible outcomes
 
-So far, we have calculated the surprisal of one particular outcome: `Lyon`. Before we know which token will be observed, however, we can ask a different question: what is the average surprisal expected under the model's distribution? This is what **entropy** measures.
+So far, we have calculated the surprisal of one particular outcome: the token `Vous`. Before we know which token will be observed, however, we can ask a different question: what is the average surprisal expected under the model's distribution? This is what **entropy** measures.
 
 For a conditional distribution $p_\theta(\cdot\mid c)$ over vocabulary $\mathcal V$:
 
@@ -151,20 +163,20 @@ Entropy is the expected surprisal when the outcome is drawn from this distributi
 
 | Token | Probability | Surprisal | Contribution $p(x)I(x)$ |
 |---|---:|---:|---:|
-| `Paris` | $0.80$ | $0.32$ bits | $0.26$ bits |
-| `Lyon` | $0.10$ | $3.32$ bits | $0.33$ bits |
-| `Marseille` | $0.05$ | $4.32$ bits | $0.22$ bits |
-| `Lille` | $0.05$ | $4.32$ bits | $0.22$ bits |
+| `Je` | $0.70$ | $0.51$ bits | $0.36$ bits |
+| `Vous` | $0.10$ | $3.32$ bits | $0.33$ bits |
+| `C'est` | $0.15$ | $2.74$ bits | $0.41$ bits |
+| `Non` | $0.05$ | $4.32$ bits | $0.22$ bits |
 
 Therefore,
 
 $$
 H(X\mid c)
-\approx0.26+0.33+0.22+0.22
-\approx1.02\text{ bits}.
+\approx0.36+0.33+0.41+0.22
+\approx1.32\text{ bits}.
 $$
 
-Entropy (about $1.02$ bits) is lower than the surprisal of `Lyon` ($3.32$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas Lyon's surprisal concerns only one outcome. A rare outcome can contribute substantially to the average, but its weight remains small.
+Entropy (about $1.32$ bits) is lower than the surprisal of `Vous` ($3.32$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas the surprisal of token `Vous` concerns only one outcome. A rare outcome can contribute substantially to the average, but its weight remains small.
 
 Keep the distinction in mind: **surprisal = the score of an observed outcome; entropy = the expected surprisal under a distribution.** A very unlikely target can have high surprisal even when the full distribution has low entropy. For more, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson.
 
@@ -200,7 +212,7 @@ $$
 \sum_{t=1}^{T}-\log_2 p(x_t\mid x_{<t}).
 $$
 
-A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. Do not replace these conditional probabilities with marginal probabilities: the context changes the prediction.
+A sequence's total surprisal is thus the sum of its tokens' conditional surprisals. For the complete observed continuation in our running example — preserved in the [French first calendar story](../fr/advent-calendar-story-day-01.qmd) — each token is evaluated after the prefix that precedes it. Do not replace these conditional probabilities with marginal probabilities: the context changes at every position.
 
 ### Example: three observed tokens
 
@@ -241,7 +253,7 @@ p_\theta(v\mid c)
 {\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
 
-The scoring branch then uses the actually observed target token $y$. Given observed prefixes (*teacher forcing*), we extract $p_\theta(y\mid c)$ and calculate:
+The scoring branch then uses the actually observed target tokens. To evaluate the continuation “Vous savez…”, the model is successively given the observed prefixes — this is *teacher forcing* — and at each position we extract the probability of the next token actually present in the text. For the first target token $y$, we calculate:
 
 $$
 I_\theta(y\mid c)
@@ -259,6 +271,17 @@ $$
 $$
 
 NLL is therefore the total surprisal expressed in nats when the natural logarithm is used. It measures the probabilistic cost of the observed sequence under the model.
+
+For a corpus containing $N$ evaluated positions, the mean local NLL gives the empirical per-token cross-entropy:
+
+$$
+\widehat H(p_{\text{data}},p_\theta)
+=
+-\frac{1}{N}\sum_{i=1}^{N}
+\ln p_\theta(x_i\mid x_{<i}).
+$$
+
+This average evaluates the model's probabilities on observations drawn from the data. It must not be confused with the model's own entropy $H(p_\theta)$, which is the expected surprisal when tokens are themselves drawn from the model's predictive distribution.
 
 This operation must not be confused with the other two branches of the computational spine:
 
@@ -284,7 +307,7 @@ $$
 
 This average facilitates some comparisons, but it does not solve everything: different tokenizers may split the same text into different numbers of tokens. Average surprisal “per token” is therefore comparable only when the tokenizer, normalization, and evaluated positions are specified. Measures per character or byte can also be reported.
 
-We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. Perplexity also depends on the base used for cross-entropy: with entropy in nats, it is $\exp(H)$; with entropy in bits, it is $2^H$.
+We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. **Perplexity** exponentiates average cross-entropy: when mean NLL is expressed in nats, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$; when it is expressed in bits, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$.
 
 ## What surprisal does — and does not — tell us about an LLM
 

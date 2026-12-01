@@ -1,6 +1,6 @@
 ---
-title: "Combien de bits contient la surprise d’un événement ?"
-subtitle: "Du prochain token au surprisal : lire la branche scoring d’un LLM"
+title: "Mesurer l'inattendu : du prochain token au surprisal"
+subtitle: "De la probabilité d'une cible observée au score d'une séquence"
 description-meta: "Comprendre comment une distribution prédictive permet de mesurer l'information d'un token observé, de sommer les surprisals d'une séquence et de distinguer surprisal, entropie et loss."
 keywords: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:fr", "status:published"]
 lang: fr
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/surprisal-information-content"
-summary: "Suit la branche scoring du fil rouge computationnel : de la distribution prédictive au surprisal d'un token observé, puis au score d'une séquence."
-scope: "Définit l'information propre, ses unités et propriétés, introduit les probabilités conditionnelles, distingue surprisal et entropie, puis relie la règle de chaîne à la NLL et à l'évaluation d'un LLM."
-purpose: "Comprendre comment un LLM attribue une probabilité à une cible observée et comment cette probabilité devient une mesure locale puis un score de séquence."
+summary: "Explique le surprisal à partir d'une distribution prédictive jouet, puis le relie à l'entropie, aux probabilités conditionnelles et au score d'une séquence."
+scope: "Définit I(x)=-log p(x), explique l'additivité pour des événements indépendants et la règle de chaîne pour les séquences dépendantes, puis distingue le surprisal observé de l'entropie prédictive."
+purpose: "Calculer le surprisal d'un token observé, distinguer cette valeur de l'entropie prédictive et décomposer le score d'une séquence."
 domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
@@ -38,7 +38,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir d'un contexte tokenisé, il calcule une distribution de probabilité sur les tokens qui pourraient le continuer. On peut résumer le noyau prédictif partagé du fil rouge computationnel de LLM Lab par :
 
 $$
-p_\theta(x_t\mid x_{<t})
+p_\theta(\cdot\mid x_{<t})
 =
 \operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
 $$
@@ -53,18 +53,28 @@ Ces branches partagent le même mécanisme prédictif, mais ne sont pas une seul
 
 ## D'une probabilité à l'information d'une observation
 
-Prenons un exemple fictif. Un modèle complète le préfixe « La capitale de la France est… » et produit la distribution suivante. Ici, chaque étiquette représente exactement un token ; un tokenizer réel peut découper ces chaînes autrement.
+Reprenons le fil rouge narratif déjà rencontré dans le parcours. Le préfixe fourni au modèle est :
+
+> « C'est une bonne situation, ça, scribe ? »
+
+La continuation observée commence ainsi :
+
+> « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… »
+
+Le premier texte est le **contexte** ; le second est une **observation** que le modèle doit pouvoir évaluer. Il ne s'agit pas de demander au modèle de choisir librement une suite : pour le scoring, le préfixe et la continuation sont connus. Nous cherchons à savoir quelle probabilité le modèle attribue effectivement au token qui commence cette continuation.
+
+Pour rendre le calcul concret, considérons une distribution jouet sur quatre tokens candidats. Dans cet exemple simplifié, nous supposons que le début de la continuation est représenté par un seul token rendu lisiblement par `Vous` ; ce n'est pas une affirmation sur le découpage réel de GPT-2. Les libellés ne sont pas des IDs. Les probabilités sont fictives : elles ne proviennent pas d'une exécution de GPT-2 ou d'un autre modèle.
 
 | Token candidat | Probabilité prédite |
 |---|---:|
-| `Paris` | $0{,}80$ |
-| `Lyon` | $0{,}10$ |
-| `Marseille` | $0{,}05$ |
-| `Lille` | $0{,}05$ |
+| `Je` | $0{,}70$ |
+| `Vous` | $0{,}10$ |
+| `C'est` | $0{,}15$ |
+| `Non` | $0{,}05$ |
 
-![](../images/advent-surprisal-distribution.svg){#fig-surprisal-distribution fig-alt="Distribution prédictive illustrative : Paris reçoit 80 % de la probabilité, Lyon 10 %, Marseille et Lille 5 % chacun. La cible observée Lyon a un surprisal de 3,32 bits, tandis que l'entropie de la distribution vaut environ 1,02 bit." width=95%}
+![](../images/advent-surprisal-distribution.svg){#fig-surprisal-distribution fig-alt="Distribution jouet sur les tokens candidats Je, Vous, C'est et Non. Le token observé Vous reçoit une probabilité illustrative de 10 %, soit un surprisal de 3,32 bits ; l'entropie moyenne de la distribution vaut environ 1,32 bit." width=95%}
 
-Supposons que le texte observé continue pourtant par `Lyon`. La probabilité $0{,}10$ indique que cette issue était peu favorisée par le modèle. Mais comment quantifier précisément ce caractère inattendu ?
+Le token observé qui commence « Vous savez… » ne reçoit ici que $0{,}10$ de probabilité. Cette valeur indique que cette continuation était peu favorisée par le modèle jouet. Mais comment quantifier précisément ce caractère inattendu ?
 
 La théorie de l'information associe à chaque issue une **information propre**, également appelée *surprisal*. Elle convertit la probabilité de l'événement en une quantité d'information :
 
@@ -72,10 +82,10 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-où $p(x)\in(0,1]$ et où la base $b>1$ détermine l'unité. Pour notre cible :
+où $p(x)\in(0,1]$ et où la base $b>1$ détermine l'unité. Pour le token cible de notre exemple :
 
 $$
-I(\text{Lyon}\mid c)
+I(\text{Vous}\mid c)
 =-\log_2(0{,}10)
 \approx 3{,}32\text{ bits}.
 $$
@@ -114,7 +124,7 @@ La base du logarithme fixe l'unité : $2$ pour les bits, $e$ pour les nats et $1
 | $1/16$ | $4$ | $2{,}773$ | $1{,}204$ |
 | $1/100$ | $6{,}644$ | $4{,}605$ | $2$ |
 
-Les valeurs décimales sont arrondies à trois décimales ; les colonnes expriment la même information dans trois unités différentes. Un événement certain a un surprisal nul. Dans le modèle idéal, un événement de probabilité nulle a un surprisal infini ; en pratique, cela signifie que le modèle exclut une observation qu'il doit pourtant prendre en compte.
+Les valeurs décimales sont arrondies à trois décimales ; les colonnes expriment la même information dans trois unités différentes. Un événement certain a un surprisal nul. Dans le modèle idéal, un événement de probabilité nulle a un surprisal infini. Avec des logits finis et sans masquage, une softmax attribue toutefois une probabilité strictement positive à chaque token du vocabulaire ; un zéro correspond à une exclusion explicite (masquage) ou peut apparaître par sous-flux numérique.
 
 ## Le contexte détermine la probabilité — donc le surprisal
 
@@ -124,18 +134,20 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Considérons le token `Paris` dans deux contextes fictifs.
+Considérons maintenant la forme visible `situation` dans les deux contextes du fil rouge. Dans le préfixe initial, le tokenizer GPT-2 vérifié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` (espace initial compris) par l'ID `3074` :
 
-| Contexte | Probabilité prédite de `Paris` | Surprisal |
-|---|---:|---:|
-| « La capitale de la France est… » | $0{,}80$ | $-\log_2(0{,}80)\approx0{,}32$ bit |
-| « La capitale du Japon est… » | $0{,}01$ | $-\log_2(0{,}01)\approx6{,}64$ bits |
+| Préfixe avant la cible | Emploi dans la phrase | Probabilité fictive du token `" situation"` | Surprisal fictif |
+|---|---|---:|---:|
+| « C'est une bonne… » | Un poste ou une profession | $0{,}40$ | $-\log_2(0{,}40)\approx1{,}32$ bit |
+| « …de bonne ou de mauvaise… » | Des circonstances ou des conditions | $0{,}01$ | $-\log_2(0{,}01)\approx6{,}64$ bits |
 
-Le token est identique, mais son surprisal diffère parce que les distributions conditionnelles changent avec le contexte. Une fréquence globale ne suffit donc pas à prédire le surprisal local : un mot courant dans un corpus peut être inattendu après un préfixe particulier ; une forme rare globalement peut être fortement attendue dans une construction spécialisée.
+Cet ID est propre à GPT-2 et à ce fragment exact ; il ne constitue pas une propriété du mot dans tous les modèles. Pour comparer rigoureusement les deux occurrences, il faut vérifier le découpage de la continuation complète : si elles produisent le même ID, on compare le même token sous deux préfixes différents ; si le tokenizer les segmente différemment, il faut comparer la probabilité de la séquence de tokens correspondante. Les probabilités du tableau restent **fictives** : elles isolent l'effet du contexte et ne sont pas des scores mesurés avec GPT-2.
+
+Lorsque la segmentation est identique, le même token peut recevoir des probabilités différentes selon le préfixe. Même si son ID et son embedding initial sont identiques, le *forward pass* traite des contextes différents et peut donc produire des logits et une probabilité différents pour cette cible. Le surprisal n'est pas attaché au mot visible : il mesure une cible **conditionnellement à son contexte**. La fréquence globale ne suffit pas à prédire ce surprisal local. Pour retrouver les étapes entre texte, token, ID et représentation, voir aussi [Pourquoi représenter le langage numériquement ?](language-representation.qmd).
 
 ## Du surprisal à l'entropie : passer d'une issue à toutes les issues possibles
 
-Jusqu'ici, nous avons calculé le surprisal d'une issue particulière : `Lyon`. Mais avant de savoir quel token sera observé, une autre question se pose : quel est le surprisal moyen auquel on peut s'attendre sous la distribution du modèle ? C'est précisément ce que mesure l'**entropie**.
+Jusqu'ici, nous avons calculé le surprisal d'une issue particulière : le token `Vous`. Mais avant de savoir quel token sera observé, une autre question se pose : quel est le surprisal moyen auquel on peut s'attendre sous la distribution du modèle ? C'est précisément ce que mesure l'**entropie**.
 
 Pour une distribution conditionnelle $p_\theta(\cdot\mid c)$ sur le vocabulaire $\mathcal V$ :
 
@@ -153,20 +165,20 @@ L'entropie est donc l'espérance du surprisal lorsque l'issue est tirée selon c
 
 | Token | Probabilité | Surprisal | Contribution $p(x)I(x)$ |
 |---|---:|---:|---:|
-| `Paris` | $0{,}80$ | $0{,}32$ bit | $0{,}26$ bit |
-| `Lyon` | $0{,}10$ | $3{,}32$ bits | $0{,}33$ bit |
-| `Marseille` | $0{,}05$ | $4{,}32$ bits | $0{,}22$ bit |
-| `Lille` | $0{,}05$ | $4{,}32$ bits | $0{,}22$ bit |
+| `Je` | $0{,}70$ | $0{,}51$ bit | $0{,}36$ bit |
+| `Vous` | $0{,}10$ | $3{,}32$ bits | $0{,}33$ bit |
+| `C'est` | $0{,}15$ | $2{,}74$ bits | $0{,}41$ bit |
+| `Non` | $0{,}05$ | $4{,}32$ bits | $0{,}22$ bit |
 
 Ainsi,
 
 $$
 H(X\mid c)
-\approx0{,}26+0{,}33+0{,}22+0{,}22
-\approx1{,}02\text{ bits}.
+\approx0{,}36+0{,}33+0{,}41+0{,}22
+\approx1{,}32\text{ bits}.
 $$
 
-L'entropie (environ $1{,}02$ bit) est inférieure au surprisal de `Lyon` ($3{,}32$ bits) : il n'y a pas de contradiction. L'entropie moyenne les surprisals de toutes les issues, tandis que le surprisal de Lyon ne concerne qu'une issue. Une issue rare peut contribuer sensiblement à la moyenne, mais son poids reste faible.
+L'entropie (environ $1{,}32$ bit) est inférieure au surprisal de `Vous` ($3{,}32$ bits) : il n'y a pas de contradiction. L'entropie moyenne les surprisals de toutes les issues, tandis que le surprisal du token `Vous` ne concerne qu'une issue. Une issue rare peut contribuer sensiblement à la moyenne, mais son poids reste faible.
 
 Retenons la distinction : **surprisal = score d'une issue observée ; entropie = surprisal moyen attendu sous une distribution.** Une cible très improbable peut avoir un surprisal élevé même si la distribution entière a une entropie faible. Pour approfondir, consultez la leçon [Entropie : incertitude sur le prochain token](entropy.qmd).
 
@@ -202,7 +214,7 @@ $$
 \sum_{t=1}^{T}-\log_2 p(x_t\mid x_{<t}).
 $$
 
-Le surprisal total d'une séquence est ainsi la somme des surprisals conditionnels de ses tokens. Il ne faut pas remplacer ces probabilités conditionnelles par des probabilités marginales : le contexte change la prédiction.
+Le surprisal total d'une séquence est ainsi la somme des surprisals conditionnels de ses tokens. Pour la continuation complète de l'exemple narratif — conservée dans la [première histoire du calendrier](advent-calendar-story-day-01.qmd) — chaque token est évalué après le préfixe qui le précède. Il ne faut pas remplacer ces probabilités conditionnelles par des probabilités marginales : le contexte change à chaque position.
 
 ### Exemple : trois tokens observés
 
@@ -243,7 +255,7 @@ p_\theta(v\mid c)
 {\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
 
-La branche scoring utilise ensuite le token cible réellement observé $y$. Avec les préfixes observés fournis au modèle (*teacher forcing*), on extrait $p_\theta(y\mid c)$ et l'on calcule :
+La branche scoring utilise ensuite les tokens cibles réellement observés. Pour évaluer la continuation « Vous savez… », le modèle reçoit successivement les préfixes observés — c'est le *teacher forcing* — et l'on extrait, à chaque position, la probabilité du token suivant effectivement présent dans le texte. Pour le premier token cible $y$, on calcule :
 
 $$
 I_\theta(y\mid c)
@@ -261,6 +273,17 @@ $$
 $$
 
 La NLL est donc le surprisal total exprimé en nats lorsque le logarithme naturel est utilisé. Elle mesure le coût probabiliste de la séquence observée sous le modèle.
+
+Sur un corpus contenant $N$ positions évaluées, la moyenne des NLL locales donne l'entropie croisée empirique par token :
+
+$$
+\widehat H(p_{\text{data}},p_\theta)
+=
+-\frac{1}{N}\sum_{i=1}^{N}
+\ln p_\theta(x_i\mid x_{<i}).
+$$
+
+Cette moyenne évalue les probabilités du modèle sur des observations issues des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
 
 Cette opération ne doit pas être confondue avec les deux autres branches du fil rouge :
 
@@ -286,7 +309,7 @@ $$
 
 Cette moyenne facilite certaines comparaisons, mais ne suffit pas à tout résoudre : deux tokenizers peuvent découper le même texte en nombres de tokens différents. Un surprisal moyen « par token » n'est donc comparable qu'en précisant le tokenizer, la normalisation et les positions évaluées. On peut aussi rapporter des mesures au caractère ou à l'octet.
 
-Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La perplexité dépend elle aussi de la base utilisée pour l'entropie croisée : avec une entropie en nats, elle s'écrit $\exp(H)$ ; avec une entropie en bits, $2^H$.
+Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La **perplexité** exponentie l'entropie croisée moyenne : si la NLL moyenne est exprimée en nats, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ ; si elle est exprimée en bits, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$.
 
 ## Ce que le surprisal dit — et ne dit pas — sur un LLM
 

@@ -103,7 +103,7 @@
         - [La loi de Heaps : comment le vocabulaire grandit](heaps-law-deep-dive.html)
         - [Richesse lexicale : que mesure-t-on vraiment ?](lexical-richness-deep-dive.html)
     - Formalisation probabiliste et chaîne de l’entraînement
-      - [Combien de bits contient la surprise d’un événement ?](surprisal-information-content.html)
+      - [Mesurer l'inattendu : du prochain token au surprisal](surprisal-information-content.html)
       - [Formaliser mathématiquement la modélisation du langage](language-modeling-math.html)
       - [La chaîne mathématique de l’entraînement d’un LLM](mathematical-foundations.html)
       - [Centrage du score en apprentissage par renforcement hors politique](score-centering.html)

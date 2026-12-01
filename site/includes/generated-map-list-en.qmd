@@ -103,7 +103,7 @@
         - [Heaps’ law: how vocabulary grows](heaps-law-deep-dive.html)
         - [Lexical richness: what is actually measured?](lexical-richness-deep-dive.html)
     - Probabilistic formalization and the training chain
-      - [How many bits of surprise does an event contain?](surprisal-information-content.html)
+      - [Measuring the unexpected: from the next token to surprisal](surprisal-information-content.html)
       - [The mathematics of language modeling](language-modeling-math.html)
       - [The mathematical chain of LLM training](mathematical-foundations.html)
       - [Score centering in off-policy LLM reinforcement learning](score-centering.html)
