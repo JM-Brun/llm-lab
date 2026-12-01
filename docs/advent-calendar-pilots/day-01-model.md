@@ -48,6 +48,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - `word-frequency-distribution` — distribution empirique des occurrences de formes lexicales dans un corpus défini ;
 - `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation ;
 - `heaps-law` — régularité distincte décrivant la croissance du nombre de types avec le nombre d'occurrences, développée dans `heaps-law-deep-dive` ;
+- `lexical-richness` — objet d'analyse portant sur la variété des formes lexicales et les protocoles de mesure, développé dans `lexical-richness-deep-dive` ;
 
 **Autres objets mobilisés dans l’explication, sans exiger une carte dédiée :**
 - corpus, convention de segmentation et normalisation ;
@@ -56,7 +57,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
 - fréquence marginale d’une forme, moyenne des probabilités conditionnelles sur les contextes, et distribution conditionnelle du prochain token ;
 - relation théorique possible entre les exposants Zipf et Heaps sous échantillonnage aléatoire idéal, et contre-exemples montrant que cette relation n'est pas universelle ;
-- rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer, avec sa dépendance à la taille de l'échantillon.
+- rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer ; son interprétation et sa dépendance à la longueur sont approfondies dans `lexical-richness-deep-dive`.
 
 Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définition locale suffit. Ne pas ajouter Zipf au graphe computationnel du Transformer.
 
@@ -89,7 +90,8 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - distinguer les fréquences observées des courbes de modèle reconstruites à partir de paramètres publiés, et interpréter 100 000 occurrences comme un repère d’étude plutôt qu’un seuil universel ;
 - distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM ;
 - expliquer pourquoi l’exposant de Zipf peut dépendre de l’échantillon et de la méthode sans converger vers une constante universelle ;
-- distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps.
+- distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps ;
+- expliquer pourquoi une courbe de Zipf ne mesure pas directement la richesse lexicale et pourquoi le TTR dépend de la longueur.
 
 ### 1.6 Frontières éditoriales
 
@@ -138,6 +140,7 @@ model:
     - word-frequency-distribution
     - zipf-law
     - heaps-law
+    - lexical-richness
   empirical_evidence:
     - source: Lavi-Rotbain and Arnon (2023)
       use: reconstructed Zipf-Mandelbrot curves from published alpha/beta estimates; not raw observations
