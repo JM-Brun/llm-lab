@@ -24,17 +24,17 @@ days:
     id: zipf-law
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1653"
     door:
-      fr: "Pourquoi le mot « je » revient-il si souvent ?"
-      en: "Why does the word “I” appear so often?"
+      fr: "Quelle forme suit la distribution des fréquences lexicales ?"
+      en: "What shape does the distribution of word frequencies follow?"
     question:
-      fr: "Quelle régularité statistique se cache derrière le classement des fréquences lexicales ?"
-      en: "What statistical regularity hides behind word-frequency rankings?"
+      fr: "Quelle loi mathématique peut approximer la décroissance des fréquences selon leur rang, et dans quelles limites ?"
+      en: "What mathematical law can approximate the decline in frequency with rank, and within what limits?"
     deepen_domain: "Texte, langage et statistiques"
     lesson_page:
       fr: "fr/advent-calendar-story-day-01"
       en: "en/advent-calendar-story-day-01"
     page_status: in-progress
-    lesson_scope: "Récit central : construire un petit corpus, interpréter la relation rang-fréquence, comprendre la longue traîne et les limites ; les données multilingues, l’histoire, les applications et la variante de Mandelbrot sont dans zipf-law-deep-dive."
+    lesson_scope: "Récit central : construire un petit corpus, interpréter la relation rang-fréquence, comparer visuellement des courbes reconstruites à partir de paramètres publiés, situer le repère empirique de 100 000 occurrences et distinguer fréquence marginale et prédiction conditionnelle ; les données multilingues détaillées, les effets de taille, la stabilité des estimations, la dérivation de Heaps, l’histoire, les applications et la variante de Mandelbrot sont dans zipf-law-deep-dive."
     practice_page:
       fr: "fr/exercises-zipf-law"
       en: "en/exercises-zipf-law"
