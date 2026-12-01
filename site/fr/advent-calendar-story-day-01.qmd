@@ -11,7 +11,7 @@ toc: true
 LLM-LAB-PAGE-MAP v1
 id: "fr/advent-calendar-story-day-01"
 summary: "Construit une distribution rang-fréquence, compare des courbes de Zipf–Mandelbrot publiées et distingue observation, ajustement et validation."
-scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l'exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; renvoie les dérivations sur Heaps, la stabilité des estimations, les données multilingues détaillées, l'histoire et les applications vers l'approfondissement."
+scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; renvoie le traitement détaillé de Zipf–Mandelbrot, les dérivations sur Heaps, la stabilité des estimations, les données multilingues détaillées, l’histoire et les applications vers l’approfondissement."
 purpose: "Comprendre la forme quantitative de la décroissance rang-fréquence, savoir pourquoi un corpus miniature ne permet pas d'estimer l'exposant et interpréter prudemment les comparaisons empiriques."
 domain: "text-tokenization"
 suggested_route:
