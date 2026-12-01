@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/surprisal-information-content"
-summary: "Follows the scoring branch of the computational spine: from the predictive distribution to the surprisal of an observed token and then to a sequence score."
-scope: "Defines I(x)=-log p(x), explains additivity for independent events and the chain rule for dependent sequences, then distinguishes observed surprisal from predictive entropy and connects sequence scoring to NLL and LLM evaluation."
-purpose: "Understand how an LLM assigns a probability to an observed target and how that probability becomes a local measure and then a sequence score."
+summary: "Explains surprisal through a worked toy predictive distribution, then connects it to entropy, conditional probabilities, and sequence scoring."
+scope: "Defines I(x)=-log p(x), explains additivity for independent events and the chain rule for dependent sequences, then distinguishes observed surprisal from predictive entropy."
+purpose: "Calculate the surprisal of an observed token, distinguish it from predictive entropy, and decompose a sequence score."
 domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
