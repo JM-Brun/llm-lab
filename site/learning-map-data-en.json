@@ -1798,8 +1798,8 @@
       "topic": "zipfs-law",
       "domain": "text-tokenization",
       "scope": "Introduces the counting units, builds a rank-frequency distribution, interprets Zipf’s law and its limitations, and moves variants, comparative data, history, and extended applications to a companion deep dive.",
-      "summary": "Builds a small corpus, studies lexical frequencies, and explores Zipf’s law, its uses and limitations.",
-      "purpose": "Build a small corpus, distinguish types from occurrences, read a rank-frequency relation, and avoid overinterpretation.",
+      "summary": "Builds a frequency distribution, introduces Zipf’s law, and distinguishes its descriptive role from empirical validation.",
+      "purpose": "Build a rank-frequency distribution, understand the shape of Zipf’s model, and interpret its scope cautiously.",
       "covered_stages": [],
       "section_headings": [
         "1. A question, a text, a corpus",
