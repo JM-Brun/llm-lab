@@ -4,7 +4,7 @@
 
 **Target reader:** someone comfortable reading a short popular-science article but not already familiar with Zipf's law, rank-frequency plots or language-model training. Do not choose a specialist in statistical linguistics or NLP as the only test reader.
 
-**Language coverage:** run at least one independent novice read-through in French and one in English before accepting both versions. The readers may be different people. A single-language test cannot establish that the other version is equally understandable.
+**Language coverage:** run at least one independent novice read-through in French and one in English before accepting both versions. The readers may be different people. A single-language test cannot establish that the other version is equally understandable. Optional Heaps and lexical-richness deep dives are separate destinations: opening them is not required to complete the core story.
 
 **Time budget:** the revised story targets approximately 20 minutes of reading, based on a heuristic prose count; validate this estimate with independent timed novice reads. Measure reading time separately from the post-reading interview: questions and discussion are not part of the advertised reading duration. Record both durations rather than combining them.
 
