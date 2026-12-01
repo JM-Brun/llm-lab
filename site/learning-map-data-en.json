@@ -835,11 +835,11 @@
       "covered_stages": [],
       "section_headings": [
         "Objective for one token",
+        "A calculation using the running example",
         "When the selected token differs from the target",
         "Visual intuition: the loss measures the surprise of the observed token",
         "Connection to the gradient",
-        "Multiple positions: causal shift and masks",
-        "Perplexity"
+        "Multiple positions: causal shift and masks"
       ],
       "route": {
         "previous": "en/likelihood",
@@ -910,6 +910,7 @@
       "covered_stages": [],
       "section_headings": [
         "From local penalty to batch loss",
+        "Calculation on three observed units",
         "Masking and shifted targets",
         "Observed prefix and teacher forcing",
         "Training loss and metrics",
@@ -1066,7 +1067,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 123
+      "rank": 125
     },
     {
       "id": "en/build-path",
@@ -1601,7 +1602,8 @@
         "en/cross-attention",
         "en/transformer-block-walkthrough",
         "en/tensors",
-        "en/gradients"
+        "en/gradients",
+        "en/exercises-attention"
       ],
       "rank": 37
     },
@@ -1615,12 +1617,12 @@
       "type": "deep-dive",
       "topic": "attention-score-scaling",
       "domain": "architectures-mechanisms",
-      "scope": "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under Gaussian assumptions, the effect of score spread on softmax concentration and its gradients, a numerical simulation, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture.",
+      "scope": "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under component-independence assumptions, a reproducible Gaussian simulation, the effect of score spread on softmax concentration and its gradients, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture.",
       "summary": "",
       "purpose": "Readers should be able to derive the order of magnitude sqrt(d_k) for the standard deviation of raw scores, explain why dividing by sqrt(d_k) brings variance close to one in the simplified model, and state what this argument does not guarantee for learned projections.",
       "covered_stages": [],
       "section_headings": [
-        "Dot-product scale under Gaussian assumptions",
+        "Dot-product scale under independence assumptions",
         "Derive the variance, one step at a time",
         "Simulate dot products for dk = 64",
         "Independent standard normal random vectors",
@@ -1788,7 +1790,7 @@
     },
     {
       "id": "en/advent-calendar-story-day-01",
-      "title": "Why does the word “I” appear so often?",
+      "title": "From lexical frequencies to Zipf’s law",
       "href": "advent-calendar-story-day-01.html",
       "language": "en",
       "destination": "deepen",
@@ -1796,14 +1798,14 @@
       "type": "deep-dive",
       "topic": "zipfs-law",
       "domain": "text-tokenization",
-      "scope": "Introduces the counting units, builds a rank-frequency distribution, interprets Zipf’s law and its limitations, and moves variants, comparative data, history, and extended applications to a companion deep dive.",
-      "summary": "Builds a small corpus, studies lexical frequencies, and explores Zipf’s law, its uses and limitations.",
-      "purpose": "Build a small corpus, distinguish types from occurrences, read a rank-frequency relation, and avoid overinterpretation.",
+      "scope": "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; opens onto separate deep dives on lexical growth (Heaps) and lexical-diversity measurement.",
+      "summary": "Builds a rank-frequency distribution, compares published Zipf–Mandelbrot model curves, and distinguishes observation, fitting and validation.",
+      "purpose": "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously.",
       "covered_stages": [],
       "section_headings": [
-        "1. A question, a text, a corpus",
+        "1. Building a frequency distribution",
         "Building the corpus: which units should we count?",
-        "Type, lexical occurrence and tokenizer token: three distinct notions",
+        "Four counting units: types and occurrences before and after tokenization",
         "Count and rank",
         "2. Zipf’s law: a rank-frequency approximation",
         "What does the exponent mean?"
@@ -1816,7 +1818,9 @@
         "en/deepen"
       ],
       "children": [
-        "en/zipf-law-deep-dive"
+        "en/zipf-law-deep-dive",
+        "en/heaps-law-deep-dive",
+        "en/lexical-richness-deep-dive"
       ],
       "related": [
         "en/exercises-zipf-law",
@@ -2094,6 +2098,39 @@
       "rank": 64
     },
     {
+      "id": "en/heaps-law-deep-dive",
+      "title": "Heaps’ law: how vocabulary grows",
+      "href": "heaps-law-deep-dive.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "heaps-law",
+      "domain": "text-tokenization",
+      "scope": "Defines V(N), K and β_H; distinguishes lexical growth from rank-frequency distribution; examines the asymptotic link under independent sampling, its assumptions, finite-size effects and counterexamples.",
+      "summary": "Examines how the number of distinct lexical types grows with corpus size and the conditions for a theoretical link between Heaps’ and Zipf’s laws.",
+      "purpose": "Understand what Heaps’ law measures and why any relation between its parameters and Zipf’s depends on precise assumptions.",
+      "covered_stages": [],
+      "section_headings": [
+        "Vocabulary growth",
+        "Relationship under an idealized sampling model",
+        "Sources"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/advent-calendar-story-day-01"
+      ],
+      "children": [],
+      "related": [
+        "en/zipf-law-deep-dive",
+        "en/lexical-richness-deep-dive"
+      ],
+      "rank": 117
+    },
+    {
       "id": "en/hybrid-llm-architectures",
       "title": "Hybrid LLM architectures: Nemotron 3 and 3.5",
       "href": "hybrid-llm-architectures.html",
@@ -2128,7 +2165,7 @@
         "en/scaling-laws",
         "en/hybrid-llm-architectures-exercises"
       ],
-      "rank": 117
+      "rank": 118
     },
     {
       "id": "en/jepa-platonic-representation",
@@ -2165,7 +2202,42 @@
         "en/llm-limits",
         "en/jepa-platonic-representation-exercises"
       ],
-      "rank": 118
+      "rank": 119
+    },
+    {
+      "id": "en/lexical-richness-deep-dive",
+      "title": "Lexical richness: what is actually measured?",
+      "href": "lexical-richness-deep-dive.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "lexical-richness",
+      "domain": "text-tokenization",
+      "scope": "Clarifies the lexical quantities involved in the Zipf discussion; defines the type-token ratio in its corpus-linguistic sense, explains its size dependence, and situates empirical associations between Zipf–Mandelbrot parameters, vocabulary and stylistic indicators.",
+      "summary": "Distinguishes frequency, vocabulary size and lexical richness, then examines the type-token ratio and its dependence on text length.",
+      "purpose": "Avoid confusing rank-frequency distribution with lexical richness, and understand why a diversity measure must be interpreted with text length and protocol in view.",
+      "covered_stages": [],
+      "section_headings": [
+        "Frequency, vocabulary size, and lexical richness",
+        "The type-token ratio (TTR)",
+        "What empirical comparisons allow us to say",
+        "Connections to related phenomena",
+        "Sources"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/advent-calendar-story-day-01"
+      ],
+      "children": [],
+      "related": [
+        "en/zipf-law-deep-dive",
+        "en/heaps-law-deep-dive"
+      ],
+      "rank": 120
     },
     {
       "id": "en/llm-evolution",
@@ -2210,7 +2282,7 @@
         "en/experimental-evaluation",
         "en/llm-evolution-exercises"
       ],
-      "rank": 119
+      "rank": 121
     },
     {
       "id": "en/multimodal-architectures",
@@ -2247,7 +2319,7 @@
         "en/transformer-architectures",
         "en/llm-evolution"
       ],
-      "rank": 120
+      "rank": 122
     },
     {
       "id": "en/next-concept-modeling",
@@ -2285,7 +2357,7 @@
         "en/llm-computational-complexity",
         "en/transformer-architectures"
       ],
-      "rank": 121
+      "rank": 123
     },
     {
       "id": "en/rag-memory-boundaries",
@@ -2325,7 +2397,7 @@
         "en/post-training",
         "en/document-retrieval"
       ],
-      "rank": 122
+      "rank": 124
     },
     {
       "id": "en/scaling-laws",
@@ -2356,7 +2428,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 146
+      "rank": 148
     },
     {
       "id": "en/score-centering",
@@ -2391,7 +2463,7 @@
         "en/llm-evolution",
         "en/score-centering-exercises"
       ],
-      "rank": 147
+      "rank": 149
     },
     {
       "id": "en/surprisal-information-content",
@@ -2430,7 +2502,7 @@
         "en/language-modeling-math",
         "en/experience-information-theory"
       ],
-      "rank": 148
+      "rank": 150
     },
     {
       "id": "en/tokenization-and-tokenizers",
@@ -2471,7 +2543,7 @@
         "en/exercises-text-data",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 149
+      "rank": 151
     },
     {
       "id": "en/tokenization-strategies",
@@ -2511,7 +2583,7 @@
         "en/training-examples",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 150
+      "rank": 152
     },
     {
       "id": "en/tokenizer-design-evaluation",
@@ -2551,7 +2623,7 @@
         "en/unicode-text",
         "en/exercises-text-data"
       ],
-      "rank": 151
+      "rank": 153
     },
     {
       "id": "en/tokenizer-multilingual-evaluation",
@@ -2587,7 +2659,7 @@
         "en/text-data",
         "en/scaling-laws"
       ],
-      "rank": 152
+      "rank": 154
     },
     {
       "id": "en/unicode-text",
@@ -2621,7 +2693,7 @@
       "related": [
         "en/text-data"
       ],
-      "rank": 153
+      "rank": 155
     },
     {
       "id": "en/universal-artificial-intelligence",
@@ -2659,7 +2731,7 @@
         "en/llm-computational-complexity",
         "en/universal-artificial-intelligence-exercises"
       ],
-      "rank": 154
+      "rank": 156
     },
     {
       "id": "en/zipf-law-deep-dive",
@@ -2671,17 +2743,17 @@
       "type": "deep-dive",
       "topic": "zipf-law-deep-dive",
       "domain": "text-tokenization",
-      "scope": "Collects mathematical extensions, comparative empirical findings, historical milestones, and uses in corpus analysis, information retrieval, and model studies.",
-      "summary": "Explores Zipf’s law beyond the initial intuition: the Mandelbrot variant, multilingual data, history, applications, and limitations.",
+      "scope": "Collects mathematical extensions, comparative empirical findings, sample-size effects, estimation stability, historical milestones, and uses in corpus analysis, information retrieval, and model studies.",
+      "summary": "Explores Zipf and Zipf–Mandelbrot: cross-linguistic comparisons, corpus size, estimation stability, history and applications.",
       "purpose": "Interpret empirical results without overgeneralizing and connect rank-frequency statistics to practical uses.",
       "covered_stages": [],
       "section_headings": [
         "The Zipf-Mandelbrot law",
         "Cross-linguistic observations",
-        "A history older than its name",
-        "What is it actually used for?",
-        "5.1 Describe and audit a corpus",
-        "5.2 Design information-retrieval systems"
+        "Sample size and estimation stability",
+        "If the corpus grows, does the exponent converge?",
+        "Does the exponent depend on language and corpus?",
+        "Evaluating a rank-frequency fit"
       ],
       "route": {
         "previous": null,
@@ -2696,7 +2768,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 155
+      "rank": 157
     },
     {
       "id": "en/exercises",
@@ -2933,7 +3005,7 @@
       "type": "exercise-collection",
       "topic": "exercise-attention",
       "domain": null,
-      "scope": "Practice on Q/K/V, weighted aggregation, score scaling and variance, causal masking, and multi-head attention.",
+      "scope": "Practice on Q/K/V, weighted aggregation, score scaling and variance, causal masking, multi-head attention, and K/V sharing variants.",
       "summary": "",
       "purpose": "Work through the attention exercise collection independently of the conceptual lesson sequence, using preparation links, worked solutions, and transfer prompts.",
       "covered_stages": [],
@@ -2955,6 +3027,7 @@
       "children": [],
       "related": [
         "en/queries-keys-values",
+        "en/queries-keys-values-advanced",
         "en/scaled-dot-product-attention",
         "en/causal-masking",
         "en/attention-score-scaling",
@@ -2973,7 +3046,7 @@
       "type": "exercise-collection",
       "topic": "exercise-transformer",
       "domain": null,
-      "scope": "Practice on Transformer-block shapes, normalization, parameter counts, and architectural reasoning.",
+      "scope": "Practice on reading the 2017 Transformer diagram, pre-LN block shapes, normalization, parameter counts, and architectural reasoning.",
       "summary": "",
       "purpose": "Work through the transformer exercise collection independently of the conceptual lesson sequence, using preparation links, worked solutions, and transfer prompts.",
       "covered_stages": [],
@@ -3342,7 +3415,8 @@
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
       "section_headings": [
-        "Check your understanding"
+        "Check your understanding",
+        "2. Distinguish masks in self-attention and cross-attention"
       ],
       "route": {
         "previous": null,
@@ -3398,7 +3472,8 @@
       "purpose": "Distinguish local distribution transformations from search methods over multiple sequences.",
       "covered_stages": [],
       "section_headings": [
-        "Check your understanding"
+        "Check your understanding",
+        "3. Calculate a contrastive-search score"
       ],
       "route": {
         "previous": null,
@@ -3870,7 +3945,8 @@
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
       "section_headings": [
-        "Check your understanding"
+        "Check your understanding",
+        "6. Calculate KV-cache memory"
       ],
       "route": {
         "previous": null,
@@ -3925,7 +4001,9 @@
       "summary": "Self-check questions associated with the LLM limitations lesson.",
       "purpose": "Check understanding and distinguish the lesson's central ideas through focused questions.",
       "covered_stages": [],
-      "section_headings": [],
+      "section_headings": [
+        "Check your understanding"
+      ],
       "route": {
         "previous": null,
         "next": null
@@ -4311,7 +4389,8 @@
       "purpose": "Apply the relationships between dimension, frequencies, offsets, positional similarity, and extrapolation.",
       "covered_stages": [],
       "section_headings": [
-        "8. Check your understanding"
+        "8. Check your understanding",
+        "Day 06 — Fourier features and frequency scales"
       ],
       "route": {
         "previous": null,
@@ -4726,7 +4805,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 124
+      "rank": 126
     },
     {
       "id": "en/revision-context-engineering",
@@ -4756,7 +4835,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 125
+      "rank": 127
     },
     {
       "id": "en/revision-contextualized-representations",
@@ -4787,7 +4866,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 126
+      "rank": 128
     },
     {
       "id": "en/revision-cross-entropy",
@@ -4817,7 +4896,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 127
+      "rank": 129
     },
     {
       "id": "en/revision-embedding-space",
@@ -4847,7 +4926,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 128
+      "rank": 130
     },
     {
       "id": "en/revision-entropy",
@@ -4879,7 +4958,7 @@
       "related": [
         "en/entropy-synthesis"
       ],
-      "rank": 129
+      "rank": 131
     },
     {
       "id": "en/revision-gradients",
@@ -4909,7 +4988,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 130
+      "rank": 132
     },
     {
       "id": "en/revision-in-context-learning",
@@ -4939,7 +5018,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 131
+      "rank": 133
     },
     {
       "id": "en/revision-inference-generation",
@@ -4970,7 +5049,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 134
     },
     {
       "id": "en/revision-information-theory",
@@ -5003,7 +5082,7 @@
       "related": [
         "en/experience-information-theory"
       ],
-      "rank": 133
+      "rank": 135
     },
     {
       "id": "en/revision-language-representation",
@@ -5037,7 +5116,7 @@
         "en/revision-text-data",
         "en/revision-embedding-space"
       ],
-      "rank": 134
+      "rank": 136
     },
     {
       "id": "en/revision-llm-overview",
@@ -5067,7 +5146,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 137
     },
     {
       "id": "en/revision-logits",
@@ -5097,7 +5176,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 138
     },
     {
       "id": "en/revision-loss",
@@ -5127,7 +5206,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 139
     },
     {
       "id": "en/revision-positional-encoding",
@@ -5159,7 +5238,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 140
     },
     {
       "id": "en/revision-probabilites",
@@ -5189,7 +5268,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 141
     },
     {
       "id": "en/revision-queries-keys-values",
@@ -5220,7 +5299,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 142
     },
     {
       "id": "en/revision-scaled-dot-product-attention",
@@ -5250,7 +5329,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 141
+      "rank": 143
     },
     {
       "id": "en/revision-text-data",
@@ -5284,7 +5363,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 142
+      "rank": 144
     },
     {
       "id": "en/revision-training-loop",
@@ -5314,7 +5393,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 143
+      "rank": 145
     },
     {
       "id": "en/revision-transformer",
@@ -5344,7 +5423,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 146
     },
     {
       "id": "en/revision-vraisemblance",
@@ -5374,7 +5453,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 145
+      "rank": 147
     },
     {
       "id": "reference/references",
@@ -5405,7 +5484,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 156
+      "rank": 158
     }
   ],
   "navigation": [
@@ -5603,7 +5682,9 @@
                   "title": "Language statistics",
                   "pages": [
                     "en/advent-calendar-story-day-01",
-                    "en/zipf-law-deep-dive"
+                    "en/zipf-law-deep-dive",
+                    "en/heaps-law-deep-dive",
+                    "en/lexical-richness-deep-dive"
                   ]
                 }
               ]
@@ -8265,8 +8346,13 @@
       "resources": [
         {
           "id": "en/advent-calendar-story-day-01",
-          "title": "Why does the word “I” appear so often?",
+          "title": "From lexical frequencies to Zipf’s law",
           "href": "advent-calendar-story-day-01.html"
+        },
+        {
+          "id": "en/zipf-law-deep-dive",
+          "title": "Beyond Zipf’s law: data, uses, and limits",
+          "href": "zipf-law-deep-dive.html"
         },
         {
           "id": "en/exercises-zipf-law",
@@ -8293,13 +8379,64 @@
       "resources": [
         {
           "id": "en/advent-calendar-story-day-01",
-          "title": "Why does the word “I” appear so often?",
+          "title": "From lexical frequencies to Zipf’s law",
           "href": "advent-calendar-story-day-01.html"
+        },
+        {
+          "id": "en/zipf-law-deep-dive",
+          "title": "Beyond Zipf’s law: data, uses, and limits",
+          "href": "zipf-law-deep-dive.html"
         },
         {
           "id": "en/exercises-zipf-law",
           "title": "Zipf’s law exercises",
           "href": "exercises-zipf-law.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "heaps-law",
+      "label": "Heaps' law",
+      "definition": "Empirical regularity describing the growth in the number of distinct lexical types V(N) as a function of lexical occurrences N, often approximated over a given range by V(N) ≈ K N^{β_H}, with 0 < β_H < 1 in the usual sublinear regime. The exponent depends on the corpus, counted units and observed regime; the law describes vocabulary growth, not a type's frequency as a function of rank.",
+      "importance": "supporting",
+      "domains": [
+        "probabilistic-foundations-training",
+        "text-tokenization"
+      ],
+      "resources": [
+        {
+          "id": "en/advent-calendar-story-day-01",
+          "title": "From lexical frequencies to Zipf’s law",
+          "href": "advent-calendar-story-day-01.html"
+        },
+        {
+          "id": "en/heaps-law-deep-dive",
+          "title": "Heaps’ law: how vocabulary grows",
+          "href": "heaps-law-deep-dive.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "lexical-richness",
+      "label": "Lexical richness",
+      "definition": "An object of analysis concerning the variety of lexical forms observed in a text or corpus. It is distinct from a form's frequency as a function of rank (Zipf) and from the raw number of distinct types observed at one sample size; any measure must specify the counted unit and comparison protocol, especially text length.",
+      "importance": "supporting",
+      "domains": [
+        "probabilistic-foundations-training",
+        "text-tokenization"
+      ],
+      "resources": [
+        {
+          "id": "en/advent-calendar-story-day-01",
+          "title": "From lexical frequencies to Zipf’s law",
+          "href": "advent-calendar-story-day-01.html"
+        },
+        {
+          "id": "en/lexical-richness-deep-dive",
+          "title": "Lexical richness: what is actually measured?",
+          "href": "lexical-richness-deep-dive.html"
         }
       ],
       "code_resources": []
@@ -9082,6 +9219,18 @@
       "type": "contrasts-with",
       "to": "word-frequency-distribution",
       "rationale": "The conditional distribution represents next-token probabilities given a context; the lexical distribution describes marginal frequencies observed in a corpus."
+    },
+    {
+      "from": "lexical-richness",
+      "type": "contrasts-with",
+      "to": "zipf-law",
+      "rationale": "Lexical richness concerns vocabulary variety and the protocols used to measure it; Zipf describes the distribution of frequencies by rank. A Zipf curve is therefore not a measure of lexical richness."
+    },
+    {
+      "from": "heaps-law",
+      "type": "contrasts-with",
+      "to": "zipf-law",
+      "rationale": "Zipf describes a type's frequency as a function of rank; Heaps describes the growth in the number of types as a function of occurrence count. The two regularities concern different quantities and are linked only under specific assumptions."
     }
   ],
   "concept_relation_types": {
