@@ -11,7 +11,7 @@ toc: true
 LLM-LAB-PAGE-MAP v1
 id: "fr/surprisal-information-content"
 summary: "Suit la branche scoring du fil rouge computationnel : de la distribution prédictive au surprisal d'un token observé, puis au score d'une séquence."
-scope: "Définit l'information propre, ses unités et propriétés, introduit les probabilités conditionnelles, distingue surprisal et entropie, puis relie la règle de chaîne à la NLL et à l'évaluation d'un LLM."
+scope: "Définit I(x)=-log p(x), explique l'additivité pour des événements indépendants et la règle de chaîne pour les séquences dépendantes, puis distingue le surprisal observé de l'entropie et relie le score d'une séquence à la NLL et à l'évaluation d'un LLM."
 purpose: "Comprendre comment un LLM attribue une probabilité à une cible observée et comment cette probabilité devient une mesure locale puis un score de séquence."
 domain: "probabilistic-foundations-training"
 suggested_route:
