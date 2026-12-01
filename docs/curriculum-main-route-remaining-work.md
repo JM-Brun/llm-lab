@@ -384,6 +384,8 @@ This section supersedes earlier priority snapshots below that still describe #48
 - [#483](https://github.com/JM-Brun/llm-lab/issues/483) closed: Q/K/V rendered evidence, current-main screenshots, published-artifact structure and conservative third-party media dispositions are documented. Manual keyboard, touch and screen-reader observations are transferred to [#1901](https://github.com/JM-Brun/llm-lab/issues/1901).
 - [#584](https://github.com/JM-Brun/llm-lab/issues/584) closed: the reader-facing computational spine, bilingual crosswalk, route and Practice references, source audits and relevant automated/rendered evidence are integrated. Manual screen-reader and breadcrumb observations are transferred to #1901. Graph-specific interaction remains with #416; global navigation remains with #988; concept-to-code remains with #78.
 - [#1208](https://github.com/JM-Brun/llm-lab/issues/1208) closed: bilingual panorama restructuring, conservation and ownership, extracted-module repairs, current-main source checks, published-artifact inspection and reading-time semantics are reconciled. The learner review is transferred to [#1902](https://github.com/JM-Brun/llm-lab/issues/1902).
+- [#1512](https://github.com/JM-Brun/llm-lab/issues/1512) closed: 51/51 Practice companions are inventoried and present in the published artifact; all local links/fragments in 102 companions were resolved, and the Q/K/V NumPy example was executed. Remaining human Practice accessibility checks are transferred to [#1906](https://github.com/JM-Brun/llm-lab/issues/1906); learner outcomes remain in #447.
+- [#1739](https://github.com/JM-Brun/llm-lab/issues/1739) closed: the 20-lesson Understand contribution matrix and destination evidence are complete; 178 page/anchor pairs were checked and three stale dossier slugs corrected in [PR #1904](https://github.com/JM-Brun/llm-lab/pull/1904). Owner/editorial sign-off is deferred to [#1905](https://github.com/JM-Brun/llm-lab/issues/1905).
 
 ### Deferred human validation — not a blocker for technical progress
 
@@ -391,15 +393,17 @@ This section supersedes earlier priority snapshots below that still describe #48
 |---|---|---|
 | [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) | Q/K/V full keyboard cycle, real touch interaction, screen-reader exposure of localized diagrams; screen-reader order and native breadcrumb ancestry for the computational spine | Reuse existing browser and artifact evidence; coordinate shared navigation with #988 |
 | [#1902](https://github.com/JM-Brun/llm-lab/issues/1902) | Learner review of the overview and extracted modules, including perceived duration, conceptual distinctions and navigation | Separate from automated checks and from the text-to-attention study |
-| [#447](https://github.com/JM-Brun/llm-lab/issues/447) | Independent text-to-attention learner pilot | Remains gated by the Q/K/V manual accessibility session in #1901 |
+| [#1905](https://github.com/JM-Brun/llm-lab/issues/1905) | Owner/editorial sign-off of the 20-lesson Understand contribution matrix | No repeat source scan; review the completed matrix and record exceptions only |
+| [#1906](https://github.com/JM-Brun/llm-lab/issues/1906) | Manual keyboard, touch and screen-reader review of representative Practice companions | Risk-based sample; reuse the 51/51 inventory and published-artifact link evidence |
+| [#447](https://github.com/JM-Brun/llm-lab/issues/447) | Independent text-to-attention and Q/K/V activity learner pilot | Remains gated by the Q/K/V manual accessibility session in #1901 |
 
 These tasks are deferred for lack of time. Continue source audits, content corrections, metadata/route reconciliation and automated checks without waiting for them. Do not mark the human gates complete or create duplicate browser infrastructure.
 
 ### Current technical evidence and remaining ownership
 
-- **Understand destinations:** 20/20 canonical lessons have source-level FR/EN destination evidence through #1739. Continue only the remaining rendered-anchor/transition checks; do not repeat the source inventory.
-- **Practice destinations:** the inventory covers 51/51 companion destinations in both languages and has been reconciled with the generated catalogue/navigation. Do not recreate the inventory; pursue only concrete unresolved rendered or semantic defects.
-- **Source diversity:** #1741 remains the owner of the source-corpus comparison method and its pilots. Preserve the distinctions between visible citations, construction resources, claim evidence, thematic associations and independent corroboration. Do not treat URL counts as independent-source counts.
+- **Understand destinations:** 20/20 canonical lessons have source-level FR/EN destination evidence. The published artifact has been checked across all 40 FR/EN lesson pages (4,106 FR and 3,976 EN local links, zero missing files/fragments); 178 explicit page/anchor pairs in evidence batches 2–7 were verified, with three dossier slugs corrected by #1904. #1739 is closed; do not repeat the source inventory or link scan.
+- **Practice destinations:** #1512 is closed. The 51/51 bilingual companion inventory is reconciled with the catalogue, Quarto render list and navigation; the published artifact contains all 102 pages and 18,361 local links/fragments were resolved with zero missing targets. Do not recreate the inventory or repeat the link scan; manual accessibility is deferred to #1906.
+- **Source diversity:** #1741's cross-pilot dependency comparison is recorded in [the source-overlap reconciliation](../source-syntheses/source-diversity-cross-pilot-reconciliation-2026-12-01.md), pending its documentation PR #1907. It distinguishes canonical source IDs, visible citations, construction resources, claim evidence and thematic associations; do not treat URL counts or related-page links as independent corroboration.
 - **Canonical route:** `data/guided-route.yml` remains the only ordered Understand route. The computational graph, concept graph, Review projection, Build path and Practice catalogue retain separate contracts.
 - **Generation / scoring / training:** keep the shared conditional distribution as the common computational boundary and the three uses as sibling branches. Do not restore a linear execution chain or introduce route prerequisites from graph edges.
 
@@ -408,4 +412,4 @@ These tasks are deferred for lack of time. Continue source audits, content corre
 1. Continue with the next concrete source-level or rendered-structure defect in the canonical Understand route, reusing `docs/page-audit-inventory.md` and the existing source-synthesis dossiers.
 2. Prefer bilingual parity, broken transitions, missing prerequisites or scientifically misleading boundaries over cosmetic edits.
 3. For each finding, verify that it is not already covered by a merged PR or a canonical owner issue before changing content.
-4. Keep #1901, #1902 and #447 open as deferred human work; they do not block technical backlog progress.
+4. Keep #1901, #1902, #1905, #1906 and #447 open as deferred human work; they do not block technical backlog progress.
