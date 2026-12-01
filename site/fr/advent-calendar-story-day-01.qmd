@@ -19,7 +19,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: ["fr/deepen"]
-  children: ["fr/zipf-law-deep-dive"]
+  children: ["fr/zipf-law-deep-dive", "fr/heaps-law-deep-dive", "fr/lexical-richness-deep-dive"]
 related: ["fr/exercises-zipf-law","fr/text-data","fr/tokenization-strategies"]
 tags: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:fr", "status:published"]
 -->
