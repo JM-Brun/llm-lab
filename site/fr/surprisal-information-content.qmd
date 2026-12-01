@@ -309,7 +309,7 @@ $$
 
 Cette moyenne facilite certaines comparaisons, mais ne suffit pas à tout résoudre : deux tokenizers peuvent découper le même texte en nombres de tokens différents. Un surprisal moyen « par token » n'est donc comparable qu'en précisant le tokenizer, la normalisation et les positions évaluées. On peut aussi rapporter des mesures au caractère ou à l'octet.
 
-Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La **perplexité** exponentie l'entropie croisée moyenne : si la NLL moyenne est exprimée en nats, $\operatorname{PPL}=\exp(\overline{\operatorname{NLL}})$ ; si elle est exprimée en bits, $\operatorname{PPL}=2^{\overline{I}}$.
+Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La **perplexité** exponentie l'entropie croisée moyenne : si la NLL moyenne est exprimée en nats, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ ; si elle est exprimée en bits, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$.
 
 ## Ce que le surprisal dit — et ne dit pas — sur un LLM
 
