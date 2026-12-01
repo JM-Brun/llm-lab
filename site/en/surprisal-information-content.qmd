@@ -35,7 +35,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 ## Surprise is not an emotion
 
-A model completes the prefix “The capital of France is…” by assigning probabilities to possible continuations. Suppose it assigns the following values. They are **constructed for explanation**, not measured outputs from a real model. In this toy vocabulary, each label represents exactly one token; a real tokenizer may segment these strings differently.
+A model completes the prefix “The capital of France is…” by producing a probability distribution over possible continuations. Suppose it assigns the following fictitious values. In this example, each label represents exactly one token; a real tokenizer may segment these strings differently.
 
 | Candidate token | Predicted probability |
 |---|---:|
@@ -58,28 +58,24 @@ Information theory measures neither an emotion, nor the truth of a sentence, nor
 
 ## Measuring the self-information of an event
 
-For an event $x$ with probability $p(x)>0$, its self-information is defined as:
+For an event $x$ with probability $p(x)\in(0,1]$ and a base $b>1$, its self-information is defined as:
 
 $$
 I(x)=-\log_b p(x).
 $$
 
-The base $b$ determines the unit:
+The base $b$ determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartleys.
 
-- $b=2$: bits;
-- $b=e$: nats;
-- $b=10$: hartleys.
+| Probability | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
+|---:|---:|---:|---:|
+| $1$ | $0$ | $0$ | $0$ |
+| $1/2$ | $1$ | $0.693$ | $0.301$ |
+| $1/4$ | $2$ | $1.386$ | $0.602$ |
+| $1/8$ | $3$ | $2.079$ | $0.903$ |
+| $1/16$ | $4$ | $2.773$ | $1.204$ |
+| $1/100$ | $6.644$ | $4.605$ | $2$ |
 
-With base-2 logarithms:
-
-| Event probability | Self-information |
-|---:|---:|
-| $1$ | $0$ bits |
-| $1/2$ | $1$ bit |
-| $1/4$ | $2$ bits |
-| $1/8$ | $3$ bits |
-| $1/16$ | $4$ bits |
-| $1/100$ | about $6.64$ bits |
+Decimal values are rounded to three places; the columns express the same information in three different units.
 
 A certain event contributes zero bits under this definition: it does not reduce uncertainty about what will happen. An event with probability zero has infinite surprisal in the idealized model; in practice, this often signals that a model assigns zero probability to an observation it must nevertheless account for.
 
@@ -100,9 +96,7 @@ I(x,y)
 \end{aligned}
 $$
 
-This additivity is a central reason for the logarithm: probabilities multiply for independent events, while their self-information adds.
-
-Caution: the simple additive relation above assumes independence. For dependent events, conditional probabilities are required.
+The logarithm turns products of probabilities into sums of information. This direct additivity holds for independent events; for dependent events, the chain rule uses conditional probabilities.
 
 ## From events to sequences: the chain rule
 
@@ -220,13 +214,21 @@ Surprisal is a value associated with an observed outcome. Entropy is an expectat
 
 For this distinction, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson. [Likelihood](likelihood.qmd) formalizes the score of an observed sequence, while [cross-entropy](cross-entropy.qmd) connects a target distribution to a predicted distribution.
 
-## From logits to surprisal: the calculation inside an LLM
+## From logits to surprisal: the scoring branch of the computational spine
 
-In an autoregressive Transformer, the context is first transformed into internal representations. The final position produces a vector of **logits**: unnormalized real-valued scores, one per vocabulary token. Softmax turns them into probabilities:
+In LLM Lab's computational spine, the tokenized context passes through the Transformer's forward pass, which produces **logits**: one unnormalized real-valued score per vocabulary token. Softmax converts them into a conditional distribution:
 
 $$
 p_\theta(v\mid c)=\frac{\exp(z_v)}{\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
+
+This distribution is shared by three operations:
+
+- **Generation:** a decoding strategy selects a token and feeds it back into the context. Surprisal is not required for this selection.
+- **Scoring and evaluation:** the model receives observed prefixes (*teacher forcing*). For each target $y$, we extract $p_\theta(y\mid c)$; its logarithm gives the local log-likelihood, and its negative gives surprisal. Summing over evaluated positions gives the sequence negative log-likelihood (NLL). Evaluation aggregates these scores without updating parameters.
+- **Training:** the aggregated NLL — often averaged over target tokens — forms the loss; differentiating it provides the gradients used to update the parameters.
+
+This page follows the scoring branch: from the predictive distribution to a target's surprisal and then to a sequence score.
 
 The surprisal of the observed target $y$ is then computed from its probability:
 
@@ -234,14 +236,7 @@ $$
 I_\theta(y\mid c)=-\log_2 p_\theta(y\mid c).
 $$
 
-The conceptual path is therefore:
-
-$$
-\text{context}\rightarrow\text{logits}\rightarrow\text{softmax}\rightarrow
-\text{target probability}\rightarrow\text{surprisal}.
-$$
-
-Logits are not probabilities: they may be negative, positive, or shifted by a constant without changing the softmax distribution. Surprisal depends on the normalized probability, not on the raw logit value in isolation. For the mechanics of score computation, see [Logits: from scores to a distribution](logits.qmd).
+A common shift of all logits leaves the softmax distribution unchanged: surprisal depends on the normalized probability, not on an isolated logit. For details, see [Logits: from scores to a distribution](logits.qmd).
 
 ## Comparing sequences: sum, average, and tokenization unit
 
@@ -278,7 +273,7 @@ To manipulate distributions and distinguish observed surprisal, entropy, and rel
 
 - An event's self-information is $I(x)=-\log p(x)$.
 - A lower probability corresponds to higher surprisal.
-- The logarithm base determines the unit: bits in base 2, nats in base $e$.
+- The logarithm base determines the unit: bits (base 2), nats (base $e$), and hartleys (base 10).
 - Sequence surprisal decomposes into a sum of conditional surprisals.
 - Observed surprisal is not predictive entropy.
 - For an LLM, these quantities depend on context, model, and tokenization unit.

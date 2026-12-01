@@ -35,7 +35,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 ## Une surprise n'est pas une émotion
 
-Un modèle complète le préfixe « La capitale de la France est… » en répartissant une probabilité entre plusieurs continuations. Supposons qu'il attribue les valeurs suivantes. Elles sont **construites pour l'explication**, et non mesurées sur un modèle réel. Dans cet exemple, chaque étiquette représente exactement un token ; un tokenizer réel peut découper ces chaînes autrement.
+Un modèle complète le préfixe « La capitale de la France est… » en produisant une distribution de probabilité sur les continuations possibles. Supposons qu'il attribue les valeurs fictives suivantes. Dans cet exemple, chaque étiquette représente exactement un token ; un tokenizer réel peut découper ces chaînes autrement.
 
 | Token candidat | Probabilité prédite |
 |---|---:|
@@ -52,36 +52,32 @@ $$
 I(\text{Lyon}\mid c)=-\log_2(0{,}10)\approx 3{,}32\text{ bits}.
 $$
 
-Ce nombre décrit **l'issue qui s'est produite**. Il ne décrit pas, à lui seul, l'incertitude moyenne de la distribution avant de connaître l'issue. Cette seconde question est celle de l'entropie, que nous calculerons plus loin.
+Il mesure **l'information de l'issue observée**, non l'incertitude moyenne avant de la connaître : celle-ci est mesurée par l'entropie.
 
 La théorie de l'information ne mesure ni l'émotion ressentie, ni la vérité d'une phrase, ni sa richesse sémantique. Elle quantifie une propriété probabiliste relativement à une distribution explicitement choisie.
 
 ## Mesurer l'information propre d'un événement
 
-Pour un événement $x$ de probabilité $p(x)>0$, on définit son information propre par :
+Pour un événement $x$ de probabilité $p(x)\in(0,1]$ et une base $b>1$, on définit son information propre par :
 
 $$
 I(x)=-\log_b p(x).
 $$
 
-La base $b$ fixe l'unité :
+La base $b$ fixe l'unité : $2$ pour les bits, $e$ pour les nats et $10$ pour les hartleys.
 
-- $b=2$ : bits ;
-- $b=e$ : nats ;
-- $b=10$ : hartleys.
+| Probabilité | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
+|---:|---:|---:|---:|
+| $1$ | $0$ | $0$ | $0$ |
+| $1/2$ | $1$ | $0{,}693$ | $0{,}301$ |
+| $1/4$ | $2$ | $1{,}386$ | $0{,}602$ |
+| $1/8$ | $3$ | $2{,}079$ | $0{,}903$ |
+| $1/16$ | $4$ | $2{,}773$ | $1{,}204$ |
+| $1/100$ | $6{,}644$ | $4{,}605$ | $2$ |
 
-Avec des logarithmes en base 2 :
+Les valeurs décimales sont arrondies à trois décimales ; les colonnes expriment la même information dans trois unités différentes.
 
-| Probabilité de l'événement | Information propre |
-|---:|---:|
-| $1$ | $0$ bit |
-| $1/2$ | $1$ bit |
-| $1/4$ | $2$ bits |
-| $1/8$ | $3$ bits |
-| $1/16$ | $4$ bits |
-| $1/100$ | environ $6{,}64$ bits |
-
-Un événement certain apporte zéro bit d'information au sens de cette définition : il ne réduit aucune incertitude sur ce qui va se produire. Un événement de probabilité nulle a un surprisal infini dans le modèle idéal ; en pratique, cela signale souvent qu'un modèle attribue zéro probabilité à une observation qu'il doit pourtant prendre en compte.
+Un événement certain a une information propre nulle : il n'apporte aucune information au regard de la distribution. Un événement de probabilité nulle a un surprisal infini dans le modèle idéal ; en pratique, cela signale qu'un modèle exclut une observation qu'il doit pourtant prendre en compte.
 
 ## Pourquoi utiliser un logarithme négatif ?
 
@@ -100,9 +96,7 @@ I(x,y)
 \end{aligned}
 $$
 
-Cette additivité est une raison centrale du choix logarithmique : les probabilités se multiplient pour des événements indépendants, tandis que leurs informations propres s'additionnent.
-
-Attention : l'additivité simple ci-dessus suppose l'indépendance. Pour des événements dépendants, il faut utiliser des probabilités conditionnelles.
+Le logarithme transforme ainsi le produit des probabilités en somme des informations. Cette additivité directe vaut pour des événements indépendants ; pour des événements dépendants, la règle de chaîne fait intervenir des probabilités conditionnelles.
 
 ## Des événements aux séquences : la règle de chaîne
 
@@ -162,16 +156,16 @@ Les six bits décrivent le score de cette séquence sous le modèle considéré.
 
 ## Le même événement peut surprendre différemment selon le contexte
 
-Le surprisal n'est pas une propriété attachée au token seul. Il dépend de la probabilité que le modèle lui attribue **dans un contexte donné**.
+Le surprisal d'un token dépend du contexte, qui détermine sa probabilité prédite.
 
-Considérons le token `Paris` dans deux contextes fictifs. Les valeurs ci-dessous sont choisies pour l'explication ; elles ne proviennent pas d'un modèle réel.
+Considérons `Paris` dans deux contextes fictifs.
 
 | Contexte | Probabilité prédite de `Paris` | Surprisal |
 |---|---:|---:|
 | « La capitale de la France est… » | $0{,}80$ | $-\log_2(0{,}80)\approx0{,}32$ bit |
 | « La capitale du Japon est… » | $0{,}01$ | $-\log_2(0{,}01)\approx6{,}64$ bits |
 
-Le token est identique, mais l'information propre diffère fortement parce que les distributions conditionnelles diffèrent. On ne peut donc pas attribuer à `Paris` un surprisal unique indépendamment de son contexte.
+Le token est identique, mais son surprisal diffère parce que les distributions conditionnelles changent avec le contexte.
 
 Cette dépendance explique aussi pourquoi une fréquence globale ne suffit pas à prédire le surprisal local. Un mot courant dans un corpus peut être inattendu après un préfixe particulier ; une forme rare globalement peut être fortement attendue dans une construction spécialisée.
 
@@ -179,7 +173,7 @@ Cette dépendance explique aussi pourquoi une fréquence globale ne suffit pas �
 
 ### Calculer l'entropie de notre distribution jouet
 
-Nous pouvons maintenant calculer l'entropie de la distribution du premier exemple. Pour chaque issue, on multiplie son surprisal par sa probabilité, puis on additionne :
+Calculons l'entropie de la première distribution : on pondère le surprisal de chaque issue par sa probabilité, puis on somme :
 
 | Token | Probabilité | Surprisal | Contribution $p(x)I(x)$ |
 |---|---:|---:|---:|
@@ -195,7 +189,7 @@ H(X\mid c)\approx0{,}26+0{,}33+0{,}22+0{,}22
 \approx1{,}02\text{ bits}.
 $$
 
-L'entropie est inférieure au surprisal de l'issue observée `Lyon` (environ 3,32 bits). Il n'y a aucune contradiction : l'entropie est la moyenne pondérée sur toutes les issues possibles, tandis que le surprisal de Lyon ne concerne qu'une issue particulière. Les contributions des événements rares peuvent être importantes, mais elles sont pondérées par leur faible probabilité.
+L'entropie (environ 1,02 bit) est inférieure au surprisal de `Lyon` (3,32 bits) : elle moyenne les surprisals de toutes les issues, tandis que le second ne concerne qu'une issue. Une issue rare peut contribuer fortement à cette moyenne, mais son poids reste faible.
 
 ## Surprisal observé et entropie prédictive : deux questions différentes
 
@@ -216,17 +210,25 @@ H_b(X\mid c)
 \log_b p_\theta(v\mid c).
 $$
 
-Le surprisal est une valeur associée à une issue observée. L'entropie est une espérance avant de savoir quelle issue sera observée. Une cible très improbable peut avoir un surprisal élevé même si la distribution entière a une entropie faible.
+Le surprisal score une issue observée ; l'entropie est l'espérance de ce score sous la distribution. Une cible très improbable peut donc avoir un surprisal élevé même si l'entropie globale est faible.
 
 Pour approfondir cette distinction, consultez la leçon [Entropie : incertitude sur le prochain token](entropy.qmd). La [vraisemblance](vraisemblance.qmd) formalise le score d'une séquence observée, et l'[entropie croisée](cross-entropy.qmd) relie une distribution cible à une distribution prédite.
 
-## Des logits au surprisal : la chaîne de calcul dans un LLM
+## Des logits au surprisal : la branche scoring du fil rouge
 
-Dans un Transformer autorégressif, le contexte est d'abord transformé en représentations internes. La dernière position produit un vecteur de **logits**, c'est-à-dire des scores réels non normalisés, un par token du vocabulaire. La fonction softmax les transforme en probabilités :
+Dans le fil rouge computationnel de LLM Lab, le contexte tokenisé traverse une passe avant du Transformer, qui produit des **logits** : un score réel non normalisé par token du vocabulaire. La softmax les convertit en distribution conditionnelle :
 
 $$
 p_\theta(v\mid c)=\frac{\exp(z_v)}{\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
+
+Cette distribution est le point commun de trois opérations :
+
+- **Génération :** une stratégie de décodage choisit un token, qui est réinjecté dans le contexte. Le surprisal n'est pas nécessaire à cette sélection.
+- **Scoring et évaluation :** les préfixes observés sont fournis au modèle (*teacher forcing*). Pour chaque cible $y$, on extrait $p_\theta(y\mid c)$ ; son logarithme donne la log-vraisemblance locale, son opposé le surprisal. La somme sur les positions évaluées donne la log-vraisemblance négative (NLL) de la séquence. L'évaluation agrège ces scores sans modifier les paramètres.
+- **Apprentissage :** la NLL agrégée — souvent moyennée sur les tokens ciblés — constitue la loss ; sa différentiation fournit les gradients utilisés pour mettre à jour les paramètres.
+
+Cet article suit la branche scoring : de la distribution prédictive au surprisal d'une cible, puis au score d'une séquence.
 
 Le surprisal de la cible observée $y$ est ensuite calculé à partir de sa probabilité :
 
@@ -234,14 +236,7 @@ $$
 I_\theta(y\mid c)=-\log_2 p_\theta(y\mid c).
 $$
 
-Le chemin conceptuel est donc :
-
-$$
-\text{contexte}\rightarrow\text{logits}\rightarrow\text{softmax}\rightarrow
-\text{probabilité de la cible}\rightarrow\text{surprisal}.
-$$
-
-Les logits ne sont pas des probabilités : ils peuvent être négatifs, positifs ou décalés d'une constante sans changer la distribution softmax. Le surprisal dépend de la probabilité normalisée, pas de la valeur brute du logit prise isolément. Pour la mécanique de calcul des scores, voir [Logits : des scores à la distribution](logits.qmd).
+Un décalage commun des logits ne change pas la distribution softmax : le surprisal dépend de la probabilité normalisée, pas d'un logit isolé. Pour le détail de cette étape, voir [Logits : des scores à la distribution](logits.qmd).
 
 ## Comparer des séquences : somme, moyenne et unité de tokenisation
 
@@ -251,7 +246,7 @@ $$
 \overline I(x_{1:T})=\frac{1}{T}\sum_{t=1}^{T}-\log_2 p_\theta(x_t\mid x_{<t}).
 $$
 
-Cette moyenne facilite certaines comparaisons, mais elle ne résout pas tout. Deux tokenizers peuvent découper le même texte en nombres et unités différents ; un surprisal moyen « par token » n'est alors pas une mesure directement comparable. Il faut préciser le tokenizer, la normalisation, les positions évaluées et, si nécessaire, rapporter aussi des mesures rapportées au caractère ou à l'octet.
+Cette moyenne facilite la comparaison, mais ne suffit pas : deux tokenizers peuvent découper le même texte en nombres de tokens différents. Un surprisal moyen « par token » n'est donc comparable qu'en précisant le tokenizer, la normalisation et les positions évaluées ; on peut aussi rapporter des mesures au caractère ou à l'octet.
 
 Il faut également distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des niveaux de question différents. La page [Entropie croisée](cross-entropy.qmd) détaille l'évaluation moyenne d'un modèle sur des données ; ici, nous avons étudié le coût informationnel d'une observation sous une distribution conditionnelle.
 
@@ -259,7 +254,7 @@ Il faut également distinguer le surprisal d'une séquence, l'entropie croisée 
 
 ## Ce que le surprisal dit — et ne dit pas — sur un LLM
 
-Dans un modèle autorégressif, le surprisal conditionnel d'un token observé est une contribution locale à la log-vraisemblance négative de la séquence, dans la base logarithmique choisie. Additionner ces contributions donne le score de la séquence, sous réserve des conventions retenues pour les positions évaluées.
+Pour une séquence, la somme des surprisals conditionnels est sa log-vraisemblance négative (NLL), dans la base choisie et pour les positions effectivement évaluées.
 
 Cette lecture est utile pour comprendre :
 
@@ -278,7 +273,7 @@ Pour manipuler des distributions et distinguer surprisal observé, entropie et a
 
 - L'information propre d'un événement est $I(x)=-\log p(x)$.
 - Une probabilité plus faible correspond à un surprisal plus élevé.
-- L'unité dépend de la base du logarithme : bits en base 2, nats en base $e$.
+- L'unité dépend de la base du logarithme : bits (base 2), nats (base $e$) et hartleys (base 10).
 - Le surprisal d'une séquence se décompose en somme de surprisals conditionnels.
 - Le surprisal observé n'est pas l'entropie prédictive.
 - Pour un LLM, ces quantités dépendent du contexte, du modèle et de l'unité de tokenisation.
