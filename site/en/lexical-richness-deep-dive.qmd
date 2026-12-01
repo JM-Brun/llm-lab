@@ -61,7 +61,7 @@ This page retains the measures and associations explicitly documented in the Zip
 
 ## Connections to related phenomena
 
-- [Zipf’s law](zipf-law-deep-dive.qmd) describes a form’s frequency as a function of its rank.
+- The [main Zipf story](advent-calendar-story-day-01.qmd) builds the rank-frequency distribution and interprets its exponent.
 - [Heaps’ law](heaps-law-deep-dive.qmd) describes the growth in the number of distinct types as occurrences accumulate.
 - The [Zipf deep dive](zipf-law-deep-dive.qmd) examines model variants, corpus comparisons and empirical limits.
 
