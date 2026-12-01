@@ -179,7 +179,7 @@ These responsibilities must coordinate through existing canonical registries; no
 - [x] Every core lesson has one primary revision destination in each language.
 - [x] Core stage order, lesson order, objectives, prerequisites and outcomes are structurally checked.
 - [x] Optional learning pages remain outside the core route and are discoverable in Deepen; optional revision stops are not fabricated.
-- [ ] Flashcards and visual-recall aids have a complete, explicit coverage inventory. The current three visual-recall links are only a manually curated subset.
+- [x] Existing flashcards and visual-recall aids have an explicit inventory against the 20 core lesson outcomes; the inventory records three visual-recall cards and no dedicated flashcard deck (2026-12-01).
 - [x] Exercises remain a separate Practice & experiment experience.
 - [x] FR/EN core route structure and destinations are validated.
 - [x] Automated tests protect core order, exact review destinations, optional-page placement and Practice separation.
@@ -260,3 +260,54 @@ Refactor incrementally by canonical stage:
 
 No bulk deletion or movement is acceptable without checking that the explanation remains complete and that the moved material has a valid destination. Preserve source citations and provenance during moves.
 
+
+
+## 12. Visual-recall inventory against the 20 core lesson outcomes — 2026-12-01
+
+### Method and denominator
+
+The inventory follows the 20 core lessons in the canonical route and their per-lesson outcomes in `data/guided-route.yml`. The additional `language-representation` concept bridge is not counted as a twenty-first core lesson. All 20 FR/EN revision companions were inspected for the existing `.visual-recall` pattern, explicit flashcard blocks and visual-recall assets; the bilingual Review entry pages were also checked for their linked cards.
+
+The inventory distinguishes:
+- **visual-recall card:** a deliberate diagram-reconstruction prompt with a concealed correction;
+- **calculation / worked example:** useful revision material, but not a visual-recall card;
+- **synthesis, definition or textual retrieval question:** a review aid, but not a visual asset.
+
+The 50 typed page-aid links across 40 pages and the 62 `integrated_sufficient` editorial assessments are separate measures. Neither is a count of cards or learner outcomes.
+
+### Existing visual-recall cards
+
+| Core lesson | Canonical outcome (EN) | Existing visual aid | Alignment |
+|---|---|---|---|
+| `llm-overview` | Trace two rounds of prediction and feedback | None | Text synthesis and retrieval remain the support; no card identified. |
+| `text-data` | Trace text to IDs and explain what can change between two tokenizers | None | The review companion and its worked trace remain the support; no separate visual-recall card. |
+| `embedding-space` | Trace selected vectors and explain repeated-ID lookup at a fixed table | None | Textual reconstruction is present; no visual-recall card. |
+| `positional-encoding` | Distinguish token content from its position | **“Same token, two positions”** (`revision-positional-encoding#visual-recall`) | Direct alignment: reconstructs the same token's embedding-plus-position decomposition at two positions. |
+| `contextualized-representations` | Explain why two occurrences of the same token can have different states | None | No dedicated visual-recall card; do not infer a gap without learner evidence. |
+| `transformer` | Trace how the blocks transform the states | None | No dedicated visual-recall card. |
+| `queries-keys-values` | Predict the effect of V with Q, K and mask fixed | **“From scores to output”** (`revision-queries-keys-values#visual-recall`) | Partial/direct support: asks the learner to map Q, K and V to score/weight/weighted-sum stages. The companion's preceding answer separately states the V-only effect; the card is not a V-intervention simulation. |
+| `scaled-dot-product-attention` | Compute one query's weights and aggregate the values | No visual card; a numerical worked example is present in the revision companion | The calculation is a revision aid, not a diagram-reconstruction card. |
+| `causal-masking` | Determine which positions participate in softmax | None | No dedicated visual-recall card. |
+| `logits` | Assign a score to each vocabulary token | None | No dedicated visual-recall card. |
+| `probabilites` | Normalize scores over the vocabulary | None | No dedicated visual-recall card. |
+| `entropy` | Distinguish distribution uncertainty from one token's surprisal | None | No dedicated visual-recall card. |
+| `inference-generation` | Connect the first token to subsequent steps | **“One decode step with a KV cache”** (`revision-inference-generation#visual-recall`) | Direct alignment to one incremental decode step; not a complete cache implementation or full-generation animation. |
+| `in-context-learning` | Explain the effect of a supplied example with fixed parameters | None | Textual retrieval and the controlled-experiment prompt remain the support. |
+| `context-engineering` | Determine what is actually supplied in each call | None | Textual retrieval and transfer questions remain the support. |
+| `vraisemblance` | Combine conditional probabilities of an observed sequence | None | Numerical and textual review remain the support. |
+| `cross-entropy` | Compute a one-position penalty and identify the one-hot case | None | Calculation and answer feedback remain the support. |
+| `loss` | Form a scalar from losses at valid positions | None | Textual and numerical review remain the support. |
+| `gradients` | Use the gradient to compute the parameter change | None | Calculation and transfer questions remain the support. |
+| `training-loop` | Identify when parameters are updated and when the model is evaluated | None | The review companion and separate Practice transfer exercise remain the support. |
+
+The three cards are present in both languages and are the same three links exposed by `review-path.qmd`. No additional `.visual-recall` card or dedicated flashcard deck was found in the 40 FR/EN revision-companion files. The companions do contain synthesis, definitions, textual retrieval, feedback and worked calculations; these must not be relabelled as flashcards.
+
+### Decision
+
+- The inventory criterion is complete: the three existing cards are now mapped to their actual lesson outcomes, and the 17 lessons without a visual-recall card are explicitly visible.
+- **No new card or flashcard deck is justified by this inventory alone.** Absence of a visual card is not evidence that a lesson lacks revision support; the companion page remains the primary revision artifact.
+- Keep the Q/K/V card as a bounded role-and-flow recall prompt. If later learner evidence shows that the V-only counterfactual is still misunderstood, refine this card rather than creating a parallel deck.
+- Revisit other visual aids only in response to a concrete learner difficulty or a demonstrated retrieval objective. Do not target 20/20 card coverage.
+- The three cards' screen-reader announcement and keyboard/touch behavior belong to the existing manual accessibility gates (#483/#584); this source inventory is not an accessibility validation.
+
+This section changes no lesson, revision page, route, typed aid relation, registry, test, or generated projection.
