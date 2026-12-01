@@ -11,7 +11,7 @@ toc: true
 LLM-LAB-PAGE-MAP v1
 id: "fr/advent-calendar-story-day-01"
 summary: "Construit une distribution rang-fréquence, compare des courbes de Zipf–Mandelbrot publiées et distingue observation, ajustement et validation."
-scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; renvoie le traitement détaillé de Zipf–Mandelbrot, les dérivations sur Heaps, la stabilité des estimations, les données multilingues détaillées, l’histoire et les applications vers l’approfondissement."
+scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; ouvre vers deux approfondissements distincts sur la croissance lexicale (Heaps) et la mesure de la diversité lexicale."
 purpose: "Comprendre la forme quantitative de la décroissance rang-fréquence, savoir pourquoi un corpus miniature ne permet pas d'estimer l'exposant et interpréter prudemment les comparaisons empiriques."
 domain: "text-tokenization"
 suggested_route:
@@ -215,7 +215,7 @@ Dans cette étude, les estimations principales reposent sur au moins **100 000 o
 
 ### Vérifier la stabilité d'une estimation
 
-Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. La loi de Heaps décrit, elle, la croissance du nombre de types avec le nombre d'occurrences : elle répond à une question distincte de la loi de Zipf. Les hypothèses qui relient leurs exposants sont examinées dans [l'approfondissement sur la taille et la richesse lexicale](zipf-law-deep-dive.qmd#sample-size-and-language).
+Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. **Deux questions voisines doivent rester distinctes :** la loi de Heaps décrit la croissance du nombre de types quand les occurrences s'accumulent ([approfondir la loi de Heaps](heaps-law-deep-dive.qmd)) ; la richesse lexicale concerne la manière de caractériser la diversité du vocabulaire ([approfondir la richesse lexicale](lexical-richness-deep-dive.qmd)).
 
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
