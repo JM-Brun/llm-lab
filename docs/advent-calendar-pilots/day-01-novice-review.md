@@ -6,7 +6,7 @@
 
 **Language coverage:** run at least one independent novice read-through in French and one in English before accepting both versions. The readers may be different people. A single-language test cannot establish that the other version is equally understandable.
 
-**Time budget:** the story targets approximately 15 minutes of reading. Measure reading time separately from the post-reading interview: questions and discussion are not part of the advertised reading duration. Record both durations rather than combining them.
+**Time budget:** the revised story targets approximately 20 minutes of reading, based on a heuristic prose count; validate this estimate with independent timed novice reads. Measure reading time separately from the post-reading interview: questions and discussion are not part of the advertised reading duration. Record both durations rather than combining them.
 
 ## 1. Set up the test
 
