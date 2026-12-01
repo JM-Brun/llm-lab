@@ -21,7 +21,7 @@ related: ["fr/transformer-block-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-transformer-block-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
-[← Retour à la visite guidée : transformer-block-walkthrough](../transformer-block-walkthrough.qmd)
+[← Retour à la visite guidée : le bloc Transformer](../transformer-block-walkthrough.qmd)
 
 ## Vérifier sa compréhension
 
