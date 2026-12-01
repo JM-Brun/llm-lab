@@ -63,7 +63,7 @@ The observed continuation begins:
 
 The first text is the **context**; the second is an **observation** that the model must be able to score. We are not asking the model to freely choose a continuation: for scoring, the prefix and continuation are known. We want to know what probability the model assigns to the token that begins that continuation.
 
-To make the calculation concrete, consider a toy distribution over four candidate tokens. The labels are readable renderings, not token IDs or claims about the segmentation of a particular tokenizer. The probabilities are fictional: they do not come from running GPT-2 or another model.
+To make the calculation concrete, consider a toy distribution over four candidate tokens. In this simplified example, we assume the beginning of the continuation is represented by one token rendered as `Vous`; this is not a claim about GPT-2's actual segmentation. The labels are not token IDs. The probabilities are fictional: they do not come from running GPT-2 or another model.
 
 | Candidate token | Predicted probability |
 |---|---:|
@@ -141,7 +141,7 @@ Now consider the visible form `situation` in the two contexts from our running e
 
 This ID belongs to GPT-2 and that exact fragment; it is not a property of the word across all models. To compare both occurrences rigorously, the tokenization of the complete continuation must be checked: if they produce the same ID, we are comparing the same token under two different prefixes; if the tokenizer segments them differently, we must compare the probability of the corresponding token sequence. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
 
-When segmentation is identical, the same token can receive different probabilities depending on the prefix. This is the key point: surprisal is not attached to the visible word, but to a target evaluated **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
+When segmentation is identical, the same token can receive different probabilities depending on the prefix. Even if its ID and initial embedding are identical, the forward pass processes different contexts and can therefore produce different logits and a different probability for that target. Surprisal is not attached to the visible word: it measures a target **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
 
 ## From surprisal to entropy: moving from one outcome to all possible outcomes
 
