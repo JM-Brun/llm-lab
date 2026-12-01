@@ -126,7 +126,7 @@ In the [training loop](training-loop.qmd#replay-one-step-on-the-first-token), th
 
 The [validation measurement](training-loop.qmd#training-loss-versus-validation-loss) uses held-out data to estimate behavior on new examples.
 
-::: {.callout-note collapse="true" title="Optional second example: compute each weight change"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Optional second example: compute each weight change"}
 To see how this reaches a parameter, consider a toy final affine projection $z=Wh+b$ with input state $h=(1,2)^\top$ and a matrix $W$ with four rows (one per token) and two columns. By the chain rule:
 
 $$
@@ -146,7 +146,7 @@ With an illustrative SGD step $\eta=0.1$, the weight change is $\Delta W=-\eta\,
 Both methods use derivatives, but they use different information. **Gradient descent** uses the first derivative (the gradient) to choose a direction; **Newton's method** also uses curvature, represented by the Hessian in several dimensions, to scale and orient its step. Neural-network training commonly uses stochastic or minibatch gradients with optimizers such as Adam or AdamW—not a simplified Newton update. The methods are related, but one is not simply the other with a term removed.
 :::
 
-::: {.callout-note collapse="true" title="Numerical gradient checking (advanced)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Numerical gradient checking (advanced)"}
 For parameter coordinate $\theta_i$:
 
 $$
