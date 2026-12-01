@@ -2467,7 +2467,7 @@
     },
     {
       "id": "en/surprisal-information-content",
-      "title": "How many bits of surprise does an event contain?",
+      "title": "Measuring the unexpected: from the next token to surprisal",
       "href": "surprisal-information-content.html",
       "language": "en",
       "destination": "deepen",
@@ -3710,7 +3710,7 @@
       "purpose": "Check understanding of the invariants, shapes, and implementation choices presented in the guided tour.",
       "covered_stages": [],
       "section_headings": [
-        "Exercises"
+        "Check your understanding"
       ],
       "route": {
         "previous": null,
