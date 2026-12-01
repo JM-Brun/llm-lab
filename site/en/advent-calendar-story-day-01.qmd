@@ -1,7 +1,7 @@
 ---
 title: "From lexical frequencies to Zipf’s law"
 subtitle: "Measuring a distribution, evaluating a model, and understanding its limits"
-description-meta: "Build a rank-frequency distribution, understand Zipf’s law, and distinguish a descriptive model from empirical evidence."
+description-meta: "Build a rank-frequency distribution, compare published Zipf–Mandelbrot curves, and understand the limits of estimation from a small corpus."
 keywords: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/advent-calendar-story-day-01"
-summary: "Builds a frequency distribution, introduces Zipf’s law, and distinguishes its descriptive role from empirical validation."
-scope: "Introduces the counting units, builds a rank-frequency distribution, interprets Zipf’s law and its limitations, and moves variants, comparative data, history, and extended applications to a companion deep dive."
-purpose: "Build a rank-frequency distribution, understand the shape of Zipf’s model, and interpret its scope cautiously."
+summary: "Builds a rank-frequency distribution, compares published Zipf–Mandelbrot model curves, and distinguishes observation, fitting and validation."
+scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; moves Heaps derivations, estimation stability, detailed multilingual data, history and applications to the companion deep dive."
+purpose: "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously."
 domain: "text-tokenization"
 suggested_route:
   previous: null
@@ -33,7 +33,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *LLM Lab Advent Calendar 2026 · Door 1 · about 15 minutes*
 
-In a text, some words appear again and again, while many others occur only once or twice. To observe this difference, we will count the words in a short passage and rank them by frequency. We will then use this ranking to introduce Zipf’s law, a model that approximately describes how frequency decreases as rank increases. We will also examine what this model can—and cannot—tell us.
+Ranking lexical forms by frequency always produces a non-increasing sequence: that is a consequence of sorting. The scientific question begins after that operation: **what mathematical form describes this decline, and over which rank range is the model useful?** We will build a distribution from a short passage, distinguish observations from models, and then compare this first intuition with published results from much larger corpora.
 
 > **Prerequisites** — no prior knowledge of quantitative linguistics is needed. Corpus, type and occurrence are introduced here; logarithms are recalled when they become useful.
 
@@ -114,7 +114,12 @@ We rank forms in decreasing order of frequency. The most frequent form receives 
 
 For example, “my” and “what” are tied: together, they occupy ranks 6 and 7. The count gives us no reason to put one before the other; the next group therefore starts at rank 8.
 
-The table describes this text, not English in general. The 98 forms that appear only once are called **hapax legomena**. They illustrate the *long tail*: many forms are rare, even though a few occur very often. With only 196 occurrences, our passage is far too short to estimate a power-law exponent reliably. The distribution also depends on genre, topic, period, corpus size, the units selected and normalization. **This example teaches how to construct a ranking; it is not a test of Zipf’s law.**
+The table describes this text, not English in general. The 98 forms that appear only once are called **hapax legomena**. They illustrate the *long tail*: many forms are rare, even though a few occur very often.
+
+::: {.callout-important title="196 occurrences: enough to count, not to estimate"}
+Our passage teaches us how to build a ranking, but it is much too short to support a defensible estimate of a power-law exponent. The observed shape also depends on genre, topic, period, corpus size and composition, the units selected, and normalization. **This miniature corpus illustrates an operation; it does not test Zipf’s law.**
+:::
+
 
 ## 2. Zipf’s law: a rank-frequency approximation
 
@@ -199,52 +204,22 @@ At rank 1,000, the relative frequencies are approximately $0.0079$, $0.001$ and 
 
 ### Comparing real corpora
 
-We can also compare measured distributions. **Figure 1 in Koplenig (2018)** presents two examples: British English from the British National Corpus and German from the DeReKo corpus. The authors use a one-million-word sample (one million lexical occurrences) for each; the points represent observations and the curves show Zipf and Zipf–Mandelbrot fits. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+A real curve is not a perfect straight line. **Figure 1 in Koplenig (2018)** presents observed frequencies in two corpora, each sampled at one million lexical occurrences: British English (the British National Corpus) and German (DeReKo), together with Zipf and Zipf–Mandelbrot fits. It allows us to compare observations with models, but not to attribute the differences to language alone: domain, corpus composition and counting conventions also matter. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
 
-This figure is useful for comparing real data and two models. By itself, it does not show that the observed differences are caused by language: corpus domains and counting conventions must also be considered.
+A second comparison helps visualize estimated parameters across five languages. The figure below reconstructs the **fitted curves** from the $\alpha$ exponents and $\beta$ offsets published by Lavi-Rotbain and Arnon (2023), for child-directed speech corpora.
 
-### If the corpus grows, does the exponent converge?
+![Zipf–Mandelbrot curves reconstructed for five languages from parameters published by Lavi-Rotbain and Arnon (2023).](../images/advent-zipf-multilingual-models-en.svg){#fig-advent-zipf-multilingual-models-en fig-alt="Five reconstructed Zipf–Mandelbrot curves for British English, French, German, Spanish and Japanese. The curves are normalized at rank one and decline differently according to the estimated alpha and beta parameters." width=100%}
 
-**Not necessarily to 1, or to any universal value.** In the ideal case where data are generated by the same Zipf distribution with a fixed exponent, increasing the sample size increases raw frequencies—and therefore the scale factor $C$—but does not change the theoretical exponent $\alpha$. Relative frequencies remain comparable on average. If the model is correctly specified and the estimator is consistent—that is, if its estimate converges to the true parameter as the sample grows—the estimate of $\alpha$ can stabilize around that underlying exponent. This convergence is not guaranteed when a power law is only an approximation over a limited range.
+*These curves are calculated from the published model parameters and normalized by the frequency at rank 1. They are not raw observed frequencies or a new fit to the data. Sample sizes and parameters are detailed in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).*
 
-In real data, adding text reveals new rare forms and extends the long tail. The curve may also be curved or contain several regimes. The estimate of $\alpha$ can therefore vary with sample size, the selected rank range and the fitting method. Font-Clos, Boleda and Corral (2013) show, across several long novels, that the rescaled distribution shape remains stable, while also explaining how the apparent slope can depend on the observed range. **Figure 2** in their paper shows rescaled distributions for several lengths of the same book collapsing onto one curve: it illustrates a size effect with the source held constant, not a universal law across languages. [Read their study on scaling and Heaps’ law](https://doi.org/10.1088/1367-2630/15/9/093033).
+In this study, the main estimates use at least **100,000 lexical occurrences**. This provides a concrete reference point, not a universal threshold: the required size depends on corpus diversity, the rank range analyzed, the estimation method and the desired uncertainty. The authors compare corpora ranging from 353,104 to more than 6.3 million occurrences; the Zipf–Mandelbrot exponents for the five languages shown here range from 1.30 to 1.57. These values are not directly interchangeable with an exponent from a simple Zipf fit.
 
-To test whether an estimate stabilizes, we would compare nested samples from the same corpus, keep the same units, fitting method and a comparable rank range, then track the estimate of $\alpha$ and its uncertainty as sample size increases. If the corpus changes in genre, period or domain as it grows, we are no longer measuring a size effect alone.
+### Corpus size and lexical diversity
 
-### Does the exponent depend on language and lexical richness?
+A corpus of 196 occurrences lets us construct a distribution, but not estimate its exponent reliably. One study of child-directed speech uses at least 100,000 occurrences for its main estimates; Koplenig (2018), for example, compares samples of one million occurrences. These are methodological reference points, not universal thresholds. The required size also depends on corpus diversity, rank range, counted unit, fitting method and desired uncertainty.
 
-Empirical differences between languages have been observed, but $\alpha$ is not an intrinsic constant of a language. It summarizes the fit of a model to a particular corpus, counting unit and estimation method. For the five languages selected in the deep-dive comparison table, Lavi-Rotbain and Arnon’s (2023) estimated $\alpha$ values range from 1.30 (Japanese) to 1.57 (British English) in child-directed speech corpora. This is a subset of the languages studied, not the full range of estimates reported in the paper. The range illustrates differences observed under one protocol; it does not define a stable, intrinsic value for each language. [The comparison table](zipf-law-deep-dive.qmd#cross-linguistic-observations) shows the five languages and their corpora. These are Zipf–Mandelbrot parameters, not values directly interchangeable with a simple Zipf fit.
+In Lavi-Rotbain and Arnon’s (2023) comparison, the five corpora shown here yield Zipf–Mandelbrot exponents between 1.30 and 1.57. These values are not intrinsic constants of the languages and are not directly interchangeable with a simple Zipf exponent. Detailed data and stability analyses are presented in the [deep dive](zipf-law-deep-dive.qmd#sample-size-and-language).
 
-**Lexical richness** asks a different question: how many distinct types do we observe as the number of occurrences grows? Heaps’ law often describes this growth as:
-
-$$
-V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
-$$
-
-where $N$ is the number of lexical occurrences and $V(N)$ is the number of distinct types observed.
-
-| Law | Question | Quantity described |
-|---|---|---|
-| **Zipf** | How frequent is the type at rank $r$? | $f(r)$ |
-| **Heaps** | How many distinct types have appeared after $N$ occurrences? | $V(N)$ |
-
-Zipf’s law therefore describes a type’s frequency as a function of its rank; Heaps’ law describes vocabulary growth as the corpus gets longer.
-
-Under an idealized assumption of **independent random sampling** from a strict Zipf distribution, and in the limit of a very large system, one can derive a relationship:
-
-$$
-\beta_H =
-\begin{cases}
-1/\alpha, & \alpha>1,\\
-1, & 0<\alpha\leq 1.
-\end{cases}
-$$
-
-This relationship follows from that sampling model; it is not a general identity between the two laws. It depends on the assumed distribution, the definition of the counted units and the asymptotic limit. The case $\beta_H=1$ corresponds to linear vocabulary growth, at the boundary of the usual sublinear Heaps regime; it shows that a sublinear Heaps law cannot automatically be deduced from Zipf’s law, especially when $\alpha$ is close to 1. In real texts, where the curve is not a pure power law across the full range, this link may at best describe an asymptotic regime—high ranks, rare forms and long sequences. Tria, Loreto and Servedio (2018) also emphasize that the result depends on the sampling procedure and that finite-size effects can change the relationship. The exponents $\alpha$ and $\beta_H$ therefore measure different things. The symbol $\beta$ is also used for the offset in the Zipf–Mandelbrot law: $\beta_H$ here denotes the Heaps exponent and must not be confused with that offset parameter. Font-Clos and Corral (2015), however, show that with a careful definition of a Zipf system, type growth can be convex on log-log axes rather than following one Heaps power law; they observe similar behavior in real books. Finite-size effects therefore matter. The relation $\beta_H=1/\alpha$ must not be used as a universal rule. [Read their study on log-log convexity of type-token growth](https://doi.org/10.1103/PhysRevLett.114.238701). The type-token ratio (TTR)—where *token* here means a lexical occurrence, not a tokenizer token—is $V(N)/N$. It also depends on length: when $V(N)$ grows sublinearly, TTR tends to decrease as $N$ increases, even if the source remains the same. Sample size must therefore be controlled before comparing this measure.
-
-Koplenig (2018) indeed finds associations between Zipf–Mandelbrot parameters, vocabulary size and stylistic indicators, but their strength varies across languages. [Read the full study](https://doi.org/10.1515/cllt-2014-0049) and consult the multilingual table in the [deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
-
-To evaluate a fit, we must therefore examine observed frequencies, deviations from the model, the selected rank range and parameter stability. Very rare forms are particularly difficult to estimate in a finite corpus.
 
 ## 4. Corpus frequency and LLM prediction
 
