@@ -176,13 +176,13 @@ Une conséquence utile de la règle causale est **l'invariance de préfixe** : �
 
 
 
-::: {.callout-note collapse="true" title="Convention des API de code (approfondissement)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Convention des API de code (approfondissement)"}
 En code, **la polarité d'un masque booléen dépend de l'API**. Dans [l'attention à produit scalaire mise à l'échelle de PyTorch 2.15](https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html), `True` dans le masque booléen `attn_mask` signifie qu'un couple requête-clé participe à l'attention. Dans [PyTorch 2.15 MultiheadAttention](https://docs.pytorch.org/docs/2.15/generated/torch.nn.modules.activation.MultiheadAttention.html), `True` dans `attn_mask` signifie que le couple n'est pas autorisé à participer ; `True` dans `key_padding_mask` signifie que la clé correspondante est ignorée. La polarité des masques booléens de MultiheadAttention est donc opposée à celle de `attn_mask` dans SDPA. Ne transférez pas un masque booléen d'une API à l'autre sans vérifier la convention documentée. Cela ne change pas la règle causale elle-même : les couples requête-clé autorisés doivent toujours exclure les clés futures.
 
 **Note de version :** les conventions d'API ci-dessus ont été vérifiées dans la documentation PyTorch 2.15, publiée le 28 octobre 2026 ([annonce de version](https://pytorch.org/blog/pytorch-2-15-release-blog/)). Les détails d'API peuvent évoluer ; consultez la documentation correspondant à la version installée avant de transférer des masques.
 :::
 
-::: {.callout-note collapse="true" title="Code et tests de référence (approfondissement)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Code et tests de référence (approfondissement)"}
 Une implémentation de référence testée est disponible dans `src/llm_lab/foundations/attention.py` (`causal_mask` et `scaled_dot_product_attention`). La fonction d'attention accepte un masque additif 2D de forme exacte `(T_q, T_k)` ; elle ne prend pas en charge les masques booléens ni le broadcasting batch/tête. Les tests apportent deux niveaux de preuve complémentaires : `tests/unit/test_attention.py` vérifie l'opération d'attention à une tête, tandis que `tests/unit/test_gpt.py` compare les logits d'un préfixe aux logits correspondants d'une entrée prolongée, avec le même GPT. Ce sont des tests de régression ciblés, pas des preuves formelles pour toute architecture ou entrée. Le test du modèle complet n'ajoute pas de prise en charge des masques de padding ; l'interface `GPT.forward` de référence n'expose pas d'argument de masque de padding.
 
 - [Implémentation du masque causal](https://github.com/JM-Brun/llm-lab/tree/main/src/llm_lab/foundations/attention.py)
