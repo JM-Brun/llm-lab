@@ -1066,7 +1066,7 @@ concepts:
       fr: "Objet d'analyse portant sur la variété des formes lexicales observées dans un texte ou un corpus. Il ne se confond ni avec la fréquence d'une forme selon son rang (Zipf), ni avec le seul nombre de types distincts observés à une taille donnée ; toute mesure doit préciser l'unité et le protocole de comparaison, notamment la longueur."
       en: "An object of analysis concerning the variety of lexical forms observed in a text or corpus. It is distinct from a form's frequency as a function of rank (Zipf) and from the raw number of distinct types observed at one sample size; any measure must specify the counted unit and comparison protocol, especially text length."
     domains: [probabilistic-foundations-training, text-tokenization]
-    resources: [fr/lexical-richness-deep-dive, en/lexical-richness-deep-dive]
+    resources: [fr/advent-calendar-story-day-01, en/advent-calendar-story-day-01, fr/lexical-richness-deep-dive, en/lexical-richness-deep-dive]
 
 relation_types:
   represented-by:
