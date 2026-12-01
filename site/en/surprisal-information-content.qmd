@@ -67,10 +67,10 @@ To make the calculation concrete, consider a toy distribution over four candidat
 
 | Candidate token | Predicted probability |
 |---|---:|
-| \`Je\` | $0.70$ |
-| \`Vous\` | $0.10$ |
-| \`C'est\` | $0.15$ |
-| \`Non\` | $0.05$ |
+| `Je` | $0.70$ |
+| `Vous` | $0.10$ |
+| `C'est` | $0.15$ |
+| `Non` | $0.05$ |
 
 ![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Toy distribution over the candidate tokens Je, Vous, C'est and Non. The observed token Vous receives an illustrative probability of 10%, or 3.32 bits of surprisal; the distribution's mean entropy is about 1.32 bits." width=95%}
 
@@ -132,20 +132,20 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Now consider the exact GPT-2 token \`" situation"\` in the two contexts from our running example:
+Now consider the exact GPT-2 token `" situation"` in the two contexts from our running example:
 
-| Prefix before the target | Use in the sentence | Fictional probability of token \`" situation"\` | Fictional surprisal |
+| Prefix before the target | Use in the sentence | Fictional probability of token `" situation"` | Fictional surprisal |
 |---|---|---:|---:|
 | “C'est une bonne…” | A job or profession | $0.40$ | $-\log_2(0.40)\approx1.32$ bits |
 | “…de bonne ou de mauvaise…” | Circumstances or conditions | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
 
-The GPT-2 tokenizer examined in the [Text and data](text-data.qmd#the-text-to-model-path) lesson encodes the exact fragment \`" situation"\` as ID \`3074\` in the initial prompt. This ID belongs to that tokenizer and that exact fragment; it is not a property of the word across all models. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
+The GPT-2 tokenizer examined in the [Text and data](text-data.qmd#the-text-to-model-path) lesson encodes the exact fragment `" situation"` as ID `3074` in the initial prompt. This ID belongs to that tokenizer and that exact fragment; it is not a property of the word across all models. The probabilities in this table remain **fictional**: they isolate the effect of context and are not scores measured with GPT-2.
 
 The same token can therefore receive different probabilities depending on the prefix. This is the key point: surprisal is not attached to the visible word, but to a target evaluated **conditional on its context**. Global frequency is not enough to predict local surprisal. For the steps from text to token, ID, and representation, see [Why represent language numerically?](language-representation.qmd).
 
 ## From surprisal to entropy: moving from one outcome to all possible outcomes
 
-So far, we have calculated the surprisal of one particular outcome: `Lyon`. Before we know which token will be observed, however, we can ask a different question: what is the average surprisal expected under the model's distribution? This is what **entropy** measures.
+So far, we have calculated the surprisal of one particular outcome: the token `Vous`. Before we know which token will be observed, however, we can ask a different question: what is the average surprisal expected under the model's distribution? This is what **entropy** measures.
 
 For a conditional distribution $p_\theta(\cdot\mid c)$ over vocabulary $\mathcal V$:
 
