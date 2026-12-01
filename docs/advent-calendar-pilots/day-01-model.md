@@ -9,7 +9,7 @@
 
 ### 1.1 Question directrice
 
-Pourquoi certaines formes lexicales apparaissent-elles beaucoup plus souvent que d’autres, et que permet réellement de conclure une distribution rang–fréquence ?
+Quelle forme mathématique décrit la décroissance des fréquences lexicales avec le rang, sur quelle plage l’approximation est-elle pertinente, et que permet réellement de conclure cet ajustement ?
 
 Les corpus de démonstration FR et EN sont deux textes indépendants, pas deux traductions d'un même extrait ; leurs comptages locaux ne doivent donc pas être comparés comme une mesure de différences entre langues.
 
@@ -21,7 +21,7 @@ Le classement décroissant est une opération de construction. La loi de Zipf es
 
 ### 1.2 Intention pédagogique
 
-Partir d’un court texte à la première personne, observer la répétition de « je » (et de « I » dans la version anglaise), puis construire pas à pas une distribution de fréquences. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
+Partir d’un court texte à la première personne comme support de comptage, puis déplacer rapidement l’attention vers la question scientifique : le tri construit une courbe décroissante, mais ne démontre pas une loi de puissance. Le lecteur construit la distribution, distingue données et modèle, puis confronte les courbes synthétiques à des paramètres estimés sur des corpus publiés. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
 
 Le lecteur doit comprendre ce que les données décrivent, comment le modèle les résume et ce qu’il ne permet pas d’inférer. L’histoire ne doit pas transformer une régularité empirique en loi universelle ni une description statistique en explication causale.
 
@@ -36,7 +36,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 | 5. Modèle | Loi de Zipf, `f(r) ∝ r^(-α)` | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
 | 6. Paramètres | `C`, `α`, puis `β` dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
 | 7. Lecture | Axes log–log, pente, résidus, estimation | Une droite apparente suffit-elle ? | Distinguer visualisation, ajustement et validation |
-| 8. Confrontation | Corpus réels, taille d’échantillon, genre, langue, période, segmentation, exposant estimé | La forme et l’exposant se stabilisent-ils quand le corpus grandit ? | Distinguer effet d’échelle, effet de composition et incertitude d’estimation |
+| 8. Confrontation | Courbes de corpus publiés, tailles d’échantillon, langue, unité et paramètres estimés | Que montrent les modèles ajustés, et que ne permettent-ils pas de comparer ? | Lire une comparaison multilingue sans confondre courbe reconstruite et fréquences observées ; situer le repère de 100 000 occurrences sans en faire un seuil universel |
 | 9. Connexion LLM | Fréquence marginale, distribution des tokens, contexte, probabilité conditionnelle et règle de chaîne | Qu’est-ce que le modèle prédit réellement ? | Distinguer fréquence agrégée, probabilité du prochain token et probabilité d’une séquence multi-token |
 | 10. Retour critique | Représentativité, causalité, diversité lexicale, limites | Que peut-on conclure ? | Formuler une conclusion circonscrite et défendable |
 
@@ -46,7 +46,9 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 
 **Concepts canoniques explicitement associés à la page dans `data/concepts.yml` :**
 - `word-frequency-distribution` — distribution empirique des occurrences de formes lexicales dans un corpus défini ;
-- `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation.
+- `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation ;
+- `heaps-law` — régularité distincte décrivant la croissance du nombre de types avec le nombre d'occurrences, développée dans `heaps-law-deep-dive` ;
+- `lexical-richness` — objet d'analyse portant sur la variété des formes lexicales et les protocoles de mesure, développé dans `lexical-richness-deep-dive` ;
 
 **Autres objets mobilisés dans l’explication, sans exiger une carte dédiée :**
 - corpus, convention de segmentation et normalisation ;
@@ -54,15 +56,16 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - fréquence, rang, ex æquo, hapax et longue traîne ;
 - paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
 - fréquence marginale d’une forme, moyenne des probabilités conditionnelles sur les contextes, et distribution conditionnelle du prochain token ;
-- loi de Heaps comme description de la croissance du nombre de types avec la longueur du corpus, distincte de la loi de Zipf ;
 - relation théorique possible entre les exposants Zipf et Heaps sous échantillonnage aléatoire idéal, et contre-exemples montrant que cette relation n'est pas universelle ;
-- rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer, avec sa dépendance à la taille de l'échantillon.
+- rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer ; son interprétation et sa dépendance à la longueur sont approfondies dans `lexical-richness-deep-dive`.
 
 Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définition locale suffit. Ne pas ajouter Zipf au graphe computationnel du Transformer.
 
 **Relations conceptuelles établies dans le registre :**
 - `zipf-law — approximates → word-frequency-distribution` ;
 - `conditional-distribution — contrasts-with → word-frequency-distribution`.
+- `heaps-law — contrasts-with → zipf-law` (ordre canonique du registre pour cette relation symétrique).
+- `lexical-richness — contrasts-with → zipf-law` : la variété du vocabulaire et la distribution rang–fréquence sont deux objets distincts ; une courbe de Zipf ne mesure pas directement la richesse lexicale.
 
 Ces relations décrivent une approximation statistique et une distinction entre objets probabilistes. Elles ne définissent pas un ordre de prérequis.
 
@@ -85,16 +88,18 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - expliquer la loi de Zipf comme approximation rang–fréquence ;
 - interpréter le rôle de `C` et `α`, et situer le rôle de `β` sans confondre les modèles ;
 - comprendre ce qu’un graphique log–log suggère et ce qu’il ne prouve pas ;
+- distinguer les fréquences observées des courbes de modèle reconstruites à partir de paramètres publiés, et interpréter 100 000 occurrences comme un repère d’étude plutôt qu’un seuil universel ;
 - distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM ;
 - expliquer pourquoi l’exposant de Zipf peut dépendre de l’échantillon et de la méthode sans converger vers une constante universelle ;
-- distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps.
+- distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps ;
+- expliquer pourquoi une courbe de Zipf ne mesure pas directement la richesse lexicale et pourquoi le TTR dépend de la longueur.
 
 ### 1.6 Frontières éditoriales
 
 | Destination | Contenu |
 |---|---|
-| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, taille du corpus, diversité lexicale, lecture log–log, fréquence marginale et prédiction conditionnelle |
-| Deepen complémentaire | Zipf–Mandelbrot détaillée, études multilingues, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
+| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, courbes reconstruites à partir de paramètres publiés, repère de taille d’échantillon, lecture log–log, fréquence marginale et prédiction conditionnelle |
+| Deepen complémentaire | Zipf–Mandelbrot détaillée, données multilingues, effets de taille, stabilité des estimations, histoire et applications : `zipf-law-deep-dive` ; croissance du nombre de types, loi de Heaps et relation conditionnelle entre exposants : `heaps-law-deep-dive` ; distinction entre fréquence, taille du vocabulaire, richesse lexicale et dépendance du TTR à la longueur : `lexical-richness-deep-dive` |
 | Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
 | Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
 
@@ -103,6 +108,7 @@ L’exemple travaillé de l’histoire sert à enseigner une opération. Les que
 ### 1.7 Sources et traçabilité
 
 - Le dossier source détaillé est [day-01-source-dossier.md](day-01-source-dossier.md).
+- La figure multilingue de l’histoire reconstruit les courbes de Zipf–Mandelbrot à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023) ; elle ne représente pas les fréquences brutes. Les observations et ajustements de Koplenig (2018) restent référencés séparément.
 - Les reconstructions des ressources ingérées et la comparaison de leurs apports sont conservées dans [le dossier historique des modèles des portes 01–03](first-three-days-pedagogical-models.md), sous la section des ressources de la porte 01.
 - Les extractions canoniques restent dans `data/extractions/<source-id>.yml`. Cette page ne les remplace pas et ne prétend pas reproduire le modèle des auteurs.
 - La relecture novice est définie dans [day-01-novice-review.md](day-01-novice-review.md). Son protocole n’est pas une preuve de réussite tant qu’il n’a pas été exécuté et documenté.
@@ -115,7 +121,7 @@ Les valeurs qui décrivent la porte (titre, question, pages, statut éditorial, 
 model:
   id: advent-calendar-2026-day-01-zipf
   kind: page-conceptual-model
-  version: 2
+  version: 3
   language: fr
   status: in-progress
   calendar:
@@ -134,6 +140,14 @@ model:
   canonical_concepts:
     - word-frequency-distribution
     - zipf-law
+    - heaps-law
+    - lexical-richness
+  empirical_evidence:
+    - source: Lavi-Rotbain and Arnon (2023)
+      use: reconstructed Zipf-Mandelbrot curves from published alpha/beta estimates; not raw observations
+      page: fr/zipf-law-deep-dive#observations-multilingues
+    - source: Koplenig (2018)
+      use: published rank-frequency observations and fits for two one-million-occurrence samples
   related_models:
     source_dossier: docs/advent-calendar-pilots/day-01-source-dossier.md
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md

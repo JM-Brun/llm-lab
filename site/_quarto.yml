@@ -60,6 +60,8 @@ project:
     - images/entropy-distributions-en-mobile.svg
     - images/entropy-distributions-fr-mobile.svg
     - images/advent-zipf-rank-frequency.svg
+    - images/advent-zipf-multilingual-models-fr.svg
+    - images/advent-zipf-multilingual-models-en.svg
     - images/likelihood-fr-mobile.svg
     - images/likelihood-en-mobile.svg
     - images/loss-fr-mobile.svg
@@ -391,6 +393,10 @@ project:
 
     - fr/zipf-law-deep-dive.qmd
     - en/zipf-law-deep-dive.qmd
+    - fr/heaps-law-deep-dive.qmd
+    - en/heaps-law-deep-dive.qmd
+    - fr/lexical-richness-deep-dive.qmd
+    - en/lexical-richness-deep-dive.qmd
     - fr/tokenizer-multilingual-evaluation.qmd
     - en/tokenizer-multilingual-evaluation.qmd
 website:
@@ -656,6 +662,8 @@ website:
                       contents:
                         - fr/advent-calendar-story-day-01.qmd
                         - fr/zipf-law-deep-dive.qmd
+                        - fr/heaps-law-deep-dive.qmd
+                        - fr/lexical-richness-deep-dive.qmd
                 - section: "Formalisation probabiliste et chaîne de l’entraînement"
                   contents:
                     - fr/surprisal-information-content.qmd
@@ -932,6 +940,8 @@ website:
                       contents:
                         - en/advent-calendar-story-day-01.qmd
                         - en/zipf-law-deep-dive.qmd
+                        - en/heaps-law-deep-dive.qmd
+                        - en/lexical-richness-deep-dive.qmd
                 - section: "Probabilistic formalization and the training chain"
                   contents:
                     - en/surprisal-information-content.qmd

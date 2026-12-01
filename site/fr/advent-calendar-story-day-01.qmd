@@ -1,7 +1,7 @@
 ---
 title: "Des fréquences lexicales à la loi de Zipf"
 subtitle: "Mesurer une distribution, évaluer un modèle et comprendre ses limites"
-description-meta: "Construire une distribution rang–fréquence, comprendre la loi de Zipf et distinguer modèle descriptif et preuve empirique."
+description-meta: "Construire une distribution rang–fréquence, comparer des courbes de Zipf–Mandelbrot publiées et comprendre les limites d’estimation sur un petit corpus."
 keywords: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
@@ -10,16 +10,16 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/advent-calendar-story-day-01"
-summary: "Construit une distribution de fréquences, introduit la loi de Zipf et distingue son rôle descriptif de sa validation empirique."
-scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète la loi de Zipf et ses limites ; renvoie les variantes, données comparatives, histoire et applications détaillées vers un approfondissement."
-purpose: "Construire une distribution rang-fréquence, comprendre la forme du modèle de Zipf et en interpréter prudemment la portée."
+summary: "Construit une distribution rang-fréquence, compare des courbes de Zipf–Mandelbrot publiées et distingue observation, ajustement et validation."
+scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; ouvre vers deux approfondissements distincts sur la croissance lexicale (Heaps) et la mesure de la diversité lexicale."
+purpose: "Comprendre la forme quantitative de la décroissance rang-fréquence, savoir pourquoi un corpus miniature ne permet pas d'estimer l'exposant et interpréter prudemment les comparaisons empiriques."
 domain: "text-tokenization"
 suggested_route:
   previous: null
   next: null
 hierarchy:
   parents: ["fr/deepen"]
-  children: ["fr/zipf-law-deep-dive"]
+  children: ["fr/zipf-law-deep-dive", "fr/heaps-law-deep-dive", "fr/lexical-richness-deep-dive"]
 related: ["fr/exercises-zipf-law","fr/text-data","fr/tokenization-strategies"]
 tags: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:fr", "status:published"]
 -->
@@ -31,9 +31,9 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*Calendrier de l’Avent 2026 · Porte 1 · environ 15 minutes*
+*Calendrier de l’Avent 2026 · Porte 1 · environ 20 minutes*
 
-Dans un texte, certains mots reviennent souvent, tandis que beaucoup d’autres n’apparaissent qu’une ou deux fois. Pour observer cette différence, nous allons compter les mots d’un court extrait, puis les classer selon leur fréquence. Nous utiliserons ensuite ce classement pour introduire la loi de Zipf, un modèle qui décrit approximativement la diminution de la fréquence quand le rang augmente. Nous examinerons aussi ce que ce modèle permet — et ne permet pas — de conclure.
+Un classement de formes lexicales produit toujours une suite de fréquences décroissantes : c’est la conséquence du tri. La question scientifique commence après cette opération : **quelle forme mathématique décrit cette décroissance, et sur quelle plage de rangs le modèle est-il pertinent ?** Nous allons construire une distribution à partir d’un court extrait, distinguer observation et modèle, puis confronter cette première intuition à des résultats publiés sur des corpus plus vastes.
 
 > **Prérequis** — aucune connaissance préalable en linguistique quantitative n'est nécessaire. Les notions de corpus, de type et d'occurrence sont introduites ici ; les logarithmes sont rappelés au moment où ils deviennent utiles.
 
@@ -113,7 +113,12 @@ Le mot « je » arrive en tête parce que le récit est à la première personne
 
 Par exemple, « à » et « le » sont ex æquo : ensemble, ils occupent les rangs 4 et 5. Le comptage ne permet pas de les départager ; le groupe suivant commence donc au rang 6.
 
-Le tableau décrit ce texte, pas le français en général. Les 86 formes qui n’apparaissent qu’une fois sont appelées des **hapax**. Elles illustrent la *longue traîne* : beaucoup de formes sont rares, même si quelques-unes reviennent très souvent. Avec seulement 217 occurrences, notre extrait est beaucoup trop court pour estimer de manière fiable un exposant de loi de puissance. La distribution dépend aussi du genre, du sujet, de la période, de la taille du corpus, des unités retenues et de la normalisation. **Cet exemple apprend à construire un classement ; il ne constitue pas un test de la loi de Zipf.**
+Le tableau décrit ce texte, pas le français en général. Les 86 formes qui n’apparaissent qu’une fois sont appelées des **hapax**. Elles illustrent la *longue traîne* : beaucoup de formes sont rares, même si quelques-unes reviennent très souvent.
+
+::: {.callout-important title="217 occurrences : compter, pas estimer"}
+Notre extrait permet d'apprendre à construire un classement, mais il est beaucoup trop court pour fournir une estimation défendable de l'exposant d'une loi de puissance. La forme observée dépend aussi du genre, du sujet, de la période, de la taille et de la composition du corpus, des unités retenues et de la normalisation. **Ce corpus miniature illustre une opération ; il ne teste pas la loi de Zipf.**
+:::
+
 
 ## 2. La loi de Zipf : une approximation rang-fréquence
 
@@ -198,52 +203,20 @@ Au rang 1 000, les fréquences relatives sont respectivement d'environ $0{,}0079
 
 ### Comparer des corpus réels
 
-On peut aussi comparer des distributions mesurées. La **figure 1 de Koplenig (2018)** présente deux exemples : l'anglais britannique du British National Corpus et l'allemand du corpus DeReKo. Les auteurs utilisent un échantillon d'un million d'occurrences lexicales (mots) pour chacun ; les points représentent les observations et les courbes les ajustements de Zipf et de Zipf–Mandelbrot. [Consulter l'article et sa figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+Une courbe réelle ne se réduit pas à une droite parfaite. La **figure 1 de Koplenig (2018)** présente les fréquences observées dans deux corpus d'un million d'occurrences lexicales chacun — anglais britannique (British National Corpus) et allemand (DeReKo) — ainsi que des ajustements de Zipf et de Zipf–Mandelbrot. Elle permet de comparer points observés et modèles, mais pas d'attribuer les différences à la seule langue : domaine, composition et conventions de comptage interviennent aussi. [Consulter l'article et sa figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
 
-Cette figure est utile pour comparer des données réelles et deux modèles. Elle ne permet pas, à elle seule, d'attribuer les différences observées à la langue : les corpus, leurs domaines et leurs conventions doivent aussi être pris en compte.
+Une autre comparaison permet de visualiser les paramètres estimés dans cinq langues. La figure ci-dessous reconstruit les **courbes ajustées** à partir des exposants $\alpha$ et décalages $\beta$ publiés par Lavi-Rotbain et Arnon (2023), pour des corpus de langage adressé aux jeunes enfants.
 
-### Si le corpus grandit, l'exposant converge-t-il ?
+![Courbes de Zipf–Mandelbrot ajustées pour cinq langues à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023).](../images/advent-zipf-multilingual-models-fr.svg){#fig-advent-zipf-multilingual-models-fr fig-alt="Cinq courbes de Zipf–Mandelbrot reconstruites pour l'anglais britannique, le français, l'allemand, l'espagnol et le japonais. Les courbes sont normalisées au rang un et décroissent différemment selon les paramètres alpha et beta estimés." width=100%}
 
-**Pas nécessairement vers 1, ni vers une valeur universelle.** Dans le cas idéal où les données sont produites par une même distribution de Zipf, avec un exposant fixe, augmenter la taille de l'échantillon augmente les fréquences brutes — donc l'échelle $C$ — mais ne change pas l'exposant théorique $\alpha$. Les fréquences relatives, elles, restent en moyenne comparables. Si le modèle est correct et l'estimateur cohérent — c'est-à-dire si son estimation converge vers le paramètre vrai lorsque l'échantillon grandit — l'estimation de $\alpha$ peut se stabiliser autour de cet exposant sous-jacent. Cette convergence n'est toutefois pas garantie si la loi de puissance n'est qu'une approximation sur une plage limitée.
+*Ces courbes sont calculées à partir des paramètres du modèle publiés, puis normalisées par la fréquence au rang 1. Elles ne représentent pas les fréquences brutes observées ni un nouvel ajustement aux données. Les effectifs et les paramètres sont détaillés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues).*
 
-Dans les données réelles, l'ajout de texte révèle de nouvelles formes rares et étend la longue traîne. La courbe peut aussi présenter une courbure ou plusieurs régimes. L'estimation de $\alpha$ peut donc varier avec la taille de l'échantillon, la plage de rangs retenue et la méthode d'ajustement. Font-Clos, Boleda et Corral (2013) montrent, sur plusieurs longs romans, une stabilité de la forme après remise à l'échelle, tout en soulignant que la pente apparente peut dépendre de la plage observée. La **figure 2** de leur article montre des distributions remises à l'échelle pour plusieurs longueurs d'un même livre qui se superposent : elle illustre l'effet de taille à source constante, pas une loi universelle entre langues. [Lire leur étude sur l'échelle et la loi de Heaps](https://doi.org/10.1088/1367-2630/15/9/093033).
+Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. À titre d'échelle, ce corpus de référence est environ **460 fois plus grand** que notre extrait de 217 occurrences. Ce nombre fournit un repère concret, pas un seuil universel : la taille nécessaire dépend de la diversité du corpus, de la plage de rangs analysée, de la méthode d'estimation et de l'incertitude recherchée. Les auteurs comparent des corpus de 353 104 à plus de 6,3 millions d'occurrences ; leurs exposants de Zipf–Mandelbrot varient de 1,30 à 1,57 dans les cinq langues retenues ici. Ces valeurs ne sont pas directement interchangeables avec un exposant de Zipf simple.
 
-Pour tester une éventuelle stabilisation, il faudrait comparer des échantillons emboîtés d'un même corpus, garder les mêmes unités, la même méthode et une plage de rangs comparable, puis suivre l'estimation de $\alpha$ et son incertitude en fonction de la taille. Si le corpus change de genre, de période ou de domaine à mesure qu'il grandit, on ne mesure plus seulement un effet de taille.
+### Vérifier la stabilité d'une estimation
 
-### L'exposant dépend-il de la langue et de sa richesse lexicale ?
+Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. **Deux questions voisines doivent rester distinctes :** la loi de Heaps décrit la croissance du nombre de types quand les occurrences s'accumulent ; la richesse lexicale concerne la manière de caractériser la diversité du vocabulaire.
 
-Des différences empiriques entre langues sont observées, mais $\alpha$ n'est pas une constante intrinsèque d'une langue. Il résume l'ajustement d'un modèle à un corpus, une unité de comptage et une méthode donnés. Dans les cinq langues retenues dans le tableau comparatif de l'approfondissement, les estimations de $\alpha$ vont de 1,30 (japonais) à 1,57 (anglais britannique) pour des corpus de langage adressé aux enfants. Il s'agit d'un sous-ensemble des langues étudiées, pas de l'étendue complète des estimations de l'article. Cette fourchette illustre des différences observées dans un protocole donné ; elle ne définit pas une valeur propre et stable à chaque langue. [Le tableau comparatif](zipf-law-deep-dive.qmd#observations-multilingues) permet d'examiner les cinq langues et leurs corpus.
-
-La **richesse lexicale** pose une autre question : combien de types distincts observe-t-on quand le nombre d'occurrences augmente ? La loi de Heaps décrit souvent cette croissance par :
-
-$$
-V(N)\approx K N^{\beta_H}, \qquad 0<\beta_H<1,
-$$
-
-où $N$ est le nombre d'occurrences lexicales et $V(N)$ le nombre de types distincts observés.
-
-| Loi | Question | Quantité décrite |
-|---|---|---|
-| **Zipf** | Quelle fréquence a le type de rang $r$ ? | $f(r)$ |
-| **Heaps** | Combien de types distincts observe-t-on après $N$ occurrences ? | $V(N)$ |
-
-La loi de Zipf décrit donc la fréquence d'un type en fonction de son rang ; la loi de Heaps décrit la croissance du vocabulaire quand le corpus s'allonge.
-
-Sous une hypothèse idéale de **tirages aléatoires indépendants** à partir d'une distribution de Zipf stricte, et dans la limite d'un système très grand, une relation peut être dérivée :
-
-$$
-\beta_H =
-\begin{cases}
-1/\alpha, & \alpha>1,\\
-1, & 0<\alpha\leq 1.
-\end{cases}
-$$
-
-Cette relation est une conséquence de ce modèle de tirage, pas une identité générale entre les deux lois. Elle dépend de la distribution supposée, de la définition des unités et de la limite asymptotique considérée. Le cas $\beta_H=1$ correspond à une croissance linéaire du vocabulaire, à la frontière du régime sous-linéaire usuel ; il montre qu'on ne peut pas déduire automatiquement une loi de Heaps sous-linéaire de la loi de Zipf, notamment lorsque $\alpha$ est proche de 1. Dans les textes réels, où la courbe n'est pas une puissance pure sur toute la plage, ce lien peut au mieux décrire un régime asymptotique — hauts rangs, formes rares et séquences longues. Tria, Loreto et Servedio (2018) soulignent que le résultat dépend de la procédure de tirage et que les effets de taille finie peuvent modifier la relation. Les exposants $\alpha$ et $\beta_H$ ne mesurent donc pas la même chose. Le symbole $\beta$ est aussi utilisé pour le décalage de la loi de Zipf–Mandelbrot : $\beta_H$ désigne ici l'exposant de Heaps et ne doit pas être confondu avec ce paramètre. Font-Clos et Corral (2015) montrent toutefois qu'avec une définition soigneuse du système de Zipf, la croissance du nombre de types peut être convexe en échelle log–log plutôt que suivre une unique loi de Heaps ; ils observent un comportement proche dans de vrais livres. Les effets de taille finie comptent donc. La relation $\beta_H=1/\alpha$ ne doit pas être utilisée comme une règle universelle. [Lire leur étude sur la convexité de la croissance type-token](https://doi.org/10.1103/PhysRevLett.114.238701). Le rapport type-token (TTR) — où *token* désigne ici une occurrence lexicale et non un token de tokenizer — vaut $V(N)/N$. Il dépend lui aussi de la longueur : lorsque $V(N)$ croît de façon sous-linéaire, le TTR tend à diminuer avec $N$, même si la source reste la même. Il faut donc contrôler la taille des échantillons avant de comparer cette mesure.
-
-Koplenig (2018) observe justement des associations entre les paramètres de Zipf–Mandelbrot, la taille du vocabulaire et des indicateurs stylistiques, mais leur importance varie selon les langues. [L'étude complète](https://doi.org/10.1515/cllt-2014-0049) et le tableau multilingue de [l'approfondissement](zipf-law-deep-dive.qmd#observations-multilingues) permettent d'examiner ces résultats.
-
-Pour évaluer un ajustement, il faut donc examiner les fréquences observées, les écarts au modèle, la plage de rangs retenue et la stabilité des paramètres. Les formes très rares sont particulièrement difficiles à estimer dans un corpus fini.
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
 
@@ -313,11 +286,13 @@ Les calculs, questions de transfert et corrigés sont regroupés dans une page d
 
 ## L'idée à retenir
 
-La loi de Zipf est un modèle descriptif de la relation entre le rang d'une forme et sa fréquence. Son intérêt n'est pas simplement de constater que les fréquences sont inégales : elle propose une forme quantitative pour décrire leur décroissance. Cette description doit toujours être confrontée aux données, aux conventions de comptage et aux limites de l'estimation.
+La loi de Zipf est un modèle descriptif de la relation entre le rang d'une forme et sa fréquence. Son intérêt n'est pas simplement de constater que les fréquences sont inégales : elle propose une forme quantitative pour décrire leur décroissance. Cette description doit toujours être confrontée aux données, aux conventions de comptage et aux limites de l'estimation. Elle ne mesure pas directement la richesse ou la diversité du vocabulaire : elle décrit la répartition des fréquences. La croissance du nombre de types quand le corpus s'allonge relève de la loi de Heaps ; les mesures de diversité lexicale, comme le rapport type-token, posent une autre question.
 
 ## Pour aller plus loin
 
 - [Approfondir la loi de Zipf](zipf-law-deep-dive.qmd) : données multilingues, histoire, applications et variante de Mandelbrot.
+- [La loi de Heaps](heaps-law-deep-dive.qmd) : croissance du nombre de types distincts avec la taille du corpus.
+- [Richesse lexicale](lexical-richness-deep-dive.qmd) : diversité du vocabulaire et interprétation du rapport type-token.
 - La leçon sur les [données textuelles](text-data.qmd) présente les représentations et unités manipulées dans le pipeline du LLM.
 - La leçon sur la [tokenisation](tokenization-strategies.qmd) explique comment une chaîne est découpée en tokens de modèle.
 
@@ -327,10 +302,7 @@ La loi de Zipf est un modèle descriptif de la relation entre le rang d'une form
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — généralisation de la relation rang-fréquence.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — revue critique des régularités et des méthodes d'estimation.
 - Lavi-Rotbain, O. et Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — étude multilingue mobilisée dans la comparaison.
-- Font-Clos, F., Boleda, G. et Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033) — stabilité de la forme des distributions avec la longueur du texte et croissance du vocabulaire.
 - Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparaison de six corpus linguistiques et associations avec la richesse lexicale.
-- Font-Clos, F. et Corral, Á. (2015), [*Log-log Convexity of Type-Token Growth in Zipf's Systems*](https://doi.org/10.1103/PhysRevLett.114.238701) — contre-exemple à une relation Zipf–Heaps universelle sous certaines définitions du système.
-- Tria, F., Loreto, V. et Servedio, V. D. P. (2018), [*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*](https://doi.org/10.3390/e20100752) — dérivation conditionnelle de la relation entre les exposants et limites de l'hypothèse d'échantillonnage.
 
 La bibliographie historique et les études complémentaires sont regroupées dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sources).
 [Retour au calendrier de l’Avent](scientific-calendar.qmd).
