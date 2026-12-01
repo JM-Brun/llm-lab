@@ -216,7 +216,7 @@ In this study, the main estimates use at least **100,000 lexical occurrences**. 
 
 ### Checking estimate stability
 
-The 100,000-occurrence reference does not guarantee reliability by itself. To check whether an exponent is usable, compare nested samples from the same corpus, keeping the units, conventions, method and rank range fixed. Track the estimate of $\\alpha$, its uncertainty and the residuals. If added text reveals new rare forms or several regimes, a single straight line may remain inadequate. **Two related questions must remain distinct:** Heaps’ law describes how the number of types grows as occurrences accumulate ([explore Heaps’ law](heaps-law-deep-dive.qmd)); lexical richness concerns how to characterize vocabulary diversity ([explore lexical richness](lexical-richness-deep-dive.qmd)).
+The 100,000-occurrence reference does not guarantee reliability by itself. To check whether an exponent is usable, compare nested samples from the same corpus, keeping the units, conventions, method and rank range fixed. Track the estimate of $\\alpha$, its uncertainty and the residuals. If added text reveals new rare forms or several regimes, a single straight line may remain inadequate. **Two related questions must remain distinct:** Heaps’ law describes how the number of types grows as occurrences accumulate; lexical richness concerns how to characterize vocabulary diversity.
 
 
 ## 4. Corpus frequency and LLM prediction
