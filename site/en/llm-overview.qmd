@@ -34,16 +34,12 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 “What have the Romans ever done for us?” The question sets off a long series of answers. Put the same question to a conversational assistant: it carries on too. How does a program produce a continuation from a question?
 
 The response is built one token at a time. From the text so far, the **language model** computes probabilities for the next token. A decoding rule selects a token, which is appended to the text before the next calculation. A language model trained at scale is a **large language model** (LLM).
-:::
 
-::: {.callout-note title="Running example: a question and its continuation"}
-**The prefix** is the question: “What have the Romans ever done for us?” It is the text supplied to the model. **The continuation** is what comes next. In the film, several characters answer in turn with aqueducts, sanitation, roads, and irrigation.
-
-The scene is a hook, not a literal single-speaker generation. For calculations, the path uses an original continuation written for LLM Lab: “They built roads between distant towns.” The characters are fictional. The LLM is the model that the [conversational assistant](#model-to-conversational-system) queries. This overview starts by following the model’s computation.
+**The prefix** is the question: “What have the Romans ever done for us?” It is the text supplied to the model. **The continuation** is what comes next. In the film, several characters answer in turn with aqueducts, sanitation, roads, and irrigation. The scene is a hook, not a literal single-speaker generation. For calculations, the path uses an original continuation written for LLM Lab: “They built roads between distant towns.” The characters are fictional. The LLM is the model that the [conversational assistant](#model-to-conversational-system) queries. This overview starts by following the model’s computation.
 :::
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
-A model estimates a next-token distribution. It can be used to generate, score, or train: three distinct uses, not steps in one execution. An **LLM** is a model category, **Transformer** an architecture family, and **GPT** a decoder-only Transformer family.
+A model estimates a next-token distribution. It can be used to generate, score, or train: three distinct uses, not steps in one execution.
 :::
 
 ::: {.callout-note .learning-outcomes}
