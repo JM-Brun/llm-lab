@@ -52,6 +52,7 @@ Ces notions ne sont pas synonymes. La page doit maintenir la séparation entre s
 - l’entropie est l’espérance du surprisal sur les issues possibles ;
 - la règle de chaîne décompose la probabilité d’une séquence en probabilités conditionnelles ;
 - la somme des surprisals conditionnels donne l’information propre de la séquence.
+- à l’échelle d’un corpus, chaque cible évaluée est associée à son propre contexte $c_i$ ; les frontières entre exemples indépendants doivent être respectées, et non effacées par une concaténation implicite.
 
 ### 1.5 Résultat attendu pour le lecteur
 
