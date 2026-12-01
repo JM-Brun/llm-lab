@@ -27,10 +27,11 @@ Faire calculer le surprisal à partir d’une distribution prédictive explicite
 | 2. Issue observée | Cible x, probabilité p(x given c) | Quelle issue s’est effectivement produite ? | Distinguer distribution et réalisation |
 | 3. Information propre | I(x given c) = -log_b p(x given c) | Comment quantifier l’information de cette issue ? | Calculer le surprisal et distinguer bits/nats |
 | 4. Propriétés | Monotonie, non-négativité, additivité | Pourquoi utiliser un logarithme ? | Comprendre les propriétés qui motivent la définition |
-| 5. Dépendance | Probabilité conditionnelle, règle de chaîne | Comment traiter des événements dépendants ? | Décomposer une séquence sans supposer l’indépendance |
+| 5. Conditionnement et fréquence marginale | Préfixe c, pθ(y given c), fréquence empirique marginale P_data(w) | Pourquoi une fréquence globale ne détermine-t-elle pas le surprisal local ? | Distinguer agrégation sur un corpus et prédiction après un préfixe précis |
 | 6. Incertitude | Entropie comme espérance du surprisal | Quelle est l’incertitude avant observation ? | Distinguer une valeur observée de sa moyenne prédictive |
-| 7. Séquences et LLM | Somme des log-probabilités conditionnelles, log-vraisemblance, NLL | Comment évaluer une séquence observée ? | Relier la règle de chaîne au score d’une séquence |
-| 8. Limites | Dépendance au modèle, zéro-probabilité, interprétation sémantique | Que ne mesure pas le surprisal ? | Ne pas le confondre avec émotion, vérité ou importance |
+| 7. Dépendance | Probabilité conditionnelle, règle de chaîne | Comment traiter des événements dépendants ? | Décomposer une continuation en conservant son contexte initial |
+| 8. Scoring d’une séquence | Teacher forcing en évaluation, somme des log-probabilités conditionnelles, log-vraisemblance, NLL | Comment évaluer une continuation observée après un contexte ? | Relier la règle de chaîne au score conditionnel d’une séquence sans mettre à jour les paramètres |
+| 9. Limites | Dépendance au modèle, zéro-probabilité, interprétation sémantique | Que ne mesure pas le surprisal ? | Ne pas le confondre avec émotion, vérité ou importance |
 
 ### 1.4 Noyau conceptuel et relations
 
@@ -44,12 +45,14 @@ Faire calculer le surprisal à partir d’une distribution prédictive explicite
 Ces notions ne sont pas synonymes. La page doit maintenir la séparation entre surprisal d’une cible, entropie d’une distribution, entropie croisée, divergence KL et loss d’entraînement. Les liens vers ces dernières notions sont des ouvertures vers leurs pages canoniques, pas une invitation à les fusionner.
 
 **Relations explicatives à préserver :**
+- la fréquence marginale empirique agrège les contextes d’un corpus, tandis que le modèle attribue une probabilité conditionnelle à une cible après un préfixe précis ; cette distinction prolonge la porte 01 sans assimiler $P_{\text{data}}(w)$ à $p_\theta(y\mid c)$ ;
 - le contexte conditionne la distribution prédictive ;
 - l’observation sélectionne une issue et sa probabilité ;
 - le surprisal est une fonction de cette probabilité ;
 - l’entropie est l’espérance du surprisal sur les issues possibles ;
 - la règle de chaîne décompose la probabilité d’une séquence en probabilités conditionnelles ;
 - la somme des surprisals conditionnels donne l’information propre de la séquence.
+- à l’échelle d’un corpus, chaque cible évaluée est associée à son propre contexte $c_i$ ; les frontières entre exemples indépendants doivent être respectées, et non effacées par une concaténation implicite.
 
 ### 1.5 Résultat attendu pour le lecteur
 
