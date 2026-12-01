@@ -34,7 +34,7 @@ days:
       fr: "fr/advent-calendar-story-day-01"
       en: "en/advent-calendar-story-day-01"
     page_status: in-progress
-    lesson_scope: "Récit central : construire un petit corpus, interpréter la relation rang-fréquence, comparer visuellement des courbes reconstruites à partir de paramètres publiés, situer le repère empirique de 100 000 occurrences et distinguer fréquence marginale et prédiction conditionnelle ; les détails de Zipf–Mandelbrot, les données multilingues détaillées, les effets de taille, la stabilité des estimations, la dérivation de Heaps, l’histoire et les applications sont dans zipf-law-deep-dive."
+    lesson_scope: "Récit central : construire un petit corpus, interpréter la relation rang-fréquence, comparer visuellement des courbes reconstruites à partir de paramètres publiés, situer le repère empirique de 100 000 occurrences et distinguer fréquence marginale et prédiction conditionnelle ; les détails de Zipf–Mandelbrot, les données multilingues détaillées, les effets de taille, la stabilité des estimations, l’histoire et les applications sont dans zipf-law-deep-dive ; la croissance du vocabulaire et les hypothèses de la loi de Heaps sont dans heaps-law-deep-dive ; les mesures et limites de la richesse lexicale sont dans lexical-richness-deep-dive."
     practice_page:
       fr: "fr/exercises-zipf-law"
       en: "en/exercises-zipf-law"
