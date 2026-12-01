@@ -66,8 +66,9 @@ The template serializes messages, boundaries, and control markers into the token
 An SFT example contains two prompt tokens and two response tokens. The intended objective is to train on response tokens only:
 
 ```python
-input_ids = [u1, u2, a1, a2, eos]
-labels    = [-100, -100, a1, a2, -100]
+input_ids = [10, 11, 20, 21, 2]  # illustrative IDs; 2 represents EOS
+labels    = [-100, -100, 20, 21, -100]
+example   = {"input_ids": input_ids, "labels": labels}
 ```
 
 The pipeline passes this example to a causal-language-modeling collator configured with `mlm=False`:
