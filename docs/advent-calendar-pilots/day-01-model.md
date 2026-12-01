@@ -46,7 +46,8 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 
 **Concepts canoniques explicitement associés à la page dans `data/concepts.yml` :**
 - `word-frequency-distribution` — distribution empirique des occurrences de formes lexicales dans un corpus défini ;
-- `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation.
+- `zipf-law` — approximation empirique rang–fréquence, dépendante du corpus, de l’unité et de la méthode d’estimation ;
+- `heaps-law` — régularité distincte décrivant la croissance du nombre de types avec le nombre d'occurrences, développée dans le deep dive.
 
 **Autres objets mobilisés dans l’explication, sans exiger une carte dédiée :**
 - corpus, convention de segmentation et normalisation ;
@@ -54,7 +55,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - fréquence, rang, ex æquo, hapax et longue traîne ;
 - paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
 - fréquence marginale d’une forme, moyenne des probabilités conditionnelles sur les contextes, et distribution conditionnelle du prochain token ;
-- loi de Heaps comme description de la croissance du nombre de types avec la longueur du corpus, distincte de la loi de Zipf ; sa distinction est rappelée dans l’histoire, tandis que la dérivation et les liens entre exposants sont développés dans le deep dive ;
+
 - relation théorique possible entre les exposants Zipf et Heaps sous échantillonnage aléatoire idéal, et contre-exemples montrant que cette relation n'est pas universelle ;
 - rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer, avec sa dépendance à la taille de l'échantillon.
 
@@ -136,6 +137,7 @@ model:
   canonical_concepts:
     - word-frequency-distribution
     - zipf-law
+    - heaps-law
   empirical_evidence:
     - source: Lavi-Rotbain and Arnon (2023)
       use: reconstructed Zipf-Mandelbrot curves from published alpha/beta estimates; not raw observations
