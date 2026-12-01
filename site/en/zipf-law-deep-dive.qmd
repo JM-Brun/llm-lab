@@ -1,7 +1,7 @@
 ---
 title: "Beyond Zipf’s law: data, uses, and limits"
 subtitle: "Comparing corpora, understanding the long tail, and interpreting models"
-description-meta: "A deeper look at Zipf–Mandelbrot, cross-linguistic evidence, sample size, Heaps’ law, estimation methods and empirical limits."
+description-meta: "A deeper look at Zipf–Mandelbrot, cross-linguistic evidence, sample size, estimation methods and empirical limits."
 keywords: ["type:deep-dive", "destination:deepen", "topic:zipf-law-deep-dive", "level:advanced", "language:en", "status:published"]
 lang: en
 toc: true
@@ -10,8 +10,8 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/zipf-law-deep-dive"
-summary: "Explores Zipf and Zipf–Mandelbrot: cross-linguistic comparisons, corpus size, Heaps’ law, estimation, history and applications."
-scope: "Collects mathematical extensions, comparative empirical findings, sample-size effects, estimation stability, lexical growth and Heaps’ law, historical milestones, and uses in corpus analysis, information retrieval, and model studies."
+summary: "Explores Zipf and Zipf–Mandelbrot: cross-linguistic comparisons, corpus size, estimation stability, history and applications."
+scope: "Collects mathematical extensions, comparative empirical findings, sample-size effects, estimation stability, historical milestones, and uses in corpus analysis, information retrieval, and model studies."
 purpose: "Interpret empirical results without overgeneralizing and connect rank-frequency statistics to practical uses."
 domain: "text-tokenization"
 suggested_route:
