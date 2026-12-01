@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/deepen"]
   children: []
-related: ["fr/entropy", "fr/vraisemblance", "fr/cross-entropy", "fr/language-modeling-math", "fr/experience-information-theory", "fr/logits"]
+related: ["fr/entropy", "fr/vraisemblance", "fr/cross-entropy", "fr/language-modeling-math", "fr/experience-information-theory", "fr/logits", "fr/probabilites"]
 tags: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:fr", "status:published"]
 -->
 
@@ -134,6 +134,8 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
+Cette distinction prolonge directement la [première porte, consacrée aux fréquences lexicales et à la loi de Zipf](advent-calendar-story-day-01.qmd). Elle y décrit une fréquence marginale : la fréquence d'une forme agrégée sur les contextes d'un corpus. Ici, nous considérons au contraire la probabilité conditionnelle $p_\theta(y\mid c)$ d'un token cible après un préfixe précis. La fréquence marginale empirique $P_{\text{data}}(w)$ et la probabilité conditionnelle apprise $p_\theta(y\mid c)$ ne sont ni le même objet ni la même distribution : une fréquence globale ne permet donc pas de déduire le surprisal local.
+
 Considérons maintenant la forme visible `situation` dans les deux contextes du fil rouge. Dans le préfixe initial, le tokenizer GPT-2 vérifié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` (espace initial compris) par l'ID `3074` :
 
 | Préfixe avant la cible | Emploi dans la phrase | Probabilité fictive du token `" situation"` | Surprisal fictif |
@@ -198,23 +200,23 @@ $$
 
 où $I(y\mid x)=-\log_2 p(y\mid x)$ est l'information apportée par $y$ une fois $x$ connu.
 
-Pour une séquence de $T$ tokens, la règle de chaîne donne :
+Pour une continuation de $T$ tokens $y_{1:T}$ évaluée après un contexte initial $c$, la règle de chaîne donne :
 
 $$
-p(x_1,\ldots,x_T)
+p_\theta(y_{1:T}\mid c)
 =
-\prod_{t=1}^{T}p(x_t\mid x_{<t}),
+\prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t}),
 $$
 
 et donc :
 
 $$
--\log_2 p(x_1,\ldots,x_T)
+-\log_2 p_\theta(y_{1:T}\mid c)
 =
-\sum_{t=1}^{T}-\log_2 p(x_t\mid x_{<t}).
+\sum_{t=1}^{T}-\log_2 p_\theta(y_t\mid c,y_{<t}).
 $$
 
-Le surprisal total d'une séquence est ainsi la somme des surprisals conditionnels de ses tokens. Pour la continuation complète de l'exemple narratif — conservée dans la [première histoire du calendrier](advent-calendar-story-day-01.qmd) — chaque token est évalué après le préfixe qui le précède. Il ne faut pas remplacer ces probabilités conditionnelles par des probabilités marginales : le contexte change à chaque position.
+Le surprisal total de la continuation est ainsi la somme des surprisals conditionnels de ses tokens. À chaque position, le conditionnement comprend le contexte initial $c$ et les tokens de la continuation déjà observés. Il ne faut pas remplacer ces probabilités conditionnelles par des probabilités marginales : le préfixe disponible évolue à chaque position.
 
 ### Exemple : trois tokens observés
 
@@ -226,10 +228,14 @@ Supposons qu'un modèle attribue successivement les probabilités conditionnelle
 | 2 | $1/4$ | $2$ bits |
 | 3 | $1/8$ | $3$ bits |
 
-La probabilité de la séquence observée est :
+Après un contexte initial $c$, la probabilité conditionnelle de cette continuation est :
 
 $$
-p(x_1,x_2,x_3)
+p_\theta(x_1,x_2,x_3\mid c)
+=
+p_\theta(x_1\mid c)
+\,p_\theta(x_2\mid c,x_1)
+\,p_\theta(x_3\mid c,x_1,x_2)
 =
 \frac12\times\frac14\times\frac18
 =
@@ -255,7 +261,7 @@ p_\theta(v\mid c)
 {\sum_{u\in\mathcal V}\exp(z_u)}.
 $$
 
-La branche scoring utilise ensuite les tokens cibles réellement observés. Pour évaluer la continuation « Vous savez… », le modèle reçoit successivement les préfixes observés — c'est le *teacher forcing* — et l'on extrait, à chaque position, la probabilité du token suivant effectivement présent dans le texte. Pour le premier token cible $y$, on calcule :
+La branche scoring utilise ensuite les tokens cibles réellement observés. On parle souvent de *scoring avec teacher forcing* : à chaque position, le modèle est conditionné par le contexte initial et les tokens précédents de la continuation réelle, plutôt que par des tokens générés par le modèle. Dans un Transformer causal, ces positions n'ont pas besoin d'être traitées une à une : le contexte et les tokens observés de la continuation peuvent être fournis ensemble lors d'un seul *forward pass*, avec un décalage d'une position entre entrées et cibles et un masque causal qui empêche l'accès aux tokens futurs. Cette procédure permet de scorer une séquence connue ; elle ne met pas à jour les paramètres. Pour le premier token cible $y$, on calcule :
 
 $$
 I_\theta(y\mid c)
@@ -266,24 +272,24 @@ $$
 Cette valeur est le surprisal local de la cible. En utilisant le logarithme naturel plutôt que la base 2, son opposé est la contribution locale à la log-vraisemblance négative. En sommant sur les positions évaluées, on obtient la **negative log-likelihood** (NLL) de la séquence :
 
 $$
-\operatorname{NLL}(x_{1:T})
+\operatorname{NLL}(y_{1:T}\mid c)
 =
 -\sum_{t=1}^{T}
-\ln p_\theta(x_t\mid x_{<t}).
+\ln p_\theta(y_t\mid c,y_{<t}).
 $$
 
 La NLL est donc le surprisal total exprimé en nats lorsque le logarithme naturel est utilisé. Elle mesure le coût probabiliste de la séquence observée sous le modèle.
 
-Sur un corpus contenant $N$ positions évaluées, la moyenne des NLL locales donne l'entropie croisée empirique par token :
+Sur un corpus contenant $N$ positions évaluées, la moyenne des NLL locales donne l'entropie croisée empirique conditionnelle par token. Pour chaque position $i$, notons $c_i$ le contexte réellement fourni au modèle : il comprend le préfixe disponible dans l'exemple considéré, sans concaténer artificiellement les documents ou séquences indépendants.
 
 $$
-\widehat H(p_{\text{data}},p_\theta)
+\widehat H_{\mathrm{emp}}(p_{\mathrm{data}},p_\theta)
 =
 -\frac{1}{N}\sum_{i=1}^{N}
-\ln p_\theta(x_i\mid x_{<i}).
+\ln p_\theta(x_i\mid c_i).
 $$
 
-Cette moyenne évalue les probabilités du modèle sur des observations issues des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
+Cette moyenne évalue les probabilités du modèle sur les cibles observées et leurs contextes issus des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
 
 Cette opération ne doit pas être confondue avec les deux autres branches du fil rouge :
 
@@ -300,11 +306,11 @@ La [vraisemblance](vraisemblance.qmd) formalise le score d'une séquence observ�
 La somme des surprisals conditionnels donne le surprisal total d'une séquence. Mais une séquence plus longue accumule généralement davantage de contributions. Pour comparer des séquences de longueurs différentes, on examine parfois le surprisal moyen par token :
 
 $$
-\overline I(x_{1:T})
+\overline I(y_{1:T}\mid c)
 =
 \frac{1}{T}
 \sum_{t=1}^{T}
--\log_2 p_\theta(x_t\mid x_{<t}).
+-\log_2 p_\theta(y_t\mid c,y_{<t}).
 $$
 
 Cette moyenne facilite certaines comparaisons, mais ne suffit pas à tout résoudre : deux tokenizers peuvent découper le même texte en nombres de tokens différents. Un surprisal moyen « par token » n'est donc comparable qu'en précisant le tokenizer, la normalisation et les positions évaluées. On peut aussi rapporter des mesures au caractère ou à l'octet.
