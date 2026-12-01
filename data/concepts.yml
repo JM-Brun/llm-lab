@@ -1447,6 +1447,12 @@ relations:
     rationale:
       fr: "La distribution conditionnelle représente les probabilités du prochain token conditionnées par un contexte ; la distribution lexicale décrit les fréquences marginales observées dans un corpus."
       en: "The conditional distribution represents next-token probabilities given a context; the lexical distribution describes marginal frequencies observed in a corpus."
+  - from: lexical-richness
+    type: contrasts-with
+    to: zipf-law
+    rationale:
+      fr: "La richesse lexicale porte sur la variété du vocabulaire et les protocoles qui la mesurent ; Zipf décrit la répartition des fréquences selon le rang. Une courbe de Zipf ne constitue donc pas une mesure de richesse lexicale."
+      en: "Lexical richness concerns vocabulary variety and the protocols used to measure it; Zipf describes the distribution of frequencies by rank. A Zipf curve is therefore not a measure of lexical richness."
   - from: heaps-law
     type: contrasts-with
     to: zipf-law
