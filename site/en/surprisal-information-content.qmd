@@ -134,7 +134,7 @@ $$
 
 This distinction directly extends [Door 1, on lexical frequencies and Zipf's law](advent-calendar-story-day-01.qmd). There, a form's marginal frequency is aggregated across the contexts in a corpus. Here, we instead consider the conditional probability $p_\theta(y\mid c)$ of a target token after a particular prefix. The empirical marginal frequency $P_{\text{data}}(w)$ and the learned conditional probability $p_\theta(y\mid c)$ are neither the same object nor the same distribution: a global frequency therefore cannot determine local surprisal.
 
-Now consider the visible form `situation` in the two contexts from our running example. In the initial prompt, the GPT-2 tokenizer verified in the French [Text and data lesson](text-data.qmd#the-path-from-text-to-model) encodes the exact fragment `" situation"` (including its leading space) as ID `3074`:
+Now consider the visible form `situation` in the two contexts from our running example. In the initial prompt, the GPT-2 tokenizer verified in the French [French Text and data lesson](../fr/text-data.qmd#le-parcours-du-texte-au-modèle) encodes the exact fragment `" situation"` (including its leading space) as ID `3074`:
 
 | Prefix before the target | Use in the sentence | Fictional probability of token `" situation"` | Fictional surprisal |
 |---|---|---:|---:|
