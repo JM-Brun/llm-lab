@@ -21,7 +21,7 @@ related: ["fr/gpt-config-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-config-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
-[← Retour à la visite guidée : gpt-config-walkthrough](../gpt-config-walkthrough.qmd)
+[← Retour à la visite guidée : la configuration du GPT](../gpt-config-walkthrough.qmd)
 
 ## Vérifier sa compréhension
 

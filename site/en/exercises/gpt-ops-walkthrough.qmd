@@ -22,7 +22,7 @@ related: ["en/gpt-ops-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-ops-exercises", "level:applied", "language:en", "status:published"]
 -->
 
-[← Back to the guided tour: Opérations numériques du GPT](../gpt-ops-walkthrough.qmd)
+[← Back to the guided tour: building-block operations](../gpt-ops-walkthrough.qmd)
 
 ## Check your understanding
 
