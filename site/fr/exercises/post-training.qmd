@@ -66,8 +66,9 @@ Le template sérialise les messages et leurs frontières en tokens et marqueurs 
 Un exemple de SFT contient deux tokens de prompt et deux tokens de réponse. On souhaite que seuls les tokens de réponse contribuent à la loss :
 
 ```python
-input_ids = [u1, u2, a1, a2, eos]
-labels    = [-100, -100, a1, a2, -100]
+input_ids = [10, 11, 20, 21, 2]  # IDs fictifs ; 2 représente EOS
+labels    = [-100, -100, 20, 21, -100]
+example   = {"input_ids": input_ids, "labels": labels}
 ```
 
 Le pipeline transmet cet exemple à un collateur causal de langage configuré avec `mlm=False` :
