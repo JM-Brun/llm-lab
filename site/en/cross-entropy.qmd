@@ -145,7 +145,7 @@ The one-hot case is sufficient to compute the penalty for an observed token. For
 
 ::::: {.callout-note collapse="true" title="Show code examples" data-reading-time="exclude"}
 
-::: {.callout-note collapse="true" title="NumPy implementation and tests (advanced)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="NumPy implementation and tests (advanced)"}
 The [NumPy reference implementation](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/losses.py) and its [unit tests](https://github.com/JM-Brun/llm-lab/blob/main/tests/unit/test_losses.py) cover a deliberately small case: logits with shape $(B,C)$, one integer target per row, and the **unweighted mean over rows**. The loss uses natural logarithms, so its value is in nats. The gradient function returns the derivative of that same mean loss with respect to the logits; it is not a gradient with respect to a model's parameters.
 
 This reference does **not** implement sequence-level input/target shifting, token masks or `ignore_index`, soft targets, class weights, or perplexity. For token-level language modeling, callers must align logits and targets and select valid target positions before using this row-wise function. The implementation should not be mistaken for a complete LLM training loss.
@@ -153,7 +153,7 @@ This reference does **not** implement sequence-level input/target shifting, toke
 The tests check a known value, central finite-difference agreement, stability for large logits, invariance to adding a constant per row, gradient row sums, non-mutation of inputs, and invalid-input handling. These checks support this reference implementation's stated scope; they do not validate masking or sequence alignment, which are not implemented here.
 :::
 
-::: {.callout-note collapse="true" title="PyTorch example: logits, targets, and ignored positions"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Optional PyTorch example: logits, targets, and ignored positions"}
 The following self-contained example uses a common language-model output shape, `(B,T,V)`, then flattens the first two dimensions because `CrossEntropyLoss` expects classes in the second dimension. Targets are assumed to be **already aligned** with the logits: this code does not construct the autoregressive input/target shift.
 
 ```python
@@ -268,7 +268,7 @@ assert torch.isinf(naive_loss)
 
 The infinite result is a floating-point failure of the naïve computation, not an infinite mathematical loss: for these logits, the exact loss is 2000 nats. In practice, pass logits directly to `CrossEntropyLoss` or use `log_softmax` followed by the target gather; do not compute `log(softmax(logits))` yourself.
 
-::: {.callout-note collapse="true" title="API detail (advanced)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="API detail (advanced)"}
 - **“PyTorch CrossEntropyLoss expects probabilities.”** For ordinary categorical classification, the API expects unnormalized logits and combines a log-softmax-like operation with NLL. Check shapes, ignore_index, targets, and reduction.
 :::
 
