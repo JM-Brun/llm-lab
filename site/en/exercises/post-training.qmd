@@ -61,6 +61,51 @@ The template serializes messages, boundaries, and control markers into the token
 
 </details>
 
+### 5. Debugging the SFT loss mask after collation
+
+An SFT example contains two prompt tokens and two response tokens. The intended objective is to train on response tokens only:
+
+```python
+input_ids = [u1, u2, a1, a2, eos]
+labels    = [-100, -100, a1, a2, -100]
+```
+
+The pipeline passes this example to a causal-language-modeling collator configured with `mlm=False`:
+
+```python
+collator = DataCollatorForLanguageModeling(
+    tokenizer=tokenizer,
+    mlm=False,
+)
+batch = collator([example])
+```
+
+The [Transformers documentation](https://huggingface.co/docs/transformers/en/main_classes/data_collator) states that with `mlm=False`, labels are the same as the inputs, except that padding positions are ignored.
+
+1. Which labels does the collator produce here, with no padding?
+2. Is the loss still restricted to response tokens? Why does the attention mask not fix this?
+3. What property must the selected collator guarantee to preserve the SFT objective?
+4. If the model should learn to end its turn, what decision is needed for the `eos` label?
+
+<details>
+<summary>Hint</summary>
+
+Do not confuse the labels created by the formatter with the labels actually passed to the model after collation. Inspect `batch["labels"]`, not only the original example dictionary.
+
+</details>
+
+<details>
+<summary>Show the reasoned answer</summary>
+
+1. With no padding, the collator produces `[u1, u2, a1, a2, eos]`: with `mlm=False`, it reconstructs labels from `input_ids`. The supplied mask `[-100, -100, a1, a2, -100]` is therefore not preserved.
+2. No. Prompt tokens now contribute to the loss as well. The attention mask controls which positions are visible while representations are computed; it does not select which targets count toward the loss.
+3. The collator must preserve the labels that were already constructed and, if it adds padding, set those padding positions to `-100`. Verify this property on a real or synthetic batch immediately before the model call.
+4. The formatter must explicitly decide whether the end-of-turn marker is part of the target. If the model should learn to emit it, keep the `eos` label; excluding it means no direct loss is computed on that marker.
+
+For a GPT-like causal model, also check the model's convention: the shift between logits and labels is generally performed in `forward`. Do not shift labels a second time without checking that implementation.
+
+</details>
+
 ## Choose the intervention
 
 A team has two problems:
