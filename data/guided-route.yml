@@ -118,7 +118,7 @@ stages:
       positional-encoding:
         mobilizes: ["concept:token-embedding"]
         objects: ["concept:positional-encoding"]
-        outcome: {fr: "Distinguer le contenu du token et sa position", en: "Distinguish token content from its position"}
+        outcome: {fr: "Prévoir ce que change une permutation, puis situer l’information de position dans le cas additif et dans RoPE", en: "Predict what changes under a permutation, then locate positional information in additive encoding and RoPE"}
       contextualized-representations:
         mobilizes: ["concept:token-embedding", "concept:positional-encoding"]
         objects: ["concept:contextualized-representation"]
