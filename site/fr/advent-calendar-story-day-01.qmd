@@ -213,11 +213,9 @@ Une autre comparaison permet de visualiser les paramètres estimés dans cinq la
 
 Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. Ce nombre fournit un repère concret, pas un seuil universel : la taille nécessaire dépend de la diversité du corpus, de la plage de rangs analysée, de la méthode d'estimation et de l'incertitude recherchée. Les auteurs comparent des corpus de 353 104 à plus de 6,3 millions d'occurrences ; leurs exposants de Zipf–Mandelbrot varient de 1,30 à 1,57 dans les cinq langues retenues ici. Ces valeurs ne sont pas directement interchangeables avec un exposant de Zipf simple.
 
-### Taille et diversité du corpus
+### Vérifier la stabilité d'une estimation
 
-Un corpus de 217 occurrences permet de construire une distribution, mais pas d'estimer sérieusement son exposant. Une étude sur le langage adressé aux jeunes enfants utilise au moins 100 000 occurrences pour ses estimations principales ; Koplenig (2018) compare notamment des échantillons d'un million d'occurrences. Ce sont des repères méthodologiques, pas des seuils universels. La taille nécessaire dépend aussi de la diversité du corpus, de la plage de rangs, de l'unité comptée, de la méthode d'ajustement et de l'incertitude recherchée.
-
-Dans l'étude de Lavi-Rotbain et Arnon (2023), les cinq corpus comparés ici donnent des exposants de Zipf–Mandelbrot compris entre 1,30 et 1,57. Ces valeurs ne sont pas des constantes intrinsèques des langues et ne sont pas directement interchangeables avec un exposant de Zipf simple. Les données détaillées et les analyses de stabilité sont présentées dans [l'approfondissement](zipf-law-deep-dive.qmd#sample-size-and-language).
+Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. La loi de Heaps décrit, elle, la croissance du nombre de types avec le nombre d'occurrences : elle répond à une question distincte de la loi de Zipf. Les hypothèses qui relient leurs exposants sont examinées dans [l'approfondissement sur la taille et la richesse lexicale](zipf-law-deep-dive.qmd#sample-size-and-language).
 
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
