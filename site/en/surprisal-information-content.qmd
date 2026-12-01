@@ -128,9 +128,9 @@ Decimal values are rounded to three places; the columns express the same informa
 
 Surprisal is not a property attached to an isolated token. For a language model, the relevant quantity is conditional on the context:
 
-$
+$$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
-$
+$$
 
 This distinction directly extends [Door 1, on lexical frequencies and Zipf's law](advent-calendar-story-day-01.qmd). There, a form's marginal frequency is aggregated across the contexts in a corpus. Here, we instead consider the conditional probability $p_\theta(y\mid c)$ of a target token after a particular prefix. The empirical marginal frequency $P_{\text{data}}(w)$ and the learned conditional probability $p_\theta(y\mid c)$ are neither the same object nor the same distribution: a global frequency therefore cannot determine local surprisal.
 
@@ -208,11 +208,11 @@ $$
 
 and therefore:
 
-$
+$$
 -\log_2 p_\theta(y_{1:T}\mid c)
 =
 \sum_{t=1}^{T}-\log_2 p_\theta(y_t\mid c,y_{<t}).
-$
+$$
 
 The continuation's total surprisal is thus the sum of its tokens' conditional surprisals. At each position, the conditioning context includes the initial context $c$ and the continuation tokens already observed. Do not replace these conditional probabilities with marginal probabilities: the available prefix changes at every position.
 
