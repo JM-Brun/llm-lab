@@ -11,7 +11,7 @@ toc: true
 LLM-LAB-PAGE-MAP v1
 id: "en/advent-calendar-story-day-01"
 summary: "Builds a rank-frequency distribution, compares published Zipf–Mandelbrot model curves, and distinguishes observation, fitting and validation."
-scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; moves the detailed Zipf–Mandelbrot treatment, Heaps derivations, estimation stability, detailed multilingual data, history and applications to the companion deep dive."
+scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; opens onto separate deep dives on lexical growth (Heaps) and lexical-diversity measurement."
 purpose: "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously."
 domain: "text-tokenization"
 suggested_route:
@@ -216,7 +216,7 @@ In this study, the main estimates use at least **100,000 lexical occurrences**. 
 
 ### Checking estimate stability
 
-The 100,000-occurrence reference does not guarantee reliability by itself. To check whether an exponent is usable, compare nested samples from the same corpus, keeping the units, conventions, method and rank range fixed. Track the estimate of $\alpha$, its uncertainty and the residuals. If added text reveals new rare forms or several regimes, a single straight line may remain inadequate. Heaps’ law describes the growth in the number of types as occurrences accumulate: it answers a different question from Zipf’s law. The assumptions linking their exponents are examined in the [deep dive on sample size and lexical richness](zipf-law-deep-dive.qmd#sample-size-and-language).
+The 100,000-occurrence reference does not guarantee reliability by itself. To check whether an exponent is usable, compare nested samples from the same corpus, keeping the units, conventions, method and rank range fixed. Track the estimate of $\\alpha$, its uncertainty and the residuals. If added text reveals new rare forms or several regimes, a single straight line may remain inadequate. **Two related questions must remain distinct:** Heaps’ law describes how the number of types grows as occurrences accumulate ([explore Heaps’ law](heaps-law-deep-dive.qmd)); lexical richness concerns how to characterize vocabulary diversity ([explore lexical richness](lexical-richness-deep-dive.qmd)).
 
 
 ## 4. Corpus frequency and LLM prediction
