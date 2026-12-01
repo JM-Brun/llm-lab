@@ -1803,9 +1803,9 @@
       "purpose": "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously.",
       "covered_stages": [],
       "section_headings": [
-        "1. A question, a text, a corpus",
+        "1. Building a frequency distribution",
         "Building the corpus: which units should we count?",
-        "Type, lexical occurrence and tokenizer token: three distinct notions",
+        "Four counting units: types and occurrences before and after tokenization",
         "Count and rank",
         "2. Zipf’s law: a rank-frequency approximation",
         "What does the exponent mean?"
@@ -3005,7 +3005,7 @@
       "type": "exercise-collection",
       "topic": "exercise-attention",
       "domain": null,
-      "scope": "Practice on Q/K/V, weighted aggregation, score scaling and variance, causal masking, and multi-head attention.",
+      "scope": "Practice on Q/K/V, weighted aggregation, score scaling and variance, causal masking, multi-head attention, and K/V sharing variants.",
       "summary": "",
       "purpose": "Work through the attention exercise collection independently of the conceptual lesson sequence, using preparation links, worked solutions, and transfer prompts.",
       "covered_stages": [],
@@ -3027,6 +3027,7 @@
       "children": [],
       "related": [
         "en/queries-keys-values",
+        "en/queries-keys-values-advanced",
         "en/scaled-dot-product-attention",
         "en/causal-masking",
         "en/attention-score-scaling",
@@ -3045,7 +3046,7 @@
       "type": "exercise-collection",
       "topic": "exercise-transformer",
       "domain": null,
-      "scope": "Practice on Transformer-block shapes, normalization, parameter counts, and architectural reasoning.",
+      "scope": "Practice on reading the 2017 Transformer diagram, pre-LN block shapes, normalization, parameter counts, and architectural reasoning.",
       "summary": "",
       "purpose": "Work through the transformer exercise collection independently of the conceptual lesson sequence, using preparation links, worked solutions, and transfer prompts.",
       "covered_stages": [],
@@ -3414,7 +3415,8 @@
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
       "section_headings": [
-        "Check your understanding"
+        "Check your understanding",
+        "2. Distinguish masks in self-attention and cross-attention"
       ],
       "route": {
         "previous": null,
@@ -3470,7 +3472,8 @@
       "purpose": "Distinguish local distribution transformations from search methods over multiple sequences.",
       "covered_stages": [],
       "section_headings": [
-        "Check your understanding"
+        "Check your understanding",
+        "3. Calculate a contrastive-search score"
       ],
       "route": {
         "previous": null,
@@ -3942,7 +3945,8 @@
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
       "section_headings": [
-        "Check your understanding"
+        "Check your understanding",
+        "6. Calculate KV-cache memory"
       ],
       "route": {
         "previous": null,
@@ -3997,7 +4001,9 @@
       "summary": "Self-check questions associated with the LLM limitations lesson.",
       "purpose": "Check understanding and distinguish the lesson's central ideas through focused questions.",
       "covered_stages": [],
-      "section_headings": [],
+      "section_headings": [
+        "Check your understanding"
+      ],
       "route": {
         "previous": null,
         "next": null
@@ -4383,7 +4389,8 @@
       "purpose": "Apply the relationships between dimension, frequencies, offsets, positional similarity, and extrapolation.",
       "covered_stages": [],
       "section_headings": [
-        "8. Check your understanding"
+        "8. Check your understanding",
+        "Day 06 — Fourier features and frequency scales"
       ],
       "route": {
         "previous": null,
