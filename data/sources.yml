@@ -2820,6 +2820,7 @@ sources:
       audiences: [beginner, learner, practitioner]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-11-07"
         status: partially-scanned
@@ -3150,6 +3151,7 @@ sources:
       audiences: [beginner, learner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [positional-encoding]
     scan_history:
       - accessed_at: "2026-11-09"
         status: partially-scanned
