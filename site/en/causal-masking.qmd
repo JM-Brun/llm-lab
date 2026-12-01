@@ -176,13 +176,13 @@ A useful consequence of the causal rule is **prefix invariance**: with parameter
 
 
 
-::: {.callout-note collapse="true" title="Code API conventions (advanced)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Code API conventions (advanced)"}
 In code, **boolean-mask polarity is API-specific**. In [PyTorch 2.15 scaled dot-product attention](https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html), `True` in the boolean `attn_mask` means that a query-key pair participates in attention. In [PyTorch 2.15 MultiheadAttention](https://docs.pytorch.org/docs/2.15/generated/torch.nn.modules.activation.MultiheadAttention.html), `True` in `attn_mask` means that the pair is not allowed to attend, while `True` in `key_padding_mask` means that the corresponding key is ignored. Thus the boolean polarity of MultiheadAttention masks is opposite to SDPA's `attn_mask` convention. Do not transfer a boolean mask between these APIs without checking its documented convention. This is separate from the causal rule itself: the allowed query-key pairs must still exclude future keys.
 
 **Version note:** the API conventions above were checked against the PyTorch 2.15 documentation, released on 28 October 2026 ([release announcement](https://pytorch.org/blog/pytorch-2-15-release-blog/)). API details can evolve; check the documentation matching the installed version before transferring masks.
 :::
 
-::: {.callout-note collapse="true" title="Reference code and tests (advanced)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Reference code and tests (advanced)"}
 A tested reference implementation is available in `src/llm_lab/foundations/attention.py` (`causal_mask` and `scaled_dot_product_attention`). The attention function accepts an additive 2D mask of exact shape `(T_q, T_k)`; it does not support boolean masks or batch/head broadcasting. The tests provide two complementary levels of evidence: `tests/unit/test_attention.py` checks the single-head attention primitive, while `tests/unit/test_gpt.py` compares prefix logits with the corresponding logits from an extended input under the same GPT. These are targeted regression checks, not formal proofs for every architecture or input. The full-model test does not add padding-mask support; the reference `GPT.forward` interface has no padding-mask argument.
 
 - [Causal mask implementation](https://github.com/JM-Brun/llm-lab/tree/main/src/llm_lab/foundations/attention.py)
