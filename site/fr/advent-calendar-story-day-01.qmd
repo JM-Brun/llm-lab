@@ -286,11 +286,13 @@ Les calculs, questions de transfert et corrigés sont regroupés dans une page d
 
 ## L'idée à retenir
 
-La loi de Zipf est un modèle descriptif de la relation entre le rang d'une forme et sa fréquence. Son intérêt n'est pas simplement de constater que les fréquences sont inégales : elle propose une forme quantitative pour décrire leur décroissance. Cette description doit toujours être confrontée aux données, aux conventions de comptage et aux limites de l'estimation.
+La loi de Zipf est un modèle descriptif de la relation entre le rang d'une forme et sa fréquence. Son intérêt n'est pas simplement de constater que les fréquences sont inégales : elle propose une forme quantitative pour décrire leur décroissance. Cette description doit toujours être confrontée aux données, aux conventions de comptage et aux limites de l'estimation. Elle ne mesure pas directement la richesse ou la diversité du vocabulaire : elle décrit la répartition des fréquences. La croissance du nombre de types quand le corpus s'allonge relève de la loi de Heaps ; les mesures de diversité lexicale, comme le rapport type-token, posent une autre question.
 
 ## Pour aller plus loin
 
 - [Approfondir la loi de Zipf](zipf-law-deep-dive.qmd) : données multilingues, histoire, applications et variante de Mandelbrot.
+- [La loi de Heaps](heaps-law-deep-dive.qmd) : croissance du nombre de types distincts avec la taille du corpus.
+- [Richesse lexicale](lexical-richness-deep-dive.qmd) : diversité du vocabulaire et interprétation du rapport type-token.
 - La leçon sur les [données textuelles](text-data.qmd) présente les représentations et unités manipulées dans le pipeline du LLM.
 - La leçon sur la [tokenisation](tokenization-strategies.qmd) explique comment une chaîne est découpée en tokens de modèle.
 
@@ -300,10 +302,7 @@ La loi de Zipf est un modèle descriptif de la relation entre le rang d'une form
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — généralisation de la relation rang-fréquence.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — revue critique des régularités et des méthodes d'estimation.
 - Lavi-Rotbain, O. et Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — étude multilingue mobilisée dans la comparaison.
-- Font-Clos, F., Boleda, G. et Corral, Á. (2013), [*A scaling law beyond Zipf’s law and its relation to Heaps’ law*](https://doi.org/10.1088/1367-2630/15/9/093033) — stabilité de la forme des distributions avec la longueur du texte et croissance du vocabulaire.
 - Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparaison de six corpus linguistiques et associations avec la richesse lexicale.
-- Font-Clos, F. et Corral, Á. (2015), [*Log-log Convexity of Type-Token Growth in Zipf's Systems*](https://doi.org/10.1103/PhysRevLett.114.238701) — contre-exemple à une relation Zipf–Heaps universelle sous certaines définitions du système.
-- Tria, F., Loreto, V. et Servedio, V. D. P. (2018), [*Zipf’s, Heaps’ and Taylor’s Laws are Determined by the Expansion into the Adjacent Possible*](https://doi.org/10.3390/e20100752) — dérivation conditionnelle de la relation entre les exposants et limites de l'hypothèse d'échantillonnage.
 
 La bibliographie historique et les études complémentaires sont regroupées dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sources).
 [Retour au calendrier de l’Avent](scientific-calendar.qmd).
