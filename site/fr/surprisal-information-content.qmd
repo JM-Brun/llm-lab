@@ -130,9 +130,9 @@ Les valeurs décimales sont arrondies à trois décimales ; les colonnes exprime
 
 Le surprisal n'est pas une propriété attachée à un token isolé. Pour un modèle de langage, la quantité pertinente est conditionnelle au contexte :
 
-$
+$$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
-$
+$$
 
 Cette distinction prolonge directement la [première porte, consacrée aux fréquences lexicales et à la loi de Zipf](advent-calendar-story-day-01.qmd). Elle y décrit une fréquence marginale : la fréquence d'une forme agrégée sur les contextes d'un corpus. Ici, nous considérons au contraire la probabilité conditionnelle $p_\theta(y\mid c)$ d'un token cible après un préfixe précis. La fréquence marginale empirique $P_{\text{data}}(w)$ et la probabilité conditionnelle apprise $p_\theta(y\mid c)$ ne sont ni le même objet ni la même distribution : une fréquence globale ne permet donc pas de déduire le surprisal local.
 
@@ -210,11 +210,11 @@ $$
 
 et donc :
 
-$
+$$
 -\log_2 p_\theta(y_{1:T}\mid c)
 =
 \sum_{t=1}^{T}-\log_2 p_\theta(y_t\mid c,y_{<t}).
-$
+$$
 
 Le surprisal total de la continuation est ainsi la somme des surprisals conditionnels de ses tokens. À chaque position, le conditionnement comprend le contexte initial $c$ et les tokens de la continuation déjà observés. Il ne faut pas remplacer ces probabilités conditionnelles par des probabilités marginales : le préfixe disponible évolue à chaque position.
 
