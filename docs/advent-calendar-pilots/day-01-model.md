@@ -85,6 +85,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - expliquer la loi de Zipf comme approximation rang–fréquence ;
 - interpréter le rôle de `C` et `α`, et situer le rôle de `β` sans confondre les modèles ;
 - comprendre ce qu’un graphique log–log suggère et ce qu’il ne prouve pas ;
+- distinguer les fréquences observées des courbes de modèle reconstruites à partir de paramètres publiés, et interpréter 100 000 occurrences comme un repère d’étude plutôt qu’un seuil universel ;
 - distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM ;
 - expliquer pourquoi l’exposant de Zipf peut dépendre de l’échantillon et de la méthode sans converger vers une constante universelle ;
 - distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps.
