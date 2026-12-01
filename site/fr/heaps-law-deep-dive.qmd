@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/advent-calendar-story-day-01"]
   children: []
-related: ["fr/lexical-richness-deep-dive", "fr/exercises-zipf-law"]
+related: ["fr/zipf-law-deep-dive", "fr/lexical-richness-deep-dive"]
 tags: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advanced", "language:fr", "status:published"]
 -->
 
@@ -28,7 +28,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advance
 La loi de Zipf décrit la fréquence d'une forme en fonction de son rang. La loi de Heaps décrit un autre phénomène : la croissance du nombre de formes distinctes quand on ajoute des occurrences au corpus. Les deux lois portent sur des quantités différentes ; leur relation éventuelle dépend du modèle de génération et des hypothèses de calcul.
 :::
 
-**Retour à l'article principal :** [Des fréquences lexicales à la loi de Zipf](advent-calendar-story-day-01.qmd).  
+**Retour à l'article principal :** [Des fréquences lexicales à la loi de Zipf](advent-calendar-story-day-01.qmd).  **Approfondissement complémentaire :** [Au-delà de la loi de Zipf](zipf-law-deep-dive.qmd).  
 **Approfondir la mesure de la diversité lexicale :** [Richesse lexicale et rapport type-token](lexical-richness-deep-dive.qmd).
 
 ## La croissance du vocabulaire
