@@ -360,3 +360,15 @@ Do not close #1512, #584, #1739, #1208/#280 or #447 merely because a PR passes C
 - [ ] **Learner validation:** #447 remains gated by #483. Test whether learners can reconstruct generation, observed-target scoring/evaluation and training from the shared conditional distribution, and distinguish context, targets, loss and parameter updates. Do not infer learning efficacy from CI or screenshots.
 
 The route architecture itself is not reopened: the nine-stage pedagogical route, shared conditional-distribution spine and three sibling computational uses remain the accepted model. Further route changes require observed learner confusion or a concrete content/navigation defect.
+
+
+## Route outcome reconciliation — 2026-12-01
+
+The positional-encoding stage outcome in `data/guided-route.yml` was reconciled with the bilingual lesson scope and the accepted decision in [#1499](https://github.com/JM-Brun/llm-lab/issues/1499).
+
+- [x] Replace the underspecified “distinguish token content and position” outcome with a learner action: predict what changes under a permutation, then locate positional information in additive encoding and RoPE.
+- [x] Apply equivalent FR/EN wording without changing stage membership, order, prerequisites, optional pages or the computational graph.
+- [x] Merge the route-only correction in [PR #1897](https://github.com/JM-Brun/llm-lab/pull/1897) (merge commit `029c9a3a81834e80bd705f1e2e0d0448767277da`).
+- [x] Verify final-head CI, Quarto site rendering/browser audit and Secret Scanning: all three workflow runs completed successfully (CI #8894, Quarto #8135, Secret Scanning #3870).
+
+This closes the wording discrepancy only. It does not establish learner comprehension, manual screen-reader/touch accessibility, or full deployed-site verification. Continue those checks under #584/#988 and learner validation under #447 (still gated by #483). Do not reopen the positional-encoding scientific audit absent a regression.
