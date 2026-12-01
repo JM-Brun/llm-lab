@@ -21,9 +21,11 @@ related: ["en/gpt-generation-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-generation-exercises", "level:applied", "language:en", "status:published"]
 -->
 
-[← Back to the guided tour: Génération du GPT](../gpt-generation-walkthrough.qmd)
+[← Back to the guided tour: generation](../gpt-generation-walkthrough.qmd)
 
-## Exercises
+## Check your understanding
+
+Answer before opening the worked solutions; the questions check the generation-loop invariants and the effects of decoding.
 
 1. With a 16-token prompt, `context_length=16` and 4 tokens to generate: how many forward passes run, and with what window lengths?
 2. Why is an untrained model's output incoherent, and why is that an **expected** result rather than a bug?
