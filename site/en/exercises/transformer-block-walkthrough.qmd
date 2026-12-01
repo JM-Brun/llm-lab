@@ -22,7 +22,7 @@ related: ["en/transformer-block-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-transformer-block-exercises", "level:applied", "language:en", "status:published"]
 -->
 
-[← Back to the guided tour: Bloc Transformer](../transformer-block-walkthrough.qmd)
+[← Back to the guided tour: the Transformer block](../transformer-block-walkthrough.qmd)
 
 ## Check your understanding
 

@@ -21,7 +21,7 @@ related: ["fr/gpt-model-walkthrough"]
 tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-model-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
-[← Retour à la visite guidée : gpt-model-walkthrough](../gpt-model-walkthrough.qmd)
+[← Retour à la visite guidée : l'assemblage du GPT](../gpt-model-walkthrough.qmd)
 
 ## Vérifier sa compréhension
 
