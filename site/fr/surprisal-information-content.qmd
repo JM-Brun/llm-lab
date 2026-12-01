@@ -67,10 +67,10 @@ Pour rendre le calcul concret, considérons une distribution jouet sur quatre to
 
 | Token candidat | Probabilité prédite |
 |---|---:|
-| \`Je\` | $0{,}70$ |
-| \`Vous\` | $0{,}10$ |
-| \`C'est\` | $0{,}15$ |
-| \`Non\` | $0{,}05$ |
+| `Je` | $0{,}70$ |
+| `Vous` | $0{,}10$ |
+| `C'est` | $0{,}15$ |
+| `Non` | $0{,}05$ |
 
 ![](../images/advent-surprisal-distribution.svg){#fig-surprisal-distribution fig-alt="Distribution jouet sur les tokens candidats Je, Vous, C'est et Non. Le token observé Vous reçoit une probabilité illustrative de 10 %, soit un surprisal de 3,32 bits ; l'entropie moyenne de la distribution vaut environ 1,32 bit." width=95%}
 
@@ -134,20 +134,20 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Considérons maintenant le token GPT-2 exact \`" situation"\` dans les deux contextes du fil rouge :
+Considérons maintenant le token GPT-2 exact `" situation"` dans les deux contextes du fil rouge :
 
-| Préfixe avant la cible | Emploi dans la phrase | Probabilité fictive du token \`" situation"\` | Surprisal fictif |
+| Préfixe avant la cible | Emploi dans la phrase | Probabilité fictive du token `" situation"` | Surprisal fictif |
 |---|---|---:|---:|
 | « C'est une bonne… » | Un poste ou une profession | $0{,}40$ | $-\log_2(0{,}40)\approx1{,}32$ bit |
 | « …de bonne ou de mauvaise… » | Des circonstances ou des conditions | $0{,}01$ | $-\log_2(0{,}01)\approx6{,}64$ bits |
 
-Le tokenizer GPT-2 étudié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact \`" situation"\` par l'ID \`3074\` dans le préfixe initial. L'ID est propre à ce tokenizer et à ce fragment ; il ne constitue pas une propriété du mot dans tous les modèles. Ici, les probabilités du tableau restent **fictives** : elles servent à isoler l'effet du contexte et ne sont pas des scores mesurés avec GPT-2.
+Le tokenizer GPT-2 étudié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` par l'ID `3074` dans le préfixe initial. L'ID est propre à ce tokenizer et à ce fragment ; il ne constitue pas une propriété du mot dans tous les modèles. Ici, les probabilités du tableau restent **fictives** : elles servent à isoler l'effet du contexte et ne sont pas des scores mesurés avec GPT-2.
 
 Le même token peut donc recevoir des probabilités différentes selon le préfixe. C'est précisément le point important : le surprisal n'est pas attaché au mot visible, mais à une cible évaluée **conditionnellement à son contexte**. La fréquence globale ne suffit pas à prédire ce surprisal local. Pour retrouver les étapes entre texte, token, ID et représentation, voir aussi [Pourquoi représenter le langage numériquement ?](language-representation.qmd).
 
 ## Du surprisal à l'entropie : passer d'une issue à toutes les issues possibles
 
-Jusqu'ici, nous avons calculé le surprisal d'une issue particulière : `Lyon`. Mais avant de savoir quel token sera observé, une autre question se pose : quel est le surprisal moyen auquel on peut s'attendre sous la distribution du modèle ? C'est précisément ce que mesure l'**entropie**.
+Jusqu'ici, nous avons calculé le surprisal d'une issue particulière : le token `Vous`. Mais avant de savoir quel token sera observé, une autre question se pose : quel est le surprisal moyen auquel on peut s'attendre sous la distribution du modèle ? C'est précisément ce que mesure l'**entropie**.
 
 Pour une distribution conditionnelle $p_\theta(\cdot\mid c)$ sur le vocabulaire $\mathcal V$ :
 
