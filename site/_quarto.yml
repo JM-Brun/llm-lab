@@ -60,6 +60,8 @@ project:
     - images/entropy-distributions-en-mobile.svg
     - images/entropy-distributions-fr-mobile.svg
     - images/advent-zipf-rank-frequency.svg
+    - images/advent-zipf-multilingual-models-fr.svg
+    - images/advent-zipf-multilingual-models-en.svg
     - images/likelihood-fr-mobile.svg
     - images/likelihood-en-mobile.svg
     - images/loss-fr-mobile.svg
