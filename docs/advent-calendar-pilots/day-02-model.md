@@ -30,7 +30,7 @@ Faire calculer le surprisal à partir d’une distribution prédictive explicite
 | 5. Conditionnement et fréquence marginale | Préfixe c, pθ(y given c), fréquence empirique marginale P_data(w) | Pourquoi une fréquence globale ne détermine-t-elle pas le surprisal local ? | Distinguer agrégation sur un corpus et prédiction après un préfixe précis |
 | 6. Incertitude | Entropie comme espérance du surprisal | Quelle est l’incertitude avant observation ? | Distinguer une valeur observée de sa moyenne prédictive |
 | 7. Dépendance | Probabilité conditionnelle, règle de chaîne | Comment traiter des événements dépendants ? | Décomposer une continuation en conservant son contexte initial |
-| 8. Scoring d’une séquence | Teacher forcing en évaluation, somme des log-probabilités conditionnelles, log-vraisemblance, NLL | Comment évaluer une continuation observée après un contexte ? | Relier la règle de chaîne au score conditionnel d’une séquence sans mettre à jour les paramètres |
+| 8. Scoring d’une séquence | Teacher forcing en évaluation, entrées/cibles décalées, masque causal, somme des log-probabilités conditionnelles, log-vraisemblance, NLL | Comment évaluer une continuation observée après un contexte ? | Relier le scoring conditionnel à une passe avant causale, sans mise à jour des paramètres |
 | 9. Limites | Dépendance au modèle, zéro-probabilité, interprétation sémantique | Que ne mesure pas le surprisal ? | Ne pas le confondre avec émotion, vérité ou importance |
 
 ### 1.4 Noyau conceptuel et relations
@@ -53,6 +53,7 @@ Ces notions ne sont pas synonymes. La page doit maintenir la séparation entre s
 - la règle de chaîne décompose la probabilité d’une séquence en probabilités conditionnelles ;
 - la somme des surprisals conditionnels donne l’information propre de la séquence.
 - à l’échelle d’un corpus, chaque cible évaluée est associée à son propre contexte $c_i$ ; les frontières entre exemples indépendants doivent être respectées, et non effacées par une concaténation implicite.
+- le scoring teacher-forced peut traiter les positions en parallèle dans une seule passe avant causale : les entrées sont décalées par rapport aux cibles et le masque causal empêche toute fuite d'information depuis les tokens futurs.
 
 ### 1.5 Résultat attendu pour le lecteur
 
@@ -102,6 +103,7 @@ model:
     - sequence-likelihood
     - log-likelihood
     - negative-log-likelihood
+    - teacher-forcing
   related_models:
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md
   tags:
