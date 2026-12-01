@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["en/advent-calendar-story-day-01"]
   children: []
-related: ["en/heaps-law-deep-dive", "en/exercises-zipf-law"]
+related: ["en/zipf-law-deep-dive", "en/heaps-law-deep-dive"]
 tags: ["type:deep-dive", "destination:deepen", "topic:lexical-richness", "level:advanced", "language:en", "status:published"]
 -->
 
@@ -63,7 +63,7 @@ This page retains the measures and associations explicitly documented in the Zip
 
 - [Zipf’s law](zipf-law-deep-dive.qmd) describes a form’s frequency as a function of its rank.
 - [Heaps’ law](heaps-law-deep-dive.qmd) describes the growth in the number of distinct types as occurrences accumulate.
-- [Zipf exercises](exercises-zipf-law.qmd) provide practice in constructing and examining a rank-frequency distribution.
+- The [Zipf deep dive](zipf-law-deep-dive.qmd) examines model variants, corpus comparisons and empirical limits.
 
 ## Sources
 
