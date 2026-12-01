@@ -36,7 +36,8 @@ Le bloc de référence suit un ordre pré-LN : normaliser, calculer l'auto-atten
 À l'issue de cette visite, vous pourrez :
 - tracer une forme `(B, T, d)` à travers le bloc, de l'entrée à la sortie ;
 - expliquer pourquoi la normalisation est dans la branche et non sur le tronc résiduel ;
-- décrire le rôle de chaque projection Q, K, V et O, et pourquoi les têtes restent isolées jusqu'à `w_o`.
+- décrire le rôle de chaque projection Q, K, V et O, et pourquoi les têtes restent isolées jusqu'à `w_o` ;
+- distinguer MHA, MQA, GQA, MLA et l'attention locale/sparse selon le facteur qu'ils modifient.
 :::
 
 ## La recette du bloc : pré-LN avec résidus {#block-recipe}
