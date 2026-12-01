@@ -1,6 +1,6 @@
 ---
-title: "Combien de bits contient la surprise d’un événement ?"
-subtitle: "Du prochain token au surprisal : lire la branche scoring d’un LLM"
+title: "Mesurer l'inattendu : du prochain token au surprisal"
+subtitle: "De la probabilité d'une cible observée au score d'une séquence"
 description-meta: "Comprendre comment une distribution prédictive permet de mesurer l'information d'un token observé, de sommer les surprisals d'une séquence et de distinguer surprisal, entropie et loss."
 keywords: ["type:deep-dive", "destination:deepen", "topic:surprisal-information-content", "level:overview", "language:fr", "status:published"]
 lang: fr
@@ -134,16 +134,16 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
 $$
 
-Considérons maintenant le token GPT-2 exact `" situation"` dans les deux contextes du fil rouge :
+Considérons maintenant la forme visible `situation` dans les deux contextes du fil rouge. Dans le préfixe initial, le tokenizer GPT-2 vérifié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` (espace initial compris) par l'ID `3074` :
 
 | Préfixe avant la cible | Emploi dans la phrase | Probabilité fictive du token `" situation"` | Surprisal fictif |
 |---|---|---:|---:|
 | « C'est une bonne… » | Un poste ou une profession | $0{,}40$ | $-\log_2(0{,}40)\approx1{,}32$ bit |
 | « …de bonne ou de mauvaise… » | Des circonstances ou des conditions | $0{,}01$ | $-\log_2(0{,}01)\approx6{,}64$ bits |
 
-Le tokenizer GPT-2 étudié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` par l'ID `3074` dans le préfixe initial. L'ID est propre à ce tokenizer et à ce fragment ; il ne constitue pas une propriété du mot dans tous les modèles. Ici, les probabilités du tableau restent **fictives** : elles servent à isoler l'effet du contexte et ne sont pas des scores mesurés avec GPT-2.
+Cet ID est propre à GPT-2 et à ce fragment exact ; il ne constitue pas une propriété du mot dans tous les modèles. Pour comparer rigoureusement les deux occurrences, il faut vérifier le découpage de la continuation complète : si elles produisent le même ID, on compare le même token sous deux préfixes différents ; si le tokenizer les segmente différemment, il faut comparer la probabilité de la séquence de tokens correspondante. Les probabilités du tableau restent **fictives** : elles isolent l'effet du contexte et ne sont pas des scores mesurés avec GPT-2.
 
-Le même token peut donc recevoir des probabilités différentes selon le préfixe. C'est précisément le point important : le surprisal n'est pas attaché au mot visible, mais à une cible évaluée **conditionnellement à son contexte**. La fréquence globale ne suffit pas à prédire ce surprisal local. Pour retrouver les étapes entre texte, token, ID et représentation, voir aussi [Pourquoi représenter le langage numériquement ?](language-representation.qmd).
+Lorsque la segmentation est identique, le même token peut recevoir des probabilités différentes selon le préfixe. C'est précisément le point important : le surprisal n'est pas attaché au mot visible, mais à une cible évaluée **conditionnellement à son contexte**. La fréquence globale ne suffit pas à prédire ce surprisal local. Pour retrouver les étapes entre texte, token, ID et représentation, voir aussi [Pourquoi représenter le langage numériquement ?](language-representation.qmd).
 
 ## Du surprisal à l'entropie : passer d'une issue à toutes les issues possibles
 
