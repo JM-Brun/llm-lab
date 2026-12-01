@@ -200,11 +200,11 @@ where $I(y\mid x)=-\log_2 p(y\mid x)$ is the information contributed by $y$ once
 
 For a continuation of $T$ tokens $y_{1:T}$ evaluated after an initial context $c$, the chain rule gives:
 
-$
+$$
 p_\theta(y_{1:T}\mid c)
 =
 \prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t}),
-$
+$$
 
 and therefore:
 
@@ -228,7 +228,7 @@ Suppose a model assigns the following conditional probabilities to the tokens th
 
 After an initial context $c$, the conditional probability of this continuation is:
 
-$
+$$
 p_\theta(x_1,x_2,x_3\mid c)
 =
 p_\theta(x_1\mid c)
@@ -238,7 +238,7 @@ p_\theta(x_1\mid c)
 \frac12\times\frac14\times\frac18
 =
 \frac1{64}.
-$
+$$
 
 Its total surprisal is therefore:
 
