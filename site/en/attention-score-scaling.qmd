@@ -8,7 +8,7 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/attention-score-scaling"
-scope: "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under component-independence assumptions, a Gaussian simulation, the effect of score spread on softmax concentration and its gradients, a numerical simulation, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture."
+scope: "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under component-independence assumptions, a reproducible Gaussian simulation, the effect of score spread on softmax concentration and its gradients, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture."
 purpose: "Readers should be able to derive the order of magnitude sqrt(d_k) for the standard deviation of raw scores, explain why dividing by sqrt(d_k) brings variance close to one in the simplified model, and state what this argument does not guarantee for learned projections."
 domain: "architectures-mechanisms"
 suggested_route:
