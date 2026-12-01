@@ -64,6 +64,7 @@ Ne pas créer une carte pour chaque paramètre, symbole ou terme si une définit
 **Relations conceptuelles établies dans le registre :**
 - `zipf-law — approximates → word-frequency-distribution` ;
 - `conditional-distribution — contrasts-with → word-frequency-distribution`.
+- `zipf-law — contrasts-with → heaps-law`.
 
 Ces relations décrivent une approximation statistique et une distinction entre objets probabilistes. Elles ne définissent pas un ordre de prérequis.
 
