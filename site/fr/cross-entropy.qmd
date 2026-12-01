@@ -268,7 +268,7 @@ assert torch.isinf(naive_loss)
 
 Le résultat infini est un échec du calcul naïf en virgule flottante, pas une perte mathématique infinie : pour ces logits, la perte exacte vaut 2000 nats. En pratique, passer directement les logits à `CrossEntropyLoss` ou utiliser `log_softmax` suivi de l'extraction de la cible ; ne pas calculer soi-même `log(softmax(logits))`.
 
-::: {.callout-note collapse="true" title="Détail d'API (approfondissement)"}
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Détail d'API (approfondissement)"}
 - **« PyTorch CrossEntropyLoss attend des probabilités. »** Pour la classification catégorielle usuelle, l'API attend des logits non normalisés et combine une opération de type log-softmax avec la NLL. Vérifier les formes, ignore_index, les cibles et la réduction.
 :::
 
