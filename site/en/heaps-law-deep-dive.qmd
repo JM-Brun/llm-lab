@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: ["en/advent-calendar-story-day-01"]
   children: []
-related: ["en/lexical-richness-deep-dive", "en/exercises-zipf-law"]
+related: ["en/zipf-law-deep-dive", "en/lexical-richness-deep-dive"]
 tags: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advanced", "language:en", "status:published"]
 -->
 
@@ -28,7 +28,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:heaps-law", "level:advance
 Zipf’s law describes the frequency of a form as a function of its rank. Heaps’ law describes a different phenomenon: how the number of distinct forms grows as occurrences are added to a corpus. The two laws concern different quantities; any relationship between them depends on the generative model and its assumptions.
 :::
 
-**Back to the main story:** [From lexical frequencies to Zipf’s law](advent-calendar-story-day-01.qmd).  
+**Back to the main story:** [From lexical frequencies to Zipf’s law](advent-calendar-story-day-01.qmd).  **Related deep dive:** [Beyond Zipf’s law](zipf-law-deep-dive.qmd).  
 **Explore lexical diversity:** [Lexical richness and the type-token ratio](lexical-richness-deep-dive.qmd).
 
 ## Vocabulary growth
