@@ -61,6 +61,52 @@ Le template sérialise les messages et leurs frontières en tokens et marqueurs 
 
 </details>
 
+### 5. Diagnostiquer le masque de loss après collation
+
+Un exemple de SFT contient deux tokens de prompt et deux tokens de réponse. On souhaite que seuls les tokens de réponse contribuent à la loss :
+
+```python
+input_ids = [10, 11, 20, 21, 2]  # IDs fictifs ; 2 représente EOS
+labels    = [-100, -100, 20, 21, -100]
+example   = {"input_ids": input_ids, "labels": labels}
+```
+
+Le pipeline transmet cet exemple à un collateur causal de langage configuré avec `mlm=False` :
+
+```python
+collator = DataCollatorForLanguageModeling(
+    tokenizer=tokenizer,
+    mlm=False,
+)
+batch = collator([example])
+```
+
+La [documentation Transformers](https://huggingface.co/docs/transformers/en/main_classes/data_collator) indique qu'avec `mlm=False`, les labels sont les mêmes que les entrées, à l'exception des positions de padding ignorées.
+
+1. Quels labels le collateur produit-il ici, en l'absence de padding ?
+2. La loss est-elle encore limitée aux tokens de réponse ? Pourquoi le masque d'attention ne corrige-t-il pas ce problème ?
+3. Quelle propriété le collateur choisi doit-il garantir pour préserver l'objectif SFT ?
+4. Si le modèle doit apprendre à terminer son tour, quelle décision faut-il prendre pour le label `eos` ?
+
+<details>
+<summary>Indice</summary>
+
+Ne confondez pas les labels construits par le formateur et les labels réellement transmis au modèle après la collation. Examinez `batch["labels"]`, pas seulement le dictionnaire initial.
+
+</details>
+
+<details>
+<summary>Afficher la réponse raisonnée</summary>
+
+1. Sans padding, le collateur produit `[u1, u2, a1, a2, eos]` : avec `mlm=False`, il reconstruit les labels à partir des `input_ids`. Le masque `[-100, -100, a1, a2, -100]` fourni en entrée n'est donc pas conservé.
+2. Non. Les tokens du prompt contribuent désormais eux aussi à la loss. Le masque d'attention règle les positions visibles pendant le calcul des représentations ; il ne sélectionne pas les cibles comptabilisées dans la loss.
+3. Le collateur doit préserver les labels déjà construits et, s'il ajoute du padding, placer `-100` aux positions de padding. Il faut vérifier cette propriété sur un batch réel ou synthétique juste avant l'appel au modèle.
+4. Le formateur doit décider explicitement si le marqueur de fin de tour fait partie de la cible. Si le modèle doit apprendre à l'émettre, le label `eos` doit être conservé ; l'exclure signifie qu'aucune loss directe n'est calculée sur ce marqueur.
+
+Pour un modèle causal de type GPT, vérifiez également la convention du modèle : le décalage entre logits et labels est généralement effectué dans le `forward`. Ne décalez pas les labels une seconde fois sans avoir vérifié cette implémentation.
+
+</details>
+
 ## Choisir l'intervention
 
 Une équipe rencontre deux problèmes :
