@@ -2502,7 +2502,8 @@
         "fr/vraisemblance",
         "fr/cross-entropy",
         "fr/language-modeling-math",
-        "fr/experience-information-theory"
+        "fr/experience-information-theory",
+        "fr/logits"
       ],
       "rank": 149
     },
