@@ -54,7 +54,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 - fréquence, rang, ex æquo, hapax et longue traîne ;
 - paramètres `C`, `α`, `β`, axes logarithmiques, pente et résidus ;
 - fréquence marginale d’une forme, moyenne des probabilités conditionnelles sur les contextes, et distribution conditionnelle du prochain token ;
-- loi de Heaps comme description de la croissance du nombre de types avec la longueur du corpus, distincte de la loi de Zipf ;
+- loi de Heaps comme description de la croissance du nombre de types avec la longueur du corpus, distincte de la loi de Zipf ; sa distinction est rappelée dans l’histoire, tandis que la dérivation et les liens entre exposants sont développés dans le deep dive ;
 - relation théorique possible entre les exposants Zipf et Heaps sous échantillonnage aléatoire idéal, et contre-exemples montrant que cette relation n'est pas universelle ;
 - rapport type-token (TTR), où *token* désigne une occurrence lexicale en linguistique de corpus et non un token de tokenizer, avec sa dépendance à la taille de l'échantillon.
 
@@ -94,7 +94,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 | Destination | Contenu |
 |---|---|
 | Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, courbes reconstruites à partir de paramètres publiés, repère de taille d’échantillon, lecture log–log, fréquence marginale et prédiction conditionnelle |
-| Deepen complémentaire | Zipf–Mandelbrot détaillée, études multilingues, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
+| Deepen complémentaire | Zipf–Mandelbrot détaillée, données multilingues, effets de taille, stabilité des estimations, dérivation de Heaps et relation entre exposants, histoire, applications et débats explicatifs : `zipf-law-deep-dive` |
 | Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
 | Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
 
@@ -103,6 +103,7 @@ L’exemple travaillé de l’histoire sert à enseigner une opération. Les que
 ### 1.7 Sources et traçabilité
 
 - Le dossier source détaillé est [day-01-source-dossier.md](day-01-source-dossier.md).
+- La figure multilingue de l’histoire reconstruit les courbes de Zipf–Mandelbrot à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023) ; elle ne représente pas les fréquences brutes. Les observations et ajustements de Koplenig (2018) restent référencés séparément.
 - Les reconstructions des ressources ingérées et la comparaison de leurs apports sont conservées dans [le dossier historique des modèles des portes 01–03](first-three-days-pedagogical-models.md), sous la section des ressources de la porte 01.
 - Les extractions canoniques restent dans `data/extractions/<source-id>.yml`. Cette page ne les remplace pas et ne prétend pas reproduire le modèle des auteurs.
 - La relecture novice est définie dans [day-01-novice-review.md](day-01-novice-review.md). Son protocole n’est pas une preuve de réussite tant qu’il n’a pas été exécuté et documenté.
