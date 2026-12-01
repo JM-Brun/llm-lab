@@ -1805,9 +1805,9 @@
       "purpose": "Comprendre la forme quantitative de la décroissance rang-fréquence, savoir pourquoi un corpus miniature ne permet pas d'estimer l'exposant et interpréter prudemment les comparaisons empiriques.",
       "covered_stages": [],
       "section_headings": [
-        "1. Une question, un texte, un corpus",
+        "1. Construire une distribution de fréquences",
         "Construire le corpus : quelles unités compter ?",
-        "Type, occurrence lexicale et token de tokenizer : trois notions à distinguer",
+        "Quatre unités de comptage : types et occurrences avant et après tokenisation",
         "Le comptage et le classement",
         "2. La loi de Zipf : une approximation rang-fréquence",
         "Que signifie l'exposant ?"
@@ -3007,7 +3007,7 @@
       "type": "exercise-collection",
       "topic": "exercise-attention",
       "domain": null,
-      "scope": "Exercices sur Q/K/V, l'agrégation pondérée, la mise à l'échelle et la variance des scores, le masque causal et l'attention multi-têtes.",
+      "scope": "Exercices sur Q/K/V, l'agrégation pondérée, la mise à l'échelle et la variance des scores, le masque causal, l'attention multi-têtes et les variantes de partage K/V.",
       "summary": "",
       "purpose": "Travailler la collection d'exercices attention indépendamment du parcours conceptuel, avec des prérequis, des corrigés détaillés et des questions de transfert.",
       "covered_stages": [],
@@ -3029,6 +3029,7 @@
       "children": [],
       "related": [
         "fr/queries-keys-values",
+        "fr/queries-keys-values-advanced",
         "fr/scaled-dot-product-attention",
         "fr/causal-masking",
         "fr/attention-score-scaling",
@@ -3047,7 +3048,7 @@
       "type": "exercise-collection",
       "topic": "exercise-transformer",
       "domain": null,
-      "scope": "Exercices sur les formes d'un bloc Transformer, la normalisation, le comptage des paramètres et le raisonnement architectural.",
+      "scope": "Exercices sur la lecture du schéma Transformer de 2017, les formes d'un bloc pré-LN, la normalisation, le comptage des paramètres et le raisonnement architectural.",
       "summary": "",
       "purpose": "Travailler la collection d'exercices transformer indépendamment du parcours conceptuel, avec des prérequis, des corrigés détaillés et des questions de transfert.",
       "covered_stages": [],
@@ -3374,7 +3375,8 @@
       "purpose": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier sa compréhension"
+        "Vérifier sa compréhension",
+        "2. Distinguer les masques en auto-attention et en attention croisée"
       ],
       "route": {
         "previous": null,
@@ -3430,7 +3432,8 @@
       "purpose": "Distinguer les transformations locales de la distribution des méthodes de recherche sur plusieurs séquences.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier sa compréhension"
+        "Vérifier sa compréhension",
+        "3. Calculer un score de contrastive search"
       ],
       "route": {
         "previous": null,
@@ -3871,7 +3874,8 @@
       "purpose": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier sa compréhension"
+        "Vérifier sa compréhension",
+        "6. Calculer une mémoire de cache KV"
       ],
       "route": {
         "previous": null,
@@ -3926,7 +3930,9 @@
       "summary": "Questions de vérification associées à la leçon Limites des LLM.",
       "purpose": "Vérifier la compréhension et distinguer les idées centrales de la leçon par des questions ciblées.",
       "covered_stages": [],
-      "section_headings": [],
+      "section_headings": [
+        "Vérifier sa compréhension"
+      ],
       "route": {
         "previous": null,
         "next": null
@@ -4312,7 +4318,8 @@
       "purpose": "Appliquer les relations entre dimension, fréquences, décalages, similarité positionnelle et extrapolation.",
       "covered_stages": [],
       "section_headings": [
-        "8. Vérifier sa compréhension"
+        "8. Vérifier sa compréhension",
+        "Porte 06 — Caractéristiques de Fourier et échelles fréquentielles"
       ],
       "route": {
         "previous": null,
