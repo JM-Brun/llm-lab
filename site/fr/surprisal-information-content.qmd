@@ -202,11 +202,11 @@ où $I(y\mid x)=-\log_2 p(y\mid x)$ est l'information apportée par $y$ une fois
 
 Pour une continuation de $T$ tokens $y_{1:T}$ évaluée après un contexte initial $c$, la règle de chaîne donne :
 
-$
+$$
 p_\theta(y_{1:T}\mid c)
 =
 \prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t}),
-$
+$$
 
 et donc :
 
@@ -230,7 +230,7 @@ Supposons qu'un modèle attribue successivement les probabilités conditionnelle
 
 Après un contexte initial $c$, la probabilité conditionnelle de cette continuation est :
 
-$
+$$
 p_\theta(x_1,x_2,x_3\mid c)
 =
 p_\theta(x_1\mid c)
@@ -240,7 +240,7 @@ p_\theta(x_1\mid c)
 \frac12\times\frac14\times\frac18
 =
 \frac1{64}.
-$
+$$
 
 Son surprisal total vaut donc :
 
