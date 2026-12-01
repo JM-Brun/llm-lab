@@ -274,12 +274,12 @@ NLL is therefore the total surprisal expressed in nats when the natural logarith
 
 For a corpus containing $N$ evaluated positions, the mean local NLL gives the empirical per-token cross-entropy:
 
-$
+$$
 \widehat H(p_{\text{data}},p_\theta)
 =
 -\frac{1}{N}\sum_{i=1}^{N}
 \ln p_\theta(x_i\mid x_{<i}).
-$
+$$
 
 This average evaluates the model's probabilities on observations drawn from the data. It must not be confused with the model's own entropy $H(p_\theta)$, which is the expected surprisal when tokens are themselves drawn from the model's predictive distribution.
 
