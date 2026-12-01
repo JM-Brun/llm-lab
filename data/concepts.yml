@@ -1051,6 +1051,14 @@ concepts:
       en: "Approximate empirical regularity in which, for lexical frequencies ordered from highest to lowest, the frequency f(r) at rank r often follows a power relation f(r) ∝ r^{-α}, with α near 1 in some corpora. The exponent and fit depend on corpus, unit, and estimation method; the relation is not itself a causal explanation."
     domains: [probabilistic-foundations-training, text-tokenization]
     resources: [fr/advent-calendar-story-day-01, en/advent-calendar-story-day-01, fr/zipf-law-deep-dive, en/zipf-law-deep-dive, fr/exercises-zipf-law, en/exercises-zipf-law]
+  - id: heaps-law
+    importance: supporting
+    labels: {fr: "Loi de Heaps", en: "Heaps' law"}
+    definitions:
+      fr: "Régularité empirique décrivant la croissance du nombre de types lexicaux distincts V(N) en fonction du nombre d'occurrences lexicales N, souvent approchée sur une plage donnée par V(N) ≈ K N^{β_H}. L'exposant dépend du corpus, des unités et du régime observé ; la loi décrit la croissance du vocabulaire et non la fréquence d'un type en fonction de son rang."
+      en: "Empirical regularity describing the growth in the number of distinct lexical types V(N) as a function of lexical occurrences N, often approximated over a given range by V(N) ≈ K N^{β_H}. The exponent depends on the corpus, counted units and observed regime; the law describes vocabulary growth, not a type's frequency as a function of rank."
+    domains: [probabilistic-foundations-training, text-tokenization]
+    resources: [fr/advent-calendar-story-day-01, en/advent-calendar-story-day-01, fr/zipf-law-deep-dive, en/zipf-law-deep-dive]
 
 relation_types:
   represented-by:
@@ -1431,3 +1439,9 @@ relations:
     rationale:
       fr: "La distribution conditionnelle représente les probabilités du prochain token conditionnées par un contexte ; la distribution lexicale décrit les fréquences marginales observées dans un corpus."
       en: "The conditional distribution represents next-token probabilities given a context; the lexical distribution describes marginal frequencies observed in a corpus."
+  - from: zipf-law
+    type: contrasts-with
+    to: heaps-law
+    rationale:
+      fr: "Zipf décrit la fréquence d'un type en fonction de son rang ; Heaps décrit la croissance du nombre de types en fonction du nombre d'occurrences. Les deux régularités portent sur des quantités différentes et ne sont reliées que sous des hypothèses particulières."
+      en: "Zipf describes a type's frequency as a function of rank; Heaps describes the growth in the number of types as a function of occurrence count. The two regularities concern different quantities and are linked only under specific assumptions."
