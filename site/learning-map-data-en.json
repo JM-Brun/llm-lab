@@ -1601,7 +1601,8 @@
         "en/cross-attention",
         "en/transformer-block-walkthrough",
         "en/tensors",
-        "en/gradients"
+        "en/gradients",
+        "en/exercises-attention"
       ],
       "rank": 37
     },
