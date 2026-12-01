@@ -38,7 +38,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 An autoregressive language model does not directly produce “the next word.” Given a tokenized context, it computes a probability distribution over the tokens that could continue it. LLM Lab's shared predictive core can be summarized as:
 
 $$
-p_\theta(x_t\mid x_{<t})
+p_\theta(\cdot\mid x_{<t})
 =
 \operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
 $$
