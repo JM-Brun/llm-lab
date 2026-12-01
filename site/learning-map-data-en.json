@@ -2500,7 +2500,8 @@
         "en/likelihood",
         "en/cross-entropy",
         "en/language-modeling-math",
-        "en/experience-information-theory"
+        "en/experience-information-theory",
+        "en/logits"
       ],
       "rank": 150
     },
