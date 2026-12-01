@@ -38,7 +38,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir d'un contexte tokenisé, il calcule une distribution de probabilité sur les tokens qui pourraient le continuer. On peut résumer le noyau prédictif partagé du fil rouge computationnel de LLM Lab par :
 
 $$
-p_\theta(x_t\mid x_{<t})
+p_\theta(\cdot\mid x_{<t})
 =
 \operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
 $$
