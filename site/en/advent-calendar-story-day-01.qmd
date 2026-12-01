@@ -11,7 +11,7 @@ toc: true
 LLM-LAB-PAGE-MAP v1
 id: "en/advent-calendar-story-day-01"
 summary: "Builds a rank-frequency distribution, compares published Zipf–Mandelbrot model curves, and distinguishes observation, fitting and validation."
-scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; moves Heaps derivations, estimation stability, detailed multilingual data, history and applications to the companion deep dive."
+scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; moves the detailed Zipf–Mandelbrot treatment, Heaps derivations, estimation stability, detailed multilingual data, history and applications to the companion deep dive."
 purpose: "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously."
 domain: "text-tokenization"
 suggested_route:
