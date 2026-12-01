@@ -393,6 +393,10 @@ project:
 
     - fr/zipf-law-deep-dive.qmd
     - en/zipf-law-deep-dive.qmd
+    - fr/heaps-law-deep-dive.qmd
+    - en/heaps-law-deep-dive.qmd
+    - fr/lexical-richness-deep-dive.qmd
+    - en/lexical-richness-deep-dive.qmd
     - fr/tokenizer-multilingual-evaluation.qmd
     - en/tokenizer-multilingual-evaluation.qmd
 website:
