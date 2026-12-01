@@ -156,17 +156,9 @@ Comparing these objects prepares you to read the Transformer. In the computation
 :::
 ::::
 
-::: {.callout-note title="Another pedagogical perspective"}
-For a complementary overview of the path from tokens to context, see [Rushang Chauhan's article, *Embeddings: The Bridge Between Tokens and Context*](https://www.linkedin.com/pulse/embeddings-bridge-between-tokens-context-rushang-chauhan-oqpzf/).
-:::
+The [embedding-space lookup](embedding-space.qmd) maps IDs to initial vectors. To see how the network then transforms these vectors into contextualized states, continue with [The Transformer in a GPT](transformer.qmd): that page locates the stack of blocks and distinguishes attention from the MLP. **Q, K, and V are not a stage after contextualized representations: they are projections computed inside the self-attention sublayer of each Transformer block.** The [Q/K/V](queries-keys-values.qmd) and [scaled dot-product attention](scaled-dot-product-attention.qmd) pages then unpack the attention mechanism.
 
-::: {.callout-note title="Where do Q/K/V fit?"}
-Q, K, and V are not a stage that comes after contextualized representations. They are projections computed **inside the self-attention sublayer** of each Transformer block; the repeated blocks progressively build contextualized states. See the dedicated [Q/K/V page](queries-keys-values.qmd).
-:::
-
-The [embedding-space lookup](embedding-space.qmd) maps IDs to initial vectors. To see how the network then transforms these vectors into contextualized states, continue with [The Transformer in a GPT](transformer.qmd): that page locates the stack of blocks and distinguishes attention from the MLP. The [Q/K/V](queries-keys-values.qmd) and [scaled dot-product attention](scaled-dot-product-attention.qmd) pages then unpack the attention mechanism.
-
-For the dependencies between positions, causal masks, and the distinct roles of self-attention and the MLP, see the [deep dive on contextualized representations](contextualized-representations-advanced.qmd). The detailed formalization is deliberately separated from this first explanation.
+For the dependencies between positions, causal masks, and the distinct roles of self-attention and the MLP, see the [deep dive on contextualized representations](contextualized-representations-advanced.qmd). The detailed formalization is deliberately separated from this first explanation. For another pedagogical overview of the path from tokens to context, see [Rushang Chauhan's article, *Embeddings: The Bridge Between Tokens and Context*](https://www.linkedin.com/pulse/embeddings-bridge-between-tokens-context-rushang-chauhan-oqpzf/).
 
 
 {{< include ../includes/generated-suggested-route-en-contextualized-representations.qmd >}}
