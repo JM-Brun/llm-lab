@@ -661,7 +661,9 @@ website:
                     - section: "Statistiques du langage"
                       contents:
                         - fr/advent-calendar-story-day-01.qmd
-                        - fr/zipf-law-deep-dive.qmd\n                        - fr/heaps-law-deep-dive.qmd\n                        - fr/lexical-richness-deep-dive.qmd
+                        - fr/zipf-law-deep-dive.qmd
+                        - fr/heaps-law-deep-dive.qmd
+                        - fr/lexical-richness-deep-dive.qmd
                 - section: "Formalisation probabiliste et chaîne de l’entraînement"
                   contents:
                     - fr/surprisal-information-content.qmd
@@ -937,7 +939,9 @@ website:
                     - section: "Language statistics"
                       contents:
                         - en/advent-calendar-story-day-01.qmd
-                        - en/zipf-law-deep-dive.qmd\n                        - en/heaps-law-deep-dive.qmd\n                        - en/lexical-richness-deep-dive.qmd
+                        - en/zipf-law-deep-dive.qmd
+                        - en/heaps-law-deep-dive.qmd
+                        - en/lexical-richness-deep-dive.qmd
                 - section: "Probabilistic formalization and the training chain"
                   contents:
                     - en/surprisal-information-content.qmd
