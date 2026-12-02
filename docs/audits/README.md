@@ -1,0 +1,25 @@
+# Audits et preuves datées
+
+Ce répertoire conserve les rapports d'audit, les constats vérifiables et les mesures ponctuelles qui éclairent les décisions du projet. Il ne constitue ni un backlog ni une source de statut courant.
+
+## Classement
+
+- **Parcours, pages et expérience lecteur** : audits de cohérence des routes, transitions, destinations, contenus et navigation rendue.
+- **Architecture et outillage** : revues de contrats, registres, validateurs, générateurs, intégrité et capacité technique.
+- **Couverture pédagogique et validation** : audits de contenu, exercices, preuves d'accessibilité et retours apprenants, avec leurs limites explicites.
+- **Benchmarks et mesures** : résultats reproductibles associés à un commit, une machine ou un runner, une configuration et un jeu de données précis.
+
+Le classement décrit la nature de la preuve, pas son degré d'actualité. Un audit daté peut rester utile comme référence historique sans justifier de nouvelles actions.
+
+## Cycle de vie documentaire
+
+1. Garder à la racine de `docs/` les contrats, méthodes, architectures et documents de référence encore actifs.
+2. Classer dans `audits/` les rapports datés dont les observations, mesures ou limites restent utiles pour comprendre une décision ou vérifier une évolution.
+3. Déplacer dans `archive/` les propositions remplacées, les handoffs consommés et les snapshots dont le rôle est principalement historique.
+4. Ne jamais déduire qu'un défaut est encore présent à partir d'un ancien audit. Revalider sur `main` avant toute correction.
+5. Ne pas conserver les checklists et statuts comme suivi actif : GitHub Issues/PRs sont l'unique backlog. Les références dans les rapports sont des pointeurs, pas une copie de leur état.
+6. Préserver la provenance, les limites de preuve, les résultats bruts utiles et les liens vers les décisions ou PRs. Archiver ne signifie pas supprimer les preuves.
+
+## Règle de maintenance
+
+Ne pas créer un rapport pour chaque page ou chaque issue. Regrouper les observations cohérentes, réutiliser les audits existants et ne mettre à jour un rapport que si sa méthode, son périmètre ou une conclusion durable change. Les nouvelles observations de statut appartiennent à l'issue propriétaire.
