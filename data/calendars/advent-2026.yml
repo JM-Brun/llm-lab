@@ -15,7 +15,8 @@ calendar:
     fr: "24 portes indépendantes. Chaque porte met en scène une leçon permanente de Deepen."
     en: "24 independent doors. Each door presents a permanent Deepen lesson."
 
-# The lesson page is the content behind the door: do not create a second calendar-only copy.
+# lesson_page is the canonical Deepen destination. story_page is optional when a calendar narrative
+# is intentionally distinct from an existing lesson. Keep practice_page separate for exercises.
 # page_status values: reuse-audit | create | in-progress | published
 # A page marked reuse-audit exists in the repository, but its Deepen placement and scope
 # must be checked before the door is considered complete.
@@ -333,9 +334,15 @@ days:
     lesson_page:
       fr: "fr/gradients"
       en: "en/gradients"
+    story_page:
+      fr: "fr/advent-calendar-story-day-19"
+      en: "en/advent-calendar-story-day-19"
     page_status: reuse-audit
-    lesson_scope: "Dérivées de fonctions composées, graphe de calcul et rétropropagation sur un réseau jouet."
-    experiment: "Calculer à la main un gradient dans un petit réseau à deux couches."
+    lesson_scope: "La leçon canonique couvre la règle de chaîne et le calcul des gradients ; le récit du calendrier isole l'accumulation des contributions au nœud partagé dans un graphe ramifié."
+    practice_page:
+      fr: "fr/exercises/gradients"
+      en: "en/exercises/gradients"
+    experiment: "Calculer à la main un gradient dans un petit réseau à deux branches et vérifier l'addition des contributions."
   - day: 20
     id: learning-rate-and-optimization
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1685"
@@ -349,8 +356,14 @@ days:
     lesson_page:
       fr: "fr/training-loop"
       en: "en/training-loop"
+    story_page:
+      fr: "fr/advent-calendar-story-day-20"
+      en: "en/advent-calendar-story-day-20"
     page_status: reuse-audit
-    lesson_scope: "Taux d'apprentissage, courbure et conditionnement sur des objectifs quadratiques convexes ; limites de ces bornes pour les réseaux non convexes."
+    lesson_scope: "La leçon canonique situe le taux d'apprentissage dans la boucle d'entraînement ; le récit du calendrier dérive les régimes stable, oscillant et divergent sur une quadratique et borne explicitement la portée du modèle."
+    practice_page:
+      fr: "fr/exercises/training-loop"
+      en: "en/exercises/training-loop"
     experiment: "Comparer les facteurs de contraction, l'oscillation et la divergence sur des quadratiques unidimensionnelles et bidimensionnelles dans la page Practice."
   - day: 21
     id: double-descent
