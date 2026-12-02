@@ -4,7 +4,7 @@ This is a high-level inventory; the [learning path](learning-path.md) owns curri
 
 | Area | Implemented and tested | Demonstrated | Still planned or incomplete |
 |---|---|---|---|
-| Learning site | Bilingual Quarto lessons, metadata and local-link checks | Site builds in CI; source-level reviews and worked checks exist | Independent learner validation and full visual/accessibility review |
+| Learning site | Bilingual Quarto lessons, metadata and local-link checks | Site builds in CI; selected FR/EN pages receive rendered browser audits | Owner-led editorial reading is progressive; remaining visual/accessibility checks are scoped to active page issues. No independent learner-validation campaign is planned |
 | Inference | NumPy GPT configuration, attention, Transformer block, model, generation and decoding filters; unit and causal-invariance tests; GPT-2 parameter mapping with reference-parity tests against Hugging Face GPT-2 (G9) | Seeded, random-weight inference; mechanics only, not useful language generation | Loading and comparing the published GPT-2 checkpoint (A1) or a trained checkpoint |
 | Data and learning | Sliding input/target windows; cross-entropy and gradient helpers | Small hand-checkable windows and numerical tests | Complete corpus/tokenizer pipeline, optimizer, training loop and held-out evaluation |
 | Experiments | Small synthetic decoding-distribution investigation | [Recorded configuration, result and limitations](../reports/decoding-distribution.md) | Model-level evaluation, data-backed experiments and claims about language quality |
@@ -46,6 +46,6 @@ A controlled comparison of parametric information, fine-tuning, direct context, 
 The information-provenance curriculum update was merged in [PR #1104](https://github.com/JM-Brun/llm-lab/pull/1104) on 2026-11-13. Its implementation is part of the repository; this historical PR status is not a remaining-work item.
 
 
-A [learner-validation pilot protocol](learner-validation-pilot.md) is ready to run; it is not evidence that a participant has been observed.
+The former [learner-validation pilot protocol](learner-validation-pilot.md) is retained as historical design material only; it is not an active task or acceptance gate.
 
 The [PR #422 follow-up](pr-422-followup-2026-11-04.md) records the historical close-out and remaining review decisions.
