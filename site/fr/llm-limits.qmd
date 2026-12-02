@@ -40,7 +40,7 @@ Prédire le prochain token est un **objectif d’entraînement**. Ce qu’un mod
 - expliquer pourquoi une capacité apparente dépend de la métrique et du protocole.
 :::
 
-## 1. Ce que l’objectif garantit — et ne garantit pas
+## 1. Ce que l’objectif garantit — et ne garantit pas {#objective-limits}
 
 Un objectif de prédiction apprend à attribuer des probabilités aux suites de tokens observées. Il peut conduire à des capacités linguistiques et à des comportements complexes, mais il ne garantit pas :
 
@@ -77,7 +77,7 @@ Des travaux récents illustrent plusieurs approches complémentaires :
 
 La leçon est méthodologique : **évaluer les propriétés réellement exigées par la tâche**. Selon l’application, il peut s’agir de la validité dans le noyau CAD, des dimensions et tolérances, de l’éditabilité de l’arbre de construction, de l’ajustement d’un assemblage, des résultats de simulation et de la fabricabilité. La similarité visuelle ou une explication fluide ne remplacent pas ces contrôles.
 
-## 2. Que veut dire « comprendre » ?
+## 2. Que veut dire « comprendre » ? {#what-understanding-means}
 
 Le mot « compréhension » doit être précisé. Il peut désigner :
 
