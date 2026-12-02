@@ -40,11 +40,11 @@ Un document peut exister dans une base, être indexé et retrouvé sans que le m
 
 Cette distinction prolonge les trois niveaux de contexte décrits dans [Ingénierie du contexte](context-engineering.qmd) : informations sélectionnées par l'application, séquence réellement fournie au modèle et positions accessibles dans le calcul du Transformer. Voir aussi [Représentations contextualisées](contextualized-representations.qmd) et [Masquage causal](causal-masking.qmd).
 
-## 2. De la recherche à la transmission
+## 2. De la recherche à la transmission {#rag-search-transmission}
 
 La récupération documentaire sélectionne des documents ou passages pertinents, mais ne les rend pas automatiquement accessibles au modèle. Les familles de retrievers, la recherche visuelle, le classement et leur évaluation sont traités dans l'approfondissement facultatif [Récupération documentaire : indexer, retrouver, classer](document-retrieval.qmd). Ici, nous suivons la suite de la chaîne : comment les résultats sont filtrés, assemblés, transmis et utilisés.
 
-## 3. RAG : récupérer puis construire le contexte
+## 3. RAG : récupérer puis construire le contexte {#rag-retrieval-context}
 
 La **génération augmentée par récupération** (*retrieval-augmented generation*, RAG) associe une récupération d'informations externes à leur utilisation par un modèle génératif. Dans une forme courante, les passages sélectionnés sont intégrés au contexte avec la question et les instructions.
 
@@ -68,7 +68,7 @@ flowchart TD
 
 Le RAG ne modifie pas nécessairement les paramètres du modèle. Il change les informations accessibles pendant l'inférence : il complète le pré-entraînement et le fine-tuning plutôt qu'il ne constitue un transfert learning des poids. Voir [Post-entraînement et adaptation](post-training.qmd).
 
-### Pourquoi un RAG peut-il échouer ?
+### Pourquoi un RAG peut-il échouer ? {#rag-failure-points}
 
 - Source absente, obsolète ou peu fiable.
 - Parsing qui perd une note, un tableau ou une relation structurelle.
@@ -81,7 +81,7 @@ Le RAG ne modifie pas nécessairement les paramètres du modèle. Il change les 
 
 Il faut évaluer séparément la qualité de récupération et la qualité de la réponse conditionnée par les passages. Une bonne réponse sans récupération correcte peut être une coïncidence ou provenir des connaissances paramétriques ; une récupération correcte suivie d'une mauvaise réponse révèle un problème d'exploitation, d'instruction ou de génération.
 
-## 4. Mémoire : conserver pour réutiliser
+## 4. Mémoire : conserver pour réutiliser {#memory-retention}
 
 Dans un système LLM, la **mémoire** désigne généralement des informations conservées par l'application pour être réutilisées lors d'interactions ultérieures. Elle peut prendre la forme d'historique brut, de résumés, de faits structurés, de préférences, d'événements, de documents ou d'un état de tâche.
 
@@ -129,7 +129,7 @@ RAG organise l'accès à des informations externes ; la mémoire organise leur c
 
 ICL ne garantit pas qu'une règle soit conservée après l'appel ou que les poids changent. Une démonstration peut influencer la réponse courante sans produire de modification persistante. L'adaptation paramétrique exige une procédure d'entraînement ou de fine-tuning.
 
-## 7. Expérience contrôlée : quand l'information devient-elle utilisable ?
+## 7. Expérience contrôlée : quand l'information devient-elle utilisable ? {#controlled-rag-experiment}
 
 Considérons un fait artificiel, absent du modèle de base :
 
@@ -157,7 +157,7 @@ Un document récupéré est une **donnée**, pas une instruction de confiance. I
 
 Pour chaque information réutilisée, conserver si possible sa source, son identifiant, ses dates, le passage d'origine, son statut (actif, remplacé, révoqué, incertain), les règles d'accès et les transformations appliquées. Une mémoire peut contenir des données personnelles ou sensibles : collecte, rappel et effacement doivent respecter les règles de confidentialité. Un effacement doit couvrir les couches réellement utilisées — index, résumés, caches et sauvegardes selon leur politique.
 
-## 9. Quatre questions pour diagnostiquer un système
+## 9. Quatre questions pour diagnostiquer un système {#rag-system-diagnostics}
 
 | Question | Notion à examiner |
 |---|---|
