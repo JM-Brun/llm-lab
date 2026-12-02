@@ -181,9 +181,9 @@ L'entropie est donc l'espérance du surprisal lorsque l'issue est tirée selon c
 
 La notation $p_{\mathrm{data}}$ désigne la distribution empirique des observations. Si la cible est tirée selon cette distribution conditionnelle au contexte $c$ puis évaluée avec $p_\theta$, le surprisal moyen est l'**entropie croisée** :
 
-$
+$$
 H_b(p_{\mathrm{data}},p_\theta\mid c)=-\sum_{v\in\mathcal V}p_{\mathrm{data}}(v\mid c)\log_b p_\theta(v\mid c).
-$
+$$
 
 Elle coïncide avec l'entropie de la distribution cible lorsque $p_\theta=p_{\mathrm{data}}$. Voir la [leçon sur l'entropie croisée](cross-entropy.qmd). Calculons-la pour notre exemple en pondérant le surprisal de chaque issue par sa probabilité :
 
