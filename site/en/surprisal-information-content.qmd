@@ -92,7 +92,7 @@ I(\text{Vous}\mid c)
 \approx 3.32\text{ bits}.
 $$
 
-Surprisal takes values in $[0,+\infty]$, regardless of the choice of base $b>1$: zero corresponds to a certain outcome, and $+\infty$ to an outcome with zero probability. If we restrict attention to outcomes with strictly positive probability, its range is $[0,+\infty)$. For an unmasked softmax with finite logits and multiple candidates, it lies in $(0,+\infty)$. Surprisal quantifies the information associated with **this observed outcome**, relative to the chosen distribution. The lower its probability, the higher its surprisal. It measures neither an emotion, nor the truth of a sentence, nor its semantic richness.
+For any base $b>1$, surprisal is finite and belongs to $[0,+\infty)$ when $p(x)>0$; it equals $+\infty$ when $p(x)=0$. Zero corresponds to a certain outcome. For an unmasked softmax with finite logits and multiple candidates, it lies in $(0,+\infty)$. Surprisal quantifies the information associated with **this observed outcome**, relative to the chosen distribution. The lower its probability, the higher its surprisal. It measures neither an emotion, nor the truth of a sentence, nor its semantic richness.
 
 ## Why a negative logarithm? And which unit?
 
