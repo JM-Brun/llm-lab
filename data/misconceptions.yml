@@ -166,7 +166,7 @@ misconceptions:
               anchors: [information-residence, architecture-learning-use]
 
             - page_id: fr/rag-memory-boundaries
-              anchor: memory-retention
+              anchors: [memory-retention]
 
         activity:
           level: 3
@@ -197,7 +197,7 @@ misconceptions:
               anchors: [information-residence, architecture-learning-use]
 
             - page_id: en/rag-memory-boundaries
-              anchor: memory-retention
+              anchors: [memory-retention]
 
         activity:
           level: 3
