@@ -44,7 +44,7 @@ Pour aller directement aux calculs pertinents : [des logits à la perte NLL](../
 </details>
 
 
-## Longueur moyenne d'un code et divergence KL {#ex-cross-entropy-code-length}
+<h3 id="ex-cross-entropy-code-length">Longueur moyenne d’un code et divergence KL</h3>
 
 Une source produit deux événements $a$ et $b$ selon la distribution réelle $P=(0{,}5;0{,}5)$. On évalue un code idéal construit à partir de la distribution $Q=(0{,}75;0{,}25)$.
 
