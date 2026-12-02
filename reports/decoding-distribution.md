@@ -1,16 +1,28 @@
-# Synthetic decoding distribution: temperature and top-k
+# Synthetic decoding distribution: temperature, selection and truncation
 
-**Question and baseline.** For fixed synthetic logits `[2, 1, 0, -1]`, compare temperature 0.5 and 2.0 and top-k=2 against temperature 1.0 without truncation. The expectations and reproducible command are in the [experiment](../experiments/decoding-distribution/README.md). There is no dataset, tokenizer, checkpoint, fitted model, random sampling, or data split.
+**Question and baseline.** For fixed synthetic logits `[2, 1, 0, -1]`, compare greedy selection and seeded categorical sampling at temperature 1, temperatures 0.5 and 2, top-k=2, and top-p=0.9. No dataset, tokenizer, checkpoint, fitted model or data split is used.
 
-**Measurements.** Entropy is calculated after any truncation and renormalization; retained mass is measured on the original temperature-scaled distribution before top-k renormalization. The recorded [machine-readable output](decoding-distribution.json) includes the full probabilities and environment (Python 3.12.12, NumPy 2.5.4, macOS arm64). Runtime was not measured; no performance claim is made.
+**Method.** Temperature rescales logits before softmax. Greedy selects the argmax and is deterministic. Sampling draws 10,000 categorical outcomes per sampled scenario with Python `random.Random(seed=42)`; cumulative probabilities map each uniform draw to a token. Top-k and top-p are applied to the temperature-scaled distribution, then renormalized. Entropy is measured after filtering; retained mass is measured under the pre-filter distribution. Empirical frequencies are compared with the configured probabilities.
 
-| Temperature | Top-k | Entropy (nats) | Retained mass |
-|---:|---:|---:|---:|
-| 0.5 | none | 0.4554 | 1.0000 |
-| 1.0 | none | 0.9475 | 1.0000 |
-| 2.0 | none | 1.2451 | 1.0000 |
-| 1.0 | 2 | 0.5822 | 0.8808 |
+## Theoretical distribution and observed samples
 
-**Observation.** For this vector, the colder distribution has lower entropy and the hotter one has higher entropy. Top-k removes two tokens and renormalizes the remaining 88.08% of baseline mass. These results match the pre-specified directional expectations.
+| Strategy | Temperature | Filter | Candidates retained | Entropy (nats) | Pre-renormalization mass |
+|---|---:|---|---:|---:|---:|
+| Greedy | 1.0 | none | 4 in policy distribution | 0.9475 | 1.0000 |
+| Sampling | 1.0 | none | 4 | 0.9475 | 1.0000 |
+| Sampling | 0.5 | none | 4 | 0.4554 | 1.0000 |
+| Sampling | 2.0 | none | 4 | 1.2451 | 1.0000 |
+| Sampling | 1.0 | top-k=2 | 2 | 0.5822 | 0.8808 |
+| Sampling | 1.0 | top-p=0.9 | 3 | 0.8324 | 0.9679 |
 
-**Limits.** This is a deterministic, single-input illustration; repetition cannot supply statistical uncertainty about other inputs. It says nothing about generated-text quality, factuality, model calibration, real token frequencies, or how a trained model behaves. A broader claim would require a defined model, representative inputs, data provenance, evaluation metrics and uncertainty analysis. No conclusions are drawn from the randomly initialized GPT.
+Greedy chooses token index 0, the argmax. For the unfiltered temperature-1 distribution, the seeded sample counts are `[6410, 2444, 812, 334]` out of 10,000; the empirical frequencies are close to, but not identical to, the theoretical probabilities. The top-k and top-p cases retain different numbers of candidates (two versus three), illustrating that the filters are not interchangeable.
+
+## Interpretation
+
+For this fixed vector, lower temperature concentrates probability and reduces entropy; higher temperature spreads probability and increases entropy. Greedy and sampling use the same underlying distribution but different selection rules. Top-k fixes the candidate count, whereas top-p adapts it to the cumulative probability mass. After truncation, the surviving probabilities are renormalized, so their post-filter values must not be confused with the original retained mass.
+
+## Reproduction and limits
+
+Run `uv run --locked python experiments/decoding-distribution/run.py` from the repository root. The machine-readable [JSON output](decoding-distribution.json) records the seed, sample counts, frequencies and software environment.
+
+This is one synthetic logit vector and one seeded run per sampled scenario. The frequency comparison is a reproducibility check, not a statistical study across prompts or models; no uncertainty interval or generalization claim is warranted. No generated text is evaluated, and no claim is made about quality, factuality, calibration or model capability. A model-level study would require a named checkpoint/tokenizer, a justified prompt sample, pre-specified output metrics, repeated seeds and an analysis of quality/diversity trade-offs.
