@@ -159,7 +159,7 @@ $$
 
 Entropy $H_2(P)$ is the ideal reference when the code is matched to the source; KL divergence measures the expected excess length caused by using $Q$ instead of $P$. This interpretation requires $Q(x)>0$ for every event to which $P$ assigns positive probability. If $P(x)>0$ but $Q(x)=0$, the expected length is infinite.
 
-This is an idealized information-theoretic interpretation of $-\\log_2 Q(x)$, not a literal account of the bits emitted by a particular compressor: codeword lengths in a concrete prefix code are integers and depend on its construction. A worked calculation is available on the [Practice page](exercises/cross-entropy.qmd#ex-cross-entropy-code-length).
+This is an idealized information-theoretic interpretation of $-\\log_2 Q(x)$, not a literal account of the bits emitted by a particular compressor: codeword lengths in a concrete prefix code are integers and depend on its construction. The identity concerns an expectation under $P$; the average length observed in a finite sample fluctuates around that expectation and is not generally exactly equal to $H_2(P,Q)$. A worked calculation is available on the [Practice page](exercises/cross-entropy.qmd#ex-cross-entropy-code-length).
 
 ## Implementations — NumPy, PyTorch, and numerical stability
 
