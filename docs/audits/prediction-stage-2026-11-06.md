@@ -1,5 +1,18 @@
 # Group audit — Prediction stage (2026-11-06)
 
+## Lifecycle reconciliation — 2026-12-02
+
+This report is a source-level audit of the **2026-11-06** prediction-stage snapshot. Its page-role analysis and preview/revisit distinction remain useful evidence; its action table is not a current backlog. In particular, the proposed P2 change to add sequence likelihood to the prediction-stage objective was **not adopted**. The current nine-stage route deliberately separates:
+
+- **Prediction:** final hidden states → logits → next-token distribution and entropy, before token selection or observed-target scoring.
+- **Scoring:** probability assigned to observed targets → sequence likelihood/log-likelihood → NLL and cross-entropy, without token selection or parameter updates.
+
+This split is explicit in the current [`data/guided-route.yml`](../../data/guided-route.yml) objectives for `prediction` and `scoring`, and is consistent with [`docs/canonical-computational-spine.md`](../canonical-computational-spine.md). The route topology and pedagogical dependencies remain owned by [`docs/learning-path.md`](../learning-path.md); do not merge these sibling uses into one linear execution sequence.
+
+The report's original source inspection did not include a Quarto render, browser review or learner study. Its confidence limits remain valid for that snapshot, not as a statement about current rendered behavior. Manual accessibility evidence is separately owned by [#1901](https://github.com/JM-Brun/llm-lab/issues/1901); the independent learner pilot is [#447](https://github.com/JM-Brun/llm-lab/issues/447) and remains gated by that review. The parent computational-spine architecture [#575](https://github.com/JM-Brun/llm-lab/issues/575) is closed.
+
+---
+
 ## 1. Scope
 
 - **Group model:** guided-route stage `prediction` in `data/guided-route.yml`.
