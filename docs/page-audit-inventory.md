@@ -2327,3 +2327,32 @@ The PR browser audit is based on the PR-rendered site. It does not certify the p
 2. Continue the complete lesson→Practice conservation inventory and semantic bilingual parity under #1512.
 3. Perform manual keyboard, touch/mobile and screen-reader checks under #584, coordinating breadcrumb semantics with #988.
 4. Run the independent learner protocol under #447 only after the #483 accessibility gate; record observations and uncertainty rather than inferring general efficacy from one participant.
+
+
+## Explicit author validation ledger — 2026-12-02
+
+This ledger records **only explicit page-level approval by the project owner**. It is intentionally separate from technical audit evidence and from the operational issue backlog.
+
+### Governing rule
+
+A page is **not validated** unless the project owner explicitly approves that page (or an unambiguously identified FR/EN page pair). Approval must be attributable to a direct statement by the owner. The following never imply approval: a request to continue or revise; positive feedback on a partial change; a completed audit; a merged PR; passing CI, tests, Quarto, browser or accessibility automation; publication; or absence of objections.
+
+Human review is performed by the project owner progressively, as part of their normal reading and editorial workflow. The assistant must not schedule, simulate, infer, or claim to have performed that review. Technical work may continue independently. Where a task genuinely depends on an editorial decision, leave that decision clearly open without treating all other work as blocked.
+
+### Approval records
+
+| Page / FR–EN pair | Explicit approval evidence | Approval date | Scope / qualification |
+|---|---|---|---|
+| — | No page-level approval recorded in this ledger yet. | — | All pages not explicitly recorded here remain **not validated**. |
+
+### Recording protocol
+
+When the owner explicitly approves a page, add one row with:
+- canonical page path(s) and language(s);
+- the exact approval date;
+- a link or reference to the conversation/decision where approval was explicit;
+- any scope qualification (for example, content only, or a specific revision).
+
+An approval applies only to the named page and stated scope. A subsequent substantive content change does not inherit approval automatically; record a new approval only after the owner explicitly approves the revised page. Never backfill approval from PR status, CI evidence, issue closure, or ambiguous positive feedback.
+
+This ledger is a trace of author decisions, not a second page registry, review queue, or quality score. Page identity and roles remain owned by PAGE-MAP metadata; technical evidence remains in the dated audit entries and specialist issues.
