@@ -86,3 +86,6 @@ These are corrections to a particular example, not general algorithmic rules. Pr
 - Review rendered EN/FR pages in browser for visual/accessibility parity (source-level content parity has been checked for the two relevant lessons).
 - Verify local links and Quarto output after the documentation change.
 - Do not claim learner validation or reproduce the PyTorch notebook as part of this audit.
+
+
+> **Lifecycle (2026-12-02):** the source-coverage audit [#105](https://github.com/JM-Brun/llm-lab/issues/105) is closed; this report remains its pinned Appendix D source review. It does not close the separate G8 implementation gap: [#656](https://github.com/JM-Brun/llm-lab/issues/656) still owns backward through GPT weights, optimizer, validation runner and checkpoint requirements, subject to its prerequisite gate. Current milestone status belongs to `docs/learning-path.md` and `docs/project-status.md`; the “Validation still required” section below is historical and is not a live checklist.

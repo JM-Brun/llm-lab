@@ -142,3 +142,6 @@ The current reference implementation cannot yet satisfy the differentiable-model
 5. Keep manual screen-reader and native-breadcrumb checks tracked separately from CI and axe automation.
 
 No new registry, route stage, graph schema or visualization framework is required by these findings.
+
+
+> **Lifecycle (2026-12-02):** this is a dated implementation-evidence baseline from 2026-11-06, not the current G0–G9 status board. The current milestone crosswalk belongs to [`docs/learning-path.md`](../learning-path.md) and [`docs/project-status.md`](../project-status.md). [#78](https://github.com/JM-Brun/llm-lab/issues/78) remains the roadmap umbrella; [#656](https://github.com/JM-Brun/llm-lab/issues/656) owns the G8 pretraining-loop specification and implementation gap, and remains gated by its prerequisite review. The “Remaining work” list below is historical evidence from this baseline; consult those canonical sources and issues before acting. Do not use this audit as a parallel implementation backlog.
