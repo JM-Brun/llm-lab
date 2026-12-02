@@ -110,7 +110,7 @@ Ce résultat dépend des deux branches. Suivre uniquement \(u\) donnerait \(18\)
 
 Dans un réseau profond, le graphe contient des opérations composées, des embranchements et des réutilisations de tenseurs. Le calcul du gradient est une application répétée de la règle de chaîne. Lorsqu'une variable intervient dans plusieurs opérations qui contribuent à l'objectif, son gradient total est la somme des contributions correspondantes.
 
-Les systèmes de différentiation automatique en mode inverse parcourent ainsi le graphe depuis la sortie et accumulent les gradients associés aux nœuds. Ils évitent généralement de construire explicitement le jacobien complet : ils propagent des produits jacobien-vecteur, adaptés au calcul du gradient d'une perte scalaire par rapport à un grand nombre de paramètres.
+Les systèmes de différentiation automatique en mode inverse parcourent ainsi le graphe depuis la sortie et accumulent les gradients associés aux nœuds. Ils évitent généralement de construire explicitement le jacobien complet : ils propagent des produits vecteur-jacobien, adaptés au calcul du gradient d'une perte scalaire par rapport à un grand nombre de paramètres.
 
 Dans un Transformer, les dépendances ramifiées sont omniprésentes : une représentation peut contribuer à plusieurs positions ou opérations, et les chemins se rejoignent dans le graphe. Ce schéma jouet ne représente pas un bloc Transformer complet ; il isole une règle locale qui s'applique aussi à ces graphes plus complexes.
 
