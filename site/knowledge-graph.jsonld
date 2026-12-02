@@ -5529,6 +5529,9 @@
       "llmlab:editorialLevel": "overview",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
         },
         {
@@ -5542,6 +5545,12 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing"
         }
       ],
       "schema:abstract": "Calculate the surprisal of an observed token, distinguish it from predictive entropy, and decompose a sequence score.",
@@ -6904,6 +6913,9 @@
       "llmlab:editorialLevel": "overview",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
         },
         {
@@ -6917,6 +6929,12 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing"
         }
       ],
       "schema:abstract": "Calculer le surprisal d'un token observé, distinguer cette valeur de l'entropie prédictive et décomposer le score d'une séquence.",
