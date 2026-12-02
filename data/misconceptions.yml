@@ -92,7 +92,7 @@ misconceptions:
           rationale: "La section température décrit la transformation de la distribution et ses effets sur concentration et sélection."
           evidence:
             - page_id: fr/decoding-strategies
-              anchor: temperature
+              anchors: [temperature]
 
         activity:
           level: 3
@@ -116,7 +116,7 @@ misconceptions:
           rationale: "The temperature section explains the distribution transform and its effects on concentration and selection."
           evidence:
             - page_id: en/decoding-strategies
-              anchor: temperature
+              anchors: [temperature]
 
         activity:
           level: 3
