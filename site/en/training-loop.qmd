@@ -110,7 +110,7 @@ $$
 
 At the upper boundary, the factor is $-1$: iterations oscillate without approaching the minimum. Beyond it, the factor's magnitude exceeds 1 and iterations diverge while alternating in sign. A rate far below the boundary is stable, but its factor is close to 1, so convergence is slow.
 
-In multiple dimensions, for a strictly convex quadratic with Hessian $H$, the corresponding condition for full-batch gradient descent with a constant rate is $0<\\eta<2/\\lambda_{\\max}(H)$. Directions with high curvature therefore constrain the global step, while low-curvature directions may progress slowly: this is a conditioning effect.
+In multiple dimensions, for a strictly convex quadratic with Hessian $H$, the corresponding condition for full-batch gradient descent with a constant rate is $0<\\eta<2/\\lambda_{\\max}(H)$. Directions with high curvature therefore constrain the global step, while low-curvature directions may progress slowly: this is a conditioning effect. For a positive-definite Hessian, its spectral condition number is $\kappa=\lambda_{\max}(H)/\lambda_{\min}(H)$; a larger value means a greater spread in directional curvature.
 
 This bound is exact for the stated convex quadratic, not a universal rule for a neural network's non-convex objective. The learning rate sets the step scale; it is distinct from gradient norm, optimizer preconditioning, momentum, and a learning-rate schedule. A [worked numerical exercise](exercises/training-loop.qmd#ex-learning-rate-quadratic-stability) compares these regimes.
 :::
