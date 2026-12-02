@@ -23,9 +23,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises"
 
 [← Back to the deep dive: RAG, memory, and document retrieval](../rag-memory-boundaries.qmd)
 
-<a id="f05-transmission-boundary"></a>
-
-## 1. Identify the transmission boundary
+## 1. Identify the transmission boundary {#f05-transmission-boundary}
 
 For each situation, state whether the information is actually supplied to the model.
 
@@ -48,9 +46,7 @@ For each situation, state whether the information is actually supplied to the mo
 
 **Success criterion:** distinguish availability, retrieval, and transmission, then classify each situation without confusing presence in an external system with presence in the model's context.
 
-<a id="g06-rag-failure-chain"></a>
-
-## 2. Diagnose a failing RAG system
+## 2. Diagnose a failing RAG system {#g06-rag-failure-chain}
 
 An assistant answers a question about an internal policy incorrectly. The correct passage exists in the corpus but does not appear in the answer.
 
@@ -81,9 +77,7 @@ The official manual primarily calls for document retrieval/RAG. The decision mad
 
 </details>
 
-<a id="f05-controlled-experiment"></a>
-
-## 4. Design a controlled experiment
+## 4. Design a controlled experiment {#f05-controlled-experiment}
 
 You have a model, an artificial fact absent from its initial knowledge, a document containing that fact, and a search engine.
 
@@ -98,9 +92,7 @@ Compare at least: A) no document; B) document stored but not indexed; C) documen
 
 **Success criterion:** define conditions that isolate storage, indexing, retrieval, and transmission; state the variables to hold constant; and choose measurements that verify what the model actually receives.
 
-<a id="g06-retrieval-vs-fidelity"></a>
-
-## 5. Separate retrieval quality from use quality
+## 5. Separate retrieval quality from use quality {#g06-retrieval-vs-fidelity}
 
 A system retrieves the correct passage in 95% of cases, but produces a faithful answer in only 65% of cases where that passage is present. What can be concluded? What should be tested next?
 
