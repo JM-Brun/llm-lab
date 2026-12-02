@@ -1,0 +1,154 @@
+---
+title: "How does an error travel back along multiple paths?"
+subtitle: "Backpropagation adds contributions before moving upstream"
+description-meta: "An independent story about the chain rule in a branched computation graph and derivative accumulation at a shared node."
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:en", "status:planned"]
+lang: en
+toc: true
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/advent-calendar-story-day-19"
+summary: "Explains why contributions from multiple paths in a computation graph add when they reach the same variable."
+scope: "The chain rule in a branched graph, accumulation at a shared node, and the reach of this intuition in deep networks."
+purpose: "Explain why an early parameter receives the sum of contributions from every differentiable path that depends on it."
+domain: "learning-and-optimization"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["en/gradients", "en/exercises/gradients"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:en", "status:planned"]
+-->
+
+*Independent story · about 12 minutes · preview in progress*
+
+## One variable, two consequences
+
+Imagine a network that computes an intermediate representation \(h\), then uses it in two transformations. The first branch produces \(u\), the second produces \(v\), and their outputs are combined to compute \(z\), followed by a loss \(\mathcal L\).
+
+A change in \(h\) therefore affects the loss along two paths. Following only one measures only part of its influence. Overwriting the first contribution with the second instead of adding them also discards part of the signal.
+
+This is the subtle point of backpropagation in a branched graph: **derivatives travel backward through the graph, and contributions accumulate when they reach the same variable**.
+
+## Why must we add them?
+
+Suppose \(u=f(h)\), \(v=g(h)\), then \(z=u+v\), with a loss \(\mathcal L=\ell(z)\). A small change \(\mathrm dh\) produces:
+
+\[
+\mathrm du=f'(h)\,\mathrm dh,\qquad
+\mathrm dv=g'(h)\,\mathrm dh.
+\]
+
+Since \(z=u+v\), the changes combine:
+
+\[
+\mathrm dz=\mathrm du+\mathrm dv
+=\left(f'(h)+g'(h)\right)\mathrm dh.
+\]
+
+The chain rule therefore gives:
+
+\[
+\boxed{
+\frac{\mathrm d\mathcal L}{\mathrm dh}
+=
+\frac{\mathrm d\mathcal L}{\mathrm du}\frac{\mathrm du}{\mathrm dh}
++
+\frac{\mathrm d\mathcal L}{\mathrm dv}\frac{\mathrm dv}{\mathrm dh}
+}
+\]
+
+The plus sign is not an algorithm-specific convention: it follows from differentiating a sum. Backpropagation applies this rule locally to each operation in the graph.
+
+![Branched computation graph: h feeds u and v, which converge at z and the loss; in reverse, both contributions return to h and are added.](../images/advent-backprop-shared-paths-en.svg){#fig-advent-backprop-shared-paths-en fig-alt="Node h feeds branches u and v, which converge at z and then the loss. During backpropagation, derivatives from both branches are added at node h." width=100%}
+
+*Solid arrows carry values in the forward pass; dotted arrows carry derivatives backward. At node \(h\), the contributions become one total derivative.*
+
+## A worked calculation
+
+Consider a small scalar network constructed to isolate this addition:
+
+\[
+u=3h,\qquad v=-h,\qquad z=u+v,\qquad
+\mathcal L=\frac12(z-y)^2.
+\]
+
+Set \(h=2\) and \(y=1\). The forward pass gives \(u=6\), \(v=-2\), \(z=4\), and therefore \(\mathcal L=9/2\). The output derivative is:
+
+\[
+\frac{\mathrm d\mathcal L}{\mathrm dz}=z-y=3.
+\]
+
+Both branches receive this derivative because \(z=u+v\). Each then sends its contribution back to \(h\):
+
+\[
+\underbrace{3\times3}_{\text{branch }u=9}
++
+\underbrace{3\times(-1)}_{\text{branch }v=-3}
+=6.
+\]
+
+Thus, \(\mathrm d\mathcal L/\mathrm dh=6\). The negative branch must not be ignored: it reduces the total sensitivity here. Contributions are not necessarily positive; they must be combined with their signs.
+
+Finally, suppose \(h=wx\), with \(x=2\). The contribution to the upstream parameter is:
+
+\[
+\frac{\mathrm d\mathcal L}{\mathrm dw}
+=
+\frac{\mathrm d\mathcal L}{\mathrm dh}
+\frac{\mathrm dh}{\mathrm dw}
+=6\times2=12.
+\]
+
+This result depends on both branches. Following only \(u\) would give \(18\), and following only \(v\) would give \(-6\): neither is the gradient of the full graph.
+
+## What backpropagation actually does
+
+In a deep network, the graph contains composed operations, branches, and reused tensors. Gradient computation repeatedly applies the chain rule. When a variable participates in multiple operations that contribute to the objective, its total gradient is the sum of the corresponding contributions.
+
+Reverse-mode automatic differentiation systems therefore traverse the graph from the output and accumulate gradients associated with nodes. They generally avoid explicitly constructing the full Jacobian: they propagate vector-Jacobian products, which are well suited to computing the gradient of a scalar loss with respect to many parameters.
+
+In a Transformer, branched dependencies are ubiquitous: a representation can contribute to multiple positions or operations, and paths meet again in the computation graph. This toy diagram does not depict an entire Transformer block; it isolates a local rule that also applies to more complex graphs.
+
+## Gradient and update are two operations
+
+At the end of this backward traversal, we know the derivative of the loss with respect to the parameters. **No parameter has changed yet.** Backpropagation computes gradients; the optimizer then uses them to define an update, including a learning rate.
+
+1. The forward pass computes outputs and the loss.
+2. Backpropagation computes derivatives by moving backward through the graph.
+3. The optimizer turns gradients into a parameter update.
+
+This separation matters because a correct gradient calculation does not guarantee that an optimization step will improve the loss.
+
+## A question to test the intuition
+
+Replace \(v=-h\) with \(v=2h\), while keeping \(h=2\), \(y=1\), and \(u=3h\). Should the second branch increase or decrease the total derivative with respect to \(h\)?
+
+<details>
+<summary>Show the reasoning</summary>
+
+We obtain \(u=6\), \(v=4\), \(z=10\), so \(\mathrm d\mathcal L/\mathrm dz=9\). The \(u=3h\) branch contributes \(9\times3=27\), and the \(v=2h\) branch contributes \(9\times2=18\). The total derivative is \(45\). The second branch increases the derivative because its local derivative is positive.
+
+</details>
+
+## Takeaway
+
+A shared parameter does not have one gradient per path: it has **one total gradient**, obtained by adding contributions from every path that depends on it. This accumulation follows directly from applying the chain rule to a computation graph.
+
+For a complete calculation down to an early parameter, use the [dedicated Gradients Practice page](exercises/gradients.qmd#ex-chain-rule-shared-paths). The [canonical Gradients lesson](gradients.qmd) connects logits, loss, parameters, and the optimizer.
+
+### Sources
+
+- Rumelhart, D. E., Hinton, G. E., and Williams, R. J. (1986), [*Learning representations by back-propagating errors*](https://doi.org/10.1038/323533a0) — backpropagation in multilayer networks.
+- Baydin, A. G. et al. (2018), [*Automatic Differentiation in Machine Learning: a Survey*](https://jmlr.org/papers/v18/17-468.html) — automatic differentiation, forward and reverse modes, and derivative accumulation.
+- [PyTorch — Autograd mechanics](https://docs.pytorch.org/docs/stable/notes/autograd.html) — computation graphs and gradient accumulation.
+
+[Back to the scientific calendar](scientific-calendar.qmd).
+
+::: {.language-switch}
+**Language:** [Français](../fr/advent-calendar-story-day-19.qmd) · [English](advent-calendar-story-day-19.qmd)
+:::
