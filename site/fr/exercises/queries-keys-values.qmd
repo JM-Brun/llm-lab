@@ -37,6 +37,17 @@ Q et K déterminent les poids d'attention ; V fournit les vecteurs dont le conte
 
 </details>
 
+## Parcours d'exercices progressifs
+
+La vérification précédente teste la distinction fondamentale entre les poids et le contenu agrégé. Pour travailler les projections sans recopier les exercices dans plusieurs pages, suivez les activités ciblées de la [collection d'exercices sur l'attention](../exercises-attention.qmd#attention) :
+
+1. [Projeter une séquence en Q, K et V](../exercises-attention.qmd#ex-attention-project-qkv) — reconstruire les projections et vérifier les formes.
+2. [Calculer Q, K et V, puis isoler l'effet de V](../exercises-attention.qmd#ex-attention-calculate-qkv-isolate-values) — effectuer un calcul à la main et suivre les invariants.
+3. [Prévoir l'effet d'une modification de projection](../exercises-attention.qmd#ex-attention-predict-projection-change) — comparer séparément les interventions sur $W_Q$, $W_K$ et $W_V$.
+4. [Relier les projections à l'apprentissage](../exercises-attention.qmd#ex-attention-connect-projections-learning) — approfondissement sur les chemins de gradient.
+
+Les trois premières activités forment la progression de base ; la quatrième est facultative et suppose les notions de gradient.
+
 ::: {.language-switch}
 **Langue :** [Français](queries-keys-values.qmd) · [English](../../en/exercises/queries-keys-values.qmd)
 :::

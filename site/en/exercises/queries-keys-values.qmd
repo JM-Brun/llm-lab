@@ -37,6 +37,17 @@ Q and K determine the attention weights; V supplies the vectors whose content is
 
 </details>
 
+## A progressive practice path
+
+The self-check above tests the fundamental distinction between attention weights and aggregated content. To work through the projections without duplicating exercises across pages, use the targeted activities in the [attention exercise collection](../exercises-attention.qmd#attention):
+
+1. [Project a sequence into Q, K, and V](../exercises-attention.qmd#ex-attention-project-qkv) — reconstruct the projections and check their shapes.
+2. [Calculate Q, K, and V, then isolate the effect of V](../exercises-attention.qmd#ex-attention-calculate-qkv-isolate-values) — work through a hand calculation and track the invariants.
+3. [Predict the effect of changing a projection](../exercises-attention.qmd#ex-attention-predict-projection-change) — compare interventions on $W_Q$, $W_K$, and $W_V$ separately.
+4. [Connect the projections to learning](../exercises-attention.qmd#ex-attention-connect-projections-learning) — an optional extension on gradient paths.
+
+The first three activities form the core progression; the fourth is optional and assumes knowledge of gradients.
+
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/queries-keys-values.qmd) · [English](queries-keys-values.qmd)
 :::
