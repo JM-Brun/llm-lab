@@ -83,6 +83,38 @@ Le modèle reste fixe. On part du préfixe $c$ et on compare deux opérations su
 
 {{< include ../../includes/generated-exercise-review-fr-vraisemblance-exercises-ex-generation-versus-scoring.qmd >}}
 
+
+### Quand le produit devient numériquement nul {#ex-likelihood-underflow}
+
+Considérez une continuation de 1 000 tokens. À chaque étape, le modèle attribue au token observé une probabilité conditionnelle de $0{,}01$. Ces valeurs sont des probabilités conditionnelles successives : elles ne supposent pas l'indépendance des tokens.
+
+1. Écrivez la vraisemblance de la continuation sous forme de produit, puis sous forme de puissance.
+2. Calculez sa log-vraisemblance et sa NLL en nats.
+3. En arithmétique flottante usuelle (float64), que risque de devenir le produit direct ? Pourquoi la somme des logarithmes reste-t-elle calculable ?
+4. Calculez la NLL moyenne par token et la perplexité correspondante.
+
+<details>
+<summary>Afficher le corrigé détaillé</summary>
+
+1. Par la règle de chaîne, la vraisemblance est le produit des probabilités conditionnelles successives :
+   $$
+   P_\theta(x_{1:1000})=\prod_{t=1}^{1000}0{,}01=(0{,}01)^{1000}=10^{-2000}.
+   $$
+2. Le logarithme transforme le produit en somme :
+   $$
+   \log P_\theta(x_{1:1000})
+   =\sum_{t=1}^{1000}\log(0{,}01)
+   =1000\log(0{,}01)
+   \approx-4605{,}17.
+   $$
+   La NLL vaut donc environ $4605{,}17$ nats. La valeur mathématique de la vraisemblance est strictement positive ; elle est simplement trop petite pour être représentée directement en float64.
+3. Le produit direct finit par être arrondi à zéro par sous-flux numérique. Prendre ensuite son logarithme donnerait $-\infty$, ce qui détruirait l'information. En revanche, chaque terme $\log(0{,}01)$ est représentable et leur somme reste finie. En pratique, on accumule donc les log-probabilités plutôt que de former le produit.
+4. La NLL moyenne vaut $4605{,}17/1000\approx4{,}60517$ nats par token. La perplexité associée est $\exp(4{,}60517)=100$.
+
+Cet exemple est volontairement synthétique : il illustre le comportement numérique d'un produit de probabilités conditionnelles, pas une mesure issue d'un modèle entraîné.
+
+</details>
+
 ::: {.language-switch}
 **Langue :** [Français](vraisemblance.qmd) · [English](../../en/exercises/likelihood.qmd)
 :::
