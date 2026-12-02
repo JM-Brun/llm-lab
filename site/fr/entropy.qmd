@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:entropy", "level:
 {{< include ../includes/generated-guided-context-fr-entropy.qmd >}}
 
 ::: {.chapter-lead}
-Au premier tour du scribe, « Vous » reçoit 60 %. Comment résumer la répartition des probabilités entre tous les candidats ? L’**entropie** mesure la dispersion de la [distribution issue des logits](probabilites.qmd) pour ce préfixe, avant de choisir ou d’observer un token. La vérité de la réponse et la fiabilité du modèle demandent une évaluation distincte.
+Dans la distribution illustrative, « Vous » reçoit 60 %. Comment résumer la répartition des probabilités entre tous les candidats ? L’**entropie** mesure la dispersion de la [distribution issue des logits](probabilites.qmd) pour ce préfixe, avant de choisir ou d’observer un token. La vérité de la réponse et la fiabilité du modèle demandent une évaluation distincte.
 :::
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
@@ -84,9 +84,9 @@ Une distribution concentrée sur quelques tokens a généralement une entropie p
 
 L'entropie dépend du contexte et de la distribution effectivement considérée. Le même préfixe peut conduire à des distributions différentes selon le modèle, le tokenizer ou la température appliquée aux logits.
 
-### Exemple numérique : la distribution du scribe
+### Exemple numérique : une distribution illustrative
 
-Reprenons le premier tour du scribe et sa distribution illustrative sur quatre tokens candidats :
+Considérons la distribution illustrative sur quatre tokens candidats :
 
 | Token candidat | Probabilité |
 |---|---:|
@@ -111,7 +111,7 @@ Le maximum pour quatre issues est $\ln4\approx1{,}386$ nats : cette distribution
 <figure id="fig-entropy-distributions">
   <picture>
     <source media="(max-width: 600px)" srcset="../images/entropy-distributions-fr-mobile.svg">
-    <img src="../images/entropy-distributions-fr.svg" alt="Trois distributions sur quatre tokens. La distribution concentrée (100 %, 0 %, 0 %, 0 %) a une entropie de 0 nat. L'exemple du scribe (60 %, 20 %, 10 %, 10 %) a une entropie de 1,089 nat. La distribution uniforme (25 % chacun) atteint le maximum de 1,386 nats. Les barres montrent les probabilités ; l'entropie résume la dispersion de toute la distribution." style="width:100%;height:auto">
+    <img src="../images/entropy-distributions-fr.svg" alt="Trois distributions sur quatre tokens. La distribution concentrée (100 %, 0 %, 0 %, 0 %) a une entropie de 0 nat. L'exemple illustratif (60 %, 20 %, 10 %, 10 %) a une entropie de 1,089 nat. La distribution uniforme (25 % chacun) atteint le maximum de 1,386 nats. Les barres montrent les probabilités ; l'entropie résume la dispersion de toute la distribution." style="width:100%;height:auto">
   </picture>
   <figcaption>À quatre issues, l’entropie augmente lorsque la distribution s’étale : 0 nat pour une issue certaine, 1,089 nats pour l’exemple et 1,386 nats pour l’uniforme.</figcaption>
 </figure>
@@ -161,7 +161,7 @@ Une température plus faible tend à concentrer la distribution ; une températu
 
 
 
-Reprenez la [boucle de génération du scribe](generation.qmd#la-boucle-sur-un-exemple). Quand le décodage glouton choisit « Vous », ce token rejoint le préfixe et le modèle calcule une nouvelle distribution pour le deuxième tour.
+Reprenez la [boucle de génération présentée dans l'exemple](generation.qmd#la-boucle-sur-un-exemple). Quand le décodage glouton choisit « Vous », ce token rejoint le préfixe et le modèle calcule une nouvelle distribution pour le deuxième tour.
 
 {{< include ../includes/generated-suggested-route-fr-entropy.qmd >}}
 
