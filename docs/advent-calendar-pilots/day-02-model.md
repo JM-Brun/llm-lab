@@ -46,9 +46,9 @@ Faire calculer le surprisal à partir d’une distribution prédictive explicite
 
 **État des associations dans `data/concepts.yml` (vérifié le 2 décembre 2026) :**
 - Les ressources FR/EN de cette page sont déjà déclarées pour `conditional-distribution`, `surprisal` et `teacher-forcing`.
-- Les concepts `observed-target`, `entropy`, `sequence-likelihood`, `log-likelihood` et `negative-log-likelihood` sont mobilisés au cœur du raisonnement, mais leurs entrées canoniques ne référencent pas encore cette page dans leur champ `resources`.
+- Les cinq associations bilingues `observed-target`, `entropy`, `sequence-likelihood`, `log-likelihood` et `negative-log-likelihood` sont désormais ajoutées dans `data/concepts.yml`. Les projections FR/EN et JSON-LD sont mises à jour dans la même proposition.
 - `cross-entropy` est une notion de soutien explicitement mobilisée pour l’agrégation empirique ; son entrée canonique ne référence pas non plus cette page. Elle reste secondaire par rapport à la distinction centrale surprisal / entropie.
-- Cette différence est intentionnelle dans le présent modèle : elle rend visible le travail de réconciliation restant sans prétendre qu’un concept est relié au seul motif qu’il est mentionné. Toute association supplémentaire doit être justifiée par le traitement réel de la notion et suivie d’une régénération des projections dérivées.
+- L’absence d’association directe pour `cross-entropy` est intentionnelle : la page l’évoque comme métrique empirique dérivée et renvoie vers sa leçon dédiée, sans en faire un objet central. Plus généralement, une association de ressource doit refléter un traitement pédagogique substantiel, pas une simple occurrence terminologique ; toute modification du registre impose de régénérer et vérifier ses projections.
 
 Ces notions ne sont pas synonymes. La page maintient la séparation entre surprisal d’une cible, entropie d’une distribution, entropie croisée, divergence KL et loss d’entraînement. L’entropie croisée empirique et la perplexité sont mobilisées comme métriques dérivées et renvoient à leurs pages canoniques ; elles ne remplacent ni le surprisal local ni l’entropie prédictive.
 
@@ -133,6 +133,6 @@ model:
 ### 2.1 Règles de maintenance
 
 - Distinguer les concepts centraux effectivement enseignés, les notions dérivées mobilisées et les simples renvois ; ne pas transformer chaque terme mentionné en concept central.
-- Vérifier les concepts candidats dans data/concepts.yml et n’ajouter leurs liens de ressource que si la page les traite effectivement ; après modification du registre, régénérer et vérifier ses projections dérivées.
+- Vérifier les associations dans data/concepts.yml et maintenir les projections dérivées synchronisées ; les contrôles de fraîcheur doivent confirmer leur équivalence au générateur canonique.
 - Maintenir la distinction surprisal / entropie / entropie croisée / KL / loss.
 - Toute modification de la progression ou des frontières relève de #1666 ; la cohérence entre portes relève de #1513.
