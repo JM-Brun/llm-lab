@@ -86,7 +86,22 @@ A scheduled GitHub Actions workflow runs the audit with a read-only token and pu
 - No new taxonomy values without an explicit decision.
 - No inference that a metadata pass is a technical or scientific review.
 
-## 8. Acceptance criteria for this governance layer
+## 8. Documentation and backlog boundary
+
+GitHub Issues and Pull Requests are the only operational backlog. Project documentation may define architecture, canonical data ownership, procedures, acceptance principles and evidence, but must not maintain parallel lists of actionable tasks, priorities, assignees, dependencies or live completion state.
+
+Apply the following separation:
+
+- **Issues and PRs:** actionable work, priority, owner, dependencies, discussion, evidence and lifecycle.
+- **Architecture and contracts:** durable definitions, invariants, canonical owners and relation semantics.
+- **Roadmap:** long-horizon direction and learning strategy, not an execution schedule.
+- **Project status:** concise maturity summary, not a task register.
+- **Backlog dashboard:** live GitHub filters only, not a locally maintained issue mirror.
+- **Audits and handoffs:** preserve findings and rationale; once actionable follow-up is assigned, link to the owning issue and archive or retire superseded checklists.
+
+When a document contains both durable decisions and operational work, extract the durable contract into its canonical owner and leave the actionable work in the existing issue. Do not create a new issue for every document cleanup item; update an existing owner issue where one exists.
+
+## 9. Acceptance criteria for this governance layer
 
 - [x] Priority, area and type are distinct, canonical fields.
 - [x] Priority semantics and P0 guardrail are documented.
