@@ -195,3 +195,10 @@ Les expériences guidées et les calculs à réaliser restent dans Practice ; la
 6. Documenter les résultats réels dans #1666 ; ne pas déclarer un contrôle visuel, un build ou une validation apprenant qui n'a pas été effectué.
 
 Toute proposition d'ajout doit répondre à deux questions avant intégration : quelle incompréhension précise résout-elle, et quelle autre page serait alors redondante ? Si aucune réponse claire n'est disponible, ne pas ajouter le contenu.
+
+
+### 1.9 Précisions factuelles issues du contrôle de la page publiée
+
+- La distribution actuellement utilisée par la page est **0,60 / 0,20 / 0,10 / 0,10** pour `Vous`, `Je`, `Moi`, `Oui`. Elle conduit à un surprisal de `Vous` d'environ **0,737 bit** et à une entropie d'environ **1,571 bit**. Ne pas réintroduire la distribution différente `0,80 / 0,10 / 0,05 / 0,05` citée par erreur dans la première synthèse de revue : elle ne correspond pas à la page actuellement publiée.
+- Le bandeau de la page indique actuellement **environ 16 minutes**. La cible de 15 minutes figurant dans le suivi est une cible éditoriale, pas une durée mesurée. Ne pas raccourcir mécaniquement la page pour obtenir exactement 15 minutes ; réduire uniquement les répétitions identifiées et conserver les explications nécessaires à la compréhension.
+- La figure, son texte alternatif, le tableau et les calculs doivent rester alignés sur cette distribution unique. La vérification de leur cohérence est un contrôle à effectuer, pas un défaut déjà constaté.
