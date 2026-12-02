@@ -118,13 +118,13 @@ Le logarithme transforme ainsi un produit de probabilités en somme d'informatio
 Ces propriétés caractérisent-elles le logarithme ? Oui, à un facteur positif près, si l'on exige que la monotonie soit stricte et que l'additivité vaille pour toute paire d'événements indépendants. La non-négativité découle alors de ces conditions et de $p\leq1$ ; elle n'est pas une hypothèse indépendante. La démonstration et ses hypothèses sont données dans l'approfondissement [Caractériser l'information d'un événement par l'additivité](language-modeling-math.qmd#self-information-characterization).
 
 La base du logarithme fixe l'unité : $2$ pour les bits, $e$ pour les nats et $10$ pour les hartleys. Changer de base ne change pas l'information associée à l'événement : cela multiplie seulement sa valeur numérique par une constante positive :
-$
+$$
 I_b(x)=-\frac{\ln p(x)}{\ln b},
 \qquad
 I_2(x)=\frac{I_e(x)}{\ln 2},
 \qquad
 I_{10}(x)=\frac{I_e(x)}{\ln 10}.
-$
+$$
 Ici, $I_e$ désigne le surprisal exprimé en nats. Les différentes bases expriment donc le même surprisal dans des unités différentes ; elles conservent le classement des événements du moins au plus surprenant.
 
 | Probabilité | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
