@@ -57,9 +57,9 @@ Tout le comportement est contenu dans le facteur \(1-\eta\). Partons de \(\theta
 - Si \(\eta=2\), le facteur vaut \(-1\) : les itérations alternent entre deux points de même amplitude. Elles ne convergent pas.
 - Si \(\eta>2\), la valeur absolue du facteur dépasse 1 : l'amplitude augmente à chaque pas et les itérations divergent.
 
-![Trois trajectoires de descente de gradient sur la même parabole : convergence sans oscillation, convergence oscillante et divergence.](../images/advent-learning-rate-regimes-fr.svg){#fig-advent-learning-rate-regimes-fr fig-alt="Trois suites partent de theta égal à 1. Avec eta égal à 0,5 elles convergent sans changer de signe ; avec eta égal à 1,5 elles alternent de signe en se rapprochant de zéro ; avec eta égal à 2,2 elles alternent en s'éloignant." width=100%}
+![Évolution du paramètre theta au fil des itérations : convergence monotone, convergence oscillante et divergence.](../images/advent-learning-rate-regimes-fr.svg){#fig-advent-learning-rate-regimes-fr fig-alt="Trois suites partent de theta égal à 1. Avec eta égal à 0,5 elles convergent sans changer de signe ; avec eta égal à 1,5 elles alternent de signe en se rapprochant de zéro ; avec eta égal à 2,2 elles alternent en s'éloignant." width=100%}
 
-*Exemple construit : \(\theta_0=1\), courbure \(\lambda=1\), taux constants \(\eta=0{,}5\), \(1{,}5\) et \(2{,}2\). Il illustre la règle exacte, pas une mesure d'entraînement de LLM.*
+*Exemple construit : \(\theta_0=1\), courbure \(\lambda=1\), taux constants \(\eta=0{,}5\), \(1{,}5\) et \(2{,}2\). Le graphique montre les itérations successives, pas une mesure d'entraînement de LLM.*
 
 La condition de convergence stricte est donc :
 
