@@ -14,9 +14,9 @@ This is a high-level inventory; the [learning path](learning-path.md) owns curri
 The inference implementation does not train its parameters. Tests check the cases and properties they exercise, not full model quality, general numerical safety, or learner mastery.
 A controlled comparison of parametric information, fine-tuning, direct context, and retrieval-to-context is **deferred** until checkpoint loading and the SFT path exist. The current random-weight inference implementation cannot establish pretrained factual knowledge or fine-tuning effects. A future experiment should use controlled facts and a minimal local retrieval fixture, and report provenance, answer fidelity, persistence across fresh calls, latency, and cost separately.
 
-The information-provenance curriculum update is tracked in [PR #1104](https://github.com/JM-Brun/llm-lab/pull/1104). Its first CI pass exposed a misplaced concept-registry block and stale generated navigation/context artifacts; both have been corrected on the PR branch. The corrected head still needs a fresh CI run and bilingual site render before the documentation change can be treated as validated.
+The information-provenance curriculum update was merged in [PR #1104](https://github.com/JM-Brun/llm-lab/pull/1104) on 2026-11-13. Its implementation is part of the repository; this historical PR status is not a remaining-work item.
 
 
 A [learner-validation pilot protocol](learner-validation-pilot.md) is ready to run; it is not evidence that a participant has been observed.
 
-The [PR #422 follow-up](work-backlog-status.md#19-pr-422-closeout-and-remaining-work--2026-11-04) records the remaining minimal-versus-advanced code separation, human review and visual-rights work.
+The [PR #422 follow-up](pr-422-followup-2026-11-04.md) records the historical close-out and remaining review decisions.
