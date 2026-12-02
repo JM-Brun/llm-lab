@@ -113,7 +113,7 @@ Le rappel de récupération est élevé, mais la présence du passage ne suffit 
 
 **Critère de réussite :** interpréter les deux taux conditionnellement, ne pas assimiler rappel de récupération et fidélité de la réponse, et proposer un contrôle séparant qualité de recherche et qualité d'exploitation.
 
-## 6. Gouverner une mémoire
+## 6. Gouverner une mémoire {#govern-a-memory}
 
 Une mémoire contient deux préférences contradictoires, l'une datée d'il y a deux ans et l'autre de la semaine dernière. Décrivez comment le système devrait décider quoi rappeler et comment conserver la provenance.
 
@@ -124,8 +124,9 @@ Conserver les deux faits avec leurs dates et leurs sources plutôt que les fusio
 
 </details>
 
+**Critère de réussite :** conserver la provenance et la date des deux faits, expliciter la règle de priorité et indiquer quand une clarification est nécessaire.
 
-## 7. Distinguer connaissances paramétriques et informations fournies
+## 7. Distinguer connaissances paramétriques et informations fournies {#distinguish-parametric-knowledge-from-supplied-information}
 
 Un modèle répond à quatre situations : (A) il restitue un fait général appris pendant le pré-entraînement ; (B) son style a été modifié par fine-tuning ; (C) une valeur récente est récupérée dans un document puis transmise par RAG ; (D) un fait inédit est simplement ajouté au prompt. Pour chaque situation, indiquez où l'information est conservée, si les paramètres changent, si elle reste disponible après la requête et quelle limite empêche de conclure trop vite que le modèle « sait » le fait.
 
@@ -135,6 +136,8 @@ Un modèle répond à quatre situations : (A) il restitue un fait général appr
 A relève des paramètres issus du pré-entraînement, sans garantie de rappel exact. B relève d'une adaptation paramétrique qui modifie les continuations probables, sans transformer le modèle en base de données fiable. C relève d'un stockage externe et d'une récupération suivie d'une transmission au contexte ; mettre à jour la source ne nécessite pas de réentraîner le modèle. D relève du contexte de l'appel ; le modèle peut utiliser le fait sans mise à jour de ses paramètres, mais sa disponibilité ultérieure n'est pas garantie. Dans les quatre cas, une réponse correcte ne révèle pas à elle seule la provenance : il faut contrôler les données, le contexte et le protocole.
 
 </details>
+
+**Critère de réussite :** identifier pour chaque cas le lieu de conservation, l'éventuelle mise à jour des paramètres et la condition de disponibilité ultérieure, sans déduire la provenance de la seule réponse.
 
 ::: {.language-switch}
 **Langue :** [Français](rag-memory-boundaries.qmd) · [English](../../en/exercises/rag-memory-boundaries.qmd)
