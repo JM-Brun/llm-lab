@@ -127,7 +127,9 @@ For nontrivial or multi-owner tasks, consult the [agent context-loading guide](a
 - New to the documentation: [Documentation index](README.md).
 - Need canonical ownership rules: [Information architecture](information-architecture.md).
 - Need the full architecture model: [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md).
-- Need implementation gaps and priorities: [Architecture implementation backlog](llm-lab-architecture-implementation-backlog.md) and [Project status](project-status.md).
+- Need canonical architecture owners: [Architecture implementation map](llm-lab-architecture-implementation-backlog.md) and [Information architecture](information-architecture.md).
+- Need current implementation maturity: [Project status](project-status.md).
+- Need strategic priorities and active tasks: [Roadmap](roadmap.md) and live GitHub Issues/PRs.
 - Need to contribute: [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 8. Maintenance rule
