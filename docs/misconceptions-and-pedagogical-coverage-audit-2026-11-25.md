@@ -431,3 +431,11 @@ Les corrections sont présentes sur la branche, mais **elles ne sont pas consid�
 Les revues par un novice et un lecteur technique restent à organiser. Les niveaux expérimentaux 2 d'EXP-01 et EXP-05 indiquent des protocoles conçus, non exécutés : il faut encore réaliser au moins trois expériences reproductibles, enregistrer mesures, résultats et limites, puis réviser les niveaux du registre sur preuves.
 
 Ne pas fusionner la PR #2008 avant les contrôles automatisés réussis. Ne pas clôturer l'issue #1633 avant la revue pédagogique et l'exécution des expériences prévues. Les revues manuelles d'accessibilité et les retours apprenants restent des validations humaines, non déductibles des rapports automatisés.
+
+### Second pass — contrat de navigation du compagnon Practice
+
+Le premier rerun sur le commit intermédiaire a révélé un défaut supplémentaire dans `check_page_metadata.py` : lorsque l'auto-vérification est portée par une page Practice, son bloc de métadonnées doit désigner exactement une leçon canonique dans `related`. Les compagnons RAG référençaient aussi context engineering et ICL, ce qui rendait la source de vérité ambiguë pour le contrôle de couverture.
+
+Correction appliquée : `related` ne conserve désormais que la leçon RAG correspondante dans chaque langue. Les renvois vers les autres notions restent dans le contenu éditorial des leçons ; ils ne sont pas supprimés du parcours conceptuel. Les projections FR/EN de la carte ont été ajustées pour refléter cette relation canonique unique.
+
+Le contrôle CI de ce commit intermédiaire a échoué à cette validation de métadonnées avant d'atteindre les validateurs suivants. Le job Quarto correspondant a été annulé par l'arrivée de commits plus récents. Il faut donc vérifier le nouveau HEAD complet ; aucun succès de CI/Quarto n'est encore revendiqué.
