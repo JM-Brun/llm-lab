@@ -36,7 +36,7 @@ This section records the current content sequence. It is separate from the imple
 
 - Editorial reading is owner-led and progressive. No independent novice-reader campaign or external review task is planned.
 - CI, Quarto rendering and browser checks establish only the technical properties they test; they do not establish editorial approval or learner mastery.
-- Do not mark pages approved unless the owner explicitly approves the exact page or unambiguous FR/EN pair in the explicit validation ledger.
+- Do not mark pages approved unless the owner explicitly approves the exact page or unambiguous FR/EN pair in the [explicit validation ledger](audits/page-audit-evidence-log.md#explicit-author-validation-ledger).
 - Keep longer calculations and parameter sweeps in the existing Practice destinations. Do not create duplicate concept pages, a second exercise catalogue, or a parallel backlog.
 - The educational sequence does not close the separate Build gaps: the current NumPy inference implementation still does not train parameters end to end or establish held-out model quality.
 
