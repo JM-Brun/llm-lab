@@ -43,7 +43,7 @@ By the end of this lesson, you should be able to:
   <span class="epistemic-badge badge-status">Architecture: Transformer Blocks</span>
 </div>
 
-The question “What have the Romans ever done for us?” and a reply such as “The Romans built roads” contain the same visible word in different surrounding sequences. Under the assumption that the tokenizer assigns it the same ID, both occurrences retrieve the same initial vector. **The lookup does not change; the Transformer's processing of each sequence builds hidden states that depend on context.**
+Compare “The river bank collapsed” with “The savings bank collapsed”. Under the simplifying assumption that the tokenizer assigns `bank` the same token ID in both sentences, both occurrences retrieve the same initial vector. **The lookup does not change; the Transformer's processing of each sequence builds hidden states that depend on the accessible context.**
 :::
 
 **Questions and exercises:** [Open the dedicated practice page](exercises/contextualized-representations.qmd).
@@ -52,9 +52,9 @@ To isolate the effect of context, we now keep the parameters, the studied token 
 
 ## Start with what stays the same
 
-In the question “What have the Romans ever done for us?” and in a reply such as “The Romans built roads”, the visible word `Romans` may be represented by the same token ID. Under that explicit assumption, both occurrences retrieve the same initial embedding:
+In “The river bank collapsed” and “The savings bank collapsed”, the visible token `bank` appears at the same simplified position. Under the explicit assumption that both occurrences receive the same token ID, they retrieve the same initial embedding:
 
-$e_{\text{Romans}} = E[\text{ID}_{\text{Romans}}]$
+$e_{\text{bank}} = E[\text{ID}_{\text{bank}}]$
 
 The embedding lookup is a table access. It does not inspect the surrounding words or produce a sentence-specific vector. The contextualized states can nevertheless differ because each occurrence is processed with a different surrounding sequence.
 
