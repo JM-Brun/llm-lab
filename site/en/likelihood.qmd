@@ -112,6 +112,16 @@ The log-likelihood is $\log(0.24)\approx-1.427$ nats, and the sequence NLL is $-
 
 For fixed sequences and the same included positions, maximizing log-likelihood is equivalent to minimizing NLL. Averaging per token is a common scaling, useful for comparing sequences of different lengths, but it is not the same as the raw sum.
 
+For a corpus, let $N$ be the number of target positions actually evaluated, $x_i$ the observed token at position $i$, and $c_i$ its associated context. The empirical mean NLL is:
+
+$
+\widehat{\operatorname{NLL}}_{\mathrm{mean}}
+=
+-\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid c_i).
+$
+
+For one-hot targets, this mean is the empirical conditional cross-entropy per token, computed over the included positions. Contexts must respect example boundaries: independent documents must not be artificially concatenated. This average must not be confused with predictive entropy $H(p_\theta)$, which averages surprisal under the distribution produced by the model rather than over observed targets.
+
 ## Perplexity
 
 For mean NLL computed with the natural logarithm, **perplexity** is $\operatorname{PPL}=\exp(\operatorname{NLL}_{\mathrm{mean}})$. It is the exponential of mean loss, or the geometric mean of the inverse probabilities assigned to observed tokens. It summarizes probabilistic fit over the units defined by the tokenizer; it does not measure overall answer quality or truth. Two perplexity values are directly comparable only when the corpus, tokenizer, evaluated positions, and reduction convention are compatible. For one-hot targets, mean cross-entropy computed over the same valid positions with the same reduction convention coincides with this mean NLL. If the mean is measured in bits rather than nats, use $2^{\bar{\ell}}$, with $\\bar{\\ell}$ measured in bits. The [Loss](loss.qmd) lesson revisits its use as a metric derived from the training objective.
