@@ -89,3 +89,6 @@ No calendar door titles, day ordering, status labels, page-map metadata, concept
 - Lavi-Rotbain, O. & Arnon, I. (2023), [Zipfian Distributions in Child-Directed Speech](https://doi.org/10.1162/opmi_a_00070).
 - Piantadosi, S. T. (2014), [Zipf’s word frequency law in natural language: A critical review and future directions](https://doi.org/10.3758/S13423-014-0585-6).
 - Project companion: [Zipf deep dive — French](../../site/fr/zipf-law-deep-dive.qmd).
+
+
+> **Lifecycle reconciliation (2026-12-02):** this report preserves the source-level evidence for the empirical and marginal-versus-conditional bridges added to Day 01. The related calendar-promise alignment was integrated through [PR #1703](https://github.com/JM-Brun/llm-lab/pull/1703), and the later scope separation of Zipf, Heaps and lexical richness was integrated through [PR #1896](https://github.com/JM-Brun/llm-lab/pull/1896). The editorial work is not thereby accepted: [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) remains open for the current FR/EN scope, independent novice reviews and the separately identified Practice follow-up. The “Remaining acceptance work” below records the earlier audit's requirements; use #1653 for current ownership and do not infer completion from merged PRs or CI.
