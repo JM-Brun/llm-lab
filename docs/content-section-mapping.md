@@ -202,7 +202,7 @@ Never label a concept as a mandatory prerequisite merely because it is mathemati
 - [Full curriculum plan](full-curriculum-plan.md) owns broad topic coverage against Raschka and complementary sources.
 - [Reader experience and editorial method](reader-experience-and-editorial-method.md) owns page types, progressive disclosure and link behavior.
 - [Editorial boundary audit](editorial-boundary-audit.md) owns the separate public-LLM-course versus general-mathematics-wiki boundary.
-- [Page audit inventory](page-audit-inventory.md) records what has actually been reviewed and what remains to validate.
+- [Page audit evidence log](audits/page-audit-evidence-log.md) records what has actually been reviewed and what remains to validate.
 
 Do not create a new issue for every row. Route changes to existing owners: #130 (high-level architecture), #87 (curriculum relationships, closed — crosswalk maintained in this document), #61 (page-level progressive disclosure, closed), #78 (concept-to-code), #320 (deferred canonical-page browser review), and #108 (broad LLM panorama, closed via PR #343 — rendered review in #337). #82 and #114 source audits are closed.
 
