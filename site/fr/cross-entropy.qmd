@@ -159,7 +159,7 @@ $$
 
 L'entropie $H_2(P)$ est la référence idéale lorsque le code est adapté à la source ; la divergence KL mesure le surcoût moyen dû au choix de $Q$ plutôt que de $P$. Cette interprétation suppose $Q(x)>0$ pour tout événement auquel $P$ attribue une probabilité positive. Si $P(x)>0$ mais $Q(x)=0$, la longueur attendue est infinie.
 
-Il s'agit d'une interprétation informationnelle idéale de $-\\log_2 Q(x)$, pas de la description littérale des bits émis par un compresseur particulier : les longueurs de mots d'un code préfixe concret sont entières et dépendent de sa construction. Un calcul guidé est proposé dans la [page Practice](exercises/cross-entropy.qmd#ex-cross-entropy-code-length).
+Il s'agit d'une interprétation informationnelle idéale de $-\\log_2 Q(x)$, pas de la description littérale des bits émis par un compresseur particulier : les longueurs de mots d'un code préfixe concret sont entières et dépendent de sa construction. L'identité porte sur une espérance sous $P$ ; la longueur moyenne observée sur un échantillon fini fluctue autour de cette espérance et n'est pas, en général, exactement égale à $H_2(P,Q)$. Un calcul guidé est proposé dans la [page Practice](exercises/cross-entropy.qmd#ex-cross-entropy-code-length).
 
 ## Implémentations — NumPy, PyTorch et stabilité numérique
 
