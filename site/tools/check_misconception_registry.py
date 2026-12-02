@@ -99,6 +99,7 @@ def _document_source(root: Path, value: Any, where: str, errors: list[str]) -> s
 def _validate_evidence(
     evidence: Any,
     dimension: str,
+    language: str,
     level: int,
     where: str,
     published_pages: dict[str, str],
@@ -124,12 +125,11 @@ def _validate_evidence(
         rationale = item.get("rationale")
         if not isinstance(rationale, str) or not rationale.strip():
             errors.append(f"{location}.rationale: expected a non-empty explanation")
-        anchor = item.get("anchor")
-        if not isinstance(anchor, str) or not ANCHOR.fullmatch(anchor):
-            errors.append(f"{location}.anchor: expected a stable kebab-case anchor")
-            continue
-
         if dimension == "experiment":
+            anchor = item.get("anchor")
+            if not isinstance(anchor, str) or not ANCHOR.fullmatch(anchor):
+                errors.append(f"{location}.anchor: expected a stable kebab-case anchor")
+                continue
             if set(item) != {"document", "anchor", "status", "rationale"}:
                 errors.append(
                     f"{location}: experiment evidence requires document, anchor, status, rationale"
@@ -159,11 +159,18 @@ def _validate_evidence(
         if not isinstance(page_id, str) or page_id not in published_pages:
             errors.append(f"{location}.page_id: unknown or unpublished page {page_id!r}")
             continue
-        language = page_id.split("/", maxsplit=1)[0]
-        if language != where.split(".", maxsplit=1)[0].split("[", maxsplit=1)[0]:
+        page_language = page_id.split("/", maxsplit=1)[0]
+        if page_language != language:
             errors.append(f"{location}.page_id: evidence page language does not match coverage language")
         source = published_pages[page_id]
-        anchors = item.get("anchors") if dimension == "explanation" else [anchor]
+        if dimension == "explanation":
+            anchors = item.get("anchors")
+        else:
+            anchor = item.get("anchor")
+            if not isinstance(anchor, str) or not ANCHOR.fullmatch(anchor):
+                errors.append(f"{location}.anchor: expected a stable kebab-case anchor")
+                continue
+            anchors = [anchor]
         if not isinstance(anchors, list) or not anchors or not all(
             isinstance(value, str) and ANCHOR.fullmatch(value) for value in anchors
         ):
@@ -295,6 +302,7 @@ def validate_registry(
                 _validate_evidence(
                     item.get("evidence"),
                     dimension,
+                    language,
                     level,
                     language_where,
                     published_pages,
