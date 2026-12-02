@@ -111,42 +111,43 @@ The concept graph is separate from the page graph. A concept's prerequisite rela
 | Concept graph ↔ curriculum | Deliberately separate | Typed concept relations are for semantic exploration, not route generation |
 | Rendered UX and learner comprehension | Not established by source checks | Desktop/mobile, keyboard/touch and learner validation remain separate evidence |
 
-## 7. Remaining work and ownership
+## 7. Canonical ownership and live follow-up boundaries
 
-### P1 — Keep the sources synchronized
+The durable architecture is defined by the canonical sources, not by this dated reconciliation:
 
-- [x] G1b/G2 scope is cross-referenced in the learning path, content-section mapping and both Build tables.
-- [x] `data/guided-route.yml` remains limited to conceptual stages; G1b/G2 are represented as a separate implementation branch.
-- [x] The eight-stage route and G0–G9 implementation branch are linked by a crosswalk rather than duplicated milestone data.
-- [x] Existing metadata, route-generation, bilingual Quarto render and local-link checks passed on the reconciliation and sidebar-alignment changes (PRs #514 and #517).
+- `docs/learning-path.md` owns the narrative curriculum and pedagogical intent.
+- `data/guided-route.yml` owns the bilingual Understand stages, objectives, core pages and optional pages.
+- `site/fr/build-path.qmd` and `site/en/build-path.qmd`, together with implementation evidence, own the practical Build progression.
+- Quarto navigation and page metadata own published destinations and explicit page transitions.
+- `data/concepts.yml` owns typed concept relations; `data/resources.yml` owns non-page implementation resources.
 
-### P2 — Reader-experience validation
+The following issue boundaries were rechecked on 2026-12-02. GitHub remains the sole operational backlog:
 
-- [ ] Inspect the rendered guided route and exploratory page/concept maps on desktop and mobile.
-- [ ] Verify keyboard and touch operation, focus visibility, accessible labels and the static list alternative.
-- [ ] Confirm that the repeated generation link reads as a deliberate preview/revisit rather than an accidental duplicate.
-- [ ] Conduct a small learner walkthrough against the acceptance questions in #225. CI and page publication are not learner evidence.
+| Issue | Current state | Responsibility |
+|---|---|---|
+| [#225](https://github.com/JM-Brun/llm-lab/issues/225) | Closed | Conceptual curriculum ordering and overview boundaries; retain its decisions in `docs/learning-path.md`. |
+| [#355](https://github.com/JM-Brun/llm-lab/issues/355) | Closed | Source-level duplication review; completed findings are not a remaining route checklist. |
+| [#415](https://github.com/JM-Brun/llm-lab/issues/415) | Closed | Guided route versus exploratory resource map; implementation and source alignment are complete. |
+| [#417](https://github.com/JM-Brun/llm-lab/issues/417) | Closed | Shared map interaction implementation; its remaining general manual validation is routed to #1928 and concept-graph-specific validation to #416. |
+| [#337](https://github.com/JM-Brun/llm-lab/issues/337) | Open | Rendered curriculum crosswalk and destination correspondence; do not repeat the completed route-generation or page-continuation audits. |
+| [#416](https://github.com/JM-Brun/llm-lab/issues/416) | Open | Human validation specific to the concept graph and typed-relation exploration. The relation contract and current 147-edge semantic review are already documented. |
+| [#1928](https://github.com/JM-Brun/llm-lab/issues/1928) | Open | General manual accessibility of the published menu and resource map: keyboard, real touch and screen reader. |
+| [#447](https://github.com/JM-Brun/llm-lab/issues/447) | Open | Independent learner pilot using the existing 15–20 minute protocol; one participant is formative evidence only. |
+| [#78](https://github.com/JM-Brun/llm-lab/issues/78) | Open | Concept-to-code and Build implementation evidence, beyond this curriculum crosswalk. |
 
-### Ownership
+The source-level route reconciliation work in #514 and sidebar alignment in #517 are closed. PRs #422, #424 and #429 are also merged; their implementation and validation evidence is retained in the corresponding issues and repository history.
 
-- **#225:** conceptual sequence, overview boundaries, progressive disclosure and learner-facing acceptance.
-- **#355:** canonical page ownership and residual cross-page duplication. Source-level lots A–D are complete: overview ownership (#357), text/tokenizer/corpus boundaries (#361/#364/#369), mathematical overlap (#372), and route/sidebar alignment (#514/#517). Rendered browser and learner validation remain explicitly outside this source audit and are tracked by #337/#417 and #225.
-- **#415:** guided route versus exploratory map and their source alignment. Source-level route generation/topology work is in place; rendered browser validation remains coordinated with #337/#417.
-- **#337 / #417:** rendered visual, responsive, keyboard and touch review.
-- **#78:** implementation dependency and concept-to-code evidence inventory.
+## 8. Validation and evidence boundaries
 
-## 8. Validation commands
+Use the existing workflows and validators; this document does not maintain a parallel command catalogue.
 
-Use the existing project checks; do not create a workflow per concept or a second page-graph validator.
+- Structural metadata checks establish declared references, reciprocity, cycle policy and bilingual parity.
+- Route generation checks that core and optional page IDs resolve against published page metadata.
+- Quarto rendering and local-link checks establish renderability and destination integrity.
+- Browser automation establishes only the interactions, viewports and assertions actually exercised.
+- Manual keyboard, screen-reader and real-touch sessions require their own reproducible evidence.
+- Learner walkthroughs establish observations for the participants and tasks tested; they do not establish general learning effectiveness.
 
-The authoritative command sequence is defined in the existing workflows:
-
-- `.github/workflows/ci.yml`: install the locked development environment and the two documentation requirement files, then run `site/tools/check_page_metadata.py`, `site/tools/audit_page_metadata.py`, concept/resource validators, Ruff, mypy and pytest.
-- `.github/workflows/quarto.yml`: run the page/resource validators and generators with `docs/requirements-history-validation.txt`, generate the guided-route Markdown and map data with `site/tools/build_learning_map.py`, run `quarto render site`, then check the rendered learning-map controls, knowledge-graph export, history parity and local links.
-
-For a local reproduction, use the exact run commands in those workflow files rather than maintaining a second command list here. The relevant entry points are `site/tools/check_page_metadata.py`, `site/tools/audit_page_metadata.py`, `site/tools/build_learning_map.py`, and the rendered-site checks under `site/tools/`.
-
-A passing structural validator proves reference integrity and declared parity, not pedagogical quality or learner mastery.
-
+A passing CI run must never be used as a substitute for human accessibility or learner evidence.
 
 **Rendered stepper refinement (PR follow-up, 2026-11-08):** the compact FR/EN labels were checked in the rendered desktop artifact (1440 px); all five labels are visible and the page has no horizontal overflow. Full meanings are retained as accessible names. The artifact exposed a coverage gap rather than a confirmed mobile defect: the targeted browser profile did not include `text-data.html` at mobile widths. `scripts/site-browser-review.mjs` now adds this page to the existing mobile responsive matrix (390 × 844 px, both languages and themes), records mobile screenshots, and reuses the existing layout-overflow and local-stepper assertions. No new workflow or dependency is introduced.
