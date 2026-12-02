@@ -76,7 +76,7 @@ $$
   <span>This page follows the <em>scoring / evaluation</em> branch: the continuation tokens are known. Generation and training reuse the predictive distribution, but serve different objectives.</span>
 </div>
 
-## Starting point: a model predicts the next token a model predicts the next token
+## Starting point: a model predicts the next token
 
 An autoregressive language model does not directly produce “the next word.” From the tokens already present in its context, it computes a probability distribution over the tokens that could come next. We can write this operation as:
 
