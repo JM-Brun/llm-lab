@@ -1,6 +1,6 @@
 # Knowledge architecture interoperability
 
-**Status:** implemented concept-relation contract; broader cross-graph bridge model remains in progress — reconciled 2026-11-30  
+**Status:** concept-relation contract and 147-edge semantic review complete; broader cross-graph bridge coverage remains in progress — reconciled 2026-12-02  
 **Cross-repository reference:** [Wiki Knowledge architecture contract](https://github.com/JM-Brun/wiki-knowledge/blob/main/docs/architecture/cross-repository-knowledge-architecture.md)
 
 ## Purpose and boundary
@@ -63,11 +63,11 @@ LLM Lab should not reproduce a general-purpose ingestion engine unless a concret
 
 ## Relation governance
 
-Issue [#416](https://github.com/JM-Brun/llm-lab/issues/416) owns the relation-aware concept graph. It should define for every relation type: meaning, direction, domain/range, inverse, symmetry, transitivity, cardinality where relevant, evidence policy, and whether the edge can drive navigation or learning order.
+The relation contract is implemented in `data/concepts.yml` and enforced by the existing `site/tools/check_concept_registry.py` validator. The contract declares relation family, direction, transitivity, acyclicity, learning-dependency eligibility and inverse policy; every learning-dependency edge carries a bilingual rationale. The current edge-level semantic review covers all 147 assertions across 12 relation types (see [the audit](audits/concept-relation-edge-review.md)).
 
-Keep `prerequisite` distinct from display order, hierarchy, association and source teaching order. Graph layout must not imply an unsupported DAG or global learning sequence. FR/EN labels and descriptions should come from canonical metadata, not duplicated rendering code.
+[#416](https://github.com/JM-Brun/llm-lab/issues/416) no longer owns schema design or the completed edge inventory. It remains open for human validation of the rendered concept graph and its relation exploration. Keep `prerequisite` distinct from display order, hierarchy, association and source teaching order. Graph layout must not imply an unsupported DAG or global learning sequence. FR/EN labels and descriptions continue to come from canonical metadata, not duplicated rendering code.
 
-Review existing relation families before adding new ones: taxonomy (`is-a`, `part-of`), representation/implementation (`represented-by`, `implements`), computation (`uses`, `produces`), learning (`prerequisite`), evidence (`supports`, `contradicts`, `derived-from`). Add no type without a real use case and validation rule.
+Add or change a relation type only for a demonstrated semantic use case, with a precise direction and corresponding validation rule. Do not reopen the completed relation contract to satisfy unrelated cross-graph bridge requirements.
 
 ## Mapping boundary
 
@@ -83,16 +83,21 @@ Review existing relation families before adding new ones: taxonomy (`is-a`, `par
 
 This mapping is conceptual; it does not claim every row is implemented end-to-end.
 
-## Existing work and priorities
+## Current ownership and implementation boundaries
 
-Do not duplicate existing issues:
+GitHub Issues and PRs remain the only operational backlog. The following boundaries clarify which existing owner should receive a concrete gap; they do not restate issue acceptance checklists.
 
-- **Concept relation contract:** #416's schema/validator work is implemented. The current main inventory contains 12 relation types and 124 typed concept edges (see the current registry and `docs/audits/concept-relation-edge-review.md`). The contract constrains learning dependencies to explicitly justified `prerequisite` edges. Remaining work is the updated edge-level scientific review as the registry evolves, plus manual rendered, touch and screen-reader validation and consumer audit; do not reopen schema design without a concrete failing case.
-- **Cross-graph bridges:** #1233 owns the broader typed bridge contract and evidence/decision traversal. It must reuse canonical identities and specialized relation semantics; it is not a universal graph or a second registry. #512 owns claim provenance/interoperability, #1211 source provenance reconciliation, and #1306 explicit collection membership.
-- **Curriculum/navigation separation:** #130/#415/#225 and the canonical route owner remain authoritative. Concept relations must not generate or reorder the guided route.
-- **Source-to-synthesis provenance:** #458 and source-catalogue work own verification of claim-level provenance through extraction → concept/page → synthesis; add a compact mapping/validation checklist only for a demonstrated gap.
-- **Cross-repository transfer:** use the two-way pilots defined in the cross-repository contract; record failures and maintenance cost before considering shared code.
-- Coordinate content ownership with #355.
+| Owner | Current responsibility | Boundary to preserve |
+|---|---|---|
+| [#416](https://github.com/JM-Brun/llm-lab/issues/416) | Human validation of the rendered concept graph and typed-relation exploration. | Relation schema, validator and 147-edge semantic review are complete; do not reopen them without a reproducible defect. |
+| [#512](https://github.com/JM-Brun/llm-lab/issues/512) | Public mapping to the interoperability contract, claim-level provenance across extraction → canonical integration → synthesis, and the selective two-way transfer pilot. | LLM Lab remains self-contained. The Attention holon pilot is integrated in PR #1838; it did not justify a module registry or external hyperedge schema. It is not evidence that cross-repository transfer is complete. |
+| [#1233](https://github.com/JM-Brun/llm-lab/issues/1233) | Typed, evidence-aware cross-graph bridges and bounded read-only traversal/query semantics. | Extend the existing `ProjectIndex` and `cross_graph_query.py`; do not create a universal graph, duplicate registry or generic edge dispatcher. |
+| [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) | Source provenance coverage, source/extraction reconciliation and locator quality. | Consult the issue and its canonical reports for current corpus counts and dispositions; do not copy volatile counts into this contract or infer evidence from catalogue-level associations. |
+| [#1306](https://github.com/JM-Brun/llm-lab/issues/1306) | Explicit source-to-collection membership decisions and their canonical report. | Membership is explicit; never infer it from tags, themes, concepts, pages, citations or dossier proximity. Consult the issue for current undecided records. |
+
+The concept relation contract and edge review are complete. The bounded query layer already supports several concept-centred paths, but it does not yet cover every graph family. The Attention composition pilot is complete and documents a read-only composition from existing owners; it does not establish a generic module identity or a need for a new schema. Source provenance and collection membership remain separately owned concerns.
+
+The route and page graph remain distinct from concept relations. The completed curriculum/navigation work is preserved in [the route reconciliation](learning-route-reconciliation-2026-11-05.md); no concept edge should generate or reorder the guided route.
 
 ## Non-goals
 
@@ -103,41 +108,12 @@ Do not duplicate existing issues:
 - No automatic promotion of source-local pedagogical nodes to canonical concepts.
 - No inference of prerequisites from order, proximity or visual layout.
 
-## Session handoff
+## Historical relation-design record
 
-Before implementation, inspect #416, #415, #130, #225, #355, #458 and the active PR queue. Reuse current issues; create a child issue only for a demonstrated gap. Keep public LLM Lab documentation complete without relying on private implementation details.
-
-
-## Initial audit of the current canonical relation registry (2026-11-05)
-
-Historical snapshot (2026-11-05): the registry then declared ten relation types and 26 edges. This section records the original gap analysis; it is not a description of current main. The contract and validator work described below were subsequently implemented, and the current inventory is 12 relation types / 124 typed edges (2026-11-23).
-
-The initial schema did not encode the above properties. The implemented contract now declares family, direction, transitivity, acyclicity, learning-dependency eligibility and inverse policy, with bilingual rationale required for learning-dependency edges. Concept endpoints remain the only supported endpoint kind; fine-grained domain/range restrictions are intentionally deferred because concepts are multi-domain. The remaining gap is not the absence of a relation schema: it is keeping the 124-edge scientific review current and validating the semantics of bridges between distinct graph families.
-
-### Concrete review cases
-
-- `token --represented-by--> token-embedding`: verify the intended reading (a token is represented by its embedding) and whether the edge's source/target wording is consistent in both locales.
-- `query/key/value --part-of--> self-attention`: verify whether these are parts of the mechanism, projections used by it, or outputs/representations; choose the relation semantics that best matches the mathematical description.
-- `attention-score --normalized-by--> softmax` and `logits --normalized-by--> softmax`: distinguish a transformation applied to a score vector from a generic “normalizes” relation; consider a relation name whose direction is unambiguous.
-- `softmax --evaluated-by--> cross-entropy`: verify the edge's intended direction and object roles (predicted distribution vs loss function).
-- `training-objective --evaluated-by--> cross-entropy`: verify whether this means “objective is measured using the loss” or “objective is the loss”; avoid conflating an optimization objective with an evaluation relation.
-- `prerequisite`: require an explicit pedagogical justification and do not infer it from curriculum order, page hierarchy, source order, or graph layout.
-
-### Proposed acceptance criteria for #416
-
-- [ ] Inventory every declared relation type and every current edge; identify unused types and undefined semantics.
-- [ ] For each type, document a precise verbal reading, source/target direction, relation family, domain/range, inverse/symmetry, transitivity (default false unless justified), and evidence requirements.
-- [ ] Decide which relation types may support learning prerequisites; only those edges may influence a guided route.
-- [ ] Review all current edges for direction and semantic fit; record rejected/ambiguous edges rather than silently coercing them.
-- [ ] Add validation for unknown concept IDs and unknown relation types; validate bilingual metadata and required semantic fields.
-- [ ] Add checks for impossible self-edges and only those cycles prohibited by the relation's declared semantics. Do not impose a global DAG on all relations.
-- [ ] Keep the registry as the single source of truth; render labels/legend from metadata, not duplicated code.
-- [ ] Confirm that the learner-facing graph, guided route, and curriculum sequence remain distinct projections.
-
-The initial audit was deliberately bounded to the registry. Later browser reviews cover rendered FR/EN graph behavior, but touch/screen-reader validation, all consumer paths and learner comprehension remain separate acceptance items.
+The initial 2026-11-05 proposal and its concrete review examples are preserved in the discussion of [#416](https://github.com/JM-Brun/llm-lab/issues/416). They are historical design evidence, not outstanding acceptance criteria. The current contract and edge-level evidence are summarized below and maintained in the linked canonical registry/audit.
 
 
-## Relation contract implemented in main (initial implementation 2026-11-05; reconciled 2026-11-23)
+## Relation contract implemented in main (initial implementation 2026-11-05; reconciled 2026-12-02)
 
 The implementation extends the existing generic `site/tools/check_concept_registry.py` validator and its shared test module. It does not add a second workflow or per-concept CI. The contract is now part of the canonical registry; this is no longer merely an interoperability-branch proposal.
 
@@ -152,7 +128,7 @@ Each relation type now declares:
 
 Every edge of a relation type marked `learning_dependency: true` must include a bilingual `rationale` mapping with non-empty `fr` and `en` values. This prevents a graph edge from silently becoming a curriculum dependency without an explicit pedagogical justification and keeps the public data contract bilingual.
 
-The initial ten relation types were annotated. The current main registry contains 12 controlled relation types and 147 typed concept edges. The edge-level semantic audit covers all 147 current assertions; re-run the exact-ID reconciliation and review whenever the registry changes. `part-of` is declared transitive and acyclic; `prerequisite` is pedagogical, acyclic and learning-relevant but not automatically transitively expanded. All other current relation types are non-transitive and do not drive learning order. No inverse relation is currently declared.
+The initial ten relation types were annotated. The current main registry contains 12 controlled relation types and 147 typed concept edges. The edge-level semantic audit covers all 147/147 current assertions; re-run the exact-ID reconciliation and review whenever the registry changes. `part-of` is declared transitive and acyclic; `prerequisite` is pedagogical, acyclic and learning-relevant but not automatically transitively expanded. All other current relation types are non-transitive and do not drive learning order. No inverse relation is currently declared.
 
 ### Domain/range boundary
 
@@ -162,21 +138,21 @@ At present, every edge has canonical concepts as both endpoints. The validator c
 
 The existing CI entry point remains `uv run python site/tools/check_concept_registry.py`; `tests/knowledge/test_concept_registry.py` covers required relation metadata, learning-dependency invariants, relation-specific cycle policy, reciprocal inverse declarations and mandatory rationale. This validator remains the single semantic schema boundary; it is not a replacement for edge-level scientific review or rendered learner validation.
 
-The relation contract and current 147-edge semantic review are complete. This is not proof that the rendered graph is pedagogically effective; manual touch-device validation remains in #416, screen-reader/navigation review in #584/#988, and learner comprehension in #447.
+The relation contract and current 147-edge semantic review are complete. This is not proof that the rendered graph is pedagogically effective or accessible. Human validation of the concept graph remains in #416; general menu/resource-map keyboard, touch and screen-reader validation is owned by #1928; the independent learner pilot is owned by #447.
 
 
 ## Edge-level review
 
-The edge-level review is documented in [`docs/audits/concept-relation-edge-review.md`](audits/concept-relation-edge-review.md). It covers all 147 current assertions across 12 relation types, including the 25 tokenizer/text-encoding assertions reviewed in the 2026-11-27 delta. The exact-ID reconciliation excludes 13 historical expressions no longer present in the registry. Re-run the review against current main whenever relations change; retain the non-exhaustive nature of conceptual relations. Rendered FR/EN graph UX, touch/screen-reader behavior and learner comprehension remain distinct validation tasks.
+The edge-level review is documented in [`docs/audits/concept-relation-edge-review.md`](audits/concept-relation-edge-review.md). It covers all 147/147 current assertions across 12 relation types, including the 25 tokenizer/text-encoding assertions reviewed in the 2026-11-27 delta. The exact-ID reconciliation excludes 13 historical expressions no longer present in the registry. Re-run the review against current main whenever relations change; retain the non-exhaustive nature of conceptual relations. Rendered FR/EN graph UX, human accessibility checks and learner comprehension remain distinct validation tasks.
 
 
-## Cross-graph interoperability: remaining contract
+## Cross-graph interoperability contract and current coverage
 
 The concept graph's relation schema is not a substitute for cross-graph bridges. Keep the following relation families distinct:
 
 | Bridge family | Canonical owners | Required interpretation |
 |---|---|---|
-| Concept ↔ page | `data/concepts.yml` and page-map metadata | A page explains or applies a concept; not proof that every page claim is supported. |
+| Concept ↔ page | `data/concepts.yml` and page-map metadata | A page explains or applies a concept; this is not proof that every page claim is supported. |
 | Concept ↔ computation | `data/concepts.yml` and `data/computational-graph.yml` | Explicit explanatory/implementation bridge; never merge concept and operation IDs. |
 | Source/extraction ↔ concept/page | `data/sources.yml`, `data/extractions/` and canonical page/concept registries | Preserve source version, extraction item and locator where available; distinguish evidence, interpretation and editorial integration. |
 | Build ↔ computation/resource/page | Build path, computational graph and `data/resources.yml` | Implementation evidence, not an Understand prerequisite. |
@@ -184,15 +160,40 @@ The concept graph's relation schema is not a substitute for cross-graph bridges.
 | Practice activity ↔ lesson/concept | Dedicated Practice pages and explicit page/anchor identities | Page-level links do not imply every activity covers every lesson or concept. |
 | Editorial story ↔ concept/source/page | Story source and dossier | Editorial order is not a learning dependency; a story remains independently readable. |
 
-#1233 owns the integrated cross-graph contract, exact endpoint identity, evidence expectations and bounded traversal tests. The current `ProjectIndex` and `cross_graph_query.py` provide a partial, read-only concept-centred query projection; they do not yet validate every bridge family, traverse historical/decision records, or provide complete Build/Practice/source coverage. Do not introduce a generic edge dispatcher or a new graph store merely to make the families look uniform.
+### Stable interoperability invariants
 
-**Remaining acceptance criteria:**
-- [ ] Define source/target identity, relation direction, semantic family and evidence requirements for each bridge that has a real use case.
-- [ ] Reuse existing validators and add only cross-family checks that no owning validator currently performs.
-- [ ] Test at least five traversals from #1233 with explicit expected paths and explicit gaps.
-- [ ] Verify that no route/prerequisite is inferred from generic semantic, computational, source or editorial edges.
-- [ ] Include negative tests for tag overlap, shared citations, filename similarity, page order and source-local node names.
-- [ ] Keep output read-only and evidence-bearing; no automatic canonical mutation.
+- Every bridge identifies both endpoint kinds and stable IDs, relation direction and the semantics of the bridge; do not merge the endpoint registries.
+- Evidence-bearing paths preserve the smallest available evidence unit: source/version, extraction item, exact locator, epistemic status, assumptions and limitations. Preserve scan/integration disposition where it qualifies interpretation.
+- Catalogue-level source associations are not item-level evidence. Candidate extraction destinations are not accepted canonical associations.
+- Source-local pedagogical IDs (including `src-` IDs) never become canonical concept IDs automatically.
+- A citation, shared tag, keyword, filename, page order, chronology, analogy or visual proximity is not sufficient to infer a semantic bridge, causal influence, scientific support or learning prerequisite.
+- Query projections remain deterministic, read-only and evidence-bearing. Missing or unsupported paths are returned as explicit gaps; they are not silently completed or converted into canonical mutations.
+- Reuse the owning validators and canonical registries. Do not add a universal edge vocabulary, duplicate graph store, generic dispatcher or new workflow merely to make heterogeneous structures look uniform.
+
+### Implemented query coverage
+
+The existing `ProjectIndex` and `cross_graph_query.py` provide a partial, read-only concept-centred projection. The tested paths include:
+
+- item-level source evidence → extraction item → source, retaining exact locator, disposition, confidence, assumptions, limitations and scan/integration status;
+- catalogue-only source associations and candidate destinations as explicit gaps, not evidence;
+- concept → page → computational node, retaining page mediation;
+- concept → route-focus group → computational node, retaining stage and `objects` / `mobilizes` roles;
+- concept → lesson → Practice page through an authored related edge;
+- concept → non-page resource → referenced page.
+
+The default `ProjectIndex` remains lightweight; the larger source/extraction/computation projection is opt-in. The scientific gold set and five selected traversal regressions are evidence for those cases only, not a general discovery-quality benchmark.
+
+### Known coverage gaps
+
+The current query layer does not yet traverse all of the following:
+
+- historical events and their source evidence;
+- Build milestone dependencies and code-verification evidence;
+- source-local pedagogical graphs and their explicitly reviewed mappings to canonical concepts;
+- structured editorial/architecture decision records;
+- page-originating reverse paths such as page → concept → extraction item → locator.
+
+These are coverage boundaries, not instructions to implement every bridge immediately. [#1233](https://github.com/JM-Brun/llm-lab/issues/1233) owns the next bounded query/evaluation decisions. [#512](https://github.com/JM-Brun/llm-lab/issues/512) owns the public interoperability mapping, claim-level provenance and selective cross-repository transfer; [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) owns source provenance/locator reconciliation; [#1306](https://github.com/JM-Brun/llm-lab/issues/1306) owns explicit source-collection membership. Consult those issues for live scope and evidence rather than copying their operational checklists or status counts here.
 
 ### Projection preservation
 
