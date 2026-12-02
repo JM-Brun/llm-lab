@@ -5,6 +5,10 @@
 **Comparison reference:** Nishanthan K, [*How Query, Key, and Value (QKV) Work in Transformers*](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a).  
 **Status:** Source-level audit and bilingual revision committed to the working branch; rendered and learner validation remain open.
 
+> **Lifecycle reconciliation — 2026-12-02:** this report remains the source-level pedagogical record for the bilingual Q/K/V lesson and its boundary with the Transformer and scaled-attention lessons. Its original validation table records the state of that audit, not the later visual evidence. The separate [`qkv-visual-comparison-2026-11-12.md`](qkv-visual-comparison-2026-11-12.md) records the subsequent visual refinement and PR-local Quarto/Chromium evidence from merged [PR #1030](https://github.com/JM-Brun/llm-lab/pull/1030). That evidence does not establish deployed-site behavior, manual assistive-technology use or learner outcomes. Keep the pedagogical and visual audits separate; do not duplicate the SVG comparison here.
+>
+> Current manual evidence owners: [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) for Q/K/V and computational-spine keyboard/touch/screen-reader observations; [#416](https://github.com/JM-Brun/llm-lab/issues/416) for concept-graph touch interaction; [#1928](https://github.com/JM-Brun/llm-lab/issues/1928) for general menu/resource-map accessibility; [#447](https://github.com/JM-Brun/llm-lab/issues/447) for the independent learner pilot, gated by #1901. None is implied complete by the source-level revision.
+
 ## 1. Evidence level and method
 
 The audit follows the repository's [Understand Path Audit](../../.agents/skills/understand-path-audit/SKILL.md) and the existing contracts for [page composition](../page-template-guide.md), [reader experience](../reader-experience-and-editorial-method.md), [content ownership](../content-section-mapping.md), and [page review status](../page-audit-inventory.md).

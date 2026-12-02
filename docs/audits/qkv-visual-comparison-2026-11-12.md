@@ -1,5 +1,7 @@
 # Q/K/V visual comparison and bounded refinement — 2026-11-12
 
+> **Lifecycle reconciliation — 2026-12-02:** this is the Q/K/V **visual and asset-evidence record**, distinct from [`qkv-pedagogical-audit.md`](qkv-pedagogical-audit.md), which owns the pedagogical/source synthesis. The rendered evidence below is tied to the 2026-11-12 PR-local browser run and the project-owned SVGs; it is not a current deployed-site check. The report itself records the remaining limits: no manual screen-reader or touch-device session, no learner study, and no verified reuse permission for the external DEV figure (keep it link-only). Current manual ownership is split between [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) (Q/K/V and computational-spine accessibility), [#416](https://github.com/JM-Brun/llm-lab/issues/416) (concept-graph touch interaction), [#1928](https://github.com/JM-Brun/llm-lab/issues/1928) (general menu/resource-map accessibility), and [#447](https://github.com/JM-Brun/llm-lab/issues/447) (learner pilot, gated by #1901). Do not merge this visual evidence with the pedagogical audit or treat automated Axe/keyboard checks as manual assistive-technology evidence.
+
 ## Decision
 
 Use Nishanthan K's illustration as a design benchmark, not as a reusable asset. The original image is linked from the canonical EN/FR Q/K/V lessons. Its figure-specific licence/permission remains unverified; do not embed, trace, crop, recolor or recreate it.

@@ -5,6 +5,8 @@
 **Comparison reference:** Rushang Chauhan, [*Embeddings: The Bridge Between Tokens and Context*](https://www.linkedin.com/pulse/embeddings-bridge-between-tokens-context-rushang-chauhan-oqpzf/); Ethayarajh (2019), [*How Contextual are Contextualized Word Representations?*](https://arxiv.org/abs/1909.00512).  
 **Status:** Source-level audit and bilingual revision committed to the working branch; rendered and learner validation remain open.
 
+> **Lifecycle reconciliation — 2026-12-02:** this report preserves the 2026-11-10 source-level synthesis and the specific micro-workbench, metadata, lint and test evidence recorded in its validation table. Those results are tied to that audit snapshot; they are not a current CI certificate, rendered browser review or learner outcome. Use the cumulative [`page-audit-evidence-log.md`](page-audit-evidence-log.md) for cross-page evidence and [`docs/content-section-mapping.md`](../content-section-mapping.md) / [`docs/learning-path.md`](../learning-path.md) for current page-role and route contracts. The external Rushang Chauhan illustration remains subject to asset-specific rights review under [#156](https://github.com/JM-Brun/llm-lab/issues/156); retaining its link or audit does not grant reuse permission. No page approval is implied by this report.
+
 ## 1. Evidence level and method
 
 The audit follows the repository's [Understand Path Audit](../../.agents/skills/understand-path-audit/SKILL.md) and the existing contracts for [page composition](../page-template-guide.md), [reader experience](../reader-experience-and-editorial-method.md), [content ownership](../content-section-mapping.md), and [page review status](../page-audit-inventory.md).
