@@ -24,121 +24,16 @@ The shared [reader-experience and editorial method](reader-experience-and-editor
 
 ## 2. Target information architecture
 
-Organize the learning experience around **two distinct learning paths** that share one evolving knowledge corpus. The Theory / Understand path teaches the conceptual and scientific account of LLMs; the Build path teaches the implementation and experimental construction of a small GPT from scratch. They have different learning outcomes, progression orders, prerequisites and completion criteria. Neither is a required continuation of the other. Maintain one conceptual source of truth; translations are alternate presentations of the same structure, not separate pedagogical tracks.
+The curriculum covers two independent primary learning paths: **Theory / Understand**, which explains the scientific and conceptual mechanisms of LLMs, and **Build**, which develops the ability to implement, train, validate and use a small GPT. **Deepen** and **Practice & experiment** support either path; they are not additional mandatory curricula.
 
-Deepen and Practice & experiment are supporting destinations that can enrich either path; they are not additional linear curricula.
+This document assesses whether the relevant topics are covered. It does not define a second route, milestone sequence, computational graph, page contract or exercise framework. Use the canonical owners:
 
-### Path A — Theory / Understand
+- [Learning path](learning-path.md) for the Understand progression, Build milestones, prerequisites, branches and completion evidence.
+- [Canonical computational spine](canonical-computational-spine.md) for the shared prediction mechanism and its distinct inference, scoring, evaluation and training uses.
+- [Content-section mapping](content-section-mapping.md) for page-level explanation ownership and destination classification.
+- [Reader experience and editorial method](reader-experience-and-editorial-method.md) for page types, source synthesis, scientific quality, experiments, navigation and dedicated practice companions.
 
-#### Entry and progression of the Theory path — big-picture overview
-
-Purpose: form a correct mental model of the complete system before studying every detail.
-
-- Explain what an autoregressive LLM does, its inputs and outputs, what training optimizes, and how the main components connect.
-- Give a compact historical frame for the conceptual breakthrough: the limits of recurrent sequence processing, the role of attention, the 2017 Transformer, and the later reuse of pretrained models. Link to the dedicated history page for chronology and detail.
-- Explain the transferable-pretraining idea at overview level: a general next-token objective can produce a reusable foundation for downstream tasks, without implying that every task was an explicit training objective.
-- Introduce in-context learning and context engineering at the level needed to distinguish use-time context from parameter updates; retain the distinction between zero-shot/few-shot prompting, parameter adaptation, and RAG as external retrieval/injection. Link to their canonical lessons rather than reproducing their mechanisms here.
-- Preserve the transfer caveat: reuse is not universal or automatic; it depends on data, task and evaluation.
-- Mention scaling, emergence and post-training as later developments that broadened capability and usability, but reserve their quantitative, mechanistic, methodological and scientific-debate details for their dedicated concept pages. Keep the emergence discussion and its references in the dedicated emergence lesson.
-- Prefer a coherent visual map, a small number of clear diagrams, and a concise narrative.
-- Keep mathematics light initially, but avoid misleading simplifications; link to the precise formulation.
-- Make every major component clickable or otherwise directly linked to its concept page and relevant experiment.
-- This level should be useful even to readers who do not intend to follow a complete course.
-
-The 3Blue1Brown video is a useful reference for the role of a visual overview, not a template to copy or a substitute for LLM Lab's own map.
-
-### Path B — Build: guided model construction
-
-Purpose: provide an independent, dependency-aware route from text to a working small language model. This is the **Build path**, not a second presentation of the Theory path and not a sequence that Theory learners must complete. It follows the minimal inference dependency chain first, then joins the separate training-data branch when parameter learning is introduced. The milestone IDs are shared with the bilingual Build path and [the canonical learning-path crosswalk](learning-path.md).
-
-**Inference branch — build and inspect a model with fixed parameters:**
-
-1. **G0 — Define the target:** select the small decoder-only GPT scope and distinguish it from other LLM families.
-2. **G1 — Prepare prompt text:** tokenize text and identify vocabulary, token IDs and special tokens.
-3. **G3 — Represent tokens:** embedding lookup, positional information and the required tensor shapes.
-4. **G4 — Implement attention:** Q/K/V, attention, causal masking and multi-head computation.
-5. **G5 — Assemble the GPT:** residual connections, normalization, MLP/FFN blocks and output projection.
-6. **G6 — Predict and select:** vocabulary logits, probability distributions and token-selection rules.
-7. **G7 — Demonstrate inference:** run the autoregressive decoding loop with fixed, initially random parameters. This demonstrates mechanics, not useful language generation.
-
-**Training-data branch — prepare the data needed for parameter learning:**
-
-- **G1b — Prepare corpus and tokenizer:** establish provenance and eligibility, parse/filter/deduplicate, define evaluation splits, and fit/freeze the tokenizer. This follows the shared text/tokenization foundation but is not required for the inference branch.
-- **G2 — Create training examples:** construct context windows, shifted inputs/targets, batches and masks from token streams. G2 depends on the prepared corpus/tokenizer (G1b) and joins the model path at G8; it is not a prerequisite for G3–G7.
-
-**Parameter-learning and verification path:**
-
-8. **G8 — Train and validate:** align logits and targets, calculate the objective/loss, backpropagate, update parameters, validate and checkpoint. This requires both the model path and the G1b → G2 data branch.
-9. **G9 / E1 — Verify and evaluate:** compare compatible references and use task-appropriate baselines, metrics, uncertainty and error analysis. Evaluation remains cross-cutting even though G9 is the practical verification checkpoint.
-
-**Separate adaptation branch:** pretrained checkpoint loading, classification, instruction SFT, LoRA and quantization. This branch reuses learned parameters; it is not a stage of training a GPT from random initialization.
-
-Use Raschka's *LLMs from Scratch* as an important implementation and coverage reference, not as a chapter structure to mirror. Connect the build path to concept pages, experiments, mathematical explanations, critical analysis, and tests.
-
-### Supporting destinations — Deepen and Practice
-
-**Deepen** provides optional advanced mathematical, technical, architectural and research detail relevant to either path. **Practice & experiment** provides exercises, executable experiments and tests that may reinforce either path. Each resource should identify its target path(s); neither destination creates a third or fourth mandatory curriculum.
-
-#### Deepen — deep dives and open exploration
-
-Purpose: let readers pursue a question without completing either primary path first.
-
-- Define notation, state assumptions, explain local prerequisites, and include a worked example or derivation where appropriate.
-- Link to the big-picture component, guided-path position, prerequisite concepts, related concepts, experiments, tests and sources.
-- Support lateral exploration rather than only forward/backward navigation.
-- Explain why a prerequisite matters and, where practical, offer a short recap or expandable explanation.
-- Include counterexamples and failure conditions where they clarify the limits of an intuition or claim.
-- Keep advanced topics optional unless needed to understand the core model.
-
-Deep-dive clusters include data/representation; tensors and probability; attention and architecture; training and generation; fine-tuning and efficiency; and critical evaluation (leakage, contamination, uncertainty, ablations, representation geometry and reproducibility).
-
-### Laboratory layer — diagrams, animations, interactions, experiments
-
-The laboratory identity must be substantive, not just branding. Visual material and interactivity should answer specific learning questions.
-
-- **System diagrams:** component relationships, data flow, tensor shapes, and differences between training and inference.
-- **Animated explanations:** sequential operations, attention weighting, token-by-token generation, gradient updates, or other genuinely dynamic mechanisms.
-- **Interactive visualizations:** controls with visible consequences, such as sequence length, attention masks, temperature, top-k/top-p, learning rate, or embedding geometry.
-- **Runnable experiments:** a question, baseline, method, observable result, interpretation, and limitations.
-- **Tests and counterexamples:** unit/property tests and minimal examples exposing shape errors, leakage, incorrect assumptions, or cases where a heuristic fails.
-
-Prioritize explanatory value over novelty. A static diagram is preferable to an animation that adds no insight. An interactive widget is justified only if manipulation reveals a relationship that a static explanation would communicate less effectively.
-
-Each artifact should state what it represents, assumptions, what the reader can change, what to observe, and what cannot be concluded. Provide accessible text and a non-interactive fallback. Avoid duplicating core model logic in JavaScript when Python can be reused safely; choose technologies according to portability, maintainability, reproducibility and GitHub Pages constraints.
-
-### Page contract and navigation
-
-Major topics should provide, as appropriate:
-- **Role in the system:** why the concept exists.
-- **Inputs → operation → outputs:** ideally a diagram, including shapes and notation when relevant.
-- **Intuition and precise formulation:** separated where useful, without contradiction.
-- **Explore:** prerequisites, related concepts, guided path and relevant experiment.
-- **Verify:** worked example, tests, implementation or source evidence where available.
-- **Limits:** assumptions, misconceptions, counterexamples and open questions.
-
-Overviews should remain concise and link outward; deep dives should own detailed explanations to avoid duplicated derivations. Not every page needs every artifact; omissions should reflect the topic's scope.
-
-### Concept dependencies and implementation gates
-
-`raw text → tokens/IDs → context windows + shifted targets`
-
-`token IDs → embeddings + positional information → Transformer blocks → contextual states → logits/probabilities`
-
-`logits + aligned targets → loss → gradients → optimizer updates → trained checkpoint`
-
-`trained checkpoint → autoregressive decoding → generated sequence`
-
-`pretrained checkpoint → task/adaptation head or SFT → adapted model` (separate branch)
-
-`evaluation protocol` is cross-cutting: it informs data selection, training decisions, reference checks, generation analysis and adaptation; it is not a final computational stage.
-
-These dependencies guide navigation but are not rigid gates to reading. Introduce concepts intuitively when useful, then link to rigorous derivations. Deep dives must also be accessible from search, glossary entries, diagrams and related-concept links.
-
-Before implementing a downstream mechanism, identify its few genuinely essential prerequisites and review those against the private acquired/to-review/missing knowledge inventory. If one is missing, teach or test that specific concept at the point of use before proceeding. Do not require completion of a general mathematics or tensor curriculum when a local explanation and a small checked operation are sufficient. This gate applies to implementation scope, not to reading the overview or accessing optional deep dives.
-
-### Exercises
-
-Keep exercises distinct from lesson prose, with stable exercise IDs across translations. Each exercise links to its concept page and guided-path context; concept pages link back to relevant exercises. Hide answers by default and distinguish conceptual checks, code tasks, and experimental investigations.
+The two paths share concepts but not a mandatory order. Coverage in one destination does not imply that a topic must be duplicated in another; use contextual links to connect their distinct learning outcomes.
 
 ## 3. Coverage map against Raschka
 
@@ -210,13 +105,13 @@ This is a targeted gap analysis, not an instruction to add all the material now.
 
 ## 5. Suggested sequencing and gates
 
-1. **Inventory first:** map every existing page to the plan; identify duplicates, gaps, language asymmetry, and missing cross-links.
-2. **Minimum-knowledge gate:** check only the essential concepts needed for the next implementation step against `career-knowledge`. Introduce the required operation locally; do not make optional mathematical depth a global prerequisite.
-3. **Improve existing pages:** correct claims, equations, terminology, counterexamples, references and figures before adding new pages.
-4. **Plan review:** confirm scope and ordering; mark each planned module core or optional.
-5. **Exercise framework:** create the navigation and link convention first; populate only after course concepts and prerequisite knowledge are validated.
-6. **New concept pages:** add one canonical bilingual pair at a time, only for a real gap.
-7. **Implementation and experiments:** only after the relevant knowledge gate, with explicit tests, baselines, provenance and limitations.
+This plan is not an execution schedule. Do not use a fixed sequence of documentation tasks or a second checklist here.
+
+- For external-resource comparison and selective integration, follow the [source-to-learning integration workflow](workflows/source-to-learning-system-integration.md).
+- For page creation, revision, bilingual parity and scientific/rendered review, follow the [reader experience and editorial method](reader-experience-and-editorial-method.md).
+- Improve an existing canonical explanation before proposing a new page; a coverage gap is not automatically a new-page requirement.
+- Apply prerequisite gates just in time to the specific implementation or experiment. The [roadmap](roadmap.md) defines the strategic quality gates; the learning path defines pedagogical and implementation dependencies.
+- Track actionable work, priority, ownership and execution order only in GitHub Issues and Pull Requests, under the [issue-governance contract](issue-governance.md).
 
 ## 6. Definition of coverage
 
