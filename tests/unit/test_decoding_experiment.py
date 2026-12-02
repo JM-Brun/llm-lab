@@ -40,9 +40,7 @@ def test_decoding_experiment_compares_distribution_and_selection() -> None:
         assert np.isclose(sum(row["probabilities"]), 1.0)
     for row in (baseline, cold, hot, top_k, top_p):
         assert sum(row["sample_counts"]) == row["sample_count"] == 10_000
-        for probability, count in zip(
-            row["probabilities"], row["sample_counts"], strict=True
-        ):
+        for probability, count in zip(row["probabilities"], row["sample_counts"], strict=True):
             if probability == 0:
                 assert count == 0
         np.testing.assert_allclose(
