@@ -1,6 +1,6 @@
 # External-source to learning-system integration workflow
 
-**Status:** normative project workflow · **Version:** 1.3 · **Last reviewed:** 2026-11-27  
+**Status:** normative project workflow · **Version:** 1.3 · **Last reviewed:** 2026-12-02  
 **Related collection:** [Q/K/V source collection](../source-reviews/qkv-source-collection.md)  
 **Validation protocol:** [Source-to-knowledge validation](source-to-knowledge-validation.md)
 
@@ -18,7 +18,7 @@ Convert external learning resources into a traceable, critically assessed contri
 
 The unit of work is the **atomic contribution**, not the article.
 
-## 2. Keep six models separate
+## 2. Keep seven models separate
 
 Never collapse these structures into one graph or one sequence:
 
@@ -30,7 +30,7 @@ Never collapse these structures into one graph or one sequence:
 6. **Canonical learning routes and site navigation:** intended learner progression, page ownership, optional depth and implementation route.
 7. **Canonical computational graph:** LLM Lab's own computation/dataflow model in `data/computational-graph.yml`. It may be informed by validated source items, but is not the source-local process graph, concept graph, teaching route or page-navigation graph.
 
-A seventh cross-cutting record tracks visual assets and reuse rights. The source's teaching order is not automatically a prerequisite graph; a semantic relation is not automatically a pedagogical dependency. A source-local computational/process relation is not automatically an edge in LLM Lab's canonical computational graph: verify operation identity, direction, abstraction level, architecture assumptions and evidence before proposing a change to `data/computational-graph.yml`.
+A separate cross-cutting record tracks visual assets and reuse rights. The source's teaching order is not automatically a prerequisite graph; a semantic relation is not automatically a pedagogical dependency. A source-local computational/process relation is not automatically an edge in LLM Lab's canonical computational graph: verify operation identity, direction, abstraction level, architecture assumptions and evidence before proposing a change to `data/computational-graph.yml`.
 
 ## 3. Workflow stages and gates
 

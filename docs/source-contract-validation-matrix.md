@@ -1,12 +1,14 @@
 # Source contract: validation matrix
 
-**Status:** implementation plan for validator v1; this document does not claim that every rule below is enforced today.
+**Status:** historical validator-v1 design and coverage matrix; it does not claim that every proposed rule is enforced today.
 **Canonical implementation:** `site/tools/check_source_catalogue.py`.
 **Canonical vocabularies:** `data/source-taxonomy.yml`.
 **Parent contract:** [Source catalogue and extraction data contract](source-catalogue-schema.md).
 **Related architecture:** [Source lineage architecture](source-lineage-architecture.md).
 
 This matrix separates structural invariants from evidence-dependent editorial requirements. It is intended to guide incremental validator changes without turning unknown metadata into false errors or breaking historical records.
+
+> **Lifecycle note — 2026-12-02.** This file preserves the validator-v1 design and 2026-11-19 as-built/compatibility snapshots; its incremental sequence and historical “next bounded work” sections are not a live task list. The collection-field guard from PR #1315 and the source/extraction validator-coverage work tracked by [#1226](https://github.com/JM-Brun/llm-lab/issues/1226) are closed. Current source-corpus dispositions and provenance/locator review belong to [#1211](https://github.com/JM-Brun/llm-lab/issues/1211); collection membership decisions belong to [#1306](https://github.com/JM-Brun/llm-lab/issues/1306); claim-level relation semantics remain coordinated through [#512](https://github.com/JM-Brun/llm-lab/issues/512) and [#416](https://github.com/JM-Brun/llm-lab/issues/416). The current #1211 snapshot (2026-11-30) is 179 source records, 138 extraction files and 654 items. Older corpus counts in this matrix are historical baselines, not current measurements. Use the executable validator and its tests as the authority for enforced behavior; verify the live owner issue before proposing changes.
 
 ## Severity model
 
