@@ -93,7 +93,7 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 | Porte | Identifiant | Page FR / EN (identifiants canoniques) | Issue de page | Concepts explicitement reliés dans le registre |
 |---:|---|---|---|---|
 | 01 | `zipf-law` | `fr/advent-calendar-story-day-01` / `en/advent-calendar-story-day-01` | [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) | `word-frequency-distribution`, `zipf-law` |
-| 02 | `information-and-surprisal` | `fr/surprisal-information-content` / `en/surprisal-information-content` | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | À réconcilier |
+| 02 | `information-and-surprisal` | `fr/surprisal-information-content` / `en/surprisal-information-content` | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | `conditional-distribution`, `surprisal`, `teacher-forcing` |
 | 03 | `tokenizer-as-compression-engineer` | `fr/tokenizer-design-evaluation` / `en/tokenizer-design-evaluation` | [#1667](https://github.com/JM-Brun/llm-lab/issues/1667) | `tokenizer-evaluation`, `token-fertility`, `multilingual-tokenization` |
 | 04 | `geometry-of-meaning` | `fr/linearite-embeddings` / `en/embedding-linearity` | [#1668](https://github.com/JM-Brun/llm-lab/issues/1668) | À réconcilier |
 | 05 | `contextual-meaning` | `fr/contextualized-representations-advanced` / `en/contextualized-representations-advanced` | [#1669](https://github.com/JM-Brun/llm-lab/issues/1669) | `contextualized-representation` |
@@ -119,6 +119,8 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 
 **Lecture de cet index :** les références de pages et d’issues sont reprises du manifeste. Les concepts listés sont uniquement ceux dont les ressources référencent explicitement les pages correspondantes dans le registre au moment de cette révision. Le crosswalk complet est une tâche de #1513 : il faut examiner les concepts réellement mobilisés par chaque histoire, pas simplement recopier tous les concepts associés à une page plus large ou créer un concept par mot-clé.
 
+**Note de réconciliation — porte 02 :** les trois identifiants indiqués dans le tableau sont exactement ceux dont les ressources FR/EN référencent actuellement les deux pages du jour 2. Le modèle individuel identifie cinq autres concepts centraux mobilisés (`observed-target`, `entropy`, `sequence-likelihood`, `log-likelihood`, `negative-log-likelihood`) qui ne sont pas encore associés à ces pages dans `data/concepts.yml`. Le crosswalk de la porte 02 est donc factuellement renseigné, mais sa couverture sémantique reste à examiner dans #1666 ; ne pas interpréter la liste actuelle comme une validation exhaustive.
+
 ### 1.6 Modèle de relations entre les objets
 
 - Le calendrier **présente** une histoire ; il ne crée pas une relation de prérequis.
@@ -130,6 +132,16 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 - #1664 **coordonne** le bar éditorial partagé des cinq premières histoires ; elle ne remplace pas leurs issues individuelles.
 
 Ces relations sont des relations de gestion et de représentation éditoriale. Elles ne doivent pas être ajoutées comme relations sémantiques au graphe `data/concepts.yml` sans justification conceptuelle.
+
+### 1.7 Sémantique des statuts
+
+Les statuts présents à plusieurs niveaux ne sont pas interchangeables :
+
+- `keywords: status:published` dans le front matter d’une page Quarto décrit sa disponibilité/publication sur le site.
+- `page_status` dans `data/calendars/advent-2026.yml` décrit l’état de réalisation de la porte au regard du calendrier (`reuse-audit`, `create`, `in-progress`, `published`). Une page peut donc être accessible sur le site alors que sa porte reste en cours de vérification ou d’acceptation éditoriale.
+- `model.status` dans un modèle individuel décrit l’état de ce document de modélisation, pas celui de la page publiée ni celui de la porte.
+
+Pour le jour 2, `status:published` dans les pages FR/EN, `page_status: in-progress` dans le manifeste et `model.status: in-progress` dans le modèle individuel décrivent ainsi trois objets différents. Ils ne constituent pas une contradiction. La validation scientifique, visuelle, d’accessibilité et apprenante reste suivie dans l’issue propriétaire.
 
 ## 2. Meta — métadonnées de la modélisation commune
 
