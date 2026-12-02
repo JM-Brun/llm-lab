@@ -1,5 +1,9 @@
 # Training/inference concepts integration audit — 2026-11-06
 
+> **Lifecycle reconciliation — 2026-12-02:** this is a dated source-level audit, not an open implementation checklist. The reader-facing gaps identified here were corrected by merged [PR #601](https://github.com/JM-Brun/llm-lab/pull/601): teacher forcing was added to the bilingual training-examples lessons, prefill/incremental decode to generation, and the glossary was aligned. PR #601 passed Python CI (274 tests) and Quarto render/static checks; its conditional browser steps were skipped. The later [PR #1652](https://github.com/JM-Brun/llm-lab/pull/1652) further clarified prefill versus teacher forcing versus free-running feedback and extended existing Practice exercises. Do not interpret the historical “Validation required” section below as a current CI gate or as evidence of browser, manual-accessibility or learner validation.
+
+The current computational semantics are owned by [`docs/canonical-computational-spine.md`](../canonical-computational-spine.md); curriculum stages and pedagogical dependencies by [`docs/learning-path.md`](../learning-path.md) and [`data/guided-route.yml`](../../data/guided-route.yml). Parent architecture issue [#575](https://github.com/JM-Brun/llm-lab/issues/575) is closed; remaining reader-facing/manual accessibility evidence is owned by [#584](https://github.com/JM-Brun/llm-lab/issues/584) and [#1901](https://github.com/JM-Brun/llm-lab/issues/1901), while independent learner evidence is gated under [#447](https://github.com/JM-Brun/llm-lab/issues/447). The source IDs that were absent at the audit baseline were not made canonical by this lesson correction; source provenance remains under [#1211](https://github.com/JM-Brun/llm-lab/issues/1211).
+
 ## Audit correction
 
 The previous version of this document overstated the state of the bilingual lessons and source catalogue.
