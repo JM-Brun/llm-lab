@@ -76,7 +76,7 @@ $$
   <span>La page suit la branche <em>scoring / évaluation</em> : les tokens de la continuation sont connus. Génération et apprentissage réutilisent la même distribution prédictive, mais répondent à d'autres objectifs.
 </div>
 
-## Le point de départ : un modèle prédit le prochain token un modèle prédit le prochain token
+## Le point de départ : un modèle prédit le prochain token
 
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir des tokens déjà présents dans le contexte, il calcule une distribution de probabilité sur les tokens susceptibles de venir ensuite. On peut écrire cette opération :
 
