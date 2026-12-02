@@ -47,6 +47,8 @@ Un tokenizer doit découper le même texte en unités que le modèle pourra trai
 
 *Calendrier de l’Avent 2026 · Porte 3 · environ 15 minutes*
 
+> **Prérequis** — Aucun prérequis technique n’est nécessaire. Il suffit de distinguer le texte source de la séquence de tokens qu’un modèle reçoit ; la page [Données textuelles](text-data.qmd) présente le pipeline complet.
+
 ::: {.callout-note .learning-outcomes collapse="true" title="Objectifs d’apprentissage"}
 À l’issue de cette page, vous pourrez :
 - expliquer comment la taille du vocabulaire interagit avec les paramètres et les budgets d'entraînement ;
@@ -132,9 +134,12 @@ Les études sur les coûts multilingues n'emploient pas toujours les mêmes mét
 |---|---|---|
 | **Nombre de tokens** | Longueur produite pour un texte donné | Dépend du texte, du tokenizer, de sa version et de la normalisation |
 | **Fertilité** | Souvent, nombre moyen de sous-tokens par mot de référence | La définition du « mot » et le traitement de la ponctuation peuvent varier ; préciser le dénominateur |
-| **Caractères ou octets par token** | Rapport entre la longueur du texte source et le nombre de tokens | Les caractères Unicode, les points de code et les octets UTF-8 sont des unités différentes |
+| **Taux tokens/octet** | $N_{\text{tokens}}/N_{\text{octets UTF-8}}$ pour un texte et une normalisation fixés | Dépend de l'encodage, du texte et du prétraitement ; les caractères, points de code et octets ne sont pas interchangeables |
+| **Octets par token** | Rapport inverse : $N_{\text{octets UTF-8}}/N_{\text{tokens}}$ | Une moyenne peut masquer les différences entre langues, scripts et types de texte |
 | **Couverture du vocabulaire** | Capacité à représenter les unités d'entrée sans recourir à un token inconnu, selon le système | Couverture complète ne signifie pas segmentation efficace ni bonne qualité en aval |
 | **Qualité en aval** | Résultat sur une tâche définie, par langue et type de texte | Nécessite des budgets et des conditions d'évaluation comparables ; ne se déduit pas d'une métrique intrinsèque |
+
+Le taux tokens/octet décrit une densité de segmentation ; ce n’est pas, à lui seul, un taux de compression binaire ni une longueur de code en bits. Pour parler de compression au sens informationnel, il faudrait préciser le code et le modèle probabiliste utilisés.
 
 Pour une comparaison équitable, rapportez les métriques par langue et type de texte, et gardez séparés **coût de représentation**, **coût système** et **qualité de la tâche**. Une baisse de longueur est un résultat réel, mais elle ne suffit pas à démontrer une amélioration globale.
 
@@ -145,7 +150,7 @@ Une comparaison défendable commence par fixer ce qui doit rester identique et p
 1. Fixer les textes, l'encodage, le nettoyage et le traitement des documents.
 2. Enregistrer le tokenizer exact, la version du package, l'identifiant d'encodage et les paramètres.
 3. Comparer les tokens visibles et les longueurs ; ne pas comparer des IDs entre vocabulaires comme des valeurs sémantiques communes.
-4. Ventiler les résultats par langue, écriture et type de texte, pas seulement par moyenne globale.
+4. Ventiler les résultats par langue, écriture et type de texte, pas seulement par moyenne globale. Pour comparer des langues sur un même contenu, utiliser si possible des textes parallèles alignés ; une traduction n'a toutefois ni la même longueur brute ni nécessairement les mêmes unités lexicales. Des corpus natifs répondent à une autre question et doivent être analysés séparément.
 5. Contrôler la taille du vocabulaire, les tokens spéciaux, la couverture et la troncature.
 6. Évaluer séparément qualité en aval, latence, mémoire, débit et coût.
 7. Publier les limites : corpus, versions, normalisation, langues couvertes et incertitudes.
@@ -179,6 +184,14 @@ Les mécanismes d'apprentissage et d'encodage de WordPiece et Unigramme sont dé
 ## S'exercer
 
 L'inspection reproductible d'un tokenizer réel et les exercices associés à la chaîne texte → tokens → identifiants sont regroupés dans la page dédiée [Exercices — Données textuelles](exercises-text-data.qmd#tokenizer-huggingface-probe). Cette page de pratique peut évoluer sans alourdir le récit.
+
+## À retenir
+
+- Un tokenizer qui produit moins de tokens réduit certaines longueurs de séquence, mais peut augmenter la taille du vocabulaire et le coût de la projection de sortie.
+- Le nombre de tokens n'est ni une mesure universelle de compression en bits, ni un indicateur suffisant de qualité.
+- Une comparaison défendable fixe les textes, la normalisation, les versions, les dénominateurs et les budgets ; elle sépare les résultats par langue et par tâche.
+
+Il n’existe donc pas de meilleur tokenizer indépendamment d’un corpus, d’une architecture, d’un budget et d’un usage.
 
 ## Pour aller plus loin
 
