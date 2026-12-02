@@ -195,6 +195,27 @@ def test_level_zero_requires_no_positive_evidence(tmp_path: Path) -> None:
     assert any("level 0 must not claim positive evidence" in error for error in errors)
 
 
+def test_not_audited_is_distinct_from_zero_coverage(tmp_path: Path) -> None:
+    record = _valid_record()
+    record["coverage"]["fr"]["experiment"] = {
+        "level": "not_audited",
+        "rationale": "This dimension has not been reviewed.",
+        "evidence": [],
+    }
+
+    assert _validate(tmp_path, {"schema_version": 1, "misconceptions": [record]}) == []
+
+    record["coverage"]["fr"]["experiment"]["evidence"] = [
+        {
+            "document": "docs/protocol.md",
+            "anchor": "protocol",
+            "status": "proposed",
+        }
+    ]
+    errors = _validate(tmp_path, {"schema_version": 1, "misconceptions": [record]})
+    assert any("not_audited must not claim evidence" in error for error in errors)
+
+
 def test_registry_rejects_parallel_domain_or_resource_fields(tmp_path: Path) -> None:
     record = _valid_record()
     record["domains"] = ["architectures-mechanisms"]
