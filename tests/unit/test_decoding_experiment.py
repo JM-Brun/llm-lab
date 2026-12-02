@@ -34,9 +34,7 @@ def test_decoding_experiment_compares_distribution_and_selection() -> None:
     assert np.count_nonzero(top_k["probabilities"]) == 2
     assert 0 < top_p["retained_mass_before_renormalization"] < 1
     assert np.count_nonzero(top_p["probabilities"]) == 3
-    assert np.count_nonzero(top_p["probabilities"]) != np.count_nonzero(
-        top_k["probabilities"]
-    )
+    assert np.count_nonzero(top_p["probabilities"]) != np.count_nonzero(top_k["probabilities"])
 
     for row in data["results"]:
         assert np.isclose(sum(row["probabilities"]), 1.0)
@@ -67,12 +65,8 @@ def test_decoding_experiment_reproduces_the_recorded_report() -> None:
         assert observed["selected_index"] == expected["selected_index"]
         assert observed["sample_count"] == expected["sample_count"]
         assert observed["seed"] == expected["seed"]
-        np.testing.assert_allclose(
-            observed["probabilities"], expected["probabilities"], rtol=1e-12
-        )
-        np.testing.assert_allclose(
-            observed["entropy_nats"], expected["entropy_nats"], rtol=1e-12
-        )
+        np.testing.assert_allclose(observed["probabilities"], expected["probabilities"], rtol=1e-12)
+        np.testing.assert_allclose(observed["entropy_nats"], expected["entropy_nats"], rtol=1e-12)
         np.testing.assert_allclose(
             observed["retained_mass_before_renormalization"],
             expected["retained_mass_before_renormalization"],
