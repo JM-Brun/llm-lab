@@ -73,6 +73,8 @@ Dated audit reports and review evidence are organized in [audits/](audits/). The
 
 Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). Consult GitHub issues and pull requests for live status and follow-up ownership.
 
+For the next focused pass on documentation lifecycle and stale checklists, consult the [2026-12-02 rationalization handoff](archive/operational-handoffs/documentation-rationalization-next-session-2026-12-02.md). It is a dated session aid, not a second backlog.
+
 ## Maintenance rule
 
 Update this index only when a canonical entry point, ownership boundary or task route changes. Keep detailed rules in their owning documents. Generated inventories and reports should be derived from canonical files; do not hand-maintain counts here. Review links and task routes when adding, renaming or retiring a major workflow, skill, schema or tool.
