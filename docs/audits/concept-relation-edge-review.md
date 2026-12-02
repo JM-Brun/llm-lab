@@ -1,7 +1,17 @@
 # Concept relation edge review
 
+> **Lifecycle reconciliation — 2026-12-02:** This is a cumulative, append-only semantic evidence record, not a live issue/status ledger. The latest semantic/consumer reconciliation is the 2026-11-30 update: [PR #1806](https://github.com/JM-Brun/llm-lab/pull/1806) merged on 2026-11-27 and establishes **147/147 relation assertions reviewed** plus the consumer boundary. Earlier counts (26, 66, 122, 124) and intermediate task lists below are historical snapshots; do not treat them as current coverage.
+>
+> Current ownership has changed since the older sections:
+> - [#416](https://github.com/JM-Brun/llm-lab/issues/416) remains open for real touch-device validation of the concept graph and its selection/navigation behavior.
+> - [#584](https://github.com/JM-Brun/llm-lab/issues/584) and [#988](https://github.com/JM-Brun/llm-lab/issues/988) are closed. Their remaining manual accessibility work was transferred to successor [#1901](https://github.com/JM-Brun/llm-lab/issues/1901), which explicitly owns the deferred manual Q/K/V and computational-spine screen-reader, keyboard/touch and native-breadcrumb observations. Its deferred status is not evidence that these checks were performed.
+> - [#1928](https://github.com/JM-Brun/llm-lab/issues/1928) is the current owner for general manual accessibility of the menu and resource map; it is distinct from graph-specific interaction (#416) and the Q/K/V/computational-spine checks (#1901).
+> - [#447](https://github.com/JM-Brun/llm-lab/issues/447) remains the owner of the independent learner pilot.
+>
+> **Classification decision:** keep this long-form report in `docs/audits/`. Its sequential sections preserve the evolution of the edge inventory, semantic decisions and evidence. Do not split it into per-issue documents or copy its remaining checks into another Markdown backlog.
+>
 **Date:** 2026-11-05  
-**Status:** source-semantic review covers all 122 current retained assertions (66 initial + 54 subsequent review + 2 audited on 2026-11-25). Rendered graph usability, browser/accessibility, and learner validation remain open  
+**Historical status at the 2026-11-25 update:** source-semantic review covered 122 retained assertions (66 initial + 54 subsequent review + 2 audited on 2026-11-25). The later 2026-11-30 reconciliation supersedes this count with 147/147 reviewed assertions. Rendered graph usability, browser/accessibility, and learner validation remain separate evidence gates  
 **Canonical data:** [`data/concepts.yml`](../data/concepts.yml)  
 **Tracking:** [LLM Lab #416](https://github.com/JM-Brun/llm-lab/issues/416), [merged validator PR #520](https://github.com/JM-Brun/llm-lab/pull/520)
 
