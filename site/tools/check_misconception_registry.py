@@ -37,15 +37,15 @@ def _anchors(source: str) -> set[str]:
 def _has_local_success_criterion(source: str, anchor: str) -> bool:
     """Check that a level-3 task has its own criterion before the next section/task."""
     escaped = re.escape(anchor)
-    marker = re.search(rf"\\{{#{escaped}\\}}|\\bid=[\"']{escaped}[\"']", source)
+    marker = re.search(rf"\{{#{escaped}\}}|\bid=[\"']{escaped}[\"']", source)
     if marker is None:
         return False
     tail = source[marker.end() :]
     boundaries = [
         match.start()
         for pattern in (
-            r"^#{1,6}\\s",
-            r"\\{#[a-z0-9][a-z0-9-]*\\}|<a\\s+[^>]*\\bid=[\"'][a-z0-9][a-z0-9-]*[\"']",
+            r"^#{1,6}\s",
+            r"\{#[a-z0-9][a-z0-9-]*\}|<a\s+[^>]*\bid=[\"'][a-z0-9][a-z0-9-]*[\"']",
         )
         if (match := re.search(pattern, tail, re.MULTILINE))
     ]
