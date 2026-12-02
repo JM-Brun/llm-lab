@@ -89,7 +89,7 @@ Cette illustration originale s'inspire de [Ethayarajh (2019), *How Contextual ar
 Les dépendances entre positions ne se limitent pas à l’ambiguïté d’un mot : elles peuvent aussi concerner la référence d’un pronom. Cet exemple demande davantage d’analyse linguistique et est réservé à l’[approfondissement sur les représentations contextualisées](contextualized-representations-advanced.qmd).
 
 
-Le fil rouge se prolonge ensuite avec « Vous savez, moi je ne crois pas… ». Les tokens ajoutés occupent de nouvelles positions ; ils peuvent influer sur les états calculés à ces positions et aux suivantes, sans modifier les états déjà calculés aux positions antérieures dans un GPT causal.
+La réponse commence ensuite par « Vous savez, moi je ne crois pas… ». Les tokens ajoutés occupent de nouvelles positions ; ils peuvent influer sur les états calculés à ces positions et aux suivantes, sans modifier les états déjà calculés aux positions antérieures dans un GPT causal.
 
 Dans un GPT causal, le préfixe accessible à une position s’arrête au token courant. À position et poids fixés, une modification du préfixe accessible peut changer l’état courant ; une modification située après cette position ne doit pas le changer.
 
