@@ -1,5 +1,9 @@
 # Q/K/V current-main rendered review — 2026-11-09
 
+> **Lifecycle reconciliation — 2026-12-02:** This report preserves the staged Q/K/V rendered and deployment-artifact evidence collected through 2026-11-25. [Issue #483](https://github.com/JM-Brun/llm-lab/issues/483) was closed on 2026-12-01, but its manual-only remainder was explicitly transferred to deferred successor [#1901](https://github.com/JM-Brun/llm-lab/issues/1901). The successor owns the outstanding manual keyboard, touch and screen-reader observations for the Q/K/V pages and computational spine. The independent learner pilot [#447](https://github.com/JM-Brun/llm-lab/issues/447) remains open and gated by #1901.
+>
+> Do not interpret the closure of #483 or successful deployment-artifact checks as completion of the manual review. This report remains useful dated render evidence and should stay in `docs/audits/`; it is not a live checklist.
+>
 **Purpose:** satisfy the remaining rendered-page evidence gate in issue [#483](https://github.com/JM-Brun/llm-lab/issues/483) by reusing the existing Quarto/Chromium workflow on the current main source tree. This is a bounded verification task, not a new browser framework or source/media audit.
 
 ## Scope
@@ -97,4 +101,4 @@ After #1619 merged, the main push at `76947990894396b4ee7781e7e2d0d6080785319d` 
 
 This closes the **deployment-artifact structural verification** that was still open in the previous section. It is not a live public-host browser session: the public URL fetch was not available from the inspection environment, and no live viewport screenshot was captured after deployment. The Chromium screenshots and visual inspection recorded above remain evidence for the same merged source tree, while the deployment artifact confirms that the published package contains the expected current pages and assets.
 
-**Remaining #483 gates:** live-host browser screenshot/visual confirmation if a reachable browser environment becomes available; manual full keyboard and touch-device review; and manual screen-reader verification of the diagram alternatives. Do not infer these from the successful deployment or from the HTML `alt` attributes. #447 remains gated until the outstanding accessibility review is completed.
+**Remaining manual gates — owner #1901:** live-host browser screenshot/visual confirmation if a reachable browser environment becomes available; manual full keyboard and touch-device review; and manual screen-reader verification of the diagram alternatives. Do not infer these from the successful deployment or from the HTML `alt` attributes. #447 remains gated until the outstanding accessibility review is completed.
