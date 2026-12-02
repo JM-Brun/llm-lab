@@ -4,9 +4,9 @@
 
 ## Decision rule
 
-- General mathematical definitions, derivations, proofs and reusable examples may be maintained canonically in the broader knowledge base.
+- General mathematical definitions, derivations, proofs and reusable examples belong canonically in `wiki-knowledge` as maintainer knowledge.
 - LLM Lab owns the application of those ideas to token prediction, Transformer computation, training, generation and evaluation.
-- Public LLM Lab lessons remain self-contained for their LLM-specific learning objectives. A private knowledge base or private URL is never a substitute for a required definition, assumption, derivation, example, caveat or exercise. Cite accessible public sources.
+- LLM Lab remains a self-contained public learning environment: no private repository is a build-time or reading dependency. Public lessons must include every definition, assumption, derivation, example, caveat and exercise required for their LLM-specific learning objective. Cite accessible public sources.
 - Do not expose private Wiki URLs or concept IDs in reader-facing content. Cross-repository traceability belongs in maintainer-facing records.
 - Keep a page when its primary learner question concerns an LLM-specific mechanism, even if it uses general mathematics. Refactor only when its main explanatory value is a general treatment that belongs elsewhere.
 - Page ownership is conceptual, not one-to-one: an applied page may use several general concepts, and one concept may support several applied pages.
