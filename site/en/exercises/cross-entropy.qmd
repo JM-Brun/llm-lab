@@ -43,6 +43,44 @@ Go directly to the relevant calculations: [from logits to NLL loss](../exercises
 
 </details>
 
+
+<h3 id="ex-cross-entropy-code-length">Expected code length and KL divergence</h3>
+
+A source emits two events, $a$ and $b$, according to the true distribution $P=(0.5,0.5)$. We evaluate an idealized code built from the distribution $Q=(0.75,0.25)$.
+
+| Event | $P(x)$ | $Q(x)$ | Information length $-\\log_2 Q(x)$ |
+|---|---:|---:|---:|
+| $a$ | $0.5$ | $0.75$ | $\\approx0.415$ bit |
+| $b$ | $0.5$ | $0.25$ | $2$ bits |
+
+1. Compute the entropy $H_2(P)$, the expected code length $H_2(P,Q)$, and the divergence $D_{\\mathrm{KL},2}(P\\Vert Q)$.
+2. Verify numerically that $H_2(P,Q)=H_2(P)+D_{\\mathrm{KL},2}(P\\Vert Q)$.
+3. Interpret the difference: what is the average excess length paid by the code based on $Q$ compared with the ideal code matched to $P$?
+4. What happens if $Q$ is replaced by $(1,0)$ while $P$ remains $(0.5,0.5)$?
+
+<details>
+<summary>Show the worked answer</summary>
+
+- The source entropy is $H_2(P)=-0.5\\log_2(0.5)-0.5\\log_2(0.5)=1$ bit.
+- The expected length under code distribution $Q$ is:
+  $$
+  H_2(P,Q)=-0.5\\log_2(0.75)-0.5\\log_2(0.25)
+  \\approx1.2075\\text{ bits}.
+  $$
+- The divergence is:
+  $$
+  D_{\\mathrm{KL},2}(P\\Vert Q)
+  =0.5\\log_2\\frac{0.5}{0.75}
+  +0.5\\log_2\\frac{0.5}{0.25}
+  \\approx0.2075\\text{ bit}.
+  $$
+  Thus $1+0.2075=1.2075$ bits. In this idealized interpretation, the code based on $Q$ costs about $0.2075$ extra bit per event on average.
+- With $Q=(1,0)$, event $b$ receives zero probability even though $P(b)=0.5$. Its information length $-\\log_2 Q(b)$ is infinite, so cross-entropy and KL divergence are infinite.
+
+The lengths $-\\log_2 Q(x)$ are ideal information lengths. They do not literally describe the integer-length binary codewords emitted by a particular compressor.
+
+</details>
+
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/cross-entropy.qmd) · [English](cross-entropy.qmd)
 :::

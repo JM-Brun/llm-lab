@@ -141,6 +141,26 @@ For one-hot targets, mean cross-entropy computed over the same valid positions w
 
 The one-hot case is sufficient to compute the penalty for an observed token. For a target that distributes its mass across several tokens, the identity $H(q,p)=H(q)+D_{\mathrm{KL}}(q\Vert p)$, its assumptions and its boundary cases are developed in the Deepen resource [The mathematics of language modeling](language-modeling-math.qmd). This derivation is not required to compute the NLL of one observed token.
 
+
+
+<h3 id="code-length">Another interpretation: expected code length</h3>
+
+A target distribution $P$ can also represent the frequencies of events emitted by a source. If an idealized code is built from a coding distribution $Q$, the information length assigned to event $x$ is $-\\log_2 Q(x)$ bits. Its expected length when events actually follow $P$ is the cross-entropy:
+
+$$
+H_2(P,Q)=-\\sum_x P(x)\\log_2 Q(x).
+$$
+
+It decomposes as:
+
+$$
+H_2(P,Q)=H_2(P)+D_{\\mathrm{KL},2}(P\\Vert Q).
+$$
+
+Entropy $H_2(P)$ is the ideal reference when the code is matched to the source; KL divergence measures the expected excess length caused by using $Q$ instead of $P$. This interpretation requires $Q(x)>0$ for every event to which $P$ assigns positive probability. If $P(x)>0$ but $Q(x)=0$, the expected length is infinite.
+
+This is an idealized information-theoretic interpretation of $-\\log_2 Q(x)$, not a literal account of the bits emitted by a particular compressor: codeword lengths in a concrete prefix code are integers and depend on its construction. The identity concerns an expectation under $P$; the average length observed in a finite sample fluctuates around that expectation and is not generally exactly equal to $H_2(P,Q)$. A worked calculation is available on the [Practice page](exercises/cross-entropy.qmd#ex-cross-entropy-code-length).
+
 ## Implementations — NumPy, PyTorch, and numerical stability
 
 ::::: {.callout-note collapse="true" title="Show code examples" data-reading-time="exclude"}

@@ -141,6 +141,26 @@ Pour une cible one-hot, la cross-entropie moyenne calculée sur les mêmes posit
 
 Le cas one-hot suffit pour calculer la pénalité d'un token observé. Pour une cible qui répartit sa masse sur plusieurs tokens, la relation $H(q,p)=H(q)+D_{\mathrm{KL}}(q\Vert p)$, ses hypothèses et ses cas limites sont développés dans l'approfondissement [Formaliser mathématiquement la modélisation du langage](language-modeling-math.qmd). Cette dérivation n'est pas nécessaire pour calculer la NLL d'un token observé.
 
+
+
+<h3 id="longueur-de-code">Une autre lecture : longueur moyenne d’un code</h3>
+
+Une distribution cible $P$ peut aussi représenter la fréquence avec laquelle les événements se produisent dans une source. Si l'on construit un code idéal à partir d'une distribution de codage $Q$, la longueur informationnelle attribuée à l'événement $x$ est $-\\log_2 Q(x)$ bits. La longueur moyenne attendue lorsque les événements suivent réellement $P$ est alors l'entropie croisée :
+
+$$
+H_2(P,Q)=-\\sum_x P(x)\\log_2 Q(x).
+$$
+
+Elle se décompose en :
+
+$$
+H_2(P,Q)=H_2(P)+D_{\\mathrm{KL},2}(P\\Vert Q).
+$$
+
+L'entropie $H_2(P)$ est la référence idéale lorsque le code est adapté à la source ; la divergence KL mesure le surcoût moyen dû au choix de $Q$ plutôt que de $P$. Cette interprétation suppose $Q(x)>0$ pour tout événement auquel $P$ attribue une probabilité positive. Si $P(x)>0$ mais $Q(x)=0$, la longueur attendue est infinie.
+
+Il s'agit d'une interprétation informationnelle idéale de $-\\log_2 Q(x)$, pas de la description littérale des bits émis par un compresseur particulier : les longueurs de mots d'un code préfixe concret sont entières et dépendent de sa construction. L'identité porte sur une espérance sous $P$ ; la longueur moyenne observée sur un échantillon fini fluctue autour de cette espérance et n'est pas, en général, exactement égale à $H_2(P,Q)$. Un calcul guidé est proposé dans la [page Practice](exercises/cross-entropy.qmd#ex-cross-entropy-code-length).
+
 ## Implémentations — NumPy, PyTorch et stabilité numérique
 
 ::::: {.callout-note collapse="true" title="Afficher les exemples de code" data-reading-time="exclude"}
