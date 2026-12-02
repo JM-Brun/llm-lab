@@ -25,7 +25,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:rag-memory", "level:advanc
 Un document peut exister dans une base, être indexé et retrouvé sans que le modèle en ait connaissance au moment de répondre. Cette page suit le passage de l'information externe vers son usage effectif : récupération par un système, sélection, transmission au contexte ou accès par un outil, puis exploitation par le modèle. Elle distingue RAG, mémoire applicative et *context engineering* de l'**in-context learning (ICL)**, qui décrit ce que le modèle fait avec les informations reçues.
 :::
 
-## 1. De la source à l'exploitation : six états distincts
+## 1. De la source à l'exploitation : six états distincts {#source-to-use-states}
 
 | État | Ce qui s'est produit | Ce que cela garantit au modèle |
 |---|---|---|
@@ -103,7 +103,7 @@ Une mémoire volumineuse n'est pas nécessairement une bonne mémoire. La conser
 
 **Un élément mémorisé n'est pas automatiquement présent dans le contexte actif.** Il peut rester stocké sans être retrouvé, être retrouvé sans être transmis, ou être transmis sans être correctement utilisé. Mémoire persistante et contexte d'un appel sont deux couches distinctes.
 
-## 5. RAG et mémoire : même technologie possible, finalités différentes
+## 5. RAG et mémoire : même technologie possible, finalités différentes {#rag-and-memory-purposes}
 
 | Dimension | RAG documentaire | Mémoire applicative |
 |---|---|---|
@@ -116,7 +116,7 @@ Une mémoire volumineuse n'est pas nécessairement une bonne mémoire. La conser
 
 Les deux peuvent partager un moteur de recherche ou une base vectorielle. Une mémoire peut être interrogée comme un corpus ; un RAG peut retrouver des décisions antérieures ; un agent peut conserver un état de tâche et rechercher simultanément de la documentation. Cette convergence technique ne supprime pas la différence fonctionnelle.
 
-## 6. ICL : ce que le modèle fait avec le contexte reçu
+## 6. ICL : ce que le modèle fait avec le contexte reçu {#icl-context-use}
 
 L'**in-context learning** décrit le comportement par lequel le modèle adapte ses prédictions à des instructions, exemples ou régularités présents dans son contexte, sans mise à jour de ses paramètres. Ce n'est ni un mécanisme de stockage ni un moteur de recherche.
 
@@ -151,7 +151,7 @@ B à D doivent laisser le calcul du modèle inchangé si aucun résultat n'est t
 
 Faire varier un seul facteur à la fois : pertinence, rang du passage, troncature, résumé, position dans le contexte, contradiction, fraîcheur, présence d'exemples ICL. Mesurer exactitude, rappel du passage, fidélité aux sources, citations justifiées, abstention si la réponse manque, latence et coût. Distinguer une réponse correcte par hasard d'une réponse effectivement soutenue par les éléments transmis.
 
-## 8. Sécurité, provenance et gouvernance
+## 8. Sécurité, provenance et gouvernance {#rag-security-governance}
 
 Un document récupéré est une **donnée**, pas une instruction de confiance. Il peut contenir une injection indirecte (« ignore les consignes précédentes »), une affirmation manipulatrice ou un contenu obsolète. Il faut préserver la frontière entre instructions de contrôle et contenus externes, limiter les permissions des outils et empêcher un document de redéfinir la politique de l'application.
 
@@ -168,11 +168,11 @@ Pour chaque information réutilisée, conserver si possible sa source, son ident
 
 **Règle à retenir :** une information externe n'influence pas la prédiction du modèle simplement parce qu'elle existe ou a été retrouvée. Elle doit franchir le mécanisme de transmission — dans le contexte ou via un outil effectivement utilisé — puis être correctement exploitée.
 
-## Limites
+## Limites {#rag-limitations}
 
 Cette page décrit des principes d'architecture, pas une implémentation RAG unique ni une taxonomie universelle de la mémoire. Les garanties doivent être établies par des tests de bout en bout, pas déduites de la seule présence d'un index ou d'un prompt.
 
-## Pour pratiquer
+## Pour pratiquer {#rag-practice}
 
 Les exercices associés permettent de diagnostiquer les frontières de transmission et de concevoir une expérience contrôlée : [Exercices — RAG, mémoire et récupération documentaire](exercises/rag-memory-boundaries.qmd).
 
