@@ -71,6 +71,8 @@ Prenons deux occurrences du même mot : **unbelievable unbelievable**. Pour isol
 
 Le découpage en caractères utilise peu d'entrées différentes, mais produit une séquence longue. Les sous-mots raccourcissent la séquence en ajoutant des unités au vocabulaire. Cet exemple ne mesure ni une compression en bits ni la qualité d'un modèle : il rend visible un compromis de représentation.
 
+Pour une seule occurrence de *unbelievable*, le texte contient 12 octets UTF-8 (les caractères de cet exemple sont ASCII). Le découpage caractère par caractère donne donc $12/12=1$ token par octet ; les deux segmentations en sous-mots donnent respectivement $2/12=1/6$ et $3/12=1/4$ token par octet. Les rapports inverses sont 1, 6 et 4 octets par token. Ce calcul rend la métrique concrète, mais ne mesure toujours pas une compression en bits : il ne tient compte ni d'un code binaire ni d'un modèle probabiliste, et il ne généralise pas aux textes Unicode dont les caractères peuvent occuper plusieurs octets.
+
 Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente la taille des tables d'embeddings et, selon l'architecture, celle de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
 
 La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut regarder les mécanismes qui produisent les segments, puis mesurer leurs effets au-delà du seul nombre de tokens.
