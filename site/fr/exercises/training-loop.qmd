@@ -93,6 +93,61 @@ Un GPT jouet traite le préfixe déjà tokenisé $c=(U,V)$. À sa dernière posi
 
 [Revoir l’étape Entraînement dans le plan de révision](../review-path.qmd#training).
 
+
+<h3 id="ex-learning-rate-quadratic-stability">La taille du pas face à la courbure</h3>
+
+On minimise la fonction quadratique $\\mathcal L(\\theta)=\\frac12\\lambda\\theta^2$, avec $\\lambda=2$ et $\\theta_0=1$. La descente de gradient utilise un taux constant $\\eta$.
+
+1. Dérivez la récurrence de $\\theta_k$ et la condition sur $\\eta$ pour converger vers le minimum.
+2. Complétez le tableau en calculant le facteur multiplicatif $1-\\eta\\lambda$ et en qualifiant le comportement.
+
+| Taux $\\eta$ | Facteur $1-\\eta\\lambda$ | Comportement attendu |
+|---:|---:|---|
+| $0{,}1$ | ? | ? |
+| $0{,}5$ | ? | ? |
+| $1$ | ? | ? |
+| $1{,}1$ | ? | ? |
+
+3. Pour $\\eta=0{,}1$, calculez $\\theta_1,\\theta_2,\\theta_3$. Pour $\\eta=1{,}1$, calculez les trois mêmes itérations. Que remarquez-vous sur le signe et l'amplitude ?
+4. On passe à $\\mathcal L(\\theta_1,\\theta_2)=\\frac12(\\theta_1^2+100\\theta_2^2)$. Donnez la matrice hessienne, son plus grand eigenvalue et la borne de stabilité sur $\\eta$. Avec $\\eta=0{,}01$, quels sont les facteurs de contraction dans chaque direction ?
+5. Pourquoi cette borne ne doit-elle pas être présentée comme une garantie générale pour l'entraînement d'un Transformer ?
+
+<details>
+<summary>Afficher le corrigé détaillé</summary>
+
+**1. Récurrence et stabilité.** Le gradient vaut $\\nabla\\mathcal L(\\theta)=\\lambda\\theta$. Ainsi :
+
+$$
+\\theta_{k+1}=\\theta_k-\\eta\\lambda\\theta_k
+=(1-\\eta\\lambda)\\theta_k.
+$$
+
+Il faut que le module du facteur soit strictement inférieur à 1 :
+
+$$
+|1-\\eta\\lambda|<1
+\\Longleftrightarrow 0<\\eta<\\frac{2}{\\lambda}.
+$$
+
+Ici, $\\lambda=2$, donc $0<\\eta<1$.
+
+**2. Comparaison des taux.**
+
+| Taux $\\eta$ | Facteur | Comportement |
+|---:|---:|---|
+| $0{,}1$ | $0{,}8$ | Convergence monotone, relativement lente |
+| $0{,}5$ | $0$ | Atteint le minimum en un pas dans ce cas particulier |
+| $1$ | $-1$ | Oscillation à amplitude constante, sans convergence |
+| $1{,}1$ | $-1{,}2$ | Oscillation divergente |
+
+**3. Itérations.** Avec $\\eta=0{,}1$, le facteur vaut $0{,}8$ : $\\theta_1=0{,}8$, $\\theta_2=0{,}64$, $\\theta_3=0{,}512$. Les valeurs restent positives et leur amplitude diminue. Avec $\\eta=1{,}1$, le facteur vaut $-1{,}2$ : $\\theta_1=-1{,}2$, $\\theta_2=1{,}44$, $\\theta_3=-1{,}728$. Le signe alterne et l'amplitude augmente.
+
+**4. Deux directions de courbure.** La Hessienne est $H=\\operatorname{diag}(1,100)$, donc $\\lambda_{\\max}(H)=100$. La condition de stabilité est $0<\\eta<2/100=0{,}02$. Pour $\\eta=0{,}01$, les facteurs sont $1-0{,}01=0{,}99$ et $1-100\\times0{,}01=0$. Le nombre de conditionnement spectral vaut $\kappa=100/1=100$. La direction de forte courbure est annulée en un pas, tandis que la direction peu courbée ne diminue que de 1 %.
+
+**5. Limite.** La borne est exacte pour une quadratique strictement convexe et une descente de gradient à taux constant. La loss d'un Transformer est non convexe, la courbure varie avec les paramètres et les données, et les optimiseurs peuvent introduire momentum ou préconditionnement. Le calcul explique un mécanisme local ; il ne fournit pas un taux optimal universel pour un LLM.
+
+</details>
+
 ::: {.language-switch}
 **Langue:** [Français](../../fr/exercises/training-loop.qmd) · [English](../../en/exercises/training-loop.qmd)
 :::

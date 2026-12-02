@@ -91,6 +91,30 @@ These three are often conflated.
 - The **optimizer** is a rule that maps gradients (and sometimes its own memory of earlier gradients) to an update. Plain SGD uses $\theta_{k+1}=\theta_k-\eta\,\nabla_\theta\mathcal{L}(\theta_k)$, as shown in [Gradients](gradients.qmd).
 - The **learning rate** $\eta$ sets the size of the step. Too small, and training is slow; too large, and the loss can oscillate or diverge, because the gradient is only a *local* description.
 
+
+
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Deepen: learning-rate stability on a quadratic objective"}
+A quadratic objective isolates the role of curvature. For $\\mathcal L(\\theta)=\\frac12\\lambda\\theta^2$, with $\\lambda>0$, the gradient is $\\lambda\\theta$. One gradient-descent step with a constant learning rate gives:
+
+$$
+\\theta_{k+1}=(1-\\eta\\lambda)\\theta_k.
+$$
+
+The error is multiplied at every step by $1-\\eta\\lambda$. Convergence to the minimum therefore requires:
+
+$$
+|1-\\eta\\lambda|<1
+\\quad\\Longleftrightarrow\\quad
+0<\\eta<\\frac{2}{\\lambda}.
+$$
+
+At the upper boundary, the factor is $-1$: iterations oscillate without approaching the minimum. Beyond it, the factor's magnitude exceeds 1 and iterations diverge while alternating in sign. A rate far below the boundary is stable, but its factor is close to 1, so convergence is slow.
+
+In multiple dimensions, for a strictly convex quadratic with Hessian $H$, the corresponding condition for full-batch gradient descent with a constant rate is $0<\\eta<2/\\lambda_{\\max}(H)$. Directions with high curvature therefore constrain the global step, while low-curvature directions may progress slowly: this is a conditioning effect. For a positive-definite Hessian, its spectral condition number is $\kappa=\lambda_{\max}(H)/\lambda_{\min}(H)$; a larger value means a greater spread in directional curvature.
+
+This bound is exact for the stated convex quadratic, not a universal rule for a neural network's non-convex objective. The learning rate sets the step scale; it is distinct from gradient norm, optimizer preconditioning, momentum, and a learning-rate schedule. A [worked numerical exercise](exercises/training-loop.qmd#ex-learning-rate-quadratic-stability) compares these regimes.
+:::
+
 ::: {.callout-warning title="Misconceptions"}
 - **“The optimizer computes the gradient.”** Backpropagation computes it; the optimizer only consumes it.
 - **“A smaller learning rate is always safer.”** It is more stable per step but can be too slow to reach a useful loss within the available compute; the best value depends on model, batch size and optimizer.
