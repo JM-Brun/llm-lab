@@ -182,7 +182,7 @@ Additivity implies $I(1)=0$: $I(1)=I(1\times1)=2I(1)$. Since $p\leq1$, monotonic
 
 **Proof.** Set $u=-\ln p$ and define $g(u)=I(e^{-u})$ for $u\geq0$. For two independent events, multiplying their probabilities becomes addition after this change of variable:
 
-$
+$$
 \begin{aligned}
 g(u+v)
 &=I(e^{-(u+v)})\\
@@ -190,13 +190,13 @@ g(u+v)
 &=I(e^{-u})+I(e^{-v})\\
 &=g(u)+g(v).
 \end{aligned}
-$
+$$
 
 Thus $g$ is additive on the non-negative reals. Moreover, strict monotonicity of $I$ implies that $g$ is strictly increasing. An additive monotone function on the non-negative reals must be linear: $g(u)=ku$, with $k>0$. Returning to $p$ gives:
 
-$
+$$
 I(p)=g(-\ln p)=-k\ln p.
-$
+$$
 
 We therefore recover the logarithm, up to a positive multiplicative constant. Choosing a base $b>1$ fixes that constant as $k=1/\ln b$, yielding $I(p)=-\log_b p$.
 
