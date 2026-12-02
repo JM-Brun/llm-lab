@@ -86,7 +86,7 @@ Le logarithme transforme le produit en somme, plus stable et plus pratique pour 
 
 ## Exemple : trois unités observées
 
-Reprenons les probabilités du fil rouge pour scorer la continuation observée « Vous savez , ». Après le préfixe « C'est une bonne situation, ça, scribe ? », le modèle attribue $0{,}6$ à « Vous ». Une fois « Vous » ajouté au préfixe observé, il attribue $0{,}5$ à « savez », puis $0{,}8$ à la virgule après « Vous savez ». Ces probabilités sont conditionnelles à des préfixes successifs différents. Le calcul traite chacun des trois éléments affichés comme un token et suppose cette segmentation à des fins d'illustration.
+Considérons les probabilités illustratives attribuées à la continuation observée « Vous savez , ». Après le préfixe « C'est une bonne situation, ça, scribe ? », le modèle attribue $0{,}6$ à « Vous ». Une fois « Vous » ajouté au préfixe observé, il attribue $0{,}5$ à « savez », puis $0{,}8$ à la virgule après « Vous savez ». Ces probabilités sont conditionnelles à des préfixes successifs différents. Le calcul traite chacun des trois éléments affichés comme un token et suppose cette segmentation à des fins d'illustration.
 
 $$
 P_\theta(\text{« Vous savez , »}\mid c)
