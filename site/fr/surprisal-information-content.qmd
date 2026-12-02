@@ -92,7 +92,7 @@ I(\text{Vous}\mid c)
 \approx 3{,}32\text{ bits}.
 $$
 
-Pour toute base $b>1$, le surprisal est fini et appartient à $[0,+\infty)$ lorsque $p(x)>0$ ; il vaut $+\infty$ lorsque $p(x)=0$. Zéro correspond à une issue certaine. Pour une softmax non masquée à logits finis sur plusieurs candidats, il appartient à $(0,+\infty)$. Le surprisal quantifie l'information associée à **cette issue observée** relativement à la distribution choisie. Plus sa probabilité est faible, plus son surprisal est élevé. Il ne mesure ni une émotion ressentie, ni la vérité de la phrase, ni sa richesse sémantique.
+Le surprisal quantifie l'information associée à **cette issue observée** relativement à la distribution choisie. Plus sa probabilité est faible, plus son surprisal est élevé. Il ne mesure ni une émotion ressentie, ni la vérité de la phrase, ni sa richesse sémantique.
 
 Le terme *information propre* est le nom français de la quantité ; *surprisal* est le terme couramment employé dans le contexte des modèles de langage. Dans la suite, nous utiliserons principalement *surprisal*.
 
