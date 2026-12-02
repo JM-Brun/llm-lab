@@ -1,6 +1,6 @@
-# Learner-validation pilot: text to Q/K/V attention
+# Historical learner-validation pilot protocol: text to Q/K/V attention
 
-**Status:** protocol only; no independent participant has been observed and no learning outcome is claimed. This is a small qualitative way to discover usability or conceptual problems, not a controlled study of learning effectiveness.
+**Status:** archived / not planned (2026-12-02). This protocol is retained as historical design material only. The project owner has chosen progressive editorial reading during normal project work; no independent participant recruitment, novice-reader campaign or external review is planned. Do not treat this protocol as an active task, release gate or evidence of learner outcomes.
 
 ## Setup (about 15–20 minutes)
 
@@ -86,3 +86,8 @@ Use a fresh toy vocabulary `(L, M, N)` with greedy decoding and an observed cont
 **FR :** Quelle ligne fournit la deuxième prédiction quand vous générez deux tokens ? Quelle ligne et quelle probabilité utilisez-vous pour scorer le deuxième token observé ? Si vous entraînez le modèle sur cette séquence, à quelle opération les paramètres changent-ils ?
 
 **Facilitator key.** Generation selects `L`, then uses `cL` to select `N`. Scoring follows the observed `N` and reads the probability of `L` under `cN` (0.70). During training the optimizer changes the parameters after the forward pass, loss and gradient computation. Ask the participant to justify each prefix. Record this as a separate transfer observation with the navigation notes.
+
+
+## Disposition
+
+This protocol is not part of the current validation workflow. Technical rendering, browser, keyboard, accessibility and responsive checks remain attached to the relevant page issues and pull requests. Editorial reading and explicit page approval are owner-led and progressive, with approval recorded only in the explicit page-validation ledger.
