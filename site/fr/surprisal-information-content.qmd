@@ -38,20 +38,20 @@ This is authoring metadata; it is intentionally not rendered to readers.
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir des tokens déjà présents dans le contexte, il calcule une distribution de probabilité sur les tokens susceptibles de venir ensuite. On peut écrire cette opération :
 
 $$
-p_\theta(\cdot\mid x_{<t})
+p_\theta(\cdot\mid c)
 =
-\operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
+\operatorname{softmax}\bigl(f_\theta(c)\bigr).
 $$
 
 Dans cette expression :
 
-- $x_{<t}$ désigne la séquence des tokens qui précèdent la position $t$ ;
+- $c$ désigne le contexte, c'est-à-dire la séquence des tokens qui précèdent la cible ;
 - $\theta$ représente l'ensemble des paramètres appris par le modèle ;
 - $f_\theta$ désigne le calcul effectué par le réseau jusqu'aux logits : c'est le *forward pass* (ou passe avant). Il transforme le contexte en scores non normalisés pour les tokens du vocabulaire. Son fonctionnement est détaillé dans la page [La passe avant (*forward pass*)](forward-pass.qmd) ;
 - $\operatorname{softmax}$ transforme ces scores en probabilités dont la somme vaut $1$ ;
 - le symbole $\cdot$ signifie que l'on considère ici tous les tokens possibles, et non un token particulier.
 
-Ainsi, $p_\theta(\cdot\mid x_{<t})$ désigne la distribution des prochains tokens possibles. Pour un token précis $x_t$, $p_\theta(x_t\mid x_{<t})$ désigne la probabilité que le modèle lui attribue dans ce contexte.
+Ainsi, $p_\theta(\cdot\mid c)$ désigne la distribution des prochains tokens possibles. Pour une cible précise $y$, $p_\theta(y\mid c)$ désigne la probabilité que le modèle lui attribue dans ce contexte.
 
 Le mécanisme prédictif est commun aux trois usages de cette distribution, mais ils ne constituent pas une seule boucle d'exécution :
 
@@ -177,7 +177,15 @@ H_b(X\mid c)
 p_\theta(v\mid c)\log_b p_\theta(v\mid c).
 $$
 
-L'entropie est donc l'espérance du surprisal lorsque l'issue est tirée selon cette distribution. Calculons-la pour notre exemple en pondérant le surprisal de chaque issue par sa probabilité :
+L'entropie est donc l'espérance du surprisal lorsque l'issue est tirée selon cette distribution.
+
+La notation $p_{\mathrm{data}}$ désigne la distribution empirique des observations. Si la cible est tirée selon cette distribution conditionnelle au contexte $c$ puis évaluée avec $p_\theta$, le surprisal moyen est l'**entropie croisée** :
+
+$
+H_b(p_{\mathrm{data}},p_\theta\mid c)=-\sum_{v\in\mathcal V}p_{\mathrm{data}}(v\mid c)\log_b p_\theta(v\mid c).
+$
+
+Elle coïncide avec l'entropie de la distribution cible lorsque $p_\theta=p_{\mathrm{data}}$. Voir la [leçon sur l'entropie croisée](cross-entropy.qmd). Calculons-la pour notre exemple en pondérant le surprisal de chaque issue par sa probabilité :
 
 | Token | Probabilité $p_\theta(v\mid c)$ | Surprisal conditionnel | Contribution $p_\theta(v\mid c)I_\theta(v\mid c)$ |
 |---|---:|---:|---:|
@@ -194,41 +202,49 @@ H_2(X\mid c)
 \approx1{,}571\text{ bits}.
 $$
 
-L'entropie (environ $1{,}57$ bit) est ici supérieure au surprisal de `Vous` ($0{,}74$ bit) : il n'y a pas de contradiction. L'entropie moyenne les surprisals de toutes les issues, tandis que le surprisal du token `Vous` ne concerne qu'une issue. Les tokens moins probables ont des surprisals plus élevés et contribuent donc davantage à cette moyenne.
+
+
+![](../images/surprisal-contribution-curves.svg){#fig-surprisal-contribution fig-alt="Le surprisal I(p) = −log₂(p) augmente lorsque p diminue ; la contribution −p log₂(p) atteint un maximum à p = 1/e ≈ 0,368 puis redescend vers zéro." width=100%}
+
+La première courbe décrit l'information d'une issue ; la seconde sa contribution à l'espérance.
+
+L'entropie (environ $1{,}57$ bit) est ici supérieure au surprisal de `Vous` ($0{,}74$ bit) : il n'y a pas de contradiction. L'entropie moyenne les surprisals de toutes les issues, tandis que le surprisal du token `Vous` ne concerne qu'une issue. Les tokens moins probables ont un surprisal plus élevé, mais leur probabilité de survenue est aussi plus faible : la contribution $p\,I(p)=-p\log_2 p$ n'est donc pas monotone. Elle atteint son maximum en $p=1/e\approx0{,}368$, où elle vaut $1/(e\ln 2)\approx0{,}531$ bit. Dans le tableau, `Je` (0,20) contribue davantage que `Moi` ou `Oui` (0,10), sans que la contribution continue d'augmenter lorsque $p$ diminue.
+
+Pour quatre issues, $H_2(X\mid c)\leq\log_2 4=2$ bits ; l'égalité est atteinte pour une distribution uniforme. Notre exemple (1,571 bits) reste sous cette borne.
 
 Retenons la distinction : **surprisal = score d'une issue observée ; entropie = surprisal moyen attendu sous une distribution.** Une cible très improbable peut avoir un surprisal élevé même si la distribution entière a une entropie faible. Pour approfondir, consultez la leçon [Entropie : incertitude sur le prochain token](entropy.qmd).
 
 ## D'un token observé à une séquence : la règle de chaîne
 
-Un texte est une séquence de tokens dépendants : la probabilité du token suivant dépend des tokens précédents. Dans l'exemple considéré, le contexte $c$ précède le token observé « Vous ». Une fois observé, ce token devient à son tour une partie du contexte utilisé pour prédire le suivant. Pour deux tokens successifs $x$ et $y$, la probabilité jointe se factorise ainsi :
+Un texte est une séquence de tokens dépendants : la probabilité du token suivant dépend des tokens précédents. Dans l'exemple considéré, le contexte $c$ précède le token observé « Vous ». Une fois observé, ce token devient à son tour une partie du contexte utilisé pour prédire le suivant. Pour deux tokens successifs $y_1$ et $y_2$, la probabilité jointe se factorise ainsi :
 
 $$
-p_\theta(x,y\mid c)
+p_\theta(y_1,y_2\mid c)
 =
-p_\theta(x\mid c)\,
-p_\theta(y\mid c,x).
+p_\theta(y_1\mid c)\,
+p_\theta(y_2\mid c,y_1).
 $$
 
-Cette égalité a une interprétation concrète : pour que les deux tokens apparaissent dans cet ordre après $c$, il faut d'abord que le modèle attribue une probabilité à $x$ après $c$, puis une probabilité à $y$ après le préfixe enrichi de $x$. Le second terme est conditionnel ; ce n'est pas la probabilité de $y$ pris isolément.
+Cette égalité a une interprétation concrète : pour que les deux tokens apparaissent dans cet ordre après $c$, il faut d'abord que le modèle attribue une probabilité à $y_1$ après $c$, puis une probabilité à $y_2$ après le préfixe enrichi de $y_1$. Le second terme est conditionnel ; ce n'est pas la probabilité de $y_2$ pris isolément.
 
 Appliquons le logarithme négatif aux deux membres. On utilise l'identité $\log(ab)=\log a+\log b$ ; le signe moins s'applique à chacun des termes :
 
 $$
 \begin{aligned}
--\log_b p_\theta(x,y\mid c)
-&=-\log_b\left[p_\theta(x\mid c)\,
-p_\theta(y\mid c,x)\right]\\
-&=-\log_b p_\theta(x\mid c)
-  -\log_b p_\theta(y\mid c,x).
+-\log_b p_\theta(y_1,y_2\mid c)
+&=-\log_b\left[p_\theta(y_1\mid c)\,
+p_\theta(y_2\mid c,y_1)\right]\\
+&=-\log_b p_\theta(y_1\mid c)
+  -\log_b p_\theta(y_2\mid c,y_1).
 \end{aligned}
 $$
 
 Or chacun de ces termes est précisément un surprisal conditionnel. On peut donc écrire :
 
 $$
-I_\theta(x,y\mid c)
+I_\theta(y_1,y_2\mid c)
 =
-I_\theta(x\mid c)+I_\theta(y\mid c,x).
+I_\theta(y_1\mid c)+I_\theta(y_2\mid c,y_1).
 $$
 
 Le logarithme négatif ne crée pas une nouvelle règle probabiliste : il transforme le produit des probabilités en somme de surprisals. C'est cette propriété qui permet d'additionner les contributions locales pour obtenir le score d'une continuation entière.
@@ -300,9 +316,35 @@ $$
 
 La NLL est donc le surprisal total exprimé en nats. Son calcul détaillé, son interprétation comme critère de scoring et son agrégation sur un corpus relèvent de la page [Vraisemblance et log-vraisemblance](vraisemblance.qmd). La page [Entropie croisée](cross-entropy.qmd) généralise ensuite la pénalité d'un token observé au cas d'une distribution cible ; la page [Loss](loss.qmd) explique comment ces pénalités deviennent un objectif d'entraînement.
 
+
+
+### Calculer un surprisal avec GPT-2
+
+L'exemple précédent utilisait des probabilités fictives. Cet extrait calcule le surprisal d'une continuation tokenisée par GPT-2. Il suppose `torch` et `transformers` installés ; le premier chargement télécharge les poids. L'assertion vérifie que la tokenisation séparée du contexte et de la cible correspond à celle du texte concaténé.
+
+```python
+import math, torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+name = "openai-community/gpt2"
+tok = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(name).eval()
+context, target = "The capital of France is", " Paris"
+c = tok.encode(context, return_tensors="pt")
+y = tok.encode(target, add_special_tokens=False, return_tensors="pt")
+assert tok.encode(context + target) == torch.cat([c, y], dim=1)[0].tolist()
+with torch.no_grad(): logits = model(torch.cat([c, y], dim=1)).logits
+lp = logits[:, c.size(1)-1:-1].log_softmax(dim=-1)
+surprisal_bits = -lp.gather(-1, y.unsqueeze(-1)).sum().item() / math.log(2)
+print(surprisal_bits)
+```
+
+La somme porte sur tous les tokens de `target`. C'est un calcul de scoring : aucun gradient ni mise à jour des paramètres n'est effectué.
+
 ## Comparer des séquences : somme, moyenne et tokenisation
 
-La somme des surprisals mesure le coût probabiliste d'une continuation entière ; sa moyenne rapporte ce coût au nombre de tokens évalués. Cette normalisation ne rend toutefois pas automatiquement comparables deux modèles utilisant des tokenizers différents : le nombre et la granularité des événements prédits changent. Les conventions de comptage, la perplexité et les précautions de comparaison sont développées dans [Vraisemblance et log-vraisemblance](vraisemblance.qmd).
+La moyenne par token reste dépendante du tokenizer : deux modèles peuvent découper le même texte en nombres et granularités de tokens différents. Une normalisation en **bits par octet** (*bits per byte*, BPB) fournit un dénominateur commun : on divise la NLL exprimée en bits par le nombre d'octets UTF-8 du texte évalué. Elle réduit la dépendance au nombre de tokens, sans rendre les scores parfaitement indépendants du tokenizer, de la normalisation du texte ou du protocole d'évaluation.
+
+Le contexte conditionnant chaque prédiction est lui aussi borné. Si la continuation dépasse la fenêtre de contexte du modèle, les tokens les plus anciens ne sont plus visibles ; le score dépend alors de la stratégie retenue (fenêtre glissante, troncature à gauche, stride). Une comparaison reproductible doit préciser la longueur de contexte et la méthode de découpage. Voir [Vraisemblance et log-vraisemblance](vraisemblance.qmd) pour les conventions de comptage et la perplexité.
 
 ## Ce que le surprisal dit — et ne dit pas — sur un LLM
 
@@ -341,8 +383,10 @@ Pour manipuler des distributions et distinguer surprisal observé, entropie et a
 
 ## Sources et prolongements
 
-- [Shannon (1948), *A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — fondements de l'entropie, de l'incertitude et de la structure statistique des sources ; [version PDF](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).
-- [Shannon (1948), partie II](https://doi.org/10.1002/j.1538-7305.1948.tb00917.x) — suite du cadre mathématique de la théorie de la communication.
+- [Shannon (1948), *A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — texte fondateur sur l'entropie et la quantification de l'information ; le DOI de l'éditeur remplace le PDF hébergé sur une page personnelle.
+- [Cover et Thomas (2006), *Elements of Information Theory*, 2e éd.](https://doi.org/10.1002/047174882X) — référence de synthèse sur l'entropie, l'entropie croisée et les propriétés des distributions.
+- [Hale (2001), *A Probabilistic Earley Parser as a Psycholinguistic Model*](https://aclanthology.org/N01-1021/) — relie le surprisal conditionnel aux attentes probabilistes et à la difficulté de traitement syntaxique.
+- [Levy (2008), *Expectation-based syntactic comprehension*](https://doi.org/10.1016/j.cognition.2007.05.006) — développe le lien entre surprisal, attentes incrémentales et compréhension syntaxique. Ces travaux concernent la psycholinguistique humaine, pas l'évaluation expérimentale des LLM.
 
 ::: {.language-switch}
 **Langue :** [Français](surprisal-information-content.qmd) · [English](../en/surprisal-information-content.qmd)
