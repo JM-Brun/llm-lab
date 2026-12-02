@@ -3,7 +3,7 @@
   "python": "3.13.5",
   "numpy": "2.3.5",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-  "randomness": "seeded categorical sampling with NumPy default_rng (seed=42, 10000 draws per sampled scenario); greedy is deterministic",
+  "randomness": "seeded categorical sampling with random.Random (seed=42, 10000 draws per sampled scenario); greedy is deterministic",
   "results": [
     {
       "strategy": "greedy",
@@ -30,8 +30,8 @@
       "selected_index": null,
       "sample_count": 10000,
       "seed": 42,
-      "sample_counts": [6485, 2354, 836, 325],
-      "sample_frequencies": [0.6485, 0.2354, 0.0836, 0.0325]
+      "sample_counts": [6410, 2444, 812, 334],
+      "sample_frequencies": [0.641, 0.2444, 0.0812, 0.0334]
     },
     {
       "strategy": "sample",
@@ -44,8 +44,8 @@
       "selected_index": null,
       "sample_count": 10000,
       "seed": 42,
-      "sample_counts": [8680, 1134, 162, 24],
-      "sample_frequencies": [0.868, 0.1134, 0.0162, 0.0024]
+      "sample_counts": [8696, 1123, 161, 20],
+      "sample_frequencies": [0.8696, 0.1123, 0.0161, 0.002]
     },
     {
       "strategy": "sample",
@@ -58,8 +58,8 @@
       "selected_index": null,
       "sample_count": 10000,
       "seed": 42,
-      "sample_counts": [4594, 2776, 1639, 991],
-      "sample_frequencies": [0.4594, 0.2776, 0.1639, 0.0991]
+      "sample_counts": [4534, 2807, 1666, 993],
+      "sample_frequencies": [0.4534, 0.2807, 0.1666, 0.0993]
     },
     {
       "strategy": "sample",
@@ -72,8 +72,8 @@
       "selected_index": null,
       "sample_count": 10000,
       "seed": 42,
-      "sample_counts": [7370, 2630, 0, 0],
-      "sample_frequencies": [0.737, 0.263, 0.0, 0.0]
+      "sample_counts": [7341, 2659, 0, 0],
+      "sample_frequencies": [0.7341, 0.2659, 0.0, 0.0]
     },
     {
       "strategy": "sample",
@@ -86,8 +86,8 @@
       "selected_index": null,
       "sample_count": 10000,
       "seed": 42,
-      "sample_counts": [6719, 2393, 888, 0],
-      "sample_frequencies": [0.6719, 0.2393, 0.0888, 0.0]
+      "sample_counts": [6656, 2454, 890, 0],
+      "sample_frequencies": [0.6656, 0.2454, 0.089, 0.0]
     }
   ]
 }
