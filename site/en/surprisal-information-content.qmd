@@ -270,9 +270,9 @@ To evaluate an observed continuation, we use the actual target tokens. This is o
 Let $y_{1:T}$ denote the observed continuation of $T$ tokens, $y_t$ the target token at position $t$, and $y_{<t}$ the preceding tokens in that continuation. The initial context $c$ is added to this prefix. For the first target token $y_1$, we calculate:
 
 $$
-I_\theta(y\mid c)
+I_\theta(y_1\mid c)
 =
--\log_2 p_\theta(y\mid c).
+-\log_2 p_\theta(y_1\mid c).
 $$
 
 This is the target's local surprisal. If we use the natural logarithm rather than base 2, its negative is the local contribution to negative log-likelihood. The continuation's **negative log-likelihood** (NLL) is the sum of these contributions over the $T$ evaluated positions:
