@@ -37,11 +37,11 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 An autoregressive language model does not directly produce “the next word.” From the tokens already present in its context, it computes a probability distribution over the tokens that could come next. We can write this operation as:
 
-$
+$$
 p_\theta(\cdot\mid x_{<t})
 =
 \operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
-$
+$$
 
 In this expression:
 
@@ -130,7 +130,7 @@ Decimal values are rounded to three places; the columns express the same informa
 
 ## Context determines probability — and therefore surprisal
 
-Surprisal is not a property attached to an isolated token. For a language model, the relevant quantity is conditional on the context:
+Surprisal is not a property attached to an isolated token. Let $c$ denote the available context and $y$ the target token. For a language model, the relevant quantity is conditional on the context:
 
 $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
@@ -153,7 +153,7 @@ When segmentation is identical, the same token can receive different probabiliti
 
 So far, we have calculated the surprisal of one particular outcome: the token `Vous`. Before we know which token will be observed, however, we can ask a different question: what is the average surprisal expected under the model's distribution? This is what **entropy** measures.
 
-For a conditional distribution $p_\theta(\cdot\mid c)$ over vocabulary $\mathcal V$:
+For a conditional distribution $p_\theta(\cdot\mid c)$ over vocabulary $\mathcal V$, let $X$ be the random variable representing the next token, and let $v$ denote a candidate token. The logarithm base $b$ sets the information unit; the expectation $\mathbb E$ weights each candidate's surprisal by its probability:
 
 $$
 H_b(X\mid c)
@@ -256,12 +256,12 @@ These six bits describe the score of this sequence under the model being conside
 
 At each position, the Transformer's forward pass produces a logit $z_v$ for each candidate token $v$ in the vocabulary $\mathcal V$. A logit is a raw score: on its own, it is not a probability. Softmax normalizes these scores into a distribution:
 
-$
+$$
 p_\theta(v\mid c)
 =
 \frac{\exp(z_v)}
 {\sum_{u\in\mathcal V}\exp(z_u)}.
-$
+$$
 
 Here, $c$ denotes the available context, $z_v$ the logit for candidate token $v$, and $u$ the index ranging over vocabulary items in the denominator. The exponential makes the scores positive; dividing by their sum normalizes them. A higher logit therefore leads to a higher probability, all else being equal.
 
@@ -275,7 +275,7 @@ I_\theta(y_1\mid c)
 -\log_2 p_\theta(y_1\mid c).
 $$
 
-This is the target's local surprisal. If we use the natural logarithm rather than base 2, its negative is the local contribution to negative log-likelihood. The continuation's **negative log-likelihood** (NLL) is the sum of these contributions over the $T$ evaluated positions:
+This is the target's local surprisal. Replacing the base-2 logarithm with the natural logarithm expresses the same quantity in nats: $-\ln p_\theta(y_1\mid c)$ is this position's contribution to NLL. The continuation's **negative log-likelihood** (NLL) is the sum of these contributions over the $T$ evaluated positions:
 
 $$
 \operatorname{NLL}(y_{1:T}\mid c)
@@ -321,7 +321,7 @@ $$
 
 This average facilitates some comparisons, but it does not solve everything: different tokenizers may split the same text into different numbers of tokens. Average surprisal “per token” is therefore comparable only when the tokenizer, normalization, and evaluated positions are specified. Measures per character or byte can also be reported.
 
-We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. **Perplexity** exponentiates average cross-entropy: when mean NLL is expressed in nats, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$; when it is expressed in bits, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$.
+We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. **Perplexity** exponentiates average cross-entropy: $\widehat H_{\mathrm{nats}}$ and $\widehat H_{\mathrm{bits}}$ denote the same empirical mean, expressed in nats and bits respectively. Thus, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ or, equivalently, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$. 
 
 ## What surprisal does — and does not — tell us about an LLM
 
