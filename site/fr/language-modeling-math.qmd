@@ -192,7 +192,7 @@ g(u+v)
 \end{aligned}
 $$
 
-La fonction $g$ est donc additive sur les réels positifs. De plus, la monotonie stricte de $I$ implique que $g$ est strictement croissante. Une fonction additive monotone sur les réels positifs est nécessairement linéaire : $g(u)=ku$, avec $k>0$. En revenant à $p$ :
+La fonction $g$ est donc additive sur les réels positifs. De plus, la monotonie stricte de $I$ implique que $g$ est strictement croissante. Pour voir pourquoi cela impose une fonction linéaire, posons $k=g(1)>0$. L'additivité donne $g(r)=kr$ pour tout rationnel positif $r$. Pour un réel $u\geq0$, encadrons $u$ par deux suites de rationnels $r_n\leq u\leq s_n$ qui convergent vers $u$. La croissance de $g$ donne $kr_n\leq g(u)\leq ks_n$ ; en passant à la limite, $g(u)=ku$. En revenant à $p$ :
 
 $$
 I(p)=g(-\ln p)=-k\ln p.
