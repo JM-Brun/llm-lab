@@ -81,6 +81,38 @@ Keep the model fixed. Start from prefix $c$ and compare two operations over two 
 
 {{< include ../../includes/generated-exercise-review-en-likelihood-exercises-ex-generation-versus-scoring.qmd >}}
 
+
+### When the product underflows numerically {#ex-likelihood-underflow}
+
+Consider a continuation of 1,000 tokens. At each step, the model assigns the observed token a conditional probability of $0.01$. These are successive conditional probabilities; no token-independence assumption is being made.
+
+1. Write the continuation likelihood as a product, then as a power.
+2. Compute its log-likelihood and NLL in nats.
+3. In ordinary floating-point arithmetic (float64), what can happen to the direct product? Why does the sum of logarithms remain computable?
+4. Compute the mean NLL per token and the corresponding perplexity.
+
+<details>
+<summary>Show the worked answer</summary>
+
+1. By the chain rule, the likelihood is the product of successive conditional probabilities:
+   $$
+   P_\theta(x_{1:1000})=\prod_{t=1}^{1000}0.01=(0.01)^{1000}=10^{-2000}.
+   $$
+2. The logarithm turns the product into a sum:
+   $$
+   \log P_\theta(x_{1:1000})
+   =\sum_{t=1}^{1000}\log(0.01)
+   =1000\log(0.01)
+   \approx-4605.17.
+   $$
+   The NLL is therefore about $4605.17$ nats. The mathematical likelihood is strictly positive; it is simply too small to be represented directly in float64.
+3. The direct product eventually rounds to zero through numerical underflow. Taking its logarithm afterward would give $-\infty$ and destroy the information. Each term $\log(0.01)$, however, is representable, and their sum remains finite. In practice, accumulate log-probabilities rather than forming the product.
+4. The mean NLL is $4605.17/1000\approx4.60517$ nats per token. The corresponding perplexity is $\exp(4.60517)=100$.
+
+This is a deliberately synthetic example: it illustrates the numerical behavior of a product of conditional probabilities, not a measurement from a trained model.
+
+</details>
+
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/vraisemblance.qmd) · [English](likelihood.qmd)
 :::
