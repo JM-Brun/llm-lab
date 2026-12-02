@@ -138,7 +138,7 @@ Pour isoler l'effet du contexte, on suppose un token *bank* unique et on place l
 
 Dans un décodeur causal, la différence de représentation à cette position peut alors provenir du préfixe accessible (*The river* ou *The savings*), et non d'une différence de position absolue. Dans un autre exemple, position et contexte peuvent tous deux contribuer à la différence.
 
-Cette comparaison est un dispositif pédagogique contrôlé, pas une affirmation selon laquelle le modèle encode les sens humains dans des régions géométriques nettement séparées.
+Cette comparaison est un dispositif pédagogique contrôlé, pas une affirmation selon laquelle le modèle encode les sens humains dans des régions géométriques nettement séparées. Une différence d'état caché montre ici une dépendance au contexte ; elle ne prouve pas, à elle seule, que le modèle a correctement désambiguïsé le mot ni qu'il a choisi une interprétation linguistique unique.
 
 ## 4 bis. Une dépendance entre positions : la référence pronominale
 

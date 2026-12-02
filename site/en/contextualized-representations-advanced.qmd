@@ -138,7 +138,7 @@ To isolate the effect of context, assume a single *bank* token and place both oc
 
 In a causal decoder, the representational difference at that position can then come from the accessible prefix (*The river* or *The savings*), rather than from a different absolute position. In another example, position and context may both contribute to the difference.
 
-This comparison is a controlled pedagogical setup, not a claim that a model encodes human word senses in sharply separated geometric regions.
+This comparison is a controlled pedagogical setup, not a claim that a model encodes human word senses in sharply separated geometric regions. A difference in hidden state shows context dependence here; by itself, it does not prove that the model has correctly disambiguated the word or selected a unique linguistic interpretation.
 
 ## 4 bis. A dependency between positions: pronoun reference
 
