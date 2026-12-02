@@ -82,7 +82,7 @@ Keep the model fixed. Start from prefix $c$ and compare two operations over two 
 {{< include ../../includes/generated-exercise-review-en-likelihood-exercises-ex-generation-versus-scoring.qmd >}}
 
 
-### When the product underflows numerically {#ex-likelihood-underflow}
+<h3 id="ex-likelihood-underflow">When the product underflows numerically</h3>
 
 Consider a continuation of 1,000 tokens. At each step, the model assigns the observed token a conditional probability of $0.01$. These are successive conditional probabilities; no token-independence assumption is being made.
 
