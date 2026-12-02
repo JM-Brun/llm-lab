@@ -59,13 +59,10 @@ The current concept model adds 21 tokenization-specific concepts and typed relat
 ## Introductory overviews and social-media explainers
 
 | Review | Scope | Entry point | Current state |
-| ByteByteGo — How LLMs Learn from the Internet | Introductory overview of corpus preparation, pretraining, Transformer architecture, post-training and deployment; no new atomic contribution beyond existing lessons | [Source review](bytebytego-how-llms-learn-from-internet-2025.md) | Supplementary orientation only; broad claims are not treated as primary evidence; no extraction |
 |---|---|---|---|
+| ByteByteGo — How LLMs Learn from the Internet | Introductory overview of corpus preparation, pretraining, Transformer architecture, post-training and deployment; no new atomic contribution beyond existing lessons | [Source review](bytebytego-how-llms-learn-from-internet-2025.md) | Supplementary orientation only; broad claims are not treated as primary evidence; no extraction |
 | Jose Parreño Garcia — “The 3-layer framework behind chatGPT & friends” | Classical ML analogy for corpus collection, base-model training and fine-tuning; critical assessment of truthfulness, reasoning and the confounded model comparison | [Source review](jose-parreno-garcia-how-llms-work-three-layers-2026-11.md) · [Structured extraction](../../data/extractions/jose-parreno-garcia-how-llms-work-three-layers-2025.yml) | Full article and both embedded images inspected; retained by reference only because the bilingual overview and post-training lessons already cover the technical content |
 | Damien Benveniste — “How LLMs Encode Token Position” | Short-form comparison of learned absolute vectors, sinusoids, RoPE and ALiBi; distinguishes positional information from causal visibility | [Source review](aiedge-positional-encoding-2026-11.md) · [Structured extraction](../../data/extractions/aiedge-how-llms-encode-token-position-2026.yml) · [Cross-source synthesis](../source-syntheses/positional-encoding-source-synthesis-2026-11-26.md) | Partial indexed scan only; full article, figures, examples and implementation remain uninspected |
-
-| Review | Scope | Entry point | Current state |
-|---|---|---|---|
 | Jothi Moorthy — “When you type a prompt, the LLM sees numbers, not words” | Five-stage prompt → token IDs → embeddings → Transformer → next-token overview | [Source review](jothi-moorthy-llm-processing-linkedin-2026-11.md) | Author text inspected; infographic and comments not inspected; redundant with the bilingual Understand path, so no canonical integration |
 
 ## How to navigate the evidence
