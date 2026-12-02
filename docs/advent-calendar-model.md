@@ -29,6 +29,13 @@ Le contrat de base est :
 
 La page derrière la porte est l’histoire elle-même. La page d’accueil du calendrier présente les portes, leurs titres et leurs accroches ; elle ne duplique pas leur contenu.
 
+Le manifeste distingue désormais trois destinations possibles, sans créer de nouveau registre :
+- `lesson_page` désigne la leçon Deepen canonique de la porte ;
+- `story_page` est facultative et désigne un récit de calendrier distinct lorsque la narration apporte un angle autonome sans recopier la leçon canonique ;
+- `practice_page` désigne la page séparée des exercices et expériences.
+
+Lorsqu’un `story_page` existe, la porte du calendrier y conduit ; sinon, elle conduit à `lesson_page`. La narration distincte renvoie vers la leçon canonique et vers Practice, sans remplacer ni dupliquer leurs responsabilités. C’est le cas des portes 19 et 20 : les récits expliquent respectivement l’accumulation des gradients sur des chemins partagés et les régimes d’itération sur une quadratique ; les leçons Understand restent les destinations canoniques pour les explications générales.
+
 #### Contrat des modèles individuels Content / Meta
 
 Chaque histoire possède une page de modélisation distincte, liée à son issue. Cette page comporte deux parties dont les informations doivent se correspondre :
@@ -138,7 +145,7 @@ Ces relations sont des relations de gestion et de représentation éditoriale. E
 Les statuts présents à plusieurs niveaux ne sont pas interchangeables :
 
 - `keywords: status:published` dans le front matter d’une page Quarto décrit sa disponibilité/publication sur le site.
-- `page_status` dans `data/calendars/advent-2026.yml` décrit l’état de réalisation de la porte au regard du calendrier (`reuse-audit`, `create`, `in-progress`, `published`). Une page peut donc être accessible sur le site alors que sa porte reste en cours de vérification ou d’acceptation éditoriale.
+- `page_status` dans `data/calendars/advent-2026.yml` décrit l’état de réalisation de la destination canonique `lesson_page` au regard du calendrier (`reuse-audit`, `create`, `in-progress`, `published`). Il ne remplace ni le statut de publication Quarto d’un éventuel `story_page`, ni l’état de validation éditoriale suivi dans l’issue. Une page peut donc être accessible sur le site alors que sa porte reste en cours de vérification ou d’acceptation éditoriale.
 - `model.status` dans un modèle individuel décrit l’état de ce document de modélisation, pas celui de la page publiée ni celui de la porte.
 
 Pour le jour 2, `status:published` dans les pages FR/EN, `page_status: in-progress` dans le manifeste et `model.status: in-progress` dans le modèle individuel décrivent ainsi trois objets différents. Ils ne constituent pas une contradiction. La validation scientifique, visuelle, d’accessibilité et apprenante reste suivie dans l’issue propriétaire.
