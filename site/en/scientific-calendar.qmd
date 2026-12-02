@@ -31,11 +31,11 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 
 ## Open a door
 
-The first story is published; the second is available as an in-progress preview. The other doors show their planned topic and editorial status, and will become links as they are reviewed.
+Doors 1, 2, 19, and 20 are accessible: one published story and three in-progress previews. The other doors show their planned topic and editorial status.
 
-<div class="advent-progress" role="status" aria-label="Two stories accessible out of twenty-four: one published and one preview">
-  <div class="advent-progress__label"><strong>2 / 24</strong><span>accessible · 1 published, 1 preview</span><span class="advent-progress__note">All 24 doors remain accessible year-round.</span></div>
-  <div class="advent-progress__track" aria-hidden="true"><span style="width:8.3333%"></span></div>
+<div class="advent-progress" role="status" aria-label="Four stories accessible out of twenty-four: one published and three previews">
+  <div class="advent-progress__label"><strong>4 / 24</strong><span>accessible · 1 published, 3 previews</span><span class="advent-progress__note">All 24 doors remain accessible year-round.</span></div>
+  <div class="advent-progress__track" aria-hidden="true"><span style="width:16.6667%"></span></div>
 </div>
 
 <div class="advent-calendar-grid" aria-label="2026 Advent calendar, 24 doors in chronological order">
@@ -93,12 +93,12 @@ The first story is published; the second is available as an in-progress preview.
   <div class="advent-door advent-door--planned advent-door--language" aria-label="Day 18, in preparation : Why add log-probabilities instead of multiplying probabilities?">
   <span class="advent-door__top"><span>December 18</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">18</span><span class="advent-door__title">Why add log-probabilities instead of multiplying probabilities?</span><span class="advent-door__bottom"><span class="advent-door__topic">Language & information</span><span>Likelihood · Numerical stability</span></span>
   </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 19, in preparation : The chain rule: how does an error reach an early layer?">
-  <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">19</span><span class="advent-door__title">The chain rule: how does an error reach an early layer?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Derivation · Backpropagation</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 20, in preparation : The learning-rate cliff">
-  <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">20</span><span class="advent-door__title">The learning-rate cliff</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Optimization · Stability</span></span>
-  </div>
+  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-19.qmd" aria-label="Day 19, preview: How does an error travel back along multiple paths?">
+  <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">Preview · review in progress</span></span><span class="advent-door__number">19</span><span class="advent-door__title">How does an error travel back along multiple paths?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Chain rule · Gradients</span></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-20.qmd" aria-label="Day 20, preview: When does an optimization step become too large?">
+  <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">Preview · review in progress</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span></span>
+  </a>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 21, in preparation : When a model gets worse before it gets better">
   <span class="advent-door__top"><span>December 21</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">21</span><span class="advent-door__title">When a model gets worse before it gets better</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Double descent</span></span>
   </div>
@@ -132,9 +132,9 @@ Each story starts with a distinctive question, makes its reasoning visible, and 
 
 ## Edition status
 
-The calendar lists the 24 topics planned for the 2026 edition. **One story is published and a second is available as an in-progress preview**; the remaining 22 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
+The calendar lists the 24 topics planned for the 2026 edition. **One story is published and three are available as in-progress previews**; the remaining 20 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
 
-The first story, about Zipf’s law, is published as a reading version open to feedback. The second, about self-information and surprisal, is available as a preview but has not completed scientific and pedagogical review. Each lesson remains a permanent Deepen page, with a dedicated practice resource and links to related knowledge.
+The first story, about Zipf’s law, is published as a reading version open to feedback. Days 2, 19, and 20 are working previews, not editorial approvals. Days 19 and 20 also link to the canonical Gradients and Training-loop lessons; their detailed calculations remain on the dedicated Practice pages.
 
 ## Explore further
 
