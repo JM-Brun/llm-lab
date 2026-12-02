@@ -1,10 +1,10 @@
 # Plan de convergence des pages pédagogiques
 
-**Statut :** contrat de coordination et feuille de route ; les décisions existantes restent portées par leurs documents canoniques.  
+**Rôle :** contrat éditorial de convergence ; les décisions de conception restent dans leurs documents canoniques.  
 **Périmètre :** expérience de lecture, composition, en-tête, navigation, fermeture de page et pied de site sur les pages bilingues Understand, Build, Deepen, Practice et Reference.  
-**Coordination :** [#368 — template bilingue des leçons](https://github.com/JM-Brun/llm-lab/issues/368), [#282 — pilote et revue des pages](https://github.com/JM-Brun/llm-lab/issues/282), [#280 — convergence progressive du corpus](https://github.com/JM-Brun/llm-lab/issues/280), [#191 — validation du design system](https://github.com/JM-Brun/llm-lab/issues/191), [#337 — revue du parcours et de la navigation rendus](https://github.com/JM-Brun/llm-lab/issues/337).
+**Suivi opérationnel :** [#280 — convergence progressive du corpus](https://github.com/JM-Brun/llm-lab/issues/280), [#191 — validation du design system](https://github.com/JM-Brun/llm-lab/issues/191), [#337 — revue du parcours et de la navigation rendus](https://github.com/JM-Brun/llm-lab/issues/337). Les pilotes terminés #282 et #368 restent des preuves historiques, pas des files de tâches.
 
-Ce document rassemble les décisions et l'ordre de travail. **Il ne crée ni nouveau template obligatoire, ni nouvelle taxonomie, ni registre de pages, ni moteur de navigation.** Les contrats spécialisés et les sources de vérité listés ci-dessous prévalent.
+Ce document fixe les principes de convergence et les critères de conception. Il ne maintient pas l'ordre d'exécution, les priorités ou les tâches : ceux-ci appartiennent aux issues et PR existantes. **Il ne crée ni nouveau template obligatoire, ni nouvelle taxonomie, ni registre de pages, ni moteur de navigation.** Les contrats spécialisés et les sources de vérité listés ci-dessous prévalent.
 
 ## 1. Décision directrice : convergence, pas uniformité
 
@@ -176,34 +176,11 @@ Pour chaque écart, classer explicitement :
 
 Prioriser par impact lecteur, nombre de pages concernées, coût et risque de régression. Les jugements éditoriaux restent humains ; seuls les invariants objectifs et stables sont candidats à une validation automatisée.
 
-## 7. Lots de réalisation
+## 7. Suivi opérationnel
 
-### Lot A — Consolider le contrat et l'échantillon
+L'audit du corpus, les pages pilotes, les corrections et leur ordre d'exécution sont suivis dans [#280](https://github.com/JM-Brun/llm-lab/issues/280). Les validations transverses du design system et du rendu restent dans [#191](https://github.com/JM-Brun/llm-lab/issues/191) et [#337](https://github.com/JM-Brun/llm-lab/issues/337).
 
-- [ ] Réutiliser le pilote et les cinq paires déjà identifiées sous #282 ; ne pas les ré-auditer sans nouvelle question ou changement de rendu.
-- [ ] Confirmer les décisions de composition et les écarts justifiés par famille.
-- [ ] Vérifier la cohérence entre ce plan et les guides canoniques ; résoudre les éventuelles contradictions à la source.
-
-### Lot B — Valider l'enveloppe commune
-
-- [ ] Examiner navbar, sidebar, breadcrumb, titre, lead, contexte pédagogique, switch de langue et pied de site dans le rendu publié.
-- [ ] Vérifier largeur de lecture, marges, hiérarchie des titres, rythme vertical, liens, tableaux, équations, code, figures et callouts.
-- [ ] Tester clavier, focus visible, zoom/reflow, viewport étroit et préférences de contraste pertinentes.
-- [ ] Consigner pages, langue, navigateur, viewport, résultats et captures disponibles dans les issues de revue existantes.
-
-### Lot C — Piloter les variantes
-
-- [ ] Choisir une page représentative par famille utile, en réutilisant les pages déjà auditées.
-- [ ] Corriger uniquement les défauts observés ; conserver les différences éditoriales qui ont une raison.
-- [ ] Comparer les rendus avant/après en FR et EN.
-- [ ] Vérifier que les ancres publiques, références, liens entrants et identifiants stables survivent aux déplacements.
-
-### Lot D — Généraliser par lots bornés
-
-- [ ] Étendre les corrections à partir des constats, par famille ou composant partagé.
-- [ ] Éviter les réécritures globales, remplacements regex risqués et changements de toutes les pages dans une seule PR.
-- [ ] Réutiliser les composants et partials existants ; ne créer une abstraction qu'après avoir démontré plusieurs usages stables.
-- [ ] Mettre à jour les guides canoniques seulement lorsqu'un constat justifie une règle durable.
+Cette documentation ne recopie ni leurs checklists, ni leurs priorités, ni leur état. Les issues propriétaires doivent référencer les preuves pertinentes et se partager les résultats sans dupliquer les audits.
 
 ## 8. Validation et critères d'acceptation
 
@@ -226,14 +203,8 @@ Critères d'acceptation de la convergence :
 - les contrôles techniques passent et le rendu réellement inspecté est consigné ;
 - aucun registre, taxonomie, template rigide ou système de navigation parallèle n'a été introduit.
 
-## 9. Prochaine séquence concrète
+## 9. Maintenance et frontière de responsabilité
 
-La suite doit rester dans les issues existantes :
+Ce document évolue uniquement lorsqu'un principe éditorial, une règle de composition ou un critère d'acceptation durable change. Les constats propres à une page, les lots à réaliser, les responsables, les dépendances et l'état d'avancement restent dans les issues/PR.
 
-1. terminer la revue rendue du pilote sous #282 ;
-2. utiliser ses résultats pour ajuster le contrat de template sous #368 ;
-3. poursuivre la convergence du corpus sous #280 à partir de l'inventaire existant ;
-4. valider les composants et tokens dans le rendu sous #191 ;
-5. vérifier la navigation publiée et la carte sous #337.
-
-**Premier objectif opérationnel :** établir une comparaison rendue, bilingue et responsive de l'enveloppe commune sur un petit échantillon représentatif avant toute modification globale des pages.
+Avant d'ajouter une règle, vérifier qu'elle n'est pas déjà définie dans le [système de templates](page-template-system.md), le [guide des templates](page-template-guide.md), le [design system](design-system.md), le [schéma de métadonnées](page-metadata-schema.md) ou le [contrat d'architecture de l'information](information-architecture.md).
