@@ -1,8 +1,14 @@
 # Decision record — add a motivation page before text-data
 
 **Date:** 2026-11-27  
-**Status:** bilingual bridge implemented and merged via PR #1754; its pedagogical framing is being refined in PR #1762, with current-head CI and rendered-site review pending
+**Status:** bilingual bridge implemented in merged PR #1754; pedagogical framing refined in merged PR #1762. CI, full Quarto render and FR/EN desktop/mobile browser validation passed on the validated content head; independent learner-transfer evidence remains unrecorded.
 **Scope:** Understand route, bilingual page architecture, page metadata, concept graph, guided-route projection, and the boundary with the existing `text-data` lesson.
+
+## Lifecycle reconciliation — 2026-12-02
+
+The implementation and content-refinement PRs [#1754](https://github.com/JM-Brun/llm-lab/pull/1754) and [#1762](https://github.com/JM-Brun/llm-lab/pull/1762) are merged. The validated #1762 content head passed 841 tests (1 skipped), Python quality/domain checks, full Quarto render, generated-map and graph checks, FR/EN desktop/mobile browser review, and secret scanning. The former implementation handoff has been consumed and moved to [`docs/archive/operational-handoffs/language-representation-follow-up-2026-11-27.md`](archive/operational-handoffs/language-representation-follow-up-2026-11-27.md); the root handoff path is a compatibility pointer. This decision record remains the durable rationale and boundary contract, not a live implementation checklist.
+
+No learner-transfer result is claimed: automated tests and rendered browser evidence do not establish that a reader can explain why IDs are insufficient, what learned vectors enable, and why contextualization is needed. Keep that human evidence separate from implementation status; do not reopen the merged technical work without a reproducible defect.
 
 ## 1. Decision to evaluate
 
