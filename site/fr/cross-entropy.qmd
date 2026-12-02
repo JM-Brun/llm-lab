@@ -143,7 +143,7 @@ Le cas one-hot suffit pour calculer la pénalité d'un token observé. Pour une 
 
 
 
-### Une autre lecture : longueur moyenne d'un code {#longueur-de-code}
+<h3 id="longueur-de-code">Une autre lecture : longueur moyenne d’un code</h3>
 
 Une distribution cible $P$ peut aussi représenter la fréquence avec laquelle les événements se produisent dans une source. Si l'on construit un code idéal à partir d'une distribution de codage $Q$, la longueur informationnelle attribuée à l'événement $x$ est $-\\log_2 Q(x)$ bits. La longueur moyenne attendue lorsque les événements suivent réellement $P$ est alors l'entropie croisée :
 
