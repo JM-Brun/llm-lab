@@ -2,6 +2,8 @@
 
 This is a read-only compatibility report for the historical extraction corpus. It complements, but does not replace, `report_source_coverage.py` and `check_source_catalogue.py`.
 
+> **Lifecycle note — 2026-12-02.** The 2026-11-19 / PR #1369 counts and field-presence tables below are a historical compatibility baseline, not the current corpus. The later 2026-11-30 full-corpus snapshot is documented in [the extraction locator inventory](extraction-locator-inventory.md) and tracked by [#1211](https://github.com/JM-Brun/llm-lab/issues/1211): 179 source records, 138 extraction files and 654 items. Keep this report for its detailed historical field-shape evidence; do not use its 139 / 96 / 489 counts or old candidate-concept queue as current status. Regenerate the report when current destination-field totals are needed.
+
 ## Run
 
 ```bash
