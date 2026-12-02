@@ -81,9 +81,10 @@ class DecodingScenario:
                 raise ValueError("seed must be a non-negative integer")
             rng = random.Random(self.seed)
             cumulative = np.cumsum(probabilities).tolist()
+            cumulative[-1] = 1.0
             counts = [0] * probabilities.shape[0]
             for _ in range(self.sample_count):
-                index = min(bisect_right(cumulative, rng.random()), len(counts) - 1)
+                index = bisect_right(cumulative, rng.random())
                 counts[index] += 1
             selected_index = None
             sample_count = self.sample_count
