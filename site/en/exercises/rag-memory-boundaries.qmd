@@ -23,6 +23,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises"
 
 [← Back to the deep dive: RAG, memory, and document retrieval](../rag-memory-boundaries.qmd)
 
+<a id="f05-transmission-boundary"></a>
+
 ## 1. Identify the transmission boundary
 
 For each situation, state whether the information is actually supplied to the model.
@@ -44,6 +46,10 @@ For each situation, state whether the information is actually supplied to the mo
 
 </details>
 
+**Success criterion:** distinguish availability, retrieval, and transmission, then classify each situation without confusing presence in an external system with presence in the model's context.
+
+<a id="g06-rag-failure-chain"></a>
+
 ## 2. Diagnose a failing RAG system
 
 An assistant answers a question about an internal policy incorrectly. The correct passage exists in the corpus but does not appear in the answer.
@@ -56,6 +62,8 @@ Propose at least four checkpoints, from source to answer.
 Check in sequence: (1) is the source document current and correctly ingested? (2) did parsing preserve the policy and its exceptions? (3) did chunking preserve context? (4) do the query and filters retrieve the right passage? (5) does ranking retain it? (6) does context assembly inject it without truncation? (7) does the model use it faithfully? Each stage should leave observable traces so the failure can be localized.
 
 </details>
+
+**Success criterion:** locate at least four possible failure points in the source → ingestion → chunking → search → ranking → transmission → use chain and associate each with an observable trace.
 
 ## 3. Distinguish RAG, memory, and ICL
 
@@ -73,6 +81,8 @@ The official manual primarily calls for document retrieval/RAG. The decision mad
 
 </details>
 
+<a id="f05-controlled-experiment"></a>
+
 ## 4. Design a controlled experiment
 
 You have a model, an artificial fact absent from its initial knowledge, a document containing that fact, and a search engine.
@@ -86,6 +96,10 @@ Compare at least: A) no document; B) document stored but not indexed; C) documen
 
 </details>
 
+**Success criterion:** define conditions that isolate storage, indexing, retrieval, and transmission; state the variables to hold constant; and choose measurements that verify what the model actually receives.
+
+<a id="g06-retrieval-vs-fidelity"></a>
+
 ## 5. Separate retrieval quality from use quality
 
 A system retrieves the correct passage in 95% of cases, but produces a faithful answer in only 65% of cases where that passage is present. What can be concluded? What should be tested next?
@@ -96,6 +110,8 @@ A system retrieves the correct passage in 95% of cases, but produces a faithful 
 Retrieval recall is high, but passage presence does not guarantee use. Examine actual passage relevance, position and length in context, instructions, contradictions, and the model's ability to cite or abstain. Evaluating separately the cases where the correct passage is actually supplied helps isolate generation problems from search problems. These figures are hypothetical protocol values, not general performance claims.
 
 </details>
+
+**Success criterion:** interpret both rates conditionally, avoid equating retrieval recall with answer faithfulness, and propose a control that separates retrieval quality from use quality.
 
 ## 6. Govern a memory
 
