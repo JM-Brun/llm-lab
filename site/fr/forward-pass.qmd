@@ -13,7 +13,7 @@ id: "fr/forward-pass"
 summary: "Présente le calcul de la passe avant d'un Transformer causal, depuis les représentations d'entrée jusqu'aux logits."
 scope: "Décrit l'entrée tokenisée, les embeddings et l'information positionnelle, les blocs Transformer et la projection finale vers le vocabulaire ; distingue les logits de la distribution obtenue par softmax."
 purpose: "Situer le forward pass dans la chaîne de prédiction et comprendre ce que calcule la fonction f_theta."
-domain: "transformer-inference"
+domain: "architectures-mechanisms"
 suggested_route:
   previous: null
   next: null
