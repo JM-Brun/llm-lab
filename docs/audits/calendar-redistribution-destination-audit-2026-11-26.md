@@ -132,3 +132,6 @@ La rubrique **Modélisation du langage** est la collection permanente qui rend c
 ### Point d'entrée pour la prochaine session
 
 Commencer par [#1653 — suivi éditorial du jour 1](https://github.com/JM-Brun/llm-lab/issues/1653), vérifier [#1707 — organisation de Deepen](https://github.com/JM-Brun/llm-lab/pull/1707), puis suivre la séquence « rendu publié → lecture novice → corrections fondées sur observation → acceptation ». La présente passation décrit le travail restant ; elle ne constitue pas une validation finale.
+
+
+> **Lifecycle reconciliation (2026-12-02):** the destination/discoverability corrections identified here were integrated through [PR #1707](https://github.com/JM-Brun/llm-lab/pull/1707), merged 2026-11-26. The older “Prochaine session” checklist below is historical, not a live queue. The Day 01 editorial owner remains [#1653](https://github.com/JM-Brun/llm-lab/issues/1653): its scope has since evolved, including the Heaps and lexical-richness deep-dive separation merged in [PR #1896](https://github.com/JM-Brun/llm-lab/pull/1896) on 2026-12-01. The reproducible corpus experiment remains separately owned by [#1605](https://github.com/JM-Brun/llm-lab/issues/1605). Do not reopen the old navigation repair from this report; consult the current issue for remaining editorial and learner-acceptance work.
