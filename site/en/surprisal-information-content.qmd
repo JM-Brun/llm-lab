@@ -47,13 +47,18 @@ In this expression:
 
 - $x_{<t}$ denotes the sequence of tokens preceding position $t$;
 - $\theta$ represents all parameters learned by the model;
-- $f_\theta$ is the function computed by the forward pass: it maps the context to a vector of **logits**, meaning unnormalized scores, one for each vocabulary token;
+- $f_\theta$ denotes the function that performs the forward pass and computes the logits. It is not a single layer: in a GPT-style decoder-only Transformer, it composes the network input (token embeddings and positional information), a stack of $L$ Transformer blocks, and an output head (*LM head*). Each block combines causal self-attention, a feed-forward network (MLP), residual connections, and normalization. The final representation at the last context position is projected to the $|\mathcal V|$ vocabulary dimensions, producing one unnormalized score per candidate token. The details of positional information and normalization vary across architectures;
 - $\operatorname{softmax}$ converts these scores into probabilities that sum to $1$;
 - the symbol $\cdot$ means that we are considering all possible tokens, rather than one particular token.
 
 Thus, $p_\theta(\cdot\mid x_{<t})$ denotes the distribution over possible next tokens. For a particular token $x_t$, $p_\theta(x_t\mid x_{<t})$ is the probability assigned to it in that context.
 
-The resulting distribution can be used to generate a continuation, evaluate an observed continuation, or compute a loss during training. Here, we start from a continuation that has already been observed: the goal is to measure the probability assigned to it, not to ask the model to freely choose what comes next.
+The predictive mechanism is shared by the three uses of this distribution, but they are not one execution loop:
+- **Generation:** decoding selects a token, feeds it back into the context, and requests another prediction;
+- **Scoring / evaluation:** the continuation tokens are already known. *Teacher forcing* supplies the observed prefixes to calculate their probabilities; a causal Transformer can process several positions together using its causal mask;
+- **Training:** target-token probabilities are used to compute a loss; backpropagation calculates gradients, and the optimizer updates the parameters.
+
+Here we follow scoring: the continuation has already been observed, and we measure the probability assigned to it without asking the model to choose the continuation freely or updating its parameters.
 
 ## From a probability to the information of an observation
 
@@ -65,16 +70,9 @@ The observed continuation begins:
 
 > “Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation…” *(roughly: “You know, I don't think there are good or bad situations…”)*
 
-The first text is the **context**; the second is an **observation** that the model must be able to score. We are not asking the model to freely choose a continuation: for scoring, the prefix and continuation are known. We want to know what probability the model assigns to the token that begins that continuation.
+The first text is the **context**; the second is an **observation** that the model must be able to score. Let $c$ denote this prefix and $y$ the target token that begins the continuation; in this simplified example, $y$ is rendered as “Vous”. We are not asking the model to freely choose a continuation: for scoring, the prefix and continuation are known. We want to know what probability the model assigns to this target.
 
 To make the calculation concrete, consider a toy distribution over four candidate tokens. In this simplified example, we assume the beginning of the continuation is represented by one token rendered as `Vous`; this is not a claim about GPT-2's actual segmentation. The labels are not token IDs. The probabilities are fictional: they do not come from running GPT-2 or another model.
-
-| Candidate token | Predicted probability |
-|---|---:|
-| `Je` | $0.70$ |
-| `Vous` | $0.10$ |
-| `C'est` | $0.15$ |
-| `Non` | $0.05$ |
 
 ![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Toy distribution over the candidate tokens Je, Vous, C'est and Non. The observed token Vous receives an illustrative probability of 10%, or 3.32 bits of surprisal; the distribution's mean entropy is about 1.32 bits." width=95%}
 
@@ -86,7 +84,7 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-where $x$ denotes a possible outcome, $p(x)\in(0,1]$ its probability under the chosen distribution, and $b>1$ the logarithm base that determines the unit. For the target token in our example:
+where $x$ denotes a possible outcome, $p(x)$ its probability under the chosen distribution, and $b>1$ the logarithm base. The interval $p(x)\in(0,1]$ excludes zero because the logarithm of a zero probability is not finite: by convention, $I(x)=+\infty$ when $p(x)=0$. A certain outcome ($p(x)=1$) has zero surprisal. With finite logits and no masking, softmax assigns a probability strictly between $0$ and $1$ to every candidate when there are at least two candidates; its surprisal is then strictly positive and finite. For the target token in our example:
 
 $$
 I(\text{Vous}\mid c)
@@ -94,14 +92,14 @@ I(\text{Vous}\mid c)
 \approx 3.32\text{ bits}.
 $$
 
-Surprisal quantifies the information associated with **this observed outcome**, relative to the chosen distribution. The lower its probability, the higher its surprisal. It measures neither an emotion, nor the truth of a sentence, nor its semantic richness.
+For any base $b>1$, surprisal is finite and belongs to $[0,+\infty)$ when $p(x)>0$; it equals $+\infty$ when $p(x)=0$. Zero corresponds to a certain outcome. For an unmasked softmax with finite logits and multiple candidates, it lies in $(0,+\infty)$. Surprisal quantifies the information associated with **this observed outcome**, relative to the chosen distribution. The lower its probability, the higher its surprisal. It measures neither an emotion, nor the truth of a sentence, nor its semantic richness.
 
 ## Why a negative logarithm? And which unit?
 
-The definition has three useful properties.
+The definition has three useful properties, each serving a concrete purpose.
 
-1. **Inverse monotonicity:** as probability decreases, surprisal increases.
-2. **Non-negativity:** for $p(x)\in(0,1]$, $I(x)\geq 0$.
+1. **Inverse monotonicity:** as probability decreases, surprisal increases. This ensures that the rarer event is assigned more information.
+2. **Zero for certainty and non-negativity:** a certain outcome ($p(x)=1$) has zero surprisal; because a probability cannot exceed $1$, surprisal cannot be negative.
 3. **Additivity for independent events:** if $X$ and $Y$ are independent,
 
 $$
@@ -113,9 +111,19 @@ I(x,y)
 \end{aligned}
 $$
 
-The logarithm turns a product of probabilities into a sum of information. This direct additivity holds for independent events; for dependent events, we must account for conditioning, as we will see with the chain rule.
+The logarithm turns a product of probabilities into a sum of information. This is useful for sequences: a sequence probability factorizes into conditional probabilities, and its total surprisal becomes a sum of local contributions. For dependent events, conditioning must be retained; this is precisely the role of the chain rule.
 
-The logarithm base determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartleys.
+Do these properties characterize the logarithm? Yes, up to a positive multiplicative constant, provided monotonicity is strict and additivity holds for every pair of independent events. Non-negativity then follows from these conditions and $p\leq1$; it is not an independent assumption. The proof and its assumptions are given in the deep dive [Characterizing event information through additivity](language-modeling-math.qmd#self-information-characterization).
+
+The logarithm base determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartleys. Changing the base does not change the information associated with the event; it only multiplies its numerical value by a positive constant:
+$$
+I_b(x)=-\frac{\ln p(x)}{\ln b},
+\qquad
+I_2(x)=\frac{I_e(x)}{\ln 2},
+\qquad
+I_{10}(x)=\frac{I_e(x)}{\ln 10}.
+$$
+Here, $I_e$ denotes surprisal expressed in nats. The different bases therefore express the same surprisal in different units; they preserve the ranking of events from least to most surprising.
 
 | Probability | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
 |---:|---:|---:|---:|

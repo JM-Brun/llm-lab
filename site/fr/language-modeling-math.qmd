@@ -168,6 +168,40 @@ $$
 
 **Portée de l'argument.** Ce résultat suppose une perte additive et séparable par événement, une distribution normalisée, une différentiabilité et l'exigence que la distribution de données soit le minimiseur pour toute distribution intérieure. Il ne démontre pas que la log-loss est l'unique objectif utile pour toutes les tâches de machine learning : des objectifs différents peuvent viser d'autres propriétés (calibration, robustesse, décision sous coûts asymétriques, etc.). La vidéo présente cette justification comme un approfondissement par multiplicateurs de Lagrange, pas comme un théorème universel sur toutes les pertes.
 
+
+### Caractériser l'information d'un événement par l'additivité {#self-information-characterization}
+
+La dérivation précédente justifie une forme de **perte logarithmique** sous des hypothèses sur le score moyen. La question ici est différente : quelles propriétés imposées à l'information d'un événement conduisent à la fonction logarithme ?
+
+Notons $I(p)$ l'information associée à un événement de probabilité $p\in(0,1]$. Demandons :
+
+1. **Monotonie stricte :** si $0<p_1<p_2\leq1$, alors $I(p_1)>I(p_2)$ ; un événement plus rare apporte davantage d'information.
+2. **Additivité pour l'indépendance :** pour deux événements indépendants de probabilités $p$ et $q$, $I(pq)=I(p)+I(q)$.
+
+L'additivité implique $I(1)=0$ : $I(1)=I(1\times1)=2I(1)$. Comme $p\leq1$, la monotonie implique alors $I(p)\geq0$. La non-négativité n'est donc pas une troisième hypothèse indépendante.
+
+**Démonstration.** Posons $u=-\ln p$ et définissons $g(u)=I(e^{-u})$ pour $u\geq0$. Pour deux événements indépendants, le produit de leurs probabilités devient une somme après ce changement de variable :
+
+$$
+\begin{aligned}
+g(u+v)
+&=I(e^{-(u+v)})\\
+&=I(e^{-u}e^{-v})\\
+&=I(e^{-u})+I(e^{-v})\\
+&=g(u)+g(v).
+\end{aligned}
+$$
+
+La fonction $g$ est donc additive sur les réels positifs. De plus, la monotonie stricte de $I$ implique que $g$ est strictement croissante. Pour voir pourquoi cela impose une fonction linéaire, posons $k=g(1)>0$. L'additivité donne $g(r)=kr$ pour tout rationnel positif $r$. Pour un réel $u\geq0$, encadrons $u$ par deux suites de rationnels $r_n\leq u\leq s_n$ qui convergent vers $u$. La croissance de $g$ donne $kr_n\leq g(u)\leq ks_n$ ; en passant à la limite, $g(u)=ku$. En revenant à $p$ :
+
+$$
+I(p)=g(-\ln p)=-k\ln p.
+$$
+
+On retrouve ainsi le logarithme, à un facteur positif près. Choisir la base $b>1$ revient à fixer ce facteur, $k=1/\ln b$, et donne $I(p)=-\log_b p$.
+
+**Ce que le résultat affirme — et n'affirme pas.** Sous ces hypothèses, le logarithme est la seule forme possible à un choix d'unité près. Il ne s'agit pas d'une unicité sans hypothèses : si l'on abandonne l'additivité ou la monotonie, d'autres fonctions sont possibles. La preuve caractérise l'information d'un événement ; elle ne prétend pas que la log-loss est l'unique objectif utile pour toutes les tâches d'apprentissage.
+
 ## 5. Du code probabiliste à la distillation {#probabilistic-coding-distillation}
 
 La cross-entropy a une interprétation opérationnelle : **les données suivent $q$, mais le codeur utilise les longueurs idéales dérivées de $p$**. Chaque événement $i$ coûte alors $-\log_2 p_i$ bits idéaux, et son poids dans la moyenne est sa fréquence sous $q$ :

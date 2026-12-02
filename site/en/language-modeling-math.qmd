@@ -168,6 +168,40 @@ $$
 
 **Scope of the argument.** This result assumes an additive, event-separable loss, a normalized distribution, differentiability, and the requirement that the data distribution be the minimizer for every interior distribution. It does not prove that log loss is the only useful objective for every machine-learning task: other objectives may target other properties (calibration, robustness, decisions under asymmetric costs, and so on). The video presents this as an optional Lagrange-multiplier derivation, not as a universal theorem about all losses.
 
+
+### Characterizing event information through additivity {#self-information-characterization}
+
+The preceding derivation justifies a form of **logarithmic loss** under assumptions about the average score. The question here is different: which properties imposed on the information of an event lead to the logarithm?
+
+Let $I(p)$ denote the information associated with an event of probability $p\in(0,1]$. Require:
+
+1. **Strict monotonicity:** if $0<p_1<p_2\leq1$, then $I(p_1)>I(p_2)$; a rarer event carries more information.
+2. **Additivity for independence:** for two independent events with probabilities $p$ and $q$, $I(pq)=I(p)+I(q)$.
+
+Additivity implies $I(1)=0$: $I(1)=I(1\times1)=2I(1)$. Since $p\leq1$, monotonicity then implies $I(p)\geq0$. Non-negativity is therefore not a third independent assumption.
+
+**Proof.** Set $u=-\ln p$ and define $g(u)=I(e^{-u})$ for $u\geq0$. For two independent events, multiplying their probabilities becomes addition after this change of variable:
+
+$$
+\begin{aligned}
+g(u+v)
+&=I(e^{-(u+v)})\\
+&=I(e^{-u}e^{-v})\\
+&=I(e^{-u})+I(e^{-v})\\
+&=g(u)+g(v).
+\end{aligned}
+$$
+
+Thus $g$ is additive on the non-negative reals. Moreover, strict monotonicity of $I$ implies that $g$ is strictly increasing. To see why this forces linearity, set $k=g(1)>0$. Additivity gives $g(r)=kr$ for every positive rational $r$. For any real $u\geq0$, bound $u$ between two sequences of rationals $r_n\leq u\leq s_n$ that converge to $u$. Monotonicity gives $kr_n\leq g(u)\leq ks_n$; taking limits yields $g(u)=ku$. Returning to $p$ gives:
+
+$$
+I(p)=g(-\ln p)=-k\ln p.
+$$
+
+We therefore recover the logarithm, up to a positive multiplicative constant. Choosing a base $b>1$ fixes that constant as $k=1/\ln b$, yielding $I(p)=-\log_b p$.
+
+**What the result does — and does not — establish.** Under these assumptions, the logarithm is the only possible form up to a choice of unit. This is not uniqueness without assumptions: if additivity or monotonicity is dropped, other functions are possible. The proof characterizes event information; it does not claim that log loss is the only useful objective for every learning task.
+
 ## 5. From probabilistic coding to distillation {#probabilistic-coding-distillation}
 
 Cross-entropy has an operational interpretation: **data follow $q$, but the coder uses ideal lengths derived from $p$**. Each event $i$ then costs $-\log_2 p_i$ ideal bits, and its weight in the average is its frequency under $q$:
