@@ -179,9 +179,9 @@ Entropy is the expected surprisal when the outcome is drawn from this distributi
 
 The notation $p_{\mathrm{data}}$ denotes the empirical distribution of observations. If a target is drawn from this distribution conditional on context $c$ and scored under $p_\theta$, its expected surprisal is the **cross-entropy**:
 
-$
+$$
 H_b(p_{\mathrm{data}},p_\theta\mid c)=-\sum_{v\in\mathcal V}p_{\mathrm{data}}(v\mid c)\log_b p_\theta(v\mid c).
-$
+$$
 
 It coincides with the entropy of the target distribution when $p_\theta=p_{\mathrm{data}}$. See the [cross-entropy lesson](cross-entropy.qmd). For our example, multiply each outcome's surprisal by its probability, then add the contributions:
 
