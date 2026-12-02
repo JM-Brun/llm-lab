@@ -115,11 +115,11 @@ Pour des séquences fixes et les mêmes positions prises en compte, maximiser la
 
 Sur un corpus, notons $N$ le nombre de positions cibles effectivement évaluées, $x_i$ le token observé à la position $i$ et $c_i$ le contexte qui lui est associé. La NLL moyenne empirique est :
 
-$
+$$
 \widehat{\operatorname{NLL}}_{\mathrm{moy}}
 =
 -\frac{1}{N}\sum_{i=1}^{N}\ln p_\theta(x_i\mid c_i).
-$
+$$
 
 Pour des cibles one-hot, cette moyenne est l'entropie croisée empirique conditionnelle par token, calculée sur les positions retenues. Les contextes doivent respecter les frontières des exemples : on ne concatène pas artificiellement des documents indépendants. Cette moyenne ne doit pas être confondue avec l'entropie prédictive $H(p_\theta)$, qui moyenne le surprisal sous la distribution produite par le modèle, plutôt que sur les cibles observées.
 
