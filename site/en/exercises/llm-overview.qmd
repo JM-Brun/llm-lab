@@ -29,6 +29,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:llm-overview-exercise
 
 [Exercises and practice](../exercises.qmd).
 
+## Check your understanding {#overview-practice-checks}
+
 1. **Does fine-tuning necessarily change the architecture?** No: it primarily updates parameters. Some methods also add modules, so distinguish the model family from the full structure of the adapted system.
 2. **Documentation changes every day: RAG or fine-tuning?** RAG can retrieve new documents at inference time without changing the weights. It does not guarantee that retrieved documents are relevant or that the answer is faithful to them.
 3. **A model returns a structured request to call `lookup_order(order_id=42)`. Has the order system been queried yet?** No. The model has produced a request; the surrounding application must validate the arguments and permissions, execute the tool, and return its result to the model. Generating a tool call is not the same as executing it.
@@ -76,6 +78,32 @@ No. Generation selects a token and extends the context; scoring evaluates the pr
 <summary>Show the answer and reasoning</summary>
 
 No. LLM describes a category of language models trained at scale. GPT describes a family based on a decoder-only Transformer architecture and an autoregressive objective. Other language-model configurations exist, including encoder-only and encoder-decoder models.
+
+</details>
+
+<a id="a01-model-is-more-than-autocomplete"></a>
+
+10. **Is an LLM “just autocomplete” because its pretraining objective predicts the next token?** State what this description explains, what it leaves out, and why the model must be distinguished from the system using it.
+
+<details>
+<summary>Show the reasoning</summary>
+
+Next-token prediction describes the training objective and the conditional probabilistic computation that supports generation. It does not by itself summarize learned representations, evaluated capabilities, post-training, decoding, or the behaviour of the deployed system. The latter may also add a template, instructions, tools, document retrieval, memory, and orchestration. “Autocomplete” can usefully recall the predictive objective, but becomes misleading when used to describe the entire model or system.
+
+**Success criterion:** explicitly distinguish the predictive objective, model computation, measured capabilities, and system components; do not replace this distinction with an anthropomorphic claim.
+
+</details>
+
+<a id="e01-conversation-does-not-imply-weight-update"></a>
+
+11. **An assistant appears to remember a preference stated yesterday. Can we infer that its parameters were updated during the conversation?** Distinguish at least three possible mechanisms and explain how to tell them apart.
+
+<details>
+<summary>Show the reasoning</summary>
+
+No. The preference may still be in the conversation context; the application may have stored it in external memory and supplied it again; or an explicit online-learning mechanism, if present, may have updated the parameters. Standard inference does not update the weights. To distinguish these hypotheses, test persistence after resetting the context, inspect the product's memory mechanism, and compare model parameters or versions before and after. The observed behaviour alone cannot identify the information's provenance with certainty.
+
+**Success criterion:** distinguish active context, external memory, and parametric update, then propose an observation that tests each hypothesis without inferring the mechanism from the answer alone.
 
 </details>
 
