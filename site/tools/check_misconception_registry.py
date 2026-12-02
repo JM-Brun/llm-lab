@@ -138,17 +138,14 @@ def _validate_evidence(
         if not isinstance(item, dict):
             errors.append(f"{location}: expected mapping")
             continue
-        rationale = item.get("rationale")
-        if not isinstance(rationale, str) or not rationale.strip():
-            errors.append(f"{location}.rationale: expected a non-empty explanation")
         if dimension == "experiment":
             anchor = item.get("anchor")
             if not isinstance(anchor, str) or not ANCHOR.fullmatch(anchor):
                 errors.append(f"{location}.anchor: expected a stable kebab-case anchor")
                 continue
-            if set(item) != {"document", "anchor", "status", "rationale"}:
+            if set(item) != {"document", "anchor", "status"}:
                 errors.append(
-                    f"{location}: experiment evidence requires document, anchor, status, rationale"
+                    f"{location}: experiment evidence requires document, anchor, and status"
                 )
                 continue
             document = _document_source(root, item.get("document"), location, errors)
@@ -167,9 +164,9 @@ def _validate_evidence(
             continue
 
         expected_fields = (
-            {"page_id", "anchors", "rationale"}
+            {"page_id", "anchors"}
             if dimension == "explanation"
-            else {"page_id", "anchor", "question", "rationale"}
+            else {"page_id", "anchor", "question"}
         )
         if set(item) != expected_fields:
             errors.append(f"{location}: expected fields {sorted(expected_fields)}")
