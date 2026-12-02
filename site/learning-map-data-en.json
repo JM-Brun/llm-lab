@@ -6817,6 +6817,11 @@
           "id": "en/probabilities",
           "title": "Output probabilities: from logits to a distribution",
           "href": "probabilities.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6867,6 +6872,11 @@
           "id": "en/training-examples",
           "title": "From tokenized corpus to training examples",
           "href": "training-examples.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6884,6 +6894,11 @@
           "id": "en/likelihood",
           "title": "Likelihood and log-likelihood",
           "href": "likelihood.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6901,6 +6916,11 @@
           "id": "en/likelihood",
           "title": "Likelihood and log-likelihood",
           "href": "likelihood.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6954,6 +6974,11 @@
           "id": "en/cross-entropy",
           "title": "Cross-entropy for a token prediction",
           "href": "cross-entropy.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -7100,6 +7125,11 @@
           "id": "en/training-examples",
           "title": "From tokenized corpus to training examples",
           "href": "training-examples.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -7877,6 +7907,11 @@
           "id": "en/compression-revision",
           "title": "Revision sheet — Compression and LLMs",
           "href": "compression-revision.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -8086,6 +8121,11 @@
           "id": "en/compression-revision",
           "title": "Revision sheet — Compression and LLMs",
           "href": "compression-revision.html"
+        },
+        {
+          "id": "en/surprisal-information-content",
+          "title": "Measuring the unexpected: from the next token to surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
