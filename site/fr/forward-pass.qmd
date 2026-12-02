@@ -69,4 +69,4 @@ La passe avant ne choisit pas à elle seule le prochain token et ne met pas à j
 
 La même fonction prédictive est donc mobilisée dans plusieurs opérations, sans confondre passe avant, décodage et apprentissage.
 
-Pour replacer ces opérations dans leur contexte, poursuivre avec [les logits](logits.qmd), [les probabilités](probabilities.qmd) et [le surprisal d'un token observé](surprisal-information-content.qmd).
+Pour replacer ces opérations dans leur contexte, poursuivre avec [les logits](logits.qmd), [les probabilités](probabilites.qmd) et [le surprisal d'un token observé](surprisal-information-content.qmd).
