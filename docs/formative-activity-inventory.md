@@ -1,6 +1,6 @@
 # Minimal formative activity inventory — text to representations
 
-> **Status: design inventory; not learner-release ready.** This document satisfies the inventory stage of [#313](https://github.com/JM-Brun/llm-lab/issues/313) and coordinates the existing detailed draft in [formative-sequence-text-to-representations.md](formative-sequence-text-to-representations.md). It does not publish exercises, establish learner mastery, or replace the canonical lessons.
+> **Status: integrated formative design inventory.** The three stable bundles TR-A/B/C are integrated into the bilingual exercise hub. This document preserves their design contract and traceability; it does not certify independent scientific review, manual accessibility, learner mastery, retention or instructional effectiveness. The inventory stage [#313](https://github.com/JM-Brun/llm-lab/issues/313) is closed; [#220](https://github.com/JM-Brun/llm-lab/issues/220) remains the owner of the sequence and answer-key deliverable. The detailed answer-key source remains [formative-sequence-text-to-representations.md](formative-sequence-text-to-representations.md).
 
 ## Design decision
 
@@ -36,16 +36,25 @@ The existing six-section draft remains the detailed answer-key source until the 
 - No transfer/retention assessment at this stage. TR-C is a within-sequence prediction and misconception-diagnosis task, not evidence of durable learning.
 - Toy embedding values remain explicitly synthetic; IDs are not metric coordinates.
 - FR/EN versions must preserve mathematical content, difficulty, hints, solutions, and feedback.
-- A separate reviewer is still required for independent scientific/mathematical review. Author self-review is not independent review.
-- Rendered desktop/mobile inspection remains deferred to [#320](https://github.com/JM-Brun/llm-lab/issues/320); this inventory does not claim browser validation.
-- Publication remains subject to the release gates in [#220](https://github.com/JM-Brun/llm-lab/issues/220), including independent review, bilingual parity, integration with the G3 route, and rendered validation.
+- Independent scientific/mathematical review of the TR-A/B/C answer keys remains open in [#1929](https://github.com/JM-Brun/llm-lab/issues/1929). Author or AI-assisted spot-checks are not independent review.
+- Automated FR/EN desktop/mobile rendering of the exercise hub is documented in #329 (PRs #710/#715); manual screen-reader, real-touch and remaining semantic checks are still open in [#329](https://github.com/JM-Brun/llm-lab/issues/329).
+- The four canonical-page browser review in [#320](https://github.com/JM-Brun/llm-lab/issues/320) is closed; it is not an active release gate.
+- The activities are already integrated and published as formative practice. Do not describe them as a validated instructional intervention or evidence of mastery until the applicable independent and human reviews are complete.
 
-## Next bounded work
+## Current ownership and evidence
 
-1. Independently review the TR-02 matrix lookup and every TR-B shape/axis statement.
-2. Compare TR-C's absolute-position and RoPE claims against the canonical FR/EN lessons and primary sources.
-3. Integrate the three-bundle structure into the detailed answer-key document without losing the existing hints, worked solutions, or misconception feedback.
-4. Link the activities from the G3 evidence field and the relevant existing pages only after the #220/#87 coordination check.
+This inventory is the durable design/traceability reference, not a second operational checklist.
+
+| Issue | Responsibility | Current boundary |
+|---|---|---|
+| [#220](https://github.com/JM-Brun/llm-lab/issues/220) | Sequence design, answer-key coherence and integration. | Remains open; consumes the independent review rather than duplicating its checklist. |
+| [#1929](https://github.com/JM-Brun/llm-lab/issues/1929) | Independent scientific review of TR-A/B/C answer keys. | Open; must be performed by someone other than the author. |
+| [#329](https://github.com/JM-Brun/llm-lab/issues/329) | Exercise-hub accessibility and semantic validation. | Automated FR/EN desktop/mobile checks are complete; manual screen-reader, real-touch and remaining semantic checks are open. |
+| [#130](https://github.com/JM-Brun/llm-lab/issues/130) | Cross-cutting learning-design coordination. | Keep Practice transversal and the existing G3 mapping; do not create a parallel curriculum. |
+
+[#313](https://github.com/JM-Brun/llm-lab/issues/313), [#320](https://github.com/JM-Brun/llm-lab/issues/320) and [#87](https://github.com/JM-Brun/llm-lab/issues/87) are closed. Their completed inventory, canonical-page review and source-level curriculum-map work are not to be repeated. The separate text-to-attention learner pilot in [#447](https://github.com/JM-Brun/llm-lab/issues/447) is gated by [#1901](https://github.com/JM-Brun/llm-lab/issues/1901); it is not a pilot of TR-A/B/C and must not be used as evidence for this sequence.
+
+For current execution order and acceptance status, consult the owning issues above. No additional task list is maintained here.
 
 ## Notation note
 
