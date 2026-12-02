@@ -35,6 +35,8 @@ Une transformation locale modifie les probabilités des tokens candidats à une 
 
 </details>
 
+<a id="d04-temperature-distribution"></a>
+
 2. À température 1, « Vous » reçoit 60 % dans l'exemple du parcours. Si l'on passe à $\tau=0{,}5$, que devient la distribution ? Le token en tête change-t-il ?
 
 <details>
@@ -43,6 +45,8 @@ Une transformation locale modifie les probabilités des tokens candidats à une 
 Diviser les logits par $0{,}5$ les double. Les exponentielles passent de $(6,2,1,1)$ à $(36,4,1,1)$, dont la somme vaut $42$. La probabilité du premier token passe donc de $6/10=60\%$ à $36/42\approx85{,}7\%$. La distribution change, mais pas le token en tête : diviser tous les logits par une température strictement positive conserve leur ordre.
 
 </details>
+
+**Critère de réussite :** recalculer correctement la distribution après division des logits par la température et justifier pourquoi une température strictement positive conserve le classement des tokens.
 
 ## 3. Calculer un score de contrastive search
 
