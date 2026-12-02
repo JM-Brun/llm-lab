@@ -325,8 +325,8 @@ days:
     id: backpropagation-chain-rule
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1684"
     door:
-      fr: "La règle de la chaîne : comment l’erreur atteint-elle les premières couches ?"
-      en: "The chain rule: how does an error reach an early layer?"
+      fr: "Comment une erreur remonte-t-elle par plusieurs chemins ?"
+      en: "How does an error travel back along multiple paths?"
     question:
       fr: "Comment dériver la perte par rapport à un paramètre situé dans les premières transformations ?"
       en: "How do we differentiate the loss with respect to a parameter in an early transformation?"
@@ -347,8 +347,8 @@ days:
     id: learning-rate-and-optimization
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1685"
     door:
-      fr: "La falaise du taux d’apprentissage"
-      en: "The learning-rate cliff"
+      fr: "Quand le pas d’optimisation devient-il trop grand ?"
+      en: "When does an optimization step become too large?"
     question:
       fr: "Pourquoi un pas trop grand peut-il faire diverger une optimisation qui progressait ?"
       en: "Why can an oversized step destabilize an optimization that was making progress?"
