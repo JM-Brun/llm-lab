@@ -84,7 +84,7 @@ $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c),
 $$
 
-où $p_\theta(y\mid c)$ est la probabilité conditionnelle attribuée à $y$ par le modèle, et $b>1$ la base du logarithme. L'indice $\theta$ rappelle que cette probabilité dépend des paramètres appris du modèle. Nous le conservons donc chaque fois que nous parlons d'une probabilité prédite par ce modèle ; $p_{\mathrm{data}}$ désignera la distribution empirique des observations. Pour rappeler les propriétés mathématiques indépendamment d'un modèle particulier, notons simplement $p(x)$ la probabilité d'une issue $x$ sous une distribution quelconque. L'intervalle $p(x)\in(0,1]$ exclut zéro parce que le logarithme d'une probabilité nulle n'est pas fini : par convention, $I(x)=+\infty$ lorsque $p(x)=0$. Une issue certaine ($p(x)=1$) a un surprisal nul. Ainsi, dans la suite, $p_\theta$ désigne toujours la distribution prédite par le modèle, tandis que $p$ sans indice désigne une probabilité abstraite utilisée pour énoncer une propriété générale. Pour une softmax calculée à partir de logits finis, sans masquage et avec au moins deux candidats, chaque probabilité est strictement comprise entre $0$ et $1$ ; le surprisal est alors strictement positif et fini. Pour le token cible de notre exemple :
+où $p_\theta(y\mid c)$ est la probabilité conditionnelle attribuée à $y$ par le modèle, et $b>1$ la base du logarithme. L'indice $\theta$ rappelle que cette probabilité dépend des paramètres appris du modèle. Nous le conservons donc chaque fois que nous parlons d'une probabilité prédite par ce modèle ; $p_{\mathrm{data}}$ désignera la distribution empirique des observations. Pour rappeler les propriétés mathématiques indépendamment d'un modèle particulier, notons simplement $p(x)$ la probabilité d'une issue $x$ sous une distribution quelconque. L'intervalle $p(x)\in(0,1]$ exclut zéro parce que le logarithme d'une probabilité nulle n'est pas fini : par convention, $I(x)=+\infty$ lorsque $p(x)=0$. Une issue certaine ($p(x)=1$) a un surprisal nul. Ainsi, dans la suite, $p_\theta$ désigne toujours la distribution prédite par le modèle, tandis que $p$ sans indice désigne une probabilité abstraite utilisée pour énoncer une propriété générale. Pour le token cible de notre exemple :
 
 $$
 I_\theta(\text{Vous}\mid c)
@@ -93,7 +93,7 @@ I_\theta(\text{Vous}\mid c)
 \approx 0{,}737\text{ bit}.
 $$
 
-Pour toute base $b>1$, le surprisal est fini et appartient à $[0,+\infty)$ lorsque $p(x)>0$ ; il vaut $+\infty$ lorsque $p(x)=0$. Zéro correspond à une issue certaine. Pour une softmax non masquée à logits finis sur plusieurs candidats, il appartient à $(0,+\infty)$. Le surprisal quantifie l'information associée à **cette issue observée** relativement à la distribution choisie. Plus sa probabilité est faible, plus son surprisal est élevé. Il ne mesure ni une émotion ressentie, ni la vérité de la phrase, ni sa richesse sémantique.
+Le surprisal quantifie l'information associée à **cette issue observée** relativement à la distribution choisie. Plus sa probabilité est faible, plus son surprisal est élevé. Il ne mesure ni une émotion ressentie, ni la vérité de la phrase, ni sa richesse sémantique.
 
 Le terme *information propre* est le nom français de la quantité ; *surprisal* est le terme couramment employé dans le contexte des modèles de langage. Dans la suite, nous utiliserons principalement *surprisal*.
 
