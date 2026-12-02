@@ -21,6 +21,20 @@ related: ["en/rag-memory-boundaries", "en/context-engineering", "en/in-context-l
 tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises", "level:applied", "language:en", "status:published"]
 -->
 
+<!-- self-check-coverage: enforced -->
+<!-- self-check-covers: source-to-use-states rag-search-transmission rag-retrieval-context memory-retention rag-and-memory-purposes icl-context-use controlled-rag-experiment rag-security-governance rag-system-diagnostics rag-limitations rag-practice -->
+
+## Check your understanding {#rag-memory-practice-checks}
+
+Before considering these exercises complete, check that you can do the following without copying the lesson:
+
+- reconstruct the path from external availability to actual use, distinguishing storage, indexing, retrieval, and transmission;
+- explain how RAG, application memory, and *in-context learning* differ, and state when model parameters change;
+- locate possible failures in a RAG chain and associate each diagnosis with an observable trace;
+- design a controlled comparison that separates retrieval quality from the model's use of retrieved information.
+
+If a distinction remains unclear, revisit the corresponding exercise below and justify your answer from the mechanism, not merely from the terminology.
+
 [← Back to the deep dive: RAG, memory, and document retrieval](../rag-memory-boundaries.qmd)
 
 ## 1. Identify the transmission boundary {#f05-transmission-boundary}
