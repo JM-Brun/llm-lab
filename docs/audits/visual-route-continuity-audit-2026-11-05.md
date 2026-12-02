@@ -1,5 +1,7 @@
 # Visual route continuity audit — steppers, route context, and nested routes
 
+> **Lifecycle reconciliation (2026-12-02):** this report is a pre-correction snapshot, not a current defect list. The generated membership projection was implemented in #522 and integrated in #528; legacy steppers were removed/replaced through #524 and the corrective browser-reviewed implementation in #534; the cross-cutting Quarto navigation/callout accessibility findings were addressed in #535. The old “Remaining rollout” section below records the 2026-11-05 proposal only. Do not revive its page list without inspecting current source and rendered behavior. Current manual evidence has separate owners: #1901 for Q/K/V and computational-spine keyboard/touch/screen-reader checks, #1928 for the general menu/resource map, #416 for concept-graph touch interaction, #447 for the learner pilot (gated by #1901), and #337 for the rendered curriculum/navigation crosswalk. Automated browser evidence is not manual accessibility or learner validation.
+
 **Audit date:** 2026-11-05  
 **Status:** continuity scan complete on the deployed site and current `main`; corrective slice proposed in this PR; rendered browser, accessibility, and learner validation remain open.  
 **Contract:** [Pedagogical breadcrumb and page-navigation contract](../pedagogical-breadcrumb-and-page-navigation-contract.md)  

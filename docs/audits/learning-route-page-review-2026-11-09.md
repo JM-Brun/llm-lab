@@ -1,5 +1,7 @@
 # Audit pédagogique du parcours LLM — 2026-11-09
 
+> **Cycle de vie (2026-12-02) :** revue source datée et terminée pour le périmètre indiqué ; les constats et statuts des passes ci-dessous décrivent leur date d'inspection et ne constituent pas une file de tâches actuelle. Les contrats canoniques restent `docs/learning-path.md`, `docs/content-section-mapping.md` et `data/guided-route.yml`. Les vérifications rendues ou humaines non démontrées dans ce rapport restent la responsabilité des issues GitHub actuelles ; consulter celles-ci avant toute reprise. Ne pas recopier les tableaux de ce rapport dans un backlog parallèle.
+
 **Statut au 2026-11-09 :** huit passes de revue FR/EN couvrent l'entrée du site, le parcours Understand principal, le parcours Build et l'exercice d'évaluation. Les pages facultatives listées comme « À lire » restent à auditer en profondeur. Le rendu Quarto et l'audit navigateur ont réussi pour le lot principal #754 et pour le commit `4ca9088` du complément #760 ; les modifications de la passe I doivent encore être validées sur le commit courant. L'accessibilité manuelle et la validation avec un apprenant indépendant ne sont pas encore réalisées. Ce document distingue inventaire, lecture de source, validation technique et preuve pédagogique.
 
 ## 1. Périmètre et sources canoniques

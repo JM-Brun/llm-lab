@@ -1,5 +1,7 @@
 # Page-group audit pilot — 2026-11-06
 
+> **Lifecycle (2026-12-02) :** ce pilote a servi à calibrer la skill `.agents/skills/page-group-audit/`. Ses principes méthodologiques — rôles core/optional/branch/context, distinction entre appartenance et séquence, transitions typées, comparaison sémantique FR/EN et traçabilité des preuves — sont désormais intégrés à cette skill. La décision B-01 sur l'approfondissement du scaling a été vérifiée le 2026-11-09. Les tableaux d'actions et observations ci-dessous sont des traces du pilote, pas un backlog courant ; les appartenances actuelles relèvent de `data/guided-route.yml` et des métadonnées PAGE-MAP.
+
 **Repository:** JM-Brun/llm-lab  
 **Baseline:** main, inspected 2026-11-06  
 **Method:** first application of the page-group-audit skill, followed by calibration recommendations.
