@@ -32,7 +32,7 @@ misconceptions:
           evidence:
             - page_id: fr/llm-overview
               anchors: [what-model-predicts, transformers-changed, information-residence, model-to-conversational-system]
-              rationale: "Les sections relient l'objectif à la distribution, aux tâches et à la frontière modèle/système."
+
         activity:
           level: 3
           rationale: "Une question de transfert distingue explicitement objectif, calcul, capacités et système, avec corrigé et critère."
@@ -40,7 +40,7 @@ misconceptions:
             - page_id: fr/llm-overview-exercises
               anchor: a01-model-is-more-than-autocomplete
               question: 10
-              rationale: "Le diagnostic ne se limite pas à reconnaître le slogan : il exige de préciser sa portée et ses omissions."
+
         experiment:
           level: 0
           rationale: "Aucun protocole expérimental dédié à A01 n'a été identifié dans le périmètre du pilote."
@@ -52,7 +52,7 @@ misconceptions:
           evidence:
             - page_id: en/llm-overview
               anchors: [what-model-predicts, transformers-changed, information-residence, model-to-conversational-system]
-              rationale: "The sections connect the objective to the distribution, tasks, and model/system boundary."
+
         activity:
           level: 3
           rationale: "A transfer question explicitly distinguishes objective, computation, capabilities, and system, with a worked answer and criterion."
@@ -60,7 +60,7 @@ misconceptions:
             - page_id: en/llm-overview-exercises
               anchor: a01-model-is-more-than-autocomplete
               question: 10
-              rationale: "The diagnostic asks learners to delimit the slogan rather than merely recognize it."
+
         experiment:
           level: 0
           rationale: "No A01-specific experimental protocol was identified within the pilot scope."
@@ -93,7 +93,7 @@ misconceptions:
           evidence:
             - page_id: fr/decoding-strategies
               anchor: temperature
-              rationale: "La température intervient après les logits et avant la sélection ; elle ne met pas à jour les paramètres."
+
         activity:
           level: 3
           rationale: "Le calcul numérique vérifie la transformation de distribution et l'invariance du classement, avec corrigé et critère."
@@ -101,7 +101,7 @@ misconceptions:
             - page_id: fr/decoding-strategies-exercises
               anchor: d04-temperature-distribution
               question: 2
-              rationale: "L'apprenant recalcule la distribution pour tau=0,5 et justifie la conservation de l'ordre des logits."
+
         experiment:
           level: 2
           rationale: "EXP-01 définit baseline, variantes, mesures et contrôles, mais n'a pas été exécutée."
@@ -109,7 +109,7 @@ misconceptions:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-01-distribution-decoding-sample
               status: proposed
-              rationale: "Protocole proposé à logits et prompts fixes ; aucun résultat d'exécution n'est revendiqué."
+
       en:
         explanation:
           level: 2
@@ -117,7 +117,7 @@ misconceptions:
           evidence:
             - page_id: en/decoding-strategies
               anchor: temperature
-              rationale: "Temperature acts after logits and before selection; it does not update parameters."
+
         activity:
           level: 3
           rationale: "The numerical task checks the distribution transform and ranking invariance, with a worked answer and criterion."
@@ -125,7 +125,7 @@ misconceptions:
             - page_id: en/decoding-strategies-exercises
               anchor: d04-temperature-distribution
               question: 2
-              rationale: "The learner recomputes the distribution for tau=0.5 and explains why logit ordering is preserved."
+
         experiment:
           level: 2
           rationale: "EXP-01 specifies a baseline, variants, measurements, and controls, but has not been run."
@@ -133,7 +133,7 @@ misconceptions:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-01-distribution-decoding-sample
               status: proposed
-              rationale: "Proposed protocol with fixed logits and prompts; no execution results are claimed."
+
 
   - id: conversation-does-not-update-parameters-by-default
     claim:
@@ -164,10 +164,10 @@ misconceptions:
           evidence:
             - page_id: fr/llm-overview
               anchors: [information-residence, architecture-learning-use]
-              rationale: "Les sections séparent apprentissage paramétrique et informations disponibles à l'utilisation."
+
             - page_id: fr/rag-memory-boundaries
               anchor: memory-retention
-              rationale: "La section mémoire traite la conservation et la réutilisation d'informations externes."
+
         activity:
           level: 3
           rationale: "Le scénario de persistance exige de départager trois mécanismes et de proposer des observations, avec corrigé et critère."
@@ -175,15 +175,15 @@ misconceptions:
             - page_id: fr/llm-overview-exercises
               anchor: e01-conversation-does-not-imply-weight-update
               question: 11
-              rationale: "La tâche demande de tester la provenance d'une préférence au lieu de l'inférer de la seule réponse."
+
             - page_id: fr/rag-memory-boundaries-exercises
               anchor: govern-a-memory
               question: 6
-              rationale: "L'exercice traite la conservation, la fraîcheur et la provenance des souvenirs."
+
             - page_id: fr/rag-memory-boundaries-exercises
               anchor: distinguish-parametric-knowledge-from-supplied-information
               question: 7
-              rationale: "L'exercice distingue stockage paramétrique, récupération externe et contexte."
+
         experiment:
           level: 0
           rationale: "EXP-04 porte sur teacher forcing, scoring et génération ; aucun protocole dédié ne teste la persistance d'une préférence entre conversations."
@@ -195,10 +195,10 @@ misconceptions:
           evidence:
             - page_id: en/llm-overview
               anchors: [information-residence, architecture-learning-use]
-              rationale: "The sections separate parametric learning from information available at use time."
+
             - page_id: en/rag-memory-boundaries
               anchor: memory-retention
-              rationale: "The memory section covers retaining and reusing external information."
+
         activity:
           level: 3
           rationale: "The persistence scenario requires distinguishing three mechanisms and proposing observations, with a worked answer and criterion."
@@ -206,15 +206,15 @@ misconceptions:
             - page_id: en/llm-overview-exercises
               anchor: e01-conversation-does-not-imply-weight-update
               question: 11
-              rationale: "The task tests information provenance rather than inferring it from the answer alone."
+
             - page_id: en/rag-memory-boundaries-exercises
               anchor: govern-a-memory
               question: 6
-              rationale: "The exercise addresses retention, freshness, and memory provenance."
+
             - page_id: en/rag-memory-boundaries-exercises
               anchor: distinguish-parametric-knowledge-from-supplied-information
               question: 7
-              rationale: "The exercise distinguishes parametric storage, external retrieval, and context."
+
         experiment:
           level: 0
           rationale: "EXP-04 concerns teacher forcing, scoring, and generation; no dedicated protocol tests preference persistence across conversations."
@@ -247,7 +247,7 @@ misconceptions:
           evidence:
             - page_id: fr/rag-memory-boundaries
               anchors: [rag-search-transmission, rag-retrieval-context, rag-failure-points]
-              rationale: "Les sections montrent que récupération et transmission précèdent l'exploitation et ne mettent pas à jour les poids."
+
         activity:
           level: 3
           rationale: "Les exercices distinguent disponibilité, récupération et transmission et demandent de concevoir un contrôle expérimental."
@@ -255,11 +255,11 @@ misconceptions:
             - page_id: fr/rag-memory-boundaries-exercises
               anchor: f05-transmission-boundary
               question: 1
-              rationale: "Les cas séparent document accessible, passage retrouvé et information effectivement injectée."
+
             - page_id: fr/rag-memory-boundaries-exercises
               anchor: f05-controlled-experiment
               question: 4
-              rationale: "Le protocole compare des conditions de stockage, indexation, récupération et transmission."
+
         experiment:
           level: 2
           rationale: "EXP-05 définit les conditions et mesures d'une expérience de chaîne RAG, mais n'a pas été exécutée."
@@ -267,7 +267,7 @@ misconceptions:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
               status: proposed
-              rationale: "Protocole proposé ; aucune mesure ou performance empirique n'est revendiquée."
+
       en:
         explanation:
           level: 2
@@ -275,7 +275,7 @@ misconceptions:
           evidence:
             - page_id: en/rag-memory-boundaries
               anchors: [rag-search-transmission, rag-retrieval-context, rag-failure-points]
-              rationale: "The sections show that retrieval and transmission precede use and do not update weights."
+
         activity:
           level: 3
           rationale: "The exercises distinguish availability, retrieval, and transmission and ask learners to design an experimental control."
@@ -283,11 +283,11 @@ misconceptions:
             - page_id: en/rag-memory-boundaries-exercises
               anchor: f05-transmission-boundary
               question: 1
-              rationale: "The scenarios separate document access, retrieved passages, and information actually injected."
+
             - page_id: en/rag-memory-boundaries-exercises
               anchor: f05-controlled-experiment
               question: 4
-              rationale: "The protocol compares storage, indexing, retrieval, and transmission conditions."
+
         experiment:
           level: 2
           rationale: "EXP-05 specifies conditions and measurements for a RAG-chain experiment, but has not been run."
@@ -295,7 +295,7 @@ misconceptions:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
               status: proposed
-              rationale: "Proposed protocol; no empirical measurement or performance claim is made."
+
 
   - id: rag-does-not-guarantee-factuality
     claim:
@@ -323,7 +323,7 @@ misconceptions:
           evidence:
             - page_id: fr/rag-memory-boundaries
               anchors: [rag-failure-points, rag-system-diagnostics]
-              rationale: "Les sections distinguent les causes possibles d'échec et demandent de les localiser."
+
         activity:
           level: 3
           rationale: "Les tâches diagnostiquent les étapes de défaillance et séparent rappel de récupération et fidélité de la réponse."
@@ -331,11 +331,11 @@ misconceptions:
             - page_id: fr/rag-memory-boundaries-exercises
               anchor: g06-rag-failure-chain
               question: 2
-              rationale: "La tâche exige plusieurs points de contrôle et des traces observables."
+
             - page_id: fr/rag-memory-boundaries-exercises
               anchor: g06-retrieval-vs-fidelity
               question: 5
-              rationale: "La tâche interprète séparément le rappel et la fidélité conditionnelle."
+
         experiment:
           level: 2
           rationale: "EXP-05 propose un protocole pour isoler récupération, transmission et exploitation ; il n'a pas été exécuté."
@@ -343,7 +343,7 @@ misconceptions:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
               status: proposed
-              rationale: "Protocole de diagnostic proposé ; aucune validation empirique n'est revendiquée."
+
       en:
         explanation:
           level: 2
@@ -351,7 +351,7 @@ misconceptions:
           evidence:
             - page_id: en/rag-memory-boundaries
               anchors: [rag-failure-points, rag-system-diagnostics]
-              rationale: "The sections distinguish possible failure causes and ask learners to locate them."
+
         activity:
           level: 3
           rationale: "The tasks diagnose failure stages and separate retrieval recall from answer faithfulness."
@@ -359,11 +359,11 @@ misconceptions:
             - page_id: en/rag-memory-boundaries-exercises
               anchor: g06-rag-failure-chain
               question: 2
-              rationale: "The task requires multiple checkpoints and observable traces."
+
             - page_id: en/rag-memory-boundaries-exercises
               anchor: g06-retrieval-vs-fidelity
               question: 5
-              rationale: "The task interprets recall and conditional faithfulness separately."
+
         experiment:
           level: 2
           rationale: "EXP-05 proposes a protocol to isolate retrieval, transmission, and use; it has not been run."
@@ -371,7 +371,7 @@ misconceptions:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
               status: proposed
-              rationale: "Proposed diagnostic protocol; no empirical validation is claimed."
+
 
   - id: benchmark-does-not-prove-human-like-understanding
     claim:
@@ -400,7 +400,7 @@ misconceptions:
           evidence:
             - page_id: fr/llm-limits
               anchors: [objective-limits, what-understanding-means]
-              rationale: "Les sections précisent ce que l'objectif garantit et ce que le terme comprendre peut recouvrir."
+
         activity:
           level: 3
           rationale: "La tâche exige une conclusion limitée au benchmark et explicite ce qu'elle ne démontre pas."
@@ -408,7 +408,7 @@ misconceptions:
             - page_id: fr/llm-limits-exercises
               anchor: h01-benchmark-does-not-prove-human-understanding
               question: 4
-              rationale: "Le critère impose de distinguer performance opérationnelle et compréhension humaine."
+
         experiment:
           level: 0
           rationale: "Aucun protocole expérimental dédié à la distinction compétence/agentivité n'a été identifié."
@@ -420,7 +420,7 @@ misconceptions:
           evidence:
             - page_id: en/llm-limits
               anchors: [objective-limits, what-understanding-means]
-              rationale: "The sections state what the objective guarantees and what the term understanding may mean."
+
         activity:
           level: 3
           rationale: "The task requires a benchmark-limited conclusion and states what it does not establish."
@@ -428,7 +428,7 @@ misconceptions:
             - page_id: en/llm-limits-exercises
               anchor: h01-benchmark-does-not-prove-human-understanding
               question: 4
-              rationale: "The criterion separates operational performance from human-like understanding."
+
         experiment:
           level: 0
           rationale: "No experiment specifically designed to distinguish competence from agency was identified."
