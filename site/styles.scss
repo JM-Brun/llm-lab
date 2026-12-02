@@ -3054,3 +3054,141 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 .advent-door--open .advent-door__topic { color: #d6e9bd; }
 @media (max-width: 1000px) { .advent-calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .advent-calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .62rem; } }
+
+
+/* Surprisal lesson: editorial opening and visual distinction of the three scores. */
+.surprisal-hero {
+  position: relative;
+  overflow: hidden;
+  margin: .55rem 0 1.15rem;
+  padding: clamp(1.35rem, 3.2vw, 2.35rem);
+  border: 1px solid #286044;
+  border-radius: .7rem;
+  color: #f5f8ef;
+  background:
+    linear-gradient(rgba(220, 252, 231, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 252, 231, .045) 1px, transparent 1px),
+    radial-gradient(ellipse at 92% 5%, rgba(190, 220, 146, .2), transparent 30%),
+    linear-gradient(130deg, #123d2b, #1d5a3b 68%, #285b3d);
+  background-size: 24px 24px, 24px 24px, auto, auto;
+  box-shadow: 0 7px 0 rgba(18, 61, 42, .07), 0 15px 32px rgba(18, 61, 42, .12);
+}
+.surprisal-hero__eyebrow {
+  margin: 0 0 .75rem;
+  color: #c8e5b2;
+  font: 750 .7rem/1.35 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .14em;
+}
+.surprisal-hero h2 {
+  max-width: 24ch;
+  margin: 0 0 .8rem;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  font-size: clamp(1.7rem, 3.8vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.surprisal-hero > p:not(.surprisal-hero__eyebrow) {
+  max-width: 70ch;
+  margin: 0;
+  color: #e4eee0;
+  font-size: 1.02rem;
+}
+.surprisal-hero__formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-top: 1.15rem;
+  padding: .65rem .9rem;
+  border: 1px solid rgba(230, 244, 218, .3);
+  border-radius: .35rem;
+  background: rgba(4, 27, 17, .24);
+}
+.surprisal-hero__formula p { margin: 0; color: #fff; }
+.surprisal-hero__formula mjx-container { margin: .15rem 0 !important; color: #fff; }
+.surprisal-hero__formula > span {
+  color: #d6e9bd;
+  font-size: .78rem;
+  font-weight: 650;
+}
+.surprisal-measures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1rem 0 1.1rem;
+}
+.surprisal-measure {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1rem 1.05rem .95rem;
+  border: 1px solid #d7e5d8;
+  border-top: 3px solid #39845b;
+  border-radius: .45rem;
+  background: #fff;
+}
+.surprisal-measure:nth-child(2) { border-top-color: #7299a1; }
+.surprisal-measure:nth-child(3) { border-top-color: #b58b3b; }
+.surprisal-measure__index {
+  color: #52675a;
+  font: 750 .65rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .07em;
+}
+.surprisal-measure h3 {
+  margin: .45rem 0 .3rem;
+  color: #173d2b;
+  font-size: 1.16rem;
+}
+.surprisal-measure p {
+  flex: 1;
+  margin: 0 0 .8rem;
+  color: #43534a;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+.surprisal-measure__formula {
+  display: block;
+  padding: .45rem .55rem;
+  border-radius: .3rem;
+  background: #f1f5f2;
+  color: #214d35;
+  font: 650 .82rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+.surprisal-reading-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .35rem .85rem;
+  align-items: baseline;
+  margin: 0 0 2rem;
+  padding: .8rem 1rem;
+  border: 1px solid #d9e3d8;
+  border-left: 4px solid #b58b3b;
+  border-radius: .35rem;
+  background: #fbfaf5;
+  color: #43534a;
+  font-size: .9rem;
+}
+.surprisal-reading-note strong {
+  color: #6d5120;
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.surprisal-reading-note span { min-width: 0; }
+@media (max-width: 800px) {
+  .surprisal-measures { grid-template-columns: 1fr; }
+  .surprisal-measure { padding: .9rem 1rem; }
+}
+@media (max-width: 560px) {
+  .surprisal-hero { padding: 1.2rem; }
+  .surprisal-hero__formula { align-items: flex-start; flex-direction: column; }
+  .surprisal-reading-note { grid-template-columns: 1fr; gap: .2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surprisal-hero, .surprisal-measure { transition: none; }
+}
