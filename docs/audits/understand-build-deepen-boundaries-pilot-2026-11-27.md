@@ -1,5 +1,7 @@
 # Understand / Build / Deepen — boundary audit pilot
 
+> **Lifecycle — 2026-12-02:** this is a **three-page methodological pilot**, not the requested exhaustive boundary audit of all 40 FR/EN core-page instances. Its negative finding—that raw fenced-code counts do not classify a page's learning task—remains useful. The canonical page-role/destination contract is [`docs/content-section-mapping.md`](../content-section-mapping.md); the two-path architecture and prerequisites are in [`docs/learning-path.md`](../learning-path.md); topic coverage belongs to [`docs/full-curriculum-plan.md`](../full-curriculum-plan.md). The pilot's remaining-work bullets are not a current backlog and do not establish that all 40 pages have been reviewed. Do not copy its rules into a second contract or infer current page status from this sample.
+
 **Date:** 2026-11-27  
 **Scope:** bilingual ICL, Logits and Gradients lessons. This is a pilot, not the requested audit of all 40 pages.
 
