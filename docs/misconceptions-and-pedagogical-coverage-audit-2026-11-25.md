@@ -1,7 +1,7 @@
 # Audit des idées reçues sur les LLMs et plan de couverture pédagogique
 
-**Date :** 2026-11-25  
-**Statut :** audit initial documenté ; couverture détaillée à vérifier ; registre canonique à construire.  
+**Dernière revue :** 2026-12-02  
+**Statut :** pilote bilingue de six cas documenté avec ancres et activités ciblées ; contrat minimal proposé ; registre et validation automatisée restent à implémenter.  
 **Périmètre :** idées reçues techniques, conceptuelles et sociotechniques sur les LLMs et les systèmes qui les utilisent.
 
 ## 1. Objectif et décision éditoriale
@@ -233,37 +233,38 @@ Un quiz de reconnaissance ne suffit pas pour une idée reçue qui nécessite une
 4. **Frontière modèle/système :** le comportement dépend aussi des templates, prompts, décodage, outils, mémoire externe, récupération, filtres et orchestration. Un schéma système doit compléter le graphe du modèle sans les confondre.
 5. **Affirmations cognitives :** « comprend », « raisonne », « apprend », « se souvient », « crée » et « sait » doivent être reliés à une tâche, une population, un protocole, une métrique et une limite d'interprétation.
 
-## 6. Registre canonique à construire
+## 6. Contrat minimal du registre — résultat du pilote
 
-Créer data/misconceptions.yml comme source structurée, reliée aux registres existants et non comme ontologie parallèle.
+Le pilote des six cas confirme l'utilité d'une petite couche transversale : aucun registre existant ne porte à la fois l'affirmation trompeuse, son noyau de vérité, sa correction et la preuve bilingue de sa couverture pédagogique. Cette couche ne doit toutefois pas devenir une ontologie parallèle ni recopier les cours.
 
-Champs à piloter :
-- id : identifiant stable, indépendant de la langue ;
-- claim : formulation FR/EN ;
-- kernel_truth : part de vérité qui rend l'affirmation plausible ;
-- correction : formulation nuancée ;
-- conflated_distinctions : distinctions confondues ;
-- concepts : IDs vérifiés de data/concepts.yml ;
-- domains : domaines de data/domains.yml ;
-- resources : pages et ancres FR/EN ;
-- activities : exercices existants ou à créer, avec rôle ;
-- experiments : protocoles associés ;
-- severity : priorité pédagogique argumentée, pas une fréquence ;
-- coverage : niveau 0–3 ou not_audited, avec preuve ;
-- sources : références ;
-- status : proposed, audited, integrated, validated ou retired.
+Le contrat minimal proposé pour validation contient :
 
-Le schéma exact sera défini après un pilote. Les sources de vérité restent :
-- data/concepts.yml pour les concepts ;
-- data/domains.yml pour les domaines ;
-- data/resources.yml pour les ressources non-page ;
-- data/computational-graph.yml pour calculs et flux ;
-- data/guided-route.yml pour la progression ;
-- pages Quarto pour les explications ;
-- pages d'exercices dédiées pour l'évaluation formative ;
-- data/misconceptions.yml pour les relations et l'état d'audit.
+- `id` : identifiant stable et indépendant de la langue ;
+- `claim`, `kernel_truth`, `correction`, `diagnostic_question` : champs éditoriaux bilingues et concis, qui orientent vers les explications sans les remplacer ;
+- `concepts` : IDs vérifiés de `data/concepts.yml` ;
+- `source_items` : références facultatives sous la forme source ID + item ID d'extraction ; les cas issus de la synthèse éditoriale du projet, notamment F05/G06, n'inventent pas de source externe ;
+- `coverage` : preuves par langue et dimension, avec niveau et preuve localisée. Les échelles sont propres à la dimension : explication (0 absent, 1 mention, 2 mécanisme expliqué avec limites, 3 reconstruction causale intégrée) ; activité (0 absente, 1 reconnaissance, 2 tâche avec corrigé mais sans critère explicite, 3 tâche de raisonnement/transfert avec critère et feedback) ; expérimentation (0 absente, 1 idée proposée, 2 protocole défini avec contrôles et mesures mais non exécuté, 3 exécution reproductible avec résultats et limites). `not_audited` signifie que le périmètre examiné ne permet pas de conclure ; ce n'est pas un niveau zéro. Chaque preuve pointe vers un page ID et une ancre stable, avec numéro de question si nécessaire.
 
-Ne pas convertir automatiquement une relation computationnelle en prérequis pédagogique. Ne pas utiliser un lien related générique comme preuve de couverture.
+Ne pas dupliquer :
+- `domains`, dérivables des concepts associés ;
+- des inventaires indépendants `resources`, `activities` ou `experiments`, puisque les preuves de couverture pointent vers les pages canoniques et leurs ancres ;
+- les relations conceptuelles, computationnelles ou les prérequis du parcours ;
+- les extraits complets des sources, déjà conservés dans le catalogue et les extractions.
+
+Ne pas ajouter `severity` ou un statut de cycle de vie tant qu'un processus concret de priorisation ou de retrait ne le nécessite pas. Les dimensions et niveaux de couverture restent indépendants : un exercice corrigé ne prouve ni l'exécution d'une expérience ni la réussite de l'apprenant.
+
+Les sources de vérité restent :
+- `data/concepts.yml` pour les concepts et leurs domaines ;
+- `data/domains.yml` pour le vocabulaire des domaines ;
+- `data/resources.yml` pour les ressources non-page ;
+- `data/computational-graph.yml` pour les calculs et flux ;
+- `data/guided-route.yml` pour la progression ;
+- les pages Quarto pour les explications ;
+- les pages dédiées de pratique pour les activités ;
+- le catalogue et les extractions pour les preuves issues des sources ;
+- le futur `data/misconceptions.yml` pour les affirmations éditoriales et leur couverture documentée.
+
+Ne pas convertir automatiquement une relation computationnelle en prérequis pédagogique. Ne pas utiliser un lien `related` générique comme preuve de couverture.
 
 ## 7. Modèle pédagogique
 
@@ -304,16 +305,56 @@ Privilégier des modèles jouets ou petits modèles locaux lorsque cela suffit. 
 
 ## 9. Travail restant et critères de sortie
 
-### P0 — Piloter le modèle et établir une couverture fiable
-1. Piloter le schéma sur six idées reçues : A01, D04, E01, F05, G06 et H01.
-2. Examiner pour chacune pages FR/EN, ancres précises, exercices et preuves.
-3. Vérifier IDs de concepts, domaines et ressources.
-4. Définir les relations permises entre idées reçues, concepts, pages, ancres, exercices et expériences.
-5. Créer data/misconceptions.yml seulement après validation du pilote.
-6. Définir un validateur : IDs uniques, champs bilingues, références existantes, couverture et preuves.
-7. Générer une vue de couverture depuis le registre.
+### P0 — Pilote bilingue et contrat minimal
 
-**Sortie P0 :** six entrées pilotes bilingues et valides ; chaque niveau est justifié ; références cassées détectées ; aucun cours dupliqué.
+Le pilote documentaire des six cas A01, D04, E01, F05, G06 et H01 a été réalisé le 2026-11-27, puis rapproché de l'extraction source et des registres canoniques le 2026-12-02. La matrice détaillée et les décisions sont consignées dans [l'issue #1633](https://github.com/JM-Brun/llm-lab/issues/1633).
+
+| Cas | Explication FR/EN | Activité FR/EN | Expérimentation FR/EN | Source Lin (2026) |
+|---|---:|---:|---|---|
+| A01 — objectif prédictif / système déployé | 2 / 2 | 3 / 3 | 0 / 0 — aucun protocole dédié | item `objective-versus-deployed-system` |
+| D04 — température / paramètres | 2 / 2 | 3 / 3 | 2 / 2 — EXP-01 proposée, non exécutée | item `distribution-versus-sample` |
+| E01 — apprentissage à chaque conversation | 2 / 2 | 3 / 3 | 1 / 1 — EXP-04 est transversale, sans test dédié de persistance | item `memory-layers-and-chat-learning` |
+| F05 — RAG / apprentissage des documents | 2 / 2 | 3 / 3 | 2 / 2 — EXP-05 proposée, non exécutée | aucun item direct |
+| G06 — RAG / garantie de factualité | 2 / 2 | 3 / 3 | 2 / 2 — EXP-05 proposée, non exécutée | aucun item direct |
+| H01 — compétence / compréhension humaine | 2 / 2 | 3 / 3 | 0 / 0 — aucun protocole dédié | item `competence-versus-agency` |
+
+Les niveaux d'explication et d'activité sont évalués séparément par langue. Les six explications atteignent le niveau 2 : le mécanisme et ses limites sont explicités. Les activités atteignent le niveau 3 après ajout de tâches ciblées, de critères de réussite et de corrigés dans les pages Practice existantes. Cela ne signifie pas que les apprenants ont réussi ces tâches. Les niveaux expérimentaux ont une échelle distincte : 2 signifie qu'un protocole est défini mais non exécuté ; 1 signifie qu'une proposition transversale existe sans protocole ciblé suffisant ; 0 signifie qu'aucun protocole propre au cas n'a été identifié. Aucun cas n'atteint le niveau 3 expérimental. Les niveaux ne doivent pas être agrégés en score global.
+
+### Preuves localisées
+
+- **A01** — Explication : FR `site/fr/llm-overview.qmd#what-model-predicts`, `#transformers-changed`, `#information-residence`, `#model-to-conversational-system` ; EN, mêmes ancres dans `site/en/llm-overview.qmd`. Activité : FR `site/fr/exercises/llm-overview.qmd#overview-practice-checks` ; EN `site/en/exercises/llm-overview.qmd#overview-practice-checks`, question 10, ancre `#a01-model-is-more-than-autocomplete`. L'activité demande de distinguer objectif prédictif, calcul du modèle, capacités mesurées et système déployé.
+- **D04** — Explication : FR `site/fr/decoding-strategies.qmd#temperature` ; EN `site/en/decoding-strategies.qmd#temperature`. Activité : FR `site/fr/exercises/decoding-strategies.qmd#d04-temperature-distribution` ; EN `site/en/exercises/decoding-strategies.qmd#d04-temperature-distribution`, question 2 ; critère explicite sur le recalcul de la distribution et l'invariance du classement pour une température strictement positive. EXP-01 décrit les contrôles et mesures, mais n'a pas été exécutée.
+- **E01** — Explication : FR `site/fr/llm-overview.qmd#information-residence` et `#architecture-learning-use` ; EN `site/en/llm-overview.qmd#information-residence` et `#architecture-learning-use` ; FR `site/fr/rag-memory-boundaries.qmd#memoire-conserver-pour-reutiliser` ; EN `site/en/rag-memory-boundaries.qmd#memory-retain-information-for-reuse`. Activité : question 11, FR `site/fr/exercises/llm-overview.qmd#e01-conversation-does-not-imply-weight-update` ; EN `site/en/exercises/llm-overview.qmd#e01-conversation-does-not-imply-weight-update` ; compléments FR `site/fr/exercises/rag-memory-boundaries.qmd#gouverner-une-memoire` et `#distinguer-connaissances-parametriques-et-informations-fournies`, EN `site/en/exercises/rag-memory-boundaries.qmd#govern-a-memory` et `#distinguish-parametric-knowledge-from-supplied-information`. EXP-04 couvre teacher forcing, scoring et génération, mais ne teste pas directement la persistance d'une préférence entre conversations.
+- **F05** — Explication : FR `site/fr/rag-memory-boundaries.qmd#de-la-recherche-a-la-transmission`, `#rag-recuperer-puis-construire-le-contexte`, `#pourquoi-un-rag-peut-il-echouer` ; EN `site/en/rag-memory-boundaries.qmd#from-search-to-transmission`, `#rag-retrieve-then-construct-context`, `#why-can-rag-fail`. Activité : FR `site/fr/exercises/rag-memory-boundaries.qmd#f05-transmission-boundary` ; EN `site/en/exercises/rag-memory-boundaries.qmd#f05-transmission-boundary`, question 1, et FR `site/fr/exercises/rag-memory-boundaries.qmd#f05-controlled-experiment` ; EN `site/en/exercises/rag-memory-boundaries.qmd#f05-controlled-experiment`, question 4. EXP-05 reste une proposition de protocole.
+- **G06** — Explication : FR `site/fr/rag-memory-boundaries.qmd#pourquoi-un-rag-peut-il-echouer` et `#quatre-questions-pour-diagnostiquer-un-systeme` ; EN `site/en/rag-memory-boundaries.qmd#why-can-rag-fail` et `#four-questions-for-diagnosing-a-system`. Activité : FR `site/fr/exercises/rag-memory-boundaries.qmd#g06-rag-failure-chain` ; EN `site/en/exercises/rag-memory-boundaries.qmd#g06-rag-failure-chain`, question 2, et FR `site/fr/exercises/rag-memory-boundaries.qmd#g06-retrieval-vs-fidelity` ; EN `site/en/exercises/rag-memory-boundaries.qmd#g06-retrieval-vs-fidelity`, question 5. EXP-05 n'a pas été exécutée.
+- **H01** — Explication : FR `site/fr/llm-limits.qmd#que-veut-dire-comprendre` ; EN `site/en/llm-limits.qmd#what-does-understand-mean`. Activité : FR `site/fr/exercises/llm-limits.qmd#h01-benchmark-does-not-prove-human-understanding` ; EN `site/en/exercises/llm-limits.qmd#h01-benchmark-does-not-prove-human-understanding`, question 4, avec critère limitant la conclusion à la tâche, aux données, à la métrique et au protocole du benchmark.
+
+### Concepts retenus pour les six entrées
+
+Les concepts ci-dessous sont les seules relations à stocker dans les six enregistrements pilotes ; les domaines restent dérivés de `data/concepts.yml` et ne sont pas recopiés.
+
+| Cas | Concepts canoniques | Domaines dérivés |
+|---|---|---|
+| A01 | `next-token-prediction`, `training-objective`, `autoregressive-generation` | `architectures-mechanisms`, `probabilistic-foundations-training`, `inference-efficiency` |
+| D04 | `decoding-policy`, `training-objective` | `inference-efficiency`, `probabilistic-foundations-training` |
+| E01 | `persistent-memory`, `context-injection`, `retrieval-augmented-generation`, `training-objective` | `inference-efficiency`, `probabilistic-foundations-training` |
+| F05 | `document-retrieval`, `retrieval-augmented-generation`, `context-injection`, `training-objective` | `inference-efficiency`, `probabilistic-foundations-training` |
+| G06 | `document-retrieval`, `retrieval-augmented-generation`, `context-injection` | `inference-efficiency` |
+| H01 | `operational-competence`, `held-out-evaluation` | `probabilistic-foundations-training`, `scale-research` |
+
+Les dix IDs de concept ci-dessus existent dans le registre canonique et tous leurs domaines sont déclarés dans `data/domains.yml`. Aucun ID de ressource n'est requis pour ces preuves : les destinations sont des pages, pas des ressources non-page.
+
+La source Lin (2026) soutient directement les distinctions A01, D04, E01 et H01, via les items indiqués. F05/G06 restent des diagnostics propres au projet, appuyés par les pages et exercices RAG ; ne pas attribuer à Lin une taxonomie détaillée des échecs RAG. L'item `deployed-configuration-evaluation` est transversal et ne devient pas une septième idée reçue.
+
+Le contrôle des références a retrouvé les six items d'extraction, l'identifiant de source, les neuf IDs de concepts utilisés par l'extraction et les quatre domaines associés ; aucune référence de concept ou de domaine pendante n'a été détectée. Les quatre cas directement soutenus par Lin ont chacun une correspondance item/source explicite ; les deux cas RAG ne portent volontairement aucune attribution à cette source. Aucun ID de ressource de `data/resources.yml` n'est référencé : ce registre décrit des ressources non-page (notamment des modules d'implémentation), alors que les preuves ici sont des pages Quarto identifiées par leur page ID et leurs ancres. Les pages et leurs identifiants de carte ont été vérifiés dans les fichiers FR/EN correspondants.
+
+**Pilote documentaire terminé ; P0 de l'issue non clos.** Les preuves de page et d'activité sont maintenant localisées, mais restent à faire :
+1. valider le contrat minimal et créer les six seules entrées dans `data/misconceptions.yml` ;
+2. ajouter les contrôles ciblés (IDs uniques, bilinguisme, références source/item/concept, page IDs, ancres, niveaux et preuves) au validateur et aux tests existants ;
+3. rendre et inspecter les pages FR/EN et les ancres dans le site généré ;
+4. faire relire les activités par un novice et un lecteur technique avant de déclarer la validation apprenant.
+
+Aucune nouvelle page de cours n'est justifiée par ce pilote. Les exercices restent dans les pages dédiées à la pratique.
 
 ### P1 — Auditer les neuf familles et fermer les lacunes
 1. Auditer A à I et fusionner les doublons justifiés.
@@ -367,4 +408,4 @@ Indicateurs : entrées auditées/non auditées ; niveaux de couverture par famil
 
 ## 12. Prochaine action
 
-Réaliser le **pilote de schéma et d'audit sur six idées reçues** (A01, D04, E01, F05, G06, H01), en examinant pages FR/EN, ancres précises, exercices et preuves pédagogiques. À l'issue du pilote seulement, figer le schéma minimal, créer le registre, puis dérouler l'audit complet. Cette séquence limite le risque d'un registre volumineux mais non maintenable.
+La prochaine tranche consiste à implémenter les six seules entrées pilotes avec les ancres vérifiées, puis à intégrer leurs contrôles au validateur et aux tests existants. Le rendu FR/EN, les contrôles d'accessibilité et la relecture par un novice et un lecteur technique restent des preuves distinctes ; ils ne doivent pas être déclarés accomplis sur la seule base de l'audit des sources. Après validation de ces six entrées, décider si l'index généré et l'extension aux neuf familles apportent une valeur suffisante pour justifier leur coût de maintenance.
