@@ -44,7 +44,7 @@ Go directly to the relevant calculations: [from logits to NLL loss](../exercises
 </details>
 
 
-## Expected code length and KL divergence {#ex-cross-entropy-code-length}
+<h3 id="ex-cross-entropy-code-length">Expected code length and KL divergence</h3>
 
 A source emits two events, $a$ and $b$, according to the true distribution $P=(0.5,0.5)$. We evaluate an idealized code built from the distribution $Q=(0.75,0.25)$.
 
