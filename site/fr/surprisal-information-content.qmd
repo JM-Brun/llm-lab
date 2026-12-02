@@ -318,28 +318,6 @@ La NLL est donc le surprisal total exprimé en nats. Son calcul détaillé, son 
 
 
 
-### Calculer un surprisal avec GPT-2
-
-L'exemple précédent utilisait des probabilités fictives. Cet extrait calcule le surprisal d'une continuation tokenisée par GPT-2. Il suppose `torch` et `transformers` installés ; le premier chargement télécharge les poids. L'assertion vérifie que la tokenisation séparée du contexte et de la cible correspond à celle du texte concaténé.
-
-```python
-import math, torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
-name = "openai-community/gpt2"
-tok = AutoTokenizer.from_pretrained(name)
-model = AutoModelForCausalLM.from_pretrained(name).eval()
-context, target = "The capital of France is", " Paris"
-c = tok.encode(context, return_tensors="pt")
-y = tok.encode(target, add_special_tokens=False, return_tensors="pt")
-assert tok.encode(context + target) == torch.cat([c, y], dim=1)[0].tolist()
-with torch.no_grad(): logits = model(torch.cat([c, y], dim=1)).logits
-lp = logits[:, c.size(1)-1:-1].log_softmax(dim=-1)
-surprisal_bits = -lp.gather(-1, y.unsqueeze(-1)).sum().item() / math.log(2)
-print(surprisal_bits)
-```
-
-La somme porte sur tous les tokens de `target`. C'est un calcul de scoring : aucun gradient ni mise à jour des paramètres n'est effectué.
-
 ## Comparer des séquences : somme, moyenne et tokenisation
 
 La moyenne par token reste dépendante du tokenizer : deux modèles peuvent découper le même texte en nombres et granularités de tokens différents. Une normalisation en **bits par octet** (*bits per byte*, BPB) fournit un dénominateur commun : on divise la NLL exprimée en bits par le nombre d'octets UTF-8 du texte évalué. Elle réduit la dépendance au nombre de tokens, sans rendre les scores parfaitement indépendants du tokenizer, de la normalisation du texte ou du protocole d'évaluation.
