@@ -106,6 +106,9 @@ Ici, $z$ représente l'ensemble des logits concernés par l'objectif (par exempl
 
 Dans un réseau profond, la rétropropagation applique efficacement cette règle de chaîne à travers le graphe de calcul. Les dimensions doivent être cohérentes : les dérivées sont des vecteurs ou tenseurs de même forme que les variables différentiées.
 
+[Exercice guidé : suivre la règle de chaîne jusqu'à un paramètre précoce et additionner les chemins partagés](exercises/gradients.qmd#ex-chain-rule-shared-paths).
+
+
 <figure id="fig-gradient-backpropagation">
   <picture>
     <source media="(max-width: 600px)" srcset="../images/gradients-fr-mobile.svg">
