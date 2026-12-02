@@ -140,7 +140,7 @@ $$
 
 Cette distinction prolonge directement la [première porte, consacrée aux fréquences lexicales et à la loi de Zipf](advent-calendar-story-day-01.qmd). Elle y décrit une fréquence marginale : la fréquence d'une forme agrégée sur les contextes d'un corpus. Ici, nous considérons au contraire la probabilité conditionnelle $p_\theta(y\mid c)$ d'un token cible après un préfixe précis. La fréquence marginale empirique $P_{\text{data}}(w)$ et la probabilité conditionnelle apprise $p_\theta(y\mid c)$ ne sont ni le même objet ni la même distribution : une fréquence globale ne permet donc pas de déduire le surprisal local.
 
-Considérons maintenant la forme visible `situation` dans les deux contextes du fil rouge. Dans le préfixe initial, le tokenizer GPT-2 vérifié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` (espace initial compris) par l'ID `3074` :
+Considérons maintenant la forme visible `situation` dans les deux contextes du dialogue. Dans le préfixe initial, le tokenizer GPT-2 vérifié dans la page [Texte et données](text-data.qmd#le-parcours-du-texte-au-modèle) encode le fragment exact `" situation"` (espace initial compris) par l'ID `3074` :
 
 | Préfixe avant la cible | Emploi dans la phrase | Probabilité fictive du token `" situation"` | Surprisal fictif |
 |---|---|---:|---:|
@@ -299,7 +299,7 @@ $$
 
 Cette moyenne évalue les probabilités du modèle sur les cibles observées et leurs contextes issus des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
 
-Cette opération ne doit pas être confondue avec les deux autres branches du fil rouge :
+Il faut distinguer le scoring des deux autres usages de la distribution :
 
 - **Génération :** la stratégie de décodage choisit un token dans la distribution puis le réinjecte dans le contexte. Elle n'a pas besoin de calculer le surprisal de ce token.
 - **Scoring et évaluation :** les préfixes et cibles observés servent à calculer les probabilités, surprisals et NLL. L'évaluation agrège les scores sans modifier les paramètres.
