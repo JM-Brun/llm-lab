@@ -84,7 +84,7 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-where $x$ denotes a possible outcome, $p(x)$ its probability under the chosen distribution, and $b>1$ the logarithm base. The interval $p(x)\in(0,1]$ excludes zero because the logarithm of a zero probability is not finite: by convention, $I(x)=+\infty$ when $p(x)=0$. A certain outcome ($p(x)=1$) has zero surprisal. With finite logits and no masking, softmax assigns a probability strictly between $0$ and $1$ to every candidate when there are at least two candidates; its surprisal is then strictly positive and finite. For the target token in our example:
+where $x$ denotes a possible outcome, $p(x)$ its probability under the chosen distribution, and $b>1$ the logarithm base. The interval $p(x)\in(0,1]$ excludes zero because the logarithm of a zero probability is not finite: by convention, $I(x)=+\infty$ when $p(x)=0$. A certain outcome ($p(x)=1$) has zero surprisal. For the target token in our example:
 
 $$
 I(\text{Vous}\mid c)
