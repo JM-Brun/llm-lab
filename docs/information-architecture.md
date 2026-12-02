@@ -235,7 +235,7 @@ The standards profile documents the graph-export and rendered-output checks; use
 | Scalability and capacity audit | [Knowledge architecture scale assessment and test matrix](scalability-capacity-audit-2026-11-18.md) |
 | Normative source-ingestion workflow | [Source-to-learning-system integration](workflows/source-to-learning-system-integration.md); [source-to-knowledge validation protocol](workflows/source-to-knowledge-validation.md) |
 | Repeatable information-architecture audits | [Knowledge architecture audit skill](../.agents/skills/knowledge-architecture-audit/SKILL.md) |
-| Page review evidence and remaining checks | [Page audit inventory](page-audit-inventory.md) |
+| Page review evidence and remaining checks | [Dated page-audit evidence log](audits/page-audit-evidence-log.md); current page roles in [content-section mapping](content-section-mapping.md) |
 | Strategic and adversarial project reviews | [2026-10-30 site review](high-level-adversarial-site-review-2026-10-30.md); [2026-11-07 site review](reviews/adversarial-site-review-2026-11-07.md); [2026-11-09 project review](reviews/adversarial-project-review-2026-11-09.md); [2026-11-09 learning-path review and fix handoff](reviews/learning-path-adversarial-review-2026-11-09.md); [2026-11-10 Understand path reader review](reviews/understand-path-reader-review-2026-11-10.md); [2026-11-21 meta-skeleton coherence review](reviews/learning-path-meta-skeleton-review-2026-11-21.md). Reviews propose; decisions and priorities stay with GitHub issues and pull requests. Use the [live backlog filters](backlog-dashboard.md#live-issue-filters) for current status |
 | Editorial ownership and core-route audits | [Editorial boundary audit](editorial-boundary-audit.md); [2026-11-04 core-route audit](editorial-boundary-audit-2026-11-04.md); [repeatable editorial audit skill](../.agents/skills/editorial-boundary-audit/SKILL.md) |
 
@@ -243,7 +243,7 @@ The standards profile documents the graph-export and rendered-output checks; use
 The 2026 calendar is an editorial collection, not another curriculum or a fourth knowledge graph. Its current editorial direction is 24 independent scientific stories, documented in [advent-calendar-editorial-redesign.md](advent-calendar-editorial-redesign.md), with implementation and migration work tracked in [advent-calendar-next-steps.md](advent-calendar-next-steps.md). The earlier 24-day manifest is superseded and must not be treated as the canonical model for the redesigned calendar. A reusable collection/edition schema remains a future task; story order must not be exported as concept prerequisites, and stories should reference rather than duplicate canonical scientific definitions.
 
 
-## 10. Ecosystem-level architecture and implementation backlog
+## 12. Ecosystem-level architecture and implementation backlog
 
 The system inventory above describes canonical ownership at the file/schema level. For the higher-level product architecture—Understand, Review, Practice & Experiment, Build, Deepen and independent editorial collections—see [LLM Lab knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md). It explains the shared knowledge foundation, specialized models, graph families, cross-cutting classifications, interoperability rules and project-wide diagnostics.
 
