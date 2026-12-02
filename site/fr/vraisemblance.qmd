@@ -109,7 +109,7 @@ $$
 \operatorname{NLL}(\theta)=-\log P_\theta(x_{1:T}).
 $$
 
-La log-vraisemblance vaut $\log(0{,}24)\approx-1{,}427$ et la log-vraisemblance négative vaut $-\log(0{,}24)\approx1{,}427$ nats pour ces trois tokens. La somme des pertes locales est cette NLL ; leur moyenne vaut environ $1{,}427/3=0{,}476$ nat par token. Les valeurs sont illustratives et reprennent exactement les probabilités du tableau de génération : elles ne proviennent pas d'un modèle entraîné.
+La log-vraisemblance vaut $\log(0{,}24)\approx-1{,}427$ et la log-vraisemblance négative vaut $-\log(0{,}24)\approx1{,}427$ nats pour ces trois tokens. La somme des pertes locales est cette NLL ; leur moyenne vaut environ $1{,}427/3=0{,}476$ nat par token. Les valeurs sont illustratives et reprennent exactement les probabilités du tableau de génération : elles ne proviennent pas d'un modèle entraîné. Les contributions locales sont $-\ln(0{,}60)\approx0{,}511$, $-\ln(0{,}50)\approx0{,}693$ et $-\ln(0{,}80)\approx0{,}223$ nat ; elles s'additionnent pour retrouver la NLL. Exprimé en bits, le même surprisal total vaut $1{,}427/\ln 2\approx2{,}06$ bits : seule l'unité change. Plus généralement, si $I_{\theta,2}(x_{1:T}\mid c)$ désigne le surprisal total en bits, alors $\operatorname{NLL}_\theta(x_{1:T}\mid c)=\ln(2)\,I_{\theta,2}(x_{1:T}\mid c)$.
 
 Pour des séquences fixes et les mêmes positions prises en compte, maximiser la log-vraisemblance équivaut à minimiser la NLL. La moyenne par token est une mise à l'échelle courante, utile pour comparer des séquences de longueurs différentes, mais elle n'est pas identique à la somme brute.
 
@@ -123,9 +123,26 @@ $$
 
 Pour des cibles one-hot, cette moyenne est l'entropie croisée empirique conditionnelle par token, calculée sur les positions retenues. Les contextes doivent respecter les frontières des exemples : on ne concatène pas artificiellement des documents indépendants. Cette moyenne ne doit pas être confondue avec l'entropie prédictive $H(p_\theta)$, qui moyenne le surprisal sous la distribution produite par le modèle, plutôt que sur les cibles observées.
 
+### Somme et moyenne : deux questions différentes
+
+La somme des surprisals conditionnels mesure le coût probabiliste de toute la continuation ; elle augmente généralement avec sa longueur. La moyenne indique le coût par token évalué :
+
+$$
+\overline I_2(y_{1:T}\mid c)
+=
+\frac{1}{T}\sum_{t=1}^{T}
+-\log_2 p_\theta(y_t\mid c,y_{<t}).
+$$
+
+Dans notre exemple, les trois contributions valent environ $0{,}74$, $1$ et $0{,}32$ bit : leur somme est $2{,}06$ bits et leur moyenne $2{,}06/3\approx0{,}69$ bit par token. Une autre continuation de deux tokens, avec des contributions de $0{,}70$ bit chacune, aurait un total de $1{,}40$ bit et une moyenne de $0{,}70$ bit par token. La première continuation a donc un coût total supérieur, en partie parce qu'elle est plus longue ; les coûts moyens par token sont proches, sans être identiques.
+
+La moyenne facilite certaines comparaisons entre séquences de longueurs différentes, mais elle ne suffit pas à rendre les scores comparables lorsque les tokenizers diffèrent. Un même texte peut être segmenté en deux tokens par un tokenizer et en trois par un autre : les événements prédits ne sont alors pas les mêmes.
+
 ## Perplexité {#perplexite}
 
 Pour une NLL moyenne calculée avec le logarithme naturel, la **perplexité** vaut $\operatorname{PPL}=\exp(\operatorname{NLL}_{\mathrm{moyenne}})$. Elle correspond à l'exponentielle de la perte moyenne, ou à la moyenne géométrique des inverses des probabilités attribuées aux tokens observés. Elle résume le score probabiliste moyen sur les unités définies par le tokenizer ; elle ne mesure ni la qualité générale des réponses ni leur vérité. Deux perplexités ne sont directement comparables que si le corpus, le tokenizer, les positions évaluées et la convention de réduction sont compatibles. Pour une cible one-hot, la cross-entropie moyenne calculée sur les mêmes positions valides et avec la même convention de réduction coïncide avec cette NLL moyenne. Si la moyenne est exprimée en bits plutôt qu'en nats, on utilise $2^{\bar{\ell}}$, avec $\bar{\ell}$ exprimée en bits. La page [Loss](loss.qmd) revient sur son usage comme métrique dérivée de l'objectif d'entraînement.
+
+On peut aussi noter $\widehat H_{\mathrm{nats}}$ et $\widehat H_{\mathrm{bits}}$ cette même entropie croisée empirique moyenne, exprimée respectivement en nats et en bits. Pour des cibles one-hot et les mêmes positions évaluées, elle coïncide avec la NLL moyenne ; ainsi, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})=2^{\widehat H_{\mathrm{bits}}}$.
 
 Pour interpréter une comparaison, il faut aussi fixer le texte exact évalué et sa normalisation (espaces, ponctuation, Unicode), le tokenizer, les positions comptabilisées et la réduction utilisée. Deux tokenizers peuvent découper le même texte en nombres et unités de prédiction différents : diviser par le nombre de tokens ne suffit donc pas à rendre leurs perplexités directement comparables. Des mesures en bits par caractère ou en bits par octet peuvent compléter le score par token si le texte et la convention de comptage sont identiques ; elles changent toutefois la normalisation, pas les distributions sous-jacentes.
 
