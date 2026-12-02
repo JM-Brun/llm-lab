@@ -1,5 +1,13 @@
 # Audit de recherche et de modélisation — représentations contextualisées
 
+> **Lifecycle reconciliation — 2026-12-02:** The LLM Lab implementation in [PR #1728](https://github.com/JM-Brun/llm-lab/pull/1728) merged on 2026-11-27. Its final PR head `c31c081e2b67f747595fbadfd8e0dd1c44d922f4` passed [CI](https://github.com/JM-Brun/llm-lab/actions/runs/45957403931), [Quarto site and browser audit](https://github.com/JM-Brun/llm-lab/actions/runs/45957403852), and [secret scanning](https://github.com/JM-Brun/llm-lab/actions/runs/45957403901). The Quarto/browser run completed the full render, rendered-site checks, bilingual browser review and screenshot/audit upload. The merge-commit CI rerun was cancelled, but the exact final PR head had a successful CI run. The technical P0 synchronization/render/browser gate is therefore complete.
+>
+> The report does **not** contain evidence that every screenshot received a separate human visual/editorial review, nor does it claim learner outcomes. Keep those as evidence limitations; do not infer them from CI or merge state.
+>
+> The separate Wiki Knowledge ingestion was advanced by [Wiki Knowledge PR #199](https://github.com/JM-Brun/wiki-knowledge/pull/199), merged 2026-11-26, but [Wiki Knowledge issue #198](https://github.com/JM-Brun/wiki-knowledge/issues/198) remains open for its remaining canonical-source/validation work. The LLM Lab merge does not close that cross-repository issue.
+>
+> **Classification decision:** retain this document in `docs/audits/` as a research synthesis and traceability record. Its remaining editorial/evaluation questions and the separate Wiki Knowledge work are not a second operational backlog.
+>
 Date : 2026-11-26  
 Périmètre : leçon Understand FR/EN, page Deepen FR/EN et compagnons Practice FR/EN.
 
@@ -88,9 +96,9 @@ Les critères de l'issue #198 ne sont pas encore réputés satisfaits tant que l
 
 Ne pas déclarer de capture locale ni de droits de réutilisation des PDF si ces éléments n'ont pas été archivés et vérifiés.
 
-## 7. Validation LLM Lab — état au 2026-11-26
+## 7. Validation LLM Lab — état au 2026-11-26 (historique, réconcilié)
 
-La PR [LLM Lab #1728](https://github.com/JM-Brun/llm-lab/pull/1728), branche `docs/contextualized-representations-evidence-v4`, est ouverte. Le run CI complet contrôlait le commit `7ebfb17ff01e1c7ac704b022fd611570fe73a248`. Le document d'audit a ensuite été actualisé dans le commit `9df62f5a90aef3997cbe7fcd389c4c851d88f769` ; ce dernier n'a pas encore repassé la CI.
+À la date de cet instantané, la PR était ouverte et les premiers contrôles portaient sur le commit `7ebfb17ff01e1c7ac704b022fd611570fe73a248`. La synchronisation, les contrôles du head final et la fusion sont réconciliés dans la note de cycle de vie en tête de document.
 
 Contrôles terminés avec succès :
 - qualité Python et contrôles métier ;
@@ -110,7 +118,7 @@ Cette validation CI ne remplace pas une revue éditoriale humaine des captures, 
 
 ## 8. Travail restant — LLM Lab
 
-### P0 — Synchronisation et revue finale avant fusion de la PR #1728
+### P0 — Synchronisation et validation technique de la PR #1728 (terminées)
 
 - [ ] Synchroniser la branche avec `main` : la comparaison du 2026-11-26 indique **20 commits en avance et 2 en retard** ; GitHub signale actuellement la PR comme non mergeable. Examiner les deux commits entrants et résoudre proprement les éventuels conflits, sans écraser les modifications récentes de `main`.
 - [ ] Relancer la CI complète après synchronisation, y compris rendu Quarto, contrôles de carte/graphe, liens et audit navigateur. Les succès précédents ne valident pas le nouveau head.
@@ -141,16 +149,16 @@ Cette validation CI ne remplace pas une revue éditoriale humaine des captures, 
 - [ ] Observer si le lecteur peut expliquer avec ses propres mots la différence entre lookup, information positionnelle, contexte accessible et état caché.
 - [ ] N'étendre le nombre de cartes qu'après avoir identifié un besoin réel.
 
-## 9. Travail restant — Wiki Knowledge
+## 9. Travail restant — Wiki Knowledge (état distinct)
 
-- [ ] Comparer le contenu exact de la PR #199 à l'issue #198 et confirmer que chaque candidat a un ChangePlan traçable.
+- [x] Comparer le périmètre intégré par la PR #199 à l'issue #198 ; la PR est fusionnée, mais l'issue #198 reste ouverte pour les validations canoniques restantes.
 - [ ] Vérifier les trois fiches source, leurs claims et leurs localisateurs dans les documents complets ; distinguer explicitement ce qui est tiré de l'article de ce qui relève de la synthèse éditoriale.
 - [ ] Vérifier les éventuels artefacts d'extraction attendus par les modèles et outils canoniques ; ne pas considérer la présence de fiches source comme preuve que l'ingestion est entièrement achevée.
 - [ ] Exécuter ou faire exécuter les validations canoniques sur le head courant : synchronisation du registre, validation, lint, rendu Quarto et audit des identifiants.
 - [ ] Examiner les journaux des anciens échecs et les corriger à la source ; si les logs restent inaccessibles, relancer une validation contrôlée plutôt que conclure à partir d'un statut ancien.
 - [ ] Vérifier le diff du registre : les changements doivent être limités aux enregistrements attendus et ne pas écraser des mises à jour indépendantes.
 - [ ] Faire relire la synthèse comparative, puis seulement passer les statuts de brouillon aux statuts validés appropriés.
-- [ ] Mettre à jour l'issue #198 et la PR #199 avec les preuves de validation ; fusionner uniquement après satisfaction des critères d'acceptation.
+- [ ] Mettre à jour l'issue #198 avec les preuves restantes ; la PR #199 est déjà fusionnée et ne doit pas être traitée comme ouverte.
 
 ## 10. Ordre d'exécution recommandé
 
