@@ -84,7 +84,7 @@ Le modèle reste fixe. On part du préfixe $c$ et on compare deux opérations su
 {{< include ../../includes/generated-exercise-review-fr-vraisemblance-exercises-ex-generation-versus-scoring.qmd >}}
 
 
-### Quand le produit devient numériquement nul {#ex-likelihood-underflow}
+<h3 id="ex-likelihood-underflow">Quand le produit devient numériquement nul</h3>
 
 Considérez une continuation de 1 000 tokens. À chaque étape, le modèle attribue au token observé une probabilité conditionnelle de $0{,}01$. Ces valeurs sont des probabilités conditionnelles successives : elles ne supposent pas l'indépendance des tokens.
 
