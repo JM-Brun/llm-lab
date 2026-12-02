@@ -1,0 +1,435 @@
+schema_version: 1
+
+# Cross-cutting pedagogical claims. Concepts, pages, sources and protocols remain
+# owned by their canonical registries/files; this file records only the claim
+# and the evidence that the existing teaching system covers it.
+misconceptions:
+  - id: model-is-just-autocomplete
+    claim:
+      fr: "Un LLM n'est qu'un autocomplete."
+      en: "An LLM is just autocomplete."
+    kernel_truth:
+      fr: "L'entraînement prédictif apprend au modèle à attribuer des probabilités aux prochains tokens conditionnellement au contexte."
+      en: "Predictive training teaches the model to assign probabilities to next tokens conditional on the context."
+    correction:
+      fr: "La prédiction du prochain token décrit un objectif et un calcul, pas à elle seule les représentations apprises, les compétences mesurées ni le système déployé qui ajoute éventuellement instructions, décodage, outils, récupération et mémoire."
+      en: "Next-token prediction describes an objective and a computation, not by itself the learned representations, measured capabilities, or the deployed system that may add instructions, decoding, tools, retrieval, and memory."
+    diagnostic_question:
+      fr: "Laquelle de ces affirmations décrit l'objectif prédictif, le modèle, une capacité mesurée ou le système conversationnel ?"
+      en: "Which of these claims describes the predictive objective, the model, a measured capability, or the conversational system?"
+    concepts:
+      - next-token-prediction
+      - training-objective
+      - autoregressive-generation
+    source_items:
+      - source_id: lin-2026-six-llm-misconceptions
+        item_id: lin-2026-six-llm-misconceptions:objective-versus-deployed-system
+    coverage:
+      fr:
+        explanation:
+          level: 2
+          rationale: "Le panorama distingue objectif prédictif, usages du calcul, information disponible et système conversationnel."
+          evidence:
+            - page_id: fr/llm-overview
+              anchors: [what-model-predicts, transformers-changed, information-residence, model-to-conversational-system]
+              rationale: "Les sections relient l'objectif à la distribution, aux tâches et à la frontière modèle/système."
+        activity:
+          level: 3
+          rationale: "Une question de transfert distingue explicitement objectif, calcul, capacités et système, avec corrigé et critère."
+          evidence:
+            - page_id: fr/llm-overview-exercises
+              anchor: a01-model-is-more-than-autocomplete
+              question: 10
+              rationale: "Le diagnostic ne se limite pas à reconnaître le slogan : il exige de préciser sa portée et ses omissions."
+        experiment:
+          level: 0
+          rationale: "Aucun protocole expérimental dédié à A01 n'a été identifié dans le périmètre du pilote."
+          evidence: []
+      en:
+        explanation:
+          level: 2
+          rationale: "The overview distinguishes the predictive objective, uses of the computation, information residence, and the conversational system."
+          evidence:
+            - page_id: en/llm-overview
+              anchors: [what-model-predicts, transformers-changed, information-residence, model-to-conversational-system]
+              rationale: "The sections connect the objective to the distribution, tasks, and model/system boundary."
+        activity:
+          level: 3
+          rationale: "A transfer question explicitly distinguishes objective, computation, capabilities, and system, with a worked answer and criterion."
+          evidence:
+            - page_id: en/llm-overview-exercises
+              anchor: a01-model-is-more-than-autocomplete
+              question: 10
+              rationale: "The diagnostic asks learners to delimit the slogan rather than merely recognize it."
+        experiment:
+          level: 0
+          rationale: "No A01-specific experimental protocol was identified within the pilot scope."
+          evidence: []
+
+  - id: temperature-changes-model-parameters
+    claim:
+      fr: "La température modifie les paramètres ou les connaissances du modèle."
+      en: "Temperature changes the model's parameters or knowledge."
+    kernel_truth:
+      fr: "La température modifie la concentration de la distribution utilisée pour sélectionner le prochain token."
+      en: "Temperature changes the concentration of the distribution used to select the next token."
+    correction:
+      fr: "La température redimensionne les logits avant la softmax ; elle modifie la distribution de sélection, sans mettre à jour les poids ni ajouter des connaissances."
+      en: "Temperature rescales logits before softmax; it changes the selection distribution without updating weights or adding knowledge."
+    diagnostic_question:
+      fr: "À logits et contexte fixes, que change une température strictement positive, et qu'est-ce qui reste invariant ?"
+      en: "With fixed logits and context, what does a strictly positive temperature change, and what remains invariant?"
+    concepts:
+      - decoding-policy
+      - training-objective
+    source_items:
+      - source_id: lin-2026-six-llm-misconceptions
+        item_id: lin-2026-six-llm-misconceptions:distribution-versus-sample
+    coverage:
+      fr:
+        explanation:
+          level: 2
+          rationale: "La section température décrit la transformation de la distribution et ses effets sur concentration et sélection."
+          evidence:
+            - page_id: fr/decoding-strategies
+              anchor: temperature
+              rationale: "La température intervient après les logits et avant la sélection ; elle ne met pas à jour les paramètres."
+        activity:
+          level: 3
+          rationale: "Le calcul numérique vérifie la transformation de distribution et l'invariance du classement, avec corrigé et critère."
+          evidence:
+            - page_id: fr/decoding-strategies-exercises
+              anchor: d04-temperature-distribution
+              question: 2
+              rationale: "L'apprenant recalcule la distribution pour tau=0,5 et justifie la conservation de l'ordre des logits."
+        experiment:
+          level: 2
+          rationale: "EXP-01 définit baseline, variantes, mesures et contrôles, mais n'a pas été exécutée."
+          evidence:
+            - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
+              anchor: exp-01-distribution-decoding-sample
+              status: proposed
+              rationale: "Protocole proposé à logits et prompts fixes ; aucun résultat d'exécution n'est revendiqué."
+      en:
+        explanation:
+          level: 2
+          rationale: "The temperature section explains the distribution transform and its effects on concentration and selection."
+          evidence:
+            - page_id: en/decoding-strategies
+              anchor: temperature
+              rationale: "Temperature acts after logits and before selection; it does not update parameters."
+        activity:
+          level: 3
+          rationale: "The numerical task checks the distribution transform and ranking invariance, with a worked answer and criterion."
+          evidence:
+            - page_id: en/decoding-strategies-exercises
+              anchor: d04-temperature-distribution
+              question: 2
+              rationale: "The learner recomputes the distribution for tau=0.5 and explains why logit ordering is preserved."
+        experiment:
+          level: 2
+          rationale: "EXP-01 specifies a baseline, variants, measurements, and controls, but has not been run."
+          evidence:
+            - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
+              anchor: exp-01-distribution-decoding-sample
+              status: proposed
+              rationale: "Proposed protocol with fixed logits and prompts; no execution results are claimed."
+
+  - id: conversation-does-not-update-parameters-by-default
+    claim:
+      fr: "Le modèle apprend automatiquement de chaque conversation."
+      en: "The model automatically learns from every conversation."
+    kernel_truth:
+      fr: "Une conversation peut influencer les réponses suivantes dans le contexte actif, et un produit peut conserver des informations dans une mémoire externe."
+      en: "A conversation can influence later answers within the active context, and a product can retain information in external memory."
+    correction:
+      fr: "L'inférence standard ne met pas à jour les paramètres. Une information peut rester dans le contexte, être stockée puis récupérée par le produit, ou provenir d'un mécanisme explicite d'apprentissage en ligne ; ces mécanismes doivent être distingués."
+      en: "Standard inference does not update parameters. Information may remain in context, be stored and retrieved by the product, or come from an explicit online-learning mechanism; these mechanisms must be distinguished."
+    diagnostic_question:
+      fr: "Une préférence réutilisée le lendemain prouve-t-elle une mise à jour des poids ? Quelles observations départageraient contexte, mémoire externe et apprentissage en ligne ?"
+      en: "Does a preference reused the next day prove a weight update? What observations would distinguish context, external memory, and online learning?"
+    concepts:
+      - persistent-memory
+      - context-injection
+      - retrieval-augmented-generation
+      - training-objective
+    source_items:
+      - source_id: lin-2026-six-llm-misconceptions
+        item_id: lin-2026-six-llm-misconceptions:memory-layers-and-chat-learning
+    coverage:
+      fr:
+        explanation:
+          level: 2
+          rationale: "Le panorama et la page RAG distinguent paramètres, contexte actif, mémoire externe et transmission."
+          evidence:
+            - page_id: fr/llm-overview
+              anchors: [information-residence, architecture-learning-use]
+              rationale: "Les sections séparent apprentissage paramétrique et informations disponibles à l'utilisation."
+            - page_id: fr/rag-memory-boundaries
+              anchor: memory-retention
+              rationale: "La section mémoire traite la conservation et la réutilisation d'informations externes."
+        activity:
+          level: 3
+          rationale: "Le scénario de persistance exige de départager trois mécanismes et de proposer des observations, avec corrigé et critère."
+          evidence:
+            - page_id: fr/llm-overview-exercises
+              anchor: e01-conversation-does-not-imply-weight-update
+              question: 11
+              rationale: "La tâche demande de tester la provenance d'une préférence au lieu de l'inférer de la seule réponse."
+            - page_id: fr/rag-memory-boundaries-exercises
+              anchor: gouverner-une-memoire
+              question: 6
+              rationale: "L'exercice traite la conservation, la fraîcheur et la provenance des souvenirs."
+            - page_id: fr/rag-memory-boundaries-exercises
+              anchor: distinguer-connaissances-parametriques-et-informations-fournies
+              question: 7
+              rationale: "L'exercice distingue stockage paramétrique, récupération externe et contexte."
+        experiment:
+          level: 0
+          rationale: "EXP-04 porte sur teacher forcing, scoring et génération ; aucun protocole dédié ne teste la persistance d'une préférence entre conversations."
+          evidence: []
+      en:
+        explanation:
+          level: 2
+          rationale: "The overview and RAG page distinguish parameters, active context, external memory, and transmission."
+          evidence:
+            - page_id: en/llm-overview
+              anchors: [information-residence, architecture-learning-use]
+              rationale: "The sections separate parametric learning from information available at use time."
+            - page_id: en/rag-memory-boundaries
+              anchor: memory-retention
+              rationale: "The memory section covers retaining and reusing external information."
+        activity:
+          level: 3
+          rationale: "The persistence scenario requires distinguishing three mechanisms and proposing observations, with a worked answer and criterion."
+          evidence:
+            - page_id: en/llm-overview-exercises
+              anchor: e01-conversation-does-not-imply-weight-update
+              question: 11
+              rationale: "The task tests information provenance rather than inferring it from the answer alone."
+            - page_id: en/rag-memory-boundaries-exercises
+              anchor: govern-a-memory
+              question: 6
+              rationale: "The exercise addresses retention, freshness, and memory provenance."
+            - page_id: en/rag-memory-boundaries-exercises
+              anchor: distinguish-parametric-knowledge-from-supplied-information
+              question: 7
+              rationale: "The exercise distinguishes parametric storage, external retrieval, and context."
+        experiment:
+          level: 0
+          rationale: "EXP-04 concerns teacher forcing, scoring, and generation; no dedicated protocol tests preference persistence across conversations."
+          evidence: []
+
+  - id: rag-does-not-train-on-retrieved-documents
+    claim:
+      fr: "Le RAG apprend les documents récupérés au modèle."
+      en: "RAG trains the model on retrieved documents."
+    kernel_truth:
+      fr: "Les documents récupérés peuvent fournir au modèle des informations utiles pour produire une réponse."
+      en: "Retrieved documents can provide the model with information useful for producing an answer."
+    correction:
+      fr: "Le RAG récupère des informations depuis un système externe et les transmet au contexte du modèle. Cette transmission peut influencer la réponse sans modifier automatiquement les paramètres."
+      en: "RAG retrieves information from an external system and supplies it in the model's context. This can influence the answer without automatically changing the parameters."
+    diagnostic_question:
+      fr: "À quelle étape l'information est-elle stockée, retrouvée, transmise au modèle puis exploitée ?"
+      en: "At which stage is the information stored, retrieved, supplied to the model, and then used?"
+    concepts:
+      - document-retrieval
+      - retrieval-augmented-generation
+      - context-injection
+      - training-objective
+    source_items: []
+    coverage:
+      fr:
+        explanation:
+          level: 2
+          rationale: "La page sépare recherche, transmission, construction du contexte et exploitation."
+          evidence:
+            - page_id: fr/rag-memory-boundaries
+              anchors: [rag-search-transmission, rag-retrieval-context, rag-failure-points]
+              rationale: "Les sections montrent que récupération et transmission précèdent l'exploitation et ne mettent pas à jour les poids."
+        activity:
+          level: 3
+          rationale: "Les exercices distinguent disponibilité, récupération et transmission et demandent de concevoir un contrôle expérimental."
+          evidence:
+            - page_id: fr/rag-memory-boundaries-exercises
+              anchor: f05-transmission-boundary
+              question: 1
+              rationale: "Les cas séparent document accessible, passage retrouvé et information effectivement injectée."
+            - page_id: fr/rag-memory-boundaries-exercises
+              anchor: f05-controlled-experiment
+              question: 4
+              rationale: "Le protocole compare des conditions de stockage, indexation, récupération et transmission."
+        experiment:
+          level: 2
+          rationale: "EXP-05 définit les conditions et mesures d'une expérience de chaîne RAG, mais n'a pas été exécutée."
+          evidence:
+            - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
+              anchor: exp-05-retrieval-use-chain
+              status: proposed
+              rationale: "Protocole proposé ; aucune mesure ou performance empirique n'est revendiquée."
+      en:
+        explanation:
+          level: 2
+          rationale: "The page separates search, transmission, context construction, and use."
+          evidence:
+            - page_id: en/rag-memory-boundaries
+              anchors: [rag-search-transmission, rag-retrieval-context, rag-failure-points]
+              rationale: "The sections show that retrieval and transmission precede use and do not update weights."
+        activity:
+          level: 3
+          rationale: "The exercises distinguish availability, retrieval, and transmission and ask learners to design an experimental control."
+          evidence:
+            - page_id: en/rag-memory-boundaries-exercises
+              anchor: f05-transmission-boundary
+              question: 1
+              rationale: "The scenarios separate document access, retrieved passages, and information actually injected."
+            - page_id: en/rag-memory-boundaries-exercises
+              anchor: f05-controlled-experiment
+              question: 4
+              rationale: "The protocol compares storage, indexing, retrieval, and transmission conditions."
+        experiment:
+          level: 2
+          rationale: "EXP-05 specifies conditions and measurements for a RAG-chain experiment, but has not been run."
+          evidence:
+            - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
+              anchor: exp-05-retrieval-use-chain
+              status: proposed
+              rationale: "Proposed protocol; no empirical measurement or performance claim is made."
+
+  - id: rag-does-not-guarantee-factuality
+    claim:
+      fr: "Le RAG garantit la factualité des réponses."
+      en: "RAG guarantees factual answers."
+    kernel_truth:
+      fr: "La récupération de documents pertinents peut améliorer l'accès à des informations vérifiables."
+      en: "Retrieving relevant documents can improve access to verifiable information."
+    correction:
+      fr: "La factualité dépend de toute la chaîne : qualité de la source, ingestion, découpage, requête, classement, transmission, interprétation et vérification. La présence d'un passage pertinent ne garantit pas une réponse fidèle."
+      en: "Factuality depends on the entire chain: source quality, ingestion, chunking, query, ranking, transmission, interpretation, and verification. The presence of a relevant passage does not guarantee a faithful answer."
+    diagnostic_question:
+      fr: "Comment distinguer un échec de récupération d'un échec d'exploitation d'une source correctement transmise ?"
+      en: "How can a retrieval failure be distinguished from a failure to use a correctly supplied source?"
+    concepts:
+      - document-retrieval
+      - retrieval-augmented-generation
+      - context-injection
+    source_items: []
+    coverage:
+      fr:
+        explanation:
+          level: 2
+          rationale: "La page identifie les étapes de la chaîne RAG et les questions de diagnostic."
+          evidence:
+            - page_id: fr/rag-memory-boundaries
+              anchors: [rag-failure-points, rag-system-diagnostics]
+              rationale: "Les sections distinguent les causes possibles d'échec et demandent de les localiser."
+        activity:
+          level: 3
+          rationale: "Les tâches diagnostiquent les étapes de défaillance et séparent rappel de récupération et fidélité de la réponse."
+          evidence:
+            - page_id: fr/rag-memory-boundaries-exercises
+              anchor: g06-rag-failure-chain
+              question: 2
+              rationale: "La tâche exige plusieurs points de contrôle et des traces observables."
+            - page_id: fr/rag-memory-boundaries-exercises
+              anchor: g06-retrieval-vs-fidelity
+              question: 5
+              rationale: "La tâche interprète séparément le rappel et la fidélité conditionnelle."
+        experiment:
+          level: 2
+          rationale: "EXP-05 propose un protocole pour isoler récupération, transmission et exploitation ; il n'a pas été exécuté."
+          evidence:
+            - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
+              anchor: exp-05-retrieval-use-chain
+              status: proposed
+              rationale: "Protocole de diagnostic proposé ; aucune validation empirique n'est revendiquée."
+      en:
+        explanation:
+          level: 2
+          rationale: "The page identifies the stages of the RAG chain and the diagnostic questions."
+          evidence:
+            - page_id: en/rag-memory-boundaries
+              anchors: [rag-failure-points, rag-system-diagnostics]
+              rationale: "The sections distinguish possible failure causes and ask learners to locate them."
+        activity:
+          level: 3
+          rationale: "The tasks diagnose failure stages and separate retrieval recall from answer faithfulness."
+          evidence:
+            - page_id: en/rag-memory-boundaries-exercises
+              anchor: g06-rag-failure-chain
+              question: 2
+              rationale: "The task requires multiple checkpoints and observable traces."
+            - page_id: en/rag-memory-boundaries-exercises
+              anchor: g06-retrieval-vs-fidelity
+              question: 5
+              rationale: "The task interprets recall and conditional faithfulness separately."
+        experiment:
+          level: 2
+          rationale: "EXP-05 proposes a protocol to isolate retrieval, transmission, and use; it has not been run."
+          evidence:
+            - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
+              anchor: exp-05-retrieval-use-chain
+              status: proposed
+              rationale: "Proposed diagnostic protocol; no empirical validation is claimed."
+
+  - id: benchmark-does-not-prove-human-like-understanding
+    claim:
+      fr: "Un modèle qui réussit une tâche comprend exactement comme un humain."
+      en: "A model that succeeds at a task understands exactly as a human does."
+    kernel_truth:
+      fr: "Une performance fonctionnelle peut révéler une compétence réelle sur une tâche définie."
+      en: "Functional performance can reveal a real capability on a defined task."
+    correction:
+      fr: "Une réussite sur un benchmark étaye une affirmation opérationnelle limitée à ses données, sa métrique et son protocole ; elle n'établit pas à elle seule une compréhension humaine, une expérience subjective ou une intention."
+      en: "Success on a benchmark supports an operational claim limited to its data, metric, and protocol; it does not by itself establish human-like understanding, subjective experience, or intention."
+    diagnostic_question:
+      fr: "Que permet de conclure un score de benchmark, et quelles affirmations plus fortes exigeraient d'autres preuves ?"
+      en: "What can a benchmark score establish, and which stronger claims would require other evidence?"
+    concepts:
+      - operational-competence
+      - held-out-evaluation
+    source_items:
+      - source_id: lin-2026-six-llm-misconceptions
+        item_id: lin-2026-six-llm-misconceptions:competence-versus-agency
+    coverage:
+      fr:
+        explanation:
+          level: 2
+          rationale: "La leçon distingue la performance mesurée sur une tâche des affirmations plus fortes sur la compréhension."
+          evidence:
+            - page_id: fr/llm-limits
+              anchors: [objective-limits, what-understanding-means]
+              rationale: "Les sections précisent ce que l'objectif garantit et ce que le terme comprendre peut recouvrir."
+        activity:
+          level: 3
+          rationale: "La tâche exige une conclusion limitée au benchmark et explicite ce qu'elle ne démontre pas."
+          evidence:
+            - page_id: fr/llm-limits-exercises
+              anchor: h01-benchmark-does-not-prove-human-understanding
+              question: 4
+              rationale: "Le critère impose de distinguer performance opérationnelle et compréhension humaine."
+        experiment:
+          level: 0
+          rationale: "Aucun protocole expérimental dédié à la distinction compétence/agentivité n'a été identifié."
+          evidence: []
+      en:
+        explanation:
+          level: 2
+          rationale: "The lesson distinguishes measured task performance from stronger claims about understanding."
+          evidence:
+            - page_id: en/llm-limits
+              anchors: [objective-limits, what-understanding-means]
+              rationale: "The sections state what the objective guarantees and what the term understanding may mean."
+        activity:
+          level: 3
+          rationale: "The task requires a benchmark-limited conclusion and states what it does not establish."
+          evidence:
+            - page_id: en/llm-limits-exercises
+              anchor: h01-benchmark-does-not-prove-human-understanding
+              question: 4
+              rationale: "The criterion separates operational performance from human-like understanding."
+        experiment:
+          level: 0
+          rationale: "No experiment specifically designed to distinguish competence from agency was identified."
+          evidence: []
