@@ -54,6 +54,7 @@ In this expression:
 Thus, $p_\theta(\cdot\mid x_{<t})$ denotes the distribution over possible next tokens. For a particular token $x_t$, $p_\theta(x_t\mid x_{<t})$ is the probability assigned to it in that context.
 
 The predictive mechanism is shared by the three uses of this distribution, but they are not one execution loop:
+
 - **Generation:** decoding selects a token, feeds it back into the context, and requests another prediction;
 - **Scoring / evaluation:** the continuation tokens are already known. *Teacher forcing* supplies the observed prefixes to calculate their probabilities; a causal Transformer can process several positions together using its causal mask;
 - **Training:** target-token probabilities are used to compute a loss; backpropagation calculates gradients, and the optimizer updates the parameters.
