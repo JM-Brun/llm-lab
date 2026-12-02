@@ -272,9 +272,9 @@ Pour évaluer une continuation observée, on utilise ensuite les tokens cibles r
 Notons $y_{1:T}$ la continuation observée de $T$ tokens, $y_t$ le token cible à la position $t$, et $y_{<t}$ les tokens de cette continuation qui le précèdent. Le contexte initial $c$ est ajouté à ce préfixe. Pour le premier token cible $y_1$, on calcule :
 
 $$
-I_\theta(y\mid c)
+I_\theta(y_1\mid c)
 =
--\log_2 p_\theta(y\mid c).
+-\log_2 p_\theta(y_1\mid c).
 $$
 
 Cette valeur est le surprisal local de la cible. En utilisant le logarithme naturel plutôt que la base 2, son opposé est la contribution locale à la log-vraisemblance négative. La **negative log-likelihood** (NLL) de la continuation est la somme de ces contributions sur les $T$ positions évaluées :
