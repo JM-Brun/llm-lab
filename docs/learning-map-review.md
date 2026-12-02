@@ -11,7 +11,7 @@
 - Quarto navigation and page metadata define published destinations, suggested transitions, hierarchy and related links.
 - `data/concepts.yml` defines language-independent concepts and typed semantic relations.
 
-The [learning-map topology audit](learning-map-topology-audit.md) preserves the 2026-11-04 structural snapshot and its method. The [route reconciliation](learning-route-reconciliation-2026-11-05.md) explains how the curriculum, guided route, Build path, navigation and graph projections correspond.
+The [learning-map topology audit](learning-map-topology-audit.md) preserves the 2026-11-04 structural snapshot and its method. The [route reconciliation](audits/learning-route-reconciliation-2026-11-05.md) explains how the curriculum, guided route, Build path, navigation and graph projections correspond.
 
 ## Distinct structures — do not collapse them
 
