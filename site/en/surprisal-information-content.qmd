@@ -290,11 +290,11 @@ The calculation can be read in both directions: the three conditional probabilit
 
 The surprisal of an observed token is a local contribution to a continuation's probabilistic score. For a sequence, the chain rule already lets us add these contributions. Expressing this score with the natural logarithm gives the **negative log-likelihood** (NLL):
 
-$
+$$
 \operatorname{NLL}_\theta(y_{1:T}\mid c)
 =
 -\sum_{t=1}^{T}\ln p_\theta(y_t\mid c,y_{<t}).
-$
+$$
 
 NLL is therefore total surprisal expressed in nats. Its detailed calculation, interpretation as a scoring criterion, and aggregation over a corpus belong in the [Likelihood and log-likelihood](likelihood.qmd) lesson. The [Cross-entropy](cross-entropy.qmd) lesson then generalizes the penalty for an observed token to a target distribution; the [Loss](loss.qmd) lesson explains how these penalties become a training objective.
 
