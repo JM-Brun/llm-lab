@@ -21,6 +21,20 @@ related: ["fr/rag-memory-boundaries", "fr/context-engineering", "fr/in-context-l
 tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
+<!-- self-check-coverage: enforced -->
+<!-- self-check-covers: source-to-use-states rag-search-transmission rag-retrieval-context memory-retention rag-and-memory-purposes icl-context-use controlled-rag-experiment rag-security-governance rag-system-diagnostics rag-limitations rag-practice -->
+
+## Vérifier sa compréhension {#rag-memory-practice-checks}
+
+Avant de considérer ces exercices acquis, vérifiez que vous pouvez, sans reprendre le texte de la leçon :
+
+- reconstituer le trajet d'une information, de sa disponibilité externe jusqu'à son exploitation, en distinguant stockage, indexation, récupération et transmission ;
+- expliquer ce qui différencie RAG, mémoire applicative et *in-context learning*, et préciser dans quels cas les paramètres changent ;
+- localiser plusieurs défaillances possibles dans une chaîne RAG et associer chaque diagnostic à une trace observable ;
+- concevoir une comparaison contrôlée qui sépare qualité de récupération et qualité d'exploitation par le modèle.
+
+Si une distinction reste incertaine, reprenez l'exercice correspondant ci-dessous et justifiez votre réponse à partir du mécanisme, pas seulement du vocabulaire.
+
 [← Retour à l'approfondissement : RAG, mémoire et récupération documentaire](../rag-memory-boundaries.qmd)
 
 ## 1. Identifier la frontière de transmission {#f05-transmission-boundary}
