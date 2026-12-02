@@ -2,7 +2,7 @@
 
 **Question and baseline.** For fixed synthetic logits `[2, 1, 0, -1]`, compare greedy selection and seeded categorical sampling at temperature 1, temperatures 0.5 and 2, top-k=2, and top-p=0.9. No dataset, tokenizer, checkpoint, fitted model or data split is used.
 
-**Method.** Temperature rescales logits before softmax. Greedy selects the argmax and is deterministic. Sampling draws 10,000 categorical outcomes per sampled scenario with NumPy `default_rng(seed=42)`. Top-k and top-p are applied to the temperature-scaled distribution, then renormalized. Entropy is measured after filtering; retained mass is measured under the pre-filter distribution. Empirical frequencies are compared with the configured probabilities.
+**Method.** Temperature rescales logits before softmax. Greedy selects the argmax and is deterministic. Sampling draws 10,000 categorical outcomes per sampled scenario with Python `random.Random(seed=42)`; cumulative probabilities map each uniform draw to a token. Top-k and top-p are applied to the temperature-scaled distribution, then renormalized. Entropy is measured after filtering; retained mass is measured under the pre-filter distribution. Empirical frequencies are compared with the configured probabilities.
 
 ## Theoretical distribution and observed samples
 
@@ -15,7 +15,7 @@
 | Sampling | 1.0 | top-k=2 | 2 | 0.5822 | 0.8808 |
 | Sampling | 1.0 | top-p=0.9 | 3 | 0.8324 | 0.9679 |
 
-Greedy chooses token index 0, the argmax. For the unfiltered temperature-1 distribution, the seeded sample counts are `[6485, 2354, 836, 325]` out of 10,000; the empirical frequencies are close to, but not identical to, the theoretical probabilities. The top-k and top-p cases retain different numbers of candidates (two versus three), illustrating that the filters are not interchangeable.
+Greedy chooses token index 0, the argmax. For the unfiltered temperature-1 distribution, the seeded sample counts are `[6410, 2444, 812, 334]` out of 10,000; the empirical frequencies are close to, but not identical to, the theoretical probabilities. The top-k and top-p cases retain different numbers of candidates (two versus three), illustrating that the filters are not interchangeable.
 
 ## Interpretation
 
