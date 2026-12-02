@@ -35,6 +35,8 @@ A local transformation changes candidate-token probabilities at one position (fo
 
 </details>
 
+<a id="d04-temperature-distribution"></a>
+
 2. At temperature 1, “They” receives 60% in the course example. If we move to $\tau=0.5$, what happens to the distribution? Does the leading token change?
 
 <details>
@@ -43,6 +45,8 @@ A local transformation changes candidate-token probabilities at one position (fo
 Dividing logits by $0.5$ doubles them. Their exponentials change from $(6,2,1,1)$ to $(36,4,1,1)$, which sum to $42$. The leading token's probability therefore rises from $6/10=60\%$ to $36/42\approx85.7\%$. The distribution changes, but the leading token does not: dividing all logits by a strictly positive temperature preserves their order.
 
 </details>
+
+**Success criterion:** correctly recompute the distribution after dividing logits by temperature and explain why any strictly positive temperature preserves token ranking.
 
 ## 3. Calculate a contrastive-search score
 
