@@ -34,7 +34,8 @@ L0–L3 are context-selection levels, not repository maturity levels or a fixed 
 
 **Start with**
 - `.agents/skills/source-extraction/SKILL.md`
-- [Source-to-learning system integration workflow](workflows/source-to-learning-system-integration.md), Phase A
+- [Source-to-learning system integration workflow](docs/workflows/source-to-learning-system-integration.md), Phase A
+- [Source-to-knowledge validation protocol](docs/workflows/source-to-knowledge-validation.md), Phase A quality gate
 - [Source catalogue schema](source-catalogue-schema.md)
 - `data/source-taxonomy.yml`
 - `data/sources.yml` and the target source's existing extraction record, if any
@@ -75,7 +76,7 @@ Do not rescan trustworthy source records without a reason. An extracted contribu
 
 **Start with**
 - `.agents/skills/audit-skill-routing/SKILL.md`
-- The single selected specialist skill.
+- `.agents/skills/page-group-audit/SKILL.md` when the target is a coherent page group; otherwise select the one specialist skill routed for the task.
 - The target pages and their FR/EN counterparts where bilingual parity is in scope.
 - Page metadata and the relevant route/section definition.
 
