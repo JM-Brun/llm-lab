@@ -471,3 +471,45 @@ Le défaut résiduel du schéma D04 (`anchor` au lieu de `anchors`) est donc cor
 - Les revues d'accessibilité et d'expérience apprenant des issues #1901 et #447 restent des validations humaines distinctes.
 
 **État de décision :** la validation Python/CI et le rendu complet Quarto sont réussis sur le HEAD indiqué ; le job Quarto/browser n'est pas encore terminé. Aucune fusion ni clôture de l'issue n'est justifiée à ce stade.
+
+
+## 14. Résultat de l'audit navigateur et état après fusion — 2026-12-02
+
+Le rerun Quarto associé au commit documentaire `6dc71e424a8deb64ee39949cf0e4aa936d8fca6b` est terminé avec succès : [run 46965136448](https://github.com/JM-Brun/llm-lab/actions/runs/46965136448), job `143763916159`.
+
+Résultats observables dans le rapport Playwright/axe :
+- 174 couples page/viewport examinés sur 47 pages distinctes ; les pages contrôlées répondent en HTTP 200.
+- Aucun dépassement horizontal global signalé (`overflow: false` dans les 174 cas).
+- Aucune violation axe détectée dans les 90 analyses pour lesquelles le rapport fournit ce contrôle.
+- Aucun bloc mathématique non rendu parmi les 174 cas.
+- Le rapport final contient `failures: []`.
+- Les pages FR/EN du pilote — notamment `decoding-strategies.html`, `llm-limits.html`, `rag-memory-boundaries.html`, `surprisal-information-content.html` et leurs pages Practice — sont incluses dans l'audit desktop/mobile.
+
+**Nuance responsive :** certaines vues mobiles signalent des éléments candidats à l'overflow à l'intérieur de tableaux (`thead`, `tr`, `colgroup`) ou de MathJax. Le contrôle global ne relève toutefois pas de débordement de page. Ce résultat ne démontre pas à lui seul que chaque tableau ou formule est confortable à lire à 390 px ; une inspection visuelle ciblée reste utile, en particulier pour les tableaux des pages RAG et décodage et les longues formules de surprisal.
+
+Le job navigateur automatisé est donc validé. Cela ne vaut pas validation manuelle par lecteur d'écran, test exhaustif de toutes les interactions clavier, ni retour d'un novice ou d'un lecteur technique.
+
+### État GitHub après cette validation
+
+La PR [#2008](https://github.com/JM-Brun/llm-lab/pull/2008) est maintenant indiquée comme **fusionnée** par GitHub. Son merge commit est `fb9bf5f3da8165d3bcd8aad9dc44e44fd906bb2f`. La fusion intervient après le passage des contrôles CI et Quarto/browser décrits ci-dessus. Cette section remplace les mentions antérieures qui indiquaient que le job navigateur était encore en cours et que la PR devait rester ouverte.
+
+L'issue [#1633](https://github.com/JM-Brun/llm-lab/issues/1633) reste ouverte : la fusion clôt le lot d'implémentation P0, pas l'ensemble des critères pédagogiques et expérimentaux.
+
+### Travail restant après fusion
+
+1. **Inspection visuelle responsive ciblée** : examiner les captures du rapport [browser audit](https://github.com/JM-Brun/llm-lab/actions/runs/46965136448) pour les tableaux des pages RAG et décodage et les formules longues de surprisal à 390 px. Ne corriger que les défauts de lisibilité réellement observés ; le rapport n'indique pas de débordement de page.
+2. **Revue d'accessibilité humaine** : vérifier navigation clavier, ordre de focus, libellés, retours des contrôles et lecture avec un lecteur d'écran. Le résultat axe à zéro est un contrôle automatisé limité, pas une certification d'accessibilité.
+3. **Relecture novice** : vérifier si l'apprenant peut expliquer les distinctions, reconstruire les mécanismes et réussir les activités sans indices involontaires. Consigner blocages et incompréhensions.
+4. **Relecture technique** : contrôler les hypothèses, les mécanismes, les limites, les corrigés et les attributions. Consigner les corrections et arbitrages.
+5. **Exécuter au moins trois expériences reproductibles** selon `docs/experiment-protocol.md`, en commençant par EXP-01 (distribution/décodage), EXP-04 (teacher forcing/scoring/génération) et EXP-05 (chaîne RAG). Enregistrer pour chacune l'environnement et les versions, la baseline, les variables contrôlées, les mesures, les résultats, les échecs, les limites et les instructions de reproduction.
+6. **Réviser les niveaux expérimentaux** dans `data/misconceptions.yml` uniquement après exécution et examen des résultats. Les protocoles proposés ne sont pas des expériences réalisées ; aucun niveau 3 expérimental ne doit être attribué sans preuve.
+7. **Mettre à jour l'issue #1633** avec les preuves de relecture et d'expérimentation, puis clôturer uniquement lorsque ses critères d'acceptation sont satisfaits.
+
+### Phases ultérieures, hors clôture du pilote
+
+- P1 : auditer les neuf familles A–I et traiter les lacunes démontrées, sans multiplier les pages de cours.
+- P3 : décider après retour d'usage si un index bilingue apporte une valeur au-delà du tableau de couverture CI déjà disponible.
+- L'issue #1233 reste indépendante : exécuter et documenter Q1–Q7 avant de décider de Q8–Q12.
+- Les revues d'accessibilité et d'expérience apprenant des issues #1901 et #447 restent des validations humaines distinctes.
+
+**Décision :** P0 est implémenté, fusionné et validé par CI, rendu Quarto et audit navigateur automatisé. Les revues humaines et les expériences restent ouvertes ; l'issue #1633 ne doit donc pas être clôturée sur la seule base de la fusion.
