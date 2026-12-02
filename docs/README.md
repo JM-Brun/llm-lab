@@ -67,9 +67,11 @@ Do not load every linked document by default. Start from the task-specific entry
 
 GitHub Issues and Pull Requests are the sole operational backlog. Documentation describes canonical models, contracts, methods and durable evidence; it must not duplicate issue priorities, task checklists, assignees, dependencies or live status. See the [issue-governance contract](issue-governance.md) and [live issue filters](backlog-dashboard.md#live-issue-filters).
 
-## Historical documentation
+## Audit and historical evidence
 
-Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). They are historical evidence, not current work queues; consult GitHub issues and pull requests for live status.
+Dated audit reports and review evidence are organized in [audits/](audits/). They preserve observations, decisions and validation limits; they are not current work queues.
+
+Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). Consult GitHub issues and pull requests for live status and follow-up ownership.
 
 ## Maintenance rule
 
