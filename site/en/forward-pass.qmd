@@ -13,7 +13,7 @@ id: "en/forward-pass"
 summary: "Introduces the forward computation of a causal Transformer, from input representations to logits."
 scope: "Describes tokenized input, embeddings and positional information, Transformer blocks, and the final vocabulary projection; distinguishes logits from the distribution obtained through softmax."
 purpose: "Locate the forward pass in the prediction pipeline and understand what the function f_theta computes."
-domain: "transformer-inference"
+domain: "architectures-mechanisms"
 suggested_route:
   previous: null
   next: null
