@@ -106,6 +106,9 @@ Here, $z$ denotes all logits involved in the objective (for example, the logits 
 
 In a deep network, backpropagation applies this chain rule efficiently through the computation graph. Shapes must agree: derivatives are vectors or tensors with the same shape as the variable being differentiated.
 
+[Worked exercise: trace the chain rule to an early parameter and accumulate shared paths](exercises/gradients.qmd#ex-chain-rule-shared-paths).
+
+
 <figure id="fig-gradient-backpropagation">
   <picture>
     <source media="(max-width: 600px)" srcset="../images/gradients-en-mobile.svg">
