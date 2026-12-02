@@ -45,7 +45,15 @@ Cette vérification porte sur le calcul interne, et non sur le décodage traité
 4. `d_model` vers `d_ff` (la dimension intermédiaire du MLP, souvent environ 4 × `d_model`), activation non linéaire sur la représentation intermédiaire, puis retour vers `d_model`.
 5. Pour un préfixe sans padding, le décodage utilise les logits de sa dernière position. Le masque causal limite leur calcul aux tokens déjà connus. Pendant l’entraînement, le modèle peut calculer les logits de toutes les positions en parallèle. La loss utilise ceux dont le token suivant est une cible valide.
 
-### Pistes de réponse
+## Poursuivre le calcul, étape par étape
+
+La vérification précédente porte sur le rôle global des sous-couches. Pour reconstruire le calcul interne sans mélanger les sujets, poursuivez dans les pages Practice dédiées :
+
+1. [Projections Q/K/V](queries-keys-values.qmd) — distinguer les projections qui calculent les compatibilités de celle qui fournit le contenu agrégé.
+2. [Attention à produit scalaire mise à l'échelle](scaled-dot-product-attention.qmd) — passer des scores aux poids, puis à la somme pondérée des valeurs.
+3. [Masque causal](causal-masking.qmd) — déterminer quelles positions peuvent participer à chaque ligne du calcul.
+
+Chaque page conserve ses exercices et corrigés ; cette liste ne fait que rendre leur ordre de travail explicite.
 
 ## Lire le schéma fondateur de 2017 {#lire-le-schema-fondateur-de-2017}
 
