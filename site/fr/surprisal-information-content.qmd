@@ -86,7 +86,7 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-où $p(x)\in(0,1]$ et où la base $b>1$ détermine l'unité. Pour le token cible de notre exemple :
+où $x$ désigne une issue possible, $p(x)\in(0,1]$ sa probabilité dans la distribution considérée, et $b>1$ la base du logarithme qui détermine l'unité. Pour le token cible de notre exemple :
 
 $$
 I(\text{Vous}\mid c)
