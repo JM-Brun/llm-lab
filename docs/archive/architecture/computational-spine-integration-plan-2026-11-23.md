@@ -3,7 +3,7 @@
 **Status:** active follow-up plan  
 **Date:** 2026-11-06  
 **Parent:** [#575 — Provide one persistent computational spine across inference, scoring and learning](https://github.com/JM-Brun/llm-lab/issues/575)  
-**Architectural authority:** [Canonical computational spine](canonical-computational-spine.md) and the canonical module topology in [learning-path.md](learning-path.md#canonical-module-topology-shared-core-and-operational-branches).
+**Architectural authority:** [Canonical computational spine](../../canonical-computational-spine.md) and the canonical module topology in [learning-path.md](../../learning-path.md#canonical-module-topology-shared-core-and-operational-branches).
 
 This document is the durable hand-off for future work sessions. It records what has been completed, what remains, the intended order, and the evidence required to close the work. It is a task plan, not a new concept registry, curriculum hierarchy, or computational graph.
 
