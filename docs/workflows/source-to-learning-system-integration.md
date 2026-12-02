@@ -1,6 +1,6 @@
 # External-source to learning-system integration workflow
 
-**Status:** normative project workflow · **Version:** 1.3 · **Last reviewed:** 2026-11-27  
+**Status:** normative project workflow · **Version:** 1.3 · **Last reviewed:** 2026-12-02  
 **Related collection:** [Q/K/V source collection](../source-reviews/qkv-source-collection.md)  
 **Validation protocol:** [Source-to-knowledge validation](source-to-knowledge-validation.md)
 
