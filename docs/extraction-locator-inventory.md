@@ -352,3 +352,7 @@ Next:
 2. Inspect representative `section` and `page` locators semantically before considering a future grammar.
 3. Keep unknown publication dates/licences and unresolved asset rights unchanged without source-specific evidence.
 4. Keep collection membership with #1306 and epistemic relation semantics with #416/#512.
+
+### Lifecycle reconciliation — 2026-12-02
+
+The numbered “Next” items above are review leads from the 2026-11-30 report, not a maintained backlog. Current source-level dispositions and provenance work belong to [#1211](https://github.com/JM-Brun/llm-lab/issues/1211). Its 2026-11-30 snapshot records 41 sources without extraction: 23 with source-specific integrated-by-reference dispositions, 6 reviewed, 10 deferred and 2 partially integrated. The earlier “18 integrated/no-extraction” queue is therefore not a current denominator. Keep collection membership with [#1306](https://github.com/JM-Brun/llm-lab/issues/1306), and claim/relation semantics with [#416](https://github.com/JM-Brun/llm-lab/issues/416) / [#512](https://github.com/JM-Brun/llm-lab/issues/512). The stratified locator sample remains evidence about observed shapes; it does not prove that every external locator resolves or supports its associated claim. Consult the live issues for current decisions and do not duplicate their checklists here.
