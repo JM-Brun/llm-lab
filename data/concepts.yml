@@ -414,7 +414,7 @@ concepts:
       fr: "Token suivant effectivement présent dans les données, utilisé pour évaluer la probabilité attribuée par le modèle."
       en: "The actual next token present in the data, used to evaluate the probability assigned by the model."
     domains: [probabilistic-foundations-training]
-    resources: [fr/vraisemblance, en/likelihood, fr/training-examples, en/training-examples]
+    resources: [fr/vraisemblance, en/likelihood, fr/training-examples, en/training-examples, fr/surprisal-information-content, en/surprisal-information-content]
   - id: sequence-likelihood
     importance: core
     labels: {fr: "Vraisemblance d'une séquence", en: "Sequence likelihood"}
@@ -422,7 +422,7 @@ concepts:
       fr: "Produit des probabilités conditionnelles attribuées par le modèle aux tokens observés successifs d'une séquence."
       en: "Product of the conditional probabilities assigned by the model to the successive observed tokens in a sequence."
     domains: [probabilistic-foundations-training]
-    resources: [fr/vraisemblance, en/likelihood]
+    resources: [fr/vraisemblance, en/likelihood, fr/surprisal-information-content, en/surprisal-information-content]
   - id: log-likelihood
     importance: supporting
     labels: {fr: "Log-vraisemblance", en: "Log-likelihood"}
@@ -430,7 +430,7 @@ concepts:
       fr: "Logarithme de la vraisemblance d'une séquence, égal à la somme des log-probabilités conditionnelles des tokens observés."
       en: "Logarithm of a sequence likelihood, equal to the sum of the conditional log-probabilities of observed tokens."
     domains: [probabilistic-foundations-training]
-    resources: [fr/vraisemblance, en/likelihood]
+    resources: [fr/vraisemblance, en/likelihood, fr/surprisal-information-content, en/surprisal-information-content]
   - id: logarithm
     importance: supporting
     labels: {fr: "Logarithme", en: "Logarithm"}
@@ -454,7 +454,7 @@ concepts:
       fr: "Opposé de la log-vraisemblance ; pour une cible one-hot au niveau token, elle correspond à l'entropie croisée."
       en: "Negative log-likelihood; for a one-hot token-level target, it equals cross-entropy."
     domains: [probabilistic-foundations-training]
-    resources: [fr/cross-entropy, en/cross-entropy]
+    resources: [fr/cross-entropy, en/cross-entropy, fr/surprisal-information-content, en/surprisal-information-content]
   - id: autoregressive-generation
     importance: core
     labels: {fr: "Génération autorégressive", en: "Autoregressive generation"}
@@ -927,7 +927,7 @@ concepts:
       fr: "Information moyenne associée à une variable aléatoire, égale à l'espérance de son surprisal sous sa distribution."
       en: "Average information associated with a random variable, equal to the expected surprisal under its distribution."
     domains: [probabilistic-foundations-training]
-    resources: [fr/entropy, en/entropy, fr/revision-entropy, en/revision-entropy, fr/cross-entropy, en/cross-entropy, fr/compression-revision, en/compression-revision]
+    resources: [fr/entropy, en/entropy, fr/revision-entropy, en/revision-entropy, fr/cross-entropy, en/cross-entropy, fr/compression-revision, en/compression-revision, fr/surprisal-information-content, en/surprisal-information-content]
   - id: kl-divergence
     importance: supporting
     labels: {fr: "Divergence KL", en: "KL divergence"}
