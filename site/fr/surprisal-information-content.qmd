@@ -47,13 +47,18 @@ Dans cette expression :
 
 - $x_{<t}$ désigne la séquence des tokens qui précèdent la position $t$ ;
 - $\theta$ représente l'ensemble des paramètres appris par le modèle ;
-- $f_\theta$ est la fonction calculée par la passe avant (*forward pass*) : elle transforme le contexte en un vecteur de **logits**, c'est-à-dire des scores non normalisés, un par token du vocabulaire ;
+- $f_\theta$ désigne la fonction qui réalise la passe avant (*forward pass*) et calcule les logits. Ce n'est pas une couche unique : dans un Transformer décodeur de type GPT, elle compose l'entrée du réseau (embeddings des tokens et information positionnelle), une pile de $L$ blocs Transformer, puis une tête de sortie (*LM head*). Chaque bloc combine notamment attention auto-régressive, réseau feed-forward (MLP), connexions résiduelles et normalisation. La représentation finale de la dernière position du contexte est projetée vers les $|\mathcal V|$ dimensions du vocabulaire ; on obtient ainsi un score non normalisé par token candidat. Les détails d'injection de la position et de normalisation varient selon les architectures ;
 - $\operatorname{softmax}$ transforme ces scores en probabilités dont la somme vaut $1$ ;
 - le symbole $\cdot$ signifie que l'on considère ici tous les tokens possibles, et non un token particulier.
 
 Ainsi, $p_\theta(\cdot\mid x_{<t})$ désigne la distribution des prochains tokens possibles. Pour un token précis $x_t$, $p_\theta(x_t\mid x_{<t})$ désigne la probabilité que le modèle lui attribue dans ce contexte.
 
-La distribution obtenue peut servir à générer une continuation, à évaluer une continuation observée ou à calculer une fonction de perte pendant l'apprentissage. Ici, nous partons d'une continuation déjà observée : il s'agit de mesurer la probabilité que le modèle lui attribue, et non de lui demander de choisir librement la suite.
+Le mécanisme prédictif est commun aux trois usages de cette distribution, mais ils ne constituent pas une seule boucle d'exécution :
+- **Génération :** le décodage choisit un token, le réinjecte dans le contexte, puis demande une nouvelle prédiction ;
+- **Scoring / évaluation :** les tokens de la continuation sont déjà connus. Le *teacher forcing* fournit les préfixes observés pour calculer leurs probabilités ; un Transformer causal peut traiter plusieurs positions ensemble grâce au masque causal ;
+- **Apprentissage :** les probabilités des cibles servent à calculer une loss ; la rétropropagation calcule les gradients, puis l'optimiseur met à jour les paramètres.
+
+Ici, nous suivons le scoring : la continuation est déjà observée et nous mesurons la probabilité que le modèle lui attribue, sans lui demander de choisir librement la suite et sans mettre à jour ses paramètres.
 
 ## D'une probabilité à l'information d'une observation
 
@@ -65,16 +70,9 @@ La continuation observée commence ainsi :
 
 > « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… »
 
-Le premier texte est le **contexte** ; le second est une **observation** que le modèle doit pouvoir évaluer. Il ne s'agit pas de demander au modèle de choisir librement une suite : pour le scoring, le préfixe et la continuation sont connus. Nous cherchons à savoir quelle probabilité le modèle attribue effectivement au token qui commence cette continuation.
+Le premier texte est le **contexte** ; le second est une **observation** que le modèle doit pouvoir évaluer. Notons $c$ ce préfixe et $y$ le token cible qui commence la continuation ; dans cet exemple simplifié, $y$ est rendu par « Vous ». Il ne s'agit pas de demander au modèle de choisir librement une suite : pour le scoring, le préfixe et la continuation sont connus. Nous cherchons à savoir quelle probabilité le modèle attribue effectivement à cette cible.
 
 Pour rendre le calcul concret, considérons une distribution jouet sur quatre tokens candidats. Dans cet exemple simplifié, nous supposons que le début de la continuation est représenté par un seul token rendu lisiblement par `Vous` ; ce n'est pas une affirmation sur le découpage réel de GPT-2. Les libellés ne sont pas des IDs. Les probabilités sont fictives : elles ne proviennent pas d'une exécution de GPT-2 ou d'un autre modèle.
-
-| Token candidat | Probabilité prédite |
-|---|---:|
-| `Je` | $0{,}70$ |
-| `Vous` | $0{,}10$ |
-| `C'est` | $0{,}15$ |
-| `Non` | $0{,}05$ |
 
 ![](../images/advent-surprisal-distribution.svg){#fig-surprisal-distribution fig-alt="Distribution jouet sur les tokens candidats Je, Vous, C'est et Non. Le token observé Vous reçoit une probabilité illustrative de 10 %, soit un surprisal de 3,32 bits ; l'entropie moyenne de la distribution vaut environ 1,32 bit." width=95%}
 
@@ -86,7 +84,7 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-où $x$ désigne une issue possible, $p(x)\in(0,1]$ sa probabilité dans la distribution considérée, et $b>1$ la base du logarithme qui détermine l'unité. Pour le token cible de notre exemple :
+où $x$ désigne une issue possible, $p(x)$ sa probabilité dans la distribution considérée, et $b>1$ la base du logarithme. L'intervalle $p(x)\in(0,1]$ exclut zéro parce que le logarithme d'une probabilité nulle n'est pas fini : par convention, $I(x)=+\infty$ lorsque $p(x)=0$. Une issue certaine ($p(x)=1$) a un surprisal nul. Pour une softmax calculée à partir de logits finis, sans masquage et avec au moins deux candidats, chaque probabilité est strictement comprise entre $0$ et $1$ ; le surprisal est alors strictement positif et fini. Pour le token cible de notre exemple :
 
 $$
 I(\text{Vous}\mid c)
@@ -94,16 +92,16 @@ I(\text{Vous}\mid c)
 \approx 3{,}32\text{ bits}.
 $$
 
-Le surprisal quantifie l'information associée à **cette issue observée** relativement à la distribution choisie. Plus sa probabilité est faible, plus son surprisal est élevé. Il ne mesure ni une émotion ressentie, ni la vérité de la phrase, ni sa richesse sémantique.
+Le surprisal prend ses valeurs dans $[0,+\infty]$, quel que soit le choix de la base $b>1$ : zéro correspond à une issue certaine, et $+\infty$ à une issue de probabilité nulle. Si l'on se limite aux issues de probabilité strictement positive, son intervalle est $[0,+\infty)$. Pour une softmax non masquée à logits finis sur plusieurs candidats, il appartient à $(0,+\infty)$. Le surprisal quantifie l'information associée à **cette issue observée** relativement à la distribution choisie. Plus sa probabilité est faible, plus son surprisal est élevé. Il ne mesure ni une émotion ressentie, ni la vérité de la phrase, ni sa richesse sémantique.
 
 Le terme *information propre* est le nom français de la quantité ; *surprisal* est le terme couramment employé dans le contexte des modèles de langage. Dans la suite, nous utiliserons principalement *surprisal*.
 
 ## Pourquoi un logarithme négatif ? Et dans quelle unité ?
 
-La définition satisfait trois propriétés utiles.
+La définition satisfait trois propriétés utiles, qui répondent à des besoins concrets.
 
-1. **Monotonie inverse :** si la probabilité diminue, le surprisal augmente.
-2. **Non-négativité :** pour $p(x)\in(0,1]$, on a $I(x)\geq 0$.
+1. **Monotonie inverse :** si la probabilité diminue, le surprisal augmente. Cela garantit que l'événement le plus rare est aussi celui auquel on associe le plus d'information.
+2. **Valeur nulle pour une certitude et non-négativité :** une issue certaine ($p(x)=1$) a un surprisal nul ; comme une probabilité ne dépasse pas $1$, le surprisal ne peut pas être négatif.
 3. **Additivité pour des événements indépendants :** si $X$ et $Y$ sont indépendants,
 
 $$
@@ -115,9 +113,19 @@ I(x,y)
 \end{aligned}
 $$
 
-Le logarithme transforme ainsi un produit de probabilités en somme d'informations. Cette additivité directe vaut pour des événements indépendants ; pour des événements dépendants, il faut tenir compte de leur conditionnement, comme nous le verrons avec la règle de chaîne.
+Le logarithme transforme ainsi un produit de probabilités en somme d'informations. C'est utile pour les séquences : la probabilité d'une séquence se factorise en probabilités conditionnelles, et son surprisal total devient une somme de contributions locales. Pour des événements dépendants, il faut conserver le conditionnement ; c'est précisément le rôle de la règle de chaîne.
 
-La base du logarithme fixe l'unité : $2$ pour les bits, $e$ pour les nats et $10$ pour les hartleys.
+Ces propriétés caractérisent-elles le logarithme ? Oui, à un facteur positif près, si l'on exige que la monotonie soit stricte et que l'additivité vaille pour toute paire d'événements indépendants. La non-négativité découle alors de ces conditions et de $p\leq1$ ; elle n'est pas une hypothèse indépendante. La démonstration et ses hypothèses sont données dans l'approfondissement [Caractériser l'information d'un événement par l'additivité](language-modeling-math.qmd#self-information-characterization).
+
+La base du logarithme fixe l'unité : $2$ pour les bits, $e$ pour les nats et $10$ pour les hartleys. Changer de base ne change pas l'information associée à l'événement : cela multiplie seulement sa valeur numérique par une constante positive :
+$
+I_b(x)=-\frac{\ln p(x)}{\ln b},
+\qquad
+I_2(x)=\frac{I_e(x)}{\ln 2},
+\qquad
+I_{10}(x)=\frac{I_e(x)}{\ln 10}.
+$
+Les différentes bases expriment donc le même surprisal dans des unités différentes ; elles conservent le classement des événements du moins au plus surprenant.
 
 | Probabilité | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
 |---:|---:|---:|---:|
