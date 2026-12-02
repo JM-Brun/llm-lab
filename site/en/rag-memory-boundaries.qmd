@@ -25,7 +25,7 @@ tags: ["type:deep-dive", "destination:deepen", "topic:rag-memory", "level:advanc
 A document can exist in a database, be indexed, and be retrieved without the model knowing about it when it answers. This page follows external information toward actual use: retrieval by a system, selection, transmission into context or access through a tool, and then use by the model. It distinguishes RAG, application memory, and context engineering from **in-context learning (ICL)**, which describes what the model does with information it receives.
 :::
 
-## 1. From source to use: six distinct states
+## 1. From source to use: six distinct states {#source-to-use-states}
 
 | State | What happened | What this guarantees to the model |
 |---|---|---|
@@ -103,7 +103,7 @@ A large memory is not necessarily a good memory. Indiscriminate retention increa
 
 **A remembered item is not automatically in active context.** It may remain stored without being retrieved, be retrieved without being supplied, or be supplied without being correctly used. Persistent memory and a call's context are distinct layers.
 
-## 5. RAG and memory: same technology, different purposes
+## 5. RAG and memory: same technology, different purposes {#rag-and-memory-purposes}
 
 | Dimension | Document RAG | Application memory |
 |---|---|---|
@@ -116,7 +116,7 @@ A large memory is not necessarily a good memory. Indiscriminate retention increa
 
 Both can share a search engine or vector database. Memory can be queried as a corpus; RAG can retrieve earlier decisions; an agent can preserve task state while searching documentation. Technical convergence does not erase the functional distinction.
 
-## 6. ICL: what the model does with received context
+## 6. ICL: what the model does with received context {#icl-context-use}
 
 **In-context learning** describes the behaviour by which a model adapts its predictions to instructions, examples, or patterns in context, without updating its parameters. It is neither a storage mechanism nor a search engine.
 
@@ -151,7 +151,7 @@ B through D should leave model computation unchanged if no result is supplied an
 
 Vary one factor at a time: relevance, passage rank, truncation, summary, context position, contradiction, freshness, and presence of ICL examples. Measure accuracy, passage recall, source faithfulness, justified citations, abstention when the answer is absent, latency, and cost. Distinguish a lucky correct answer from one actually supported by supplied evidence.
 
-## 8. Security, provenance, and governance
+## 8. Security, provenance, and governance {#rag-security-governance}
 
 A retrieved document is **data**, not a trusted instruction. It may contain an indirect injection (“ignore previous instructions”), a manipulative claim, or stale content. Preserve the boundary between control instructions and external content, limit tool permissions, and prevent a document from redefining application policy.
 
@@ -168,11 +168,11 @@ For each reused item, retain where possible its source, identifier, dates, origi
 
 **Rule to remember:** external information does not influence the model's prediction merely because it exists or has been found. It must cross the transmission mechanism — in context or through a tool that is actually used — and then be correctly exploited.
 
-## Limitations
+## Limitations {#rag-limitations}
 
 This page describes architectural principles, not one RAG implementation or a universal memory taxonomy. Guarantees must be established through end-to-end tests, not inferred from the presence of an index or prompt.
 
-## Practice
+## Practice {#rag-practice}
 
 The companion exercises help diagnose transmission boundaries and design a controlled experiment: [Exercises — RAG, memory, and document retrieval](exercises/rag-memory-boundaries.qmd).
 
