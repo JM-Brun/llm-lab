@@ -56,14 +56,18 @@ def _has_local_success_criterion(source: str, anchor: str) -> bool:
 def _concept_ids(root: Path) -> set[str]:
     data = load_yaml(root / "data" / "concepts.yml")
     entries = data.get("concepts", []) if isinstance(data, dict) else []
-    return {item["id"] for item in entries if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    return {
+        item["id"] for item in entries if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
 
 
 def _source_item_refs(root: Path) -> set[tuple[str, str]]:
     """Return registered source/item pairs from the source catalogue and extractions."""
     catalogue = load_yaml(root / "data" / "sources.yml")
     sources = catalogue.get("sources", []) if isinstance(catalogue, dict) else []
-    source_ids = {item["id"] for item in sources if isinstance(item, dict) and isinstance(item.get("id"), str)}
+    source_ids = {
+        item["id"] for item in sources if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
     refs: set[tuple[str, str]] = set()
     extraction_dir = root / "data" / "extractions"
     for path in sorted(extraction_dir.glob("*.yml")):
@@ -151,7 +155,9 @@ def _validate_evidence(
             if level == 3 and status != "executed":
                 errors.append(f"{location}.status: level 3 requires executed evidence")
             if document is not None and anchor not in _anchors(document):
-                errors.append(f"{location}.anchor: {anchor!r} is absent from {item.get('document')!r}")
+                errors.append(
+                    f"{location}.anchor: {anchor!r} is absent from {item.get('document')!r}"
+                )
             continue
 
         expected_fields = (
