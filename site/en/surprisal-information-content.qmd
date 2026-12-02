@@ -36,7 +36,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.surprisal-hero}
 <p class="surprisal-hero__eyebrow">DOOR 02 · PROBABILITY & INFORMATION</p>
 
-<h2>A probability becomes a quantity of information</h2>
+<p class="surprisal-hero__title">A probability becomes a quantity of information</p>
 
 <p>A model assigns a probability to each possible token. <strong>Surprisal</strong> measures the information in an observed target; entropy describes the distribution's average uncertainty; NLL scores an entire sequence.</p>
 
