@@ -1,7 +1,7 @@
 ---
 title: "Entropie croisée pour une prédiction de token"
 subtitle: "Une pénalité calculée entre distribution cible et distribution prédite"
-description-meta: "Relie une distribution cible à la distribution prédite par le modèle. Le cas one-hot donne la pénalité du token observé ; l’interprétation en longueur moyenne de code relie entropie croisée, entropie et divergence KL."
+description-meta: "Relie une distribution cible à la distribution prédite par le modèle. Dans le cas d’une cible one-hot, l’entropie croisée devient la pénalité associée au token observé et prépare la définition de la loss."
 keywords: ["type:concept-lesson", "destination:understand", "topic:cross-entropy", "level:core", "language:fr", "status:published"]
 lang: fr
 page-navigation: false
@@ -10,9 +10,9 @@ page-navigation: false
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/cross-entropy"
-summary: "Relie une distribution cible à la distribution prédite par le modèle. Le cas one-hot donne la pénalité du token observé ; l’interprétation en longueur moyenne de code relie entropie croisée, entropie et divergence KL."
-scope: "Définit la pénalité locale d’une prédiction face à une distribution cible, puis relie l’entropie croisée à l’entropie et à la divergence KL par l’interprétation en longueur moyenne de code."
-purpose: "Calculer H(q,p) à une position, retrouver −log p(y) pour une cible one-hot et interpréter H(P,Q) comme longueur moyenne idéale avec un surcoût KL."
+summary: "Relie une distribution cible à la distribution prédite par le modèle. Dans le cas d’une cible one-hot, l’entropie croisée devient la pénalité associée au token observé et prépare la définition de la loss."
+scope: "Définit la pénalité locale d’une prédiction face à une distribution cible. Le cas one-hot relie cette pénalité à la NLL d’un token."
+purpose: "Calculer H(q,p) à une position et retrouver −log p(y) quand la cible est concentrée sur y."
 suggested_route:
   previous: "fr/vraisemblance"
   next: "fr/loss"
