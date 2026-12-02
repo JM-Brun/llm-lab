@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:probabilites", "l
 
 {{< include ../includes/generated-guided-context-fr-probabilites.qmd >}}
 ::: {.chapter-lead}
-Pourquoi « Vous » reçoit-il 60 % dans le premier tour du scribe ? Partons de quatre scores fictifs et voyons comment la softmax les transforme en une distribution sur le vocabulaire.
+Pourquoi « Vous » reçoit-il 60 % au premier tour de la prédiction ? Partons de quatre scores fictifs et voyons comment la softmax les transforme en une distribution sur le vocabulaire.
 :::
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
@@ -54,7 +54,7 @@ Les probabilités sont positives et leur somme vaut un. Cette normalisation ne p
 
 <a id="running-example-next-token"></a>
 
-Pour le préfixe « C'est une bonne situation, ça, scribe ? », prenons un vocabulaire jouet de quatre tokens. Les logits de l’[exemple de projection de sortie](logits.qmd#running-example-output-projection) sont choisis pour retrouver les probabilités du premier tour du fil rouge. Les exponentielles somment à 10, donc la softmax divise chacune par 10.
+Pour le préfixe « C'est une bonne situation, ça, scribe ? », prenons un vocabulaire jouet de quatre tokens. Les logits de l’[exemple de projection de sortie](logits.qmd#running-example-output-projection) sont choisis pour retrouver les probabilités de ce premier tour. Les exponentielles somment à 10, donc la softmax divise chacune par 10.
 
 ::: {.probability-example}
 
