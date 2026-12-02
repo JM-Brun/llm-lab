@@ -63,6 +63,10 @@ The detailed ownership, relation semantics, validators and maintenance procedure
 
 Do not load every linked document by default. Start from the task-specific entry point, follow its required references, and load additional contracts only when the task touches their domain.
 
+## Historical documentation
+
+Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). They are historical evidence, not current work queues; consult GitHub issues and pull requests for live status.
+
 ## Maintenance rule
 
 Update this index only when a canonical entry point, ownership boundary or task route changes. Keep detailed rules in their owning documents. Generated inventories and reports should be derived from canonical files; do not hand-maintain counts here. Review links and task routes when adding, renaming or retiring a major workflow, skill, schema or tool.

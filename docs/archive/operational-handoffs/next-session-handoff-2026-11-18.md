@@ -20,7 +20,7 @@ Le SHA `d4ea580bd403c5b60984e56ebc3fdb2a994b90d9` a les résultats suivants :
 | Quarto site & browser audit | `44375498283` | success |
 | Secret scanning | `44375498160` | success |
 
-Les résultats détaillés de la suite (673 tests, 98.19 % de couverture, 79.48 s sur deux workers) et les limites d'interprétation figurent dans [l'audit de la suite](test-suite-kpi-audit-2026-11-18.md#12-validation-complète-de-la-branche-propre-1277).
+Les résultats détaillés de la suite (673 tests, 98.19 % de couverture, 79.48 s sur deux workers) et les limites d'interprétation figurent dans [l'audit de la suite](../../audits/test-suite-kpi-audit-2026-11-18.md#12-validation-complète-de-la-branche-propre-1277).
 
 Les jobs opt-in « full-corpus extraction locator inventory » et « concept-registry scale benchmark » ont été ignorés. Aucun résultat ne doit leur être attribué.
 
@@ -181,8 +181,8 @@ Ne pas ajouter de framework de mutation tout de suite. Décision après MUT-01 �
 
 ## 11. Documents liés
 
-- [Audit de la suite de tests](test-suite-kpi-audit-2026-11-18.md)
-- [KPIs du projet](../project-kpis.md)
+- [Audit de la suite de tests](../../audits/test-suite-kpi-audit-2026-11-18.md)
+- [KPIs du projet](../../project-kpis.md)
 - [PR #1277](https://github.com/JM-Brun/llm-lab/pull/1277)
 
 
@@ -254,7 +254,7 @@ de tests déjà validé. Ne pas modifier la CI sur cette seule base.
 ## 14. Inventaire ENG-02 — périmètre approuvé et première version révisée
 
 Le mainteneur a approuvé le périmètre de dix domaines GPT. Un inventaire initial de **48 lignes regroupées** a été créé, puis sa granularité a été revue : ces lignes ne sont pas 48 invariants indépendants dans
-[ENG-02 — inventaire des invariants critiques](eng-02-critical-invariants-inventory-2026-11-18.md).
+[ENG-02 — inventaire des invariants critiques](../../audits/eng-02-critical-invariants-inventory-2026-11-18.md).
 
 Le nombre 48 est retiré comme proposition de dénominateur : plusieurs lignes agrègent des propriétés indépendantes. La décomposition et la séparation des contrats API des invariants fonctionnels restent à effectuer. Les statuts « protégé » sont des constats statiques de présence
 d'assertions, non une preuve de sensibilité à une mutation. Les lignes partielles ne peuvent pas être comptées au numérateur strict ; leur inclusion dans le dénominateur dépendra de la version atomique approuvée.
