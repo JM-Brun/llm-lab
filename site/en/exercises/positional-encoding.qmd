@@ -66,14 +66,25 @@ No. The formula defines a signal for that position, but the model still has to l
 
 You have understood this step if you can explain why order must be taken into account, distinguish absolute encodings from relative mechanisms (of which RoPE is one example), separate positional signals from the causal visibility constraint, and explain why a computable signal does not guarantee extrapolation.
 
-## Compare two visible prefixes {#ex-positional-mask-transfer}
+## Track a token at a fixed rank {#ex-causal-prefix-order}
 
-Consider one layer of causal self-attention with no explicit positional mechanism. The input queries, keys, and values are fixed per token. Compare B’s output in `ACB` and `CAB`, where B stays in the last position. Can the causal mask alone distinguish this swap at B’s output?
+Consider one layer of causal self-attention, with no explicit positional mechanism. The input queries, keys, and values are fixed per token. Compare `ABC` and `CBA`. Token B stays at rank 1 (counting from 0). Which positions can B access in each sequence? Can B’s output change?
 
 <details>
 <summary>Show the reasoning</summary>
 
-B sees the same three tokens in both cases. The key-value pairs for A and C switch places, so their weights and contributions are permuted together. In this layer, B’s output is the same weighted sum. In a stack of layers, the states for A and C may already have changed in an earlier block, because each sees its own prefix there.
+In `ABC`, B can access the prefix `AB`; in `CBA`, it can access `CB`. Its query is the same, but the set of accessible keys and values is different, so B’s output may change. The causal mask supplies an **implicit** ordering signal here, through the visible prefix. It does not give B an absolute coordinate or an explicit relative distance.
+
+</details>
+
+## Transfer to the final token {#ex-positional-mask-transfer}
+
+Now consider one layer of causal self-attention, still with no explicit positional mechanism and with input queries, keys, and values fixed per token. Compare B’s output in `ACB` and `CAB`, where B stays in the final position. Can the causal mask alone distinguish this swap at B’s output?
+
+<details>
+<summary>Show the reasoning</summary>
+
+B sees the same three tokens in both cases. The key-value pairs for A and C switch places, so their weights and contributions are permuted together. In this layer, B’s output is the same weighted sum. In a stack of layers, the states for A and C may already have changed in an earlier block, because each sees its own prefix. The contrast with `ABC` / `CBA` shows why the accessible prefix must be distinguished from the order of elements within a set that is already fully visible.
 
 </details>
 
