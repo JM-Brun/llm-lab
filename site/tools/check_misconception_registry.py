@@ -324,7 +324,7 @@ def validate_registry(
                         )
                     continue
                 if type(level) is not int or level not in {0, 1, 2, 3}:
-                    errors.append(f"{dimension_where}.level: expected integer 0–3 or not_audited")
+                    errors.append(f"{dimension_where}.level: expected integer 0-3 or not_audited")
                     continue
                 _validate_evidence(
                     item.get("evidence"),
