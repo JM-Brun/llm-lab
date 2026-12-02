@@ -160,7 +160,10 @@ def _validate_evidence(
             if level == 3 and status != "executed":
                 errors.append(f"{location}.status: level 3 requires executed evidence")
             if document is not None and anchor not in _anchors(document):
-                errors.append(f"{location}.anchor: {anchor!r} is absent from {item.get('document')!r}")
+                errors.append(
+                    f"{location}.anchor: {anchor!r} is absent from "
+                    f"{item.get('document')!r}"
+                )
             continue
 
         expected_fields = (
@@ -177,7 +180,9 @@ def _validate_evidence(
             continue
         page_language = page_id.split("/", maxsplit=1)[0]
         if page_language != language:
-            errors.append(f"{location}.page_id: evidence page language does not match coverage language")
+            errors.append(
+                f"{location}.page_id: evidence page language does not match coverage language"
+            )
         source = published_pages[page_id]
         if dimension == "explanation":
             anchors = item.get("anchors")
@@ -335,7 +340,10 @@ def render_summary(data: dict[str, Any]) -> str:
     for entry in data["misconceptions"]:
         coverage = entry["coverage"]
         levels = {
-            dimension: f"{coverage['fr'][dimension]['level']} / {coverage['en'][dimension]['level']}"
+            dimension: (
+                f"{coverage['fr'][dimension]['level']} / "
+                f"{coverage['en'][dimension]['level']}"
+            )
             for dimension in DIMENSIONS
         }
         rows.append(
