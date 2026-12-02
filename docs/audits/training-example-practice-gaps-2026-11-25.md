@@ -1,5 +1,9 @@
 # Training-example practice: remaining pedagogical gaps
 
+> **Lifecycle reconciliation — 2026-12-02:** The two training-example transfer scenarios proposed in this audit were implemented in [PR #1627](https://github.com/JM-Brun/llm-lab/pull/1627), merged 2026-11-25. CI, Python quality/domain checks, full Quarto render and GitHub Pages deployment all succeeded on the merge commit. The companion retains the two new transfer scenarios; the narrow `sliding_input_target_pairs` implementation was not expanded. The separate causal-masking Practice dependency was completed by [PR #1632](https://github.com/JM-Brun/llm-lab/pull/1632), merged with CI, Quarto publish and secret scanning successful; PRs #1626 and #1630 were superseded/closed without merge. Do not treat those older PRs as pending.
+>
+> Manual accessibility ownership changed: [#483](https://github.com/JM-Brun/llm-lab/issues/483) is closed, but its manual-only remainder was transferred to deferred [#1901](https://github.com/JM-Brun/llm-lab/issues/1901). The independent learner pilot [#447](https://github.com/JM-Brun/llm-lab/issues/447) remains open and explicitly gated by #1901. This report remains source-level pedagogical/technical evidence; its historical action proposals are not a live backlog.
+>
 **Date:** 2026-11-25  
 **Scope:** FR/EN source-level audit of the existing text-data extended exercises (TR-D–TR-F in the inventory's shorthand), the canonical training-examples lesson and its dedicated Practice companions, plus the reference window-construction implementation and tests.
 
@@ -81,7 +85,7 @@ The lesson's worked padding example is arithmetically correct: valid-token mean 
 
 ## 4. Remaining work — bounded and non-duplicative
 
-### P1 — Extend the training-examples Practice companion with transfer tasks
+### P1 — Extend the training-examples Practice companion with transfer tasks (completed by PR #1627)
 
 Create a small number of progressive tasks on the existing FR/EN dedicated Practice pages, not a new collection:
 
@@ -114,8 +118,8 @@ The source-level audit does not establish comprehension. Include these tasks in 
 
 ## 6. Integration dependency: causal-masking Practice
 
-PR #1622 (lesson-side Practice entry points) is merged after Python CI, Quarto/browser review and secret scanning passed. The expanded dedicated causal-masking companion is tracked by PR #1626; its final-head CI and Quarto/browser checks are still in progress. Do not treat the CA-A migration as integrated until #1626 passes and merges. This report does not include or duplicate those changes.
+PR #1622 (lesson-side Practice entry points) is merged after Python CI, Quarto/browser review and secret scanning passed. The expanded dedicated causal-masking companion was integrated by PR #1632. PRs #1626 and #1630 were superseded and closed without merge. PR #1632's final merge commit passed CI, Quarto full-site render/deploy and secret scanning. The earlier #1626 status above is historical and must not be read as pending.
 
 ## 7. Evidence boundary
 
-This is a source-level audit of the published bilingual exercises, the lesson's worked example, and the reference implementation/tests. It does not certify rendered screenshots, screen-reader behavior, touch usability or learner outcomes. Existing manual accessibility work remains tracked under #483; the learner pilot remains gated under #447.
+This is a source-level audit of the published bilingual exercises, the lesson's worked example, and the reference implementation/tests. It does not certify rendered screenshots, screen-reader behavior, touch usability or learner outcomes. Manual accessibility is now deferred under #1901, the successor to #483's manual-only remainder; the independent learner pilot remains gated under #1901 and owned by #447.

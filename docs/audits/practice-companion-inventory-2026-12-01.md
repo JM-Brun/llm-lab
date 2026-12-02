@@ -1,5 +1,9 @@
 # Practice companion inventory — 2026-12-01
 
+> **Lifecycle reconciliation — 2026-12-02:** This inventory remains the source-level baseline for **51 unique Practice companion destinations**. The later merged [PR #1839](https://github.com/JM-Brun/llm-lab/pull/1839) aligned selected collections, while [PR #1961](https://github.com/JM-Brun/llm-lab/pull/1961) and [PR #1960](https://github.com/JM-Brun/llm-lab/pull/1960) improved the Transformer/Q/K/V practice progression using existing companion pages; these PRs did not add new companion destinations, so the 51-entry count is not invalidated by them.
+>
+> Manual-validation ownership has changed since the original inventory: #483 and #584 are closed; their manual accessibility remainder is centralized in deferred [#1901](https://github.com/JM-Brun/llm-lab/issues/1901). General menu/resource-map accessibility is separately owned by [#1928](https://github.com/JM-Brun/llm-lab/issues/1928), graph-specific touch interaction by [#416](https://github.com/JM-Brun/llm-lab/issues/416), rendered curriculum/navigation crosswalk by [#337](https://github.com/JM-Brun/llm-lab/issues/337), and independent learner evidence by [#447](https://github.com/JM-Brun/llm-lab/issues/447), gated by #1901. Keep these boundaries distinct.
+>
 **Owner:** [#1512 — Standardize dedicated practice pages across all learning pages](https://github.com/JM-Brun/llm-lab/issues/1512)  
 **Scope:** source-level inventory of the 51 bilingual per-lesson companion destinations.  
 **Method:** inspect the FR/EN catalogues, all 102 companion QMD files, their PAGE-MAP IDs and `related` fields, their return links, and the corresponding learning-page links. This is a repository-source audit, not a deployed-browser or manual accessibility validation.
@@ -97,14 +101,14 @@ This pass confirms source-level existence, identity, reciprocal navigation and v
 - keyboard, touch, focus, or screen-reader usability;
 - whether a learner can complete the activities unaided or transfer the concepts.
 
-Existing source-level content audits and batch reviews in #1512 remain the evidence for question/answer preservation and FR/EN parity. Do not repeat them merely to reproduce the same result. Manual accessibility belongs to #483/#584; the independent learner pilot belongs to #447 and remains gated by #483.
+Existing source-level content audits and batch reviews in #1512 remain the evidence for question/answer preservation and FR/EN parity. Do not repeat them merely to reproduce the same result. Manual Q/K/V/computational-spine accessibility belongs to #1901; general menu/resource-map accessibility belongs to #1928; graph-specific interaction belongs to #416. The independent learner pilot belongs to #447 and remains gated by #1901.
 
 ## 5. Remaining work
 
 1. Reuse this inventory as the source-level navigation baseline; update it only when a companion, primary return target, shared-destination rationale or navigation projection changes.
 2. Run a deployed rendered-link check for destinations not covered by an existing targeted browser artifact.
-3. Complete the human keyboard/touch/screen-reader sessions in #483/#584, recording device, browser, assistive technology and reproducible observations.
+3. Complete the deferred human keyboard/touch/screen-reader sessions through #1901 (Q/K/V and computational spine), #1928 (menu/resource map) and #416 (concept graph), recording device, browser, assistive technology and reproducible observations.
 4. Execute the NumPy Q/K/V example and record the actual output under the existing activity pilot; this is not implied by the page inventory.
-5. Run the independent learner protocol in #447 only after the accessibility/rendering gate is satisfied.
+5. Run the independent learner protocol in #447 only after the #1901 accessibility gate is satisfied.
 
 No page, question, answer, anchor, route, metadata field, collection, registry, test or generated projection is changed by this inventory.
