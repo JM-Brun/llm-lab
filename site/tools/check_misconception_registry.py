@@ -152,8 +152,10 @@ def _validate_evidence(
             status = item.get("status")
             if not isinstance(status, str) or status not in ("proposed", "implemented", "executed"):
                 errors.append(f"{location}.status: expected proposed, implemented, or executed")
-            if level in {1, 2} and status == "executed":
-                errors.append(f"{location}.status: executed evidence requires level 3")
+            if level == 1 and status != "proposed":
+                errors.append(f"{location}.status: level 1 requires proposed evidence")
+            if level == 2 and status not in ("proposed", "implemented"):
+                errors.append(f"{location}.status: level 2 requires a designed protocol")
             if level == 3 and status != "executed":
                 errors.append(f"{location}.status: level 3 requires executed evidence")
             if document is not None and anchor not in _anchors(document):
@@ -315,12 +317,16 @@ def validate_registry(
                     errors.append(f"{dimension_where}: expected level, rationale, and evidence")
                     continue
                 level = item.get("level")
-                if type(level) is not int or level not in {0, 1, 2, 3}:
-                    errors.append(f"{dimension_where}.level: expected integer 0–3")
-                    continue
                 rationale = item.get("rationale")
                 if not isinstance(rationale, str) or not rationale.strip():
                     errors.append(f"{dimension_where}.rationale: expected a non-empty explanation")
+                if level == "not_audited":
+                    if item.get("evidence") != []:
+                        errors.append(f"{dimension_where}.evidence: not_audited must not claim evidence")
+                    continue
+                if type(level) is not int or level not in {0, 1, 2, 3}:
+                    errors.append(f"{dimension_where}.level: expected integer 0–3 or not_audited")
+                    continue
                 _validate_evidence(
                     item.get("evidence"),
                     dimension,
