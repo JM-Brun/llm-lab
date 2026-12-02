@@ -200,7 +200,7 @@ Retenons la distinction : **surprisal = score d'une issue observée ; entropie =
 
 ## D'un token observé à une séquence : la règle de chaîne
 
-Un texte est une séquence de tokens dépendants : la probabilité du token suivant dépend des tokens précédents. Dans le fil rouge, le contexte $c$ précède le token observé « Vous », puis ce premier token devient une partie du contexte disponible pour prédire le suivant. Pour deux tokens successifs $x$ et $y$, la probabilité jointe se factorise ainsi :
+Un texte est une séquence de tokens dépendants : la probabilité du token suivant dépend des tokens précédents. Dans l'exemple considéré, le contexte $c$ précède le token observé « Vous ». Une fois observé, ce token devient à son tour une partie du contexte utilisé pour prédire le suivant. Pour deux tokens successifs $x$ et $y$, la probabilité jointe se factorise ainsi :
 
 $$
 p_\theta(x,y\mid c)
@@ -355,7 +355,7 @@ $$
 -\log_2 p_\theta(y_t\mid c,y_{<t}).
 $$
 
-La somme et la moyenne répondent à deux questions différentes. La **somme** mesure le coût probabiliste de toute la continuation ; elle augmente généralement avec sa longueur. La **moyenne** indique le coût moyen par token évalué. Reprenons les trois contributions du fil rouge : environ $0{,}74$, $1$ et $0{,}32$ bit. Le total est d'environ $2{,}06$ bits, tandis que la moyenne est de $2{,}06/3\approx0{,}69$ bit par token. Si une autre continuation de deux tokens avait des contributions de $0{,}70$ bit chacune, son total serait de $1{,}40$ bit et sa moyenne de $0{,}70$ bit par token. La première continuation a un score total plus élevé, en partie parce qu'elle contient davantage de tokens ; leurs coûts moyens par token sont proches — environ $0{,}69$ contre $0{,}70$ bit — sans être identiques.
+La somme et la moyenne répondent à deux questions différentes. La **somme** mesure le coût probabiliste de toute la continuation ; elle augmente généralement avec sa longueur. La **moyenne** indique le coût moyen par token évalué. Pour la continuation « Vous savez , », les trois contributions sont d'environ $0{,}74$, $1$ et $0{,}32$ bit. Le total est d'environ $2{,}06$ bits, tandis que la moyenne est de $2{,}06/3\approx0{,}69$ bit par token. Si une autre continuation de deux tokens avait des contributions de $0{,}70$ bit chacune, son total serait de $1{,}40$ bit et sa moyenne de $0{,}70$ bit par token. La première continuation a un score total plus élevé, en partie parce qu'elle contient davantage de tokens ; leurs coûts moyens par token sont proches — environ $0{,}69$ contre $0{,}70$ bit — sans être identiques.
 
 Cette moyenne facilite donc certaines comparaisons de longueurs différentes, mais elle ne suffit pas à tout résoudre. Le dénominateur $T$ dépend du tokenizer : un même texte peut être représenté par deux tokens avec un tokenizer et trois avec un autre. Même si le texte visible est identique, les événements prédits ne sont alors pas les mêmes et les probabilités conditionnelles sont calculées sur des segmentations différentes. Diviser chaque score par son nombre de tokens ne rend donc pas automatiquement les deux mesures comparables.
 
