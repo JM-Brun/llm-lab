@@ -6798,6 +6798,11 @@
           "id": "fr/probabilites",
           "title": "Probabilités de sortie : des logits à une distribution",
           "href": "probabilites.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -7101,6 +7106,11 @@
           "id": "fr/training-examples",
           "title": "Du corpus tokenisé aux exemples d’entraînement",
           "href": "training-examples.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -7878,6 +7888,11 @@
           "id": "fr/compression-revision",
           "title": "Fiche de révision — Compression et LLM",
           "href": "compression-revision.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
