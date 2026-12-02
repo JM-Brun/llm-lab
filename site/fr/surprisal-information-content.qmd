@@ -37,11 +37,11 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir des tokens déjà présents dans le contexte, il calcule une distribution de probabilité sur les tokens susceptibles de venir ensuite. On peut écrire cette opération :
 
-$
+$$
 p_\theta(\cdot\mid x_{<t})
 =
 \operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
-$
+$$
 
 Dans cette expression :
 
@@ -132,7 +132,7 @@ Les valeurs décimales sont arrondies à trois décimales ; les colonnes exprime
 
 ## Le contexte détermine la probabilité — donc le surprisal
 
-Le surprisal n'est pas une propriété attachée à un token isolé. Pour un modèle de langage, la quantité pertinente est conditionnelle au contexte :
+Le surprisal n'est pas une propriété attachée à un token isolé. Notons $c$ le contexte disponible et $y$ le token cible. Pour un modèle de langage, la quantité pertinente est conditionnelle au contexte :
 
 $$
 I_\theta(y\mid c)=-\log_b p_\theta(y\mid c).
@@ -155,7 +155,7 @@ Lorsque la segmentation est identique, le même token peut recevoir des probabil
 
 Jusqu'ici, nous avons calculé le surprisal d'une issue particulière : le token `Vous`. Mais avant de savoir quel token sera observé, une autre question se pose : quel est le surprisal moyen auquel on peut s'attendre sous la distribution du modèle ? C'est précisément ce que mesure l'**entropie**.
 
-Pour une distribution conditionnelle $p_\theta(\cdot\mid c)$ sur le vocabulaire $\mathcal V$ :
+Pour une distribution conditionnelle $p_\theta(\cdot\mid c)$ sur le vocabulaire $\mathcal V$, notons $X$ la variable aléatoire représentant le prochain token, et $v$ un token candidat. La base $b$ fixe l'unité de l'information ; l'espérance $\mathbb E$ pondère le surprisal de chaque candidat par sa probabilité :
 
 $$
 H_b(X\mid c)
@@ -258,12 +258,12 @@ Ces six bits décrivent le score de cette séquence sous le modèle considéré.
 
 À chaque position, la passe avant du Transformer produit un logit $z_v$ pour chaque token candidat $v$ du vocabulaire $\mathcal V$. Un logit est un score brut : pris isolément, il n'est pas une probabilité. La softmax les normalise pour obtenir une distribution :
 
-$
+$$
 p_\theta(v\mid c)
 =
 \frac{\exp(z_v)}
 {\sum_{u\in\mathcal V}\exp(z_u)}.
-$
+$$
 
 Ici, $c$ désigne le contexte disponible, $z_v$ le logit du token candidat $v$, et $u$ l'indice qui parcourt le vocabulaire dans la somme du dénominateur. L'exponentielle rend les scores positifs ; la division par leur somme les normalise. Un logit plus élevé conduit ainsi à une probabilité plus élevée, toutes choses égales par ailleurs.
 
@@ -277,7 +277,7 @@ I_\theta(y_1\mid c)
 -\log_2 p_\theta(y_1\mid c).
 $$
 
-Cette valeur est le surprisal local de la cible. En utilisant le logarithme naturel plutôt que la base 2, son opposé est la contribution locale à la log-vraisemblance négative. La **negative log-likelihood** (NLL) de la continuation est la somme de ces contributions sur les $T$ positions évaluées :
+Cette valeur est le surprisal local de la cible. En remplaçant le logarithme en base 2 par le logarithme naturel, on exprime la même quantité en nats : $-\ln p_\theta(y_1\mid c)$ est la contribution de cette position à la NLL. La **negative log-likelihood** (NLL) de la continuation est la somme de ces contributions sur les $T$ positions évaluées :
 
 $$
 \operatorname{NLL}(y_{1:T}\mid c)
@@ -323,7 +323,7 @@ $$
 
 Cette moyenne facilite certaines comparaisons, mais ne suffit pas à tout résoudre : deux tokenizers peuvent découper le même texte en nombres de tokens différents. Un surprisal moyen « par token » n'est donc comparable qu'en précisant le tokenizer, la normalisation et les positions évaluées. On peut aussi rapporter des mesures au caractère ou à l'octet.
 
-Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La **perplexité** exponentie l'entropie croisée moyenne : si la NLL moyenne est exprimée en nats, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ ; si elle est exprimée en bits, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$.
+Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La **perplexité** exponentie l'entropie croisée moyenne : $\widehat H_{\mathrm{nats}}$ et $\widehat H_{\mathrm{bits}}$ désignent cette même moyenne, exprimée respectivement en nats et en bits. Ainsi, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ ou, de façon équivalente, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$. 
 
 ## Ce que le surprisal dit — et ne dit pas — sur un LLM
 
