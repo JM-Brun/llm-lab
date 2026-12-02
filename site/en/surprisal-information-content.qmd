@@ -288,78 +288,19 @@ The calculation can be read in both directions: the three conditional probabilit
 
 ## From surprisal to NLL
 
-At each position, the Transformer's forward pass produces a logit $z_{\theta,v}(c)$ for each candidate token $v$ in the vocabulary $\mathcal V$. A logit is a raw score: on its own, it is not a probability. Softmax normalizes these scores into a distribution:
+The surprisal of an observed token is a local contribution to a continuation's probabilistic score. For a sequence, the chain rule already lets us add these contributions. Expressing this score with the natural logarithm gives the **negative log-likelihood** (NLL):
 
-$$
-p_\theta(v\mid c)
-=
-\frac{\exp(z_{\theta,v}(c))}
-{\sum_{u\in\mathcal V}\exp(z_{\theta,u}(c))}.
-$$
-
-Here, $c$ denotes the available context, $z_{\theta,v}(c)$ the logit for candidate token $v$ in this context, and $u$ the index ranging over vocabulary items in the denominator. The exponential makes the scores positive; dividing by their sum normalizes them. A higher logit therefore leads to a higher probability, all else being equal.
-
-To evaluate an observed continuation, we use the actual target tokens. This is often called *teacher-forced scoring*: at each position, the model receives the initial context and the preceding tokens from the observed continuation, rather than tokens it generated itself. In a causal Transformer, positions can be processed together in a single forward pass: inputs and targets are shifted by one position, and the causal mask prevents each position from accessing future tokens. This procedure scores a known sequence; it does not update the parameters.
-
-At the first position, whose target is $y_1$, the local surprisal is:
-
-$$
-I_\theta(y_1\mid c)
-=
--\log_2 p_\theta(y_1\mid c).
-$$
-
-This is the target's local surprisal. Replacing the base-2 logarithm with the natural logarithm expresses the same quantity in nats: $-\ln p_\theta(y_1\mid c)$ is this position's contribution to NLL. The continuation's **negative log-likelihood** (NLL) is the sum of these contributions over the $T$ evaluated positions:
-
-$$
+$
 \operatorname{NLL}_\theta(y_{1:T}\mid c)
 =
--\sum_{t=1}^{T}
-\ln p_\theta(y_t\mid c,y_{<t}).
-$$
+-\sum_{t=1}^{T}\ln p_\theta(y_t\mid c,y_{<t}).
+$
 
-NLL is therefore the total surprisal expressed in nats when the natural logarithm is used. It measures the probabilistic cost of the observed sequence under the model. In our three-position example, the contributions are $-\ln(0.60)\approx0.511$, $-\ln(0.50)\approx0.693$, and $-\ln(0.80)\approx0.223$ nats; their sum gives total NLL $-\ln(0.24)\approx1.427$ nats. This is the same score as the $2.06$ bits obtained above, because $1$ nat equals $1/\ln 2$ bits. More generally, for the same sequence and probabilities, $\operatorname{NLL}_\theta(y_{1:T}\mid c)=\ln(2)\,I_{\theta,2}(y_{1:T}\mid c)$, where $I_{\theta,2}(y_{1:T}\mid c)$ denotes this continuation's total surprisal in bits.
-
-For a corpus, let $N$ be the total number of evaluated positions and $i$ index one such position. $x_i$ denotes the observed target token at that position, and $c_i$ the context actually supplied to the model to predict it. The notation $p_{\mathrm{data}}$ refers to the empirical distribution of observed examples; $p_\theta$ is the distribution predicted by the model. The mean local NLL gives the empirical conditional cross-entropy per token. Contexts remain specific to each example: independent documents or sequences are not artificially concatenated.
-
-$$
-\widehat H_{\mathrm{emp}}(p_{\mathrm{data}},p_\theta)
-=
--\frac{1}{N}\sum_{i=1}^{N}
-\ln p_\theta(x_i\mid c_i).
-$$
-
-This average evaluates the model's probabilities on observed targets and their data-derived contexts. It must not be confused with the model's own entropy $H(p_\theta)$, which is the expected surprisal when tokens are themselves drawn from the model's predictive distribution.
-
-Scoring should be distinguished from the distribution's other two uses:
-
-- **Generation:** the decoding strategy selects a token from the distribution and feeds it back into the context. It does not need to calculate that token's surprisal.
-- **Scoring and evaluation:** observed prefixes and targets are used to calculate probabilities, surprisals, and NLL. Evaluation aggregates scores without changing parameters.
-- **Training:** aggregated NLL — often averaged over target tokens — forms the loss. Differentiating it provides the gradients used to update the parameters.
-
-The predictive probability is shared; the operations that follow distinguish generation, evaluation, and training. For the transition from scores to a distribution, see [Logits: from scores to a distribution](logits.qmd). A common shift of all logits leaves softmax unchanged: surprisal depends on the normalized probability, not on an isolated logit.
-
-The [Likelihood and log-likelihood lesson](likelihood.qmd) develops scoring an observed continuation, including teacher forcing, autoregressive factorization, and evaluation conventions. The [cross-entropy](cross-entropy.qmd) lesson then connects a target distribution to a predicted distribution and explains average evaluation over a dataset.
+NLL is therefore total surprisal expressed in nats. Its detailed calculation, interpretation as a scoring criterion, and aggregation over a corpus belong in the [Likelihood and log-likelihood](likelihood.qmd) lesson. The [Cross-entropy](cross-entropy.qmd) lesson then generalizes the penalty for an observed token to a target distribution; the [Loss](loss.qmd) lesson explains how these penalties become a training objective.
 
 ## Comparing sequences: sum, average, and tokenization
 
-The sum of conditional surprisals gives a sequence's total surprisal. But a longer sequence generally accumulates more contributions. To compare sequences of different lengths, one sometimes examines average surprisal per token:
-
-$$
-\overline I(y_{1:T}\mid c)
-=
-\frac{1}{T}
-\sum_{t=1}^{T}
--\log_2 p_\theta(y_t\mid c,y_{<t}).
-$$
-
-The sum and the average answer different questions. The **sum** measures the probabilistic cost of the entire continuation; it generally increases with sequence length. The **average** indicates the mean cost per evaluated token. Reuse the three contributions from our running example: about $0.74$, $1$, and $0.32$ bits. Their total is about $2.06$ bits, while their average is $2.06/3\approx0.69$ bits per token. If another two-token continuation had contributions of $0.70$ bits each, its total would be $1.40$ bits and its average would be $0.70$ bits per token. The first continuation has a higher total score, partly because it contains more tokens; their average costs per token are close — about $0.69$ versus $0.70$ bits — but not identical.
-
-The average therefore helps compare sequences of different lengths, but it does not solve everything. The denominator $T$ depends on the tokenizer: the same text may be represented by two tokens with one tokenizer and three with another. Even though the visible text is identical, the predicted events are then different and their conditional probabilities are computed over different segmentations. Dividing each score by its token count does not automatically make the two measurements comparable.
-
-To compare models or tokenizers, at minimum specify the evaluated text, normalization (spaces, punctuation, Unicode), tokenizer, evaluated positions, and score unit. Bits per character or bits per byte can complement a per-token score, provided exactly the same text and counting convention are used. They do not make the underlying distributions identical; they provide a different normalization of the cost assigned to the same content.
-
-We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. **Perplexity** exponentiates average cross-entropy: $\widehat H_{\mathrm{nats}}$ and $\widehat H_{\mathrm{bits}}$ denote the same empirical mean, expressed in nats and bits respectively. Thus, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ or, equivalently, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$. 
+The sum of surprisals measures the probabilistic cost of an entire continuation; its average normalizes that cost by the number of evaluated tokens. This normalization does not automatically make two models using different tokenizers comparable: the number and granularity of predicted events change. Counting conventions, perplexity, and comparison caveats are developed in [Likelihood and log-likelihood](likelihood.qmd).
 
 ## What surprisal does — and does not — tell us about an LLM
 
