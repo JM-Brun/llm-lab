@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1666
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*LLM Lab Advent Calendar 2026 · Door 2 · about 20 minutes*
+*LLM Lab Advent Calendar 2026 · Door 2 · about 16 minutes*
 
 ## Starting point: a model predicts the next token
 
