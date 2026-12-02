@@ -483,7 +483,7 @@ The current math-page PR is to be reviewed in bounded steps: inventory original 
 ## Historical Raschka coverage reconciliation (2026-10-29)
 
 The detailed source-to-site traceability matrix, upstream bonus catalogue, dated chapter/appendix audit results, and historical audit-task crosswalk are preserved in [the archived 2026-10-29 coverage reconciliation](audits/raschka-coverage-reconciliation-2026-10-29.md). Treat its statuses and task references as historical evidence, not current state. The concise chapter-level coverage table above remains the active curriculum summary; GitHub Issues are the sole operational backlog.
-## 9. Evidence-informed learning design and exercise delivery
+## 11. Evidence-informed learning design and exercise delivery
 
 The shared [reader-experience and editorial method, section 9](reader-experience-and-editorial-method.md#9-operationalize-learning-science-without-turning-lessons-into-templates) defines how learning-science evidence should inform lesson and exercise design. This curriculum plan owns the placement and dependency mapping of those activities; it does not duplicate the editorial contract.
 
