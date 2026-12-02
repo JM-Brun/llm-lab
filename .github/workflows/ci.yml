@@ -100,6 +100,10 @@ jobs:
         if: steps.validation_scope.outputs.domain_checks == 'true'
         run: uv run python site/tools/check_resource_registry.py
 
+      - name: Validate misconception coverage registry
+        if: steps.validation_scope.outputs.domain_checks == 'true'
+        run: uv run python site/tools/check_misconception_registry.py | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Generate Understand and Build revision coverage report
         if: steps.validation_scope.outputs.domain_checks == 'true'
         run: |
@@ -144,7 +148,7 @@ jobs:
       - name: Type check
         run: |
           uv run mypy src
-          uv run mypy site/tools/strict_yaml.py site/tools/page_index.py site/tools/artifact_writer.py
+          uv run mypy site/tools/strict_yaml.py site/tools/page_index.py site/tools/artifact_writer.py site/tools/check_misconception_registry.py
           uv run mypy site/tools/project_index.py site/tools/project_coverage.py
 
   tests:
