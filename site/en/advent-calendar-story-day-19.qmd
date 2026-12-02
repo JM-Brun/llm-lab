@@ -110,7 +110,7 @@ This result depends on both branches. Following only \(u\) would give \(18\), an
 
 In a deep network, the graph contains composed operations, branches, and reused tensors. Gradient computation repeatedly applies the chain rule. When a variable participates in multiple operations that contribute to the objective, its total gradient is the sum of the corresponding contributions.
 
-Reverse-mode automatic differentiation systems therefore traverse the graph from the output and accumulate gradients associated with nodes. They generally avoid explicitly constructing the full Jacobian: they propagate Jacobian-vector products, which are well suited to computing the gradient of a scalar loss with respect to many parameters.
+Reverse-mode automatic differentiation systems therefore traverse the graph from the output and accumulate gradients associated with nodes. They generally avoid explicitly constructing the full Jacobian: they propagate vector-Jacobian products, which are well suited to computing the gradient of a scalar loss with respect to many parameters.
 
 In a Transformer, branched dependencies are ubiquitous: a representation can contribute to multiple positions or operations, and paths meet again in the computation graph. This toy diagram does not depict an entire Transformer block; it isolates a local rule that also applies to more complex graphs.
 
