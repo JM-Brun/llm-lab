@@ -315,11 +315,11 @@ days:
       en: "How does a product of conditional probabilities become a numerically stable sum?"
     deepen_domain: "Probabilités et évaluation"
     lesson_page:
-      fr: "fr/sequence-log-likelihood"
-      en: "en/sequence-log-likelihood"
-    page_status: create
-    lesson_scope: "Règle de chaîne, vraisemblance de séquence, log-vraisemblance et sous-flux numérique."
-    experiment: "Calculer une vraisemblance de séquence en probabilités puis en log-probabilités."
+      fr: "fr/vraisemblance"
+      en: "en/likelihood"
+    page_status: reuse-audit
+    lesson_scope: "Scoring d'une continuation observée par règle de chaîne, vraisemblance, log-vraisemblance, NLL et perplexité ; distinction entre génération et scoring à paramètres fixes."
+    experiment: "Comparer le produit direct et la somme des log-probabilités sur une longue séquence ; observer le sous-flux float64 dans la page Practice."
   - day: 19
     id: backpropagation-chain-rule
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1684"
@@ -347,11 +347,11 @@ days:
       en: "Why can an oversized step destabilize an optimization that was making progress?"
     deepen_domain: "Apprentissage et optimisation"
     lesson_page:
-      fr: "fr/learning-rate-optimization"
-      en: "en/learning-rate-optimization"
-    page_status: create
-    lesson_scope: "Descente de gradient, courbure, conditionnement, stabilité et calendriers de taux d’apprentissage."
-    experiment: "Comparer plusieurs pas sur une fonction quadratique simple."
+      fr: "fr/training-loop"
+      en: "en/training-loop"
+    page_status: reuse-audit
+    lesson_scope: "Taux d'apprentissage, courbure et conditionnement sur des objectifs quadratiques convexes ; limites de ces bornes pour les réseaux non convexes."
+    experiment: "Comparer les facteurs de contraction, l'oscillation et la divergence sur des quadratiques unidimensionnelles et bidimensionnelles dans la page Practice."
   - day: 21
     id: double-descent
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1686"
