@@ -142,7 +142,7 @@ Ici, $\\lambda=2$, donc $0<\\eta<1$.
 
 **3. Itérations.** Avec $\\eta=0{,}1$, le facteur vaut $0{,}8$ : $\\theta_1=0{,}8$, $\\theta_2=0{,}64$, $\\theta_3=0{,}512$. Les valeurs restent positives et leur amplitude diminue. Avec $\\eta=1{,}1$, le facteur vaut $-1{,}2$ : $\\theta_1=-1{,}2$, $\\theta_2=1{,}44$, $\\theta_3=-1{,}728$. Le signe alterne et l'amplitude augmente.
 
-**4. Deux directions de courbure.** La Hessienne est $H=\\operatorname{diag}(1,100)$, donc $\\lambda_{\\max}(H)=100$. La condition de stabilité est $0<\\eta<2/100=0{,}02$. Pour $\\eta=0{,}01$, les facteurs sont $1-0{,}01=0{,}99$ et $1-100\\times0{,}01=0$. La direction de forte courbure est annulée en un pas, tandis que la direction peu courbée ne diminue que de 1 %.
+**4. Deux directions de courbure.** La Hessienne est $H=\\operatorname{diag}(1,100)$, donc $\\lambda_{\\max}(H)=100$. La condition de stabilité est $0<\\eta<2/100=0{,}02$. Pour $\\eta=0{,}01$, les facteurs sont $1-0{,}01=0{,}99$ et $1-100\\times0{,}01=0$. Le nombre de conditionnement spectral vaut $\kappa=100/1=100$. La direction de forte courbure est annulée en un pas, tandis que la direction peu courbée ne diminue que de 1 %.
 
 **5. Limite.** La borne est exacte pour une quadratique strictement convexe et une descente de gradient à taux constant. La loss d'un Transformer est non convexe, la courbure varie avec les paramètres et les données, et les optimiseurs peuvent introduire momentum ou préconditionnement. Le calcul explique un mécanisme local ; il ne fournit pas un taux optimal universel pour un LLM.
 
