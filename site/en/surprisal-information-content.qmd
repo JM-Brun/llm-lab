@@ -33,6 +33,49 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *LLM Lab Advent Calendar 2026 · Door 2 · about 16 minutes*
 
+::: {.surprisal-hero}
+<p class="surprisal-hero__eyebrow">DOOR 02 · PROBABILITY & INFORMATION</p>
+
+<p class="surprisal-hero__title">A probability becomes a quantity of information</p>
+
+<p>A model assigns a probability to each possible token. <strong>Surprisal</strong> measures the information in an observed target; entropy describes the distribution's average uncertainty; NLL scores an entire sequence.</p>
+
+<div class="surprisal-hero__formula">
+
+$$
+I_\theta(y\mid c)=-\log_2 p_\theta(y\mid c)
+$$
+
+<span>One target · one context · a score in bits</span>
+</div>
+:::
+
+<div class="surprisal-measures" aria-label="Three quantities to distinguish">
+  <article class="surprisal-measure">
+    <span class="surprisal-measure__index">01 / OBSERVATION</span>
+    <h3>Surprisal</h3>
+    <p>How much information does <em>this target</em> carry in this context?</p>
+    <span class="surprisal-measure__formula">− log p(y | c)</span>
+  </article>
+  <article class="surprisal-measure">
+    <span class="surprisal-measure__index">02 / DISTRIBUTION</span>
+    <h3>Entropy</h3>
+    <p>What surprisal should we expect on average before the outcome is known?</p>
+    <span class="surprisal-measure__formula">E[− log p(X | c)]</span>
+  </article>
+  <article class="surprisal-measure">
+    <span class="surprisal-measure__index">03 / SEQUENCE</span>
+    <h3>NLL</h3>
+    <p>What score should we assign to a complete observed continuation?</p>
+    <span class="surprisal-measure__formula">− Σ log p(yₜ | c, y&lt;ₜ)</span>
+  </article>
+</div>
+
+<div class="surprisal-reading-note">
+  <strong>Reading thread</strong>
+  <span>This page follows the <em>scoring / evaluation</em> branch: the continuation tokens are known. Generation and training reuse the predictive distribution, but serve different objectives.</span>
+</div>
+
 ## Starting point: a model predicts the next token
 
 An autoregressive language model does not directly produce “the next word.” From the tokens already present in its context, it computes a probability distribution over the tokens that could come next. We can write this operation as:

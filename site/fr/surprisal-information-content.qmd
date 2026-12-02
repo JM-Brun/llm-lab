@@ -33,6 +33,49 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 *Calendrier de l’Avent 2026 · Porte 2 · environ 16 minutes*
 
+::: {.surprisal-hero}
+<p class="surprisal-hero__eyebrow">PORTE 02 · PROBABILITÉS & INFORMATION</p>
+
+<p class="surprisal-hero__title">Une probabilité devient une quantité d'information</p>
+
+<p>Un modèle attribue une probabilité à chaque token possible. Le <strong>surprisal</strong> mesure l'information d'une cible observée ; l'entropie décrit l'incertitude moyenne de la distribution ; la NLL score une séquence entière.</p>
+
+<div class="surprisal-hero__formula">
+
+$$
+I_\theta(y\mid c)=-\log_2 p_\theta(y\mid c)
+$$
+
+<span>Une cible · un contexte · un score en bits</span>
+</div>
+:::
+
+<div class="surprisal-measures" aria-label="Trois quantités à distinguer">
+  <article class="surprisal-measure">
+    <span class="surprisal-measure__index">01 / OBSERVATION</span>
+    <h3>Surprisal</h3>
+    <p>Quelle information apporte <em>cette cible</em> dans ce contexte ?</p>
+    <span class="surprisal-measure__formula">− log p(y | c)</span>
+  </article>
+  <article class="surprisal-measure">
+    <span class="surprisal-measure__index">02 / DISTRIBUTION</span>
+    <h3>Entropie</h3>
+    <p>Quel surprisal moyen attendre avant de connaître l'issue ?</p>
+    <span class="surprisal-measure__formula">E[− log p(X | c)]</span>
+  </article>
+  <article class="surprisal-measure">
+    <span class="surprisal-measure__index">03 / SÉQUENCE</span>
+    <h3>NLL</h3>
+    <p>Quel score attribuer à une continuation observée complète ?</p>
+    <span class="surprisal-measure__formula">− Σ log p(yₜ | c, y&lt;ₜ)</span>
+  </article>
+</div>
+
+<div class="surprisal-reading-note">
+  <strong>Fil de lecture</strong>
+  <span>La page suit la branche <em>scoring / évaluation</em> : les tokens de la continuation sont connus. Génération et apprentissage réutilisent la même distribution prédictive, mais répondent à d'autres objectifs.
+</div>
+
 ## Le point de départ : un modèle prédit le prochain token
 
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir des tokens déjà présents dans le contexte, il calcule une distribution de probabilité sur les tokens susceptibles de venir ensuite. On peut écrire cette opération :
