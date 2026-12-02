@@ -10,7 +10,7 @@ For a concise explanation of the project, start with [Project overview](project-
 |---|---|---|
 | Understand what LLM Lab is and contains | [Project overview](project-overview.md) | [README](../README.md) |
 | Start learning about LLMs | [Published learning site](https://jm-brun.github.io/llm-lab/) | [Learning path](learning-path.md) |
-| Understand the learning spaces and their boundaries | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md) | [Architecture implementation backlog](llm-lab-architecture-implementation-backlog.md) |
+| Understand the learning spaces and their boundaries | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md) | [Architecture implementation map](llm-lab-architecture-implementation-backlog.md) |
 | Contribute code, content or documentation | [Contributor guide](../CONTRIBUTING.md) | [Information architecture](information-architecture.md) |
 | Ingest an external source | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) | [Source validation protocol](workflows/source-to-knowledge-validation.md), [source catalogue schema](source-catalogue-schema.md) |
 | Compare sources and synthesize a topic | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) | [Source comparison templates](templates/) and source records in `data/` |
