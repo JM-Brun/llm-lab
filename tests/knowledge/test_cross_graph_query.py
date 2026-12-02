@@ -232,7 +232,6 @@ def test_cross_graph_query_cli_emits_json(capsys: pytest.CaptureFixture[str]) ->
     assert any(path["kind"] == "source-evidence" for path in payload[0]["paths"])
 
 
-
 def test_page_originating_query_follows_only_explicit_concept_resources(
     evidence_index: ProjectIndex,
 ) -> None:
