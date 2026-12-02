@@ -290,78 +290,19 @@ Le calcul se lit dans les deux sens : les trois probabilités conditionnelles se
 
 ## Du surprisal à la NLL
 
-À chaque position, la passe avant du Transformer produit un logit $z_{\theta,v}(c)$ pour chaque token candidat $v$ du vocabulaire $\mathcal V$. Un logit est un score brut : pris isolément, il n'est pas une probabilité. La softmax les normalise pour obtenir une distribution :
+Le surprisal d'un token observé est une contribution locale au score probabiliste d'une continuation. Pour une séquence, la règle de chaîne permet déjà d'additionner ces contributions. Lorsque l'on exprime ce score avec le logarithme naturel, on obtient la **log-vraisemblance négative** (*negative log-likelihood*, NLL) :
 
-$$
-p_\theta(v\mid c)
-=
-\frac{\exp(z_{\theta,v}(c))}
-{\sum_{u\in\mathcal V}\exp(z_{\theta,u}(c))}.
-$$
-
-Ici, $c$ désigne le contexte disponible, $z_{\theta,v}(c)$ le logit du token candidat $v$ dans le contexte, et $u$ l'indice qui parcourt le vocabulaire dans la somme du dénominateur. L'exponentielle rend les scores positifs ; la division par leur somme les normalise. Un logit plus élevé conduit ainsi à une probabilité plus élevée, toutes choses égales par ailleurs.
-
-Pour évaluer une continuation observée, on utilise ensuite les tokens cibles réels. On parle souvent de *scoring avec teacher forcing* : à chaque position, le modèle reçoit le contexte initial et les tokens précédents de la continuation observée, plutôt que des tokens qu'il aurait lui-même générés. Dans un Transformer causal, les positions peuvent être traitées ensemble lors d'un seul *forward pass* : les entrées et les cibles sont décalées d'une position, et le masque causal empêche chaque position d'accéder aux tokens futurs. Cette procédure permet de scorer une séquence connue ; elle ne met pas à jour les paramètres.
-
-Pour la première position, dont la cible est $y_1$, le surprisal local est :
-
-$$
-I_\theta(y_1\mid c)
-=
--\log_2 p_\theta(y_1\mid c).
-$$
-
-Cette valeur est le surprisal local de la cible. En remplaçant le logarithme en base 2 par le logarithme naturel, on exprime la même quantité en nats : $-\ln p_\theta(y_1\mid c)$ est la contribution de cette position à la NLL. La **negative log-likelihood** (NLL) de la continuation est la somme de ces contributions sur les $T$ positions évaluées :
-
-$$
+$
 \operatorname{NLL}_\theta(y_{1:T}\mid c)
 =
--\sum_{t=1}^{T}
-\ln p_\theta(y_t\mid c,y_{<t}).
-$$
+-\sum_{t=1}^{T}\ln p_\theta(y_t\mid c,y_{<t}).
+$
 
-La NLL est donc le surprisal total exprimé en nats lorsque le logarithme naturel est utilisé. Elle mesure le coût probabiliste de la séquence observée sous le modèle. Pour notre exemple à trois positions, les contributions sont $-\ln(0{,}60)\approx0{,}511$, $-\ln(0{,}50)\approx0{,}693$ et $-\ln(0{,}80)\approx0{,}223$ nat : leur somme donne la NLL totale $-\ln(0{,}24)\approx1{,}427$ nats. C'est le même score que les $2{,}06$ bits obtenus précédemment, car $1$ nat vaut $1/\ln 2$ bit. Plus généralement, pour une même séquence et les mêmes probabilités, $\operatorname{NLL}_\theta(y_{1:T}\mid c)=\ln(2)\,I_{\theta,2}(y_{1:T}\mid c)$, où $I_{\theta,2}(y_{1:T}\mid c)$ désigne le surprisal total de cette continuation exprimé en bits.
-
-Sur un corpus, notons $N$ le nombre total de positions évaluées et $i$ l'indice d'une position. $x_i$ désigne le token cible observé à cette position, et $c_i$ le contexte effectivement fourni au modèle pour le prédire. La notation $p_{\mathrm{data}}$ renvoie à la distribution empirique des exemples observés ; $p_\theta$ est la distribution prédite par le modèle. La moyenne des NLL locales donne l'entropie croisée empirique conditionnelle par token. Les contextes restent propres à chaque exemple : on ne concatène pas artificiellement des documents ou des séquences indépendants.
-
-$$
-\widehat H_{\mathrm{emp}}(p_{\mathrm{data}},p_\theta)
-=
--\frac{1}{N}\sum_{i=1}^{N}
-\ln p_\theta(x_i\mid c_i).
-$$
-
-Cette moyenne évalue les probabilités du modèle sur les cibles observées et leurs contextes issus des données. Elle ne doit pas être confondue avec l'entropie du modèle $H(p_\theta)$, qui est l'espérance du surprisal lorsque les tokens sont eux-mêmes tirés selon la distribution prédite par le modèle.
-
-Il faut distinguer le scoring des deux autres usages de la distribution :
-
-- **Génération :** la stratégie de décodage choisit un token dans la distribution puis le réinjecte dans le contexte. Elle n'a pas besoin de calculer le surprisal de ce token.
-- **Scoring et évaluation :** les préfixes et cibles observés servent à calculer les probabilités, surprisals et NLL. L'évaluation agrège les scores sans modifier les paramètres.
-- **Apprentissage :** la NLL agrégée — souvent moyennée sur les tokens ciblés — constitue la loss. Sa différentiation fournit les gradients utilisés pour mettre à jour les paramètres.
-
-La probabilité prédite est commune ; ce sont les opérations qui suivent qui distinguent génération, évaluation et apprentissage. Pour le détail du passage des scores à la distribution, voir [Logits : des scores à la distribution](logits.qmd). Un décalage commun de tous les logits ne change pas la softmax : le surprisal dépend de la probabilité normalisée, pas d'un logit isolé.
-
-La page [Vraisemblance et log-vraisemblance](vraisemblance.qmd) approfondit le scoring d'une continuation observée, notamment le teacher forcing, la factorisation autorégressive et les conventions d'évaluation. L'[entropie croisée](cross-entropy.qmd) relie ensuite une distribution cible à une distribution prédite et détaille l'évaluation moyenne sur un ensemble d'exemples.
+La NLL est donc le surprisal total exprimé en nats. Son calcul détaillé, son interprétation comme critère de scoring et son agrégation sur un corpus relèvent de la page [Vraisemblance et log-vraisemblance](vraisemblance.qmd). La page [Entropie croisée](cross-entropy.qmd) généralise ensuite la pénalité d'un token observé au cas d'une distribution cible ; la page [Loss](loss.qmd) explique comment ces pénalités deviennent un objectif d'entraînement.
 
 ## Comparer des séquences : somme, moyenne et tokenisation
 
-La somme des surprisals conditionnels donne le surprisal total d'une séquence. Mais une séquence plus longue accumule généralement davantage de contributions. Pour comparer des séquences de longueurs différentes, on examine parfois le surprisal moyen par token :
-
-$$
-\overline I(y_{1:T}\mid c)
-=
-\frac{1}{T}
-\sum_{t=1}^{T}
--\log_2 p_\theta(y_t\mid c,y_{<t}).
-$$
-
-La somme et la moyenne répondent à deux questions différentes. La **somme** mesure le coût probabiliste de toute la continuation ; elle augmente généralement avec sa longueur. La **moyenne** indique le coût moyen par token évalué. Reprenons les trois contributions du fil rouge : environ $0{,}74$, $1$ et $0{,}32$ bit. Le total est d'environ $2{,}06$ bits, tandis que la moyenne est de $2{,}06/3\approx0{,}69$ bit par token. Si une autre continuation de deux tokens avait des contributions de $0{,}70$ bit chacune, son total serait de $1{,}40$ bit et sa moyenne de $0{,}70$ bit par token. La première continuation a un score total plus élevé, en partie parce qu'elle contient davantage de tokens ; leurs coûts moyens par token sont proches — environ $0{,}69$ contre $0{,}70$ bit — sans être identiques.
-
-Cette moyenne facilite donc certaines comparaisons de longueurs différentes, mais elle ne suffit pas à tout résoudre. Le dénominateur $T$ dépend du tokenizer : un même texte peut être représenté par deux tokens avec un tokenizer et trois avec un autre. Même si le texte visible est identique, les événements prédits ne sont alors pas les mêmes et les probabilités conditionnelles sont calculées sur des segmentations différentes. Diviser chaque score par son nombre de tokens ne rend donc pas automatiquement les deux mesures comparables.
-
-Pour comparer des modèles ou des tokenizers, il faut au minimum préciser le texte évalué, la normalisation (espaces, ponctuation, Unicode), le tokenizer, les positions retenues et l'unité du score. Des mesures en bits par caractère ou en bits par octet peuvent compléter le score par token, à condition d'utiliser exactement le même texte et la même convention de comptage. Elles ne rendent pas pour autant identiques les distributions sous-jacentes : elles fournissent une autre normalisation du coût attribué au même contenu.
-
-Il faut distinguer le surprisal d'une séquence, l'entropie croisée moyenne sur un ensemble d'exemples et la perplexité. Ces quantités sont liées, mais répondent à des questions et à des niveaux d'agrégation différents. La **perplexité** exponentie l'entropie croisée moyenne : $\widehat H_{\mathrm{nats}}$ et $\widehat H_{\mathrm{bits}}$ désignent cette même moyenne, exprimée respectivement en nats et en bits. Ainsi, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ ou, de façon équivalente, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$. 
+La somme des surprisals mesure le coût probabiliste d'une continuation entière ; sa moyenne rapporte ce coût au nombre de tokens évalués. Cette normalisation ne rend toutefois pas automatiquement comparables deux modèles utilisant des tokenizers différents : le nombre et la granularité des événements prédits changent. Les conventions de comptage, la perplexité et les précautions de comparaison sont développées dans [Vraisemblance et log-vraisemblance](vraisemblance.qmd).
 
 ## Ce que le surprisal dit — et ne dit pas — sur un LLM
 
