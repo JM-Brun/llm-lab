@@ -1,6 +1,6 @@
 # LLM Advent Calendar — original curriculum-summary design
 
-> **Superseded on 2026-11-23.** This document records the first prototype direction: a short, progressive summary of the canonical LLM Lab curriculum. That direction has been rejected because it duplicates the main learning path and does not provide sufficient standalone value. Do not use it as the active editorial specification. The replacement is [the independent story-based editorial redesign](advent-calendar-editorial-redesign.md), which proposes 24 self-contained, approximately 10-minute readings with distinct mathematical, information-theoretic, and LLM research perspectives.
+> **Superseded on 2026-11-23.** This document records the first prototype direction: a short, progressive summary of the canonical LLM Lab curriculum. That direction has been rejected because it duplicates the main learning path and does not provide sufficient standalone value. Do not use it as the active editorial specification. The replacement is [the independent story-based editorial redesign](../../advent-calendar-editorial-redesign.md), which proposes 24 self-contained, approximately 10-minute readings with distinct mathematical, information-theoretic, and LLM research perspectives.
 
 **Historical status:** bilingual landing page and first three short-form prototype days were implemented; learner validation and visual acceptance were not completed.  
 **Original date:** 2026-11-23  
@@ -40,8 +40,8 @@ The calendar is a reader-facing editorial projection of canonical project knowle
 |---|---|---|
 | Scientific concepts and bilingual definitions | `data/concepts.yml` | Reference stable concept IDs |
 | Concept definitions and semantic relations | `data/concepts.yml` | Reference stable concept IDs; do not redefine or flatten relations |
-| Computational operations and dataflow | `data/computational-graph.yml` and [canonical computational spine](canonical-computational-spine.md) | Respect the shared prediction mechanism and its typed branches |
-| Theory / Understand progression | `data/guided-route.yml` and [learning path](learning-path.md) | Select and compress a coherent subset; do not create prerequisite edges |
+| Computational operations and dataflow | `data/computational-graph.yml` and [canonical computational spine](../../canonical-computational-spine.md) | Respect the shared prediction mechanism and its typed branches |
+| Theory / Understand progression | `data/guided-route.yml` and [learning path](../../learning-path.md) | Select and compress a coherent subset; do not create prerequisite edges |
 | Build implementation dependencies | Build route and implementation documentation | Link only where a hands-on implementation adds value |
 | Long-form explanations | `site/**/*.qmd` | Link to authoritative lessons; avoid copying them |
 | Exercises | Practice & experiment pages | Link to dedicated exercise material; do not move exercises into lesson prose |
@@ -133,7 +133,7 @@ This mapping preserves the distinction between the immediate model context (need
 
 ## 4. Initial 24-day editorial proposal
 
-This sequence is a **candidate for review**, not an approved syllabus. The machine-readable proposal is in `data/calendars/llm-advent-24.yml`. Three bilingual content pilots (days 03, 09, and 21) are drafted in [advent-calendar-pilot-content.md](advent-calendar-pilot-content.md); they are not yet learner-tested.
+This sequence is a **candidate for review**, not an approved syllabus. The machine-readable proposal is in `data/calendars/llm-advent-24.yml`. Three bilingual content pilots (days 03, 09, and 21) are drafted in [advent-calendar-pilot-content.md](../../advent-calendar-pilot-content.md); they are not yet learner-tested.
 
 | Day | Act | Candidate topic | Core question |
 |---:|---|---|---|
