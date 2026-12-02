@@ -17,7 +17,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["en/rag-memory-boundaries", "en/context-engineering", "en/in-context-learning"]
+related: ["en/rag-memory-boundaries"]
 tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises", "level:applied", "language:en", "status:published"]
 -->
 
