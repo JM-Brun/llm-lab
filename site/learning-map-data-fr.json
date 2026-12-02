@@ -6848,6 +6848,11 @@
           "id": "fr/training-examples",
           "title": "Du corpus tokenisé aux exemples d’entraînement",
           "href": "training-examples.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6865,6 +6870,11 @@
           "id": "fr/vraisemblance",
           "title": "Vraisemblance et log-vraisemblance",
           "href": "vraisemblance.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6882,6 +6892,11 @@
           "id": "fr/vraisemblance",
           "title": "Vraisemblance et log-vraisemblance",
           "href": "vraisemblance.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -6935,6 +6950,11 @@
           "id": "fr/cross-entropy",
           "title": "Entropie croisée pour une prédiction de token",
           "href": "cross-entropy.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -8067,6 +8087,11 @@
           "id": "fr/compression-revision",
           "title": "Fiche de révision — Compression et LLM",
           "href": "compression-revision.html"
+        },
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
