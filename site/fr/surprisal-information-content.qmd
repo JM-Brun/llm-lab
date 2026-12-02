@@ -36,7 +36,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.surprisal-hero}
 <p class="surprisal-hero__eyebrow">PORTE 02 · PROBABILITÉS & INFORMATION</p>
 
-<h2>Une probabilité devient une quantité d'information</h2>
+<p class="surprisal-hero__title">Une probabilité devient une quantité d'information</p>
 
 <p>Un modèle attribue une probabilité à chaque token possible. Le <strong>surprisal</strong> mesure l'information d'une cible observée ; l'entropie décrit l'incertitude moyenne de la distribution ; la NLL score une séquence entière.</p>
 
