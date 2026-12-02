@@ -547,3 +547,39 @@ The initial three proposed experiments are retained and expanded in the dated fo
 - Any discovered context-profile defects have been corrected and retested; no speculative broad rewrite remains.
 - A documented decision records whether ProjectIndex can safely support a generated capability projection or whether the existing task-oriented documentation index is sufficient.
 - The final hand-off distinguishes verified behavior from assumptions, untested profiles and partial tool coverage.
+
+
+
+## 2026-12-02 — Current ownership and status reconciliation
+
+This section supersedes earlier **active-work** references in this document where their issue or PR state has since changed. Dated snapshots above remain as historical evidence; they must not be read as the current backlog.
+
+### Completed scopes and transferred evidence
+
+| Area | Current status | Remaining owner / boundary |
+|---|---|---|
+| Computational spine | #575 and #584 are closed. The canonical computational graph, bilingual projections, generation/scoring/training distinctions, teacher forcing, prefill/decode, and the reader-facing crosswalk are integrated. | Manual screen-reader/breadcrumb ancestry evidence transferred to #1901; graph touch interaction remains #416; learner comprehension remains #447. Do not reopen the graph architecture or create another registry. |
+| Practice companion inventory | #1512 is closed for its inventory, destination, navigation and technical-verification scope. The 51 FR + 51 EN companions and published artifact links were reconciled; Q/K/V NumPy output and a value-only intervention were executed. | Manual Practice keyboard/touch/screen-reader review: #1906. Q/K/V-specific manual review: #1901. Independent learner pilot: #447, gated by #1901. |
+| Review route and core lesson editorial pass | #1541 is closed for the Review projection, structure and estimated-duration review across 20 core lessons. | Human timed-reading and difficulty observations are transferred to #1914. Do not reopen the technical review to repeat completed content audits. |
+| Navigation structure | #988 is closed for its published route-context and continuation-card checks. | Human checks are distributed to #1928 (global menu/resource map/touch/screen reader), #337 (rendered crosswalk), #416 (concept graph), #971 (whole-route learner continuity), #1901/#1902 (Q/K/V and overview), #1906 (Practice), and #1914 (timed reading). |
+| Build audit context routing | PR #1854 is merged. The targeted Build Path Audit context split is integrated. | The six task-context profiles in `docs/agent-context-loading.md` still need representative end-to-end execution and evidence; a documentation review is not an execution study. |
+
+### Open owners that remain distinct
+
+- **#1306 — source-to-collection decisions:** continue nominative, evidence-backed decisions only. The last fully documented canonical report is the post-#1891 snapshot (179 sources, 89 explicit decisions, 90 undecided); PR #1935 subsequently added one explicit empty decision, but no refreshed canonical report is documented yet. Do not publish revised totals until `site/tools/report_source_coverage.py` is run on a named commit.
+- **#1211 — source provenance:** retain the source-specific no-extraction dispositions and stratified semantic locator review. Structural integrity reports do not establish that an external locator resolves or supports a published claim. Do not repeat the closed generic contract/validator work under #1226.
+- **#512 — holonic interoperability:** the Attention composition pilot is merged, but bidirectional transfer remains blocked by Wiki Knowledge execution/provenance prerequisites. No local substitute or cross-repository runtime dependency is justified.
+- **#1233 — evidence-aware discovery:** the read/query slice exists; execute the existing query set against current main, including ambiguous and negative cases, before choosing any additional bridge family. Keep P2 and reuse ProjectIndex/canonical owners rather than creating another graph.
+- **#416 — concept relations:** the 147-assertion semantic review is integrated; remaining work is manual rendered/touch/keyboard/screen-reader and learner validation. MoE/LayerNorm candidates require concept identity decisions before relations are added.
+- **#78 / #656 — Build path and G8:** #78 remains the roadmap coordinator; #656 owns the bounded pre-training loop implementation and its evidence gates. The private prerequisite review remains a gate; do not describe G8 as implemented.
+- **#1554 — architecture coordination:** keep this issue open only for cross-registry ownership, maturity and interoperability reconciliation. Its role is not to repeat the detailed specialist inventories above.
+
+### Next execution sequence
+
+1. Reconcile this backlog's remaining stale owner/status references against the current specialist issues; retain dated historical counts only as snapshots.
+2. Run the six task-context profiles using real, bounded tasks and record files consulted, required omissions, correctness, outputs and preserved quality gates. Start with ordinary ingestion, computational-source ingestion and page-group audit.
+3. Refresh #1306's canonical coverage report after the already merged #1935 decision, then continue only where an individual source dossier contains evidence for an explicit decision.
+4. Continue #1211's stratified locator review only where a locator supports a published claim and a stable upstream anchor is recoverable.
+5. Keep #512 blocked pending its external Wiki prerequisites; do not spend LLM Lab implementation effort on an unavailable transfer path.
+
+No new registry, graph, workflow, validator or automation is proposed by this reconciliation.
