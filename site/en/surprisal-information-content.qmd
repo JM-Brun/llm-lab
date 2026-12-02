@@ -116,13 +116,13 @@ The logarithm turns a product of probabilities into a sum of information. This i
 Do these properties characterize the logarithm? Yes, up to a positive multiplicative constant, provided monotonicity is strict and additivity holds for every pair of independent events. Non-negativity then follows from these conditions and $p\leq1$; it is not an independent assumption. The proof and its assumptions are given in the deep dive [Characterizing event information through additivity](language-modeling-math.qmd#self-information-characterization).
 
 The logarithm base determines the unit: $2$ for bits, $e$ for nats, and $10$ for hartleys. Changing the base does not change the information associated with the event; it only multiplies its numerical value by a positive constant:
-$
+$$
 I_b(x)=-\frac{\ln p(x)}{\ln b},
 \qquad
 I_2(x)=\frac{I_e(x)}{\ln 2},
 \qquad
 I_{10}(x)=\frac{I_e(x)}{\ln 10}.
-$
+$$
 Here, $I_e$ denotes surprisal expressed in nats. The different bases therefore express the same surprisal in different units; they preserve the ranking of events from least to most surprising.
 
 | Probability | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
