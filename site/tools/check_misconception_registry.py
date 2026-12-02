@@ -14,9 +14,6 @@ from strict_yaml import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "data" / "misconceptions.yml"
-CONCEPTS = ROOT / "data" / "concepts.yml"
-SOURCES = ROOT / "data" / "sources.yml"
-EXTRACTIONS = ROOT / "data" / "extractions"
 IDENTIFIER = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ANCHOR = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 EXPLICIT_ANCHOR = re.compile(r"\{#([a-z0-9][a-z0-9-]*)\}")
@@ -35,6 +32,25 @@ ITEM_FIELDS = {
 def _anchors(source: str) -> set[str]:
     """Return explicit Quarto heading and HTML anchors from an authored source."""
     return set(EXPLICIT_ANCHOR.findall(source)) | set(HTML_ID.findall(source))
+
+
+def _has_local_success_criterion(source: str, anchor: str) -> bool:
+    """Check that a level-3 task has its own criterion before the next section/task."""
+    escaped = re.escape(anchor)
+    marker = re.search(rf"\\{{#{escaped}\\}}|\\bid=[\"']{escaped}[\"']", source)
+    if marker is None:
+        return False
+    tail = source[marker.end() :]
+    boundaries = [
+        match.start()
+        for pattern in (
+            r"^#{1,6}\\s",
+            r"\\{#[a-z0-9][a-z0-9-]*\\}|<a\\s+[^>]*\\bid=[\"'][a-z0-9][a-z0-9-]*[\"']",
+        )
+        if (match := re.search(pattern, tail, re.MULTILINE))
+    ]
+    segment = tail[: min(boundaries)] if boundaries else tail
+    return re.search(r"Critère de réussite|Success criterion", segment, re.IGNORECASE) is not None
 
 
 def _concept_ids(root: Path) -> set[str]:
@@ -137,7 +153,7 @@ def _validate_evidence(
                 continue
             document = _document_source(root, item.get("document"), location, errors)
             status = item.get("status")
-            if status not in {"proposed", "implemented", "executed"}:
+            if not isinstance(status, str) or status not in ("proposed", "implemented", "executed"):
                 errors.append(f"{location}.status: expected proposed, implemented, or executed")
             if level in {1, 2} and status == "executed":
                 errors.append(f"{location}.status: executed evidence requires level 3")
@@ -184,11 +200,9 @@ def _validate_evidence(
             question = item.get("question")
             if type(question) is not int or question < 1:
                 errors.append(f"{location}.question: expected a positive integer")
-            if level == 3 and not re.search(
-                r"Critère de réussite|Success criterion", source, re.IGNORECASE
-            ):
+            if level == 3 and not _has_local_success_criterion(source, anchor):
                 errors.append(
-                    f"{location}: level 3 activity requires an explicit success criterion"
+                    f"{location}: level 3 activity requires a local explicit success criterion"
                 )
 
 
