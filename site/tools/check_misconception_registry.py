@@ -184,6 +184,7 @@ def _validate_evidence(
                 f"{location}.page_id: evidence page language does not match coverage language"
             )
         source = published_pages[page_id]
+        activity_anchor: str | None = None
         if dimension == "explanation":
             anchors = item.get("anchors")
         else:
@@ -191,6 +192,7 @@ def _validate_evidence(
             if not isinstance(anchor, str) or not ANCHOR.fullmatch(anchor):
                 errors.append(f"{location}.anchor: expected a stable kebab-case anchor")
                 continue
+            activity_anchor = anchor
             anchors = [anchor]
         if not isinstance(anchors, list) or not anchors or not all(
             isinstance(value, str) and ANCHOR.fullmatch(value) for value in anchors
@@ -205,7 +207,11 @@ def _validate_evidence(
             question = item.get("question")
             if type(question) is not int or question < 1:
                 errors.append(f"{location}.question: expected a positive integer")
-            if level == 3 and not _has_local_success_criterion(source, anchor):
+            if (
+                level == 3
+                and activity_anchor is not None
+                and not _has_local_success_criterion(source, activity_anchor)
+            ):
                 errors.append(
                     f"{location}: level 3 activity requires a local explicit success criterion"
                 )
