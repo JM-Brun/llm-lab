@@ -8,7 +8,7 @@ import sys
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-import yaml
+import yaml  # type: ignore[import-untyped]
 from page_index import load_published_pages
 from strict_yaml import load_yaml
 
@@ -287,10 +287,13 @@ def validate_registry(
                 }:
                     errors.append(f"{source_where}: expected source_id and item_id")
                     continue
-                pair = (source_item.get("source_id"), source_item.get("item_id"))
-                if not all(isinstance(value, str) for value in pair):
+                source_id = source_item.get("source_id")
+                item_id = source_item.get("item_id")
+                if not isinstance(source_id, str) or not isinstance(item_id, str):
                     errors.append(f"{source_where}: source_id and item_id must be strings")
-                elif pair in seen_sources:
+                    continue
+                pair = (source_id, item_id)
+                if pair in seen_sources:
                     errors.append(f"{source_where}: duplicate source/item pair")
                 else:
                     seen_sources.add(pair)
