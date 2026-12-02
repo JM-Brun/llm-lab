@@ -38,20 +38,20 @@ This is authoring metadata; it is intentionally not rendered to readers.
 An autoregressive language model does not directly produce “the next word.” From the tokens already present in its context, it computes a probability distribution over the tokens that could come next. We can write this operation as:
 
 $$
-p_\theta(\cdot\mid x_{<t})
+p_\theta(\cdot\mid c)
 =
-\operatorname{softmax}\bigl(f_\theta(x_{<t})\bigr).
+\operatorname{softmax}\bigl(f_\theta(c)\bigr).
 $$
 
 In this expression:
 
-- $x_{<t}$ denotes the sequence of tokens preceding position $t$;
+- $c$ denotes the context, that is, the sequence of tokens preceding the target;
 - $\theta$ represents all parameters learned by the model;
 - $f_\theta$ denotes the network computation up to the logits: the *forward pass*. It transforms the context into unnormalized scores for the vocabulary tokens. Its operation is explained in the dedicated page [The forward pass](forward-pass.qmd);
 - $\operatorname{softmax}$ converts these scores into probabilities that sum to $1$;
 - the symbol $\cdot$ means that we are considering all possible tokens, rather than one particular token.
 
-Thus, $p_\theta(\cdot\mid x_{<t})$ denotes the distribution over possible next tokens. For a particular token $x_t$, $p_\theta(x_t\mid x_{<t})$ is the probability assigned to it in that context.
+Thus, $p_\theta(\cdot\mid c)$ denotes the distribution over possible next tokens. For a particular target $y$, $p_\theta(y\mid c)$ is the probability assigned to it in that context.
 
 The predictive mechanism is shared by the three uses of this distribution, but they are not one execution loop:
 
@@ -175,7 +175,15 @@ H_b(X\mid c)
 p_\theta(v\mid c)\log_b p_\theta(v\mid c).
 $$
 
-Entropy is the expected surprisal when the outcome is drawn from this distribution. For our example, multiply each outcome's surprisal by its probability, then add the contributions:
+Entropy is the expected surprisal when the outcome is drawn from this distribution.
+
+The notation $p_{\mathrm{data}}$ denotes the empirical distribution of observations. If a target is drawn from this distribution conditional on context $c$ and scored under $p_\theta$, its expected surprisal is the **cross-entropy**:
+
+$
+H_b(p_{\mathrm{data}},p_\theta\mid c)=-\sum_{v\in\mathcal V}p_{\mathrm{data}}(v\mid c)\log_b p_\theta(v\mid c).
+$
+
+It coincides with the entropy of the target distribution when $p_\theta=p_{\mathrm{data}}$. See the [cross-entropy lesson](cross-entropy.qmd). For our example, multiply each outcome's surprisal by its probability, then add the contributions:
 
 | Token | Probability $p_\theta(v\mid c)$ | Conditional surprisal | Contribution $p_\theta(v\mid c)I_\theta(v\mid c)$ |
 |---|---:|---:|---:|
@@ -192,41 +200,49 @@ H_2(X\mid c)
 \approx1.571\text{ bits}.
 $$
 
-Entropy (about $1.57$ bits) is higher here than the surprisal of `Vous` ($0.74$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas the surprisal of token `Vous` concerns only one outcome. The less probable tokens have higher surprisals and therefore contribute more to this average.
+
+
+![](../images/surprisal-contribution-curves-en.svg){#fig-surprisal-contribution fig-alt="Surprisal I(p) = −log₂(p) rises as p decreases; the contribution −p log₂(p) peaks at p = 1/e ≈ 0.368 and then falls back toward zero." width=100%}
+
+The first curve describes an outcome's information; the second its contribution to the expectation.
+
+Entropy (about $1.57$ bits) is higher here than the surprisal of `Vous` ($0.74$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas the surprisal of token `Vous` concerns only one outcome. Less probable tokens have higher surprisal, but their probability of occurring is also lower: the contribution $p\,I(p)=-p\log_2 p$ is therefore not monotonic. It reaches its maximum at $p=1/e\approx0.368$, where it equals $1/(e\ln 2)\approx0.531$ bits. In the table, `Je` (0.20) contributes more than `Moi` or `Oui` (0.10), but the contribution does not keep increasing as $p$ decreases.
+
+For four outcomes, $H_2(X\mid c)\leq\log_2 4=2$ bits; equality holds for a uniform distribution. Our example (1.571 bits) is below this bound.
 
 Keep the distinction in mind: **surprisal = the score of an observed outcome; entropy = the expected surprisal under a distribution.** A very unlikely target can have high surprisal even when the full distribution has low entropy. For more, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson.
 
 ## From an observed token to a sequence: the chain rule
 
-A text is a sequence of dependent tokens: the probability of the next token depends on the preceding tokens. In our running dialogue, the context $c$ comes before the observed token “Vous”; that first token then becomes part of the context available to predict the next one. For two successive tokens $x$ and $y$, the joint probability factorizes as follows:
+A text is a sequence of dependent tokens: the probability of the next token depends on the preceding tokens. In our running dialogue, the context $c$ comes before the observed token “Vous”; that first token then becomes part of the context available to predict the next one. For two successive tokens $y_1$ and $y_2$, the joint probability factorizes as follows:
 
 $$
-p_\theta(x,y\mid c)
+p_\theta(y_1,y_2\mid c)
 =
-p_\theta(x\mid c)\,
-p_\theta(y\mid c,x).
+p_\theta(y_1\mid c)\,
+p_\theta(y_2\mid c,y_1).
 $$
 
-This equality has a concrete meaning: for both tokens to occur in this order after $c$, the model first assigns a probability to $x$ after $c$, then a probability to $y$ after the prefix extended with $x$. The second term is conditional; it is not the probability of $y$ in isolation.
+This equality has a concrete meaning: for both tokens to occur in this order after $c$, the model first assigns a probability to $y_1$ after $c$, then a probability to $y_2$ after the prefix extended with $y_1$. The second term is conditional; it is not the probability of $y_2$ in isolation.
 
 Now apply the negative logarithm to both sides. We use the identity $\log(ab)=\log a+\log b$; the minus sign applies to each term:
 
 $$
 \begin{aligned}
--\log_b p_\theta(x,y\mid c)
-&=-\log_b\left[p_\theta(x\mid c)\,
-p_\theta(y\mid c,x)\right]\\
-&=-\log_b p_\theta(x\mid c)
-  -\log_b p_\theta(y\mid c,x).
+-\log_b p_\theta(y_1,y_2\mid c)
+&=-\log_b\left[p_\theta(y_1\mid c)\,
+p_\theta(y_2\mid c,y_1)\right]\\
+&=-\log_b p_\theta(y_1\mid c)
+  -\log_b p_\theta(y_2\mid c,y_1).
 \end{aligned}
 $$
 
 Each term is precisely a conditional surprisal. We can therefore write:
 
 $$
-I_\theta(x,y\mid c)
+I_\theta(y_1,y_2\mid c)
 =
-I_\theta(x\mid c)+I_\theta(y\mid c,x).
+I_\theta(y_1\mid c)+I_\theta(y_2\mid c,y_1).
 $$
 
 The negative logarithm does not create a new probability rule: it turns the product of probabilities into a sum of surprisals. This is the property that lets us add local contributions to obtain the score of an entire continuation.
@@ -300,8 +316,9 @@ NLL is therefore total surprisal expressed in nats. Its detailed calculation, in
 
 ## Comparing sequences: sum, average, and tokenization
 
-The sum of surprisals measures the probabilistic cost of an entire continuation; its average normalizes that cost by the number of evaluated tokens. This normalization does not automatically make two models using different tokenizers comparable: the number and granularity of predicted events change. Counting conventions, perplexity, and comparison caveats are developed in [Likelihood and log-likelihood](likelihood.qmd).
+The average per token remains tokenizer-dependent: two models may segment the same text into different numbers and granularities of tokens. **Bits per byte** (BPB) provides a common denominator: divide the NLL in bits by the number of UTF-8 bytes in the evaluated text. This reduces dependence on token count, but does not make scores fully independent of the tokenizer, text normalization, or evaluation protocol.
 
+The context conditioning each prediction is also bounded. If a continuation exceeds the model's context window, the oldest tokens are no longer visible; the score then depends on the chosen strategy (sliding window, left truncation, stride). A reproducible comparison should specify the context length and chunking method. See [Likelihood and log-likelihood](likelihood.qmd) for counting conventions and perplexity.
 ## What surprisal does — and does not — tell us about an LLM
 
 Surprisal and NLL measure a model's probabilistic fit to observations, for a given context, model, tokenization, and set of evaluated positions. They help explain:
@@ -339,8 +356,10 @@ To manipulate distributions and distinguish observed surprisal, entropy, and rel
 
 ## Sources and further reading
 
-- [Shannon (1948), *A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — foundations of entropy, uncertainty, and the statistical structure of information sources; [PDF version](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).
-- [Shannon (1948), Part II](https://doi.org/10.1002/j.1538-7305.1948.tb00917.x) — continuation of the mathematical framework of information theory.
+- [Shannon (1948), *A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — foundational treatment of entropy and information quantification; the publisher DOI replaces the PDF hosted on a personal page.
+- [Cover and Thomas (2006), *Elements of Information Theory*, 2nd ed.](https://doi.org/10.1002/047174882X) — standard reference for entropy, cross-entropy, and distributional properties.
+- [Hale (2001), *A Probabilistic Earley Parser as a Psycholinguistic Model*](https://aclanthology.org/N01-1021/) — links conditional surprisal to probabilistic expectations and syntactic processing difficulty.
+- [Levy (2008), *Expectation-based syntactic comprehension*](https://doi.org/10.1016/j.cognition.2007.05.006) — develops the connection between surprisal, incremental expectations, and syntactic comprehension. These works concern human psycholinguistics, not experimental evaluation of LLMs.
 
 ::: {.language-switch}
 **Language:** [Français](../fr/surprisal-information-content.qmd) · [English](surprisal-information-content.qmd)
