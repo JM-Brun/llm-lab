@@ -23,9 +23,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises"
 
 [← Retour à l'approfondissement : RAG, mémoire et récupération documentaire](../rag-memory-boundaries.qmd)
 
-<a id="f05-transmission-boundary"></a>
-
-## 1. Identifier la frontière de transmission
+## 1. Identifier la frontière de transmission {#f05-transmission-boundary}
 
 Pour chaque situation, indiquez si l'information est effectivement transmise au modèle.
 
@@ -48,9 +46,7 @@ Pour chaque situation, indiquez si l'information est effectivement transmise au 
 
 **Critère de réussite :** distinguer disponibilité, récupération et transmission, puis classer correctement chaque situation sans confondre présence dans un système externe et présence dans le contexte du modèle.
 
-<a id="g06-rag-failure-chain"></a>
-
-## 2. Diagnostiquer un RAG qui échoue
+## 2. Diagnostiquer un RAG qui échoue {#g06-rag-failure-chain}
 
 Un assistant répond incorrectement à une question sur une règle interne. Le bon passage existe dans le corpus, mais n'apparaît pas dans la réponse.
 
@@ -81,9 +77,7 @@ Le manuel officiel relève principalement de la récupération documentaire/RAG.
 
 </details>
 
-<a id="f05-controlled-experiment"></a>
-
-## 4. Concevoir une expérience contrôlée
+## 4. Concevoir une expérience contrôlée {#f05-controlled-experiment}
 
 Vous disposez d'un modèle, d'un fait artificiel absent de ses connaissances initiales, d'un document qui contient ce fait et d'un moteur de recherche.
 
@@ -98,9 +92,7 @@ Comparer au minimum : A) aucun document ; B) document stocké mais non indexé ;
 
 **Critère de réussite :** définir des conditions qui isolent stockage, indexation, récupération et transmission, préciser les variables constantes et choisir des mesures qui vérifient réellement ce que le modèle reçoit.
 
-<a id="g06-retrieval-vs-fidelity"></a>
-
-## 5. Séparer qualité de récupération et qualité d'exploitation
+## 5. Séparer qualité de récupération et qualité d'exploitation {#g06-retrieval-vs-fidelity}
 
 Un système récupère correctement le bon passage dans 95 % des cas, mais ne produit une réponse fidèle que dans 65 % des cas où ce passage est présent. Que peut-on conclure ? Que faut-il tester ensuite ?
 
