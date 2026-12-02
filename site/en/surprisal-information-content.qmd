@@ -42,9 +42,9 @@ This is authoring metadata; it is intentionally not rendered to readers.
 
 <div class="surprisal-hero__formula">
 
-$
+$$
 I_\theta(y\mid c)=-\log_2 p_\theta(y\mid c)
-$
+$$
 
 <span>One target · one context · a score in bits</span>
 </div>
