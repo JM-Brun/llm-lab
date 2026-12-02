@@ -327,6 +327,16 @@ To manipulate distributions and distinguish observed surprisal, entropy, and rel
 - In the scoring branch, these contributions form NLL; in the training branch, aggregated NLL is used as the loss.
 - These measures assess probabilistic fit to observations, not their truth.
 
+### Synthesis — from surprisal to parameter updates
+
+1. **[Surprisal](surprisal-information-content.qmd)**: how much information does an observation carry?
+2. **[Likelihood](likelihood.qmd)**: what probability does the model assign to a sequence?
+3. **[NLL](likelihood.qmd#from-likelihood-to-loss)**: how do we turn that probability into a penalty?
+4. **[Cross-entropy](cross-entropy.qmd)**: how do we generalize this penalty to a target distribution?
+5. **[Perplexity](likelihood.qmd#perplexity)**: how should we interpret an average penalty per token?
+6. **[Loss](loss.qmd)**: how do we aggregate penalties to train the model?
+7. **[Gradients](gradients.qmd)**: how does this loss actually change the parameters?
+
 ## Sources and further reading
 
 - [Shannon (1948), *A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — foundations of entropy, uncertainty, and the statistical structure of information sources; [PDF version](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).

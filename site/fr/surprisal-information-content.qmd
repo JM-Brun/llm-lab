@@ -329,6 +329,16 @@ Pour manipuler des distributions et distinguer surprisal observé, entropie et a
 - Dans la branche scoring, ces contributions forment la NLL ; dans la branche apprentissage, la NLL agrégée sert de loss.
 - Ces mesures évaluent l'adéquation probabiliste aux observations, pas leur vérité.
 
+### Fiche de synthèse — du surprisal à la mise à jour des paramètres
+
+1. **[Surprisal](surprisal-information-content.qmd)** : combien d'information apporte une observation ?
+2. **[Vraisemblance](vraisemblance.qmd)** : quelle probabilité le modèle attribue-t-il à une séquence ?
+3. **[NLL](vraisemblance.qmd#de-la-vraisemblance-à-la-perte)** : comment transformer cette probabilité en pénalité ?
+4. **[Entropie croisée](cross-entropy.qmd)** : comment généraliser cette pénalité à une distribution cible ?
+5. **[Perplexité](vraisemblance.qmd#perplexite)** : comment interpréter une pénalité moyenne par token ?
+6. **[Loss](loss.qmd)** : comment agréger les pénalités pour entraîner le modèle ?
+7. **[Gradients](gradients.qmd)** : comment cette loss modifie-t-elle effectivement les paramètres ?
+
 ## Sources et prolongements
 
 - [Shannon (1948), *A Mathematical Theory of Communication*](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — fondements de l'entropie, de l'incertitude et de la structure statistique des sources ; [version PDF](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).

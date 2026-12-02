@@ -108,7 +108,7 @@ $$
 \operatorname{NLL}(\theta)=-\log P_\theta(x_{1:T}).
 $$
 
-The log-likelihood is $\log(0.24)\approx-1.427$ nats, and the sequence NLL is $-\log(0.24)\approx1.427$ nats. Dividing by three gives an average of approximately $0.476$ nats per token. These are illustrative values chosen to keep the arithmetic visible, not outputs from a trained model.
+The log-likelihood is $\log(0.24)\approx-1.427$ nats, and the sequence NLL is $-\log(0.24)\approx1.427$ nats. Dividing by three gives an average of approximately $0.476$ nats per token. These are illustrative values chosen to keep the arithmetic visible, not outputs from a trained model. The local contributions are $-\ln(0.6)\approx0.511$, $-\ln(0.5)\approx0.693$, and $-\ln(0.8)\approx0.223$ nats; they add up to the NLL. Expressed in bits, the same total surprisal is $1.427/\ln 2\approx2.06$ bits: only the unit changes. More generally, if $I_{\theta,2}(x_{1:T}\mid c)$ denotes total surprisal in bits, then $\operatorname{NLL}_\theta(x_{1:T}\mid c)=\ln(2)\,I_{\theta,2}(x_{1:T}\mid c)$.
 
 For fixed sequences and the same included positions, maximizing log-likelihood is equivalent to minimizing NLL. Averaging per token is a common scaling, useful for comparing sequences of different lengths, but it is not the same as the raw sum.
 
@@ -122,9 +122,26 @@ $$
 
 For one-hot targets, this mean is the empirical conditional cross-entropy per token, computed over the included positions. Contexts must respect example boundaries: independent documents must not be artificially concatenated. This average must not be confused with predictive entropy $H(p_\theta)$, which averages surprisal under the distribution produced by the model rather than over observed targets.
 
+### Sum and average answer different questions
+
+The sum of conditional surprisals measures the probabilistic cost of the entire continuation; it generally increases with sequence length. The average gives the cost per evaluated token:
+
+$$
+\overline I_2(y_{1:T}\mid c)
+=
+\frac{1}{T}\sum_{t=1}^{T}
+-\log_2 p_\theta(y_t\mid c,y_{<t}).
+$$
+
+In our example, the three contributions are approximately $0.74$, $1$, and $0.32$ bits: their sum is $2.06$ bits and their average is $2.06/3\approx0.69$ bits per token. Another two-token continuation with contributions of $0.70$ bits each would have a total of $1.40$ bits and an average of $0.70$ bits per token. The first continuation therefore has a higher total cost, partly because it is longer; the average costs per token are close, but not identical.
+
+The average helps compare sequences of different lengths, but it does not make scores comparable when tokenizers differ. The same text may be segmented into two tokens by one tokenizer and three by another: the predicted events are then different.
+
 ## Perplexity
 
 For mean NLL computed with the natural logarithm, **perplexity** is $\operatorname{PPL}=\exp(\operatorname{NLL}_{\mathrm{mean}})$. It is the exponential of mean loss, or the geometric mean of the inverse probabilities assigned to observed tokens. It summarizes probabilistic fit over the units defined by the tokenizer; it does not measure overall answer quality or truth. Two perplexity values are directly comparable only when the corpus, tokenizer, evaluated positions, and reduction convention are compatible. For one-hot targets, mean cross-entropy computed over the same valid positions with the same reduction convention coincides with this mean NLL. If the mean is measured in bits rather than nats, use $2^{\bar{\ell}}$, with $\\bar{\\ell}$ measured in bits. The [Loss](loss.qmd) lesson revisits its use as a metric derived from the training objective.
+
+The same empirical mean cross-entropy can also be denoted by $\widehat H_{\mathrm{nats}}$ and $\widehat H_{\mathrm{bits}}$, expressed in nats and bits respectively. For one-hot targets over the same evaluated positions, it coincides with mean NLL; thus, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})=2^{\widehat H_{\mathrm{bits}}}$.
 
 For a meaningful comparison, also fix the exact evaluated text and its normalization (spaces, punctuation, Unicode), tokenizer, included positions, and reduction convention. Two tokenizers may split the same text into different numbers and units of prediction: dividing by token count is therefore not enough to make their perplexities directly comparable. Bits per character or bits per byte can complement a per-token score when the text and counting convention are identical; they change the normalization, not the underlying distributions.
 
