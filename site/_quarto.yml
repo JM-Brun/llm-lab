@@ -75,6 +75,7 @@ project:
     - fr/scientific-calendar.qmd
     - fr/advent-calendar-story-day-01.qmd
     - fr/surprisal-information-content.qmd
+    - fr/forward-pass.qmd
     - fr/advent-calendar.qmd
     - fr/advent-calendar-day-01.qmd
     - fr/advent-calendar-day-02.qmd
@@ -84,6 +85,7 @@ project:
     - en/scientific-calendar.qmd
     - en/advent-calendar-story-day-01.qmd
     - en/surprisal-information-content.qmd
+    - en/forward-pass.qmd
     - en/advent-calendar.qmd
     - en/advent-calendar-day-01.qmd
     - en/advent-calendar-day-02.qmd
