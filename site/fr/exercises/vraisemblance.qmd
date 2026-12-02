@@ -26,7 +26,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:vraisemblance-exercis
 
 ## Vérifier sa compréhension
 
-### Calculer la vraisemblance du fil rouge {#ex-overview-likelihood-transfer}
+### Calculer la vraisemblance d'une continuation observée {#ex-overview-likelihood-transfer}
 
 Dans l'exemple du panorama, le modèle attribue $P(\text{Vous}\mid q)=0,6$, puis $P(\text{savez}\mid q,\text{Vous})=0,5$. Calculez la vraisemblance et la log-vraisemblance de la continuation observée « Vous savez », puis sa NLL.
 

@@ -42,7 +42,7 @@ Un mot n'est pas naturellement un nombre. Lui attribuer un numéro permet de le 
 
 L'idée est d'associer aux unités du texte des vecteurs dont les valeurs sont apprises à partir des usages du langage et d'un objectif d'entraînement. Les opérations du réseau peuvent alors exploiter certaines régularités statistiques — et ainsi modéliser des aspects de la sémantique — sans qu'on lui fournisse une définition explicite de chaque mot.
 
-Nous allons suivre le même fil rouge que dans le reste du parcours : la question d'Otis, « C'est une bonne situation, ça, scribe ? », puis le début de sa réponse : « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… ». Pour l'instant, lisons ces phrases comme des chaînes de caractères. Nous allons suivre ce qui change — et ce qui ne change pas — lorsque le modèle les transforme en objets numériques.
+Pour étudier le passage du langage aux objets numériques, partons de deux phrases du dialogue : Otis demande « C'est une bonne situation, ça, scribe ? », puis commence sa réponse : « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… ». Lisons d'abord ces phrases comme des chaînes de caractères, puis suivons ce qui change — et ce qui ne change pas — lorsque le modèle les transforme en objets numériques.
 :::
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Ce que vous devez comprendre"}
