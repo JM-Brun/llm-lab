@@ -135,3 +135,12 @@ Ordre de suite :
 4. construire le rapport et calibrer l'estimateur avant toute population des pages.
 
 L'audit initial ne modifiait aucune page de leçon, durée, source, relation, route ou workflow CI. Le suivi PR #1759 ajoute uniquement la validation de type de `summary`, ses tests et la documentation du contrat.
+
+
+## Lifecycle reconciliation — 2026-12-02
+
+The implementation follow-up for the optional `summary` field is complete in [PR #1759](https://github.com/JM-Brun/llm-lab/pull/1759): absent values remain valid; present values must be non-empty strings; the shared page index and full validator use the same validation; and implicit string coercion was removed. The PR's test suite, Python quality/domain checks and full Quarto render/browser audit passed.
+
+The proposed `estimated_reading_minutes` field was **not adopted as a PAGE-MAP field**. Reading-time measurement was implemented separately by the source-based lesson-duration estimator; [PR #1781](https://github.com/JM-Brun/llm-lab/pull/1781) clarified that only content explicitly marked `data-reading-time="exclude"` is excluded, while collapsed presentation alone does not make content optional. Its tests and Quarto/browser audit passed (845 passed, 1 skipped).
+
+**Current disposition:** the `summary` validation gap is closed; the reading-time proposal in this audit is historical, not pending work. PAGE-MAP v1 remains the page-metadata contract. Any future schema extension requires a new, explicit consumer-level decision and tests; do not infer that the duration field should be added.
