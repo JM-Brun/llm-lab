@@ -292,11 +292,11 @@ Le calcul se lit dans les deux sens : les trois probabilités conditionnelles se
 
 Le surprisal d'un token observé est une contribution locale au score probabiliste d'une continuation. Pour une séquence, la règle de chaîne permet déjà d'additionner ces contributions. Lorsque l'on exprime ce score avec le logarithme naturel, on obtient la **log-vraisemblance négative** (*negative log-likelihood*, NLL) :
 
-$
+$$
 \operatorname{NLL}_\theta(y_{1:T}\mid c)
 =
 -\sum_{t=1}^{T}\ln p_\theta(y_t\mid c,y_{<t}).
-$
+$$
 
 La NLL est donc le surprisal total exprimé en nats. Son calcul détaillé, son interprétation comme critère de scoring et son agrégation sur un corpus relèvent de la page [Vraisemblance et log-vraisemblance](vraisemblance.qmd). La page [Entropie croisée](cross-entropy.qmd) généralise ensuite la pénalité d'un token observé au cas d'une distribution cible ; la page [Loss](loss.qmd) explique comment ces pénalités deviennent un objectif d'entraînement.
 
