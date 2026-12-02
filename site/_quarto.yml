@@ -642,6 +642,7 @@ website:
                 - section: "Attention, position et architectures"
                   contents:
                     - fr/attention-score-scaling.qmd
+                    - fr/forward-pass.qmd
                     - fr/contextualized-representations-advanced.qmd
                     - fr/queries-keys-values-advanced.qmd
                     - fr/cross-attention.qmd
@@ -669,7 +670,6 @@ website:
                 - section: "Formalisation probabiliste et chaîne de l’entraînement"
                   contents:
                     - fr/surprisal-information-content.qmd
-                    - fr/forward-pass.qmd
                     - fr/language-modeling-math.qmd
                     - fr/mathematical-foundations.qmd
                     - fr/score-centering.qmd
@@ -921,6 +921,7 @@ website:
                 - section: "Attention, position, and architectures"
                   contents:
                     - en/attention-score-scaling.qmd
+                    - en/forward-pass.qmd
                     - en/contextualized-representations-advanced.qmd
                     - en/queries-keys-values-advanced.qmd
                     - en/cross-attention.qmd
@@ -948,7 +949,6 @@ website:
                 - section: "Probabilistic formalization and the training chain"
                   contents:
                     - en/surprisal-information-content.qmd
-                    - en/forward-pass.qmd
                     - en/language-modeling-math.qmd
                     - en/mathematical-foundations.qmd
                     - en/score-centering.qmd
