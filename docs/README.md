@@ -21,7 +21,7 @@ For a concise explanation of the project, start with [Project overview](project-
 | Understand sources, provenance and extraction records | [Source lineage architecture](source-lineage-architecture.md) | [Source catalogue schema](source-catalogue-schema.md), [source process audit](source-process-audit.md) |
 | Understand calendars and editorial collections | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md#46-stories--editorial-collections-calendars-and-future-projects) | [2026 calendar redesign](advent-calendar-editorial-redesign.md), [next steps](advent-calendar-next-steps.md) |
 | Find a technical contract, schema or validator | [Information architecture — canonical documentation index](information-architecture.md#11-canonical-documentation-index) | The named schema, validator and tests |
-| Understand current status and remaining work | [Project status](project-status.md) | [Architecture implementation backlog](llm-lab-architecture-implementation-backlog.md), [roadmap](roadmap.md) |
+| Understand current status and remaining work | [Project status](project-status.md) | [Architecture implementation map](llm-lab-architecture-implementation-backlog.md), [long-range roadmap](roadmap.md) |
 
 ## Architecture at a glance
 
@@ -62,6 +62,10 @@ The detailed ownership, relation semantics, validators and maintenance procedure
 - [Knowledge change workflow skill](../.agents/skills/knowledge-change-workflow/SKILL.md): routes cross-cutting knowledge/page changes.
 
 Do not load every linked document by default. Start from the task-specific entry point, follow its required references, and load additional contracts only when the task touches their domain.
+
+## Work tracking boundary
+
+GitHub Issues and Pull Requests are the sole operational backlog. Documentation describes canonical models, contracts, methods and durable evidence; it must not duplicate issue priorities, task checklists, assignees, dependencies or live status. See the [issue-governance contract](issue-governance.md) and [live issue filters](backlog-dashboard.md#live-issue-filters).
 
 ## Historical documentation
 
