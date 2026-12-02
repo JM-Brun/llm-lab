@@ -23,6 +23,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises"
 
 [← Retour à l'approfondissement : RAG, mémoire et récupération documentaire](../rag-memory-boundaries.qmd)
 
+<a id="f05-transmission-boundary"></a>
+
 ## 1. Identifier la frontière de transmission
 
 Pour chaque situation, indiquez si l'information est effectivement transmise au modèle.
@@ -44,6 +46,10 @@ Pour chaque situation, indiquez si l'information est effectivement transmise au 
 
 </details>
 
+**Critère de réussite :** distinguer disponibilité, récupération et transmission, puis classer correctement chaque situation sans confondre présence dans un système externe et présence dans le contexte du modèle.
+
+<a id="g06-rag-failure-chain"></a>
+
 ## 2. Diagnostiquer un RAG qui échoue
 
 Un assistant répond incorrectement à une question sur une règle interne. Le bon passage existe dans le corpus, mais n'apparaît pas dans la réponse.
@@ -56,6 +62,8 @@ Proposez au moins quatre points de contrôle, depuis la source jusqu'à la répo
 Vérifier successivement : (1) le document source est-il à jour et correctement ingéré ? (2) le parsing a-t-il conservé la règle et ses exceptions ? (3) le découpage a-t-il préservé le contexte ? (4) la requête et les filtres retrouvent-ils le bon passage ? (5) le classement le conserve-t-il ? (6) l'assemblage l'injecte-t-il sans troncature ? (7) le modèle l'utilise-t-il fidèlement ? Chaque étape doit laisser une trace observable afin de localiser la défaillance.
 
 </details>
+
+**Critère de réussite :** localiser au moins quatre points de défaillance possibles dans la chaîne source → ingestion → découpage → recherche → classement → transmission → exploitation et associer à chacun une trace observable.
 
 ## 3. Distinguer RAG, mémoire et ICL
 
@@ -73,6 +81,8 @@ Le manuel officiel relève principalement de la récupération documentaire/RAG.
 
 </details>
 
+<a id="f05-controlled-experiment"></a>
+
 ## 4. Concevoir une expérience contrôlée
 
 Vous disposez d'un modèle, d'un fait artificiel absent de ses connaissances initiales, d'un document qui contient ce fait et d'un moteur de recherche.
@@ -86,6 +96,10 @@ Comparer au minimum : A) aucun document ; B) document stocké mais non indexé ;
 
 </details>
 
+**Critère de réussite :** définir des conditions qui isolent stockage, indexation, récupération et transmission, préciser les variables constantes et choisir des mesures qui vérifient réellement ce que le modèle reçoit.
+
+<a id="g06-retrieval-vs-fidelity"></a>
+
 ## 5. Séparer qualité de récupération et qualité d'exploitation
 
 Un système récupère correctement le bon passage dans 95 % des cas, mais ne produit une réponse fidèle que dans 65 % des cas où ce passage est présent. Que peut-on conclure ? Que faut-il tester ensuite ?
@@ -96,6 +110,8 @@ Un système récupère correctement le bon passage dans 95 % des cas, mais ne pr
 Le rappel de récupération est élevé, mais la présence du passage ne suffit pas à garantir son exploitation. Il faut examiner la pertinence réelle du passage, sa position et sa longueur dans le contexte, les instructions, les contradictions et la capacité du modèle à citer ou s'abstenir. Évaluer séparément les cas où le bon passage est effectivement transmis permet d'isoler le problème de génération de celui de recherche. Ces chiffres illustrent un protocole fictif, pas une performance générale.
 
 </details>
+
+**Critère de réussite :** interpréter les deux taux conditionnellement, ne pas assimiler rappel de récupération et fidélité de la réponse, et proposer un contrôle séparant qualité de recherche et qualité d'exploitation.
 
 ## 6. Gouverner une mémoire
 
