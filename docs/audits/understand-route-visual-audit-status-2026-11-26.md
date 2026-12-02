@@ -1,8 +1,16 @@
 # Understand route — visual audit status (2026-11-26)
 
+> **Lifecycle reconciliation — 2026-12-02:** This document is a consolidated evidence summary for the November 26 visual-review pilots, not a live status board. The implementation PRs are now merged: [#1733](https://github.com/JM-Brun/llm-lab/pull/1733) (2026-11-27 07:11 UTC), [#1734](https://github.com/JM-Brun/llm-lab/pull/1734) (07:57 UTC), [#1736](https://github.com/JM-Brun/llm-lab/pull/1736) (08:23 UTC), and [#1737](https://github.com/JM-Brun/llm-lab/pull/1737) (08:50 UTC). The review-process PR [#1730](https://github.com/JM-Brun/llm-lab/pull/1730) is also merged.  
+>
+> Issue [#1729](https://github.com/JM-Brun/llm-lab/issues/1729) was closed at 07:57 UTC on 2026-11-27, before #1736 and #1737 were merged. Its closure event therefore cannot, by itself, establish that the full set of implementation changes or every closure criterion below had been completed. The merged PRs establish integration of the source changes, not completion of manual screen-reader/touch review, full viewport inspection or asset-rights clearance.  
+>
+> Keep this report and its four pilot records as **dated design/evidence**, not as a second backlog. Asset provenance/licensing remains with open [#156](https://github.com/JM-Brun/llm-lab/issues/156) and [#163](https://github.com/JM-Brun/llm-lab/issues/163). The independent learner pilot remains open under [#447](https://github.com/JM-Brun/llm-lab/issues/447). General menu/resource-map accessibility is separately tracked by [#1928](https://github.com/JM-Brun/llm-lab/issues/1928); that issue should not be assumed to cover figure-specific screen-reader validation. Do not infer that the closure of #1729 proves any of these distinct gates complete.
+>
+> **Classification decision:** retain this file in `docs/audits/`. It is the concise route-wide index to the individual pilot decisions and records the evidence boundary across 20 core pages. Archiving it would make the detailed pilot records harder to navigate; rewriting its dated findings would destroy provenance. Only its lifecycle/status framing is reconciled here.
+>
 **Purpose:** one status page for the source-level visual audit of the canonical Understand route. This document consolidates the applied pilots; the individual pilot records remain the detailed design evidence.
 
-## Current status
+## Status snapshot — 2026-11-26
 
 | Validation layer | Status |
 |---|---|
@@ -44,7 +52,7 @@ Source-level review is not equivalent to rendered validation. No claim is made t
 | Gradients | Add forward values, backward derivative flow and separate optimizer update. | [First pilot](visual-audit-priority-pages-2026-11-26.md) |
 | Training loop | Keep responsive training-update/validation figure and optional optimizer comparison. | [Fourth pilot](visual-audit-fourth-pilot-2026-11-26.md) |
 
-## Applied pull requests
+## Applied pull requests — status at audit time
 
 - [PR #1733](https://github.com/JM-Brun/llm-lab/pull/1733) — likelihood, loss, gradients and context engineering figures.
 - [PR #1734](https://github.com/JM-Brun/llm-lab/pull/1734) — positional, attention and causal-mask visual review.
@@ -52,9 +60,9 @@ Source-level review is not equivalent to rendered validation. No claim is made t
 - [PR #1737](https://github.com/JM-Brun/llm-lab/pull/1737) — overview, logits, cross-entropy, entropy, and adjacent prediction/inference visuals.
 - [PR #1730](https://github.com/JM-Brun/llm-lab/pull/1730) — original design/review process documentation.
 
-The listed PRs are applied change sets; their current review and merge state must be checked on GitHub. PR #1737 remains open and unmerged. It is synchronized with `main` and currently mergeable at the branch level. Its pre-sync head passed CI, the full Quarto render and the automated browser review; the same workflows are rerunning after synchronization. This does not constitute complete manual desktop/mobile inspection, accessibility-tree review or rights clearance, and it does not close #1729.
+The listed PRs were applied change sets at the time of this snapshot. Their later lifecycle is reconciled in the note at the top of this document. The pre-sync CI, Quarto render and automated browser evidence remains scoped to the exact commits and runs cited above; it must not be generalized into complete manual desktop/mobile inspection, accessibility-tree review or rights clearance.
 
-## Remaining work — required before closure
+## Validation gates recorded on 2026-11-26
 
 ### 1. Establish a real render
 
@@ -105,7 +113,7 @@ Priority mobile checks:
 - Reassess “no new figure” decisions only when rendered inspection identifies a specific learner problem.
 - Remove or revise any figure that is redundant, unreadable or scientifically misleading.
 
-## Closure criteria for #1729
+## Closure criteria recorded for #1729 (historical)
 
 The issue can be closed only when:
 1. the full EN/FR Quarto build succeeds;
