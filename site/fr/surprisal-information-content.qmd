@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1666
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*Calendrier de l’Avent 2026 · Porte 2 · environ 20 minutes*
+*Calendrier de l’Avent 2026 · Porte 2 · environ 16 minutes*
 
 ## Le point de départ : un modèle prédit le prochain token
 
