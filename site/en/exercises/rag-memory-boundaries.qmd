@@ -113,7 +113,7 @@ Retrieval recall is high, but passage presence does not guarantee use. Examine a
 
 **Success criterion:** interpret both rates conditionally, avoid equating retrieval recall with answer faithfulness, and propose a control that separates retrieval quality from use quality.
 
-## 6. Govern a memory
+## 6. Govern a memory {#govern-a-memory}
 
 A memory contains two contradictory preferences, one dated two years ago and the other from last week. Describe how the system should decide what to recall and preserve provenance.
 
@@ -124,8 +124,9 @@ Retain both facts with their dates and sources rather than silently merging them
 
 </details>
 
+**Success criterion:** preserve the provenance and dates of both facts, state an explicit priority rule, and identify when clarification is needed.
 
-## 7. Distinguish parametric knowledge from supplied information
+## 7. Distinguish parametric knowledge from supplied information {#distinguish-parametric-knowledge-from-supplied-information}
 
 A model faces four situations: (A) it recalls a general fact learned during pretraining; (B) its style was changed by fine-tuning; (C) a recent value is retrieved from a document and supplied through RAG; (D) a new fact is simply added to the prompt. For each, identify where the information is stored, whether parameters change, whether it remains available after the request, and what prevents us from concluding too quickly that the model “knows” the fact.
 
@@ -135,6 +136,8 @@ A model faces four situations: (A) it recalls a general fact learned during pret
 A concerns parameters shaped by pretraining, with no guarantee of exact recall. B concerns parametric adaptation that shifts likely continuations without turning the model into a reliable database. C concerns external storage and retrieval followed by transmission into context; updating the source does not require retraining. D concerns the current call's context; the model can use the fact without a parameter update, but future availability is not guaranteed. In all four cases, a correct answer alone does not reveal its provenance: the data, context, and protocol must be controlled.
 
 </details>
+
+**Success criterion:** identify where each item is stored, whether parameters change, and the condition for later availability without inferring provenance from the answer alone.
 
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/rag-memory-boundaries.qmd) · [English](rag-memory-boundaries.qmd)
