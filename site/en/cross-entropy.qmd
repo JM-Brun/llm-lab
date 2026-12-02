@@ -143,7 +143,7 @@ The one-hot case is sufficient to compute the penalty for an observed token. For
 
 
 
-### Another interpretation: expected code length {#code-length}
+<h3 id="code-length">Another interpretation: expected code length</h3>
 
 A target distribution $P$ can also represent the frequencies of events emitted by a source. If an idealized code is built from a coding distribution $Q$, the information length assigned to event $x$ is $-\\log_2 Q(x)$ bits. Its expected length when events actually follow $P$ is the cross-entropy:
 
