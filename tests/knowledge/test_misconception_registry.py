@@ -73,8 +73,12 @@ def _validate(tmp_path: Path, data: dict[str, Any]) -> list[str]:
     pages = {
         "fr/lesson": "## Explication {#lesson-anchor}\n",
         "en/lesson": "## Explanation {#lesson-anchor}\n",
-        "fr/practice": ('<a id="task-anchor"></a>\n\nCritère de réussite : reconstruire le mécanisme.\n'),
-        "en/practice": ('<a id="task-anchor"></a>\n\nSuccess criterion: reconstruct the mechanism.\n'),
+        "fr/practice": (
+            '<a id="task-anchor"></a>\n\nCritère de réussite : reconstruire le mécanisme.\n'
+        ),
+        "en/practice": (
+            '<a id="task-anchor"></a>\n\nSuccess criterion: reconstruct the mechanism.\n'
+        ),
     }
     return validate_registry(data, pages, {"token"}, set(), tmp_path)
 
