@@ -1,6 +1,6 @@
 # Source contract: validation matrix
 
-**Status:** implementation plan for validator v1; this document does not claim that every rule below is enforced today.
+**Status:** historical validator-v1 design and coverage matrix; it does not claim that every proposed rule is enforced today.
 **Canonical implementation:** `site/tools/check_source_catalogue.py`.
 **Canonical vocabularies:** `data/source-taxonomy.yml`.
 **Parent contract:** [Source catalogue and extraction data contract](source-catalogue-schema.md).
