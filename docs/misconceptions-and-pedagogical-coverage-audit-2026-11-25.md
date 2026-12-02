@@ -1,7 +1,7 @@
 # Audit des idées reçues sur les LLMs et plan de couverture pédagogique
 
 **Dernière revue :** 2026-12-02  
-**Statut :** pilote bilingue de six cas documenté avec ancres et activités ciblées ; contrat minimal proposé ; registre et validation automatisée restent à implémenter.  
+**Statut :** six entrées pilotes bilingues, ancres de preuve et validateur ajoutés dans la PR #2008 ; rendu Quarto, CI et relecture apprenant restent à vérifier.  
 **Périmètre :** idées reçues techniques, conceptuelles et sociotechniques sur les LLMs et les systèmes qui les utilisent.
 
 ## 1. Objectif et décision éditoriale
@@ -262,7 +262,7 @@ Les sources de vérité restent :
 - les pages Quarto pour les explications ;
 - les pages dédiées de pratique pour les activités ;
 - le catalogue et les extractions pour les preuves issues des sources ;
-- le futur `data/misconceptions.yml` pour les affirmations éditoriales et leur couverture documentée.
+- `data/misconceptions.yml` pour les affirmations éditoriales et leur couverture documentée, sans dupliquer les concepts, domaines, pages ou protocoles.
 
 Ne pas convertir automatiquement une relation computationnelle en prérequis pédagogique. Ne pas utiliser un lien `related` générique comme preuve de couverture.
 
@@ -348,11 +348,19 @@ La source Lin (2026) soutient directement les distinctions A01, D04, E01 et H01,
 
 Le contrôle des références a retrouvé les six items d'extraction, l'identifiant de source, les neuf IDs de concepts utilisés par l'extraction et les quatre domaines associés ; aucune référence de concept ou de domaine pendante n'a été détectée. Les quatre cas directement soutenus par Lin ont chacun une correspondance item/source explicite ; les deux cas RAG ne portent volontairement aucune attribution à cette source. Aucun ID de ressource de `data/resources.yml` n'est référencé : ce registre décrit des ressources non-page (notamment des modules d'implémentation), alors que les preuves ici sont des pages Quarto identifiées par leur page ID et leurs ancres. Les pages et leurs identifiants de carte ont été vérifiés dans les fichiers FR/EN correspondants.
 
-**Pilote documentaire terminé ; P0 de l'issue non clos.** Les preuves de page et d'activité sont maintenant localisées, mais restent à faire :
-1. valider le contrat minimal et créer les six seules entrées dans `data/misconceptions.yml` ;
-2. ajouter les contrôles ciblés (IDs uniques, bilinguisme, références source/item/concept, page IDs, ancres, niveaux et preuves) au validateur et aux tests existants ;
-3. rendre et inspecter les pages FR/EN et les ancres dans le site généré ;
-4. faire relire les activités par un novice et un lecteur technique avant de déclarer la validation apprenant.
+**Pilote et première implémentation terminés dans la PR #2008 ; P0 de l'issue encore ouvert jusqu'à validation.**
+
+- Les six entrées sont dans `data/misconceptions.yml`, avec champs bilingues, concepts canoniques, références source/item facultatives et preuves localisées.
+- `site/tools/check_misconception_registry.py` contrôle les IDs, champs bilingues, concepts, paires source/item, pages publiées, ancres, langue, niveaux et critères locaux des activités de niveau 3. Il distingue les protocoles proposés des expériences exécutées.
+- `tests/knowledge/test_misconception_registry.py` couvre le registre courant et les principaux cas d'erreur.
+- Le contrôle est ajouté au workflow CI existant et produit une table de couverture dans le résumé du job ; aucun workflow distinct n'est créé.
+
+Restent à faire avant de clore P0 :
+1. obtenir un passage CI complet et corriger les éventuels défauts révélés ;
+2. rendre et inspecter les pages FR/EN et vérifier les ancres dans le site généré ;
+3. vérifier le rendu mobile et l'accessibilité des nouvelles questions et critères ;
+4. faire relire les activités par un novice et un lecteur technique ; ne pas assimiler cette revue à une preuve d'exécution des expériences.
+
 
 Aucune nouvelle page de cours n'est justifiée par ce pilote. Les exercices restent dans les pages dédiées à la pratique.
 
@@ -408,4 +416,4 @@ Indicateurs : entrées auditées/non auditées ; niveaux de couverture par famil
 
 ## 12. Prochaine action
 
-La prochaine tranche consiste à implémenter les six seules entrées pilotes avec les ancres vérifiées, puis à intégrer leurs contrôles au validateur et aux tests existants. Le rendu FR/EN, les contrôles d'accessibilité et la relecture par un novice et un lecteur technique restent des preuves distinctes ; ils ne doivent pas être déclarés accomplis sur la seule base de l'audit des sources. Après validation de ces six entrées, décider si l'index généré et l'extension aux neuf familles apportent une valeur suffisante pour justifier leur coût de maintenance.
+La prochaine tranche est la validation technique et éditoriale de la PR #2008 : CI, rendu Quarto, inspection des ancres et relecture ciblée. Après cette validation, décider si un index de site apporte une valeur supplémentaire au-delà du tableau de couverture déjà produit dans le résumé CI ; ne pas ajouter une page d'index par défaut. L'extension aux neuf familles attend les retours du pilote.
