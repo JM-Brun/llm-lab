@@ -2,7 +2,7 @@
 
 **Status:** cumulative record of bounded, dated audits. It is neither a complete site-wide certification nor a live operational status board.  
 **Started:** 2026-10-28  
-**Latest entry in this file:** 2026-11-24. Later Raschka chapter and appendix audits are recorded in [the full curriculum plan](../full-curriculum-plan.md).  
+**Latest dated audit entry in this file:** 2026-11-30. Later Raschka chapter and appendix audits are recorded in [the full curriculum plan](../full-curriculum-plan.md). The separate author-approval ledger was added on 2026-12-02; it records explicit owner approvals and is not a page-content audit.  
 **Scope:** selected bilingual pages, page groups, source contributions, scientific claims, implementation evidence, and rendered/visual observations. Each entry states its own scope and evidence boundary.  
 **Method:** [Reader experience and editorial method](../reader-experience-and-editorial-method.md).
 
