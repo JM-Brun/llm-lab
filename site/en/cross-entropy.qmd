@@ -1,7 +1,7 @@
 ---
 title: "Cross-entropy for a token prediction"
 subtitle: "A penalty computed from the target and predicted distributions"
-description-meta: "Connects a target distribution to the model's predicted distribution. The one-hot case gives the observed-token penalty; the expected-code-length interpretation connects cross-entropy, entropy, and KL divergence."
+description-meta: "Connects a target distribution to the model's predicted distribution. With a one-hot target, cross-entropy becomes the penalty for the observed token and provides the local term used to build the loss."
 keywords: ["type:concept-lesson", "destination:understand", "topic:cross-entropy", "level:core", "language:en", "status:published"]
 lang: en
 page-navigation: false
@@ -10,9 +10,9 @@ page-navigation: false
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/cross-entropy"
-summary: "Connects a target distribution to the model's predicted distribution. The one-hot case gives the observed-token penalty; the expected-code-length interpretation connects cross-entropy, entropy, and KL divergence."
-scope: "Defines the local penalty of a prediction against a target distribution, then connects cross-entropy to entropy and KL divergence through the expected-code-length interpretation."
-purpose: "Compute H(q,p) at one position, recover −log p(y) for a one-hot target, and interpret H(P,Q) as ideal expected code length with KL excess."
+summary: "Connects a target distribution to the model's predicted distribution. With a one-hot target, cross-entropy becomes the penalty for the observed token and provides the local term used to build the loss."
+scope: "Defines the local penalty of a prediction against a target distribution. The one-hot case connects it to one token’s NLL."
+purpose: "Compute H(q,p) at a single position and recover −log p(y) when the target is concentrated on y."
 suggested_route:
   previous: "en/likelihood"
   next: "en/loss"
