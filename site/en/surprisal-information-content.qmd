@@ -47,13 +47,14 @@ In this expression:
 
 - $x_{<t}$ denotes the sequence of tokens preceding position $t$;
 - $\theta$ represents all parameters learned by the model;
-- $f_\theta$ denotes the function that performs the forward pass and computes the logits. It is not a single layer: in a GPT-style decoder-only Transformer, it composes the network input (token embeddings and positional information), a stack of $L$ Transformer blocks, and an output head (*LM head*). Each block combines causal self-attention, a feed-forward network (MLP), residual connections, and normalization. The final representation at the last context position is projected to the $|\mathcal V|$ vocabulary dimensions, producing one unnormalized score per candidate token. The details of positional information and normalization vary across architectures;
+- $f_\theta$ denotes the network computation up to the logits: the *forward pass*. It transforms the context into unnormalized scores for the vocabulary tokens. Its operation is explained in the dedicated page [The forward pass](forward-pass.qmd);
 - $\operatorname{softmax}$ converts these scores into probabilities that sum to $1$;
 - the symbol $\cdot$ means that we are considering all possible tokens, rather than one particular token.
 
 Thus, $p_\theta(\cdot\mid x_{<t})$ denotes the distribution over possible next tokens. For a particular token $x_t$, $p_\theta(x_t\mid x_{<t})$ is the probability assigned to it in that context.
 
 The predictive mechanism is shared by the three uses of this distribution, but they are not one execution loop:
+
 - **Generation:** decoding selects a token, feeds it back into the context, and requests another prediction;
 - **Scoring / evaluation:** the continuation tokens are already known. *Teacher forcing* supplies the observed prefixes to calculate their probabilities; a causal Transformer can process several positions together using its causal mask;
 - **Training:** target-token probabilities are used to compute a loss; backpropagation calculates gradients, and the optimizer updates the parameters.

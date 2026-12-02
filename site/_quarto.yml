@@ -75,6 +75,7 @@ project:
     - fr/scientific-calendar.qmd
     - fr/advent-calendar-story-day-01.qmd
     - fr/surprisal-information-content.qmd
+    - fr/forward-pass.qmd
     - fr/advent-calendar.qmd
     - fr/advent-calendar-day-01.qmd
     - fr/advent-calendar-day-02.qmd
@@ -84,6 +85,7 @@ project:
     - en/scientific-calendar.qmd
     - en/advent-calendar-story-day-01.qmd
     - en/surprisal-information-content.qmd
+    - en/forward-pass.qmd
     - en/advent-calendar.qmd
     - en/advent-calendar-day-01.qmd
     - en/advent-calendar-day-02.qmd
@@ -640,6 +642,7 @@ website:
                 - section: "Attention, position et architectures"
                   contents:
                     - fr/attention-score-scaling.qmd
+                    - fr/forward-pass.qmd
                     - fr/contextualized-representations-advanced.qmd
                     - fr/queries-keys-values-advanced.qmd
                     - fr/cross-attention.qmd
@@ -918,6 +921,7 @@ website:
                 - section: "Attention, position, and architectures"
                   contents:
                     - en/attention-score-scaling.qmd
+                    - en/forward-pass.qmd
                     - en/contextualized-representations-advanced.qmd
                     - en/queries-keys-values-advanced.qmd
                     - en/cross-attention.qmd

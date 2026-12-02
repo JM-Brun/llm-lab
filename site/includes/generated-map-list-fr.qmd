@@ -82,6 +82,7 @@
   - Modélisation du langage
     - Attention, position et architectures
       - [Pourquoi mettre les scores d'attention à l'échelle ?](attention-score-scaling.html)
+      - [La passe avant (\*forward pass\*)](forward-pass.html)
       - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.html)
       - [Q/K/V : formulation mathématique et variantes](queries-keys-values-advanced.html)
       - [Attention croisée : faire communiquer deux séquences](cross-attention.html)
