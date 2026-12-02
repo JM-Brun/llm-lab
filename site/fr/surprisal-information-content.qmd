@@ -84,7 +84,7 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-où $x$ désigne une issue possible, $p(x)$ sa probabilité dans la distribution considérée, et $b>1$ la base du logarithme. L'intervalle $p(x)\in(0,1]$ exclut zéro parce que le logarithme d'une probabilité nulle n'est pas fini : par convention, $I(x)=+\infty$ lorsque $p(x)=0$. Une issue certaine ($p(x)=1$) a un surprisal nul. Pour une softmax calculée à partir de logits finis, sans masquage et avec au moins deux candidats, chaque probabilité est strictement comprise entre $0$ et $1$ ; le surprisal est alors strictement positif et fini. Pour le token cible de notre exemple :
+où $x$ désigne une issue possible, $p(x)$ sa probabilité dans la distribution considérée, et $b>1$ la base du logarithme. L'intervalle $p(x)\in(0,1]$ exclut zéro parce que le logarithme d'une probabilité nulle n'est pas fini : par convention, $I(x)=+\infty$ lorsque $p(x)=0$. Une issue certaine ($p(x)=1$) a un surprisal nul. Pour le token cible de notre exemple :
 
 $$
 I(\text{Vous}\mid c)
