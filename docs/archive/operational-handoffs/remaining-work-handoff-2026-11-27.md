@@ -41,7 +41,7 @@ These failures are distinct from the browser coverage addition itself. Do not we
 5. Reconcile intellectual value with #280 (page archetypes), #1732 (Foundations boundaries) and #1741 (source diversity) without duplicating their matrices.
 6. Only after the 20/20 evidence matrix exists, decide whether any small update to the existing editorial contract is needed. No parallel register, PAGE-MAP field or new ontology.
 
-**Current evidence file:** [batch 2 destination evidence](../../understand-destination-evidence-batch-2-2026-11.md). The route index links both batch 1 and batch 2 evidence.
+**Current evidence file:** [batch 2 destination evidence](../../source-syntheses/understand-destination-evidence-batch-2-2026-11.md). The route index links both batch 1 and batch 2 evidence.
 
 ### 3. Foundations Phase 1 acceptance — #1732 (P2)
 
