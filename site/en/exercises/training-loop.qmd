@@ -142,7 +142,7 @@ Here, $\\lambda=2$, so $0<\\eta<1$.
 
 **3. Iterations.** With $\\eta=0.1$, the factor is $0.8$: $\\theta_1=0.8$, $\\theta_2=0.64$, $\\theta_3=0.512$. Values remain positive and their magnitude decreases. With $\\eta=1.1$, the factor is $-1.2$: $\\theta_1=-1.2$, $\\theta_2=1.44$, $\\theta_3=-1.728$. The sign alternates and the magnitude grows.
 
-**4. Two curvature directions.** The Hessian is $H=\\operatorname{diag}(1,100)$, so $\\lambda_{\\max}(H)=100$. The stability condition is $0<\\eta<2/100=0.02$. For $\\eta=0.01$, the factors are $1-0.01=0.99$ and $1-100\\times0.01=0$. The high-curvature direction is eliminated in one step, while the low-curvature direction shrinks by only 1%.
+**4. Two curvature directions.** The Hessian is $H=\\operatorname{diag}(1,100)$, so $\\lambda_{\\max}(H)=100$. The stability condition is $0<\\eta<2/100=0.02$. For $\\eta=0.01$, the factors are $1-0.01=0.99$ and $1-100\\times0.01=0$. The spectral condition number is $\kappa=100/1=100$. The high-curvature direction is eliminated in one step, while the low-curvature direction shrinks by only 1%.
 
 **5. Limitation.** The bound is exact for a strictly convex quadratic and constant-rate gradient descent. A Transformer's loss is non-convex, curvature varies with parameters and data, and optimizers can add momentum or preconditioning. The calculation explains a local mechanism; it does not provide a universal optimal learning rate for an LLM.
 
