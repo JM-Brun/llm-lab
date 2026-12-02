@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
-from cross_graph_query import query_concept
+from cross_graph_query import query_concept, query_page
 from project_index import ProjectIndex
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -230,3 +230,84 @@ def test_cross_graph_query_cli_emits_json(capsys: pytest.CaptureFixture[str]) ->
     payload = json.loads(capsys.readouterr().out)
     assert payload[0]["concept_id"] == "scaled-dot-product-attention"
     assert any(path["kind"] == "source-evidence" for path in payload[0]["paths"])
+
+
+
+def test_page_originating_query_follows_only_explicit_concept_resources(
+    evidence_index: ProjectIndex,
+) -> None:
+    result = query_page(evidence_index, "fr/scaled-dot-product-attention")
+
+    expected_concepts = {
+        "query",
+        "key",
+        "value",
+        "self-attention",
+        "attention-score",
+        "attention-weight",
+        "scaled-dot-product-attention",
+        "causal-mask",
+        "softmax",
+        "mutual-information",
+    }
+    actual_concepts = {association.concept_id for association in result.associations}
+    assert actual_concepts == expected_concepts
+    assert all(
+        association.relation == "listed-as-concept-resource"
+        and association.basis == "concepts[].resources"
+        and "does not establish" in association.caveat
+        for association in result.associations
+    )
+
+    results_by_concept = {item.concept_id: item for item in result.concept_results}
+    attention = results_by_concept["scaled-dot-product-attention"]
+    source_paths = [path for path in attention.paths if path.kind == "source-evidence"]
+    assert source_paths
+    assert any(
+        step.entity_type == "extraction_item" and step.locator is not None
+        for path in source_paths
+        for step in path.steps
+    )
+
+
+def test_page_originating_query_reports_missing_concept_associations_without_inference(
+    evidence_index: ProjectIndex,
+) -> None:
+    page_id = "fr/scaled-dot-product-attention"
+    concepts_by_page = {
+        key: value for key, value in evidence_index.concepts_by_page.items() if key != page_id
+    }
+    updated_index = replace(evidence_index, concepts_by_page=concepts_by_page)
+
+    result = query_page(updated_index, page_id)
+
+    assert result.associations == ()
+    assert result.concept_results == ()
+    assert len(result.gaps) == 1
+    assert result.gaps[0].kind == "no-concept-association"
+    assert result.gaps[0].basis == ("concepts[].resources",)
+
+
+def test_page_originating_query_rejects_unknown_pages(
+    evidence_index: ProjectIndex,
+) -> None:
+    with pytest.raises(KeyError, match="Unknown published page"):
+        query_page(evidence_index, "fr/not-a-published-page")
+
+
+def test_cross_graph_page_query_cli_emits_json(capsys: pytest.CaptureFixture[str]) -> None:
+    module = runpy.run_path(str(ROOT / "site" / "tools" / "cross_graph_query.py"))
+    module["main"](
+        [
+            "--root",
+            str(ROOT),
+            "--page",
+            "fr/scaled-dot-product-attention",
+        ]
+    )
+
+    payload = json.loads(capsys.readouterr().out)
+    assert payload[0]["page_id"] == "fr/scaled-dot-product-attention"
+    assert "scaled-dot-product-attention" in {
+        association["concept_id"] for association in payload[0]["associations"]
+    }
