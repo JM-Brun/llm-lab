@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1666
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*LLM Lab Advent Calendar 2026 · Door 2 · about 15 minutes*
+*LLM Lab Advent Calendar 2026 · Door 2 · about 20 minutes*
 
 ## Starting point: a model predicts the next token
 
@@ -74,22 +74,23 @@ The first text is the **context**; the second is an **observation** that the mod
 
 To make the calculation concrete, consider a toy distribution over four candidate tokens. In this simplified example, we assume the beginning of the continuation is represented by one token rendered as `Vous`; this is not a claim about GPT-2's actual segmentation. The labels are not token IDs. The probabilities are fictional: they do not come from running GPT-2 or another model.
 
-![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Toy distribution over the candidate tokens Je, Vous, C'est and Non. The observed token Vous receives an illustrative probability of 10%, or 3.32 bits of surprisal; the distribution's mean entropy is about 1.32 bits." width=95%}
+![](../images/advent-surprisal-distribution-en.svg){#fig-surprisal-distribution fig-alt="Toy distribution over the candidate tokens Vous, Je, Moi and Oui. The observed token Vous receives an illustrative probability of 60%, or about 0.74 bits of surprisal; the distribution's mean entropy is about 1.57 bits." width=95%}
 
-The observed token that begins “Vous savez…” receives only $0.10$ here. This indicates that the continuation was not strongly favored by the toy model. But how can we quantify how unexpected it was?
+The observed token that begins “Vous savez…” receives probability $0.60$ here. This indicates that the continuation is favored by the toy model. But how can we quantify how unexpected it was?
 
-Information theory associates an amount of information with each outcome. This quantity is called **self-information**, also known as *surprisal*. It converts an event's probability into an information measure:
-
-$$
-I(x)=-\log_b p(x),
-$$
-
-where $x$ denotes a possible outcome, $p(x)$ its probability under the chosen distribution, and $b>1$ the logarithm base. The interval $p(x)\in(0,1]$ excludes zero because the logarithm of a zero probability is not finite: by convention, $I(x)=+\infty$ when $p(x)=0$. A certain outcome ($p(x)=1$) has zero surprisal. With finite logits and no masking, softmax assigns a probability strictly between $0$ and $1$ to every candidate when there are at least two candidates; its surprisal is then strictly positive and finite. For the target token in our example:
+Information theory associates each outcome with **self-information**, also called *surprisal*. It converts an event's probability into an information quantity. Here, the event is a target token $y$, evaluated in a context $c$ by a model with parameters $\theta$:
 
 $$
-I(\text{Vous}\mid c)
-=-\log_2(0.10)
-\approx 3.32\text{ bits}.
+I_\theta(y\mid c)=-\log_b p_\theta(y\mid c),
+$$
+
+where $p_\theta(y\mid c)$ is the conditional probability assigned to $y$ by the model, and $b>1$ is the logarithm base. The subscript $\theta$ reminds us that this probability depends on the model's learned parameters. We retain it whenever we refer to a probability predicted by this model; $p_{\mathrm{data}}$ denotes the empirical distribution of observations. To state the mathematical properties independently of a particular model, let $p(x)$ denote the probability of outcome $x$ under an arbitrary distribution. The interval $p(x)\in(0,1]$ excludes zero because the logarithm of a zero probability is not finite: by convention, $I(x)=+\infty$ when $p(x)=0$. A certain outcome ($p(x)=1$) has zero surprisal. Thus, throughout the page, $p_\theta$ denotes the model's predicted distribution, while $p$ without a subscript denotes an abstract probability used to state a general property. With finite logits and no masking, softmax assigns a probability strictly between $0$ and $1$ to every candidate when there are at least two candidates; its surprisal is then strictly positive and finite. For the target token in our example:
+
+$$
+I_\theta(\text{Vous}\mid c)
+=-\log_2 p_\theta(\text{Vous}\mid c)
+=-\log_2(0.60)
+\approx 0.737\text{ bits}.
 $$
 
 For any base $b>1$, surprisal is finite and belongs to $[0,+\infty)$ when $p(x)>0$; it equals $+\infty$ when $p(x)=0$. Zero corresponds to a certain outcome. For an unmasked softmax with finite logits and multiple candidates, it lies in $(0,+\infty)$. Surprisal quantifies the information associated with **this observed outcome**, relative to the chosen distribution. The lower its probability, the higher its surprisal. It measures neither an emotion, nor the truth of a sentence, nor its semantic richness.
@@ -125,7 +126,7 @@ I_{10}(x)=\frac{I_e(x)}{\ln 10}.
 $$
 Here, $I_e$ denotes surprisal expressed in nats. The different bases therefore express the same surprisal in different units; they preserve the ranking of events from least to most surprising.
 
-| Probability | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
+| Probability $p(x)$ | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
 |---:|---:|---:|---:|
 | $1$ | $0$ | $0$ | $0$ |
 | $1/2$ | $1$ | $0.693$ | $0.301$ |
@@ -148,7 +149,7 @@ This distinction directly extends [Door 1, on lexical frequencies and Zipf's law
 
 Now consider the visible form `situation` in the two dialogue contexts. In the initial prompt, the GPT-2 tokenizer verified in the French [Text and data lesson](../fr/text-data.qmd#le-parcours-du-texte-au-modèle) encodes the exact fragment `" situation"` (including its leading space) as ID `3074`:
 
-| Prefix before the target | Use in the sentence | Fictional probability of token `" situation"` | Fictional surprisal |
+| Prefix before the target | Use in the sentence | Fictional probability $p_\theta(\text{“ situation”}\mid c)$ | Fictional surprisal |
 |---|---|---:|---:|
 | “C'est une bonne…” | A job or profession | $0.40$ | $-\log_2(0.40)\approx1.32$ bits |
 | “…de bonne ou de mauvaise…” | Circumstances or conditions | $0.01$ | $-\log_2(0.01)\approx6.64$ bits |
@@ -175,40 +176,59 @@ $$
 
 Entropy is the expected surprisal when the outcome is drawn from this distribution. For our example, multiply each outcome's surprisal by its probability, then add the contributions:
 
-| Token | Conditional probability | Conditional surprisal | Contribution $p_\theta(v\mid c)I_\theta(v\mid c)$ |
+| Token | Probability $p_\theta(v\mid c)$ | Conditional surprisal | Contribution $p_\theta(v\mid c)I_\theta(v\mid c)$ |
 |---|---:|---:|---:|
-| `Je` | $0.70$ | $0.51$ bits | $0.36$ bits |
-| `Vous` | $0.10$ | $3.32$ bits | $0.33$ bits |
-| `C'est` | $0.15$ | $2.74$ bits | $0.41$ bits |
-| `Non` | $0.05$ | $4.32$ bits | $0.22$ bits |
+| `Vous` | $0.60$ | $0.737$ bits | $0.442$ bits |
+| `Je` | $0.20$ | $2.322$ bits | $0.464$ bits |
+| `Moi` | $0.10$ | $3.322$ bits | $0.332$ bits |
+| `Oui` | $0.10$ | $3.322$ bits | $0.332$ bits |
 
 Therefore,
 
 $$
 H_2(X\mid c)
-\approx0.36+0.33+0.41+0.22
-\approx1.32\text{ bits}.
+\approx0.442+0.464+0.332+0.332
+\approx1.571\text{ bits}.
 $$
 
-Entropy (about $1.32$ bits) is lower than the surprisal of `Vous` ($3.32$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas the surprisal of token `Vous` concerns only one outcome. A rare outcome can contribute substantially to the average, but its weight remains small.
+Entropy (about $1.57$ bits) is higher here than the surprisal of `Vous` ($0.74$ bits); there is no contradiction. Entropy averages the surprisals of all outcomes, whereas the surprisal of token `Vous` concerns only one outcome. The less probable tokens have higher surprisals and therefore contribute more to this average.
 
 Keep the distinction in mind: **surprisal = the score of an observed outcome; entropy = the expected surprisal under a distribution.** A very unlikely target can have high surprisal even when the full distribution has low entropy. For more, see the [Entropy: uncertainty over the next token](entropy.qmd) lesson.
 
 ## From an observed token to a sequence: the chain rule
 
-A text is a sequence of dependent tokens: the probability of the next token depends on the preceding tokens. For any two events:
+A text is a sequence of dependent tokens: the probability of the next token depends on the preceding tokens. In our running dialogue, the context $c$ comes before the observed token “Vous”; that first token then becomes part of the context available to predict the next one. For two successive tokens $x$ and $y$, the joint probability factorizes as follows:
 
 $$
-p(x,y)=p(x)\,p(y\mid x).
+p_\theta(x,y\mid c)
+=
+p_\theta(x\mid c)\,
+p_\theta(y\mid c,x).
 $$
 
-Taking the negative logarithm gives:
+This equality has a concrete meaning: for both tokens to occur in this order after $c$, the model first assigns a probability to $x$ after $c$, then a probability to $y$ after the prefix extended with $x$. The second term is conditional; it is not the probability of $y$ in isolation.
+
+Now apply the negative logarithm to both sides. We use the identity $\log(ab)=\log a+\log b$; the minus sign applies to each term:
 
 $$
-I(x,y)=I(x)+I(y\mid x),
+\begin{aligned}
+-\log_b p_\theta(x,y\mid c)
+&=-\log_b\left[p_\theta(x\mid c)\,
+p_\theta(y\mid c,x)\right]\\
+&=-\log_b p_\theta(x\mid c)
+  -\log_b p_\theta(y\mid c,x).
+\end{aligned}
 $$
 
-where $I(y\mid x)=-\log_2 p(y\mid x)$ is the information contributed by $y$ once $x$ is known.
+Each term is precisely a conditional surprisal. We can therefore write:
+
+$$
+I_\theta(x,y\mid c)
+=
+I_\theta(x\mid c)+I_\theta(y\mid c,x).
+$$
+
+The negative logarithm does not create a new probability rule: it turns the product of probabilities into a sum of surprisals. This is the property that lets us add local contributions to obtain the score of an entire continuation.
 
 For a continuation of $T$ tokens $y_{1:T}$ evaluated after an initial context $c$, let $y_t$ denote the token at position $t$ and $y_{<t}$ the preceding tokens in that continuation. The chain rule gives:
 
@@ -221,22 +241,27 @@ $$
 and therefore:
 
 $$
--\log_2 p_\theta(y_{1:T}\mid c)
-=
-\sum_{t=1}^{T}-\log_2 p_\theta(y_t\mid c,y_{<t}).
+\begin{aligned}
+I_\theta(y_{1:T}\mid c)
+&=-\log_2 p_\theta(y_{1:T}\mid c)\\
+&=-\log_2\left[\prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t})\right]\\
+&=\sum_{t=1}^{T}-\log_2 p_\theta(y_t\mid c,y_{<t}).
+\end{aligned}
 $$
 
-The continuation's total surprisal is thus the sum of its tokens' conditional surprisals. At each position, the conditioning context includes the initial context $c$ and the continuation tokens already observed. Do not replace these conditional probabilities with marginal probabilities: the available prefix changes at every position.
+The continuation's total surprisal is thus the sum of its tokens' conditional surprisals. At each position, the conditioning context includes the initial context $c$ and the continuation tokens already observed. In our dialogue, after scoring “Vous”, the model scores the next token with a context that now includes “Vous”; it continues in the same way until the continuation ends. Each term therefore corresponds to a different prediction, made from a prefix that grows one token at a time. Do not replace these conditional probabilities with marginal probabilities.
 
 ### Example: three observed tokens
 
-Suppose a model assigns the following conditional probabilities to the tokens that were actually observed:
+Return to the exact scoring example from the [Likelihood and log-likelihood lesson](likelihood.qmd): the observed continuation begins with the three illustrative tokens “Vous”, “savez”, and “,”. The model assigns them fictional conditional probabilities of $0.60$, $0.50$, and $0.80$, respectively, using successive prefixes. For this calculation, each of the three displayed units is treated as one token, as in the likelihood lesson; this segmentation is an illustrative convention, not a claim about GPT-2's actual tokenization. These values make the calculation checkable; they do not come from a GPT-2 run.
 
-| Position | Probability of observed token | Surprisal |
-|---:|---:|---:|
-| 1 | $1/2$ | $1$ bit |
-| 2 | $1/4$ | $2$ bits |
-| 3 | $1/8$ | $3$ bits |
+| Position | Observed target | Probability $p_\theta(y_t\mid c,y_{<t})$ | Surprisal |
+|---:|---|---:|---:|
+| 1 | $y_1=\text{Vous}$ | $0.60$ | $0.74$ bits |
+| 2 | $y_2=\text{savez}$ | $0.50$ | $1$ bit |
+| 3 | $y_3=\text{,}$ | $0.80$ | $0.32$ bits |
+
+Positions $y_2$ and $y_3$ denote tokens, not necessarily the second and third visible words: only the tokenizer determines how they correspond to the text.
 
 After an initial context $c$, the conditional probability of this continuation is:
 
@@ -247,31 +272,31 @@ p_\theta(y_1\mid c)
 \,p_\theta(y_2\mid c,y_1)
 \,p_\theta(y_3\mid c,y_1,y_2)
 =
-\frac12\times\frac14\times\frac18
+0.60\times0.50\times0.80
 =
-\frac1{64}.
+0.24.
 $$
 
 Its total surprisal is therefore:
 
 $$
--\log_2(1/64)=6\text{ bits}=1+2+3.
+I_\theta(y_{1:3}\mid c)=-\log_2(0.24)\approx2.06\text{ bits}=0.74+1+0.32.
 $$
 
-These six bits describe the score of this sequence under the model being considered. They are not the entropy of the model's distribution.
+The calculation can be read in both directions: the three conditional probabilities multiply to give the continuation's probability; their three surprisals add up to give its total surprisal. Both operations express the same information in two complementary mathematical forms. These approximately $2.06$ bits describe the score of this sequence under the model being considered. They are not the entropy of the model's distribution.
 
 ## From surprisal to NLL
 
-At each position, the Transformer's forward pass produces a logit $z_v$ for each candidate token $v$ in the vocabulary $\mathcal V$. A logit is a raw score: on its own, it is not a probability. Softmax normalizes these scores into a distribution:
+At each position, the Transformer's forward pass produces a logit $z_{\theta,v}(c)$ for each candidate token $v$ in the vocabulary $\mathcal V$. A logit is a raw score: on its own, it is not a probability. Softmax normalizes these scores into a distribution:
 
 $$
 p_\theta(v\mid c)
 =
-\frac{\exp(z_v)}
-{\sum_{u\in\mathcal V}\exp(z_u)}.
+\frac{\exp(z_{\theta,v}(c))}
+{\sum_{u\in\mathcal V}\exp(z_{\theta,u}(c))}.
 $$
 
-Here, $c$ denotes the available context, $z_v$ the logit for candidate token $v$, and $u$ the index ranging over vocabulary items in the denominator. The exponential makes the scores positive; dividing by their sum normalizes them. A higher logit therefore leads to a higher probability, all else being equal.
+Here, $c$ denotes the available context, $z_{\theta,v}(c)$ the logit for candidate token $v$ in this context, and $u$ the index ranging over vocabulary items in the denominator. The exponential makes the scores positive; dividing by their sum normalizes them. A higher logit therefore leads to a higher probability, all else being equal.
 
 To evaluate an observed continuation, we use the actual target tokens. This is often called *teacher-forced scoring*: at each position, the model receives the initial context and the preceding tokens from the observed continuation, rather than tokens it generated itself. In a causal Transformer, positions can be processed together in a single forward pass: inputs and targets are shifted by one position, and the causal mask prevents each position from accessing future tokens. This procedure scores a known sequence; it does not update the parameters.
 
@@ -286,13 +311,13 @@ $$
 This is the target's local surprisal. Replacing the base-2 logarithm with the natural logarithm expresses the same quantity in nats: $-\ln p_\theta(y_1\mid c)$ is this position's contribution to NLL. The continuation's **negative log-likelihood** (NLL) is the sum of these contributions over the $T$ evaluated positions:
 
 $$
-\operatorname{NLL}(y_{1:T}\mid c)
+\operatorname{NLL}_\theta(y_{1:T}\mid c)
 =
 -\sum_{t=1}^{T}
 \ln p_\theta(y_t\mid c,y_{<t}).
 $$
 
-NLL is therefore the total surprisal expressed in nats when the natural logarithm is used. It measures the probabilistic cost of the observed sequence under the model.
+NLL is therefore the total surprisal expressed in nats when the natural logarithm is used. It measures the probabilistic cost of the observed sequence under the model. In our three-position example, the contributions are $-\ln(0.60)$, $-\ln(0.50)$, and $-\ln(0.80)$: total NLL is $-\ln(0.24)\approx1.427$ nats. This is the same score as the $2.06$ bits obtained above, because $1$ nat equals $1/\ln 2$ bits. More generally, for the same sequence and probabilities, $\operatorname{NLL}_\theta(y_{1:T}\mid c)=\ln(2)\,I_{\theta,2}(y_{1:T}\mid c)$, where $I_{\theta,2}(y_{1:T}\mid c)$ denotes this continuation's total surprisal in bits.
 
 For a corpus, let $N$ be the total number of evaluated positions and $i$ index one such position. $x_i$ denotes the observed target token at that position, and $c_i$ the context actually supplied to the model to predict it. The notation $p_{\mathrm{data}}$ refers to the empirical distribution of observed examples; $p_\theta$ is the distribution predicted by the model. The mean local NLL gives the empirical conditional cross-entropy per token. Contexts remain specific to each example: independent documents or sequences are not artificially concatenated.
 
@@ -313,7 +338,7 @@ Scoring should be distinguished from the distribution's other two uses:
 
 The predictive probability is shared; the operations that follow distinguish generation, evaluation, and training. For the transition from scores to a distribution, see [Logits: from scores to a distribution](logits.qmd). A common shift of all logits leaves softmax unchanged: surprisal depends on the normalized probability, not on an isolated logit.
 
-[Likelihood](likelihood.qmd) formalizes the score of an observed sequence; [cross-entropy](cross-entropy.qmd) connects a target distribution to a predicted distribution and explains average evaluation over a dataset.
+The [Likelihood and log-likelihood lesson](likelihood.qmd) develops scoring an observed continuation, including teacher forcing, autoregressive factorization, and evaluation conventions. The [cross-entropy](cross-entropy.qmd) lesson then connects a target distribution to a predicted distribution and explains average evaluation over a dataset.
 
 ## Comparing sequences: sum, average, and tokenization
 
@@ -327,7 +352,11 @@ $$
 -\log_2 p_\theta(y_t\mid c,y_{<t}).
 $$
 
-This average facilitates some comparisons, but it does not solve everything: different tokenizers may split the same text into different numbers of tokens. Average surprisal “per token” is therefore comparable only when the tokenizer, normalization, and evaluated positions are specified. Measures per character or byte can also be reported.
+The sum and the average answer different questions. The **sum** measures the probabilistic cost of the entire continuation; it generally increases with sequence length. The **average** indicates the mean cost per evaluated token. Reuse the three contributions from our running example: about $0.74$, $1$, and $0.32$ bits. Their total is about $2.06$ bits, while their average is $2.06/3\approx0.69$ bits per token. If another two-token continuation had contributions of $0.70$ bits each, its total would be $1.40$ bits and its average would be $0.70$ bits per token. The first continuation has a higher total score, partly because it contains more tokens; their average costs per token are close — about $0.69$ versus $0.70$ bits — but not identical.
+
+The average therefore helps compare sequences of different lengths, but it does not solve everything. The denominator $T$ depends on the tokenizer: the same text may be represented by two tokens with one tokenizer and three with another. Even though the visible text is identical, the predicted events are then different and their conditional probabilities are computed over different segmentations. Dividing each score by its token count does not automatically make the two measurements comparable.
+
+To compare models or tokenizers, at minimum specify the evaluated text, normalization (spaces, punctuation, Unicode), tokenizer, evaluated positions, and score unit. Bits per character or bits per byte can complement a per-token score, provided exactly the same text and counting convention are used. They do not make the underlying distributions identical; they provide a different normalization of the cost assigned to the same content.
 
 We must distinguish sequence surprisal, average cross-entropy over a dataset, and perplexity. These quantities are related, but answer different questions and operate at different aggregation levels. **Perplexity** exponentiates average cross-entropy: $\widehat H_{\mathrm{nats}}$ and $\widehat H_{\mathrm{bits}}$ denote the same empirical mean, expressed in nats and bits respectively. Thus, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})$ or, equivalently, $\operatorname{PPL}=2^{\widehat H_{\mathrm{bits}}}$. 
 
@@ -349,7 +378,7 @@ To manipulate distributions and distinguish observed surprisal, entropy, and rel
 ## Takeaways
 
 - From a context, the model computes a predictive distribution that can then be used for generation, evaluation, or training.
-- An event's self-information — or surprisal — is $I(x)=-\log p(x)$.
+- For a given model and context, a target token's surprisal is $I_\theta(y\mid c)=-\log_b p_\theta(y\mid c)$.
 - Lower probability corresponds to higher surprisal; the logarithm base determines the unit.
 - Entropy is the expected surprisal under a distribution, not the score of one particular outcome.
 - The chain rule decomposes a sequence score into a sum of conditional surprisals.
