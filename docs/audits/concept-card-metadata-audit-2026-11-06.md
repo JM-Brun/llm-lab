@@ -1,5 +1,7 @@
 # Concept-card metadata audit — 2026-11-06
 
+> **Lifecycle reconciliation — 2026-12-02:** The reviewed importance metadata implementation was integrated by [PR #593](https://github.com/JM-Brun/llm-lab/pull/593) on 2026-11-06; [PR #592](https://github.com/JM-Brun/llm-lab/pull/592) was closed without merge and is not the delivered change. The schema, 41 reviewed classifications, validator, map projection, localized cue and JSON-LD export are part of the merged implementation. The remaining rendered/accessibility check below is **not** proven by that merge. The later browser review [#531](https://github.com/JM-Brun/llm-lab/pull/531) predates #593 and did not modify the concept-card rendering components, so it must not be cited as validation of the importance cue. Keep this report as the rationale and implementation evidence; do not turn its remaining evidence limitation into a duplicate issue or archive the classification record.
+>
 **Scope:** verify where canonical notion identity, domain membership, and relative importance belong before extending the concept cards.
 
 **Inspected baseline:** `main` at `3e36b7827a34a6c901922e37df3bebd9351063f8`.

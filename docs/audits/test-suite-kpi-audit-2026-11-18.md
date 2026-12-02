@@ -1,5 +1,7 @@
 # Audit concret des tests — attention, losses et gpt_ops
 
+> **Lifecycle reconciliation — 2026-12-02:** The implementation PR [#1277](https://github.com/JM-Brun/llm-lab/pull/1277) was merged on 2026-11-18. The instruction in section 13 to review and merge that PR is therefore complete and is marked accordingly below. The mutation pilot, approval of the ENG-02 denominator and any resulting mutation-sensitivity measurement were **not** completed by that merge; this report continues to record them as unperformed evidence work, not as a current task queue. The detailed session handoff is archived at [`docs/archive/operational-handoffs/next-session-handoff-2026-11-18.md`](../archive/operational-handoffs/next-session-handoff-2026-11-18.md). This audit remains useful as test-design and measurement evidence; it is not an archive candidate.
+>
 **Date :** 2026-11-18  
 **Commit audité :** `d11902853567b50f4ede8fa3b8816731a77987e8` (`main`)  
 **Statut :** audit statique des six fichiers ; aucune exécution de tests, lint, typage ou benchmark n'est revendiquée.
@@ -249,7 +251,7 @@ La suite actuelle dure 79.48 s sur deux workers. Le précédent point de compara
 - Le dénominateur ENG-02 n'est toujours pas approuvé : ne publier aucun score de couverture des invariants.
 - Les workflows sont verts sur le SHA ci-dessus. Toute modification ultérieure de documentation crée un nouveau SHA et ne bénéficie pas automatiquement de cette preuve CI ; il faut distinguer le SHA validé du SHA documentaire courant.
 
-## 13. Cahier de reprise — prochaines sessions
+## 13. Cahier de reprise — état historique et suites non exécutées
 
 Ordre d'exécution recommandé :
 
@@ -281,14 +283,14 @@ Ordre d'exécution recommandé :
 - [ ] Dénominateur ENG-02 approuvé et reproductible.
 - [ ] Mesure ENG-02 calculée, ou statut « not measured » maintenu avec justification.
 - [ ] Mesures CI comparables et interprétées sans attribution abusive.
-- [ ] PR #1277 revue puis fusionnée explicitement ; aucun merge automatique implicite.
+- [x] PR #1277 revue puis fusionnée explicitement le 2026-11-18 ; aucun merge automatique implicite.
 
 
 
-## 14. Cahier de reprise opérationnel
+## 14. Cahier de reprise opérationnel — handoff archivé
 
 Le protocole détaillé des prochaines sessions est désormais centralisé dans
-[docs/audits/next-session-handoff-2026-11-18.md](next-session-handoff-2026-11-18.md).
+[docs/archive/operational-handoffs/next-session-handoff-2026-11-18.md](../archive/operational-handoffs/next-session-handoff-2026-11-18.md).
 Il contient les commandes locales, les cinq mutations à effectuer, les chemins
 de tests ciblés, l'inventaire des domaines GPT restant à auditer, les critères
 d'acceptation ENG-02 et la méthode de comparaison CI.
