@@ -86,7 +86,7 @@ $$
 I(x)=-\log_b p(x),
 $$
 
-where $p(x)\in(0,1]$ and the base $b>1$ determines the unit. For the target token in our example:
+where $x$ denotes a possible outcome, $p(x)\in(0,1]$ its probability under the chosen distribution, and $b>1$ the logarithm base that determines the unit. For the target token in our example:
 
 $$
 I(\text{Vous}\mid c)
