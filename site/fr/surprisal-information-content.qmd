@@ -125,7 +125,7 @@ I_2(x)=\frac{I_e(x)}{\ln 2},
 \qquad
 I_{10}(x)=\frac{I_e(x)}{\ln 10}.
 $
-Les différentes bases expriment donc le même surprisal dans des unités différentes ; elles conservent le classement des événements du moins au plus surprenant.
+Ici, $I_e$ désigne le surprisal exprimé en nats. Les différentes bases expriment donc le même surprisal dans des unités différentes ; elles conservent le classement des événements du moins au plus surprenant.
 
 | Probabilité | Bits ($-\log_2 p$) | Nats ($-\ln p$) | Hartleys ($-\log_{10}p$) |
 |---:|---:|---:|---:|
