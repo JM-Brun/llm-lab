@@ -17,13 +17,27 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["en/rag-memory-boundaries", "en/context-engineering", "en/in-context-learning"]
+related: ["en/rag-memory-boundaries"]
 tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises", "level:applied", "language:en", "status:published"]
 -->
 
+<!-- self-check-coverage: enforced -->
+<!-- self-check-covers: source-to-use-states rag-search-transmission rag-retrieval-context memory-retention rag-and-memory-purposes icl-context-use controlled-rag-experiment rag-security-governance rag-system-diagnostics rag-limitations rag-practice -->
+
+## Check your understanding {#rag-memory-practice-checks}
+
+Before considering these exercises complete, check that you can do the following without copying the lesson:
+
+- reconstruct the path from external availability to actual use, distinguishing storage, indexing, retrieval, and transmission;
+- explain how RAG, application memory, and *in-context learning* differ, and state when model parameters change;
+- locate possible failures in a RAG chain and associate each diagnosis with an observable trace;
+- design a controlled comparison that separates retrieval quality from the model's use of retrieved information.
+
+If a distinction remains unclear, revisit the corresponding exercise below and justify your answer from the mechanism, not merely from the terminology.
+
 [← Back to the deep dive: RAG, memory, and document retrieval](../rag-memory-boundaries.qmd)
 
-## 1. Identify the transmission boundary
+## 1. Identify the transmission boundary {#f05-transmission-boundary}
 
 For each situation, state whether the information is actually supplied to the model.
 
@@ -44,7 +58,9 @@ For each situation, state whether the information is actually supplied to the mo
 
 </details>
 
-## 2. Diagnose a failing RAG system
+**Success criterion:** distinguish availability, retrieval, and transmission, then classify each situation without confusing presence in an external system with presence in the model's context.
+
+## 2. Diagnose a failing RAG system {#g06-rag-failure-chain}
 
 An assistant answers a question about an internal policy incorrectly. The correct passage exists in the corpus but does not appear in the answer.
 
@@ -56,6 +72,8 @@ Propose at least four checkpoints, from source to answer.
 Check in sequence: (1) is the source document current and correctly ingested? (2) did parsing preserve the policy and its exceptions? (3) did chunking preserve context? (4) do the query and filters retrieve the right passage? (5) does ranking retain it? (6) does context assembly inject it without truncation? (7) does the model use it faithfully? Each stage should leave observable traces so the failure can be localized.
 
 </details>
+
+**Success criterion:** locate at least four possible failure points in the source → ingestion → chunking → search → ranking → transmission → use chain and associate each with an observable trace.
 
 ## 3. Distinguish RAG, memory, and ICL
 
@@ -73,7 +91,7 @@ The official manual primarily calls for document retrieval/RAG. The decision mad
 
 </details>
 
-## 4. Design a controlled experiment
+## 4. Design a controlled experiment {#f05-controlled-experiment}
 
 You have a model, an artificial fact absent from its initial knowledge, a document containing that fact, and a search engine.
 
@@ -86,7 +104,9 @@ Compare at least: A) no document; B) document stored but not indexed; C) documen
 
 </details>
 
-## 5. Separate retrieval quality from use quality
+**Success criterion:** define conditions that isolate storage, indexing, retrieval, and transmission; state the variables to hold constant; and choose measurements that verify what the model actually receives.
+
+## 5. Separate retrieval quality from use quality {#g06-retrieval-vs-fidelity}
 
 A system retrieves the correct passage in 95% of cases, but produces a faithful answer in only 65% of cases where that passage is present. What can be concluded? What should be tested next?
 
@@ -97,7 +117,9 @@ Retrieval recall is high, but passage presence does not guarantee use. Examine a
 
 </details>
 
-## 6. Govern a memory
+**Success criterion:** interpret both rates conditionally, avoid equating retrieval recall with answer faithfulness, and propose a control that separates retrieval quality from use quality.
+
+## 6. Govern a memory {#govern-a-memory}
 
 A memory contains two contradictory preferences, one dated two years ago and the other from last week. Describe how the system should decide what to recall and preserve provenance.
 
@@ -108,8 +130,9 @@ Retain both facts with their dates and sources rather than silently merging them
 
 </details>
 
+**Success criterion:** preserve the provenance and dates of both facts, state an explicit priority rule, and identify when clarification is needed.
 
-## 7. Distinguish parametric knowledge from supplied information
+## 7. Distinguish parametric knowledge from supplied information {#distinguish-parametric-knowledge-from-supplied-information}
 
 A model faces four situations: (A) it recalls a general fact learned during pretraining; (B) its style was changed by fine-tuning; (C) a recent value is retrieved from a document and supplied through RAG; (D) a new fact is simply added to the prompt. For each, identify where the information is stored, whether parameters change, whether it remains available after the request, and what prevents us from concluding too quickly that the model “knows” the fact.
 
@@ -119,6 +142,8 @@ A model faces four situations: (A) it recalls a general fact learned during pret
 A concerns parameters shaped by pretraining, with no guarantee of exact recall. B concerns parametric adaptation that shifts likely continuations without turning the model into a reliable database. C concerns external storage and retrieval followed by transmission into context; updating the source does not require retraining. D concerns the current call's context; the model can use the fact without a parameter update, but future availability is not guaranteed. In all four cases, a correct answer alone does not reveal its provenance: the data, context, and protocol must be controlled.
 
 </details>
+
+**Success criterion:** identify where each item is stored, whether parameters change, and the condition for later availability without inferring provenance from the answer alone.
 
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/rag-memory-boundaries.qmd) · [English](rag-memory-boundaries.qmd)

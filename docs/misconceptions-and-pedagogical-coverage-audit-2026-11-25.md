@@ -1,7 +1,7 @@
 # Audit des idées reçues sur les LLMs et plan de couverture pédagogique
 
-**Date :** 2026-11-25  
-**Statut :** audit initial documenté ; couverture détaillée à vérifier ; registre canonique à construire.  
+**Dernière revue :** 2026-12-02  
+**Statut :** six entrées pilotes bilingues, ancres de preuve et validateur ajoutés dans la PR #2008 ; rendu Quarto, CI et relecture apprenant restent à vérifier.  
 **Périmètre :** idées reçues techniques, conceptuelles et sociotechniques sur les LLMs et les systèmes qui les utilisent.
 
 ## 1. Objectif et décision éditoriale
@@ -233,37 +233,38 @@ Un quiz de reconnaissance ne suffit pas pour une idée reçue qui nécessite une
 4. **Frontière modèle/système :** le comportement dépend aussi des templates, prompts, décodage, outils, mémoire externe, récupération, filtres et orchestration. Un schéma système doit compléter le graphe du modèle sans les confondre.
 5. **Affirmations cognitives :** « comprend », « raisonne », « apprend », « se souvient », « crée » et « sait » doivent être reliés à une tâche, une population, un protocole, une métrique et une limite d'interprétation.
 
-## 6. Registre canonique à construire
+## 6. Contrat minimal du registre — résultat du pilote
 
-Créer data/misconceptions.yml comme source structurée, reliée aux registres existants et non comme ontologie parallèle.
+Le pilote des six cas confirme l'utilité d'une petite couche transversale : aucun registre existant ne porte à la fois l'affirmation trompeuse, son noyau de vérité, sa correction et la preuve bilingue de sa couverture pédagogique. Cette couche ne doit toutefois pas devenir une ontologie parallèle ni recopier les cours.
 
-Champs à piloter :
-- id : identifiant stable, indépendant de la langue ;
-- claim : formulation FR/EN ;
-- kernel_truth : part de vérité qui rend l'affirmation plausible ;
-- correction : formulation nuancée ;
-- conflated_distinctions : distinctions confondues ;
-- concepts : IDs vérifiés de data/concepts.yml ;
-- domains : domaines de data/domains.yml ;
-- resources : pages et ancres FR/EN ;
-- activities : exercices existants ou à créer, avec rôle ;
-- experiments : protocoles associés ;
-- severity : priorité pédagogique argumentée, pas une fréquence ;
-- coverage : niveau 0–3 ou not_audited, avec preuve ;
-- sources : références ;
-- status : proposed, audited, integrated, validated ou retired.
+Le contrat minimal proposé pour validation contient :
 
-Le schéma exact sera défini après un pilote. Les sources de vérité restent :
-- data/concepts.yml pour les concepts ;
-- data/domains.yml pour les domaines ;
-- data/resources.yml pour les ressources non-page ;
-- data/computational-graph.yml pour calculs et flux ;
-- data/guided-route.yml pour la progression ;
-- pages Quarto pour les explications ;
-- pages d'exercices dédiées pour l'évaluation formative ;
-- data/misconceptions.yml pour les relations et l'état d'audit.
+- `id` : identifiant stable et indépendant de la langue ;
+- `claim`, `kernel_truth`, `correction`, `diagnostic_question` : champs éditoriaux bilingues et concis, qui orientent vers les explications sans les remplacer ;
+- `concepts` : IDs vérifiés de `data/concepts.yml` ;
+- `source_items` : références facultatives sous la forme source ID + item ID d'extraction ; les cas issus de la synthèse éditoriale du projet, notamment F05/G06, n'inventent pas de source externe ;
+- `coverage` : preuves par langue et dimension, avec niveau, justification au niveau de la dimension et références compactes. Les échelles sont propres à la dimension : explication (0 absent, 1 mention, 2 mécanisme expliqué avec limites, 3 reconstruction causale intégrée) ; activité (0 absente, 1 reconnaissance, 2 tâche avec corrigé mais sans critère explicite, 3 tâche de raisonnement/transfert avec critère et feedback) ; expérimentation (0 absente, 1 idée proposée, 2 protocole défini avec contrôles et mesures mais non exécuté, 3 exécution reproductible avec résultats et limites). `not_audited` signifie que le périmètre examiné ne permet pas de conclure ; ce n'est pas un niveau zéro. Les références d'explication et d'activité ne recopient que page ID, ancre et numéro de question éventuel ; une justification unique décrit la dimension. Les protocoles pointent vers un document et une ancre, avec leur statut.
 
-Ne pas convertir automatiquement une relation computationnelle en prérequis pédagogique. Ne pas utiliser un lien related générique comme preuve de couverture.
+Ne pas dupliquer :
+- `domains`, dérivables des concepts associés ;
+- des inventaires indépendants `resources`, `activities` ou `experiments`, puisque les preuves de couverture pointent vers les pages canoniques et leurs ancres ;
+- les relations conceptuelles, computationnelles ou les prérequis du parcours ;
+- les extraits complets des sources, déjà conservés dans le catalogue et les extractions.
+
+Ne pas ajouter `severity` ou un statut de cycle de vie tant qu'un processus concret de priorisation ou de retrait ne le nécessite pas. Les dimensions et niveaux de couverture restent indépendants : un exercice corrigé ne prouve ni l'exécution d'une expérience ni la réussite de l'apprenant.
+
+Les sources de vérité restent :
+- `data/concepts.yml` pour les concepts et leurs domaines ;
+- `data/domains.yml` pour le vocabulaire des domaines ;
+- `data/resources.yml` pour les ressources non-page ;
+- `data/computational-graph.yml` pour les calculs et flux ;
+- `data/guided-route.yml` pour la progression ;
+- les pages Quarto pour les explications ;
+- les pages dédiées de pratique pour les activités ;
+- le catalogue et les extractions pour les preuves issues des sources ;
+- `data/misconceptions.yml` pour les affirmations éditoriales et leur couverture documentée, sans dupliquer les concepts, domaines, pages ou protocoles.
+
+Ne pas convertir automatiquement une relation computationnelle en prérequis pédagogique. Ne pas utiliser un lien `related` générique comme preuve de couverture.
 
 ## 7. Modèle pédagogique
 
@@ -282,7 +283,7 @@ Une correction n'est pas seulement une réponse vrai/faux. Elle explique pourquo
 
 Ces expériences ne sont pas considérées comme réalisées. Elles doivent suivre [le protocole expérimental](experiment-protocol.md).
 
-### EXP-01 — Distribution, décodage et échantillon
+### EXP-01 — Distribution, décodage et échantillon {#exp-01-distribution-decoding-sample}
 Question : à paramètres et contexte identiques, comment changent distribution et sorties lorsque température, top-k ou top-p changent ? Baseline : logits fixés et greedy. Variantes : températures, sampling, top-k, top-p. Mesures : distribution transformée, diversité, fréquences empiriques, reproductibilité. Contrôles : mêmes logits/prompts, graines et versions. Cibles : A03, D02–D07.
 
 ### EXP-02 — Décomposition Q/K/V
@@ -294,7 +295,7 @@ Question : que conserve ou modifie le passage ID → embedding initial → état
 ### EXP-04 — Teacher forcing, scoring et génération
 Question : quelles entrées et cibles interviennent dans scoring, teacher forcing et génération ? Baseline : séquence courte avec logits inspectables. Variantes : préfixe observé vs token généré, décalage des cibles et masques. Mesures : contexte, cible, log-probabilité, loss et token réinjecté. Cibles : E01–E04, D02, F04.
 
-### EXP-05 — Chaîne de récupération et exploitation
+### EXP-05 — Chaîne de récupération et exploitation {#exp-05-retrieval-use-chain}
 Question : à quel stade une information externe devient-elle disponible puis exploitable ? Variantes : stockée/non indexée ; indexée/non récupérée ; récupérée/non transmise ; transmise ; transmise avec conflit/bruit. Mesures : rappel/précision, présence dans contexte, fidélité et citations vérifiées. Cibles : F05–F07, G05–G06.
 
 ### EXP-06 — Fluidité, confiance et exactitude
@@ -304,16 +305,44 @@ Privilégier des modèles jouets ou petits modèles locaux lorsque cela suffit. 
 
 ## 9. Travail restant et critères de sortie
 
-### P0 — Piloter le modèle et établir une couverture fiable
-1. Piloter le schéma sur six idées reçues : A01, D04, E01, F05, G06 et H01.
-2. Examiner pour chacune pages FR/EN, ancres précises, exercices et preuves.
-3. Vérifier IDs de concepts, domaines et ressources.
-4. Définir les relations permises entre idées reçues, concepts, pages, ancres, exercices et expériences.
-5. Créer data/misconceptions.yml seulement après validation du pilote.
-6. Définir un validateur : IDs uniques, champs bilingues, références existantes, couverture et preuves.
-7. Générer une vue de couverture depuis le registre.
+### P0 — Pilote bilingue et contrat minimal
 
-**Sortie P0 :** six entrées pilotes bilingues et valides ; chaque niveau est justifié ; références cassées détectées ; aucun cours dupliqué.
+Le pilote documentaire des six cas A01, D04, E01, F05, G06 et H01 a été réalisé le 2026-11-27, puis rapproché de l'extraction source et des registres canoniques le 2026-12-02. La matrice détaillée et les décisions sont consignées dans [l'issue #1633](https://github.com/JM-Brun/llm-lab/issues/1633).
+
+| Cas | Explication FR/EN | Activité FR/EN | Expérimentation FR/EN | Source Lin (2026) |
+|---|---:|---:|---|---|
+| A01 — objectif prédictif / système déployé | 2 / 2 | 3 / 3 | 0 / 0 — aucun protocole dédié | item `objective-versus-deployed-system` |
+| D04 — température / paramètres | 2 / 2 | 3 / 3 | 2 / 2 — EXP-01 proposée, non exécutée | item `distribution-versus-sample` |
+| E01 — apprentissage à chaque conversation | 2 / 2 | 3 / 3 | 0 / 0 — aucun protocole dédié à la persistance | item `memory-layers-and-chat-learning` |
+| F05 — RAG / apprentissage des documents | 2 / 2 | 3 / 3 | 2 / 2 — EXP-05 proposée, non exécutée | aucun item direct |
+| G06 — RAG / garantie de factualité | 2 / 2 | 3 / 3 | 2 / 2 — EXP-05 proposée, non exécutée | aucun item direct |
+| H01 — compétence / compréhension humaine | 2 / 2 | 3 / 3 | 0 / 0 — aucun protocole dédié | item `competence-versus-agency` |
+
+Les niveaux d'explication et d'activité sont évalués séparément par langue. Les six explications atteignent le niveau 2 : le mécanisme et ses limites sont explicités. Les activités atteignent le niveau 3 après ajout de tâches ciblées, de critères de réussite et de corrigés dans les pages Practice existantes. Cela ne signifie pas que les apprenants ont réussi ces tâches. Les niveaux expérimentaux ont une échelle distincte : 2 signifie qu'un protocole est défini mais non exécuté ; 1 signifie qu'une proposition transversale existe sans protocole ciblé suffisant ; 0 signifie qu'aucun protocole propre au cas n'a été identifié. Aucun cas n'atteint le niveau 3 expérimental. Les niveaux ne doivent pas être agrégés en score global.
+
+### Références canoniques et limites d'attribution
+
+La correspondance détaillée des six cas — page IDs, ancres, numéros de questions, concepts et références source/item — est portée par `data/misconceptions.yml`. Le validateur `site/tools/check_misconception_registry.py` vérifie les références de pages et d'ancres contre les sources Quarto publiées ; cette carte n'est donc pas recopiée dans le présent audit.
+
+Lin (2026) soutient directement A01, D04, E01 et H01, par les quatre items enregistrés dans le registre. F05 et G06 sont des diagnostics éditoriaux propres au projet, appuyés par les pages et exercices RAG ; ils ne sont pas attribués à Lin. L'item transversal sur l'évaluation de la configuration déployée ne devient pas une septième idée reçue.
+
+Les dix IDs de concept retenus existent dans `data/concepts.yml` et leurs domaines dérivés sont tous déclarés dans `data/domains.yml`. Aucun ID de ressource n'est nécessaire : `data/resources.yml` décrit des ressources non-page, tandis que les preuves du pilote pointent vers des pages Quarto. Les six items d'extraction, l'identifiant de source, les références de concepts et les domaines ont été contrôlés ; aucune référence pendante n'a été détectée.
+
+**Pilote et première implémentation terminés dans la PR #2008 ; P0 de l'issue encore ouvert jusqu'à validation.**
+
+- Les six entrées sont dans `data/misconceptions.yml`, avec champs bilingues, concepts canoniques, références source/item facultatives et preuves localisées.
+- `site/tools/check_misconception_registry.py` contrôle les IDs, champs bilingues, concepts, paires source/item, pages publiées, ancres, langue, niveaux et critères locaux des activités de niveau 3. Il distingue les protocoles proposés des expériences exécutées.
+- `tests/knowledge/test_misconception_registry.py` couvre le registre courant et les principaux cas d'erreur.
+- Le contrôle est ajouté au workflow CI existant et produit une table de couverture dans le résumé du job ; aucun workflow distinct n'est créé.
+
+Restent à faire avant de clore P0 :
+1. obtenir un passage CI complet et corriger les éventuels défauts révélés ;
+2. rendre et inspecter les pages FR/EN et vérifier les ancres dans le site généré ;
+3. vérifier le rendu mobile et l'accessibilité des nouvelles questions et critères ;
+4. faire relire les activités par un novice et un lecteur technique ; ne pas assimiler cette revue à une preuve d'exécution des expériences.
+
+
+Aucune nouvelle page de cours n'est justifiée par ce pilote. Les exercices restent dans les pages dédiées à la pratique.
 
 ### P1 — Auditer les neuf familles et fermer les lacunes
 1. Auditer A à I et fusionner les doublons justifiés.
@@ -367,4 +396,78 @@ Indicateurs : entrées auditées/non auditées ; niveaux de couverture par famil
 
 ## 12. Prochaine action
 
-Réaliser le **pilote de schéma et d'audit sur six idées reçues** (A01, D04, E01, F05, G06, H01), en examinant pages FR/EN, ancres précises, exercices et preuves pédagogiques. À l'issue du pilote seulement, figer le schéma minimal, créer le registre, puis dérouler l'audit complet. Cette séquence limite le risque d'un registre volumineux mais non maintenable.
+La prochaine tranche est la validation technique et éditoriale de la PR #2008 : CI, rendu Quarto, inspection des ancres et relecture ciblée. Après cette validation, décider si un index de site apporte une valeur supplémentaire au-delà du tableau de couverture déjà produit dans le résumé CI ; ne pas ajouter une page d'index par défaut. L'extension aux neuf familles attend les retours du pilote.
+
+## 12. Suivi de validation CI — 2026-12-02
+
+La première exécution des contrôles sur le commit de fusion de la PR #2008 a permis de distinguer les défauts du pilote des défauts de projection ou de validation déjà présents dans les fichiers concernés.
+
+### Constats de la première exécution
+
+- Le rendu Quarto complet du site a réussi.
+- Le validateur autonome du registre des idées reçues a réussi.
+- La suite Python a exécuté 858 tests, avec 3 échecs : un test du registre attendait `anchors` pour une preuve d'explication alors que deux entrées utilisaient `anchor` ; les projections de carte FR et EN étaient périmées ; le reste des tests a réussi.
+- L'audit navigateur a rendu les pages mais a rejeté le compagnon Practice RAG, qui ne déclarait pas sa couverture d'auto-vérification.
+- Le contrôle des délimiteurs mathématiques a détecté une formule affichée avec des délimiteurs `$` isolés dans la paire FR/EN de la page sur le surprisal.
+
+### Corrections apportées sur la branche de la PR #2008
+
+- Harmonisation des deux preuves d'explication RAG sur le format canonique `anchors: [memory-retention]`.
+- Ajout d'ancres explicites aux onze sections H2 des leçons RAG FR/EN, afin que la couverture de la page Practice soit vérifiable sans dépendre de titres traduits.
+- Ajout, dans les deux pages Practice RAG, du contrat `self-check-coverage` couvrant exactement les onze sections de la leçon et d'une courte auto-vérification orientée mécanismes et transfert.
+- Actualisation ciblée des deux projections générées de carte d'apprentissage pour refléter les titres de sections des compagnons Practice. Les titres sont dérivés des sources Quarto ; la vérification d'égalité avec le générateur reste à confirmer par CI.
+- Remplacement des délimiteurs isolés par `$$` dans la formule d'entropie croisée des pages FR et EN.
+
+### État et travail restant
+
+Les corrections sont présentes sur la branche, mais **elles ne sont pas considérées comme validées tant que les nouveaux jobs CI et Quarto ne sont pas terminés avec succès**. Contrôler en particulier :
+
+1. le test `test_checked_in_six_case_registry_has_valid_localized_evidence` ;
+2. les deux tests de fraîcheur de la carte d'apprentissage ;
+3. le contrôle de couverture des auto-vérifications et l'audit navigateur RAG FR/EN en desktop et mobile ;
+4. le contrôle des délimiteurs mathématiques et le rendu effectif de la formule ;
+5. les ancres HTML produites, l'accessibilité clavier/lecteur d'écran et les vues mobiles.
+
+Les revues par un novice et un lecteur technique restent à organiser. Les niveaux expérimentaux 2 d'EXP-01 et EXP-05 indiquent des protocoles conçus, non exécutés : il faut encore réaliser au moins trois expériences reproductibles, enregistrer mesures, résultats et limites, puis réviser les niveaux du registre sur preuves.
+
+Ne pas fusionner la PR #2008 avant les contrôles automatisés réussis. Ne pas clôturer l'issue #1633 avant la revue pédagogique et l'exécution des expériences prévues. Les revues manuelles d'accessibilité et les retours apprenants restent des validations humaines, non déductibles des rapports automatisés.
+
+### Second pass — contrat de navigation du compagnon Practice
+
+Le premier rerun sur le commit intermédiaire a révélé un défaut supplémentaire dans `check_page_metadata.py` : lorsque l'auto-vérification est portée par une page Practice, son bloc de métadonnées doit désigner exactement une leçon canonique dans `related`. Les compagnons RAG référençaient aussi context engineering et ICL, ce qui rendait la source de vérité ambiguë pour le contrôle de couverture.
+
+Correction appliquée : `related` ne conserve désormais que la leçon RAG correspondante dans chaque langue. Les renvois vers les autres notions restent dans le contenu éditorial des leçons ; ils ne sont pas supprimés du parcours conceptuel. Les projections FR/EN de la carte ont été ajustées pour refléter cette relation canonique unique.
+
+Le contrôle CI de ce commit intermédiaire a échoué à cette validation de métadonnées avant d'atteindre les validateurs suivants. Le job Quarto correspondant a été annulé par l'arrivée de commits plus récents. Il faut donc vérifier le nouveau HEAD complet ; aucun succès de CI/Quarto n'est encore revendiqué.
+
+
+## 13. Reprise du suivi — 2026-12-02 (HEAD `624fcb9`)
+
+### Validation automatisée confirmée
+
+Le rerun associé au HEAD `624fcb9344d07595cd8b8e07a65e251cc1cca7d1` a maintenant terminé avec succès :
+
+- **CI — succès** (run [46963584687](https://github.com/JM-Brun/llm-lab/actions/runs/46963584687)) : suite de tests, validation du registre des idées reçues, métadonnées et graphe pédagogique, catalogue/extractions, ressources, délimiteurs mathématiques, formatage Ruff, lint et mypy.
+- **Secret scanning — succès** (run [46963584681](https://github.com/JM-Brun/llm-lab/actions/runs/46963584681)).
+- **Quarto — encore en cours au moment de cette mise à jour** (run [46963584689](https://github.com/JM-Brun/llm-lab/actions/runs/46963584689)). La génération des fragments de chronologie, de carte/parcours et de graphe computationnel a réussi ; le rendu complet du site a réussi ; les contrôles des cartes, de l'export du graphe, de la parité de la chronologie et des liens locaux ont réussi. L'audit navigateur des pages pédagogiques bilingues est toujours en cours. Ne pas transformer cet état intermédiaire en succès complet du job.
+
+Le défaut résiduel du schéma D04 (`anchor` au lieu de `anchors`) est donc corrigé du point de vue de la CI : le job de tests complet et le job de qualité/domaines sont verts sur ce HEAD. Les validations navigateur ne sont pas encore closes.
+
+### Travail restant — ordre d'exécution
+
+1. **Terminer le job Quarto/browser** : attendre la fin de la revue Playwright des pages bilingues ; examiner le rapport et les captures publiés par le job ; traiter tout défaut bloquant et relancer les contrôles sur le nouveau HEAD si un correctif est nécessaire.
+2. **Contrôler les ancres réellement rendues** : vérifier les IDs HTML des onze sections des leçons RAG FR/EN et leur correspondance avec les marqueurs d'auto-vérification des pages Practice. Le validateur source et le rendu complet sont verts, mais conserver ce contrôle explicite dans la revue du résultat navigateur.
+3. **Faire la revue responsive et accessibilité** : tester les pages concernées sur petit écran, navigation clavier, ordre de focus, intitulés et retours des contrôles. Un audit navigateur automatisé ne constitue pas à lui seul une validation complète par lecteur d'écran.
+4. **Organiser deux relectures distinctes** : un novice doit pouvoir reconstruire la distinction et réussir les tâches sans indice implicite ; un lecteur technique doit vérifier les mécanismes, hypothèses, limites et corrigés. Consigner les retours observables et les modifications, pas seulement « relu ».
+5. **Exécuter au moins trois expériences reproductibles** selon `docs/experiment-protocol.md`. Commencer par EXP-01 (distribution/décodage), EXP-04 (teacher forcing/scoring/génération) et EXP-05 (chaîne RAG), en réutilisant les exemples et pages Practice existants. Pour chacune : hypothèse, configuration/version, données ou prompts, baseline, variables contrôlées, mesures, résultats, échecs, limites et instructions de reproduction. Une proposition de protocole ne vaut pas exécution.
+6. **Réviser les niveaux expérimentaux** dans `data/misconceptions.yml` uniquement après examen des résultats. À ce stade, EXP-01 et EXP-05 restent proposées/non exécutées ; EXP-04 doit également être exécutée avant toute revendication de couverture expérimentale démontrée. Ne pas agréger les dimensions en score global.
+7. **Mettre à jour issue #1633 et PR #2008** avec le résultat final du job Quarto, les éventuels correctifs et les preuves des revues/expériences. Garder la PR ouverte tant que ses contrôles ne sont pas tous terminés ; garder l'issue ouverte tant que les validations pédagogiques et expérimentales ne sont pas réalisées.
+
+### Hors périmètre de cette clôture
+
+- L'audit des neuf familles A–I (P1) n'est pas réalisé par le pilote de six cas.
+- L'index bilingue dérivé du registre (P3) reste à décider après retour d'usage ; le tableau de couverture CI existe déjà. Ne pas créer un index redondant par défaut.
+- Les requêtes inter-graphes Q1–Q7 de l'issue #1233 restent un chantier indépendant et doivent être exécutées/documentées avant toute décision sur Q8–Q12.
+- Les revues d'accessibilité et d'expérience apprenant des issues #1901 et #447 restent des validations humaines distinctes.
+
+**État de décision :** la validation Python/CI et le rendu complet Quarto sont réussis sur le HEAD indiqué ; le job Quarto/browser n'est pas encore terminé. Aucune fusion ni clôture de l'issue n'est justifiée à ce stade.

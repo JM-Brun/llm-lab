@@ -56,6 +56,8 @@ The metric, its threshold, and the protocol. A continuous or smoothed metric can
 Group A has 80% empirical accuracy and is consistent with calibration at that confidence level. Group B has 50% empirical accuracy despite 80% confidence, so it is overconfident in this sample. Calibration is assessed across groups of predictions, not inferred from the confidence of one answer; larger and representative samples are needed for a reliable estimate.
 </details>
 
+<a id="h01-benchmark-does-not-prove-human-understanding"></a>
+
 4. **A model scores highly on a well-defined summarization benchmark. Does that establish human-like understanding? What can you conclude instead?**
 
 <details>
@@ -63,6 +65,8 @@ Group A has 80% empirical accuracy and is consistent with calibration at that co
 
 It supports an operational claim: the model performs well on that benchmark, under its particular data, metric and protocol. It does not by itself establish human-like understanding, experience or intention. State the measured capability and its scope, then test generalization and failure cases separately.
 </details>
+
+**Success criterion:** limit the conclusion to the benchmark's task, data, metric, and protocol, then explicitly distinguish this performance from evidence of human-like understanding or subjective experience.
 
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/llm-limits.qmd) · [English](llm-limits.qmd)

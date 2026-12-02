@@ -17,13 +17,27 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["fr/rag-memory-boundaries", "fr/context-engineering", "fr/in-context-learning"]
+related: ["fr/rag-memory-boundaries"]
 tags: ["type:exercise-hub", "destination:practice", "topic:rag-memory-exercises", "level:applied", "language:fr", "status:published"]
 -->
 
+<!-- self-check-coverage: enforced -->
+<!-- self-check-covers: source-to-use-states rag-search-transmission rag-retrieval-context memory-retention rag-and-memory-purposes icl-context-use controlled-rag-experiment rag-security-governance rag-system-diagnostics rag-limitations rag-practice -->
+
+## Vérifier sa compréhension {#rag-memory-practice-checks}
+
+Avant de considérer ces exercices acquis, vérifiez que vous pouvez, sans reprendre le texte de la leçon :
+
+- reconstituer le trajet d'une information, de sa disponibilité externe jusqu'à son exploitation, en distinguant stockage, indexation, récupération et transmission ;
+- expliquer ce qui différencie RAG, mémoire applicative et *in-context learning*, et préciser dans quels cas les paramètres changent ;
+- localiser plusieurs défaillances possibles dans une chaîne RAG et associer chaque diagnostic à une trace observable ;
+- concevoir une comparaison contrôlée qui sépare qualité de récupération et qualité d'exploitation par le modèle.
+
+Si une distinction reste incertaine, reprenez l'exercice correspondant ci-dessous et justifiez votre réponse à partir du mécanisme, pas seulement du vocabulaire.
+
 [← Retour à l'approfondissement : RAG, mémoire et récupération documentaire](../rag-memory-boundaries.qmd)
 
-## 1. Identifier la frontière de transmission
+## 1. Identifier la frontière de transmission {#f05-transmission-boundary}
 
 Pour chaque situation, indiquez si l'information est effectivement transmise au modèle.
 
@@ -44,7 +58,9 @@ Pour chaque situation, indiquez si l'information est effectivement transmise au 
 
 </details>
 
-## 2. Diagnostiquer un RAG qui échoue
+**Critère de réussite :** distinguer disponibilité, récupération et transmission, puis classer correctement chaque situation sans confondre présence dans un système externe et présence dans le contexte du modèle.
+
+## 2. Diagnostiquer un RAG qui échoue {#g06-rag-failure-chain}
 
 Un assistant répond incorrectement à une question sur une règle interne. Le bon passage existe dans le corpus, mais n'apparaît pas dans la réponse.
 
@@ -56,6 +72,8 @@ Proposez au moins quatre points de contrôle, depuis la source jusqu'à la répo
 Vérifier successivement : (1) le document source est-il à jour et correctement ingéré ? (2) le parsing a-t-il conservé la règle et ses exceptions ? (3) le découpage a-t-il préservé le contexte ? (4) la requête et les filtres retrouvent-ils le bon passage ? (5) le classement le conserve-t-il ? (6) l'assemblage l'injecte-t-il sans troncature ? (7) le modèle l'utilise-t-il fidèlement ? Chaque étape doit laisser une trace observable afin de localiser la défaillance.
 
 </details>
+
+**Critère de réussite :** localiser au moins quatre points de défaillance possibles dans la chaîne source → ingestion → découpage → recherche → classement → transmission → exploitation et associer à chacun une trace observable.
 
 ## 3. Distinguer RAG, mémoire et ICL
 
@@ -73,7 +91,7 @@ Le manuel officiel relève principalement de la récupération documentaire/RAG.
 
 </details>
 
-## 4. Concevoir une expérience contrôlée
+## 4. Concevoir une expérience contrôlée {#f05-controlled-experiment}
 
 Vous disposez d'un modèle, d'un fait artificiel absent de ses connaissances initiales, d'un document qui contient ce fait et d'un moteur de recherche.
 
@@ -86,7 +104,9 @@ Comparer au minimum : A) aucun document ; B) document stocké mais non indexé ;
 
 </details>
 
-## 5. Séparer qualité de récupération et qualité d'exploitation
+**Critère de réussite :** définir des conditions qui isolent stockage, indexation, récupération et transmission, préciser les variables constantes et choisir des mesures qui vérifient réellement ce que le modèle reçoit.
+
+## 5. Séparer qualité de récupération et qualité d'exploitation {#g06-retrieval-vs-fidelity}
 
 Un système récupère correctement le bon passage dans 95 % des cas, mais ne produit une réponse fidèle que dans 65 % des cas où ce passage est présent. Que peut-on conclure ? Que faut-il tester ensuite ?
 
@@ -97,7 +117,9 @@ Le rappel de récupération est élevé, mais la présence du passage ne suffit 
 
 </details>
 
-## 6. Gouverner une mémoire
+**Critère de réussite :** interpréter les deux taux conditionnellement, ne pas assimiler rappel de récupération et fidélité de la réponse, et proposer un contrôle séparant qualité de recherche et qualité d'exploitation.
+
+## 6. Gouverner une mémoire {#govern-a-memory}
 
 Une mémoire contient deux préférences contradictoires, l'une datée d'il y a deux ans et l'autre de la semaine dernière. Décrivez comment le système devrait décider quoi rappeler et comment conserver la provenance.
 
@@ -108,8 +130,9 @@ Conserver les deux faits avec leurs dates et leurs sources plutôt que les fusio
 
 </details>
 
+**Critère de réussite :** conserver la provenance et la date des deux faits, expliciter la règle de priorité et indiquer quand une clarification est nécessaire.
 
-## 7. Distinguer connaissances paramétriques et informations fournies
+## 7. Distinguer connaissances paramétriques et informations fournies {#distinguish-parametric-knowledge-from-supplied-information}
 
 Un modèle répond à quatre situations : (A) il restitue un fait général appris pendant le pré-entraînement ; (B) son style a été modifié par fine-tuning ; (C) une valeur récente est récupérée dans un document puis transmise par RAG ; (D) un fait inédit est simplement ajouté au prompt. Pour chaque situation, indiquez où l'information est conservée, si les paramètres changent, si elle reste disponible après la requête et quelle limite empêche de conclure trop vite que le modèle « sait » le fait.
 
@@ -119,6 +142,8 @@ Un modèle répond à quatre situations : (A) il restitue un fait général appr
 A relève des paramètres issus du pré-entraînement, sans garantie de rappel exact. B relève d'une adaptation paramétrique qui modifie les continuations probables, sans transformer le modèle en base de données fiable. C relève d'un stockage externe et d'une récupération suivie d'une transmission au contexte ; mettre à jour la source ne nécessite pas de réentraîner le modèle. D relève du contexte de l'appel ; le modèle peut utiliser le fait sans mise à jour de ses paramètres, mais sa disponibilité ultérieure n'est pas garantie. Dans les quatre cas, une réponse correcte ne révèle pas à elle seule la provenance : il faut contrôler les données, le contexte et le protocole.
 
 </details>
+
+**Critère de réussite :** identifier pour chaque cas le lieu de conservation, l'éventuelle mise à jour des paramètres et la condition de disponibilité ultérieure, sans déduire la provenance de la seule réponse.
 
 ::: {.language-switch}
 **Langue :** [Français](rag-memory-boundaries.qmd) · [English](../../en/exercises/rag-memory-boundaries.qmd)
