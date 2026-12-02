@@ -59,7 +59,7 @@ Le même texte peut produire d'autres tokens et d'autres IDs avec un tokenizer d
 
 Comparons maintenant les deux encodages **du même préfixe exact** avec `tiktoken==0.14.0` :
 
-| Préfixe du fil rouge | Encodage | Nombre de tokens |
+| Préfixe étudié | Encodage | Nombre de tokens |
 |---|---|---:|
 | `C'est une bonne situation, ça, scribe ?` | `gpt2` | **15** |
 | Même préfixe | `cl100k_base` | **11** |
@@ -72,7 +72,7 @@ Le même texte peut produire des séquences différentes selon les règles de pr
 
 ## Une expérience mentale : que reçoit réellement le modèle ? {#experience-texte-ids}
 
-Reprenons le préfixe « C'est une bonne situation, ça, scribe ? ». Le fil rouge narratif du parcours se poursuit avec cette phrase : « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… ». Avant de parler de sens ou d'attention, suivons une seule occurrence à travers trois transformations :
+Reprenons le préfixe « C'est une bonne situation, ça, scribe ? » et considérons le début de la réponse : « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… ». Avant de parler de sens ou d'attention, suivons une seule occurrence à travers trois transformations :
 
 1. **Le texte est découpé.** Le tokenizer applique ses règles et produit une suite ordonnée de tokens. Les frontières ne sont pas nécessairement celles des mots visibles.
 2. **Les tokens deviennent des IDs.** Chaque token est remplacé par son indice dans le vocabulaire. Cet indice sert à retrouver une entrée ; ce n'est ni une mesure, ni une représentation sémantique.
@@ -147,11 +147,11 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 <details class="learning-resources">
 <summary>
   <span class="learning-resources__title">Ressources complémentaires</span>
-  <span class="learning-resources__description">Revoir le fil rouge, la chaîne complète et les frontières conceptuelles.</span>
+  <span class="learning-resources__description">Revoir le passage du texte aux représentations, la chaîne complète et les frontières conceptuelles.</span>
 </summary>
 ::: {.learning-resources__content}
 
-### Reprendre le fil vers les représentations
+### Poursuivre vers les représentations
 
 La suite du parcours examine séparément les objets que cette leçon vient de distinguer : le [lookup des embeddings](embedding-space.qmd), les [mécanismes positionnels](positional-encoding.qmd), puis les [représentations contextualisées](contextualized-representations.qmd). Ces étapes ne sont pas des opérations du tokenizer.
 
