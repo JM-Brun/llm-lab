@@ -136,3 +136,69 @@ model:
 - Vérifier les associations dans data/concepts.yml et maintenir les projections dérivées synchronisées ; les contrôles de fraîcheur doivent confirmer leur équivalence au générateur canonique.
 - Maintenir la distinction surprisal / entropie / entropie croisée / KL / loss.
 - Toute modification de la progression ou des frontières relève de #1666 ; la cohérence entre portes relève de #1513.
+
+
+## 1.8 Arbitrages éditoriaux — revue critique du 2 décembre 2026
+
+Cette section complète le périmètre et les frontières ci-dessus ; elle ne crée pas une nouvelle progression ni un nouveau chantier documentaire. Le suivi opérationnel reste l'issue [#1666](https://github.com/JM-Brun/llm-lab/issues/1666).
+
+### Décision centrale : enrichissement minimal, pas d'extension de cours
+
+La page canonique couvre déjà le parcours nécessaire : distribution prédictive → cible observée → surprisal → dépendance au contexte → entropie comme espérance → règle de chaîne → score de continuation → NLL. Elle distingue également génération, scoring/évaluation et apprentissage, et renvoie vers les leçons dédiées pour la vraisemblance, l'entropie croisée et la loss.
+
+En conséquence :
+- **Ne pas ajouter** une nouvelle section développant l'entropie croisée, la divergence KL, la perplexité, la calibration ou l'optimisation. Ces sujets appartiennent à leurs pages canoniques ; leur présence ici doit rester une transition courte et exacte.
+- **Ne pas ajouter** une démonstration générale de l'identité $H(q,p)=H(q)+D_{KL}(q\Vert p)$, ni une nouvelle dérivation de la loss. La page indique déjà que l'entropie croisée généralise la pénalité d'une cible observée et renvoie vers sa leçon.
+- **Conserver** le lien local entre surprisal et NLL : la NLL d'une continuation observée est la somme des surprisals conditionnels exprimés avec le logarithme naturel. Cette articulation est au cœur du sujet et ne doit pas être déplacée.
+- **Conserver** l'explication brève de la branche apprentissage dans l'ouverture et le résumé, mais ne pas laisser entendre que la loss ou les mises à jour de paramètres font partie du scoring évaluatif.
+- **Ne pas ajouter** une comparaison chiffrée artificielle de deux modèles, une visualisation supplémentaire ou un développement sur le codage tant qu'un besoin pédagogique précis n'est pas constaté. Le temps de lecture actuel est déjà proche de la cible éditoriale ; privilégier la précision et la suppression de redondances.
+
+### Vérifications et corrections ciblées à effectuer dans la page FR/EN
+
+1. Vérifier la cohérence entre la figure de distribution, sa légende, les probabilités du tableau et les calculs affichés. Les valeurs doivent toutes correspondre au même exemple ; ne pas réintroduire d'anciens chiffres d'une version antérieure.
+2. Relire le passage « propriétés du logarithme » : conserver l'additivité pour les événements indépendants et la règle de chaîne pour les événements dépendants. Garder la démonstration plus générale et ses hypothèses dans la page de mathématiques du language modeling.
+3. Vérifier que les notations distinguent systématiquement la distribution prédite $p_\theta$, la distribution empirique $P_{data}$ et une probabilité abstraite $p$ ; éviter de multiplier les conventions au-delà de ce qui aide effectivement le lecteur.
+4. Dans la partie sur les séquences, préserver le conditionnement par le contexte initial $c$ et les préfixes observés $y_{<t}$. Maintenir l'exemple à trois tokens comme illustration explicitement fictive, sans le présenter comme une mesure de GPT-2 ni comme une segmentation garantie par son tokenizer.
+5. Conserver l'explication du teacher forcing comme fourniture des préfixes réellement observés pour scorer les cibles successives. Ne pas le confondre avec la génération libre, le prefill/decode ou une mise à jour des paramètres.
+6. Dans « Du surprisal à la NLL », vérifier la formulation et les liens : la NLL séquentielle en nats est le surprisal total exprimé avec $\ln$ ; la vraisemblance et son agrégation relèvent de la page dédiée ; l'entropie croisée et la loss relèvent de leurs pages canoniques.
+7. Vérifier que la phrase sur la comparaison somme/moyenne ne suggère pas que la moyenne par token suffit à comparer des tokenizers différents. Garder les précautions détaillées et la perplexité dans la page de vraisemblance.
+8. Ne pas ajouter une section autonome sur la calibration : la mise en garde existante doit simplement éviter d'assimiler faible surprisal, confiance, exactitude factuelle et qualité. Si un développement est nécessaire, le renvoyer vers une page d'évaluation adaptée.
+9. Revoir la densité et les répétitions : chaque section doit apporter une étape distincte. Réduire les reformulations redondantes, mais ne supprimer ni l'exemple chiffré, ni la distinction marginal/conditionnel, ni la règle de chaîne, ni les réserves sur les tokenizers.
+10. Appliquer les mêmes décisions à la version anglaise : parité de fond et des équations, sans traduction mécanique ni ajout de contenu uniquement dans une langue.
+
+### Fil narratif implicite — contrainte de conservation
+
+Le dialogue qui ouvre l'exemple (la question sur la « bonne situation » adressée au scribe, puis la réponse sur l'absence de bonne ou de mauvaise situation) constitue un fil rouge discret. Il sert le raisonnement : il fournit un préfixe, une continuation observée, une cible dont on calcule le surprisal, puis un contexte qui permet d'illustrer la dépendance contextuelle et le scoring séquentiel.
+
+Le conserver comme référence implicite, sans expliquer la référence culturelle, sans ajouter de note « easter egg », sans multiplier les citations du dialogue et sans en faire le sujet de la page. Il doit rester compréhensible pour un lecteur qui ne reconnaît pas l'allusion. Les exemples doivent continuer à servir les notions mathématiques, et non l'inverse.
+
+### Répartition des responsabilités
+
+| Élément | Emplacement propriétaire | Traitement dans cette page |
+|---|---|---|
+| Surprisal d'une cible, unités, contexte, entropie prédictive, règle de chaîne | Cette page Deepen | Explication et exemples calculés |
+| Vraisemblance, log-vraisemblance, agrégation, perplexité et comparaison de tokenizers | Page canonique de vraisemblance | Définition détaillée ; renvoi depuis cette page |
+| Entropie croisée et divergence KL | Page canonique d'entropie croisée / mathématiques | Intuition minimale et renvoi ; pas de dérivation dupliquée |
+| Loss, gradients et mise à jour des paramètres | Pages canoniques d'entraînement | Mention de la frontière scoring/apprentissage uniquement |
+| Expériences de variation de probabilités et de distributions | Practice — `experience-information-theory` | Lien seulement ; ne pas réintégrer les exercices dans la leçon |
+| Métadonnées, concepts et relations | Page-map et registres canoniques | Ne pas créer de registre ou d'identifiant concurrent |
+
+Les expériences guidées et les calculs à réaliser restent dans Practice ; la page principale peut conserver un exemple démonstratif entièrement travaillé.
+
+### Ordre de reprise
+
+1. Vérifier d'abord les valeurs et la figure sur la version actuellement publiée.
+2. Faire une passe de précision scientifique sur les points 2 à 8 ci-dessus, sans ajouter de nouvelle section si une reformulation locale suffit.
+3. Réduire les répétitions pour maintenir une durée de lecture proche de la cible de 15 minutes ; ne pas rallonger pour satisfaire une liste de notions.
+4. Répercuter les corrections en anglais et contrôler la parité des équations et des liens.
+5. Vérifier les destinations canoniques et Practice, puis le rendu desktop/mobile et l'accessibilité.
+6. Documenter les résultats réels dans #1666 ; ne pas déclarer un contrôle visuel, un build ou une validation apprenant qui n'a pas été effectué.
+
+Toute proposition d'ajout doit répondre à deux questions avant intégration : quelle incompréhension précise résout-elle, et quelle autre page serait alors redondante ? Si aucune réponse claire n'est disponible, ne pas ajouter le contenu.
+
+
+### 1.9 Précisions factuelles issues du contrôle de la page publiée
+
+- La distribution actuellement utilisée par la page est **0,60 / 0,20 / 0,10 / 0,10** pour `Vous`, `Je`, `Moi`, `Oui`. Elle conduit à un surprisal de `Vous` d'environ **0,737 bit** et à une entropie d'environ **1,571 bit**. Ne pas réintroduire la distribution différente `0,80 / 0,10 / 0,05 / 0,05` citée par erreur dans la première synthèse de revue : elle ne correspond pas à la page actuellement publiée.
+- Le bandeau de la page indique actuellement **environ 16 minutes**. La cible de 15 minutes figurant dans le suivi est une cible éditoriale, pas une durée mesurée. Ne pas raccourcir mécaniquement la page pour obtenir exactement 15 minutes ; réduire uniquement les répétitions identifiées et conserver les explications nécessaires à la compréhension.
+- La figure, son texte alternatif, le tableau et les calculs doivent rester alignés sur cette distribution unique. La vérification de leur cohérence est un contrôle à effectuer, pas un défaut déjà constaté.
