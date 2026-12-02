@@ -1,5 +1,9 @@
 # Audit-skill validation — Transformer attention route (2026-11-06)
 
+> **Lifecycle reconciliation — 2026-12-02:** The implementation and validation described as pending below were completed in [PR #574](https://github.com/JM-Brun/llm-lab/pull/574), merged 2026-11-06. Its [Python CI run](https://github.com/JM-Brun/llm-lab/actions/runs/42184274043) and [Quarto/browser run](https://github.com/JM-Brun/llm-lab/actions/runs/42184274009) both succeeded. The Quarto workflow ran the rendered bilingual learning-page/concept-navigation browser audit and uploaded its screenshots/report; the browser step was not skipped. Therefore the statement that the actual browser result was pending is historical and superseded.
+>
+> This is automated rendered-browser evidence for that PR head, not manual screen-reader/touch validation or learner-comprehension evidence. Keep the report in `docs/audits/` as a record of the skill-application pilot and its evidence boundary, not as a live task list or archive candidate.
+>
 **Repository:** `JM-Brun/llm-lab`  
 **Baseline inspected:** `main`, 2026-11-06  
 **Purpose:** exercise the specialist audit skills against a real bilingual concept route, identify missing skill boundaries, and verify that findings can lead to bounded, testable corrections.
@@ -78,7 +82,7 @@ The implementation source validates 2-D single-head inputs, shape compatibility,
 - **Severity:** observation / P2.
 - **Evidence:** source pages contain interactive disclosures, SVG diagrams, equations and generated route context. The existing browser harness has a bounded page inventory and conditional workflow execution; no run covering this full route was observed in this audit.
 - **Impact:** source parity and Quarto compilation do not prove responsive layout, browser interaction, keyboard operation or accessibility exposure on these pages.
-- **Action in this PR:** added the optional score-scaling page to the existing route-context browser inventory, asserted its computation-stage and optional-role semantics, and enabled the browser-review workflow for the `improve/audit-skills-*` branch family. The actual browser result remains pending. Do not claim accessibility conformance from source inspection or an Axe pass alone.
+- **Action in PR #574:** added the optional score-scaling page to the existing route-context browser inventory, asserted its computation-stage and optional-role semantics, and enabled the browser-review workflow for the `improve/audit-skills-*` branch family. The rendered browser audit subsequently ran and passed on that PR head (see the lifecycle note above). Do not claim accessibility conformance from source inspection or an Axe pass alone.
 
 ## 6. Skill-design conclusions
 
