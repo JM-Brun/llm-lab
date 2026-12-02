@@ -1,5 +1,9 @@
 # Training-example Practice transfer exercises — 2026-11-25
 
+> **Lifecycle — implementation integrated (2026-12-02):** The two bilingual transfer scenarios documented here were integrated by [PR #1627](https://github.com/JM-Brun/llm-lab/pull/1627), merged 2026-11-25. On its merge commit, the Python CI suite, Python quality/domain checks, full Quarto render and GitHub Pages deployment, and secret scanning all completed successfully. This confirms integration and site publication; the Quarto workflow did not run a separate Chromium browser audit, so no fresh screenshot, viewport, keyboard or screen-reader review is claimed here.
+>
+> The remaining human-evidence boundaries are separate: manual Q/K/V/computational-spine accessibility is deferred under [#1901](https://github.com/JM-Brun/llm-lab/issues/1901); the independent learner pilot remains owned by [#447](https://github.com/JM-Brun/llm-lab/issues/447) and gated by #1901. Keep this file as the implementation/design record, not a live task list.
+>
 ## Scope
 
 Extend the existing bilingual Practice companions for the Build lesson on training examples. This implements the bounded follow-up identified by the source audit `training-example-practice-gaps-2026-11-25.md`.
@@ -26,7 +30,7 @@ The four existing checks are retained and made slightly more diagnostic with hin
 - Keep the FR/EN task structure, numerical data, calculations and conclusions equivalent.
 - No concept registry, guided-route or knowledge-graph change is required: page identities and lesson-to-companion relations are unchanged. The generated bilingual map data must still be refreshed for the revised page summaries and section headings.
 
-## Validation required
+## Validation checklist at authoring time (historical)
 
 Run the existing Python and Quarto/site workflows on the final PR head. Inspect both rendered companions for:
 - all six questions and their answer disclosures;
