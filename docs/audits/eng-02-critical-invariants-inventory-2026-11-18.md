@@ -4,6 +4,8 @@
 **Référence inspectée :** `71f87f8d633e1a7a4fdcf1ac82b29bda181b307d`  
 **Statut :** périmètre de dix domaines approuvé ; inventaire candidat ; dénominateur non approuvé ; ENG-02 = **not measured**.
 
+> **Cycle de vie (2026-12-02) :** ce document conserve l'inventaire candidat, les analyses de granularité et les protocoles de preuve comme dossier historique. Les 48 lignes initiales ont été retirées comme dénominateur ; aucun dénominateur atomique approuvé ni résultat de sensibilité aux mutations n'est établi. ENG-02 reste **not measured** dans le contrat KPI de [`docs/project-kpis.md`](../project-kpis.md). L'issue propriétaire #1269 est fermée : les listes de mutations et étapes de reprise ci-dessous décrivent les propositions de l'audit, pas un backlog actif ni une autorisation d'exécution. Ne publier aucun pourcentage et ne prétendre à aucune sensibilité démontrée sans inventaire approuvé et résultats d'exécution traçables. Toute reprise future nécessite une décision et un propriétaire opérationnel explicites.
+
 ## 1. Objet et règle de comptage
 
 L'inventaire transforme le périmètre approuvé en propriétés comportementales distinctes, chacune reliée à une preuve de test. Il ne compte ni fonctions, ni cas paramétrés, ni lignes couvertes, ni méthodes de test.

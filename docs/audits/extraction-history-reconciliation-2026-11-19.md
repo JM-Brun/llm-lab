@@ -7,6 +7,24 @@
 
 This is a conservative, evidence-linked reconciliation. A historical proposal is not proof of canonical integration. No canonical record, relation, route, source or validator rule is changed by this audit.
 
+## Lifecycle reconciliation — 2026-12-02
+
+This report remains a **historical evidence record** for the 2026-11-19 extraction snapshot and its source/extraction comparisons. Its detailed inventories, semantic comparisons, negative decisions and limitations are retained; they are not a current work queue.
+
+The ordered actions in section 7 describe the state at the audit date. In particular, its first two actions are superseded by the completed 36-record comparison documented in section 4. Do not restart those steps or treat the historical CI caveat as evidence about current `main`.
+
+Current ownership is split by information type:
+
+- [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) owns current source-by-source provenance, scan dispositions and source-to-page/concept reconciliation.
+- [#1226](https://github.com/JM-Brun/llm-lab/issues/1226) owns the extraction/source/scan/locator contract and validator coverage. Its later contract-matrix and corpus work supersedes this report's historical test-planning sequence; this report does not certify current validator execution.
+- [#1233](https://github.com/JM-Brun/llm-lab/issues/1233) owns evidence-aware cross-domain traversal; [#416](https://github.com/JM-Brun/llm-lab/issues/416) and [#512](https://github.com/JM-Brun/llm-lab/issues/512) retain their respective conceptual-relation and provenance/interoperability semantics.
+- [#1741](https://github.com/JM-Brun/llm-lab/issues/1741) owns page-level source diversity and corpus adequacy.
+- [#1269](https://github.com/JM-Brun/llm-lab/issues/1269) is closed. ENG-02 remains **not measured**; this report supplies no approved denominator or mutation-sensitivity result.
+
+No historical scan, mapping, source event or canonical relation is migrated by this lifecycle note. Any newly demonstrated gap belongs in its existing owner issue; do not create a duplicate task list here.
+
+---
+
 ## 1. Executive findings
 
 The repository inventory documents 36 extraction-level `scan` blocks and 28 `canonical_mapping` blocks. Direct inspection of all 96 extraction files first found 35 blocks; a second locator allowing leading whitespace identified the missing 36th block in `bdtech-next-concept-modeling-2026.yml`. The 36-file inventory is now reconciled. All 36 corresponding source records exist and have `scan_history` entries.
