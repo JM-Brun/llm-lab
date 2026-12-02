@@ -397,3 +397,37 @@ Indicateurs : entrées auditées/non auditées ; niveaux de couverture par famil
 ## 12. Prochaine action
 
 La prochaine tranche est la validation technique et éditoriale de la PR #2008 : CI, rendu Quarto, inspection des ancres et relecture ciblée. Après cette validation, décider si un index de site apporte une valeur supplémentaire au-delà du tableau de couverture déjà produit dans le résumé CI ; ne pas ajouter une page d'index par défaut. L'extension aux neuf familles attend les retours du pilote.
+
+## 12. Suivi de validation CI — 2026-12-02
+
+La première exécution des contrôles sur le commit de fusion de la PR #2008 a permis de distinguer les défauts du pilote des défauts de projection ou de validation déjà présents dans les fichiers concernés.
+
+### Constats de la première exécution
+
+- Le rendu Quarto complet du site a réussi.
+- Le validateur autonome du registre des idées reçues a réussi.
+- La suite Python a exécuté 858 tests, avec 3 échecs : un test du registre attendait `anchors` pour une preuve d'explication alors que deux entrées utilisaient `anchor` ; les projections de carte FR et EN étaient périmées ; le reste des tests a réussi.
+- L'audit navigateur a rendu les pages mais a rejeté le compagnon Practice RAG, qui ne déclarait pas sa couverture d'auto-vérification.
+- Le contrôle des délimiteurs mathématiques a détecté une formule affichée avec des délimiteurs `$` isolés dans la paire FR/EN de la page sur le surprisal.
+
+### Corrections apportées sur la branche de la PR #2008
+
+- Harmonisation des deux preuves d'explication RAG sur le format canonique `anchors: [memory-retention]`.
+- Ajout d'ancres explicites aux onze sections H2 des leçons RAG FR/EN, afin que la couverture de la page Practice soit vérifiable sans dépendre de titres traduits.
+- Ajout, dans les deux pages Practice RAG, du contrat `self-check-coverage` couvrant exactement les onze sections de la leçon et d'une courte auto-vérification orientée mécanismes et transfert.
+- Actualisation ciblée des deux projections générées de carte d'apprentissage pour refléter les titres de sections des compagnons Practice. Les titres sont dérivés des sources Quarto ; la vérification d'égalité avec le générateur reste à confirmer par CI.
+- Remplacement des délimiteurs isolés par `$$` dans la formule d'entropie croisée des pages FR et EN.
+
+### État et travail restant
+
+Les corrections sont présentes sur la branche, mais **elles ne sont pas considérées comme validées tant que les nouveaux jobs CI et Quarto ne sont pas terminés avec succès**. Contrôler en particulier :
+
+1. le test `test_checked_in_six_case_registry_has_valid_localized_evidence` ;
+2. les deux tests de fraîcheur de la carte d'apprentissage ;
+3. le contrôle de couverture des auto-vérifications et l'audit navigateur RAG FR/EN en desktop et mobile ;
+4. le contrôle des délimiteurs mathématiques et le rendu effectif de la formule ;
+5. les ancres HTML produites, l'accessibilité clavier/lecteur d'écran et les vues mobiles.
+
+Les revues par un novice et un lecteur technique restent à organiser. Les niveaux expérimentaux 2 d'EXP-01 et EXP-05 indiquent des protocoles conçus, non exécutés : il faut encore réaliser au moins trois expériences reproductibles, enregistrer mesures, résultats et limites, puis réviser les niveaux du registre sur preuves.
+
+Ne pas fusionner la PR #2008 avant les contrôles automatisés réussis. Ne pas clôturer l'issue #1633 avant la revue pédagogique et l'exécution des expériences prévues. Les revues manuelles d'accessibilité et les retours apprenants restent des validations humaines, non déductibles des rapports automatisés.
