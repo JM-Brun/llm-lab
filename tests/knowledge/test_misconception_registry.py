@@ -35,7 +35,6 @@ def _valid_record() -> dict[str, Any]:
                         {
                             "page_id": f"{language}/lesson",
                             "anchors": ["lesson-anchor"],
-                            "rationale": "The canonical explanation is localized.",
                         }
                     ],
                 },
@@ -47,7 +46,6 @@ def _valid_record() -> dict[str, Any]:
                             "page_id": f"{language}/practice",
                             "anchor": "task-anchor",
                             "question": 1,
-                            "rationale": "The learner must reconstruct the mechanism.",
                         }
                     ],
                 },
@@ -59,7 +57,6 @@ def _valid_record() -> dict[str, Any]:
                             "document": "docs/protocol.md",
                             "anchor": "protocol",
                             "status": "proposed",
-                            "rationale": "The proposal defines controls and measurements.",
                         }
                     ],
                 },
