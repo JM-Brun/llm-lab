@@ -169,7 +169,7 @@ $$
 
 L'entropie est donc l'espérance du surprisal lorsque l'issue est tirée selon cette distribution. Calculons-la pour notre exemple en pondérant le surprisal de chaque issue par sa probabilité :
 
-| Token | Probabilité | Surprisal | Contribution $p(x)I(x)$ |
+| Token | Probabilité conditionnelle | Surprisal conditionnel | Contribution $p_\theta(v\mid c)I_\theta(v\mid c)$ |
 |---|---:|---:|---:|
 | `Je` | $0{,}70$ | $0{,}51$ bit | $0{,}36$ bit |
 | `Vous` | $0{,}10$ | $3{,}32$ bits | $0{,}33$ bit |
@@ -179,7 +179,7 @@ L'entropie est donc l'espérance du surprisal lorsque l'issue est tirée selon c
 Ainsi,
 
 $$
-H(X\mid c)
+H_2(X\mid c)
 \approx0{,}36+0{,}33+0{,}41+0{,}22
 \approx1{,}32\text{ bits}.
 $$
@@ -204,7 +204,7 @@ $$
 
 où $I(y\mid x)=-\log_2 p(y\mid x)$ est l'information apportée par $y$ une fois $x$ connu.
 
-Pour une continuation de $T$ tokens $y_{1:T}$ évaluée après un contexte initial $c$, la règle de chaîne donne :
+Pour une continuation de $T$ tokens $y_{1:T}$ évaluée après un contexte initial $c$, notons $y_t$ le token à la position $t$ et $y_{<t}$ les tokens de cette continuation qui le précèdent. La règle de chaîne donne :
 
 $$
 p_\theta(y_{1:T}\mid c)
@@ -235,11 +235,11 @@ Supposons qu'un modèle attribue successivement les probabilités conditionnelle
 Après un contexte initial $c$, la probabilité conditionnelle de cette continuation est :
 
 $$
-p_\theta(x_1,x_2,x_3\mid c)
+p_\theta(y_1,y_2,y_3\mid c)
 =
-p_\theta(x_1\mid c)
-\,p_\theta(x_2\mid c,x_1)
-\,p_\theta(x_3\mid c,x_1,x_2)
+p_\theta(y_1\mid c)
+\,p_\theta(y_2\mid c,y_1)
+\,p_\theta(y_3\mid c,y_1,y_2)
 =
 \frac12\times\frac14\times\frac18
 =
@@ -269,7 +269,7 @@ Ici, $c$ désigne le contexte disponible, $z_v$ le logit du token candidat $v$, 
 
 Pour évaluer une continuation observée, on utilise ensuite les tokens cibles réels. On parle souvent de *scoring avec teacher forcing* : à chaque position, le modèle reçoit le contexte initial et les tokens précédents de la continuation observée, plutôt que des tokens qu'il aurait lui-même générés. Dans un Transformer causal, les positions peuvent être traitées ensemble lors d'un seul *forward pass* : les entrées et les cibles sont décalées d'une position, et le masque causal empêche chaque position d'accéder aux tokens futurs. Cette procédure permet de scorer une séquence connue ; elle ne met pas à jour les paramètres.
 
-Notons $y_{1:T}$ la continuation observée de $T$ tokens, $y_t$ le token cible à la position $t$, et $y_{<t}$ les tokens de cette continuation qui le précèdent. Le contexte initial $c$ est ajouté à ce préfixe. Pour le premier token cible $y_1$, on calcule :
+Pour la première position, dont la cible est $y_1$, le surprisal local est :
 
 $$
 I_\theta(y_1\mid c)
