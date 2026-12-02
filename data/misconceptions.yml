@@ -177,11 +177,11 @@ misconceptions:
               question: 11
               rationale: "La tâche demande de tester la provenance d'une préférence au lieu de l'inférer de la seule réponse."
             - page_id: fr/rag-memory-boundaries-exercises
-              anchor: gouverner-une-memoire
+              anchor: govern-a-memory
               question: 6
               rationale: "L'exercice traite la conservation, la fraîcheur et la provenance des souvenirs."
             - page_id: fr/rag-memory-boundaries-exercises
-              anchor: distinguer-connaissances-parametriques-et-informations-fournies
+              anchor: distinguish-parametric-knowledge-from-supplied-information
               question: 7
               rationale: "L'exercice distingue stockage paramétrique, récupération externe et contexte."
         experiment:
