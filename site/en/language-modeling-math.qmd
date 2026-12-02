@@ -192,7 +192,7 @@ g(u+v)
 \end{aligned}
 $$
 
-Thus $g$ is additive on the non-negative reals. Moreover, strict monotonicity of $I$ implies that $g$ is strictly increasing. An additive monotone function on the non-negative reals must be linear: $g(u)=ku$, with $k>0$. Returning to $p$ gives:
+Thus $g$ is additive on the non-negative reals. Moreover, strict monotonicity of $I$ implies that $g$ is strictly increasing. To see why this forces linearity, set $k=g(1)>0$. Additivity gives $g(r)=kr$ for every positive rational $r$. For any real $u\geq0$, bound $u$ between two sequences of rationals $r_n\leq u\leq s_n$ that converge to $u$. Monotonicity gives $kr_n\leq g(u)\leq ks_n$; taking limits yields $g(u)=ku$. Returning to $p$ gives:
 
 $$
 I(p)=g(-\ln p)=-k\ln p.
