@@ -2,6 +2,8 @@
 
 import json
 import platform
+import random
+from bisect import bisect_right
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 
@@ -77,18 +79,17 @@ class DecodingScenario:
                 raise ValueError("sample_count must be a positive integer")
             if isinstance(self.seed, bool) or not isinstance(self.seed, int) or self.seed < 0:
                 raise ValueError("seed must be a non-negative integer")
-            rng = np.random.default_rng(self.seed)
-            draws = rng.choice(
-                probabilities.shape[0],
-                size=self.sample_count,
-                p=probabilities,
-            )
-            counts = np.bincount(draws, minlength=probabilities.shape[0])
+            rng = random.Random(self.seed)
+            cumulative = np.cumsum(probabilities).tolist()
+            counts = [0] * probabilities.shape[0]
+            for _ in range(self.sample_count):
+                index = min(bisect_right(cumulative, rng.random()), len(counts) - 1)
+                counts[index] += 1
             selected_index = None
             sample_count = self.sample_count
             seed = self.seed
-            sample_counts = counts.tolist()
-            sample_frequencies = (counts / self.sample_count).tolist()
+            sample_counts = counts
+            sample_frequencies = [count / self.sample_count for count in counts]
 
         return DecodingMeasurement(
             strategy=self.strategy,
@@ -130,7 +131,7 @@ def run_experiment(logits: FloatArray, scenarios: Sequence[DecodingScenario]) ->
         numpy=np.__version__,
         platform=platform.platform(),
         randomness=(
-            "seeded categorical sampling with NumPy default_rng "
+            "seeded categorical sampling with random.Random "
             "(seed=42, 10000 draws per sampled scenario); greedy is deterministic"
         ),
         results=[scenario.evaluate(logits) for scenario in scenarios],
