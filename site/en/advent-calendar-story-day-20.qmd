@@ -57,9 +57,9 @@ The entire behavior is contained in the factor \(1-\eta\). Start at \(\theta_0=1
 - If \(\eta=2\), the factor is \(-1\): the iterates alternate between two points with the same magnitude. They do not converge.
 - If \(\eta>2\), the factor's absolute value exceeds 1: the magnitude grows at every step and the iterates diverge.
 
-![Three gradient-descent trajectories on the same parabola: convergence without oscillation, damped oscillation, and divergence.](../images/advent-learning-rate-regimes-en.svg){#fig-advent-learning-rate-regimes-en fig-alt="Three sequences start at theta equal to 1. With eta equal to 0.5 they converge without changing sign; with eta equal to 1.5 they alternate in sign while approaching zero; with eta equal to 2.2 they alternate while moving away." width=100%}
+![Parameter theta across iterations: monotone convergence, oscillating convergence, and divergence.](../images/advent-learning-rate-regimes-en.svg){#fig-advent-learning-rate-regimes-en fig-alt="Three sequences start at theta equal to 1. With eta equal to 0.5 they converge without changing sign; with eta equal to 1.5 they alternate in sign while approaching zero; with eta equal to 2.2 they alternate while moving away." width=100%}
 
-*Constructed example: \(\theta_0=1\), curvature \(\lambda=1\), and constant rates \(\eta=0.5\), \(1.5\), and \(2.2\). This illustrates the exact update rule, not a measurement from LLM training.*
+*Constructed example: \(\theta_0=1\), curvature \(\lambda=1\), and constant rates \(\eta=0.5\), \(1.5\), and \(2.2\). The plot shows successive iterates, not a measurement from LLM training.*
 
 The strict convergence condition is therefore:
 
