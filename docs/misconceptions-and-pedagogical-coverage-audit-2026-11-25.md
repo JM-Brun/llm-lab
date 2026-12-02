@@ -439,3 +439,35 @@ Le premier rerun sur le commit intermédiaire a révélé un défaut supplément
 Correction appliquée : `related` ne conserve désormais que la leçon RAG correspondante dans chaque langue. Les renvois vers les autres notions restent dans le contenu éditorial des leçons ; ils ne sont pas supprimés du parcours conceptuel. Les projections FR/EN de la carte ont été ajustées pour refléter cette relation canonique unique.
 
 Le contrôle CI de ce commit intermédiaire a échoué à cette validation de métadonnées avant d'atteindre les validateurs suivants. Le job Quarto correspondant a été annulé par l'arrivée de commits plus récents. Il faut donc vérifier le nouveau HEAD complet ; aucun succès de CI/Quarto n'est encore revendiqué.
+
+
+## 13. Reprise du suivi — 2026-12-02 (HEAD `624fcb9`)
+
+### Validation automatisée confirmée
+
+Le rerun associé au HEAD `624fcb9344d07595cd8b8e07a65e251cc1cca7d1` a maintenant terminé avec succès :
+
+- **CI — succès** (run [46963584687](https://github.com/JM-Brun/llm-lab/actions/runs/46963584687)) : suite de tests, validation du registre des idées reçues, métadonnées et graphe pédagogique, catalogue/extractions, ressources, délimiteurs mathématiques, formatage Ruff, lint et mypy.
+- **Secret scanning — succès** (run [46963584681](https://github.com/JM-Brun/llm-lab/actions/runs/46963584681)).
+- **Quarto — encore en cours au moment de cette mise à jour** (run [46963584689](https://github.com/JM-Brun/llm-lab/actions/runs/46963584689)). La génération des fragments de chronologie, de carte/parcours et de graphe computationnel a réussi ; le rendu complet du site a réussi ; les contrôles des cartes, de l'export du graphe, de la parité de la chronologie et des liens locaux ont réussi. L'audit navigateur des pages pédagogiques bilingues est toujours en cours. Ne pas transformer cet état intermédiaire en succès complet du job.
+
+Le défaut résiduel du schéma D04 (`anchor` au lieu de `anchors`) est donc corrigé du point de vue de la CI : le job de tests complet et le job de qualité/domaines sont verts sur ce HEAD. Les validations navigateur ne sont pas encore closes.
+
+### Travail restant — ordre d'exécution
+
+1. **Terminer le job Quarto/browser** : attendre la fin de la revue Playwright des pages bilingues ; examiner le rapport et les captures publiés par le job ; traiter tout défaut bloquant et relancer les contrôles sur le nouveau HEAD si un correctif est nécessaire.
+2. **Contrôler les ancres réellement rendues** : vérifier les IDs HTML des onze sections des leçons RAG FR/EN et leur correspondance avec les marqueurs d'auto-vérification des pages Practice. Le validateur source et le rendu complet sont verts, mais conserver ce contrôle explicite dans la revue du résultat navigateur.
+3. **Faire la revue responsive et accessibilité** : tester les pages concernées sur petit écran, navigation clavier, ordre de focus, intitulés et retours des contrôles. Un audit navigateur automatisé ne constitue pas à lui seul une validation complète par lecteur d'écran.
+4. **Organiser deux relectures distinctes** : un novice doit pouvoir reconstruire la distinction et réussir les tâches sans indice implicite ; un lecteur technique doit vérifier les mécanismes, hypothèses, limites et corrigés. Consigner les retours observables et les modifications, pas seulement « relu ».
+5. **Exécuter au moins trois expériences reproductibles** selon `docs/experiment-protocol.md`. Commencer par EXP-01 (distribution/décodage), EXP-04 (teacher forcing/scoring/génération) et EXP-05 (chaîne RAG), en réutilisant les exemples et pages Practice existants. Pour chacune : hypothèse, configuration/version, données ou prompts, baseline, variables contrôlées, mesures, résultats, échecs, limites et instructions de reproduction. Une proposition de protocole ne vaut pas exécution.
+6. **Réviser les niveaux expérimentaux** dans `data/misconceptions.yml` uniquement après examen des résultats. À ce stade, EXP-01 et EXP-05 restent proposées/non exécutées ; EXP-04 doit également être exécutée avant toute revendication de couverture expérimentale démontrée. Ne pas agréger les dimensions en score global.
+7. **Mettre à jour issue #1633 et PR #2008** avec le résultat final du job Quarto, les éventuels correctifs et les preuves des revues/expériences. Garder la PR ouverte tant que ses contrôles ne sont pas tous terminés ; garder l'issue ouverte tant que les validations pédagogiques et expérimentales ne sont pas réalisées.
+
+### Hors périmètre de cette clôture
+
+- L'audit des neuf familles A–I (P1) n'est pas réalisé par le pilote de six cas.
+- L'index bilingue dérivé du registre (P3) reste à décider après retour d'usage ; le tableau de couverture CI existe déjà. Ne pas créer un index redondant par défaut.
+- Les requêtes inter-graphes Q1–Q7 de l'issue #1233 restent un chantier indépendant et doivent être exécutées/documentées avant toute décision sur Q8–Q12.
+- Les revues d'accessibilité et d'expérience apprenant des issues #1901 et #447 restent des validations humaines distinctes.
+
+**État de décision :** la validation Python/CI et le rendu complet Quarto sont réussis sur le HEAD indiqué ; le job Quarto/browser n'est pas encore terminé. Aucune fusion ni clôture de l'issue n'est justifiée à ce stade.
