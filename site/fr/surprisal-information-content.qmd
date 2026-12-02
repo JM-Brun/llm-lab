@@ -47,15 +47,18 @@ Dans cette expression :
 
 - $x_{<t}$ désigne la séquence des tokens qui précèdent la position $t$ ;
 - $\theta$ représente l'ensemble des paramètres appris par le modèle ;
-- $f_\theta$ désigne la fonction qui réalise la passe avant (*forward pass*) et calcule les logits. Ce n'est pas une couche unique : dans un Transformer décodeur de type GPT, elle compose l'entrée du réseau (embeddings des tokens et information positionnelle), une pile de $L$ blocs Transformer, puis une tête de sortie (*LM head*). Chaque bloc combine notamment attention auto-régressive, réseau feed-forward (MLP), connexions résiduelles et normalisation. La représentation finale de la dernière position du contexte est projetée vers les $|\mathcal V|$ dimensions du vocabulaire ; on obtient ainsi un score non normalisé par token candidat. Les détails d'injection de la position et de normalisation varient selon les architectures ;
+- $f_\theta$ désigne le calcul effectué par le réseau jusqu'aux logits : c'est le *forward pass* (ou passe avant). Il transforme le contexte en scores non normalisés pour les tokens du vocabulaire. Son fonctionnement est détaillé dans la page [La passe avant (*forward pass*)](forward-pass.qmd) ;
 - $\operatorname{softmax}$ transforme ces scores en probabilités dont la somme vaut $1$ ;
 - le symbole $\cdot$ signifie que l'on considère ici tous les tokens possibles, et non un token particulier.
 
 Ainsi, $p_\theta(\cdot\mid x_{<t})$ désigne la distribution des prochains tokens possibles. Pour un token précis $x_t$, $p_\theta(x_t\mid x_{<t})$ désigne la probabilité que le modèle lui attribue dans ce contexte.
 
 Le mécanisme prédictif est commun aux trois usages de cette distribution, mais ils ne constituent pas une seule boucle d'exécution :
+
 - **Génération :** le décodage choisit un token, le réinjecte dans le contexte, puis demande une nouvelle prédiction ;
+
 - **Scoring / évaluation :** les tokens de la continuation sont déjà connus. Le *teacher forcing* fournit les préfixes observés pour calculer leurs probabilités ; un Transformer causal peut traiter plusieurs positions ensemble grâce au masque causal ;
+
 - **Apprentissage :** les probabilités des cibles servent à calculer une loss ; la rétropropagation calcule les gradients, puis l'optimiseur met à jour les paramètres.
 
 Ici, nous suivons le scoring : la continuation est déjà observée et nous mesurons la probabilité que le modèle lui attribue, sans lui demander de choisir librement la suite et sans mettre à jour ses paramètres.

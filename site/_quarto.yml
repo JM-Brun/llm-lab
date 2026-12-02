@@ -667,6 +667,7 @@ website:
                 - section: "Formalisation probabiliste et chaîne de l’entraînement"
                   contents:
                     - fr/surprisal-information-content.qmd
+                    - fr/forward-pass.qmd
                     - fr/language-modeling-math.qmd
                     - fr/mathematical-foundations.qmd
                     - fr/score-centering.qmd
@@ -945,6 +946,7 @@ website:
                 - section: "Probabilistic formalization and the training chain"
                   contents:
                     - en/surprisal-information-content.qmd
+                    - en/forward-pass.qmd
                     - en/language-modeling-math.qmd
                     - en/mathematical-foundations.qmd
                     - en/score-centering.qmd
