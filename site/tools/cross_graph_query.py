@@ -672,6 +672,7 @@ def query_page(index: ProjectIndex, page_id: str) -> PageCrossGraphQueryResult:
         gaps=gaps,
     )
 
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
