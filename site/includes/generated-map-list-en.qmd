@@ -82,6 +82,7 @@
   - Language modeling
     - Attention, position, and architectures
       - [Why scale attention scores?](attention-score-scaling.html)
+      - [The forward pass](forward-pass.html)
       - [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.html)
       - [Q/K/V: mathematical formulation and variants](queries-keys-values-advanced.html)
       - [Cross-attention: connecting two sequences](cross-attention.html)
