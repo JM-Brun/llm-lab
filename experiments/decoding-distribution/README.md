@@ -16,6 +16,6 @@ From the repository root after `uv sync --locked --dev`:
 uv run --locked python experiments/decoding-distribution/run.py
 ```
 
-The script emits JSON containing the input, policy settings, theoretical probabilities, entropy, retained mass, empirical sample counts/frequencies and runtime environment. Sampling uses NumPy's `default_rng` with seed 42 and 10,000 draws per sampled scenario. The [report](../../reports/decoding-distribution.md) records one run and its limits.
+The script emits JSON containing the input, policy settings, theoretical probabilities, entropy, retained mass, empirical sample counts/frequencies and runtime environment. Sampling uses Python's `random.Random` with seed 42 and 10,000 draws per sampled scenario, so the sampling stream does not depend on NumPy's random-generator implementation. The [report](../../reports/decoding-distribution.md) records one run and its limits.
 
-This remains a deterministic synthetic-logit experiment: the random stream is seeded and no model, tokenizer, corpus, checkpoint or train/test split is used. It demonstrates the mechanics of decoding policies, not the quality or factuality of generated text. Floating-point metadata can differ across platforms.
+This remains a synthetic-logit experiment: the random stream is seeded and no model, tokenizer, corpus, checkpoint or train/test split is used. It demonstrates the mechanics of decoding policies, not the quality or factuality of generated text. Floating-point metadata can differ across platforms.
