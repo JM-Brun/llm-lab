@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" role="img" aria-labelledby="title desc">
+<title id="title">Three learning-rate regimes</title><desc id="desc">Trajectories on a parabola: monotone convergence for eta 0.5, oscillating convergence for eta 1.5, and divergence for eta 2.2.</desc>
+<rect width="980" height="470" rx="18" fill="#fbfcf8" stroke="#d7dfd4"/><text x="30" y="42" font-family="sans-serif" font-size="22" font-weight="700" fill="#20352a">Same objective, three step sizes</text>
+<g font-family="sans-serif" fill="#20352a" font-size="17" font-weight="700"><text x="170" y="88" text-anchor="middle">η = 0.5 · stable</text><text x="490" y="88" text-anchor="middle">η = 1.5 · oscillating</text><text x="810" y="88" text-anchor="middle">η = 2.2 · divergent</text></g>
+<g fill="none" stroke="#9aa89d" stroke-width="1.5"><path d="M55 275H285M170 115V400"/><path d="M375 275H605M490 115V400"/><path d="M695 275H925M810 115V400"/></g>
+<g fill="none" stroke="#28734d" stroke-width="3"><path d="M80 135Q170 430 260 135"/><path d="M400 135Q490 430 580 135"/><path d="M720 135Q810 430 900 135"/></g>
+<g stroke="#8a5a2b" stroke-width="2.5" fill="#f3eadf"><path d="M260 150L215 287L192 280" fill="none"/><circle cx="260" cy="150" r="6"/><circle cx="215" cy="287" r="6"/><circle cx="192" cy="280" r="6"/></g>
+<g stroke="#8a5a2b" stroke-width="2.5" fill="#f3eadf"><path d="M580 150L400 250L535 287L455 270L510 278" fill="none"/><circle cx="580" cy="150" r="6"/><circle cx="400" cy="250" r="6"/><circle cx="535" cy="287" r="6"/><circle cx="455" cy="270" r="6"/></g>
+<g stroke="#a34c3b" stroke-width="2.5" fill="#f6e5e1"><path d="M900 150L680 250L945 330L625 400" fill="none"/><circle cx="900" cy="150" r="6"/><circle cx="680" cy="250" r="6"/><circle cx="945" cy="330" r="6"/></g>
+<g font-family="sans-serif" fill="#52645a" font-size="14"><text x="170" y="430" text-anchor="middle">Distance decreases</text><text x="490" y="430" text-anchor="middle">Sign alternates, magnitude decreases</text><text x="810" y="430" text-anchor="middle">Magnitude increases</text></g>
+</svg>
