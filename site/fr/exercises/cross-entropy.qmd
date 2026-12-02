@@ -43,6 +43,44 @@ Pour aller directement aux calculs pertinents : [des logits à la perte NLL](../
 
 </details>
 
+
+## Longueur moyenne d'un code et divergence KL {#ex-cross-entropy-code-length}
+
+Une source produit deux événements $a$ et $b$ selon la distribution réelle $P=(0{,}5;0{,}5)$. On évalue un code idéal construit à partir de la distribution $Q=(0{,}75;0{,}25)$.
+
+| Événement | $P(x)$ | $Q(x)$ | Longueur informationnelle $-\\log_2 Q(x)$ |
+|---|---:|---:|---:|
+| $a$ | $0{,}5$ | $0{,}75$ | $\\approx0{,}415$ bit |
+| $b$ | $0{,}5$ | $0{,}25$ | $2$ bits |
+
+1. Calculez l'entropie $H_2(P)$, la longueur moyenne attendue $H_2(P,Q)$ et la divergence $D_{\\mathrm{KL},2}(P\\Vert Q)$.
+2. Vérifiez numériquement que $H_2(P,Q)=H_2(P)+D_{\\mathrm{KL},2}(P\\Vert Q)$.
+3. Interprétez la différence : quel surcoût moyen le code fondé sur $Q$ paie-t-il par rapport au code idéal adapté à $P$ ?
+4. Que se passe-t-il si l'on remplace $Q$ par $(1,0)$ alors que $P$ reste $(0{,}5,0{,}5)$ ?
+
+<details>
+<summary>Afficher le corrigé détaillé</summary>
+
+- L'entropie de la source est $H_2(P)=-0{,}5\\log_2(0{,}5)-0{,}5\\log_2(0{,}5)=1$ bit.
+- La longueur moyenne attendue sous le code $Q$ est :
+  $$
+  H_2(P,Q)=-0{,}5\\log_2(0{,}75)-0{,}5\\log_2(0{,}25)
+  \\approx1{,}2075\\text{ bits}.
+  $$
+- La divergence vaut :
+  $$
+  D_{\\mathrm{KL},2}(P\\Vert Q)
+  =0{,}5\\log_2\\frac{0{,}5}{0{,}75}
+  +0{,}5\\log_2\\frac{0{,}5}{0{,}25}
+  \\approx0{,}2075\\text{ bit}.
+  $$
+  On retrouve bien $1+0{,}2075=1{,}2075$ bits. Le code fondé sur $Q$ coûte donc environ $0{,}2075$ bit supplémentaire par événement en moyenne, dans cette interprétation idéale.
+- Avec $Q=(1,0)$, l'événement $b$ reçoit une probabilité nulle alors que $P(b)=0{,}5$. Sa longueur informationnelle $-\\log_2 Q(b)$ est infinie ; la cross-entropie et la divergence KL sont donc infinies.
+
+Les longueurs $-\\log_2 Q(x)$ sont des longueurs informationnelles idéales. Elles ne décrivent pas littéralement les mots binaires entiers d'un compresseur concret.
+
+</details>
+
 ::: {.language-switch}
 **Langue :** [Français](cross-entropy.qmd) · [English](../../en/exercises/cross-entropy.qmd)
 :::
