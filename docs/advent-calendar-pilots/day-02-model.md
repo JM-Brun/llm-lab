@@ -35,25 +35,37 @@ Faire calculer le surprisal à partir d’une distribution prédictive explicite
 
 ### 1.4 Noyau conceptuel et relations
 
-**Concepts canoniques mobilisés dans l’histoire (à vérifier comme références de page dans le registre) :**
-- surprisal — information associée à une issue observée, égale à l’opposé du logarithme de sa probabilité ;
-- conditional-distribution — distribution des issues conditionnée par un contexte ;
-- entropy — espérance du surprisal sous une distribution ;
-- sequence-likelihood et log-likelihood — score probabiliste d’une séquence observée ;
-- negative-log-likelihood — opposé de la log-vraisemblance, utilisé comme score/coût dans les contextes concernés.
+**Concepts centraux mobilisés dans l’histoire :**
+- `conditional-distribution` — distribution prédictive conditionnée par le contexte ;
+- `observed-target` — token effectivement observé dont le modèle évalue la probabilité ;
+- `surprisal` — information associée à cette cible, égale à l’opposé du logarithme de sa probabilité ;
+- `entropy` — espérance du surprisal sous la distribution considérée ;
+- `sequence-likelihood` et `log-likelihood` — probabilité d’une continuation observée et somme de ses log-probabilités conditionnelles ;
+- `negative-log-likelihood` — opposé de la log-vraisemblance, utilisé comme score/coût ;
+- `teacher-forcing` — politique de contexte qui fournit les préfixes observés pour scorer les cibles successives.
 
-Ces notions ne sont pas synonymes. La page doit maintenir la séparation entre surprisal d’une cible, entropie d’une distribution, entropie croisée, divergence KL et loss d’entraînement. Les liens vers ces dernières notions sont des ouvertures vers leurs pages canoniques, pas une invitation à les fusionner.
+**État des associations dans `data/concepts.yml` (vérifié le 2 décembre 2026) :**
+- Les ressources FR/EN de cette page sont déjà déclarées pour `conditional-distribution`, `surprisal` et `teacher-forcing`.
+- Les concepts `observed-target`, `entropy`, `sequence-likelihood`, `log-likelihood` et `negative-log-likelihood` sont mobilisés dans le récit, mais leurs entrées canoniques ne référencent pas encore cette page dans leur champ `resources`.
+- Cette différence est intentionnelle dans le présent modèle : elle rend visible le travail de réconciliation restant sans prétendre qu’un concept est relié au seul motif qu’il est mentionné. Toute association supplémentaire doit être justifiée par le traitement réel de la notion et suivie d’une régénération des projections dérivées.
+
+Ces notions ne sont pas synonymes. La page maintient la séparation entre surprisal d’une cible, entropie d’une distribution, entropie croisée, divergence KL et loss d’entraînement. L’entropie croisée empirique et la perplexité sont mobilisées comme métriques dérivées et renvoient à leurs pages canoniques ; elles ne remplacent ni le surprisal local ni l’entropie prédictive.
+
+**Position dans le modèle computationnel canonique :**
+
+Cette histoire approfondit principalement la branche **observed-target scoring** de `docs/canonical-computational-spine.md`. Elle réutilise le mécanisme prédictif partagé — contexte observé → forward pass → logits → softmax → distribution conditionnelle — puis examine la probabilité attribuée à une cible observée et les scores qui en dérivent. Le teacher forcing fournit les préfixes observés successifs ; il ne constitue ni une nouvelle boucle de génération, ni une mise à jour des paramètres pendant l’évaluation.
+
+La génération, le scoring/évaluation et l’apprentissage restent trois usages opérationnels distincts de la même distribution prédictive. Le jour 2 traite le scoring et l’évaluation ; il évoque la génération et l’apprentissage uniquement pour clarifier leurs frontières.
 
 **Relations explicatives à préserver :**
 - la fréquence marginale empirique agrège les contextes d’un corpus, tandis que le modèle attribue une probabilité conditionnelle à une cible après un préfixe précis ; cette distinction prolonge la porte 01 sans assimiler $P_{\text{data}}(w)$ à $p_\theta(y\mid c)$ ;
-- le contexte conditionne la distribution prédictive ;
-- l’observation sélectionne une issue et sa probabilité ;
-- le surprisal est une fonction de cette probabilité ;
-- l’entropie est l’espérance du surprisal sur les issues possibles ;
-- la règle de chaîne décompose la probabilité d’une séquence en probabilités conditionnelles ;
-- la somme des surprisals conditionnels donne l’information propre de la séquence.
-- à l’échelle d’un corpus, chaque cible évaluée est associée à son propre contexte $c_i$ ; les frontières entre exemples indépendants doivent être respectées, et non effacées par une concaténation implicite.
-- le scoring teacher-forced peut traiter les positions en parallèle dans une seule passe avant causale : les entrées sont décalées par rapport aux cibles et le masque causal empêche toute fuite d'information depuis les tokens futurs.
+- le contexte conditionne la distribution prédictive ; l’observation sélectionne une cible et sa probabilité ;
+- le surprisal est une fonction de la probabilité de cette cible ;
+- l’entropie est l’espérance du surprisal sur les issues possibles, et non le score d’une cible particulière ;
+- la règle de chaîne décompose la probabilité d’une séquence en probabilités conditionnelles ; la somme des surprisals conditionnels donne l’information propre de la séquence ;
+- à l’échelle d’un corpus, chaque cible évaluée est associée à son propre contexte $c_i$ ; les frontières entre exemples indépendants doivent être respectées, et non effacées par une concaténation implicite ;
+- le scoring teacher-forced peut traiter les positions en parallèle dans une seule passe avant causale : les entrées sont décalées par rapport aux cibles et le masque causal empêche toute fuite d’information depuis les tokens futurs ;
+- l’évaluation agrège les scores sans différentiation ni mise à jour des paramètres ; l’agrégation de NLL comme objectif différentiable appartient à la branche apprentissage, développée dans les pages dédiées.
 
 ### 1.5 Résultat attendu pour le lecteur
 
@@ -97,13 +109,15 @@ model:
       - fr/experience-information-theory
       - en/experience-information-theory
   candidate_concepts:
-    - surprisal
     - conditional-distribution
+    - observed-target
+    - surprisal
     - entropy
     - sequence-likelihood
     - log-likelihood
     - negative-log-likelihood
     - teacher-forcing
+    - cross-entropy
   related_models:
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md
   tags:
@@ -117,6 +131,7 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- Vérifier les concepts candidats dans data/concepts.yml et n’ajouter leurs liens de ressource que si la page les traite effectivement.
+- Distinguer les concepts centraux effectivement enseignés, les notions dérivées mobilisées et les simples renvois ; ne pas transformer chaque terme mentionné en concept central.
+- Vérifier les concepts candidats dans data/concepts.yml et n’ajouter leurs liens de ressource que si la page les traite effectivement ; après modification du registre, régénérer et vérifier ses projections dérivées.
 - Maintenir la distinction surprisal / entropie / entropie croisée / KL / loss.
 - Toute modification de la progression ou des frontières relève de #1666 ; la cohérence entre portes relève de #1513.
