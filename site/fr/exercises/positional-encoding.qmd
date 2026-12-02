@@ -66,14 +66,25 @@ Non. La formule définit un signal pour cette position, mais le modèle doit enc
 
 Vous avez compris cette étape si vous pouvez expliquer pourquoi l'ordre doit être pris en compte, distinguer les encodages absolus des mécanismes relatifs (dont RoPE est un exemple), séparer le signal positionnel de la contrainte de visibilité causale et expliquer pourquoi un signal calculable ne garantit pas l'extrapolation.
 
-## Comparer deux préfixes visibles {#ex-positional-mask-transfer}
+## Suivre un token à rang fixe {#ex-causal-prefix-order}
 
-On étudie une seule couche d’auto-attention causale, sans mécanisme positionnel explicite. Les requêtes, clés et valeurs d’entrée sont fixées par token. Comparez la sortie de B dans `ACB` et `CAB`, où B reste au dernier rang. Le seul masque causal permet-il de distinguer cet échange à la sortie de B ?
+Considérez une seule couche d’auto-attention causale, sans mécanisme positionnel explicite. Les requêtes, clés et valeurs d’entrée sont fixées par token. Comparez les séquences `ABC` et `CBA`. Le token B reste au rang 1 (en comptant à partir de 0). Quelles positions B peut-il consulter dans chaque séquence ? La sortie de B peut-elle changer ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
 
-B voit les mêmes trois tokens dans les deux cas. Les paires clé-valeur associées à A et C changent de place, donc leurs poids et leurs contributions sont permutés ensemble. Dans cette couche, la somme pondérée à la sortie de B reste identique. Dans une pile de couches, les états de A et C peuvent déjà avoir changé au cours d’un bloc précédent, car chacun y voit son propre préfixe.
+Dans `ABC`, B peut consulter le préfixe `AB` ; dans `CBA`, il peut consulter `CB`. Sa requête est la même, mais l’ensemble des clés et valeurs accessibles n’est pas le même : la sortie de B peut donc changer. Le masque causal fournit ici un signal d’ordre **implicite**, par le préfixe visible. Il ne donne pas à B une coordonnée absolue ni une distance relative explicite.
+
+</details>
+
+## Transférer au token final {#ex-positional-mask-transfer}
+
+On étudie maintenant une seule couche d’auto-attention causale, toujours sans mécanisme positionnel explicite et avec des requêtes, clés et valeurs d’entrée fixées par token. Comparez la sortie de B dans `ACB` et `CAB`, où B reste au dernier rang. Le seul masque causal permet-il de distinguer cet échange à la sortie de B ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+B voit les mêmes trois tokens dans les deux cas. Les paires clé-valeur associées à A et C changent de place, donc leurs poids et leurs contributions sont permutés ensemble. Dans cette couche, la somme pondérée à la sortie de B reste identique. Dans une pile de couches, les états de A et C peuvent déjà avoir changé au cours d’un bloc précédent, car chacun y voit son propre préfixe. Le contraste avec `ABC` / `CBA` montre pourquoi il faut distinguer le préfixe accessible de l’ordre des éléments à l’intérieur d’un ensemble déjà entièrement visible.
 
 </details>
 
