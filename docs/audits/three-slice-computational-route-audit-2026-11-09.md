@@ -2,6 +2,10 @@
 
 **Status:** source-level synthesis of the current bilingual route and computational graph. No lesson content, route registry, graph registry, generator, workflow, or tests are changed by this audit.
 
+**Lifecycle reconciliation — 2026-12-02:** this is a bounded source-level synthesis of the **2026-11-09 eight-stage route snapshot**. Its conceptual findings about text/IDs/embeddings/position, the distinct Transformer/QKV/attention/mask responsibilities, and the sibling uses of the predictive distribution remain useful. Its stage numbers and action list are historical: the current pedagogical route has **nine stages**, including the later `context-use` stage, in [`data/guided-route.yml`](../../data/guided-route.yml). The current route narrative is [`docs/learning-path.md`](../learning-path.md); the computation and sibling branches are owned by [`docs/canonical-computational-spine.md`](../canonical-computational-spine.md) and [`data/computational-graph.yml`](../../data/computational-graph.yml). This report is not a second route specification or a live backlog.
+
+Manual accessibility work is now separated: [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) owns Q/K/V and computational-spine keyboard/touch/screen-reader observations; [#416](https://github.com/JM-Brun/llm-lab/issues/416) owns concept-graph touch interaction; [#1928](https://github.com/JM-Brun/llm-lab/issues/1928) owns general menu/resource-map accessibility; [#447](https://github.com/JM-Brun/llm-lab/issues/447) owns the independent learner pilot, gated by #1901. This audit's source inspection does not establish any of those human checks.
+
 **Purpose:** continue the three bounded audits requested for the main LLM Lab learning path before any broader page reorganization.
 
 **Canonical references:**
