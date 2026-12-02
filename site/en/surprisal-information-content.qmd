@@ -167,7 +167,7 @@ $$
 
 Entropy is the expected surprisal when the outcome is drawn from this distribution. For our example, multiply each outcome's surprisal by its probability, then add the contributions:
 
-| Token | Probability | Surprisal | Contribution $p(x)I(x)$ |
+| Token | Conditional probability | Conditional surprisal | Contribution $p_\theta(v\mid c)I_\theta(v\mid c)$ |
 |---|---:|---:|---:|
 | `Je` | $0.70$ | $0.51$ bits | $0.36$ bits |
 | `Vous` | $0.10$ | $3.32$ bits | $0.33$ bits |
@@ -177,7 +177,7 @@ Entropy is the expected surprisal when the outcome is drawn from this distributi
 Therefore,
 
 $$
-H(X\mid c)
+H_2(X\mid c)
 \approx0.36+0.33+0.41+0.22
 \approx1.32\text{ bits}.
 $$
@@ -202,7 +202,7 @@ $$
 
 where $I(y\mid x)=-\log_2 p(y\mid x)$ is the information contributed by $y$ once $x$ is known.
 
-For a continuation of $T$ tokens $y_{1:T}$ evaluated after an initial context $c$, the chain rule gives:
+For a continuation of $T$ tokens $y_{1:T}$ evaluated after an initial context $c$, let $y_t$ denote the token at position $t$ and $y_{<t}$ the preceding tokens in that continuation. The chain rule gives:
 
 $$
 p_\theta(y_{1:T}\mid c)
@@ -233,11 +233,11 @@ Suppose a model assigns the following conditional probabilities to the tokens th
 After an initial context $c$, the conditional probability of this continuation is:
 
 $$
-p_\theta(x_1,x_2,x_3\mid c)
+p_\theta(y_1,y_2,y_3\mid c)
 =
-p_\theta(x_1\mid c)
-\,p_\theta(x_2\mid c,x_1)
-\,p_\theta(x_3\mid c,x_1,x_2)
+p_\theta(y_1\mid c)
+\,p_\theta(y_2\mid c,y_1)
+\,p_\theta(y_3\mid c,y_1,y_2)
 =
 \frac12\times\frac14\times\frac18
 =
@@ -267,7 +267,7 @@ Here, $c$ denotes the available context, $z_v$ the logit for candidate token $v$
 
 To evaluate an observed continuation, we use the actual target tokens. This is often called *teacher-forced scoring*: at each position, the model receives the initial context and the preceding tokens from the observed continuation, rather than tokens it generated itself. In a causal Transformer, positions can be processed together in a single forward pass: inputs and targets are shifted by one position, and the causal mask prevents each position from accessing future tokens. This procedure scores a known sequence; it does not update the parameters.
 
-Let $y_{1:T}$ denote the observed continuation of $T$ tokens, $y_t$ the target token at position $t$, and $y_{<t}$ the preceding tokens in that continuation. The initial context $c$ is added to this prefix. For the first target token $y_1$, we calculate:
+At the first position, whose target is $y_1$, the local surprisal is:
 
 $$
 I_\theta(y_1\mid c)
