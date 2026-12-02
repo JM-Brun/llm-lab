@@ -4584,24 +4584,6 @@
       "schema:name": "Context engineering"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/context-engineering.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
-        }
-      ],
-      "schema:abstract": "Readers should distinguish context components, identify context failures, and propose controlled evaluations.",
-      "schema:description": "Provides applied scenarios and answer criteria without repeating the conceptual lesson.",
-      "schema:inLanguage": "en",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercises — Context engineering"
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/en/contextualized-representations.html",
       "@type": [
         "schema:WebPage",
@@ -4803,6 +4785,42 @@
       "schema:name": "Zipf’s law exercises"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/context-engineering.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
+        }
+      ],
+      "schema:abstract": "Readers should distinguish context components, identify context failures, and propose controlled evaluations.",
+      "schema:description": "Provides applied scenarios and answer criteria without repeating the conceptual lesson.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercises — Context engineering"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/in-context-learning.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
+        }
+      ],
+      "schema:abstract": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
+      "schema:description": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercises — In-context learning"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/experimental-evaluation.html",
       "@type": [
         "schema:WebPage",
@@ -4972,24 +4990,6 @@
       "schema:name": "In-context learning"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/in-context-learning.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
-        }
-      ],
-      "schema:abstract": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
-      "schema:description": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
-      "schema:inLanguage": "en",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercises — In-context learning"
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/en/jepa-platonic-representation.html",
       "@type": [
         "schema:WebPage",
@@ -5043,11 +5043,6 @@
         "schema:WebPage",
         "schema:LearningResource"
       ],
-      "schema:name": "Why represent language numerically?",
-      "schema:inLanguage": "en",
-      "schema:description": "Explains why neural networks use numerical objects to process language, what learned vectors make computable, and why representations are subsequently context-dependent. Concrete tokenization, detailed lookup, vector geometry, and Transformer mechanisms remain in their dedicated lessons.",
-      "schema:abstract": "Explain why an integer identifier is not enough to represent a token for neural computation, distinguish a lookup address from a learned vector, and connect initial representations to contextualized states.",
-      "schema:learningResourceType": "concept-bridge",
       "llmlab:editorialLevel": "overview",
       "schema:about": [
         {
@@ -5062,7 +5057,12 @@
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id"
         }
-      ]
+      ],
+      "schema:abstract": "Explain why an integer identifier is not enough to represent a token for neural computation, distinguish a lookup address from a learned vector, and connect initial representations to contextualized states.",
+      "schema:description": "Explains why neural networks use numerical objects to process language, what learned vectors make computable, and why representations are subsequently context-dependent. Concrete tokenization, detailed lookup, vector geometry, and Transformer mechanisms remain in their dedicated lessons.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "concept-bridge",
+      "schema:name": "Why represent language numerically?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/likelihood.html",
@@ -5521,6 +5521,45 @@
       "schema:name": "Score centering in off-policy LLM reinforcement learning"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/en/surprisal-information-content.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing"
+        }
+      ],
+      "schema:abstract": "Calculate the surprisal of an observed token, distinguish it from predictive entropy, and decompose a sequence score.",
+      "schema:description": "Defines I(x)=-log p(x), explains additivity for independent events and the chain rule for dependent sequences, then distinguishes observed surprisal from predictive entropy.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Measuring the unexpected: from the next token to surprisal"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/text-data.html",
       "@type": [
         "schema:WebPage",
@@ -5719,27 +5758,6 @@
       "schema:name": "The training loop: from gradients to a trained model"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/en/transformer.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "overview",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
-        },
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
-        }
-      ],
-      "schema:abstract": "Trace representations to logits, explain what a Transformer block repeats, and distinguish network computation from generation of the next token.",
-      "schema:description": "Introduces the decoder-only GPT computation flow, the general role of repeated blocks, and the boundary between the forward pass and decoding.",
-      "schema:inLanguage": "en",
-      "schema:learningResourceType": "system-overview",
-      "schema:name": "The Transformer in a GPT: architecture and computation"
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/en/transformer-architectures.html",
       "@type": [
         "schema:WebPage",
@@ -5777,6 +5795,27 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "guided-build",
       "schema:name": "Guided tour: the Transformer block (`transformer_block.py`)"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/transformer.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
+        }
+      ],
+      "schema:abstract": "Trace representations to logits, explain what a Transformer block repeats, and distinguish network computation from generation of the next token.",
+      "schema:description": "Introduces the decoder-only GPT computation flow, the general role of repeated blocks, and the boundary between the forward pass and decoding.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "system-overview",
+      "schema:name": "The Transformer in a GPT: architecture and computation"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/unicode-text.html",
@@ -5957,24 +5996,6 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Ingénierie du contexte (context engineering)"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/context-engineering.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
-        }
-      ],
-      "schema:abstract": "Le lecteur doit savoir distinguer les composantes d'un contexte, repérer ses défauts et proposer une évaluation contrôlée.",
-      "schema:description": "Propose des mises en situation et critères de correction sans répéter la leçon conceptuelle.",
-      "schema:inLanguage": "fr",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercices — Ingénierie du contexte"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/contextualized-representations.html",
@@ -6199,6 +6220,42 @@
       "schema:name": "Exercices — Loi de Zipf"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/context-engineering.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
+        }
+      ],
+      "schema:abstract": "Le lecteur doit savoir distinguer les composantes d'un contexte, repérer ses défauts et proposer une évaluation contrôlée.",
+      "schema:description": "Propose des mises en situation et critères de correction sans répéter la leçon conceptuelle.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercices — Ingénierie du contexte"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/in-context-learning.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
+        }
+      ],
+      "schema:abstract": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
+      "schema:description": "Regroupe les questions, exercices et corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercices — Apprentissage en contexte"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/generation.html",
       "@type": [
         "schema:WebPage",
@@ -6347,24 +6404,6 @@
       "schema:name": "Apprentissage en contexte (in-context learning)"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/in-context-learning.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
-        }
-      ],
-      "schema:abstract": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
-      "schema:description": "Regroupe les questions, exercices et corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle.",
-      "schema:inLanguage": "fr",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercices — Apprentissage en contexte"
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/jepa-platonic-representation.html",
       "@type": [
         "schema:WebPage",
@@ -6418,11 +6457,6 @@
         "schema:WebPage",
         "schema:LearningResource"
       ],
-      "schema:name": "Pourquoi représenter le langage numériquement ?",
-      "schema:inLanguage": "fr",
-      "schema:description": "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, ce que les vecteurs appris rendent calculable et pourquoi les représentations dépendent ensuite du contexte. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle et les mécanismes du Transformer restent dans leurs leçons dédiées.",
-      "schema:abstract": "Expliquer pourquoi un identifiant entier ne suffit pas à représenter un token pour le calcul neuronal, distinguer l'adresse de lookup du vecteur appris, et relier les représentations initiales aux états contextualisés.",
-      "schema:learningResourceType": "concept-bridge",
       "llmlab:editorialLevel": "overview",
       "schema:about": [
         {
@@ -6437,7 +6471,12 @@
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id"
         }
-      ]
+      ],
+      "schema:abstract": "Expliquer pourquoi un identifiant entier ne suffit pas à représenter un token pour le calcul neuronal, distinguer l'adresse de lookup du vecteur appris, et relier les représentations initiales aux états contextualisés.",
+      "schema:description": "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, ce que les vecteurs appris rendent calculable et pourquoi les représentations dépendent ensuite du contexte. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle et les mécanismes du Transformer restent dans leurs leçons dédiées.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "concept-bridge",
+      "schema:name": "Pourquoi représenter le langage numériquement ?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/llm-computational-complexity.html",
@@ -6866,6 +6905,45 @@
       "schema:name": "Centrage du score en apprentissage par renforcement hors politique"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/surprisal-information-content.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing"
+        }
+      ],
+      "schema:abstract": "Calculer le surprisal d'un token observé, distinguer cette valeur de l'entropie prédictive et décomposer le score d'une séquence.",
+      "schema:description": "Définit I(x)=-log p(x), explique l'additivité pour des événements indépendants et la règle de chaîne pour les séquences dépendantes, puis distingue le surprisal observé de l'entropie prédictive.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Mesurer l'inattendu : du prochain token au surprisal"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/text-data.html",
       "@type": [
         "schema:WebPage",
@@ -7064,27 +7142,6 @@
       "schema:name": "La boucle d'entraînement : des gradients au modèle entraîné"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/transformer.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "overview",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
-        },
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
-        }
-      ],
-      "schema:abstract": "Tracer le chemin des représentations jusqu'aux logits, expliquer ce que répète un bloc Transformer et distinguer le calcul du réseau de la génération du token suivant.",
-      "schema:description": "Présente le flux de calcul du GPT décodeur seul, le rôle général des blocs répétés et la frontière entre passe avant et décodage.",
-      "schema:inLanguage": "fr",
-      "schema:learningResourceType": "system-overview",
-      "schema:name": "Le Transformer dans un GPT : architecture et calcul"
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/transformer-architectures.html",
       "@type": [
         "schema:WebPage",
@@ -7122,6 +7179,27 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "guided-build",
       "schema:name": "Visite guidée : le bloc Transformer (`transformer_block.py`)"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/transformer.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
+        }
+      ],
+      "schema:abstract": "Tracer le chemin des représentations jusqu'aux logits, expliquer ce que répète un bloc Transformer et distinguer le calcul du réseau de la génération du token suivant.",
+      "schema:description": "Présente le flux de calcul du GPT décodeur seul, le rôle général des blocs répétés et la frontière entre passe avant et décodage.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "system-overview",
+      "schema:name": "Le Transformer dans un GPT : architecture et calcul"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/unicode-text.html",
