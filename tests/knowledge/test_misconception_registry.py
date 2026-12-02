@@ -11,9 +11,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 MODULE_PATH = ROOT / "site" / "tools" / "check_misconception_registry.py"
-MODULE: dict[str, Any] = runpy.run_path(
-    str(MODULE_PATH), run_name="misconception_registry_test"
-)
+MODULE: dict[str, Any] = runpy.run_path(str(MODULE_PATH), run_name="misconception_registry_test")
 validate_registry = MODULE["validate_registry"]
 
 
@@ -75,14 +73,8 @@ def _validate(tmp_path: Path, data: dict[str, Any]) -> list[str]:
     pages = {
         "fr/lesson": "## Explication {#lesson-anchor}\n",
         "en/lesson": "## Explanation {#lesson-anchor}\n",
-        "fr/practice": (
-            '<a id="task-anchor"></a>\n\n'
-            "Critère de réussite : reconstruire le mécanisme.\n"
-        ),
-        "en/practice": (
-            '<a id="task-anchor"></a>\n\n'
-            "Success criterion: reconstruct the mechanism.\n"
-        ),
+        "fr/practice": ('<a id="task-anchor"></a>\n\nCritère de réussite : reconstruire le mécanisme.\n'),
+        "en/practice": ('<a id="task-anchor"></a>\n\nSuccess criterion: reconstruct the mechanism.\n'),
     }
     return validate_registry(data, pages, {"token"}, set(), tmp_path)
 
@@ -141,9 +133,7 @@ def test_rejects_missing_translation_and_duplicate_concepts(tmp_path: Path) -> N
 
 def test_rejects_unpublished_pages_and_missing_anchors(tmp_path: Path) -> None:
     record = _valid_record()
-    record["coverage"]["fr"]["explanation"]["evidence"][0]["anchors"] = [
-        "missing-anchor"
-    ]
+    record["coverage"]["fr"]["explanation"]["evidence"][0]["anchors"] = ["missing-anchor"]
     record["coverage"]["en"]["activity"]["evidence"][0]["page_id"] = "en/not-published"
 
     errors = _validate(tmp_path, {"schema_version": 1, "misconceptions": [record]})
@@ -161,9 +151,7 @@ def test_level_three_activity_requires_a_local_success_criterion(tmp_path: Path)
         "en/practice": '<a id="task-anchor"></a>\n\nA task without a criterion.\n',
     }
     (tmp_path / "docs").mkdir()
-    (tmp_path / "docs" / "protocol.md").write_text(
-        "## Protocol {#protocol}\n", encoding="utf-8"
-    )
+    (tmp_path / "docs" / "protocol.md").write_text("## Protocol {#protocol}\n", encoding="utf-8")
 
     errors = validate_registry(
         {"schema_version": 1, "misconceptions": [record]},
@@ -224,5 +212,3 @@ def test_registry_rejects_parallel_domain_or_resource_fields(tmp_path: Path) -> 
     errors = _validate(tmp_path, {"schema_version": 1, "misconceptions": [record]})
 
     assert any("unsupported field(s)" in error for error in errors)
-
-
