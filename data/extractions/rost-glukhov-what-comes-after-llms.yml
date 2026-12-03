@@ -57,6 +57,7 @@ pedagogical_model:
     - "The article does not provide enough methodological detail to reproduce the cited comparisons."
   comparison:
     dossier: docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md
+    primary_evidence_dossier: docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md
     canonical_graph: "data/concepts.yml and data/computational-graph.yml"
     canonical_routes: [data/guided-route.yml, docs/learning-path.md]
     decision: "Retain as a partially scanned comparative overview and research lead. Do not add concepts, pages, domains or route stages until the current registry and bilingual pages have been audited."
@@ -145,8 +146,8 @@ items:
       secondary_themes: [mathematical-tools-geometry]
       tags: [topic:jepa, topic:latent-prediction, topic:world-models]
       concept_ids: []
-    candidate_destinations: {pages: [fr/jepa-platonic-representation, en/jepa-platonic-representation], concepts: [platonic-representation-hypothesis]}
-    disposition: clarify
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: defer
   - id: rost-glukhov-what-comes-after-llms:hybrid-architectures
     kind: architecture
     summary: "The article argues that production systems may combine Transformer attention with SSM or gated recurrent components, sparse mechanisms, expert routing and different decoding objectives rather than converge on one universal successor architecture."
