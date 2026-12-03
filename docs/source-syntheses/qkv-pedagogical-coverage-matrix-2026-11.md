@@ -2,10 +2,10 @@
 
 **Status:** living decision artifact  
 **Review date:** 2026-11-27  
-**Scope:** five tutorial sources — Nishanthan K (DEV), Neha KK (Medium), Codefinity, Michael Brenndoerfer and Zsombor Veres-Lakos — plus the current LLM Lab learning system. The original four-source comparison remains the baseline; the fifth source is recorded in the addendum below.  
+**Scope:** six tutorial sources — Nishanthan K (DEV), Neha KK (Medium), Codefinity, Michael Brenndoerfer, Zsombor Veres-Lakos and Sebastian Raschka — plus the current LLM Lab learning system. The original four-source comparison remains the baseline; the fifth source is recorded in the addendum below.  
 **Purpose:** decide which source contributions improve learner understanding, where they belong, and what remains genuinely uncovered. This is a coverage and integration tool, not a vote on technical truth.
 
-> **Reading rule:** source coverage records what was visible in the scanned material, not what the full article/course might contain. All five tutorial sources remain partially scanned; consult their individual reviews for retrieval and media limitations.
+> **Reading rule:** source coverage records what was visible in the scanned material, not what the full article/course might contain. All six tutorial sources remain partially scanned; consult their individual reviews for retrieval and media limitations.
 
 > **Scope boundary (2026-11-27):** this remains a four-resource *pedagogical* comparison matrix. It is not the complete Q/K/V page bibliography or a primary-evidence matrix. Jose Parreño Garcia and Vaswani et al. are mapped separately in the [page-level claim-to-source traceability audit](../source-reviews/qkv-source-collection.md#128-claim-to-source-traceability-page-level-not-a-bibliography-count).
 
@@ -186,3 +186,30 @@ The supplied 12-page PDF was inspected in full. This addendum extends the pedago
 - The hand-designed needs/offers dimensions must not be presented as clean semantic features learned by real models.
 
 **Disposition:** source registered and linked as optional further reading; no canonical concept, duplicate derivation, new exercise hub or image asset is added.
+
+
+## 10. Sixth-source addendum — Raschka, *Understanding and Coding Self-Attention* (2024-01-14)
+
+[Source review](../source-reviews/raschka-understanding-coding-self-attention-2024.md) · [structured extraction](../../data/extractions/sebastian-raschka-understanding-coding-self-attention-2024.yml) · [Ahead of AI article](https://magazine.sebastianraschka.com/p/understanding-and-coding-self-attention)
+
+The accessible article body was inspected through the conclusion. The Cross-Attention bonus heading and opening fragment are visible, but its substantive section is subscriber-gated. The source remains partially scanned; code was not executed and media assets/rights were not audited.
+
+| Learner question / difficulty | Raschka treatment | Existing LLM Lab coverage | Decision |
+|---|---|---|---|
+| How do learned Q/K/V projections become concrete tensor operations? | Defines separate trainable matrices, gives projection shapes and checks the query/key dimensional constraint before calculating scores | Canonical Q/K/V lesson explains roles and projections; Build path owns implementation | Complementary implementation trace; link as a worked reference, do not repeat the projection derivation |
+| How do raw scores become a context vector? | Computes one query against all keys, applies scaling and softmax, then multiplies normalized weights by values; code exposes intermediate tensor shapes and values | Dedicated scaled-dot-product lesson and numerical workbench already cover the mathematical pipeline | Already covered mathematically; retain as an implementation-oriented reference |
+| Why divide by √(d_k)? | Gives the independent-term variance argument, alongside an imprecise sentence about the Euclidean length of attention-weight vectors | Existing deep dive owns the scaling rationale | Preserve the variance derivation as source support; qualify the imprecise weight-vector wording rather than copying it into canonical content |
+| How does a single-head derivation become a PyTorch module? | Packages projections, scores, softmax and aggregation in a compact `SelfAttention` class | Build route already implements the attention mechanism | Useful code-level bridge; no new canonical concept |
+| How are multiple heads composed in the example? | Uses independent `SelfAttention` instances in a `ModuleList` and concatenates outputs | Multi-head concept and Build walkthrough already exist | Integrate by reference; note that this wrapper omits the full production projection/reshape/output-projection path |
+| Why is causal masking applied before softmax? | Contrasts post-softmax zeroing plus renormalization with replacing future scores by `-inf` before softmax | Causal-mask lesson already covers visibility constraints | Strong implementation clarification candidate; check whether a short targeted note improves the existing lesson before changing it |
+| What does the source establish about cross-attention? | Conclusion says the article also codes cross-attention, but the bonus section containing its explanation/code is gated | Cross-attention is covered elsewhere in the project | Not inspected in substance; do not infer implementation details or create a second extraction |
+
+### Technical qualifications to preserve
+
+- The opening word-level vocabulary and 3D embeddings are deliberately tiny illustrations, not a production tokenizer or representative model dimensions.
+- The scaling rationale is variance control on pre-softmax logits under simplifying assumptions; the phrase about Euclidean lengths of attention-weight vectors is imprecise.
+- The multi-head wrapper instantiates independent heads and concatenates their outputs; it does not demonstrate a packed/fused implementation or the output projection.
+- Post-softmax masking breaks row normalization unless the remaining weights are renormalized. Masking scores with `-inf` before softmax gives zero probability to future positions while normalizing over visible positions.
+- The article's conclusion mentions a cross-attention implementation, but the bonus content itself is not accessible in the retrieved version. No cross-attention mechanics are extracted.
+
+**Disposition:** retain as an implementation-oriented source in the Q/K/V collection. No duplicate canonical derivation, concept page, computation-graph edge or learner-facing exercise is proposed from this source alone.
