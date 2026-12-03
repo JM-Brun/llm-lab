@@ -70,6 +70,34 @@ The tokenizer maps text to discrete vocabulary entries. The IDs index the embedd
 
 </details>
 
+### Segmentation trace — compare two encodings {#tokenizer-segmentation-trace}
+
+This trace is deliberately limited to segmentation: it displays the fragments, token count, and tokens-per-byte ratio for the same text. It does not introduce internal token IDs or vectors.
+
+Install the pinned version with `python -m pip install tiktoken==0.14.0`.
+
+Fragments are displayed as bytes rather than decoded independently: a token boundary can fall inside the UTF-8 byte sequence of a character. We concatenate the fragments before decoding to verify exact reconstruction.
+
+```python
+import tiktoken
+
+prefix = "C'est une bonne situation, ça, scribe ?"
+n_bytes = len(prefix.encode("utf-8"))
+expected_counts = {"gpt2": 15, "cl100k_base": 11}
+
+for name, expected_count in expected_counts.items():
+    encoding = tiktoken.get_encoding(name)
+    sequence = encoding.encode(prefix)
+    fragments = [encoding.decode_single_token_bytes(item) for item in sequence]
+
+    assert len(fragments) == expected_count
+    assert b"".join(fragments).decode("utf-8") == prefix
+
+    print(f"{name}: {len(fragments)} tokens / {n_bytes} bytes")
+    print("  fragments (bytes):", fragments)
+    print(f"  tokens/byte: {len(fragments) / n_bytes:.3f}")
+```
+
 <a id="ex-embedding-lookup"></a>
 
 ### Calculate lookup and trace tensor shapes {#ex-text-data-embedding-lookup}
@@ -197,34 +225,6 @@ Lookup preserves the batch and sequence-position axes and adds the feature axis.
 - Claiming that the lookup contextualizes tokens assigns the Transformer's later computation to the embedding table.
 
 </details>
-
-#### Segmentation trace — compare two encodings {#tokenizer-segmentation-trace}
-
-This trace is deliberately limited to segmentation: it displays the fragments, token count, and tokens-per-byte ratio for the same text. It does not introduce internal token IDs or vectors.
-
-Install the pinned version with `python -m pip install tiktoken==0.14.0`.
-
-Fragments are displayed as bytes rather than decoded independently: a token boundary can fall inside the UTF-8 byte sequence of a character. We concatenate the fragments before decoding to verify exact reconstruction.
-
-```python
-import tiktoken
-
-prefix = "C'est une bonne situation, ça, scribe ?"
-n_bytes = len(prefix.encode("utf-8"))
-expected_counts = {"gpt2": 15, "cl100k_base": 11}
-
-for name, expected_count in expected_counts.items():
-    encoding = tiktoken.get_encoding(name)
-    sequence = encoding.encode(prefix)
-    fragments = [encoding.decode_single_token_bytes(item) for item in sequence]
-
-    assert len(fragments) == expected_count
-    assert b"".join(fragments).decode("utf-8") == prefix
-
-    print(f"{name}: {len(fragments)} tokens / {n_bytes} bytes")
-    print("  fragments (bytes):", fragments)
-    print(f"  tokens/byte: {len(fragments) / n_bytes:.3f}")
-```
 
 #### Optional practical trace — from text to vectors {#tokenizer-embedding-trace}
 
