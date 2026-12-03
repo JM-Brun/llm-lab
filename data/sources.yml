@@ -1429,7 +1429,7 @@ sources:
     language: en
     version: "Preprint"
     revision: "arXiv v5"
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-NC-ND-4.0", url: "https://creativecommons.org/licenses/by-nc-nd/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
@@ -1463,6 +1463,14 @@ sources:
           - "The reported comparisons remain bounded by their datasets, baselines, metrics and training configurations."
           - "The paper does not provide a faithful explanation for its faster-convergence and long-text performance claims."
           - "The arXiv HTML identifies CC BY-NC-ND 4.0; this audit does not establish permission to reuse or adapt figures or other assets."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2104.09864"
+          - "Linked Creative Commons deed: CC BY-NC-ND 4.0"
+        limitations:
+          - "This records the licence declared for the article only; it does not establish reuse rights for third-party material, code, datasets or separately hosted assets."
+          - "Existing reuse fields and publication dates were not changed."
     related:
       pages: [en/positional-encoding, fr/positional-encoding, en/rope, fr/rope]
       concepts: [positional-encoding]
@@ -8663,7 +8671,7 @@ sources:
     language: en
     version: "arXiv v2"
     revision: "v2"
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
@@ -8686,6 +8694,14 @@ sources:
           - "No code or model weights were executed."
           - "Throughput and quality comparisons remain author-reported and configuration-specific."
           - "Licence and figure/code reuse rights were not established."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2312.00752"
+          - "Linked Creative Commons deed: CC BY 4.0"
+        limitations:
+          - "This records the licence declared for the article only; it does not establish reuse rights for third-party material, code, datasets or separately hosted assets."
+          - "Existing reuse fields and publication dates were not changed."
     related:
       pages: [en/hybrid-llm-architectures, fr/hybrid-llm-architectures]
       concepts: [next-token-prediction, autoregressive-generation]
@@ -8703,7 +8719,7 @@ sources:
     language: en
     version: "ICML 2024 proceedings paper"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
@@ -8726,6 +8742,14 @@ sources:
           - "No implementation or benchmarks were independently executed."
           - "Reported core-layer speedups are not treated as universal end-to-end serving gains."
           - "Licence and figure/code reuse rights were not established."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2405.21060"
+          - "Linked Creative Commons deed: CC BY 4.0"
+        limitations:
+          - "This records the licence declared for the article only; it does not establish reuse rights for third-party material, code, datasets or separately hosted assets."
+          - "Existing reuse fields and publication dates were not changed."
     related:
       pages: [en/hybrid-llm-architectures, fr/hybrid-llm-architectures]
       concepts: [self-attention, autoregressive-generation]
