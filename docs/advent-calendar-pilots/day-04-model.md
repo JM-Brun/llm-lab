@@ -51,17 +51,15 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 
 ### 1.5 Exemple mathématique à reconstruire
 
-Pour (x_1,x_2\in\{0,1\}), définir (y=x_1\oplus x_2). Dans les coordonnées d'origine, les classes alternent aux quatre sommets du carré et ne sont pas séparables par une droite.
+Pour $x_1,x_2\in\{0,1\}$, définir $y=x_1\oplus x_2$. Dans les coordonnées d'origine, les classes alternent aux quatre sommets du carré et ne sont pas séparables par une droite.
 
 Introduire les caractéristiques transformées :
-[
+
+$
 u=x_1+x_2,\qquad v=x_1x_2.
-]
-Le score
 $
-s=u-2v
-$
-le seuil $s>0.5$ sépare les deux classes dans l'espace $(u,v)$. Les deux exemples positifs se retrouvent au même point $(1,0)$, tandis que les exemples négatifs sont $(0,0)$ et $(2,1).
+
+Le score $s=u-2v$ et le seuil $s>0.5$ séparent les deux classes dans l'espace $(u,v)$. Les deux exemples positifs se retrouvent au même point $(1,0)$, tandis que les exemples négatifs sont $(0,0)$ et $(2,1).
 
 Le script Python standard intégré à la page vérifie les quatre prédictions après transformation. Il ne constitue ni un entraînement de probe sur un LLM, ni une expérience d'interprétabilité.
 
