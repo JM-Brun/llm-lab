@@ -106,6 +106,6 @@ Do not merge this source identity with the book or repository. A shared author a
 ## 7. Remaining work
 
 - [x] Compare the extraction against the Q/K/V collection synthesis and pedagogical coverage matrix. The implementation sequence is complementary; the core equations remain already covered. The scale wording caveat and the two masking orders are retained as source-review findings.
-- [ ] Check whether the existing scaled-dot-product lesson needs a concise note explaining why masking scores with `-inf` before softmax is preferable to zeroing normalized weights.
+- [x] Checked the bilingual scaled-dot-product and causal-masking lessons: no learner-facing change is warranted. They already define the additive `-inf` mask before softmax, explain why zeroing normalized weights requires renormalization, and explicitly state that teacher-forced training can compute sequence positions in parallel. Raschka remains a useful implementation reference, not a missing explanation.
 - [ ] If the cross-attention section becomes accessible, inspect it directly before updating this review or extraction.
 - [ ] No code execution, figure audit or licence verification is claimed by this ingestion.
