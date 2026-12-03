@@ -141,8 +141,10 @@ def run_experiment() -> dict[str, object]:
             "training_loss_before_nats": training_loss_before,
             "training_loss_after_nats": training_loss_after,
             "gradient_l2_norm": gradient_norm,
+            "parameter_gradient": parameter_gradient.tolist(),
             "learning_rate": learning_rate,
             "parameter_delta_l2": parameter_delta,
+            "updated_parameters": updated_weights.tolist(),
             "parameters_unchanged_after_scoring_and_generation": unchanged,
         },
         "limitations": [
