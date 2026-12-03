@@ -47,6 +47,20 @@ pedagogical_model:
     - "The talks' slides and recordings are not part of the inspected evidence in this pass."
     - "No operational definitions, study protocols, benchmark data, cost estimates or primary references are supplied in the indexed article body."
     - "The article does not establish that the six questions are exhaustive or objectively the highest-priority questions."
+  comparison:
+    dossier: "docs/source-reviews/nathan-lambert-post-training-open-models-talks-2026-12.md"
+    canonical_graph: "No canonical concept or computational-graph change; retain the six questions as source-scoped research agenda items."
+    decision: "Keep the roundup and companion Cornell presentation in the explicit post-training/open-models source collection; link the agenda to existing post-training context and defer new lessons until a concrete coverage gap is demonstrated."
+    canonical_routes:
+      - fr/post-training
+      - en/post-training
+      - fr/deepen
+      - en/deepen
+    structures_kept_separate:
+      - "Author-attributed research agenda versus canonical concepts and established results"
+      - "The inspected roundup article versus uninspected linked slides and recordings"
+      - "Technical openness versus licensing, adoption, distillation and economic sustainability"
+      - "Research directions versus the canonical inference, scoring and training computational spine"
 items:
   - id: nathan-lambert-interconnects-post-training-open-models-talks-2026:post-training-shift
     kind: claim
