@@ -32,14 +32,12 @@ A calendar Skeleton View is therefore a **local view of one story**, not a new c
 
 ## 3. Reader experience
 
-The page offers two clearly discoverable, keyboard-accessible modes:
+The page offers two complementary entry points in one document:
 
-1. **Read** — preserves the existing story, its order, figures, examples, equations, references and editorial flow.
-2. **Review** — presents the compact skeleton without requiring the reader to scroll through the entire narrative.
+1. **Review first** — a compact skeleton near the top, directly reachable from the page and its table of contents.
+2. **Read in depth** — the complete existing story follows, with its order, figures, examples, equations, references and editorial flow preserved.
 
-The implementation may use tabs, a segmented switch or an equivalent accessible pattern. The chosen control must work on narrow screens, expose its state to assistive technology, and preserve useful deep links to the story's section anchors. Do not hide the only copy of a scientific claim behind an inaccessible interaction.
-
-The review mode should remain useful when printed or opened directly. It should not depend on transient client state for its content.
+The initial implementation is deliberately **not** a tabbed hide/show interface. Keeping both sections in the document avoids duplicating or hiding the authoritative explanation, preserves browser find and print behavior, and works without client-side state. The skeleton links to the full explanation; the story remains available immediately below it.
 
 ## 4. Editorial skeleton
 
