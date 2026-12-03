@@ -17,7 +17,7 @@
 <text x="58" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#245b42">Longueur de séquence · T</text>
 <text x="58" y="402" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#245b42">T peut baisser</text>
 <text x="58" y="435" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#183b2c">Coûts liés aux positions</text>
-<text x="58" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Attention dense : ordre de T²</text>
+<text x="58" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Paires d'attention dense : T²</text>
 <text x="58" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">Cache KV : ordre de T</text>
 <text x="58" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">À architecture et batch fixés</text>
 <rect x="430" y="320" width="340" height="220" rx="16" fill="#edf0f7" stroke="#647aa4" stroke-width="2"/>
