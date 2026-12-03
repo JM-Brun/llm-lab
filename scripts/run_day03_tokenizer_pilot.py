@@ -18,7 +18,7 @@ import tiktoken
 
 ENCODINGS = ("gpt2", "cl100k_base", "o200k_base")
 LANGUAGES = {"en", "fr", "es", "ja"}
-CONTENT_TYPES = {"instruction", "explanation", "technical"}
+CONTENT_TYPES = {"instruction", "explanation", "technical", "normalization_probe"}
 FIELDS = (
     "sample_id",
     "alignment_group",
@@ -32,7 +32,7 @@ FIELDS = (
     "normalized_utf8_bytes",
     "unicode_codepoints",
     "encoding",
-    "vocabulary_size",
+    "token_id_space_size",
     "token_count",
     "tokens_per_byte",
     "bytes_per_token",
@@ -80,7 +80,7 @@ def load_corpus(path: Path) -> list[dict[str, Any]]:
     if len(keys) != len(set(keys)):
         raise ValueError("duplicate (sample_id, language) entries")
     if len(rows) != len(LANGUAGES) * len(CONTENT_TYPES):
-        raise ValueError("pilot corpus must contain exactly 12 sample-language rows")
+        raise ValueError("pilot corpus must contain exactly 16 sample-language rows")
 
     expected_groups = {f"{kind}-01" for kind in CONTENT_TYPES}
     if {row["alignment_group"] for row in rows} != expected_groups:
@@ -131,7 +131,7 @@ def run(corpus_path: Path, output_path: Path, normalization: str) -> None:
                 "normalized_utf8_bytes": normalized_bytes,
                 "unicode_codepoints": codepoints,
                 "encoding": encoding_name,
-                "vocabulary_size": encoding.n_vocab,
+                "token_id_space_size": encoding.n_vocab,
                 "token_count": token_count,
                 "tokens_per_byte": token_count / normalized_bytes,
                 "bytes_per_token": normalized_bytes / token_count,
