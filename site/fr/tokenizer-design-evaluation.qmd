@@ -43,10 +43,10 @@ Cette page suit ce problème : comprendre ce que change une segmentation, distin
 :::
 
 ::: {.chapter-lead}
-Un tokenizer doit découper le même texte en unités que le modèle pourra traiter. Des unités plus longues réduisent souvent le nombre de positions à traiter, mais elles agrandissent le vocabulaire et peuvent augmenter d'autres coûts. Le bon choix n'est donc pas celui qui produit le moins de tokens à tout prix : c'est celui qui équilibre représentation, ressources de calcul et qualité sur les usages visés.
+Le bon tokenizer ne minimise pas un compteur isolé : il équilibre longueur des séquences, taille du vocabulaire et qualité sur les usages visés.
 :::
 
-*Calendrier de l’Avent 2026 · Porte 3 · environ 15 minutes*
+*Calendrier de l’Avent 2026 · Porte 3 · environ 18 minutes*
 
 > **Prérequis** — Aucun prérequis technique n’est nécessaire. Il suffit de distinguer le texte source de la séquence de tokens qu’un modèle reçoit ; la page [Données textuelles](text-data.qmd) présente le pipeline complet.
 
@@ -127,46 +127,27 @@ On ne peut donc pas conclure que B est globalement moins cher. Le coût total d�
 
 #### Quel budget tient-on constant ?
 
-La comparaison change selon la contrainte expérimentale :
+Une comparaison doit préciser ce qui est fixé : corpus brut et nombre de passes, tokens traités, étapes d'optimisation, FLOPs, temps ou budget financier. Ces contraintes ne sont pas interchangeables ; « mêmes données » ne suffit pas à établir l'équité du protocole.
 
-- À **nombre de tokens d'entraînement identique**, les deux modèles voient le même nombre de positions, mais pas nécessairement le même nombre de passages sur le corpus brut.
-- À **nombre d'époques identique**, ils parcourent le même corpus, mais B peut produire moins de positions à traiter.
-- À **budget de calcul identique**, le nombre de mises à jour, de tokens vus et la quantité de texte consommée peuvent différer.
+## 3. Qualité : ce que la longueur ne dit pas
 
-Une étude qui annonce simplement « mêmes données » ne suffit donc pas à établir une comparaison équitable. Il faut préciser ce qui est fixé : texte brut, tokens, étapes d'optimisation, FLOPs, temps ou budget financier.
+Une séquence plus courte décrit une propriété de représentation ; elle ne démontre ni une meilleure génération, ni un modèle moins coûteux, ni une meilleure performance sur une tâche. Trois questions doivent rester séparées :
 
-## 3. Qualité : ce que les métriques permettent de conclure
+- **Représentation :** combien de tokens sont nécessaires pour un texte donné, avec quel dénominateur (mots, caractères ou octets UTF-8) ?
+- **Système :** quel effet sur la mémoire, la latence, le débit et le calcul, dans l'architecture et le matériel visés ?
+- **Usage :** les performances changent-elles sur les tâches et les langues réellement visées ?
 
-Une représentation plus courte est une mesure intrinsèque utile, mais elle ne dit pas à elle seule si le modèle réussit mieux la tâche. Il faut distinguer les métriques de segmentation, les coûts du système et la qualité en aval.
-
-### Mesurer la représentation sans confondre longueur et qualité
-
-Les études sur les coûts multilingues n'emploient pas toujours les mêmes métriques ni les mêmes dénominateurs. Il faut donc lire la définition opérationnelle de chaque mesure avant de comparer des résultats. Voir notamment [Ahia et al. (2023)](https://aclanthology.org/2023.emnlp-main.614/) et le travail sur les métriques multilingues [TokLens (ACL 2026 SRW)](https://aclanthology.org/2026.acl-srw.18/).
-
-| Mesure | Interprétation | Limite |
-|---|---|---|
-| **Nombre de tokens** | Longueur produite pour un texte donné | Dépend du texte, du tokenizer, de sa version et de la normalisation |
-| **Fertilité** | Souvent, nombre moyen de sous-tokens par mot de référence | La définition du « mot » et le traitement de la ponctuation peuvent varier ; préciser le dénominateur |
-| **Taux tokens/octet** | $N_{\text{tokens}}/N_{\text{octets UTF-8}}$ pour un texte et une normalisation fixés | Dépend de l'encodage, du texte et du prétraitement ; les caractères, points de code et octets ne sont pas interchangeables |
-| **Octets par token** | Rapport inverse : $N_{\text{octets UTF-8}}/N_{\text{tokens}}$ | Une moyenne peut masquer les différences entre langues, scripts et types de texte |
-| **Couverture du vocabulaire** | Capacité à représenter les unités d'entrée sans recourir à un token inconnu, selon le système | Couverture complète ne signifie pas segmentation efficace ni bonne qualité en aval |
-| **Qualité en aval** | Résultat sur une tâche définie, par langue et type de texte | Nécessite des budgets et des conditions d'évaluation comparables ; ne se déduit pas d'une métrique intrinsèque |
-
-Le taux tokens/octet décrit une densité de segmentation ; ce n’est pas, à lui seul, un taux de compression binaire ni une longueur de code en bits. Pour parler de compression au sens informationnel, il faudrait préciser le code et le modèle probabiliste utilisés.
-
-Pour une comparaison équitable, rapportez les métriques par langue et type de texte, et gardez séparés **coût de représentation**, **coût système** et **qualité de la tâche**. Une baisse de longueur est un résultat réel, mais elle ne suffit pas à démontrer une amélioration globale.
+Le taux tokens/octet mesure une densité de segmentation, pas une compression binaire en bits. La fertilité dépend elle aussi de la définition de l'unité de référence. Les métriques, leurs dénominateurs et les résultats des études sont examinés dans [l'évaluation multilingue des tokenizers](tokenizer-multilingual-evaluation.qmd), qui montre pourquoi aucune mesure intrinsèque ne suffit à classer les tokenizers.
 
 ## 4. Comparer et décider sous contraintes
 
 Une comparaison défendable commence par fixer ce qui doit rester identique et par rendre l'expérience reproductible :
 
-1. Fixer les textes, l'encodage, le nettoyage et le traitement des documents.
-2. Enregistrer le tokenizer exact, la version du package, le nom de l'encodage et les paramètres.
-3. Comparer les fragments visibles et les longueurs ; vérifier que les frontières observées utilisent les mêmes conventions de normalisation et de prétraitement.
-4. Ventiler les résultats par langue, écriture et type de texte, pas seulement par moyenne globale. Pour comparer des langues sur un même contenu, utiliser si possible des textes parallèles alignés ; une traduction n'a toutefois ni la même longueur brute ni nécessairement les mêmes unités lexicales. Des corpus natifs répondent à une autre question et doivent être analysés séparément.
-5. Contrôler la taille du vocabulaire, les tokens spéciaux, la couverture et la troncature.
-6. Évaluer séparément qualité en aval, latence, mémoire, débit et coût.
-7. Publier les limites : corpus, versions, normalisation, langues couvertes et incertitudes.
+1. Fixer le corpus, les règles de nettoyage et l'encodage ; conserver exactement les mêmes textes pour chaque tokenizer.
+2. Figer les versions, configurations, vocabulaires et tokens spéciaux.
+3. Comparer les longueurs avec un dénominateur explicite, puis ventiler les résultats par langue, écriture et type de texte. Les corpus parallèles et les corpus natifs répondent à des questions différentes.
+4. Mesurer séparément les coûts système et la qualité en aval, avec des budgets et des protocoles comparables.
+5. Publier les limites : couverture du corpus, normalisation, troncature, incertitudes et conditions matérielles.
 
 ### Reproduire les observations sur des tokenizers réels
 

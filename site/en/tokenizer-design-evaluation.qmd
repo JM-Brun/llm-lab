@@ -46,7 +46,7 @@ This page follows the decision: understand what segmentation changes, distinguis
 A tokenizer splits text into units the model can process. Longer units often reduce the number of positions, but they enlarge the vocabulary and can increase other costs. The best choice is therefore not the one that produces the fewest tokens at any price: it is the one that balances representation, compute resources, and quality for the intended use.
 :::
 
-*LLM Lab Advent Calendar 2026 · Door 3 · about 15 minutes*
+*LLM Lab Advent Calendar 2026 · Door 3 · about 18 minutes*
 
 > **Prerequisites** — No technical background is required. You only need to distinguish source text from the token sequence a model receives; the [Text data](text-data.qmd) page introduces the full pipeline.
 
@@ -127,46 +127,27 @@ At inference, prompt length also determines the size of the **KV cache**. With a
 
 #### Which budget is held fixed?
 
-The comparison changes with the experimental constraint:
+A comparison must state what is fixed: raw corpus and number of passes, tokens processed, optimization steps, FLOPs, elapsed time, or financial budget. These constraints are not interchangeable; “same data” does not establish a fair protocol.
 
-- With an **equal number of training tokens**, both models process the same number of positions, but not necessarily the same number of passes over the raw corpus.
-- With an **equal number of epochs**, both process the same corpus passes, but B may produce fewer positions to process.
-- With an **equal compute budget**, the number of optimization steps, tokens seen, and amount of raw text consumed may differ.
+## 3. Quality: what sequence length does not tell us
 
-A study that merely says “same data” therefore does not establish a fair comparison. It must specify what is held fixed: raw text, tokens, optimization steps, FLOPs, elapsed time, or financial budget.
+A shorter sequence describes a representation property; it does not establish better generation, a cheaper model, or better performance on a task. Keep three questions separate:
 
-## 3. Quality: what the metrics can establish
+- **Representation:** how many tokens represent a given text, using which denominator (words, characters, or UTF-8 bytes)?
+- **System:** what changes in memory, latency, throughput, and compute for the intended architecture and hardware?
+- **Use:** do results change on the tasks and languages that actually matter?
 
-A shorter representation is a useful intrinsic measure, but it does not by itself tell us whether the model performs better on the task. Segmentation metrics, system costs, and downstream quality must be kept distinct.
-
-### Measuring representation without conflating length and quality
-
-Research on multilingual tokenization costs does not always use the same metrics or denominators. Read each metric's operational definition before comparing results. See [Ahia et al. (2023)](https://aclanthology.org/2023.emnlp-main.614/) and the multilingual measurement work [TokLens (ACL 2026 SRW)](https://aclanthology.org/2026.acl-srw.18/).
-
-| Metric | Interpretation | Limitation |
-|---|---|---|
-| **Token count** | Sequence length produced for a given text | Depends on text, tokenizer, version, and normalization |
-| **Fertility** | Often, the average number of subword tokens per reference word | “Word” boundaries and punctuation handling can vary; state the denominator |
-| **Tokens per byte** | $N_{\text{tokens}}/N_{\text{UTF-8 bytes}}$ for fixed text and normalization | Depends on encoding, text, and preprocessing; characters, code points, and bytes are not interchangeable |
-| **Bytes per token** | Inverse ratio: $N_{\text{UTF-8 bytes}}/N_{\text{tokens}}$ | An average can hide differences across languages, scripts, and text types |
-| **Vocabulary coverage** | Ability to represent input units without an unknown token, depending on the system | Complete coverage does not imply efficient segmentation or downstream quality |
-| **Downstream quality** | Result on a defined task, by language and text type | Requires comparable budgets and evaluation conditions; cannot be inferred from an intrinsic metric |
-
-Tokens per byte measures segmentation density; by itself, it is not a binary compression rate or a code length in bits. An information-theoretic compression claim would need to specify the code and the probabilistic model used.
-
-For fair comparison, report metrics by language and text type, and keep **representation cost**, **system cost**, and **task quality** separate. A shorter sequence is a real result, but it does not by itself demonstrate an overall improvement.
+Tokens per byte measures segmentation density, not binary compression in bits. Fertility also depends on the definition of its reference unit. Metrics, denominators, and empirical findings are examined in [multilingual tokenizer evaluation](tokenizer-multilingual-evaluation.qmd), which shows why no intrinsic measure alone can rank tokenizers.
 
 ## 4. Comparing and deciding under constraints
 
 A defensible comparison starts by fixing what must remain identical and making the experiment reproducible:
 
-1. Fix the texts, encoding, cleaning, and document handling.
-2. Record the exact tokenizer, package version, encoding name, and parameters.
-3. Compare visible fragments and sequence lengths; check that the observed boundaries use the same normalization and preprocessing conventions.
-4. Report distributions by language, script, and text type, not only a global average. To compare languages on the same content, use aligned parallel texts when possible; translations do not have the same raw length or necessarily the same lexical units. Native corpora answer a different question and should be analysed separately.
-5. Check vocabulary size, special tokens, coverage, and truncation.
-6. Evaluate downstream quality separately from latency, memory, throughput, and cost.
-7. Report limitations: corpus, versions, normalization, covered languages, and uncertainty.
+1. Fix the corpus, cleaning rules, and encoding; use exactly the same texts for each tokenizer.
+2. Pin versions, configurations, vocabularies, and special tokens.
+3. Compare lengths with an explicit denominator, then break results down by language, script, and text type. Parallel and native corpora answer different questions.
+4. Measure system costs and downstream quality separately, with comparable budgets and protocols.
+5. Publish limitations: corpus coverage, normalization, truncation, uncertainty, and hardware conditions.
 
 ### Reproduce the observations with real tokenizers
 
