@@ -3192,3 +3192,32 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 @media (prefers-reduced-motion: reduce) {
   .surprisal-hero, .surprisal-measure { transition: none; }
 }
+
+
+/* Compact, story-derived revision view used by calendar lessons. */
+.skeleton-review {
+  margin: 1.8rem 0 2.4rem;
+  padding: clamp(1.1rem, 2.8vw, 2rem);
+  border: 1px solid #b8d5bd;
+  border-left: 5px solid var(--llm-brand);
+  border-radius: .85rem;
+  background: linear-gradient(145deg, #f0fdf4 0%, #f8fafc 72%);
+  box-shadow: 0 8px 24px rgba(18, 61, 42, .055);
+}
+.skeleton-review > p:first-child { margin-top: 0; }
+.skeleton-review > p:last-child { margin-bottom: 0; }
+.skeleton-review strong { color: #14532d; }
+.skeleton-review table { display: table; width: 100%; font-size: .94rem; }
+.skeleton-review th { background: rgba(22, 163, 74, .08); }
+.skeleton-review .mermaid,
+.skeleton-review pre.mermaid { max-width: 100%; overflow-x: auto; }
+.skeleton-review .callout { margin: 1rem 0; background: rgba(255,255,255,.82); }
+.skeleton-review a { font-weight: 650; }
+#full-story { scroll-margin-top: 5rem; }
+@media (max-width: 600px) {
+  .skeleton-review { padding: 1rem; margin-inline: -.15rem; }
+  .skeleton-review table { font-size: .84rem; }
+}
+@media print {
+  .skeleton-review { break-inside: avoid; box-shadow: none; background: white; }
+}
