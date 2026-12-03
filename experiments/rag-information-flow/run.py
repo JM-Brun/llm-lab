@@ -184,7 +184,7 @@ def run_experiment() -> dict[str, object]:
             "indexed_but_query_misses",
             store_document=True,
             index_documents=True,
-            query="What is the ORBIT launch color?",
+            query="Which color?",
         ),
         run_scenario(
             "retrieved_not_transmitted",
