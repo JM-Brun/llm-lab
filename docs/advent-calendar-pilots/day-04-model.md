@@ -32,7 +32,7 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 
 ### 1.4 Noyau conceptuel et relations
 
-**Concepts canoniques associés :** à réconcilier explicitement avec `data/concepts.yml` avant de renseigner des identifiants. Aucun identifiant ne doit être déduit du titre d'une page ou créé pour les besoins de ce modèle.
+**Concept canonique existant à considérer :** `contextualized-representation` décrit l'état vectoriel associé à une occurrence de token et constitue le candidat le plus proche pour les activations étudiées ici. Il ne représente toutefois pas l'hypothèse de représentation linéaire, la décodabilité ou l'usage fonctionnel comme concepts distincts. Le modèle ne crée aucun concept ni relation ; le rattachement de la page à cette entrée reste à valider avec le registre et ses conventions de ressources.
 
 **Pages de contexte, non propriétaires de cette histoire :**
 - `embedding-space` — introduction à l'espace des embeddings et aux représentations vectorielles ;
@@ -41,6 +41,7 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 
 **Relations explicatives à préserver :**
 - la séparabilité linéaire est relative à un espace de caractéristiques et à une représentation donnée ;
+- la géométrie des directions dépend aussi du produit scalaire : un changement inversible de coordonnées préserve la séparabilité linéaire si le décodeur est transformé en conséquence, mais ne préserve généralement pas les angles ni les similarités cosinus ;
 - XOR n'est pas séparable par une droite dans ses coordonnées d'entrée ; après ajout de la caractéristique produit, les points sont séparables dans l'espace transformé ;
 - une transformation de caractéristiques change la représentation utilisée par le classifieur, pas la fonction XOR ni les étiquettes ;
 - un probe linéaire performant établit une accessibilité selon son protocole, pas l'utilisation causale de la caractéristique par le réseau ;
@@ -73,11 +74,11 @@ Ne pas créer une seconde leçon de géométrie des embeddings ou une nouvelle e
 
 ### 1.7 Sources et limites de preuve
 
-- Park, Choe & Veitch (2023), *The Linear Representation Hypothesis and the Geometry of Large Language Models* : formalisation de versions de l'hypothèse.
+- Park, Choe & Veitch (2024 ; prépublication 2023), *The Linear Representation Hypothesis and the Geometry of Large Language Models*, ICML 2024, PMLR 235 : formalisation de deux versions de l'hypothèse à partir de paires contrefactuelles et rôle du produit scalaire causal.
 - Elhage et al. (2022), *Toy Models of Superposition* : modèles jouets et intuition sur la superposition.
 - Hewitt & Liang (2019), *Designing and Interpreting Probes with Control Tasks* : sélectivité des probes et tâches de contrôle.
 - Engels et al. (2025), *Not All Language Model Features Are One-Dimensionally Linear* : caractéristiques multidimensionnelles et géométries circulaires dans les cas étudiés.
-- Tiblias et al. (2026), *Hypothesis-Driven Feature Manifold Analysis in LLMs via Supervised Multi-Dimensional Scaling* : comparaison de géométries candidates, avec résultats principalement centrés sur le raisonnement temporel.
+- Tiblias et al. (2026), *Hypothesis-Driven Feature Manifold Analysis in LLMs via Supervised Multi-Dimensional Scaling*, TMLR : comparaison de géométries candidates, avec résultats principalement centrés sur le raisonnement temporel ; prépublication arXiv v1 intitulée *Shape Happens*.
 - Barin-Pacela et al. (2026) : distinguer la version publiée PMLR et la version arXiv v2 avec corrigendum ; ne pas attribuer aux auteurs une explication causale qui a été révisée entre versions.
 
 Les expériences de probe sur un LLM décrites dans la page restent des protocoles proposés, pas des expériences exécutées ou des résultats établis par cette porte. Les illustrations et affirmations empiriques doivent rester liées à leur source et à la version effectivement citée.
