@@ -170,7 +170,7 @@ The article should be linked as a landscape overview; the primary papers should 
 - **Deduplication:** the repository already has bilingual JEPA/Platonic Representation pages and a Nemotron/Mamba-2 hybrid-architecture case study. Mapping to these destinations avoids creating parallel lessons.
 - **Coverage gap:** diffusion language models are not yet represented by a dedicated canonical lesson in the audited destinations. The extraction defers integration rather than forcing the topic into an unrelated page.
 - **Model boundary:** no new concept, domain, computational node or curriculum stage was added. The article's explanatory graph remains source-local.
-- **Validation:** an initial CI run caught malformed quoted inline mappings in the seven new primary-source identifiers; the YAML syntax was corrected. On the current PR head, source-catalogue validation and Python quality/domain checks pass, and the test suite reports 876 passed, 1 skipped and 1 warning. The Quarto full-site/browser audit is still running; record its final result before calling the PR fully validated.
+- **Validation:** an initial CI run caught malformed quoted inline mappings in the seven new primary-source identifiers; the YAML syntax was corrected. The source-catalogue validator, Python quality/domain checks and test suite then passed (876 passed, 1 skipped, 1 warning). The final follow-up commit changed only this source-review prose; no `site/` page or rendering input was modified. The Quarto run on the preceding equivalent site tree was cancelled during full-site rendering when that documentation-only commit arrived. No page-render/browser result is claimed for this source-only PR; this is not a learner-page change.
 
 ## Rights
 
