@@ -142,8 +142,6 @@ Sur un modèle de langage et une propriété définie précisément :
 
 Ne pas présenter une différence de performance entre probes comme une preuve que l'information est « absente » ou « utilisée » sans hypothèses supplémentaires.
 
-
-
 ## Vérifications qui discriminent les interprétations
 
 - **Idée reçue :** « Un probe linéaire performant prouve que le modèle utilise la caractéristique. » Non : le probe établit une accessibilité selon son protocole ; une affirmation fonctionnelle demande des preuves supplémentaires, par exemple des interventions contrôlées.
