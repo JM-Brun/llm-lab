@@ -96,7 +96,7 @@ Doors 1, 2, and 3 are accessible: one published story, one in-progress preview, 
   <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 19, in preparation: How does an error travel back along multiple paths?">
   <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">19</span><span class="advent-door__title">How does an error travel back along multiple paths?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Chain rule · Gradients</span></span>
   </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 20, in preparation: When does an error travel back along multiple paths?">
+  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 20, in preparation: When does an optimization step become too large?">
   <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span></span>
   </div>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 21, in preparation : When a model gets worse before it gets better">
