@@ -24,7 +24,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:llm-overview-exercise
 
 
 <!-- self-check-coverage: enforced -->
-<!-- self-check-covers: what-model-predicts text-to-distribution one-computation-three-uses llm-transformer-gpt architecture-learning-use transformers-changed information-residence model-to-conversational-system choosing-an-approach -->
+<!-- self-check-covers: code-generation-runtime-boundary open-weights-open-source agentic-control-loop what-model-predicts text-to-distribution one-computation-three-uses llm-transformer-gpt architecture-learning-use transformers-changed information-residence model-to-conversational-system choosing-an-approach -->
 [← Retour à la leçon : Panorama des modèles de langage](../llm-overview.qmd)
 
 [Exercices et mises en pratique](../exercises.qmd).
@@ -106,6 +106,52 @@ Non. La préférence peut encore se trouver dans le contexte conversationnel ; l
 **Critère de réussite :** distinguer contexte actif, mémoire externe et mise à jour paramétrique, puis proposer une observation qui teste chaque hypothèse sans conclure à partir de la seule réponse.
 
 </details>
+
+<a id="i03-generated-code-is-not-execution"></a>
+
+12. **Un LLM produit un script Python pour calculer la moyenne d'un fichier CSV. Le calcul a-t-il été effectué ?** Distinguez le texte de code généré, son exécution et la vérification du résultat. Précisez le rôle du runtime et des permissions.
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Non. Le modèle a produit un texte qui décrit une procédure ; cela ne prouve ni que le code a été exécuté, ni qu'il a pu accéder au fichier, ni que le résultat est correct. Pour obtenir un résultat, un utilisateur ou l'application doit transmettre le code à un **runtime** (par exemple un interpréteur Python) dans un environnement défini. Cet environnement détermine les fichiers, bibliothèques, ressources réseau et opérations auxquels le programme a accès. L'exécution produit un résultat ou une erreur ; des tests, contrôles de données et vérifications indépendantes sont ensuite nécessaires pour juger ce résultat.
+
+**Critère de réussite :** distinguer génération, exécution et validation ; identifier le runtime et ses permissions ; ne pas déduire une exécution du seul fait que le modèle a fourni du code.
+
+</details>
+
+<a id="i05-open-weights-are-not-automatically-open-source"></a>
+
+13. **Deux équipes annoncent un modèle « ouvert ».** L'équipe A fournit les poids téléchargeables et un code d'inférence, mais pas le code d'entraînement ni d'information suffisante sur les données. L'équipe B fournit les paramètres, le code utilisé pour préparer les données, entraîner et exécuter le modèle, ainsi qu'une information détaillée sur les données et des conditions compatibles avec les libertés de l'Open Source AI Definition. Peut-on leur attribuer la même qualification ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Non. **Open weights** indique d'abord que les paramètres appris sont accessibles ; cette disponibilité ne renseigne pas, à elle seule, sur le code d'entraînement, la provenance et le traitement des données, ni sur les droits de modification et de redistribution. Dans l'**Open Source AI Definition 1.0** de l'Open Source Initiative (OSI), le « preferred form to make modifications » d'un système de machine learning comprend trois éléments : une information suffisamment détaillée sur les données d'entraînement, le code complet utilisé pour préparer les données, entraîner et exécuter le système, et les paramètres. Les données brutes ne doivent pas toutes être redistribuables : la définition prévoit aussi la description détaillée des données non partageables et l'identification des données publiques ou accessibles auprès de tiers.
+
+L'équipe A peut donc décrire son offre comme un modèle à poids accessibles, sous réserve de préciser sa licence et ses conditions d'usage ; les seuls poids téléchargeables ne suffisent pas à établir la qualification Open Source AI selon l'OSI. Le dossier de l'équipe B semble mieux satisfaire les éléments décrits, mais il faut encore vérifier concrètement les licences et les libertés d'utilisation, d'étude, de modification et de partage. « Open weights » et « open source » ne sont pas des synonymes.
+
+Référence : [Open Source AI Definition 1.0 — Open Source Initiative](https://opensource.org/ai/open-source-ai-definition).
+
+**Critère de réussite :** examiner séparément paramètres, code, information sur les données et conditions juridiques ; ne pas conclure à l'ouverture complète à partir du seul téléchargement des poids.
+
+</details>
+
+<a id="i07-agentic-loop-is-not-a-long-answer"></a>
+
+14. **Un assistant doit trouver une information dans une base, vérifier le résultat puis rédiger une réponse.** Reconstituez une boucle agentique possible. À quel moment l'application intervient-elle ? Que doit-il se passer si l'outil renvoie une erreur ou une observation insuffisante ? Pourquoi cette interaction ne se réduit-elle pas à une réponse plus longue ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Une boucle possible est : **objectif → plan ou prochaine étape → demande d'outil structurée → validation et exécution par l'application → observation du résultat → décision de poursuivre, corriger ou terminer**. Si l'observation est insuffisante, le modèle peut demander une précision ou proposer une autre action ; si l'outil échoue, l'application et l'orchestrateur doivent transmettre l'erreur, appliquer une politique de reprise ou interrompre la tâche. La boucle peut se répéter jusqu'à une condition d'arrêt ou une limite de contrôle.
+
+L'agent n'est donc pas simplement un LLM qui génère davantage de texte. Le comportement dépend d'un système qui conserve l'état de la tâche, gère les outils et leurs effets, observe leurs résultats et décide si une nouvelle étape est nécessaire. Le modèle peut proposer une action ; l'application conserve la responsabilité de son exécution, de ses permissions et de ses effets de bord.
+
+**Critère de réussite :** reconstruire les transitions entre décision, exécution externe et observation ; identifier au moins une gestion d'erreur et une condition d'arrêt ; distinguer la contribution du modèle de celle de l'orchestrateur.
+
+</details>
+
 
 ::: {.language-switch}
 **Langue :** [Français](llm-overview.qmd) · [English](../../en/exercises/llm-overview.qmd)
