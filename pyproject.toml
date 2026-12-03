@@ -16,9 +16,6 @@ notebooks = [
     "ipykernel>=6.29",
     "matplotlib>=3.9",
 ]
-tokenizers = [
-    "tiktoken==0.14.0",
-]
 
 [dependency-groups]
 dev = [
