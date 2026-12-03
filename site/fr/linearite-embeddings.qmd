@@ -21,6 +21,12 @@ related: ["fr/exercises-foundations"]
 tags: ["type:deep-dive", "destination:deepen", "topic:linearite-embeddings", "level:advanced", "language:fr", "status:published"]
 -->
 
+::: {.callout-note title="Une prédiction correcte révèle-t-elle le calcul du réseau ?"}
+Deux chercheurs observent les activations d'un même modèle. Le premier entraîne un classifieur linéaire (*probe*) et constate qu'il prédit correctement une propriété sur des exemples tenus à l'écart de l'entraînement. Il conclut que cette propriété est représentée dans une direction. Le second va plus loin : puisque le probe la récupère, le modèle doit s'en servir pour produire sa réponse.
+
+La première observation ne suffit pas à justifier la seconde conclusion. Un probe teste ce qu'un modèle auxiliaire peut décoder dans les activations, sous un protocole donné ; il ne révèle pas à lui seul le calcul causal effectué par le réseau. Pour comprendre cette différence, commençons par une géométrie volontairement simple, puis revenons aux représentations des LLM.
+:::
+
 **S'exercer :** [Exercices — Fondations mathématiques](exercises-foundations.qmd), notamment la différence entre décodabilité linéaire et usage fonctionnel.
 
 ## Que signifie « linéaire » ici ?
@@ -94,16 +100,33 @@ Hewitt et Liang (EMNLP 2019) montrent que la précision d'un probe dépend aussi
 
 Un probe plus puissant peut récupérer davantage d'information, mais il devient alors plus difficile d'attribuer sa performance à la structure de la représentation elle-même.
 
-## 5. Expérience reproductible à ajouter au dépôt
+## 5. Reproduire le résultat XOR
 
-### Expérience A — XOR et représentation
+Le calcul ci-dessous utilise uniquement Python standard. Il vérifie que les quatre exemples deviennent séparables après la transformation $u=x_1+x_2$, $v=x_1x_2$. La non-séparabilité dans le plan $(x_1,x_2)$ se lit dans la disposition alternée des quatre classes sur la figure ; le script ne prétend pas entraîner ni analyser un LLM.
 
-1. Générer les quatre points XOR.
-2. Évaluer un classifieur linéaire sur les coordonnées originales.
-3. Ajouter la caractéristique $x_1x_2$ et réévaluer le même type de classifieur.
-4. Comparer à un MLP, en séparant clairement capacité du modèle et qualité de représentation.
+```python
+examples = [((0, 0), 0), ((0, 1), 1), ((1, 0), 1), ((1, 1), 0)]
 
-Résultat attendu : le classifieur linéaire échoue dans l'espace d'origine mais réussit après transformation. Ce résultat illustre une propriété géométrique, pas une affirmation directe sur les représentations des LLM.
+for (x1, x2), target in examples:
+    u, v = x1 + x2, x1 * x2
+    score = u - 2 * v
+    prediction = int(score > 0.5)
+    print((x1, x2), (u, v), prediction)
+    assert prediction == target
+```
+
+Sortie attendue :
+
+```text
+(0, 0) (0, 0) 0
+(0, 1) (1, 0) 1
+(1, 0) (1, 0) 1
+(1, 1) (2, 1) 0
+```
+
+Ce mini-exemple établit une propriété du jeu XOR transformé. Il ne démontre rien, à lui seul, sur la géométrie des activations d'un modèle de langage.
+
+### Expérience de recherche — Décodabilité et généralisation
 
 ### Expérience B — Décodabilité et généralisation
 
