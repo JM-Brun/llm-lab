@@ -408,7 +408,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -457,7 +457,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -507,7 +507,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -606,7 +606,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -752,7 +752,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: mathematical-tools-geometry
@@ -800,7 +800,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: mathematical-tools-geometry
@@ -1217,7 +1217,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -2167,7 +2167,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -2215,7 +2215,7 @@ sources:
     language: en
     version: "Published proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: text-tokenization
@@ -3183,7 +3183,7 @@ sources:
     identifiers: {}
     canonical_url: "https://jalammar.github.io/illustrated-gpt2/"
     publisher: "Jay Alammar"
-    publication_date: null
+    publication_date: "2019-08-12"
     updated_date: null
     language: en
     version: null
@@ -5455,7 +5455,7 @@ sources:
     language: en
     version: "EMNLP 2019"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: mathematical-tools-geometry
@@ -5546,7 +5546,7 @@ sources:
     language: en
     version: "NAACL-HLT 2022"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: inference-efficiency
@@ -6636,7 +6636,7 @@ sources:
     language: en
     version: "Published BlackboxNLP 2024 paper, pages 407-416; preprint first posted 2023"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
@@ -7688,7 +7688,7 @@ sources:
     language: en
     version: "Published EMNLP 2022 proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
     classification:
       primary_theme: probabilistic-foundations-training
@@ -7737,7 +7737,7 @@ sources:
     language: en
     version: "Published EMNLP 2022 proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
     classification:
       primary_theme: probabilistic-foundations-training
@@ -7785,7 +7785,7 @@ sources:
     language: en
     version: "Published Findings of ACL 2024 proceedings version"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
