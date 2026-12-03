@@ -87,6 +87,15 @@ jobs:
             test "$(wc -l < "$first")" -eq 49
           done
 
+      - name: Upload Day 03 tokenizer pilot outputs
+        if: steps.validation_scope.outputs.domain_checks == 'true' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day03-tokenizer-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/day03-*.csv
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Validate source catalogue and extraction records
         if: steps.validation_scope.outputs.domain_checks == 'true'
         run: uv run python site/tools/check_source_catalogue.py
