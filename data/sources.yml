@@ -8415,6 +8415,7 @@ sources:
           - "Directly retrieved article metadata, introduction, embedding/token-ID toy example, learned Q/K/V projections, scaled dot-product score calculation, softmax normalization, context-vector aggregation and compact SelfAttention implementation."
           - "Inspected the multi-head wrapper, independent-head computation and concatenation, causal next-token setup, triangular masking, post-mask renormalization example, and the alternative score-level -infinity mask before softmax."
           - "Compared the source's scope and explanatory sequence with the existing Q/K/V source collection, canonical attention lessons, implementation and computation graph."
+          - "Inspected the conclusion and the visible opening of the Cross-Attention bonus; the bonus body is behind the subscriber gate."
         limitations:
           - "The article is marked for paid subscribers. The retrieved page exposed the main article through the causal-attention implementation and conclusion, but the Cross-Attention bonus section is gated; its derivation and code were not inspected."
           - "The introductory word-level dictionary and 3-dimensional embeddings are deliberately toy examples, not a production tokenizer or representative model dimensions."
