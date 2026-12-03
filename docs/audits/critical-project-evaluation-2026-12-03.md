@@ -1,0 +1,221 @@
+# Critical project evaluation — 2026-12-03
+
+**Status:** diagnostic and strategic recommendations; not a new backlog.  
+**Scope:** project purpose, learning architecture, computational model, implementation maturity, experimental evidence, pedagogy, bilingual delivery and maintainability.  
+**Coordination owner:** [#130 — high-level learning-design audit](https://github.com/JM-Brun/llm-lab/issues/130).  
+**Current work and priorities:** GitHub Issues and Pull Requests remain authoritative; this document does not supersede them.
+
+## Executive assessment
+
+LLM Lab has a strong and distinctive objective: provide a bilingual, inspectable learning journey from the first token to understanding, reconstructing, experimenting with and explaining a small language model. Its strongest assets are the scientific orientation, the separation of conceptual and implementation paths, the use of small executable NumPy models, the bilingual content base, and an unusually explicit information architecture.
+
+The principal weakness is not a lack of architecture. It is an **uneven balance between the maturity of the project's knowledge/metadata architecture and the completeness of the learner's end-to-end computational experience**. The project already describes many relationships and learning routes precisely, but the central practical promise—constructing and training a small GPT from randomly initialized parameters, then evaluating and using that checkpoint—still has material implementation and evidence gaps.
+
+The next strategic milestone should therefore be a **reproducible, educational-scale training experience**, once the existing prerequisite gate is cleared. This is a strategic direction, not permission to bypass the current gate or to reprioritize issue #656 unilaterally.
+
+Overall judgement:
+
+- **Scientific and conceptual foundations:** strong.
+- **Information architecture:** strong and unusually explicit; the risk is growing coordination cost.
+- **Pedagogical coherence:** promising, but the transitions and learner evidence need more attention than further structural modelling.
+- **Implementation:** credible foundations and tested inference components; the complete from-scratch training lifecycle is not yet demonstrated.
+- **Experimental evidence:** useful bounded examples exist, but evidence about a trained model's behaviour and quality is still limited.
+- **Bilingual delivery:** a substantial foundation exists; scientific and pedagogical equivalence still needs deliberate review.
+- **Maintainability:** sound separation of responsibilities, with a risk of spending too much effort maintaining maps, inventories and automation relative to the learning value they deliver.
+
+This is a qualitative assessment based on the source files and issue state listed below. It is not a quantitative benchmark or a page-by-page approval.
+
+## 1. What the project is trying to teach
+
+The defining learning outcome is broader than “understand Transformers” or “follow a GPT implementation”. A learner should be able to trace the whole mechanism:
+
+1. Start with text and understand how it becomes tokens and token IDs.
+2. Reconstruct how input representations are formed and transformed by a decoder-only model.
+3. Explain how a forward pass produces logits and a conditional distribution over the next token.
+4. Distinguish generation, observed-target scoring, evaluation and parameter learning.
+5. Reconstruct the objective, gradients, optimizer updates and training loop.
+6. Run controlled experiments, interpret results and explain limitations.
+
+The project's existing distinction between **Theory / Understand** and **Build** is correct and should be preserved. They are complementary paths with different orders and completion evidence, not one course split into theory chapters and coding exercises. Practice supports either path; Deepen remains optional; Stories provide independent narrative entry points.
+
+The key quality test is not whether every concept has a page. It is whether a learner can move between explanation, mathematics, implementation, tests and experiments without unexplained jumps—and can tell what has actually been implemented or demonstrated.
+
+## 2. Strengths to preserve
+
+### 2.1 A coherent scientific centre
+
+The project is organised around next-token prediction rather than a loose catalogue of fashionable LLM topics. The canonical computational spine correctly treats
+
+\[
+p_\theta(x_t\mid x_{<t}) = \operatorname{softmax}(f_\theta(x_{<t}))
+\]
+
+as the shared prediction mechanism, with distinct operational branches:
+
+- generation selects a token and feeds it back into the context;
+- observed-target scoring measures the probability assigned to a supplied target;
+- evaluation applies scoring to held-out data and reports metrics without updating parameters;
+- training aggregates a loss, differentiates it and updates parameters.
+
+This avoids the common conceptual error of presenting likelihood, loss or gradients as steps in ordinary generation. It also avoids pretending that inference and training are unrelated prediction mechanisms.
+
+**Status correction:** this architecture is not a new task. Issue [#575](https://github.com/JM-Brun/llm-lab/issues/575) is closed; the canonical computational spine, graph, route and associated integrations already exist. Remaining work belongs to its existing specialist follow-ups, notably [#584](https://github.com/JM-Brun/llm-lab/issues/584), not to a new graph or replacement of the completed work.
+
+### 2.2 Separation of information types
+
+The project has explicit owners for concepts, computational operations, curriculum stages, Build dependencies, page navigation, resources and source provenance. This is a sound design choice: a computational dependency is not a pedagogical prerequisite; a page link is not evidence; a concept relation is not an executable operation.
+
+Preserve the established ownership rule:
+
+- workflows define procedures;
+- skills distribute and coordinate responsibilities;
+- registries define canonical data;
+- validators enforce invariants.
+
+Do not collapse these responsibilities into a universal registry, a universal graph, or one automation per concept.
+
+### 2.3 Inspectable implementation and numerical discipline
+
+A small NumPy implementation is appropriate for exposing tensor shapes, operations and causal behaviour. The project also benefits from explicit tests, deterministic configurations, numerical checks and parity work against an independent GPT-2 reference. These are stronger educational assets than opaque demonstrations that merely produce fluent-looking text.
+
+The existing distinction between a randomly initialized model and a language-capable trained model is essential and must remain visible.
+
+## 3. Main weaknesses and risks
+
+### 3.1 The end-to-end Build promise is not yet fulfilled
+
+The current project status distinguishes implemented components from planned capabilities. Inference components and decoding are implemented and tested; the current demonstration uses seeded random weights and demonstrates mechanics, not useful language generation. Data-window helpers and loss/gradient helpers exist, but the complete corpus/tokenizer pipeline, backward propagation through the GPT, optimizer, training loop, checkpoint lifecycle and held-out model evaluation are not yet established as one reproducible end-to-end path.
+
+This is the most consequential capability gap because it interrupts the central learning narrative: **how do parameters learn from examples, and how can we verify that learning changed the model?**
+
+Issue [#656](https://github.com/JM-Brun/llm-lab/issues/656) already owns the G8 training-loop work. It is P2 and explicitly gated by a prerequisite review. Keep that gate. Do not start the implementation, change its priority or create a parallel training issue merely because this audit identifies training as the major strategic gap. The corpus/tokenizer boundary remains with the existing owners, including [#58](https://github.com/JM-Brun/llm-lab/issues/58) and [#78](https://github.com/JM-Brun/llm-lab/issues/78).
+
+### 3.2 A graph can establish structure, not understanding
+
+The computational graph, concept registry, route and Build crosswalk are useful project models. Their existence does not establish that a novice can understand the transitions they represent. Automated consistency, tests and successful rendering answer different questions from conceptual clarity, visual usability and learner transfer.
+
+The project already states this distinction in its quality gates. The operational risk is allowing another round of metadata reconciliation or visualisation work to displace direct review of difficult explanations and transitions.
+
+Use the graph to locate and cross-check content; do not make the graph itself the learner's objective. Learner-facing diagrams should be smaller projections designed around a specific question, not literal dumps of internal registries.
+
+### 3.3 The pedagogy needs evidence at transitions
+
+The highest-risk transitions are not necessarily individual pages. They are conceptual bridges:
+
+- text and token IDs → input representations;
+- initial embeddings → contextualized hidden states;
+- Q/K/V and attention → contextual representations;
+- final hidden states → logits and a probability distribution;
+- a predictive distribution → generation versus observed-target scoring;
+- scoring and cross-entropy → gradients;
+- gradients → optimizer updates and a trained checkpoint;
+- training metrics → held-out evaluation and limitations.
+
+A technically correct page may still leave a learner unable to reconstruct the next step. The existing independent learner pilot [#447](https://github.com/JM-Brun/llm-lab/issues/447) is the appropriate evidence path; it is currently gated by the manual accessibility review in [#1901](https://github.com/JM-Brun/llm-lab/issues/1901). Do not claim learner validation until an actual session and observations are recorded. One participant would provide formative evidence, not proof of general effectiveness.
+
+### 3.4 Source accumulation can become a substitute for synthesis
+
+External resources are valuable when they contribute something identifiable: a better derivation, a missing assumption, an alternative implementation, a counterexample, a reproducible experiment or a documented disagreement. Adding sources without an explicit contribution increases maintenance and citation work while making the learning path harder to navigate.
+
+Prefer synthesis over accumulation. For each new source, state what it changes in the learner's understanding and where that contribution belongs. Reuse canonical pages and existing source/provenance owners.
+
+### 3.5 Bilingual parity is more than translated text
+
+The project has a bilingual foundation and shared data models. That does not automatically guarantee equivalent scientific meaning, examples, assumptions, diagrams, exercises or destinations. Review equivalence at the level of learning outcomes and claims, not only page existence or string coverage.
+
+### 3.6 Architecture and process may become too expensive
+
+The architecture is sophisticated enough that adding more registries, graph projections, dashboards, validators or workflows has a real opportunity cost. A new mechanism should be justified by a concrete failure of an existing owner or contract, not by a desire for a more complete model.
+
+Keep the public repository autonomous and independently buildable. Prefer focused local checks and targeted CI; avoid redundant workflows and broad refactors that do not improve the learner experience.
+
+## 4. Maturity assessment
+
+| Dimension | Assessment | Evidence and limitation |
+|---|---|---|
+| Scientific framing | Strong | Shared conditional-prediction model and explicit separation of generation, scoring, evaluation and training |
+| Conceptual architecture | Strong | Canonical concept and computational models exist; issue #575 is closed |
+| Theory / Build separation | Strong design | Distinct paths and completion evidence are documented; actual end-to-end Build remains incomplete |
+| Inference implementation | Substantial | NumPy model, decoding and tests; random-weight generation demonstrates mechanics, not language quality |
+| Training implementation | Incomplete | G8 backward pass, optimizer, full loop and checkpoint lifecycle remain the major gap |
+| Evaluation and experiments | Partial | Bounded synthetic experiment exists; trained-model held-out evaluation is not yet demonstrated |
+| Pedagogy and transitions | Promising, insufficiently evidenced | Strong content architecture; independent learner evidence remains pending |
+| Bilingual delivery | Established foundation | Shared route and bilingual pages; equivalence still requires content-level review |
+| Maintainability | Good foundations, rising cost | Clear ownership boundaries; risk of over-investing in metadata and coordination machinery |
+
+These are qualitative judgements, not scores. “Strong architecture” must not be interpreted as “complete learning experience”.
+
+## 5. Recommended direction and backlog alignment
+
+The recommendations below deliberately reuse existing issue owners. They do not create a second backlog and do not silently change current GitHub priorities.
+
+### A. Protect and finish the active learning-design coordination
+
+**Owner: [#130](https://github.com/JM-Brun/llm-lab/issues/130) (P1).**
+
+Use #130 to keep the cross-cutting learning design coherent and to route work to specialist issues. It should not absorb their checklists or become an umbrella for implementation. Reconcile recommendations against the current site and issue state; close only the coordination gaps that have evidence and an owner.
+
+### B. Complete the canonical-contract reconciliation without expanding the architecture
+
+**Owner: [#1554](https://github.com/JM-Brun/llm-lab/issues/1554) (P2).**
+
+Finish the bounded inventory of canonical registries, contracts, maturity and projections. Reuse existing specialists such as #584, #78 and the Practice/Review/calendar owners. Do not create a universal graph, duplicate inventories or new registry families. The goal is to make ownership and maturity unambiguous, not to model every possible relationship.
+
+### C. Make the from-scratch training path the next major capability milestone
+
+**Owner: [#656](https://github.com/JM-Brun/llm-lab/issues/656) (G8, P2, gated).**
+
+When—and only when—the documented prerequisite gate is cleared, implement and validate the backward pass, optimizer, reproducible training loop, train/validation reporting and checkpoint reload. Retain the issue's finite-difference gradient checks and explicit scope limits. Link the resulting implementation to existing bilingual lessons; do not duplicate the conceptual explanations.
+
+The acceptance evidence should demonstrate a real parameter update and a reproducible difference between the initialized and trained checkpoint. A falling training loss alone is insufficient: include held-out evaluation and discuss overfitting and the limits of the small corpus/model.
+
+### D. Keep corpus and Build sequencing with their current owners
+
+**Owners: [#58](https://github.com/JM-Brun/llm-lab/issues/58), [#78](https://github.com/JM-Brun/llm-lab/issues/78) and their linked specialist issues.**
+
+Make the data/tokenizer path executable and explicit, but keep corpus preparation separate from the inference critical path. Ensure the Build route exposes prerequisites, code checkpoints, tests, expected outputs and limitations. Do not infer implementation completion from the presence of a conceptual lesson or a graph node.
+
+### E. Validate the reader experience at high-risk transitions
+
+**Owners: [#447](https://github.com/JM-Brun/llm-lab/issues/447), [#584](https://github.com/JM-Brun/llm-lab/issues/584), [#1901](https://github.com/JM-Brun/llm-lab/issues/1901), plus existing page-specific issues.**
+
+Finish the accessibility gate before the independent learner session where required. Then run the existing pilot rather than inventing a second protocol. Record observations, language, viewport and limitations without identifying the participant. Use the results to repair concrete transitions and link those repairs to their canonical issues.
+
+### F. Treat source and bilingual reviews as quality controls, not expansion targets
+
+**Owners:** existing source, foundations and page-value audits, including [#1732](https://github.com/JM-Brun/llm-lab/issues/1732), [#1739](https://github.com/JM-Brun/llm-lab/issues/1739) and [#1741](https://github.com/JM-Brun/llm-lab/issues/1741).
+
+Prioritise source complementarity, scientific claims, explicit assumptions and equivalent FR/EN learning outcomes. Do not expand the bibliography or add pages unless the audit demonstrates a concrete missing contribution.
+
+## 6. What not to do next
+
+- Do not reopen #575 or rebuild the canonical computational spine; its core architecture is already integrated.
+- Do not create another graph, ontology, universal registry, route or parallel backlog.
+- Do not start G8 implementation before the prerequisite gate in #656 is cleared.
+- Do not describe random-weight generation as a trained language model.
+- Do not claim evaluation quality from synthetic decoding experiments or from a successful software test suite.
+- Do not infer learner mastery from CI, page publication, issue closure or automated accessibility checks.
+- Do not launch a broad page rewrite or a new source-ingestion campaign before checking existing canonical owners and current work.
+- Do not add fine-tuning, quantization, inference optimisation or other advanced branches to the core path before the from-scratch training and evaluation path is demonstrably complete.
+
+## 7. Definition of meaningful progress
+
+The project is materially closer to its goal when a learner can:
+
+1. Explain the shared conditional-prediction computation and distinguish its operational uses.
+2. Trace the computation from text input through token IDs, representations, Transformer blocks, logits and probabilities.
+3. Reconstruct the objective and explain how gradients and an optimizer change parameters.
+4. Run a small, reproducible training experiment from random initialization.
+5. Reload the resulting checkpoint, generate text and compare initialized versus trained behaviour.
+6. Evaluate on held-out examples, identify limitations and avoid overclaiming from a small experiment.
+7. Navigate between the French and English explanations, code, tests and experiments without losing scientific meaning.
+
+This is the project's central educational promise. New architecture and content should be judged by whether they make this experience more understandable, reproducible and explainable.
+
+## 8. Evidence base and limits of this review
+
+This review used the repository's README, [project status](../project-status.md), [project overview](../project-overview.md), [learning path](../learning-path.md), [roadmap](../roadmap.md), [canonical computational spine](../canonical-computational-spine.md), [computational-spine integration hand-off](../computational-spine-integration-plan.md), [architecture implementation hand-off](../llm-lab-architecture-implementation-backlog.md), the computational graph, and the live state/content of issues #130, #575, #584, #656, #447 and #1554.
+
+It is a strategic and architectural review, not a line-by-line audit of every lesson, Python module, source citation, generated page, accessibility state or experiment. The project owner's explicit page approval remains separate. No claim is made here that every page has been read, every test rerun, every learner transition observed or every upstream Raschka topic fully implemented.
+
+**Review date:** 2026-12-03.
