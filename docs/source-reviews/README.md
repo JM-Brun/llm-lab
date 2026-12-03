@@ -83,3 +83,5 @@ See the [source integration workflow](../workflows/source-to-learning-system-int
 - A useful source may be redundant with the project and still be retained as a reference; no page edit is required.
 - A collection can have no curriculum impact. Source quantity is not a quality metric.
 - Do not remove or replace existing visual assets as part of rights auditing; follow the preservation policy and issue #156.
+
+| Sebastian Raschka — Understanding and Coding Self-Attention | Worked PyTorch progression through Q/K/V projections, scaled dot-product attention, multi-head composition and causal masking | [Source review](raschka-understanding-coding-self-attention-2024.md) · [Structured extraction](../../data/extractions/sebastian-raschka-understanding-coding-self-attention-2024.yml) | Accessible body reviewed; cross-attention bonus paywalled; code not executed; assets remain link-only |
