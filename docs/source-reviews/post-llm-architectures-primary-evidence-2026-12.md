@@ -215,6 +215,18 @@ This should be coordinated with the existing computational-graph work (#575 and 
 | V-JEPA 2 / world models | Extend the existing JEPA review only if its current scope needs the action-conditioned world-model distinction; do not silently broaden its claims |
 | Glukhov overview | Keep as secondary landscape reading, not the technical authority |
 
+## 11. Audit of current LLM Lab destinations
+
+The bilingual hybrid architecture case study already covers the relevant Mamba-2 / attention / MoE trade-offs and explicitly mentions Gated DeltaNet in its current content. Therefore, the Glukhov article and these primary sources should enrich that existing treatment rather than create a parallel Mamba/DeltaNet lesson.
+
+The bilingual JEPA/Platonic Representation page has a narrower scope than a general JEPA survey: it develops the Balestriero–LeCun conditional-convergence theorem, positive-pair graphs and spectral representation geometry. It does **not** currently discuss I-JEPA's original image-block prediction design or V-JEPA 2's video/world-model/action-conditioned planning results. Do not mark those sources as already integrated merely because the page title contains JEPA.
+
+Consequently:
+- Mamba, Mamba-2 and Gated DeltaNet can be associated with the existing hybrid architecture pages.
+- D3PM and LLaDA remain reviewed primary evidence without a learner-page destination until a diffusion-LM learning objective and lesson scope are approved.
+- I-JEPA and V-JEPA 2 remain reviewed primary evidence without a page destination. Their possible use in a future JEPA/world-model comparison requires a separate scope decision.
+- No learner-facing page was modified in this ingestion PR.
+
 ## 10. Limits of this audit
 
 - This is a focused primary-source audit based on the accessible paper abstracts, selected paper sections and official publisher/research pages. It is not a full reproduction of experiments.
