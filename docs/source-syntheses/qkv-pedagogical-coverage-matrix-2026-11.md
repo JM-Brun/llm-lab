@@ -207,6 +207,8 @@ The accessible article body was inspected through the conclusion. The Cross-Atte
 ### Technical qualifications to preserve
 
 - The opening word-level vocabulary and 3D embeddings are deliberately tiny illustrations, not a production tokenizer or representative model dimensions.
+- The first compact-module example has a stale comment: it says `d_out_v` is reduced from 4 to 1, but the following assignment sets it to 4; a later single-head example sets it to 1. This was not executed.
+- The phrase “one token at a time” in the causal-training motivation describes the left-to-right dependency constraint, not necessarily serial execution across positions during teacher-forced training.
 - The scaling rationale is variance control on pre-softmax logits under simplifying assumptions; the phrase about Euclidean lengths of attention-weight vectors is imprecise.
 - The multi-head wrapper instantiates independent heads and concatenates their outputs; it does not demonstrate a packed/fused implementation or the output projection.
 - Post-softmax masking breaks row normalization unless the remaining weights are renormalized. Masking scores with `-inf` before softmax gives zero probability to future positions while normalizing over visible positions.
