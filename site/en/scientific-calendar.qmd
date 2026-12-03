@@ -31,11 +31,11 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 
 ## Open a door
 
-Doors 1, 2, 19, and 20 are accessible: one published story and three in-progress previews. The other doors show their planned topic and editorial status.
+Doors 1, 2, and 3 are accessible: one published story, one in-progress preview, and one existing Deepen lesson whose reuse remains under review. The other doors show their planned topic and editorial status.
 
-<div class="advent-progress" role="status" aria-label="Four stories accessible out of twenty-four: one published and three previews">
-  <div class="advent-progress__label"><strong>4 / 24</strong><span>accessible · 1 published, 3 previews</span><span class="advent-progress__note">All 24 doors remain accessible year-round.</span></div>
-  <div class="advent-progress__track" aria-hidden="true"><span style="width:16.6667%"></span></div>
+<div class="advent-progress" role="status" aria-label="Three doors accessible out of twenty-four: one published story, one existing lesson under reuse review, and one preview">
+  <div class="advent-progress__label"><strong>3 / 24</strong><span>accessible · 1 published story, 1 lesson under reuse review, 1 preview</span><span class="advent-progress__note">All 24 doors remain listed year-round.</span></div>
+  <div class="advent-progress__track" aria-hidden="true"><span style="width:12.5%"></span></div>
 </div>
 
 <div class="advent-calendar-grid" aria-label="2026 Advent calendar, 24 doors in chronological order">
@@ -46,10 +46,10 @@ Doors 1, 2, 19, and 20 are accessible: one published story and three in-progress
   <span class="advent-door__top"><span>December 2</span><span class="advent-door__status">Preview · review pending</span></span><span class="advent-door__number">02</span><span class="advent-door__title">How many bits of surprise does an event contain?</span><span class="advent-door__bottom"><span class="advent-door__topic">Language & information</span><span>Self-information · Surprisal · 16 min</span></span>
   </a>
   <a class="advent-door advent-door--open advent-door--language" href="tokenizer-design-evaluation.qmd" aria-label="Day 3, available: Tokenization: fewer tokens, but at what cost?">
-  <span class="advent-door__top"><span>December 3</span><span class="advent-door__status">Available</span></span><span class="advent-door__number">03</span><span class="advent-door__title">Tokenization: fewer tokens, but at what cost?</span><span class="advent-door__bottom"><span class="advent-door__topic">Language & information</span><span>Tokenization · System costs · 15 min</span><strong>Open ↗</strong></span>
+  <span class="advent-door__top"><span>December 3</span><span class="advent-door__status">Available</span></span><span class="advent-door__number">03</span><span class="advent-door__title">Tokenization: fewer tokens, but at what cost?</span><span class="advent-door__bottom"><span class="advent-door__topic">Language & information</span><span>Tokenization · System costs · 18 min</span><strong>Open ↗</strong></span>
   </a>
-  <div class="advent-door advent-door--planned advent-door--geometry" aria-label="Day 4, in preparation : Can meaning have a direction?">
-  <span class="advent-door__top"><span>December 4</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">04</span><span class="advent-door__title">Can meaning have a direction?</span><span class="advent-door__bottom"><span class="advent-door__topic">Geometry & representations</span><span>Vector geometry</span></span>
+  <div class="advent-door advent-door--planned advent-door--geometry" aria-label="Day 4, in preparation : Does a direction in activation space reveal an idea?">
+  <span class="advent-door__top"><span>December 4</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">04</span><span class="advent-door__title">Does a direction in activation space reveal an idea?</span><span class="advent-door__bottom"><span class="advent-door__topic">Geometry & representations</span><span>Vector geometry</span></span>
   </div>
   <div class="advent-door advent-door--planned advent-door--geometry" aria-label="Day 5, in preparation : The same word, two different worlds">
   <span class="advent-door__top"><span>December 5</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">05</span><span class="advent-door__title">The same word, two different worlds</span><span class="advent-door__bottom"><span class="advent-door__topic">Geometry & representations</span><span>Polysemy · Context</span></span>
@@ -93,12 +93,12 @@ Doors 1, 2, 19, and 20 are accessible: one published story and three in-progress
   <div class="advent-door advent-door--planned advent-door--language" aria-label="Day 18, in preparation : Why add log-probabilities instead of multiplying probabilities?">
   <span class="advent-door__top"><span>December 18</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">18</span><span class="advent-door__title">Why add log-probabilities instead of multiplying probabilities?</span><span class="advent-door__bottom"><span class="advent-door__topic">Language & information</span><span>Likelihood · Numerical stability</span></span>
   </div>
-  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-19.qmd" aria-label="Day 19, preview: How does an error travel back along multiple paths?">
-  <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">Preview · review in progress</span></span><span class="advent-door__number">19</span><span class="advent-door__title">How does an error travel back along multiple paths?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Chain rule · Gradients</span></span>
-  </a>
-  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-20.qmd" aria-label="Day 20, preview: When does an optimization step become too large?">
-  <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">Preview · review in progress</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span></span>
-  </a>
+  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 19, in preparation: How does an error travel back along multiple paths?">
+  <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">19</span><span class="advent-door__title">How does an error travel back along multiple paths?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Chain rule · Gradients</span></span>
+  </div>
+  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 20, in preparation: When does an optimization step become too large?">
+  <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span></span>
+  </div>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 21, in preparation : When a model gets worse before it gets better">
   <span class="advent-door__top"><span>December 21</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">21</span><span class="advent-door__title">When a model gets worse before it gets better</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Double descent</span></span>
   </div>
@@ -116,6 +116,7 @@ Doors 1, 2, 19, and 20 are accessible: one published story and three in-progress
 <div class="advent-legend" aria-label="Door status legend">
   <span><i class="advent-legend__swatch advent-legend__swatch--open"></i> Published · active link</span>
   <span><i class="advent-legend__swatch advent-legend__swatch--open"></i> Preview · active link, review pending</span>
+  <span><i class="advent-legend__swatch advent-legend__swatch--open"></i> Existing lesson · active link, reuse under review</span>
   <span><i class="advent-legend__swatch advent-legend__swatch--planned"></i> In preparation · announced topic</span>
 </div>
 
@@ -132,9 +133,9 @@ Each story starts with a distinctive question, makes its reasoning visible, and 
 
 ## Edition status
 
-The calendar lists the 24 topics planned for the 2026 edition. **One story is published and three are available as in-progress previews**; the remaining 20 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
+The calendar lists the 24 topics planned for the 2026 edition. **Three doors are accessible**: one published story (Day 1), one in-progress preview (Day 2), and one existing Deepen lesson whose reuse as a calendar door remains under review (Day 3). The remaining 21 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
 
-The first story, about Zipf’s law, is published as a reading version open to feedback. Days 2, 19, and 20 are working previews, not editorial approvals. Days 19 and 20 also link to the canonical Gradients and Training-loop lessons; their detailed calculations remain on the dedicated Practice pages.
+Day 1, about Zipf’s law, is published as a reading version open to feedback. Day 2, about information content and surprisal, is an in-progress preview. Day 3 links to the existing tokenizer evaluation lesson; its suitability as a self-contained calendar reading is still under review. Days 19 and 20 remain in preparation. Their topics connect to the canonical Gradients and Training-loop lessons; their detailed calculations remain on the dedicated Practice pages.
 
 ## Explore further
 
