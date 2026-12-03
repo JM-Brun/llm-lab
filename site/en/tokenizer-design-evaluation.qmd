@@ -82,6 +82,8 @@ In a Transformer, fewer positions can reduce sequence-processing cost, including
 
 The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires measuring the effects of segmentation beyond token count alone. The mechanisms that construct these segments are covered in [Tokenization strategies](tokenization-strategies.qmd).
 
+In the diagram, $d$ denotes the model's **hidden dimension**: the width of its internal representations. It is held fixed when isolating the effects of $T$ and $V$.
+
 ![A tokenizer affects three distinct dimensions: sequence length, vocabulary size, and downstream quality.](../images/tokenizer-tradeoffs.svg){fig-alt="The same corpus passes through a tokenizer. Depending on the choice, sequence length T may decrease while vocabulary size V increases. These changes affect different costs; downstream quality must be measured separately on comparable tasks, languages, and budgets." fig-cap="Length, vocabulary, and quality answer different questions: no single ratio summarizes a tokenizer choice." width=100%}
 
 We will track three distinct quantities: **T** (number of positions), **V** (vocabulary size), and quality measured on the intended tasks.
@@ -103,7 +105,7 @@ Takase et al. studied SentencePiece unigram vocabularies from 5k to 500k on Engl
 
 Imagine an assistant that processes documents in several languages, with a limited context window and a latency constraint. The tokenizer that produces the fewest tokens on average is not necessarily the best choice: we need to know which cost decreases, which cost increases, and for which users.
 
-The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider two fictional tokenizers applied to the same text collection, with a model hidden dimension $d$ (the width of its internal representations) held fixed between A and B:
+The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider two fictional tokenizers applied to the same text collection, holding the model's hidden dimension $d$ fixed between A and B:
 
 ### Worked example: fewer positions, larger vocabulary
 
