@@ -57,7 +57,7 @@ def test_full_path_requires_retrieval_transmission_and_context_use() -> None:
             {
                 "store_document": True,
                 "index_documents": True,
-                "query": "What is the ORBIT launch color?",
+                "query": "Which color?",
             },
             True,
             True,
