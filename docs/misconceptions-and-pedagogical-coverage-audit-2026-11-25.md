@@ -279,7 +279,7 @@ Chaque activité doit aider à :
 
 Une correction n'est pas seulement une réponse vrai/faux. Elle explique pourquoi l'erreur est séduisante, quelles hypothèses elle cache et dans quelles limites une formulation voisine reste valable.
 
-## 8. Expériences pilotes proposées
+## 8. Expériences pilotes et état d'exécution
 
 Ces six protocoles ont été proposés initialement et suivent [le protocole expérimental](experiment-protocol.md). Depuis cette rédaction, des tranches reproductibles limitées ont été exécutées pour EXP-01 (#2012), EXP-04 (#2017) et EXP-05 (#2021). EXP-02, EXP-03 et EXP-06 restent des propositions. Les démonstrations exécutées ne constituent ni une évaluation d'un LLM entraîné ni une preuve de maîtrise apprenant.
 
