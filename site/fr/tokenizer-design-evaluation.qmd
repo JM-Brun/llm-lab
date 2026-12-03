@@ -46,7 +46,7 @@ Cette page suit ce problème : comprendre ce que change une segmentation, distin
 Le bon tokenizer ne minimise pas un compteur isolé : il équilibre longueur des séquences, taille du vocabulaire et qualité sur les usages visés.
 :::
 
-*Calendrier de l’Avent 2026 · Porte 3 · environ 15 minutes*
+*Calendrier de l’Avent 2026 · Porte 3 · environ 18 minutes*
 
 > **Prérequis** — Aucun prérequis technique n’est nécessaire. Il suffit de distinguer le texte source de la séquence de tokens qu’un modèle reçoit ; la page [Données textuelles](text-data.qmd) présente le pipeline complet.
 
