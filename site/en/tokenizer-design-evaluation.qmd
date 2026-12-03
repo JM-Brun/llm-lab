@@ -9,6 +9,7 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/tokenizer-design-evaluation"
+summary: "Examines the trade-off between sequence length and vocabulary size, then separates representation efficiency, system cost, and downstream quality to build a defensible comparison."
 scope: "Evaluates the trade-off between representation length, vocabulary size, training and inference costs, and downstream quality; compares budgets and metrics with their denominators, then builds a constrained comparison protocol and decision. Detailed multilingual empirical findings remain in the dedicated deep dive."
 purpose: "Evaluate vocabulary and sequence trade-offs, build a reproducible comparison, and make a constrained design decision without conflating representation cost, system cost, and downstream quality."
 domain: "text-tokenization"
