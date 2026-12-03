@@ -1,4 +1,4 @@
-# Modélisation conceptuelle — Porte 03 : le tokenizer comme ingénieur de compression
+# Modélisation conceptuelle — Porte 03 : le tokenizer comme ingénieur de représentation
 
 **Rôle :** modèle individuel de l’histoire du jour 03.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
@@ -9,7 +9,7 @@
 
 ### 1.1 Question directrice
 
-Quel compromis existe entre taille du vocabulaire et longueur des séquences, et dans quelles conditions peut-on parler de compression ?
+Quel compromis existe entre taille du vocabulaire et longueur des séquences, et comment distinguer une réduction de longueur d'une compression informationnelle mesurée en bits ?
 
 Le problème ne consiste pas à trouver le tokenizer qui produit le moins de tokens dans l’absolu. Il s’agit de comparer des représentations d’un même contenu sous des contraintes explicites, en tenant compte des coûts que la segmentation déplace vers le vocabulaire, les paramètres indexés par le vocabulaire, la projection de sortie, le calcul et la qualité en aval.
 
@@ -49,6 +49,8 @@ La mention d'une notion, même nécessaire au raisonnement, ne justifie pas à e
 - l’algorithme d’apprentissage construit un vocabulaire et des règles ou paramètres de segmentation ;
 - l’encodage transforme un texte en séquence d’identifiants ;
 - la taille du vocabulaire et la longueur de séquence ont des effets distincts sur les coûts ;
+- la dimension cachée $d$ est un paramètre architectural ; elle doit être maintenue constante pour isoler l'effet de $T$ et $V$ ;
+- le taux tokens/octet décrit une densité de segmentation, pas une longueur de code en bits ;
 - compression, mémoire, calcul et qualité en aval sont des axes de mesure distincts ;
 - les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
 
