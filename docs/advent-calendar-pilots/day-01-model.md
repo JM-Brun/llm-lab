@@ -21,7 +21,7 @@ Le classement décroissant est une opération de construction. La loi de Zipf es
 
 ### 1.2 Intention pédagogique
 
-Partir d’un court texte à la première personne comme support de comptage, puis déplacer rapidement l’attention vers la question scientifique : le tri construit une courbe décroissante, mais ne démontre pas une loi de puissance. Le lecteur construit la distribution, distingue données et modèle, puis confronte les courbes synthétiques à des paramètres estimés sur des corpus publiés. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
+Partir d’un court texte à la première personne comme support de comptage, puis déplacer rapidement l’attention vers la question scientifique : le tri construit une courbe décroissante, mais ne démontre pas une loi de puissance. Le lecteur construit la distribution, distingue données et modèle, puis constate brièvement que les estimations publiées varient selon le corpus et la méthode ; les courbes reconstruites et leur analyse détaillée sont renvoyées vers l'approfondissement Zipf. Le corpus jouet rend visibles les choix de normalisation et de comptage ; il n’est pas représentatif du français ou de l’anglais.
 
 Le lecteur doit comprendre ce que les données décrivent, comment le modèle les résume et ce qu’il ne permet pas d’inférer. L’histoire ne doit pas transformer une régularité empirique en loi universelle ni une description statistique en explication causale.
 
@@ -36,7 +36,7 @@ Le lecteur doit comprendre ce que les données décrivent, comment le modèle le
 | 5. Modèle | Loi de Zipf, `f(r) ∝ r^(-α)` | Quelle relation peut approximer les données ? | Distinguer le tri de l’hypothèse de puissance |
 | 6. Paramètres | `C`, `α`, puis `β` dans Zipf–Mandelbrot | Que modifient les paramètres ? | Interpréter échelle, décroissance et correction des premiers rangs |
 | 7. Lecture | Axes log–log, pente, résidus, estimation | Une droite apparente suffit-elle ? | Distinguer visualisation, ajustement et validation |
-| 8. Confrontation | Courbes de corpus publiés, tailles d’échantillon, langue, unité et paramètres estimés | Que montrent les modèles ajustés, et que ne permettent-ils pas de comparer ? | Lire une comparaison multilingue sans confondre courbe reconstruite et fréquences observées ; situer le repère de 100 000 occurrences sans en faire un seuil universel |
+| 8. Mise en perspective empirique | Variabilité des estimations selon le corpus, l’unité et la méthode | Pourquoi un résultat publié ne se généralise-t-il pas automatiquement ? | Reconnaître la dépendance au corpus et savoir où consulter les comparaisons multilingues, les courbes et l’analyse de taille/stabilité |
 | 9. Connexion LLM | Fréquence marginale, distribution des tokens, contexte, probabilité conditionnelle et règle de chaîne | Qu’est-ce que le modèle prédit réellement ? | Distinguer fréquence agrégée, probabilité du prochain token et probabilité d’une séquence multi-token |
 | 10. Retour critique | Représentativité, causalité, diversité lexicale, limites | Que peut-on conclure ? | Formuler une conclusion circonscrite et défendable |
 
@@ -88,7 +88,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 - expliquer la loi de Zipf comme approximation rang–fréquence ;
 - interpréter le rôle de `C` et `α`, et situer le rôle de `β` sans confondre les modèles ;
 - comprendre ce qu’un graphique log–log suggère et ce qu’il ne prouve pas ;
-- distinguer les fréquences observées des courbes de modèle reconstruites à partir de paramètres publiés, et interpréter 100 000 occurrences comme un repère d’étude plutôt qu’un seuil universel ;
+- reconnaître que les estimations publiées dépendent du corpus, de l'unité et de la méthode ; consulter l'approfondissement pour les courbes reconstruites et les diagnostics de taille/stabilité ;
 - distinguer fréquence marginale de corpus et probabilité conditionnelle d’un LLM ;
 - expliquer pourquoi l’exposant de Zipf peut dépendre de l’échantillon et de la méthode sans converger vers une constante universelle ;
 - distinguer la question rang–fréquence de Zipf de la croissance du vocabulaire décrite par Heaps ;
@@ -98,7 +98,7 @@ Ces relations décrivent une approximation statistique et une distinction entre 
 
 | Destination | Contenu |
 |---|---|
-| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, comparaison d’exposants, courbes reconstruites à partir de paramètres publiés, repère de taille d’échantillon, lecture log–log, fréquence marginale et prédiction conditionnelle |
+| Cette histoire Deepen | Corpus jouet, distinction des unités lexicales et tokenizer, distribution rang–fréquence, interprétation de l’exposant, lecture log–log, brève mise en garde sur la dépendance des estimations, fréquence marginale et prédiction conditionnelle |
 | Deepen complémentaire | Zipf–Mandelbrot détaillée, données multilingues, effets de taille, stabilité des estimations, histoire et applications : `zipf-law-deep-dive` ; croissance du nombre de types, loi de Heaps et relation conditionnelle entre exposants : `heaps-law-deep-dive` ; distinction entre fréquence, taille du vocabulaire, richesse lexicale et dépendance du TTR à la longueur : `lexical-richness-deep-dive` |
 | Practice | Exercices, estimation, comparaison de corpus, rééchantillonnage et analyse de discours : `exercises-zipf-law` |
 | Référentiels canoniques | Définitions et relations dans `data/concepts.yml`, métadonnées des pages dans leurs fichiers Quarto |
@@ -108,7 +108,7 @@ L’exemple travaillé de l’histoire sert à enseigner une opération. Les que
 ### 1.7 Sources et traçabilité
 
 - Le dossier source détaillé est [day-01-source-dossier.md](day-01-source-dossier.md).
-- La figure multilingue de l’histoire reconstruit les courbes de Zipf–Mandelbrot à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023) ; elle ne représente pas les fréquences brutes. Les observations et ajustements de Koplenig (2018) sont désormais développés dans l’approfondissement empirique ; l’histoire principale conserve un renvoi bref.
+- La figure multilingue et les comparaisons de paramètres sont désormais dans l’approfondissement empirique ; elles reconstruisent des courbes à partir de paramètres publiés et ne représentent pas des fréquences brutes. L’histoire principale conserve un renvoi bref ; les observations et ajustements de Koplenig (2018) restent dans le deep dive.
 - Les reconstructions des ressources ingérées et la comparaison de leurs apports sont conservées dans [le dossier historique des modèles des portes 01–03](first-three-days-pedagogical-models.md), sous la section des ressources de la porte 01.
 - Les extractions canoniques restent dans `data/extractions/<source-id>.yml`. Cette page ne les remplace pas et ne prétend pas reproduire le modèle des auteurs.
 - La relecture novice est définie dans [day-01-novice-review.md](day-01-novice-review.md). Son protocole n’est pas une preuve de réussite tant qu’il n’a pas été exécuté et documenté.
@@ -121,7 +121,7 @@ Les valeurs qui décrivent la porte (titre, question, pages, statut éditorial, 
 model:
   id: advent-calendar-2026-day-01-zipf
   kind: page-conceptual-model
-  version: 4
+  version: 5
   language: fr
   status: in-progress
   calendar:
