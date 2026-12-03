@@ -118,6 +118,14 @@ The source catalogue already contains the Mayank Kejriwal JEPA overview and the 
 
 At the current registry snapshot, no dedicated canonical concept IDs were found for Mamba/SSMs, diffusion language models, JEPA as an architecture family, or world models. The source-level concept associations therefore reuse only existing comparison anchors (next-token prediction, self-attention, autoregressive generation, contextualized representation and the Platonic Representation Hypothesis). This is a source association, not approval to create or rename concepts.
 
+## Primary-source verification and model-computation profiles
+
+The follow-up primary-source audit is recorded separately in [the architecture evidence dossier](post-llm-architectures-primary-evidence-2026-12.md). It verifies Mamba, Mamba-2, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2 against their papers/publisher pages.
+
+A material conceptual distinction emerged: **architecture, training objective and inference procedure are different axes**. Mamba, Mamba-2 and Gated DeltaNet can implement autoregressive next-token language models and therefore retain the existing conditional-distribution spine. LLaDA uses a discrete diffusion model distribution with a forward masking process and iterative reverse generation. I-JEPA predicts target representations and is explicitly non-generative; V-JEPA 2-AC adds an action-conditioned world-model component for demonstrated planning tasks.
+
+The existing p_theta(x_t | x_<t) spine from the supplied architecture note should therefore remain canonical for the autoregressive language-model profile, not be generalized to all predictive architectures. The primary-source dossier proposes a small profile comparison abstraction (state-processing mechanism, prediction target, factorization/latent contract, objective, inference and scoring semantics, optional decoder/action head) that reuses the existing computational graph and does not create a parallel graph schema.
+
 ## Conceptual contribution to LLM Lab
 
 The source exposes a useful architectural comparison space that is not represented by the current canonical concept registry as dedicated concepts:
