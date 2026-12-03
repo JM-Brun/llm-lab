@@ -32,7 +32,7 @@ A calendar Skeleton View is therefore a **local view of one story**, not a new c
 
 ## 3. Reader experience
 
-The page offers two discreet, keyboard-accessible modes:
+The page offers two clearly discoverable, keyboard-accessible modes:
 
 1. **Read** — preserves the existing story, its order, figures, examples, equations, references and editorial flow.
 2. **Review** — presents the compact skeleton without requiring the reader to scroll through the entire narrative.
