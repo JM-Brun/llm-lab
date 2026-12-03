@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 394" role="img" aria-labelledby="title desc">
-  <title id="title">XOR dans l'espace d'entrée</title>
-  <desc id="desc">Les quatre points XOR alternent entre classes positives et négatives aux sommets du carré. Aucune droite ne sépare les deux classes.</desc>
+  <title id="title">XOR — (x₁,x₂)</title>
+  <desc id="desc">x₁,x₂ ∈ {0,1}; y = x₁ ⊕ x₂. The two classes alternate at the square corners and are not linearly separable.</desc>
   <defs>
     <style>
       .panel{fill:#fbfcfb;stroke:#cbd5ce;stroke-width:2}
