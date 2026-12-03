@@ -8595,12 +8595,12 @@ sources:
     creators: ["Rost Glukhov"]
     source_type: blog
     identifiers: {}
-    canonical_url: "https://www.glukhov.org/fr/ai-models/architectures/what-comes-after-llms/"
+    canonical_url: "https://www.glukhov.org/ai-models/architectures/what-comes-after-llms/"
     publisher: "Rost Glukhov | AI Systems & Infrastructure"
     publication_date: null
     updated_date: null
     language: en
-    version: "Requested French URL; inspected indexed content from the corresponding English canonical article"
+    version: "English canonical article inspected; requested French localized URL recorded in source review"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
