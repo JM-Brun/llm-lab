@@ -5599,7 +5599,7 @@ sources:
     language: en
     version: "SIGIR 2021"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-NC-SA-4.0", url: "https://creativecommons.org/licenses/by-nc-sa/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: inference-efficiency
@@ -5629,6 +5629,14 @@ sources:
         limitations:
           - "Code, checkpoints, corpus and index not independently audited; efficiency results remain bounded to the paper's custom implementation and hardware."
           - "The paper has an internal sample-size discrepancy: footnote 13 states 100 pages, while Appendix B.4 describes 1,000 documents for Table 5; preserve this uncertainty. No independent reproduction; figures and other third-party assets were not copied."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2107.05720"
+          - "Linked Creative Commons deed: CC BY-NC-SA 4.0"
+        limitations:
+          - "This establishes the arXiv-hosted article's declared licence only; it does not establish separate publisher/proceedings rights or rights for embedded third-party material, code or datasets."
+          - "No publication-date or content-scan status was changed."
     related:
       pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries, fr/cosine-similarity, en/cosine-similarity, fr/document-retrieval, en/document-retrieval]
       concepts: [retrieval-augmented-generation]
@@ -5645,7 +5653,7 @@ sources:
     language: en
     version: "NeurIPS Datasets and Benchmarks 2021"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-SA-4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
     classification:
       primary_theme: inference-efficiency
@@ -5675,6 +5683,14 @@ sources:
         limitations:
           - "No benchmark rerun; model recipes differ and annotation bias limits causal interpretation; 18 zero-shot datasets distinguished from MS MARCO reference/training row."
           - "No independent reproduction; figures and other third-party assets were not copied."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2104.08663"
+          - "Linked Creative Commons deed: CC BY-SA 4.0"
+        limitations:
+          - "This establishes the arXiv-hosted article's declared licence only; it does not establish separate publisher/proceedings rights or rights for embedded third-party material, code or datasets."
+          - "No publication-date or content-scan status was changed."
     related:
       pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries, fr/cosine-similarity, en/cosine-similarity, fr/document-retrieval, en/document-retrieval]
       concepts: [retrieval-augmented-generation]
