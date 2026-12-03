@@ -1,3 +1,21 @@
+## Current corpus status — 2026-12-03
+
+The source-register reconciliation in [issue #1211](https://github.com/JM-Brun/llm-lab/issues/1211) has verified the current default branch:
+
+- 182 canonical source records with unique IDs.
+- 140 extraction YAML files.
+- All 140 declared top-level `source_id` values match their filename stems.
+- 42 registered sources have no extraction YAML; this is a source-disposition queue, not a structural error.
+- No orphan extraction IDs, duplicate IDs or filename/declared-ID mismatches were found.
+
+**Important freshness boundary:** the latest full-corpus locator inventory documented below is the 2026-11-30 run, which measured 138 extraction files and 654 items. Its item count, locator-type distribution and semantic sample are historical, not current figures for the 140-file corpus. The 2026-12-03 reconciliation did not remeasure extraction items or locators. Do not repeat the 654-item count as current or infer a new locator distribution from the two-file increase.
+
+Before making current-corpus claims about locator shapes or considering a type-specific contract change, rerun the existing opt-in inventory against the exact current commit and retain its JSON report and execution metadata. Continue to treat locator presence as structural provenance only: it does not prove that the external source or locator resolves, that the cited passage supports a claim, or that the source was fully inspected.
+
+The 42-source disposition and empty-relation review are owned by #1211. This document owns the locator inventory method and dated locator reports; do not duplicate the source-disposition checklist here.
+
+---
+
 # Extraction locator inventory
 
 The source validator currently checks that an extraction locator has a type and value, but does not validate a grammar for each locator type. Before introducing type-specific hard errors, inventory the actual corpus.
