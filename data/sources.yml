@@ -8793,7 +8793,7 @@ sources:
       - accessed_at: "2026-12-03"
         status: partially-scanned
         inspected_scope:
-          - "arXiv submission page: article-level view license link"
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2412.06464"
           - "Linked Creative Commons deed: CC BY 4.0"
         limitations:
           - "This establishes the article's declared licence only; it does not establish reuse rights for embedded third-party material, code or datasets."
@@ -8961,7 +8961,7 @@ sources:
       - accessed_at: "2026-12-03"
         status: partially-scanned
         inspected_scope:
-          - "arXiv submission page: article-level view license link"
+          - "arXiv submission record and article-level view-license link: https://arxiv.org/abs/2506.09985"
           - "Linked Creative Commons deed: CC BY 4.0"
         limitations:
           - "This establishes the article's declared licence only; it does not establish reuse rights for embedded third-party material, code or datasets."
