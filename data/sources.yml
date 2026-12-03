@@ -8438,3 +8438,104 @@ sources:
       audit_records:
         - docs/source-reviews/raschka-understanding-coding-self-attention-2024.md
         - data/extractions/sebastian-raschka-understanding-coding-self-attention-2024.yml
+  - id: nathan-lambert-interconnects-post-training-open-models-talks-2026
+    title: "My recent talks on the state of post-training & open models"
+    creators: ["Nathan Lambert"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post"
+    publisher: "Interconnects"
+    publication_date: "2026-11-30"
+    updated_date: null
+    language: en
+    version: "Article as retrieved 2026-12-03"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training, inference-efficiency]
+      tags:
+        - topic:post-training
+        - topic:reinforcement-learning
+        - topic:open-models
+        - topic:reasoning-efficiency
+        - topic:multi-agent-systems
+        - topic:model-licensing
+        - modality:talk-roundup
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [historical-context, other]
+      audiences: [practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [post-training-open-models]
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Retrieved the complete indexed author-authored article body: introduction, descriptions of all three talks, six stated underexplored post-training research questions, closing remarks and Colloquium attribution."
+          - "Captured the source's framing of post-training as a central lever of frontier progress and its distinction between open-model technical, licensing, adoption, distillation, risk and economic dimensions."
+          - "Compared the source's subject areas with LLM Lab's existing source catalogue and the current post-training / computational-spine work."
+        limitations:
+          - "Direct article-page retrieval was unavailable; the complete article body was available through the search-indexed result for the exact canonical URL."
+          - "The linked slide decks and YouTube recordings were not opened or inspected; no claims about their detailed contents are extracted."
+          - "The third talk's embedded Slide 18 was not accessible as a visual; no diagram or economic model is reconstructed from it."
+          - "No underlying paper, benchmark, model, license text, economic dataset or research result was independently checked or reproduced."
+          - "The 18-month characterization and research-priority ranking are Nathan Lambert's framing, not independently established findings."
+          - "No reuse rights for article prose, slides, recordings or visual assets were established; retain link-only handling."
+    related:
+      pages: [fr/post-training, en/post-training, fr/deepen, en/deepen]
+      concepts: []
+      audit_records:
+        - docs/source-reviews/nathan-lambert-post-training-open-models-talks-2026-12.md
+        - data/extractions/nathan-lambert-interconnects-post-training-open-models-talks-2026.yml
+  - id: nathan-lambert-cornell-post-training-talk-2026
+    title: "Pushing Frontiers in Open Language Model Post-Training"
+    creators: ["Nathan Lambert"]
+    source_type: other
+    identifiers: {}
+    canonical_url: "https://natolambert.com/slides/2026/cornell-post-training/talk#1"
+    publisher: "Cornell University"
+    publication_date: "2026-11-20"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training, inference-efficiency]
+      tags:
+        - topic:post-training
+        - topic:reinforcement-learning
+        - topic:reasoning-efficiency
+        - topic:rl-scaling-laws
+        - topic:multi-agent-systems
+        - modality:talk-slides
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [research-agenda, historical-context, theory]
+      audiences: [practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [post-training-open-models]
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Retrieved the indexed text of the complete 52-slide Cornell presentation, including its three-part structure, post-training history, compute allocation discussion, six open research problems, examples and concluding reflections."
+          - "Registered as a companion primary presentation to Nathan Lambert's 2026-11-30 Interconnects roundup; no separate concept graph or learner-facing integration was created."
+        limitations:
+          - "The slide text was inspected through indexed page content; the complete rendered slide deck and all visual assets were not independently inspected."
+          - "Referenced papers, datasets, model reports, compute estimates and third-party charts were not independently verified or reproduced."
+          - "No experiments or code were executed."
+          - "No licence or permission to reuse slide text, figures or charts was established; retain link-only handling."
+    related:
+      pages: [fr/post-training, en/post-training, fr/deepen, en/deepen]
+      concepts: []
+      audit_records:
+        - docs/source-reviews/nathan-lambert-cornell-post-training-talk-2026-12.md

@@ -22,3 +22,7 @@ collections:
     title: "Zipf's law and lexical frequency"
     dossier_path: docs/source-reviews/zipf-law-learning-resources-2026-11.md
     status: active
+  - id: post-training-open-models
+    title: "Post-training and open models"
+    dossier_path: docs/source-reviews/nathan-lambert-post-training-open-models-talks-2026-12.md
+    status: active
