@@ -2,7 +2,7 @@
 
 **Status:** living decision artifact  
 **Review date:** 2026-12-03  
-**Scope:** six tutorial sources — Nishanthan K (DEV), Neha KK (Medium), Codefinity, Michael Brenndoerfer, Zsombor Veres-Lakos and Sebastian Raschka — plus the current LLM Lab learning system. The original four-source comparison remains the baseline; the fifth source is recorded in the addendum below.  
+**Scope:** six tutorial sources — Nishanthan K (DEV), Neha KK (Medium), Codefinity, Michael Brenndoerfer, Zsombor Veres-Lakos and Sebastian Raschka — plus the current LLM Lab learning system. The original four-source comparison remains the baseline; subsequent source additions are recorded in dated addenda.  
 **Purpose:** decide which source contributions improve learner understanding, where they belong, and what remains genuinely uncovered. This is a coverage and integration tool, not a vote on technical truth.
 
 > **Reading rule:** source coverage records what was visible in the scanned material, not what the full article/course might contain. All six tutorial sources remain partially scanned; consult their individual reviews for retrieval and media limitations.
