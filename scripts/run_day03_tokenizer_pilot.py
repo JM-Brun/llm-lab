@@ -117,13 +117,16 @@ def run(corpus_path: Path, output_path: Path, normalization: str) -> None:
                 raise ValueError(f"{sample['sample_id']}/{encoding_name}: zero tokens")
             decoded = encoding.decode(token_ids)
             row = {
-                **{key: sample[key] for key in (
-                    "sample_id",
-                    "alignment_group",
-                    "language",
-                    "script",
-                    "content_type",
-                )},
+                **{
+                    key: sample[key]
+                    for key in (
+                        "sample_id",
+                        "alignment_group",
+                        "language",
+                        "script",
+                        "content_type",
+                    )
+                },
                 "normalization": normalization,
                 "raw_sha256": sha256(raw_text),
                 "normalized_sha256": sha256(normalized_text),
