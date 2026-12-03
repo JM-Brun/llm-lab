@@ -155,6 +155,15 @@ The selected primary-paper and official-model links above are verification refer
 - Keep the computational graph (#575) focused on actual operations and data dependencies; do not model an entire research taxonomy as one execution graph.
 - Validate extraction and source-catalogue contracts, then inspect bilingual rendered pages before declaring pedagogical integration complete.
 
+## Ingestion post-mortem
+
+- **Access:** indexed retrieval of the English counterpart recovered enough structure to reconstruct the main argument, but not enough to claim a complete scan of the requested French version. Keeping the record partially scanned is the correct outcome.
+- **Scientific correction:** primary-source checking caught a material overstatement about JEPA decoders. This demonstrates why the article cannot be used as the technical authority for its own architecture claims.
+- **Deduplication:** the repository already has bilingual JEPA/Platonic Representation pages and a Nemotron/Mamba-2 hybrid-architecture case study. Mapping to these destinations avoids creating parallel lessons.
+- **Coverage gap:** diffusion language models are not yet represented by a dedicated canonical lesson in the audited destinations. The extraction defers integration rather than forcing the topic into an unrelated page.
+- **Model boundary:** no new concept, domain, computational node or curriculum stage was added. The article's explanatory graph remains source-local.
+- **Validation:** the PR was kept in draft. The observed CI run was skipped for the draft PR; source-catalogue validation and rendered review have therefore not yet been demonstrated on this branch. Do not mark the ingestion fully validated until those checks run on the final PR head.
+
 ## Rights
 
 No permission to reproduce article text, figures, code or datasets was established. Preserve concise paraphrase, attribution and outbound links only.
