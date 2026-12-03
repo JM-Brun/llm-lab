@@ -1,8 +1,8 @@
 {
   "inventory": "extraction-locator-shapes",
   "scope": "data/extractions/*.yml",
-  "files_seen": 140,
-  "items_seen": 664,
+  "files_seen": 141,
+  "items_seen": 671,
   "items_without_locator": 0,
   "items_with_scalar_locator": 0,
   "items_with_unsupported_locator_shape": 0,
@@ -27,12 +27,12 @@
     "page": 28,
     "page-section": 8,
     "paragraph": 4,
-    "section": 564,
+    "section": 571,
     "table": 2,
     "timestamp": 14
   },
   "locator_key_shapes": {
-    "label,type,value": 556,
+    "label,type,value": 563,
     "type,value": 108
   },
   "mapping_value_shapes_by_type": {
@@ -53,7 +53,7 @@
     "page::page-number-like": 10,
     "paragraph::opaque-text": 4,
     "section::line-reference-like": 25,
-    "section::opaque-text": 475,
+    "section::opaque-text": 482,
     "section::page-number-like": 16,
     "section::section-like": 48,
     "table::opaque-text": 1,
