@@ -152,13 +152,13 @@ A future learning sequence should make the shared comparison axes explicit:
 
 The article should be linked as a landscape overview; the primary papers should own formal definitions, algorithms and empirical claims.
 
-The selected primary-paper and official-model links above are verification references for this source review, not yet independent catalogue records. Before any of their claims is promoted into a canonical lesson, reuse an existing primary-source record if present or register and inspect the relevant primary source separately, with claim-level locators and provenance.
+**Follow-up status (2026-12-03):** the seven academic primary papers used for the architecture comparison (Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2) are now separately registered in `data/sources.yml` and covered by the [primary-source evidence dossier](post-llm-architectures-primary-evidence-2026-12.md). Official vendor/model pages used for additional model-specific checks remain link-only verification references in this review; they are not promoted to separate source records because no independent learner-facing claim currently depends on them.
 
 ## Next steps
 
 - Audit the existing FR/EN Transformer and hybrid-architecture pages before proposing any page additions.
 - Inspect existing Mamba, diffusion, JEPA and MoE references already present in the source register; avoid duplicate source records.
-- Add primary-source records and claim-level provenance where their results are retained.
+- Verify any remaining vendor-specific claims against the official model pages; register them separately only if a future lesson depends on their claims as independent evidence.
 - Propose canonical concepts only after checking the concept registry and typed relation model with the owners of #416 and #1554.
 - Keep the computational graph (#575) focused on actual operations and data dependencies; do not model an entire research taxonomy as one execution graph.
 - Validate extraction and source-catalogue contracts, then inspect bilingual rendered pages before declaring pedagogical integration complete.
@@ -170,7 +170,7 @@ The selected primary-paper and official-model links above are verification refer
 - **Deduplication:** the repository already has bilingual JEPA/Platonic Representation pages and a Nemotron/Mamba-2 hybrid-architecture case study. Mapping to these destinations avoids creating parallel lessons.
 - **Coverage gap:** diffusion language models are not yet represented by a dedicated canonical lesson in the audited destinations. The extraction defers integration rather than forcing the topic into an unrelated page.
 - **Model boundary:** no new concept, domain, computational node or curriculum stage was added. The article's explanatory graph remains source-local.
-- **Validation:** the PR was kept in draft. The observed CI run was skipped for the draft PR; source-catalogue validation and rendered review have therefore not yet been demonstrated on this branch. Do not mark the ingestion fully validated until those checks run on the final PR head.
+- **Validation:** an initial CI run caught malformed quoted inline mappings in the seven new primary-source identifiers; the YAML syntax was corrected. On the current PR head, source-catalogue validation and Python quality/domain checks pass, and the test suite reports 876 passed, 1 skipped and 1 warning. The Quarto full-site/browser audit is still running; record its final result before calling the PR fully validated.
 
 ## Rights
 
