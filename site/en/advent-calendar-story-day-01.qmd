@@ -231,7 +231,7 @@ $$
 
 where $\mathcal H$ denotes the contexts considered and $P_{\text{data}}(h)$ their proportion in the corpus.
 
-The marginal frequency therefore summarizes the empirical conditional probabilities observed in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context.
+The marginal frequency therefore summarizes the empirical conditional probabilities observed in the corpus, weighted by how often each context occurs. It does not give the probability in one particular context. Door 2 takes up this distinction to define the surprisal of a target in a given context: [Measuring the unexpected](surprisal-information-content.qmd).
 
 An autoregressive model instead computes, at each position, a probability **conditional on the preceding context**:
 
