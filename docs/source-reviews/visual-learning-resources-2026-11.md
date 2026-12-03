@@ -157,3 +157,13 @@ Five records now have a complete, explicit reference-level integration: Brij Pan
 - [ ] Decide whether TensorFlow Playground belongs in a dedicated Practice experiment; do not insert it into the core LLM learning route.
 - [ ] Reconcile the remaining source-level `partially-integrated` statuses against actual page links and intended contributions before changing any status.
 - [ ] Preserve the distinction between page association, visible citation/resource link, extraction, and source-backed claim attribution.
+
+
+## Integration disposition follow-up — 2026-12-03
+
+The two catalogued-but-not-linked candidates have now received an explicit conservative disposition under #1211:
+
+- **Bbycroft LLM Visualization:** retain in the visual-learning-tools source collection as an optional reference candidate, but do not add a lesson link. The interactive walkthrough is only partially inspected; model-specific tensor dimensions and 3D proportions must not be generalized. No distinct learner task currently requires the 3D walkthrough, and the live content has no stable revision identifier to pin.
+- **TensorFlow Playground:** retain as an optional neural-network visualization candidate, but do not add it to the core LLM path or a Practice page. It demonstrates a small feed-forward network, not a Transformer/LLM. No specific cross-cutting experiment currently justifies a learner-facing link.
+
+The source catalogue's `related.pages` entries are **candidate topical associations**, not evidence that a learner-visible hyperlink exists in those pages. Keep `scan_status: partially-scanned` and `integration_status: partially-integrated`: both resources are catalogued/classified, but neither has a demonstrated page-level integration. No extraction, new page, route membership or link is justified now. Reconsider only when a concrete learner task and a stable source revision/interaction protocol can be specified.
