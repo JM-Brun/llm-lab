@@ -8719,7 +8719,7 @@ sources:
     title: "Gated Delta Networks: Improving Mamba2 with Delta Rule"
     creators: ["Songlin Yang", "Jan Kautz", "Ali Hatamizadeh"]
     source_type: paper
-    identifiers: {arxiv: "2412.06464}
+    identifiers: {arxiv: "2412.06464"}
     canonical_url: "https://arxiv.org/abs/2412.06464"
     publisher: "ICLR 2025"
     publication_date: "2025"
@@ -8759,7 +8759,7 @@ sources:
     title: "Structured Denoising Diffusion Models in Discrete State-Spaces"
     creators: ["Jacob Austin", "Daniel D. Johnson", "Jonathan Ho", "Daniel Tarlow", "Rianne van den Berg"]
     source_type: paper
-    identifiers: {arxiv: "2107.03006}
+    identifiers: {arxiv: "2107.03006"}
     canonical_url: "https://arxiv.org/abs/2107.03006"
     publisher: "NeurIPS 2021"
     publication_date: "2021-07-07"
@@ -8799,7 +8799,7 @@ sources:
     title: "Large Language Diffusion Models"
     creators: ["Shen Nie", "Fengqi Zhu", "Zebin You", "Xiaolu Zhang", "Jingyang Ou", "Jun Hu", "Jun Zhou", "Yankai Lin", "Ji-Rong Wen", "Chongxuan Li"]
     source_type: paper
-    identifiers: {arxiv: "2502.09992}
+    identifiers: {arxiv: "2502.09992"}
     canonical_url: "https://arxiv.org/abs/2502.09992"
     publisher: "NeurIPS 2025"
     publication_date: "2025-02-14"
@@ -8839,7 +8839,7 @@ sources:
     title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture"
     creators: ["Mahmoud Assran", "Quentin Duval", "Ishan Misra", "Piotr Bojanowski", "Pascal Vincent", "Michael Rabbat", "Yann LeCun", "Nicolas Ballas"]
     source_type: paper
-    identifiers: {arxiv: "2301.08243", doi: "10.1109/CVPR52729.2023.01499}
+    identifiers: {arxiv: "2301.08243", doi: "10.1109/CVPR52729.2023.01499"}
     canonical_url: "https://arxiv.org/abs/2301.08243"
     publisher: "CVPR 2023"
     publication_date: "2023-01-19"
@@ -8879,7 +8879,7 @@ sources:
     title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning"
     creators: ["Mido Assran", "Adrien Bardes", "David Fan", "Quentin Garrido", "Russell Howes", "Mojtaba Komeili", "Matthew Muckley", "Ammar Rizvi", "Claire Roberts", "Koustuv Sinha", "Artem Zholus", "Sergio Arnaud", "Abha Gejji", "Ada Martin", "Francois Robert Hogan", "Daniel Dugas", "Piotr Bojanowski", "Vasil Khalidov", "Patrick Labatut", "Francisco Massa", "Marc Szafraniec", "Kapil Krishnakumar", "Yong Li", "Xiaodong Ma", "Sarath Chandar", "Franziska Meier", "Yann LeCun", "Michael Rabbat", "Nicolas Ballas"]
     source_type: paper
-    identifiers: {arxiv: "2506.09985}
+    identifiers: {arxiv: "2506.09985"}
     canonical_url: "https://arxiv.org/abs/2506.09985"
     publisher: "arXiv / Meta AI Research"
     publication_date: "2025-06-11"
