@@ -142,8 +142,6 @@ For a language model and a precisely defined property:
 
 Do not treat a performance difference between probes as proof that information is “absent” or “used” without additional assumptions.
 
-
-
 ## Checks that distinguish competing interpretations
 
 - **Misconception:** “An accurate linear probe proves that the model uses the feature.” No: a probe establishes accessibility under its protocol; a functional claim requires additional evidence, such as controlled interventions.
