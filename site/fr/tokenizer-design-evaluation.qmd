@@ -82,6 +82,8 @@ Dans un Transformer, moins de positions peut réduire le coût de traitement de 
 
 La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut mesurer les effets des segments au-delà du seul nombre de tokens. Les mécanismes qui construisent ces segments sont présentés dans [Stratégies de tokenisation](tokenization-strategies.qmd).
 
+Dans le schéma, $d$ désigne la **dimension cachée** : la largeur des représentations internes du modèle. Elle est supposée fixe lorsque l'on isole les effets de $T$ et $V$.
+
 ![Un tokenizer agit sur trois dimensions distinctes : longueur de séquence, taille du vocabulaire et qualité en aval.](../images/tokenizer-tradeoffs-fr.svg){fig-alt="Le même corpus passe dans un tokenizer. Selon le choix, la longueur de séquence T peut diminuer et la taille du vocabulaire V augmenter. Ces changements influencent des coûts distincts ; la qualité en aval doit être mesurée séparément sur des tâches, langues et budgets comparables." fig-cap="La longueur, le vocabulaire et la qualité répondent à trois questions différentes : aucun ratio unique ne résume le choix d'un tokenizer." width=100%}
 
 On suivra donc trois grandeurs distinctes : **T** (nombre de positions), **V** (taille du vocabulaire) et la qualité mesurée sur les tâches visées.
@@ -103,7 +105,7 @@ Takase et al. ont étudié des vocabulaires unigrammes SentencePiece de 5 000 à
 
 Imaginons un assistant destiné à traiter des documents en plusieurs langues, avec une fenêtre de contexte limitée et une contrainte de latence. Le tokenizer qui produit le moins de tokens en moyenne n'est pas nécessairement le meilleur choix : il faut savoir quel coût diminue, quel coût augmente et pour quels utilisateurs.
 
-Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons deux tokenizers fictifs appliqués au même ensemble de textes, pour un modèle de dimension cachée $d$ (la largeur de ses représentations internes), maintenue identique entre A et B :
+Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons deux tokenizers fictifs appliqués au même ensemble de textes, en maintenant la dimension cachée $d$ du modèle identique entre A et B :
 
 ### Exemple chiffré : moins de positions, vocabulaire plus grand
 
