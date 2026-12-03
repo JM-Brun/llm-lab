@@ -1,7 +1,7 @@
 ---
 title: "From lexical frequencies to Zipf’s law"
 subtitle: "Measuring a distribution, evaluating a model, and understanding its limits"
-description-meta: "Build a rank-frequency distribution, compare published Zipf–Mandelbrot curves, and understand the limits of estimation from a small corpus."
+description-meta: "Build a rank-frequency distribution, interpret the Zipf exponent, and distinguish a miniature-corpus illustration from detailed empirical evaluation."
 keywords: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/advent-calendar-story-day-01"
-summary: "Builds a rank-frequency distribution, compares published Zipf–Mandelbrot model curves, and distinguishes observation, fitting and validation."
-scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; opens onto separate deep dives on lexical growth (Heaps) and lexical-diversity measurement."
-purpose: "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously."
+summary: "Builds a rank-frequency distribution, interprets the Zipf exponent, and distinguishes a miniature-corpus observation from detailed empirical evaluation."
+scope: "Introduces counting units, builds a rank-frequency distribution, interprets the exponent and log–log axes, notes that estimates depend on corpus and method, and distinguishes marginal frequency from conditional prediction; detailed empirical comparisons belong in the Zipf deep dive."
+purpose: "Understand rank-frequency decline, why a miniature corpus cannot estimate the exponent, and why empirical results depend on data and methods."
 domain: "text-tokenization"
 suggested_route:
   previous: null
@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*LLM Lab Advent Calendar 2026 · Door 1 · about 20 minutes*
+*LLM Lab Advent Calendar 2026 · Door 1 · about 15 minutes*
 
 Ranking lexical forms by frequency always produces a non-increasing sequence: that is a consequence of sorting. The scientific question begins after that operation: **what mathematical form describes this decline, and over which rank range is the model useful?** We will build a distribution from a short passage, distinguish observations from models, and then compare this first intuition with published results from much larger corpora.
 
@@ -77,22 +77,9 @@ The word *token* is therefore ambiguous: it can refer either to a vocabulary uni
 
 #### Return to forms in our passage
 
-| Text form | Lexical types | Lexical occurrences | Token types (hypothetical) | Token occurrences |
-|---|---:|---:|---:|---:|
-| “I” | 1 | 13 | 1 ID | 13 positions |
-| “everything” | 1 | 1 | 2 IDs (`[every]`, `[thing]`) | 2 positions |
+In our passage, “I” is one lexical type with 13 lexical occurrences. A tokenizer may then represent one lexical form with one or several IDs; one token type may also be shared by several lexical forms. The full example and the distinction between types and occurrences before/after tokenization are developed in [From text to tokens](text-data.qmd#types-and-occurrences).
 
-The second segmentation is **a constructed example to illustrate the mechanism**, not a claim about the output of a particular tokenizer. Actual segmentation depends on the tokenizer’s vocabulary and rules.
-
-These examples show two situations:
-
-- **A one-to-one mapping is possible.** If “I” is always encoded by the same ID, one lexical type corresponds here to one token type; its 13 appearances produce 13 token occurrences. The occurrence counts therefore coincide numerically.
-- **One lexical type can produce several token types and occurrences.** In the hypothetical example, “everything” remains one lexical type, but its segmentation uses two IDs; its single appearance therefore produces two token occurrences.
-- **One token type can be shared by several lexical types.** The same fragment may appear in “talk”, “talking” and “talked”, if the tokenizer has learned it. The mapping between lexical types and token types is therefore not necessarily one-to-one. Word boundaries do not determine token boundaries.
-
-Normalization introduces another distinction: here, lowercasing merges variants that differ only in capitalization, while “talk” and “talking” remain two types because we do not lemmatize. Some tokenizers also include spaces or punctuation in their segments, so the same sequence of letters may not map to the same ID in every position.
-
-**Takeaway:** a lexical type is a form under our counting convention; a token type is an entry in the tokenizer vocabulary; an occurrence is a position. To compare their frequencies, always specify the unit and the transformation applied.
+Normalization also affects the count: lowercasing merges case variants, while no lemmatization keeps inflected forms distinct. The exact rules are listed above.
 
 ### Count and rank
 
@@ -182,42 +169,11 @@ On a plot of $\log f(r)$ against $\log r$, this relation becomes a straight line
 
 The Zipf-Mandelbrot law adds an offset to the first ranks and can improve the fit of some distributions. Its additional parameter and effects are examined in [the Zipf-Mandelbrot deep dive](zipf-law-deep-dive.qmd#zipf-mandelbrot-law).
 
-## 3. From a mathematical model to observed data
+## 3. From the approximation to empirical results
 
-The previous curve shows what a power law produces mathematically. To determine whether it describes a corpus, we must compare the model with observed frequencies and examine the deviations. A straight line on a log-log plot is not enough to establish a power law.
+Published estimates vary with the corpus, counting unit and fitting method. They are neither a ranking of languages nor a universal value. The five-language table and figure, together with the 100,000-occurrence reference, are presented in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).
 
-### Comparing different exponent values
-
-In the figure, all three curves are normalized by their value at rank 1:
-
-$$
-\frac{f(r)}{f(1)}=r^{-\alpha}.
-$$
-
-This normalization isolates the effect of $\alpha$:
-
-- with $\alpha=0.7$, frequency decreases more slowly and the long tail is relatively more prominent;
-- with $\alpha=1$, doubling the rank halves the frequency;
-- with $\alpha=1.3$, frequency decreases more rapidly and the highest ranks dominate more strongly.
-
-At rank 1,000, the relative frequencies are approximately $0.0079$, $0.001$ and $0.00013$, respectively. These are theoretical values, not linguistic observations. In a real corpus, the scale factor $C$ also depends on the number of occurrences and the chosen normalization.
-
-### Comparing published results {#comparing-real-corpora}
-
-For an example comparing observed frequencies with Zipf and Zipf–Mandelbrot fits across two corpora, see Koplenig’s (2018) analysis in the [empirical-evaluation deep dive](zipf-law-deep-dive.qmd#empirical-evaluation).
-
-A second comparison helps visualize estimated parameters across five languages. The figure below reconstructs the **fitted curves** from the $\alpha$ exponents and $\beta$ offsets published by Lavi-Rotbain and Arnon (2023), for child-directed speech corpora.
-
-![Zipf–Mandelbrot curves reconstructed for five languages from parameters published by Lavi-Rotbain and Arnon (2023).](../images/advent-zipf-multilingual-models-en.svg){#fig-advent-zipf-multilingual-models-en fig-alt="Five reconstructed Zipf–Mandelbrot curves for British English, French, German, Spanish and Japanese. The curves are normalized at rank one and decline differently according to the estimated alpha and beta parameters." width=100%}
-
-*These curves are calculated from the published model parameters and normalized by the frequency at rank 1. They are not raw observed frequencies or a new fit to the data. Sample sizes and parameters are detailed in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).*
-
-In this study, the main estimates use at least **100,000 lexical occurrences**. For scale, that reference corpus is about **510 times larger** than our 196-occurrence passage. This is a concrete reference point, not a universal threshold. Detailed corpus sizes and parameters are given in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations). Zipf–Mandelbrot parameters are not directly interchangeable with an exponent from a simple Zipf fit.
-
-### Checking estimate stability
-
-The 100,000-occurrence reference does not guarantee reliability by itself. Stability depends on the corpus, counting units, rank range and fitting method. Sample-size effects and nested-sample protocols are developed in the [Zipf’s law deep dive](zipf-law-deep-dive.qmd#sample-size-and-stability).
-
+A straight line on a log–log plot is not enough to validate a power law. The rank range, sample size and fitting method matter; see the [empirical evaluation](zipf-law-deep-dive.qmd#empirical-evaluation) and [stability analysis](zipf-law-deep-dive.qmd#sample-size-and-stability).
 
 ## 4. Corpus frequency and LLM prediction
 
