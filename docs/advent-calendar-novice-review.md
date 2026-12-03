@@ -1,6 +1,6 @@
 # LLM Advent Calendar — novice review protocol and results log
 
-> **Status (2026-11-22):** protocol prepared; no novice session has been conducted and no participant results are available. The three entries remain editorial pilots, not learner-validated content.
+> **Status (2026-12-03): NOT SCHEDULED.** This protocol is retained as historical methodology only. The project owner has decided not to run independent novice sessions, external reader pilots or a collection-wide human-validation campaign. Issue [#1926](https://github.com/JM-Brun/llm-lab/issues/1926) is closed as `not_planned`. Do not treat this protocol as an acceptance gate or resume recruitment without a new explicit project decision.
 >
 > **Scope:** content comprehension and transfer for days 03 (tokenization), 09 (Q/K/V), and 21 (cross-entropy). This is not a site-navigation, accessibility, or controlled learning-effectiveness study.
 
