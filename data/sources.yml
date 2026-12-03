@@ -3224,7 +3224,7 @@ sources:
     identifiers: {}
     canonical_url: "https://www.deeplearning.ai/courses/how-transformer-llms-work"
     publisher: "DeepLearning.AI"
-    publication_date: null
+    publication_date: "2025-02-05"
     updated_date: null
     language: en
     version: "13-lesson short course; official outline checked 2026-11-09"
@@ -3828,7 +3828,7 @@ sources:
     identifiers: {}
     canonical_url: "https://nlp.seas.harvard.edu/annotated-transformer/"
     publisher: "Harvard NLP"
-    publication_date: null
+    publication_date: "2018-04-01"
     updated_date: null
     language: en
     version: "2022 annotated implementation"
