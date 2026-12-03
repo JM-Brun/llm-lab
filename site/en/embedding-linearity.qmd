@@ -64,7 +64,16 @@ We can make this transformation explicit. Let $u=x_1+x_2$ and $v=x_1x_2$. The sc
 
 The threshold $s=0.5$ therefore separates the two classes in the transformed space. The XOR function has not changed; the representation used by the classifier has.
 
-![On the left, XOR classes alternate at the four corners and no line separates them. On the right, after transforming to $u=x_1+x_2$ and $v=x_1x_2$, the positive examples group together and a line separates them from the negative examples.](../images/advent-xor-linear-separability.svg){#fig-advent-xor-linear-separability fig-alt="In input space, XOR classes alternate at the four square corners; in transformed space (u,v), the negative points (0,0) and (2,1) are separated from the positive point (1,0) by the line u minus 2v equals 0.5." width=100%}
+<div id="fig-advent-xor-linear-separability" class="row g-3" role="group" aria-label="Comparison of XOR input and transformed feature spaces">
+  <figure class="col-12 col-md-6">
+    <img src="../images/advent-xor-input-space.svg" alt="Input space: XOR classes alternate at the four square corners. No line separates them." class="img-fluid">
+    <figcaption class="text-center small">Input space $(x_1,x_2)$: classes alternate, with no linear separator.</figcaption>
+  </figure>
+  <figure class="col-12 col-md-6">
+    <img src="../images/advent-xor-feature-space.svg" alt="Transformed space (u,v): negative points (0,0) and (2,1) are separated from positive point (1,0) by the line u minus 2v equals 0.5." class="img-fluid">
+    <figcaption class="text-center small">Transformed space $(u,v)$: a line separates the classes.</figcaption>
+  </figure>
+</div>
 
 *Teaching illustration: the two positive inputs $(0,1)$ and $(1,0)$ overlap at $(u,v)=(1,0)$ after transformation.*
 
