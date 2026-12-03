@@ -1,7 +1,7 @@
 ---
 title: "Du texte aux tokens : représenter le langage"
 subtitle: "Le parcours conceptuel du texte aux représentations du modèle"
-description-meta: "Suit le passage du texte source au contexte discret fourni au modèle : prétraitement, tokens, identifiants et lookup des embeddings. Distingue l’encodage d’un prompt de la préparation d’un corpus d’entraînement."
+description-meta: "Traces le texte jusqu'aux tokens, IDs et embeddings, et distingue types et occurrences lexicales des types et occurrences de tokens. Distingue l'encodage d'un prompt de la préparation d'un corpus."
 keywords: ["type:concept-lesson", "destination:understand", "topic:text-data", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
@@ -9,16 +9,16 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/text-data"
-summary: "Suit une occurrence du texte jusqu’à son ID et au vecteur initial, compare deux tokenizers sur une même entrée et explique pourquoi le tokenizer doit rester associé aux poids."
-scope: "Couvre le passage du texte aux tokens, des tokens aux IDs et des IDs au lookup des embeddings. Distingue l’encodage d’un prompt de la préparation d’un corpus ; les algorithmes de segmentation sont étudiés dans la page dédiée."
-purpose: "Expliquer la chaîne texte → tokens → IDs → vecteurs initiaux, comparer deux tokenizers sur une même entrée, distinguer ID et quantité numérique, et comprendre pourquoi tokenizer et poids forment un contrat."
+summary: "Suit le texte jusqu'aux IDs et vecteurs initiaux, distingue les unités de comptage lexicales et tokenisées, compare deux tokenizers et explique pourquoi tokenizer et poids doivent rester associés."
+scope: "Couvre le passage du texte aux tokens, IDs et embeddings, distingue types et occurrences lexicales des unités de comptage du tokenizer, puis sépare encodage d'un prompt et préparation d'un corpus ; les algorithmes de segmentation sont étudiés dans la page dédiée."
+purpose: "Expliquer la chaîne texte → tokens → IDs → vecteurs initiaux, distinguer les quatre unités de comptage lexicales et tokenisées, comparer deux tokenizers et comprendre le contrat tokenizer-poids."
 suggested_route:
   previous: "fr/language-representation"
   next: "fr/embedding-space"
 hierarchy:
   parents: []
   children: []
-related: ["fr/generation", "fr/context-engineering", "fr/transformer", "fr/embedding-space", "fr/text-data-exercises", "fr/deepen", "fr/tokenization-and-tokenizers", "fr/tokenization-strategies"]
+related: ["fr/generation", "fr/context-engineering", "fr/transformer", "fr/embedding-space", "fr/advent-calendar-story-day-01", "fr/text-data-exercises", "fr/deepen", "fr/tokenization-and-tokenizers", "fr/tokenization-strategies"]
 revision_support:
   status: integrated_sufficient
   evidence:
@@ -69,6 +69,28 @@ Sur cet exemple français, `cl100k_base` représente donc le même texte avec qu
 ### Pourquoi deux tokenizers ne donnent-ils pas la même séquence ?
 
 Le même texte peut produire des séquences différentes selon les règles de pré-tokenisation et le vocabulaire appris. Les mécanismes de BPE, WordPiece et Unigramme qui expliquent ces différences sont détaillés dans l’[approfondissement sur les stratégies de tokenisation](tokenization-strategies.qmd#familles-dalgorithmes-de-segmentation). Pour le parcours principal, retenez que chaque séquence d’IDs doit être interprétée avec le tokenizer qui l’a produite.
+
+## Types et occurrences : compter avant et après tokenisation {#types-et-occurrences}
+
+Une étude de fréquence doit préciser si elle compte des formes lexicales ou des unités produites par un tokenizer. Dans les deux cas, on distingue le **type** (une unité distincte) et l'**occurrence** (une position dans le texte ou dans la séquence tokenisée).
+
+| Notion | Ce que l'on compte | Unité |
+|---|---|---|
+| **Type lexical** (*word type*) | Chaque forme orthographique distincte après normalisation | Une forme, par exemple « je » |
+| **Occurrence lexicale** (*word occurrence*) | Chaque apparition d'une forme dans le texte | Une position dans le texte |
+| **Type de token** (*token type*) | Chaque ID distinct du vocabulaire | Une entrée du vocabulaire |
+| **Occurrence de token** (*token occurrence*) | Chaque position occupée par un token après tokenisation | Une position dans la séquence |
+
+| Forme | Types lexicaux | Occurrences lexicales | Types de tokens (hypothèse) | Occurrences de tokens |
+|---|---:|---:|---:|---:|
+| « je » | 1 | 13 | 1 ID | 13 positions |
+| « aujourd'hui » | 1 | 3 | 3 IDs (aujourd / apostrophe / hui) | 9 positions |
+
+Le découpage de « aujourd'hui » est **un exemple construit**, pas le résultat annoncé d'un tokenizer particulier. Il montre qu'un type lexical peut produire plusieurs types et occurrences de tokens. À l'inverse, un même type de token peut être partagé par plusieurs formes lexicales, par exemple dans « chante », « chanter » et « chanteur ». La correspondance entre types lexicaux et types de tokens n'est donc pas nécessairement bijective.
+
+La normalisation intervient avant le comptage : passer en minuscules fusionne les variantes de casse ; ne pas lemmatiser conserve distinctes les formes fléchies. Les frontières et les IDs des tokens dépendent ensuite du tokenizer choisi.
+
+**À retenir :** un type est une unité distincte ; une occurrence est une position. Il faut toujours préciser si l'on compte des formes lexicales ou des tokens, et selon quelles conventions. La [porte 1 sur la loi de Zipf](advent-calendar-story-day-01.qmd) met cette distinction en pratique sur un corpus miniature.
 
 ## Une expérience mentale : que reçoit réellement le modèle ? {#experience-texte-ids}
 
