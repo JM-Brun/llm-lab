@@ -45,7 +45,7 @@ These properties are not equivalent. A feature may be present in a distributed c
 
 Park, Choe, and Veitch formalize different versions of the linear representation hypothesis using counterfactual pairs, in output (word) representation space and input (context) space. Their work also shows that interpreting projections and similarities depends on the chosen inner product, which need not be the usual Euclidean one. Garg, Kleinberg, and Peng (COLT 2026) explicitly distinguish linear representation from linear accessibility and quantify the additional difficulty imposed by linear decoding in a sparse representation setting.
 
-An important consequence follows: geometry cannot be read independently of the representation and its metric. An invertible change of coordinates preserves linear separability if the decoder is transformed accordingly, but it does not generally preserve angles or cosine similarities. A claim about a “direction” or proximity must therefore specify the representation space and inner product. Cosine similarity in raw activations is not automatically an intrinsic semantic measure.
+An important consequence follows: geometry cannot be read independently of the representation and its metric. An invertible change of coordinates preserves linear separability if the decoder is transformed accordingly, but it does not generally preserve angles or cosine similarities. A claim about a “direction” or proximity must therefore specify the representation space and inner product. [Cosine similarity](cosine-similarity.qmd) in raw activations is not automatically an intrinsic semantic measure.
 
 ## 2. A teaching counterexample: XOR
 
