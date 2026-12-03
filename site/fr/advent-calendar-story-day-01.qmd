@@ -1,7 +1,7 @@
 ---
 title: "Des fréquences lexicales à la loi de Zipf"
 subtitle: "Mesurer une distribution, évaluer un modèle et comprendre ses limites"
-description-meta: "Construire une distribution rang–fréquence, comparer des courbes de Zipf–Mandelbrot publiées et comprendre les limites d’estimation sur un petit corpus."
+description-meta: "Construire une distribution rang–fréquence, interpréter l’exposant de Zipf et distinguer l’illustration sur un petit corpus de l’évaluation empirique détaillée."
 keywords: ["type:deep-dive", "destination:deepen", "topic:zipfs-law", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
@@ -10,9 +10,9 @@ toc: true
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/advent-calendar-story-day-01"
-summary: "Construit une distribution rang-fréquence, compare des courbes de Zipf–Mandelbrot publiées et distingue observation, ajustement et validation."
-scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; ouvre vers deux approfondissements distincts sur la croissance lexicale (Heaps) et la mesure de la diversité lexicale."
-purpose: "Comprendre la forme quantitative de la décroissance rang-fréquence, savoir pourquoi un corpus miniature ne permet pas d'estimer l'exposant et interpréter prudemment les comparaisons empiriques."
+summary: "Construit une distribution rang-fréquence, interprète l’exposant de Zipf et distingue les observations d’un corpus miniature de l’évaluation empirique détaillée."
+scope: "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant et les axes log–log, signale la dépendance des estimations au corpus et à la méthode, puis distingue fréquence marginale et prédiction conditionnelle ; les comparaisons empiriques détaillées sont dans l’approfondissement Zipf."
+purpose: "Comprendre la forme de la décroissance rang-fréquence, pourquoi un corpus miniature ne permet pas d'estimer l'exposant et pourquoi les résultats empiriques dépendent des données et des méthodes."
 domain: "text-tokenization"
 suggested_route:
   previous: null
@@ -31,7 +31,7 @@ Tracking issue: https://github.com/JM-Brun/llm-lab/issues/1653
 This is authoring metadata; it is intentionally not rendered to readers.
 -->
 
-*Calendrier de l’Avent 2026 · Porte 1 · environ 20 minutes*
+*Calendrier de l’Avent 2026 · Porte 1 · environ 15 minutes*
 
 Un classement de formes lexicales produit toujours une suite de fréquences décroissantes : c’est la conséquence du tri. La question scientifique commence après cette opération : **quelle forme mathématique décrit cette décroissance, et sur quelle plage de rangs le modèle est-il pertinent ?** Nous allons construire une distribution à partir d’un court extrait, distinguer observation et modèle, puis confronter cette première intuition à des résultats publiés sur des corpus plus vastes.
 
@@ -77,22 +77,9 @@ Le mot *token* est donc ambigu : il peut désigner une unité du vocabulaire ou 
 
 #### Reprenons les formes de notre extrait
 
-| Forme du texte | Types lexicaux | Occurrences lexicales | Types de tokens (hypothèse) | Occurrences de tokens |
-|---|---:|---:|---:|---:|
-| « je » | 1 | 13 | 1 ID | 13 positions |
-| « aujourd'hui » | 1 | 3 | 3 IDs (`[aujourd]`, `[']`, `[hui]`) | 9 positions (3 par apparition) |
+Dans notre extrait, « je » est un type lexical avec 13 occurrences lexicales. Le tokenizer peut ensuite représenter une forme par un ou plusieurs IDs ; un même type de token peut aussi être partagé par plusieurs formes lexicales. L'exemple complet et la distinction entre types et occurrences avant/après tokenisation sont développés dans [Du texte aux tokens](text-data.qmd#types-et-occurrences).
 
-Le second découpage est **un exemple construit pour illustrer le mécanisme**, pas le résultat annoncé d'un tokenizer particulier. Le découpage réel dépend du vocabulaire et des règles du tokenizer choisi.
-
-Ces exemples montrent les deux situations :
-
-- **Correspondance un-à-un possible.** Si « je » est toujours encodé par le même ID, un type lexical correspond ici à un type de token ; ses 13 occurrences donnent 13 occurrences de tokens. Les deux comptages d'occurrences coïncident numériquement.
-- **Un type lexical peut produire plusieurs types et occurrences de tokens.** Dans l'exemple fictif, « aujourd'hui » reste un seul type lexical, mais sa segmentation utilise trois IDs ; ses trois apparitions produisent donc neuf occurrences de tokens.
-- **Un type de token peut être partagé par plusieurs types lexicaux.** Un même fragment peut apparaître dans « chante », « chanter » et « chanteur », si le tokenizer l'a appris. La correspondance entre types lexicaux et types de tokens n'est donc pas nécessairement bijective. Les frontières des mots ne déterminent pas celles des tokens.
-
-La normalisation ajoute une autre distinction : ici, le passage en minuscules fusionne les variantes dues à la casse, tandis que « chante » et « chanter » restent deux types, car nous ne lemmatisons pas. Certains tokenizers intègrent aussi des espaces ou de la ponctuation dans leurs segments ; une même suite de lettres peut donc ne pas correspondre au même ID selon sa position dans le texte.
-
-**À retenir :** un type lexical est une forme de notre convention de comptage ; un type de token est une entrée du vocabulaire du tokenizer ; une occurrence est une position. Pour comparer leurs fréquences, il faut toujours préciser l'unité et la transformation appliquée.
+La normalisation change également le comptage : ici, la mise en minuscules fusionne les variantes de casse, tandis que l'absence de lemmatisation conserve les formes fléchies distinctes. Les règles exactes sont celles de la liste ci-dessus.
 
 ### Le comptage et le classement
 
@@ -181,42 +168,11 @@ Sur un graphique représentant $\log f(r)$ en fonction de $\log r$, cette relati
 
 La loi de Zipf-Mandelbrot ajoute un décalage aux premiers rangs et peut améliorer l'ajustement de certaines distributions. Son paramètre supplémentaire et ses effets sont étudiés dans [l'approfondissement consacré à Zipf-Mandelbrot](zipf-law-deep-dive.qmd#zipf-mandelbrot).
 
-## 3. Du modèle mathématique aux données
+## 3. Confronter l'approximation aux résultats empiriques
 
-La courbe précédente montre ce que produit mathématiquement une loi de puissance. Pour savoir si elle décrit un corpus, il faut confronter le modèle aux fréquences observées et examiner les écarts. Une droite sur un graphique log–log ne suffit pas à démontrer une loi de puissance.
+Les estimations publiées varient selon le corpus, l'unité de comptage et la méthode. Elles ne constituent ni un classement des langues ni une valeur universelle. Le tableau et la figure de cinq langues, ainsi que le repère des 100 000 occurrences, sont présentés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues).
 
-### Comparer plusieurs valeurs de l'exposant
-
-Dans la figure, les trois courbes sont normalisées par leur valeur au rang 1 :
-
-$$
-\frac{f(r)}{f(1)}=r^{-\alpha}.
-$$
-
-Cette normalisation permet d'isoler l'effet de $\alpha$ :
-
-- avec $\alpha=0{,}7$, la fréquence décroît plus lentement et la longue traîne est relativement plus présente ;
-- avec $\alpha=1$, doubler le rang divise la fréquence par deux ;
-- avec $\alpha=1{,}3$, la fréquence décroît plus rapidement et les premiers rangs dominent davantage.
-
-Au rang 1 000, les fréquences relatives sont respectivement d'environ $0{,}0079$, $0{,}001$ et $0{,}00013$. Ces nombres sont des valeurs théoriques, pas des observations linguistiques. Dans un corpus réel, le facteur d'échelle $C$ dépend aussi du nombre d'occurrences et de la normalisation choisie.
-
-### Confronter des résultats publiés {#comparer-des-corpus-reels}
-
-Pour un exemple de confrontation entre fréquences observées et ajustements de Zipf et Zipf–Mandelbrot sur deux corpus, voir l'analyse de Koplenig (2018) dans [l'approfondissement consacré à l'évaluation empirique](zipf-law-deep-dive.qmd#evaluation-empirique).
-
-Une autre comparaison permet de visualiser les paramètres estimés dans cinq langues. La figure ci-dessous reconstruit les **courbes ajustées** à partir des exposants $\alpha$ et décalages $\beta$ publiés par Lavi-Rotbain et Arnon (2023), pour des corpus de langage adressé aux jeunes enfants.
-
-![Courbes de Zipf–Mandelbrot ajustées pour cinq langues à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023).](../images/advent-zipf-multilingual-models-fr.svg){#fig-advent-zipf-multilingual-models-fr fig-alt="Cinq courbes de Zipf–Mandelbrot reconstruites pour l'anglais britannique, le français, l'allemand, l'espagnol et le japonais. Les courbes sont normalisées au rang un et décroissent différemment selon les paramètres alpha et beta estimés." width=100%}
-
-*Ces courbes sont calculées à partir des paramètres du modèle publiés, puis normalisées par la fréquence au rang 1. Elles ne représentent pas les fréquences brutes observées ni un nouvel ajustement aux données. Les effectifs et les paramètres sont détaillés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues).*
-
-Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. À titre d'échelle, ce corpus de référence est environ **460 fois plus grand** que notre extrait de 217 occurrences. Ce nombre fournit un repère concret, pas un seuil universel. Les effectifs et paramètres détaillés sont présentés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues). Les paramètres de Zipf–Mandelbrot ne sont pas directement interchangeables avec un exposant de Zipf simple.
-
-### Vérifier la stabilité d'une estimation
-
-Le repère de 100 000 occurrences ne garantit rien à lui seul. La stabilité dépend du corpus, des unités, de la plage de rangs et de la méthode d'estimation. Les effets de taille et les protocoles fondés sur des échantillons emboîtés sont développés dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sample-size-and-stability).
-
+Une droite sur un graphique log–log ne suffit pas à valider une loi de puissance. La plage de rangs, la taille de l'échantillon et la méthode d'ajustement comptent ; voir [l'évaluation empirique](zipf-law-deep-dive.qmd#evaluation-empirique) et [l'analyse de stabilité](zipf-law-deep-dive.qmd#sample-size-and-stability).
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
 
