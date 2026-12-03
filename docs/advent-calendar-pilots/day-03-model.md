@@ -50,7 +50,7 @@ La mention d'une notion, même nécessaire au raisonnement, ne justifie pas à e
 - l’encodage transforme un texte en séquence d’identifiants ;
 - la taille du vocabulaire et la longueur de séquence ont des effets distincts sur les coûts ;
 - la dimension cachée $d$ est un paramètre architectural ; elle doit être maintenue constante pour isoler l'effet de $T$ et $V$ ;
-- le taux tokens/octet décrit une densité de segmentation, pas une longueur de code en bits ;
+- pour un ratio tokens/octet, employer « densité de segmentation » ou « réduction de longueur » ; réserver « compression informationnelle » à un code et à un modèle probabiliste explicités ;
 - compression, mémoire, calcul et qualité en aval sont des axes de mesure distincts ;
 - les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
 
