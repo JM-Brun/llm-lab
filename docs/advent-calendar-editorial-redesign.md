@@ -3,6 +3,8 @@
 **Status:** approved editorial direction; 2026 edition uses one permanent Deepen lesson per door  
 **Date:** 2026-11-23
 
+> **Governance update (2026-12-03):** independent novice reviews, external reader pilots and a collection-wide human-validation campaign are not part of the selected workflow. The project owner performs editorial reading and approval progressively. Older novice-review gates in this document are superseded; scientific, technical, rendered, visual and accessibility checks remain distinct.
+
 > **Production-order decision (2026-11-23):** draft, review and validate the stories in calendar order (Day 01, then Day 02, and so on). The earlier proposal to prepare non-adjacent pilots (Days 06, 17 and 23) is superseded as a production strategy. The stories remain independent for readers: chronological authoring does not create prerequisite dependencies.  
 **Scope:** 24 independent, approximately 15-minute readings for December 1–24 (10–20 minutes when the subject genuinely warrants a shorter or longer treatment)  
 **Languages:** French and English  
@@ -36,7 +38,7 @@ The normal target is **about 15 minutes per story**. A story may be shorter or l
 - **Below 10 minutes:** a structural warning, not an acceptable short format. Diagnose whether the subject is too narrow or weak for an independent story, or whether the treatment omits essential reasoning, examples, visual explanation, or a meaningful conclusion. Restructure the narrative and deepen the investigation where the subject has genuine potential; combine it with a closely related idea when that creates one coherent story. If the subject still cannot sustain a substantive investigation, replace it or fold it into another story rather than padding it. A sub-10-minute exception requires an explicit editorial justification.
 - **Above 20 minutes:** normally overloaded; redistribute material to an existing canonical lesson, a new focused deep dive, or the dedicated exercise/experiment page.
 
-Reading time is an estimate, not a word-count target alone. Tables, equations, code, figures and the time needed to inspect an experiment affect the actual experience. Record both a transparent text-based estimate and observed novice-reader time when available.
+Reading time is an estimate, not a word-count target alone. Tables, equations, code, figures and the time needed to inspect an experiment affect the actual experience. Record a transparent text-based estimate and, when useful, the actual time observed during the owner's editorial reading; no separate reader study is required.
 
 **Redistribution is preferred to deletion.** Keep the central question, essential reasoning, one coherent worked example and the conclusion in the story. Move optional derivations, research surveys, historical detail, implementation caveats and extensive resource catalogues to a suitable existing page or a new focused companion. Move exercises to the dedicated practice page. Do not create duplicate copies: preserve citations, figures, anchors and backlinks, and make the destination discoverable from the story.
 
@@ -230,10 +232,10 @@ For every day, follow the same controlled cycle:
 4. Include a worked example and a meaningful challenge with a solution.
 5. Review mathematical/scientific correctness and the anti-duplication boundary.
 6. Render both languages and inspect equations, figures, tables, links and responsive layout.
-7. Run accessibility checks and obtain a novice read-through; record actual reading time and points of confusion.
-8. Revise and accept the day before starting the next day.
+7. Run the relevant accessibility checks and complete the owner's editorial reading; record actual reading time and concrete issues observed.
+8. Correct or explicitly defer identified defects, then record the owner's decision for that day. This decision does not make the next story a reader prerequisite.
 
-A day passes only if it is a complete independent reading, adds a distinct perspective, has a complete source dossier, renders correctly in both languages, and passes the novice and accessibility reviews. If it fails, revise that day; do not work around the failure by moving on to later days.
+A day is ready for publication only if it is a complete independent reading, adds a distinct perspective, has a sufficient source dossier, renders correctly in both languages, passes the relevant accessibility checks and receives the owner's explicit editorial decision. If a defect remains, record its owner and disposition; do not infer acceptance from a green build. Later stories remain independent and may be produced without implying that an earlier day is accepted.
 
 The previous non-adjacent pilot proposal (Days 06, 17 and 23) was useful for considering topic diversity, but is no longer the production plan. Day 06 is retained as reference material for comparison, not as a template to copy. Days 17 and 23 will be reached in their chronological turn.
 
@@ -246,7 +248,7 @@ The previous non-adjacent pilot proposal (Days 06, 17 and 23) was useful for con
 5. Add a new story-oriented manifest once the initial template and Day 01 pass review. It should reference concepts and optional lessons but not own canonical definitions or prerequisite edges.
 6. Replace the calendar landing page's curriculum-like four acts with thematic shelves that communicate independent reading.
 7. Produce and validate Days 01–24 in chronological order, applying the per-day acceptance gate before proceeding.
-8. Publish only accepted stories; keep drafts out of the public calendar until their content, source, visual, accessibility and novice-review gates pass.
+8. Publish only stories with an explicit owner decision and completed content, source, rendered, visual and accessibility checks; keep planned drafts out of the public calendar.
 
 The old pages should not be deleted until the new experience is ready. Their useful content can be mined for source leads or linked back to canonical lessons, but duplicated short explanations should not be carried over automatically.
 
@@ -265,5 +267,5 @@ The old pages should not be deleted until the new experience is ready. Their use
 - Review and approve this new editorial direction.
 - Audit the existing calendar landing page and current day pages for rendering defects; keep the old experience clearly marked as a prototype during transition.
 - Build and visually test the article template before migrating content.
-- Continue with Day 01 only: complete its scientific, editorial, bilingual, rendered, accessibility and novice-review gates.
-- Draft Day 02 only after Day 01 is accepted, then continue in numerical order; retain the same per-day acceptance gate throughout.
+- Use the day-specific issues and #1664 for current first-five decisions; preserve the owner's accepted Day 01 content and Day 02's editorial freeze.
+- Continue production in calendar order where useful, but do not treat a prior day's approval as a pedagogical prerequisite for another story.
