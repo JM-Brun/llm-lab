@@ -35,7 +35,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.callout-note title="Une décision qui semble évidente — jusqu'à ce qu'on regarde le système"}
 Imaginons deux équipes qui préparent un modèle de langage à partir du même corpus. Elles comparent deux tokenizers : le premier transforme les textes en séquences plus courtes. À première vue, le choix paraît évident : moins de tokens, c'est moins de positions à traiter et davantage de texte représentable dans un contexte de taille fixe.
 
-Mais le second tokenizer peut avoir un vocabulaire plus petit. Or la taille du vocabulaire intervient aussi dans les paramètres d'embedding et, selon l'architecture, dans la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
+Mais le second tokenizer peut avoir un vocabulaire plus petit. Or la taille du vocabulaire intervient aussi dans le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, dans le coût de la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
 
 **Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La compression est un indice utile, pas un verdict.
 
@@ -74,7 +74,7 @@ Le découpage en caractères utilise peu d'entrées différentes, mais produit u
 
 Pour une seule occurrence de *unbelievable*, le texte contient 12 octets UTF-8 (les caractères de cet exemple sont ASCII). Le découpage caractère par caractère donne donc $12/12=1$ token par octet ; les deux segmentations en sous-mots donnent respectivement $2/12=1/6$ et $3/12=1/4$ token par octet. Les rapports inverses sont 1, 6 et 4 octets par token. Ce calcul rend la métrique concrète, mais ne mesure toujours pas une compression en bits : il ne tient compte ni d'un code binaire ni d'un modèle probabiliste, et il ne généralise pas aux textes Unicode dont les caractères peuvent occuper plusieurs octets.
 
-Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », l'encodage `gpt2` produit 15 tokens et `cl100k_base` en produit 11 avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique de comparaison des encodages](exercises-text-data.qmd#tokenizer-embedding-trace) permet de reproduire cette observation.
+Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », l'encodage `gpt2` produit 15 tokens et `cl100k_base` en produit 11 avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) permet de reproduire cette observation.
 
 Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, le coût de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
 
@@ -157,8 +157,8 @@ Pour une comparaison équitable, rapportez les métriques par langue et type de 
 Une comparaison défendable commence par fixer ce qui doit rester identique et par rendre l'expérience reproductible :
 
 1. Fixer les textes, l'encodage, le nettoyage et le traitement des documents.
-2. Enregistrer le tokenizer exact, la version du package, l'identifiant d'encodage et les paramètres.
-3. Comparer les tokens visibles et les longueurs ; ne pas comparer des IDs entre vocabulaires comme des valeurs sémantiques communes.
+2. Enregistrer le tokenizer exact, la version du package, le nom de l'encodage et les paramètres.
+3. Comparer les fragments visibles et les longueurs ; vérifier que les frontières observées utilisent les mêmes conventions de normalisation et de prétraitement.
 4. Ventiler les résultats par langue, écriture et type de texte, pas seulement par moyenne globale. Pour comparer des langues sur un même contenu, utiliser si possible des textes parallèles alignés ; une traduction n'a toutefois ni la même longueur brute ni nécessairement les mêmes unités lexicales. Des corpus natifs répondent à une autre question et doivent être analysés séparément.
 5. Contrôler la taille du vocabulaire, les tokens spéciaux, la couverture et la troncature.
 6. Évaluer séparément qualité en aval, latence, mémoire, débit et coût.
@@ -166,7 +166,7 @@ Une comparaison défendable commence par fixer ce qui doit rester identique et p
 
 ### Reproduire les observations sur des tokenizers réels
 
-La [trace pratique texte → vecteurs](exercises-text-data.qmd#tokenizer-embedding-trace) compare `gpt2` et `cl100k_base` sur le même préfixe avec une version figée de `tiktoken`. Pour inspecter séparément un tokenizer Hugging Face précis, avec dépôt et révision immuable, utiliser le [probe GPT-2 dédié](exercises-text-data.qmd#tokenizer-huggingface-probe). Ces exercices ne constituent pas une évaluation sur corpus représentatif ni une comparaison de qualité entre modèles.
+La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) compare `gpt2` et `cl100k_base` sur le même préfixe avec une version figée de `tiktoken`. Elle expose les fragments et les comptages, sans entrer dans les identifiants ni le lookup des vecteurs. Cette comparaison courte ne constitue pas une évaluation sur corpus représentatif ni une comparaison de qualité entre modèles.
 
 ### Construire une décision défendable
 
@@ -175,7 +175,7 @@ Un choix de tokenizer doit expliciter les contraintes prioritaires et les compro
 | Contrainte dominante | Mesures à examiner en priorité | Vérification indispensable |
 |---|---|---|
 | Fenêtre de contexte limitée | Tokens par document et par langue | Le contenu utile reste-t-il dans la fenêtre après prétraitement ? |
-| Mémoire du modèle | Taille du vocabulaire, embeddings et tête de sortie | Les poids d'entrée et de sortie sont-ils partagés ? |
+| Mémoire du modèle | Paramètres indexés par le vocabulaire et tête de sortie | Les poids d'entrée et de sortie sont-ils partagés ? |
 | Latence et débit | Longueur des séquences, temps de tokenisation et temps du modèle | Mesurer sur le matériel et le batch réellement visés |
 | Service multilingue | Métriques ventilées par langue et type de texte | Ne pas laisser la moyenne globale masquer les écarts |
 | Qualité d'une tâche | Scores en aval, par tâche et langue | Comparer à budgets et protocoles comparables |
@@ -192,7 +192,7 @@ Les mécanismes d'apprentissage et d'encodage de WordPiece et Unigramme sont dé
 
 ## S'exercer
 
-L'inspection reproductible d'un tokenizer réel et les exercices associés à la chaîne texte → tokens → identifiants sont regroupés dans la page dédiée [Exercices — Données textuelles](exercises-text-data.qmd#tokenizer-huggingface-probe). Cette page de pratique peut évoluer sans alourdir le récit.
+La trace reproductible de segmentation d'un tokenizer réel est disponible dans [Exercices — Données textuelles](exercises-text-data.qmd#tokenizer-segmentation-trace). Les exercices sur les identifiants et les vecteurs restent dans leurs pages propriétaires, sans alourdir ce récit.
 
 ## À retenir
 
