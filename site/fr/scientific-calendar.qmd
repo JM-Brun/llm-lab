@@ -31,11 +31,11 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 
 ## Ouvrir une case
 
-Les portes 1, 2, 19 et 20 sont accessibles : une histoire publiée et trois aperçus en cours de rédaction. Les autres cases affichent leur sujet et leur statut éditorial.
+Les portes 1, 2, 3, 19 et 20 sont accessibles : une histoire publiée, une leçon Deepen existante en cours d’audit de réutilisation et trois aperçus. Les autres cases affichent leur sujet et leur statut éditorial.
 
-<div class="advent-progress" role="status" aria-label="Quatre histoires accessibles sur vingt-quatre : une publiée et trois aperçus">
-  <div class="advent-progress__label"><strong>4 / 24</strong><span>accessibles · 1 publiée, 3 aperçus</span><span class="advent-progress__note">Les 24 portes restent accessibles toute l’année.</span></div>
-  <div class="advent-progress__track" aria-hidden="true"><span style="width:16.6667%"></span></div>
+<div class="advent-progress" role="status" aria-label="Cinq portes accessibles sur vingt-quatre : une histoire publiée, une leçon existante en audit de réutilisation et trois aperçus">
+  <div class="advent-progress__label"><strong>5 / 24</strong><span>accessibles · 1 histoire publiée, 1 leçon en audit de réutilisation, 3 aperçus</span><span class="advent-progress__note">Les 24 portes restent accessibles toute l’année.</span></div>
+  <div class="advent-progress__track" aria-hidden="true"><span style="width:20.8333%"></span></div>
 </div>
 
 <div class="advent-calendar-grid" aria-label="Calendrier de l’Avent 2026, 24 cases numérotées dans l’ordre des jours">
@@ -132,9 +132,9 @@ Chaque histoire part d’une question singulière, rend le raisonnement visible 
 
 ## Où en est l’édition ?
 
-La liste présente les 24 sujets prévus pour l’édition 2026. **Une histoire est publiée et une deuxième est accessible en aperçu** ; les 22 autres portes restent en préparation éditoriale et pourront évoluer si un sujet se révèle redondant, insuffisamment documenté ou moins intéressant qu’une autre piste.
+La liste présente les 24 sujets prévus pour l’édition 2026. **Cinq portes sont accessibles** : une histoire publiée (jour 1), une leçon Deepen existante accessible mais dont la réutilisation comme porte reste à valider (jour 3), et trois aperçus en cours de rédaction (jours 2, 19 et 20). Les 19 autres portes restent en préparation éditoriale et pourront évoluer si un sujet se révèle redondant, insuffisamment documenté ou moins intéressant qu’une autre piste.
 
-La première histoire, consacrée à la loi de Zipf, est publiée en version de lecture ouverte aux retours. La deuxième, consacrée à l’information propre et au surprisal, est disponible en aperçu mais n’a pas encore achevé sa validation scientifique et pédagogique. Chaque leçon reste une page Deepen permanente, accompagnée d’une ressource d’exercice et de liens vers les connaissances voisines.
+La porte 1, consacrée à la loi de Zipf, est publiée en version de lecture ouverte aux retours. La porte 2, consacrée à l’information propre et au surprisal, est disponible en aperçu mais n’a pas encore achevé sa validation scientifique et pédagogique. La porte 3 donne accès à la leçon existante sur l’évaluation des tokenizers ; son adéquation à une lecture autonome du calendrier reste en audit. Les portes 19 et 20 sont également des aperçus, reliés aux leçons canoniques sur les gradients et la boucle d’entraînement. Chaque leçon reste une page Deepen permanente, accompagnée de ressources de pratique et de liens vers les connaissances voisines.
 
 ## Pour aller plus loin
 
