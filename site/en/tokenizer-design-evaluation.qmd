@@ -35,7 +35,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.callout-note title="A decision that seems obvious — until we look at the whole system"}
 Imagine two teams preparing a language model from the same corpus. They compare two tokenizers: the first turns the texts into shorter sequences. At first glance, the choice seems obvious: fewer tokens mean fewer positions to process and more text fitting into a context window of fixed size.
 
-But the second tokenizer may have a smaller vocabulary. Vocabulary size also affects vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. A global average may also hide that one language or text type is represented much less efficiently than another.
+But a tokenizer that produces shorter sequences may also require a larger vocabulary. Vocabulary size affects vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. A global average may also hide that one language or text type is represented much less efficiently than another.
 
 **So which tokenizer should they choose?** They must compare the same texts, define what “shorter” means, measure model costs, and evaluate performance on the intended tasks. Compression is a useful signal, not a verdict.
 

@@ -1,7 +1,7 @@
 # Visual audit pilot — tokenization, positional information and attention (2026-11-26)
 
 **Scope:** EN/FR Understand lessons for text data/tokenization, positional encoding, scaled dot-product attention and causal masking. The optional FlashAttention visual sequence was also reviewed at source level.  
-**Status:** source changes and source-level checks recorded; no Quarto build or browser rendering is claimed.
+**Status (reconciled 2026-12-03):** source changes are merged in #1734; final-head CI, Quarto site/browser audit and secret scanning passed. Full manual viewport inspection, figure accessibility-tree review and asset-rights clearance remain distinct and are not claimed here.
 
 ## Decisions
 

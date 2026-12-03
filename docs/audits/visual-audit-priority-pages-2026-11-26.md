@@ -2,7 +2,7 @@
 
 **Scope:** French and English lessons for likelihood, loss, gradients and context engineering.  
 **Purpose:** apply the [pedagogical visual design and review process](../pedagogical-visual-design-process.md) to the four highest-priority gaps identified in the source-level route audit.  
-**Status:** figures integrated in source; Quarto build and browser rendering have not yet been verified.
+**Status (reconciled 2026-12-03):** source changes are merged in #1733; final-head CI, Quarto site/browser audit and secret scanning passed. Full manual viewport inspection, figure accessibility-tree review and asset-rights clearance remain distinct and are not claimed here.
 
 ## Decision summary
 

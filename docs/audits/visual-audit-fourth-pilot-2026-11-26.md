@@ -1,7 +1,7 @@
 # Visual audit pilot — prediction and inference (2026-11-26)
 
 **Scope:** EN/FR Understand lessons for logits, probabilities, entropy, generation and in-context learning, plus adjacent core visuals for the LLM overview, Q/K/V, cross-entropy and the training loop.  
-**Status:** source-level audit and responsive changes completed. The pre-sync candidate `84fed3f` passed the full Quarto render and automated browser review in run [45962930428](https://github.com/JM-Brun/llm-lab/actions/runs/45962930428); equivalent checks are rerunning after synchronization with `main` on head `fb75013`. Manual mobile review, the ICL Mermaid mobile check, accessibility-tree review, the MathJax page-error investigation, owner provenance confirmation and asset-level licensing remain outstanding.
+**Status (reconciled 2026-12-03):** source changes are merged in #1737; the synchronized final PR head passed CI, Quarto site/browser audit and secret scanning. The earlier 42-case browser report remains tied to its cited pre-sync head. Full manual viewport inspection, figure accessibility-tree review, the MathJax investigation and asset-rights clearance remain distinct and are not claimed here.
 
 ## Decisions
 

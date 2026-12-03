@@ -361,7 +361,7 @@ NLL is therefore total surprisal expressed in nats. Its detailed calculation, in
 
 The average per token remains tokenizer-dependent: two models may segment the same text into different numbers and granularities of tokens. **Bits per byte** (BPB) provides a common denominator: divide the NLL in bits by the number of UTF-8 bytes in the evaluated text. This reduces dependence on token count, but does not make scores fully independent of the tokenizer, text normalization, or evaluation protocol.
 
-The context conditioning each prediction is also bounded. If a continuation exceeds the model's context window, the oldest tokens are no longer visible; the score then depends on the chosen strategy (sliding window, left truncation, stride). A reproducible comparison should specify the context length and chunking method. See [Likelihood and log-likelihood](likelihood.qmd) for counting conventions and perplexity.
+The context conditioning each prediction is also bounded. If a continuation exceeds the model's context window, the oldest tokens are no longer visible; the score then depends on the chosen strategy (sliding window, left truncation, stride). A reproducible comparison should specify the context length and chunking method. See [Likelihood and log-likelihood](likelihood.qmd) for counting conventions and perplexity. Door 3 examines the other side of tokenizer dependence: its effects on sequence length, vocabulary size, and system costs ([Designing and evaluating a tokenizer](tokenizer-design-evaluation.qmd)).
 ## What surprisal does — and does not — tell us about an LLM
 
 Surprisal and NLL measure a model's probabilistic fit to observations, for a given context, model, tokenization, and set of evaluated positions. They help explain:

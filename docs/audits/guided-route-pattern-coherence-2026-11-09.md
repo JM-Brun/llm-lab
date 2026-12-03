@@ -27,3 +27,15 @@
 ## Follow-up: pattern closure (2026-11-09, later same day)
 
 The drift recorded in point 6 above was resolved in two steps. First, #754 added the one-minute callout to entropy, likelihood (vraisemblance) and cross-entropy, bringing coverage to 16/18 core pairs. Then #790 closed the last two pairs: `llm-overview` gained the standard callout after its chapter lead, and `tokenization-strategies` had its "À retenir"/"Key takeaways" section converted into the standard callout (same five bullets, uniform title, added self-check question). The one-minute mental model cue now covers 18 of 18 core page pairs in both languages. The audit above remains a dated snapshot of `main` at 24bf1ead and was not rewritten.
+
+
+## Lifecycle and owner reconciliation — 2026-12-03
+
+This is a dated source-level route-pattern audit. The 18/18 bilingual mental-model cue correction recorded here is complete; the remaining source-level pattern findings are not a live checklist.
+
+- #584 is closed; do not treat its old computational-spine integration notes as active work.
+- #337 remains the owner of rendered route/navigation correspondence.
+- #1901 owns manual Q/K/V and computational-spine keyboard/touch/screen-reader review.
+- #447 remains the independent text-to-attention learner pilot, gated by #1901.
+
+No new route registry or route stage is justified. Preserve this report as historical evidence; do not infer rendered accessibility or learner comprehension from the source-level pattern checks.

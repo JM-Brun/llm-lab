@@ -1,4 +1,4 @@
-# Modélisation conceptuelle — Porte 03 : le tokenizer comme ingénieur de représentation
+# Modélisation conceptuelle — Porte 03 : moins de tokens, mais à quel coût ?
 
 **Rôle :** modèle individuel de l’histoire du jour 03.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
