@@ -191,3 +191,23 @@ The implementation and automated site validation are complete for the scope of P
 A pixel-level inspection of the article's 38 original figures is conditional on legitimate access to the image assets; the existing review is explicitly a caption-and-context audit, not a visual inspection of those files. This conditional task is not a blocker for the three core packages.
 
 Do not interpret the successful PR CI/browser workflow as completion of these follow-ups. Record execution, automated tests and manual accessibility review as separate evidence.
+
+
+## 11. Source update and supplementary appendix — 2026-12-03
+
+The indexed article snapshot was rechecked on 2026-12-03. The author update dated **19 November 2026** announces that additional material trimmed from the main article was moved to a separate companion appendix, explicitly including **YaRN** and **ALiBi**:
+
+- Main article: https://magazine.sebastianraschka.com/p/understanding-positional-embeddings
+- Companion appendix: https://sebastianraschka.com/supplementary/positional-embeddings/
+
+The main article's core ingestion from 16 November remains valid for the inspected sections 1–7 and the 38 caption/context figure audit. However, the current source record now reflects the 19 November update. The companion appendix is **not yet ingested**: its page could not be retrieved in this pass. The announcement supports recording its existence and announced topics only; it does not support detailed claims, equations, implementation descriptions, or integration decisions about YaRN or ALiBi.
+
+**Disposition**
+- Existing main-article extraction and bilingual integration: retain; do not re-ingest.
+- Appendix URL and author-announced scope: recorded in the source lineage.
+- Appendix content: not inspected; no extraction or source-specific claims added.
+- YaRN/ALiBi: keep as explicit coverage gaps pending direct appendix inspection and cross-check against primary/official sources.
+- Source status: retain `scan_status: partially-scanned` and `integration_status: partially-integrated`; do not promote either status based on the announcement.
+- Existing limitations remain: no pixel-level inspection of the original 38 figures, no execution of the linked Qwen3 notebook, no independent benchmark/training reproduction, and no reuse permission for source text, figures or code.
+
+The bounded continuation is tracked in [#2018](https://github.com/JM-Brun/llm-lab/issues/2018). The earlier implementation follow-up plan remains archived; its Qwen3 execution, position-ID/KV-cache tests and manual accessibility checks are still separate validation work, not evidence that the source ingestion itself is incomplete.
