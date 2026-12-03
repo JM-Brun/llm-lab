@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+from importlib.metadata import version
 import json
 import platform
 import sys
@@ -94,7 +95,7 @@ def load_corpus(path: Path) -> list[dict[str, Any]]:
 def run(corpus_path: Path, output_path: Path, normalization: str) -> None:
     corpus = load_corpus(corpus_path)
     encodings = {name: tiktoken.get_encoding(name) for name in ENCODINGS}
-    tiktoken_version = __import__("importlib.metadata").metadata.version("tiktoken")
+    tiktoken_version = version("tiktoken")
     output: list[dict[str, Any]] = []
 
     for sample in corpus:
