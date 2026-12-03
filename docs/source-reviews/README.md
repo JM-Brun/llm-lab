@@ -71,6 +71,15 @@ The current concept model adds 21 tokenization-specific concepts and typed relat
 |---|---|---|---|
 | Damien Benveniste — “How DSPy Searches for Better Prompts” | Demonstration search, joint instruction/demo configuration search and reflective prompt evolution; distinguishes scalar scores from diagnostic feedback | [Source review](aiedge-dspy-prompt-optimization-2026-12.md) | Partial indexed scan only; full article, detailed optimizer procedures, numerical cost analysis, figures, code and linked references remain uninspected; no extraction or curriculum change |
 
+# Source reviews and comparative collections
+
+This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-level audit of Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2; separates sequence mechanism, objective and inference semantics | [Primary-source audit](post-llm-architectures-primary-evidence-2026-12.md) | Seven primary papers registered with bounded partial-scan records; no new learner pages or canonical concepts added. |
+
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Rost Glukhov — “What Comes After LLMs? Mamba, Diffusion & World Models” | Comparative overview of selective SSMs, diffusion language models, JEPA/world models and hybrid architectures; claim-level qualification against selected primary sources | [Source review](rost-glukhov-what-comes-after-llms-2026-12.md) · [Structured extraction](../../data/extractions/rost-glukhov-what-comes-after-llms.yml) | Partial indexed scan of the English canonical counterpart; requested French page was not directly retrievable. Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked. No canonical concepts or pages added pending registry/page audit. |
+
 ## How to navigate the evidence
 
 1. **Catalogue** — source identity, version, scan history, rights and links to related artifacts.

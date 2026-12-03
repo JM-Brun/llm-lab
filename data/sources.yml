@@ -8589,3 +8589,328 @@ sources:
       concepts: []
       audit_records:
         - docs/source-reviews/aiedge-dspy-prompt-optimization-2026-12.md
+
+  - id: rost-glukhov-what-comes-after-llms
+    title: "What Comes After LLMs? Mamba, Diffusion & World Models"
+    creators: ["Rost Glukhov"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.glukhov.org/ai-models/architectures/what-comes-after-llms/"
+    publisher: "Rost Glukhov | AI Systems & Infrastructure"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "English canonical article inspected; requested French localized URL recorded in source review"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, mathematical-tools-geometry]
+      tags: [topic:state-space-models, topic:diffusion-language-models, topic:jepa, topic:world-models, topic:hybrid-architectures, method:selective-state-space, method:latent-prediction]
+      concept_ids: [next-token-prediction, self-attention, autoregressive-generation, contextualized-representation, platonic-representation-hypothesis]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, pedagogy, experiment]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Indexed content of the corresponding English canonical article, including the main architecture sections, conclusion and visible reference list"
+          - "Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked against primary papers or official model information"
+        limitations:
+          - "Direct retrieval of the requested French URL failed; the English canonical counterpart was inspected through indexed search content."
+          - "Publication and update dates were not independently established."
+          - "Embedded figures, figure creators and figure reuse rights were not inspected."
+          - "Not every cited reference or production model claim was independently audited."
+          - "No text, figure, code or data reuse rights were established."
+    related:
+      pages: [fr/transformer-architectures, en/transformer-architectures, fr/hybrid-llm-architectures, en/hybrid-llm-architectures, fr/jepa-platonic-representation, en/jepa-platonic-representation]
+      concepts: [next-token-prediction, self-attention, autoregressive-generation, contextualized-representation, platonic-representation-hypothesis]
+      audit_records:
+        - docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md
+        - data/extractions/rost-glukhov-what-comes-after-llms.yml
+
+  - id: gu-dao-mamba-selective-state-spaces-2023
+    title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+    creators: ["Albert Gu", "Tri Dao"]
+    source_type: paper
+    identifiers: {arxiv: "2312.00752", doi: "10.48550/arXiv.2312.00752"}
+    canonical_url: "https://arxiv.org/abs/2312.00752"
+    publisher: "arXiv"
+    publication_date: "2023-12-01"
+    updated_date: "2024-05-31"
+    language: en
+    version: "arXiv v2"
+    revision: "v2"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research]
+      tags: [topic:state-space-models, topic:mamba, method:selective-state-space, topic:autoregressive-language-modeling]
+      concept_ids: [next-token-prediction, autoregressive-generation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, architecture, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv abstract and version metadata"
+          - "Selective input-dependent SSM parameters, hardware-aware recurrent scan and language-model framing"
+        limitations:
+          - "No code or model weights were executed."
+          - "Throughput and quality comparisons remain author-reported and configuration-specific."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: [en/hybrid-llm-architectures, fr/hybrid-llm-architectures]
+      concepts: [next-token-prediction, autoregressive-generation]
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
+
+  - id: dao-gu-mamba-2-state-space-duality-2024
+    title: "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality"
+    creators: ["Tri Dao", "Albert Gu"]
+    source_type: paper
+    identifiers: {arxiv: "2405.21060", doi: "10.48550/arXiv.2405.21060"}
+    canonical_url: "https://arxiv.org/abs/2405.21060"
+    publisher: "ICML 2024 / Proceedings of Machine Learning Research"
+    publication_date: "2024-05-31"
+    updated_date: null
+    language: en
+    version: "ICML 2024 proceedings paper"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [mathematical-tools-geometry, scale-research]
+      tags: [topic:mamba-2, topic:state-space-duality, topic:attention, method:structured-state-space]
+      concept_ids: [self-attention, autoregressive-generation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv and PMLR publication metadata and abstract"
+          - "SSD framework, semiseparable-matrix connection, Mamba-2 core-layer and reported efficiency claim"
+        limitations:
+          - "No implementation or benchmarks were independently executed."
+          - "Reported core-layer speedups are not treated as universal end-to-end serving gains."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: [en/hybrid-llm-architectures, fr/hybrid-llm-architectures]
+      concepts: [self-attention, autoregressive-generation]
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
+
+  - id: yang-kautz-hatamizadeh-gated-delta-networks-2025
+    title: "Gated Delta Networks: Improving Mamba2 with Delta Rule"
+    creators: ["Songlin Yang", "Jan Kautz", "Ali Hatamizadeh"]
+    source_type: paper
+    identifiers: {arxiv: "2412.06464"}
+    canonical_url: "https://arxiv.org/abs/2412.06464"
+    publisher: "ICLR 2025"
+    publication_date: "2025"
+    updated_date: null
+    language: en
+    version: "ICLR 2025 proceedings paper"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research]
+      tags: [topic:gated-delta-net, topic:linear-attention, topic:recurrent-state, topic:long-context]
+      concept_ids: [autoregressive-generation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv and ICLR publication metadata and abstract"
+          - "Gated delta rule, complementary erase/write mechanisms, parallel training and reported task families"
+        limitations:
+          - "No code or model weights were executed."
+          - "Benchmark comparisons remain specific to the authors' models and evaluation protocols."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: [en/hybrid-llm-architectures, fr/hybrid-llm-architectures]
+      concepts: [autoregressive-generation]
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
+
+  - id: austin-et-al-discrete-denoising-diffusion-discrete-state-spaces-2021
+    title: "Structured Denoising Diffusion Models in Discrete State-Spaces"
+    creators: ["Jacob Austin", "Daniel D. Johnson", "Jonathan Ho", "Daniel Tarlow", "Rianne van den Berg"]
+    source_type: paper
+    identifiers: {arxiv: "2107.03006"}
+    canonical_url: "https://arxiv.org/abs/2107.03006"
+    publisher: "NeurIPS 2021"
+    publication_date: "2021-07-07"
+    updated_date: null
+    language: en
+    version: "NeurIPS 2021 paper"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:discrete-diffusion, method:denoising, method:masking]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, derivation, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv metadata and abstract"
+          - "Categorical transition matrices, absorbing-state masking and discrete corruption design"
+        limitations:
+          - "The complete derivations and all experiments were not re-audited in this pass."
+          - "No code or data was executed."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md]
+
+  - id: nie-et-al-llada-large-language-diffusion-models-2025
+    title: "Large Language Diffusion Models"
+    creators: ["Shen Nie", "Fengqi Zhu", "Zebin You", "Xiaolu Zhang", "Jingyang Ou", "Jun Hu", "Jun Zhou", "Yankai Lin", "Ji-Rong Wen", "Chongxuan Li"]
+    source_type: paper
+    identifiers: {arxiv: "2502.09992"}
+    canonical_url: "https://arxiv.org/abs/2502.09992"
+    publisher: "NeurIPS 2025"
+    publication_date: "2025-02-14"
+    updated_date: null
+    language: en
+    version: "NeurIPS 2025 proceedings paper"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, mathematical-tools-geometry]
+      tags: [topic:diffusion-language-models, topic:llada, method:masked-token-prediction, method:iterative-denoising]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv and NeurIPS publication metadata and abstract"
+          - "Selected paper sections on probabilistic formulation, masked-token training objective, reverse generation and conditional-likelihood evaluation"
+        limitations:
+          - "No code, weights or benchmarks were independently executed."
+          - "Comparisons with autoregressive baselines remain specific to the paper's setup."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
+
+  - id: assran-et-al-ijepa-image-joint-embedding-predictive-architecture-2023
+    title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture"
+    creators: ["Mahmoud Assran", "Quentin Duval", "Ishan Misra", "Piotr Bojanowski", "Pascal Vincent", "Michael Rabbat", "Yann LeCun", "Nicolas Ballas"]
+    source_type: paper
+    identifiers: {arxiv: "2301.08243", doi: "10.1109/CVPR52729.2023.01499"}
+    canonical_url: "https://arxiv.org/abs/2301.08243"
+    publisher: "CVPR 2023"
+    publication_date: "2023-01-19"
+    updated_date: null
+    language: en
+    version: "CVPR 2023 proceedings paper"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:jepa, topic:ijepa, topic:latent-prediction, modality:image]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, architecture, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv and CVPR publisher metadata and abstract"
+          - "Context-block to target-block representation prediction and non-generative framing"
+        limitations:
+          - "The full method, ablations and all experiments were not re-audited in this pass."
+          - "No code or model weights were executed."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
+
+  - id: assran-et-al-v-jepa-2-world-model-2025
+    title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning"
+    creators: ["Mido Assran", "Adrien Bardes", "David Fan", "Quentin Garrido", "Russell Howes", "Mojtaba Komeili", "Matthew Muckley", "Ammar Rizvi", "Claire Roberts", "Koustuv Sinha", "Artem Zholus", "Sergio Arnaud", "Abha Gejji", "Ada Martin", "Francois Robert Hogan", "Daniel Dugas", "Piotr Bojanowski", "Vasil Khalidov", "Patrick Labatut", "Francisco Massa", "Marc Szafraniec", "Kapil Krishnakumar", "Yong Li", "Xiaodong Ma", "Sarath Chandar", "Franziska Meier", "Yann LeCun", "Michael Rabbat", "Nicolas Ballas"]
+    source_type: paper
+    identifiers: {arxiv: "2506.09985"}
+    canonical_url: "https://arxiv.org/abs/2506.09985"
+    publisher: "arXiv / Meta AI Research"
+    publication_date: "2025-06-11"
+    updated_date: null
+    language: en
+    version: "arXiv preprint and official Meta AI research page"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:jepa, topic:v-jepa-2, topic:world-models, topic:latent-prediction, modality:video, application:robotics]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv metadata, abstract and official Meta AI research page"
+          - "Action-free pretraining, action-conditioned V-JEPA 2-AC and reported robot planning demonstrations"
+        limitations:
+          - "No robot system, code, weights or benchmarks were independently executed."
+          - "The demonstrated planning results are task-, robot- and protocol-specific."
+          - "Licence and figure/code reuse rights were not established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
