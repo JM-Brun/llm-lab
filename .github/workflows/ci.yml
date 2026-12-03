@@ -74,6 +74,28 @@ jobs:
         if: steps.validation_scope.outputs.domain_checks == 'true'
         run: uv pip install --python .venv/bin/python -r docs/requirements-tokenizer-example.txt
 
+      - name: Run Day 03 tokenizer pilot twice (NFC and NFKC)
+        if: steps.validation_scope.outputs.domain_checks == 'true'
+        run: |
+          for normalization in NFC NFKC; do
+            normalization_lc="$(printf '%s' "$normalization" | tr '[:upper:]' '[:lower:]')"
+            first="$RUNNER_TEMP/day03-$normalization_lc-first.csv"
+            second="$RUNNER_TEMP/day03-$normalization_lc-second.csv"
+            uv run --no-sync python scripts/run_day03_tokenizer_pilot.py --normalization "$normalization" --output "$first"
+            uv run --no-sync python scripts/run_day03_tokenizer_pilot.py --normalization "$normalization" --output "$second"
+            cmp "$first" "$second"
+            test "$(wc -l < "$first")" -eq 49
+          done
+
+      - name: Upload Day 03 tokenizer pilot outputs
+        if: steps.validation_scope.outputs.domain_checks == 'true' && success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: day03-tokenizer-pilot-${{ github.run_id }}
+          path: ${{ runner.temp }}/day03-*.csv
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Validate source catalogue and extraction records
         if: steps.validation_scope.outputs.domain_checks == 'true'
         run: uv run python site/tools/check_source_catalogue.py
