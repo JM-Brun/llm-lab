@@ -9,106 +9,159 @@
 
 The canonical URL was queried directly on 3 December 2026; page retrieval returned an access error. Search indexing exposes the title, byline (Damien Benveniste), publication date (30 November 2026), subtitle, introductory explanation, a summary of the three optimizers, the running example and six section headings.
 
-The available snapshot supports a preliminary reconstruction of the article's central distinction and its stated comparison axis. It does **not** expose the complete article body, detailed section sequence, equations, numerical examples, figures, code, comments or outbound references. Optimizer internals, API versions, experimental setup and the cost analysis therefore remain unverified.
+The available snapshot supports a preliminary reconstruction of the article's central distinction and its stated comparison axis. It does **not** expose the complete article body, detailed section sequence, equations, numerical examples, figures, code, comments or outbound references. The article's own optimizer walkthroughs and search-cost analysis therefore remain uninspected.
 
-This review records only claims visible in the indexed snapshot. It is not a full-text audit. No structured extraction file is created until the article body or a readable export is available.
+This review distinguishes (a) what the indexed AiEdge snapshot says from (b) technical details independently checked against DSPy documentation and primary research. The latter corroborate and refine the interpretation; they are not attributed to the AiEdge article. This is not a full-text audit. No source-local structured extraction is created while the article body remains unavailable.
 
-## 2. What the indexed source supports
+## 2. What the indexed AiEdge source supports
 
-The article presents automatic prompt optimization as a search over reusable instructions and examples for an LLM program. Candidate configurations are run on labelled tasks, their outputs are evaluated, and the results guide which candidates to try or retain. The indexed introduction explicitly says that the underlying model weights remain fixed: the optimization changes the program configuration, not the model parameters.
+The article presents automatic prompt optimization as a search over reusable instructions and examples for an LLM program. Candidate configurations are run on labelled tasks, their outputs are evaluated, and the results guide which candidates to try or keep. The indexed introduction explicitly says that the underlying model weights stay fixed in the described setup: the result is a changed program configuration for future requests, not another attempt to answer only the current request.
 
-DSPy is introduced as a Python framework for composing prompted modules with defined inputs and outputs. The article follows one two-module documentation workflow: rewrite a question, retrieve passages, then answer with evidence.
+DSPy is introduced as a Python framework for composing prompted modules with defined inputs and outputs. The article follows a documentation workflow that rewrites a question, retrieves passages, then answers with evidence.
 
 Its comparison axis is **how execution evidence influences the next candidate**:
 
-| Optimizer | What the indexed snapshot says it changes | Evidence used to guide search | Evidence boundary |
+| Optimizer | What the indexed snapshot says it changes | Evidence used to guide search | What remains uninspected in the article |
 |---|---|---|---|
-| `BootstrapFewShotWithRandomSearch` | Successful executions become demonstrations; it tries different demonstration configurations and keeps the best-scoring program | Successful traces and candidate scores | Detailed bootstrapping, candidate generation and search budget are not visible |
-| `MIPROv2` | Proposes instructions using information about the program and examples, then searches combinations of instructions and demonstrations across modules | Scores of candidate configurations | Proposal procedure, search algorithm and numerical example are not visible |
-| `GEPA` | Uses execution traces and diagnostic feedback to propose revised instructions; a candidate can remain useful for exploration despite a lower average score | Both execution outcomes and textual diagnosis | Reflection prompt, trajectory handling, acceptance logic and exploration policy are not visible |
+| `BootstrapFewShotWithRandomSearch` | Successful executions become demonstrations; it tries different demonstration configurations and keeps the best-scoring program | Successful traces and candidate scores | Detailed bootstrapping, candidate construction, validation procedure and search budget |
+| `MIPROv2` | Proposes instructions using information about the program and examples, then searches combinations of instructions and demonstrations across modules | Scores of candidate configurations | Proposal procedure, Bayesian search details, evaluation schedule and numerical example |
+| `GEPA` | Uses execution traces and diagnostic feedback to propose revised instructions; it can retain candidates useful for further exploration even when their average score is lower | Execution outcomes and textual diagnosis | Reflection procedure, Pareto selection details, candidate acceptance and cost |
 
-The article makes a distinction that should be preserved:
+The source makes a distinction that should be preserved:
 
 - A **score** ranks or rejects candidates, but does not by itself explain how to repair a weak candidate.
 - A **diagnosis** can identify the nature of a failure and guide a targeted instruction revision, but it is useful only if accurate and if the revised candidate survives evaluation.
 
-The indexed example contrasts a generic failure (“the answer was wrong”) with a more actionable diagnosis: the answer used a v1 passage although the question asks about v2. The latter provides a direction for repair; it does not replace quantitative evaluation.
+The indexed example contrasts a generic failure (“the answer was wrong”) with a more actionable diagnosis: the answer used a v1 passage although the question asks about v2. The diagnosis provides a direction for repair; it does not replace quantitative evaluation.
 
 The visible outline also signals discussion of retaining useful alternatives without deploying an ensemble and of counting search cost. Their detailed arguments and calculations remain unknown.
 
-## 3. Technical interpretation and limits
+## 3. Independent technical cross-check
 
-### 3.1 Prompt optimization is not parameter training
+The following details come from DSPy's documentation and primary research, not from the accessible AiEdge snapshot. They are useful for validating terminology and avoiding an oversimplified comparison.
 
-The article's stated setup keeps the underlying model weights fixed. The optimized object is the LLM program configuration—at least instructions and demonstrations in the three methods described—not the model's parameter vector.
+### 3.1 DSPy programs and the scope of optimization
 
-It should therefore not be taught as another name for fine-tuning, instruction-tuning or gradient-based training. The model still executes the candidate program and supplies outputs that can be scored; the outer search changes what is sent to it on subsequent trials.
+The DSPy paper describes a programming model for language-model pipelines: modular LM calls are represented as declarative modules in text-transformation programs, which can be optimized as a pipeline ([Khattab et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/file/f1cf02ce09757f57c3b93c0db83181e0-Paper-Conference.pdf)).
 
-### 3.2 Score and diagnosis are different information channels
+This is a **program/system graph**, not the internal Transformer computation graph. A DSPy program may contain several LM calls and non-LM operations; an optimizer can change the instructions or demonstrations used at its modules. That program-level structure must not be conflated with LLM Lab's canonical forward-pass graph.
 
-A scalar metric supports comparison and selection. Textual failure feedback can support semantic revision. These channels are complementary, not interchangeable:
+### 3.2 The three optimizer mechanisms
 
-- A metric without diagnosis can identify that a candidate underperforms without explaining why.
-- A diagnosis without a reliable metric can propose a plausible repair that does not actually improve generalization.
-- A useful optimization loop needs both a defensible objective and evidence that proposed changes improve held-out behaviour.
+| Optimizer | Independently documented mechanism | Search/selection principle |
+|---|---|---|
+| `BootstrapFewShotWithRandomSearch` | Repeats bootstrapped demonstration construction with randomized candidate sets; successful traces are admitted according to a metric | Evaluate candidate programs on a validation set and retain the best-scoring candidate |
+| `MIPROv2` | Builds bootstrapped few-shot candidates; proposes instructions using summaries of the data, program/predictor structure and demonstrations; searches instruction/demo combinations | Bayesian optimization, with candidate evaluation that can use minibatches and periodic full validation |
+| `GEPA` | Uses LLM reflection over structured execution traces and textual feedback to mutate prompts | Maintains a Pareto set of candidates that achieve the best score on at least one evaluation instance; candidate sampling preserves complementary strengths |
 
-The last point is a methodological implication of the indexed framing, not a claim that the inaccessible article specifies a particular train/dev/test protocol.
+References:
 
-### 3.3 Search quality is conditional on the evaluation setup
+- [DSPy optimizer overview](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/learn/optimization/optimizers.md)
+- [BootstrapFewShot API](https://dspy.ai/current/api/optimizers/BootstrapFewShot/)
+- [BootstrapFewShotWithRandomSearch API](https://dspy.ai/3.4.0/api/optimizers/BootstrapFewShotWithRandomSearch/)
+- [MIPROv2 API and algorithm description](https://github.com/stanfordnlp/dspy/blob/main/docs/docs/api/optimizers/MIPROv2.md)
+- [MIPRO paper — Opsahl-Ong et al. (2024)](https://arxiv.org/abs/2406.11695)
+- [GEPA paper — Agrawal et al. (ICLR 2026)](https://proceedings.iclr.cc/paper_files/paper/2026/hash/0e9e708b6f48e14fd0ac29e167413f76-Abstract-Conference.html)
+- [DSPy GEPA overview](https://dspy.ai/current/api/optimizers/GEPA/overview/)
 
-The indexed introduction establishes labelled tasks and candidate evaluation, but it does not reveal the dataset sizes, split policy, metric definition, sampling budget, repeated-run variance or held-out results. No claim about optimizer superiority, generalization, cost-effectiveness or recommended default can be made from the available material.
+**Important refinement for GEPA:** “a lower average score” is an intuitive consequence, not the formal selection rule. The documented mechanism is instance-wise Pareto retention: a candidate may be best on at least one case even if it is not the best aggregate candidate. This preserves complementary behaviours for further exploration rather than selecting solely by one global average.
 
-The visible numerical examples are described by the source as explanations of decisions, not as a quality ranking between optimizers. Their values and assumptions have not been inspected.
+### 3.3 Keep the scope of the “fixed weights” claim precise
 
-## 4. Comparison with LLM Lab's canonical computation model
+The AiEdge introduction describes the three prompt-search strategies with model weights fixed. That is the relevant distinction for this article.
+
+It would be inaccurate, however, to generalize this to every DSPy optimizer: the official optimizer catalogue also documents `BootstrapFinetune`, which uses program-generated examples to fine-tune model weights, and meta-optimization workflows that can combine prompt and weight optimization. Therefore:
+
+- these three strategies, as compared in this article, optimize prompt/program configuration while keeping the underlying task-model weights fixed;
+- DSPy as a framework is broader and can also support parameter optimization through other optimizers;
+- prompt optimization is not synonymous with fine-tuning, even though a larger DSPy workflow can combine them.
+
+### 3.4 Score, diagnosis and evaluation design
+
+A scalar metric and textual feedback carry different information:
+
+- A metric supports comparison and selection.
+- A diagnostic trace can explain *why* an output failed and suggest a direction for mutation.
+- Neither guarantees that a candidate will generalize beyond the examples used during search.
+
+Candidate selection on a validation set is not the same as final held-out evaluation. Repeatedly selecting among candidates against the same validation set can overfit that selection set. A separate, untouched test set is needed to estimate final generalization. This is a methodological qualification; the accessible AiEdge snapshot does not reveal its exact split protocol.
+
+No claim about optimizer superiority, generalization, cost-effectiveness or recommended default can be made from the indexed article snapshot.
+
+## 4. Comparison with LLM Lab's canonical architecture
 
 The source is relevant to the system **around** the model's forward computation, not a new operation inside the Transformer.
 
-A useful placement is:
+A useful decomposition is:
 
-1. **Inner program execution:** DSPy modules call the LLM; the model performs its ordinary forward pass and produces outputs.
-2. **Evaluation:** labelled examples and a metric score those outputs; traces may additionally provide diagnostic information.
-3. **Outer search:** an optimizer proposes or combines instructions and demonstrations for the next candidate.
-4. **Selection / artifact configuration:** a candidate configuration is retained for later executions.
+1. **Program definition:** modules, signatures, control/data flow and task-level instructions.
+2. **Inner program execution:** DSPy modules call the LLM; the model performs its ordinary forward pass and produces outputs. Retrieval or other tools may participate between calls.
+3. **Evaluation and diagnosis:** task-specific metrics score the program output; execution traces and textual feedback may explain failures.
+4. **Outer optimization:** an optimizer proposes new instruction/demo configurations and runs the program again.
+5. **Artifact selection:** a selected program configuration is saved for future executions.
 
-This outer loop must remain distinct from the three sibling uses in the canonical computational spine ([#575](https://github.com/JM-Brun/llm-lab/issues/575)): generation, observed-target scoring/evaluation and parameter training. In the described prompt-optimization setting, model parameters stay fixed. A score used by the optimizer is not automatically the model's token-level likelihood, language-model loss or gradient.
+The outer loop repeatedly invokes model inference to generate demonstrations, propose instructions or evaluate candidates. It is therefore computationally expensive even though it does not update the task model's weights. The optimizer's task metric is not automatically the model's token-level likelihood, language-model loss or gradient.
 
-The distinction also matters for the source's term “compile”: it refers to optimizing a prompted program configuration, not compiling Transformer weights or changing the model's forward-pass graph.
+This must remain distinct from the three sibling uses in LLM Lab's canonical computational spine ([#575](https://github.com/JM-Brun/llm-lab/issues/575)):
 
-No new computational node, concept ID, relation, page or learning-route step is justified by this partial scan.
+- generation extends a context with selected tokens;
+- observed-target scoring/evaluation measures predictions against targets with parameters fixed;
+- training uses a loss and gradients to update parameters.
 
-## 5. Preliminary placement in the learning system
+DSPy prompt optimization is an **outer program-search procedure** that uses model executions and task-level evaluation. It is not a fourth branch of the Transformer's forward pass and is not equivalent to the model-training branch.
 
-**Candidate destination:** optional advanced material on programmatic LLM application design / prompt optimization, after learners understand:
+The word “compile” in DSPy refers to producing an optimized program configuration; it should not be read as compiling Transformer weights or changing the model's forward-pass graph.
+
+## 5. Existing concept coverage and non-duplication
+
+The current concept registry already contains relevant concepts. The source does not justify creating synonyms or new canonical concepts at this stage.
+
+| Existing concept | Relationship to this source | Boundary to preserve |
+|---|---|---|
+| `in-context-learning` | Instructions and demonstrations supplied in the prompt affect predictions without updating weights | The optimizer's outer search is not itself in-context learning |
+| `context-engineering` | The example includes selecting and structuring information supplied to the model | Prompt optimization is broader than retrieval/context assembly |
+| `retrieval-augmented-generation` | The running example contains a retrieval step before evidence-based answering | The article's subject is program optimization, not a new RAG mechanism |
+| `held-out-evaluation` | Candidate behaviour must be evaluated without updating task-model weights | A validation set used repeatedly for candidate selection is not an untouched final test set |
+| `fine-tuning`, `instruction-tuning`, `post-training` | Useful contrasts for distinguishing prompt/program changes from parameter updates | These are not synonyms for prompt optimization |
+
+No new concept ID or concept relation is proposed. A later concept audit may identify a reusable abstraction for *program optimization*, but this source alone is not sufficient to define its scope and boundaries.
+
+## 6. Preliminary placement in the learning system
+
+**Candidate destination:** optional advanced material on programmatic LLM application design and evaluation, rather than the core Understand path.
+
+Potential prerequisites for a future treatment:
 
 - the distinction between a prompt and a multi-step LLM program;
-- evaluation examples and task-specific metrics;
+- task-specific metrics and evaluation sets;
 - few-shot demonstrations and module composition;
-- the difference between changing a program configuration and updating model weights.
+- the distinction between changing a program configuration and updating model weights.
 
-The source may eventually complement material on task specialization and evaluation. However, the existing preparation work in [#1583](https://github.com/JM-Brun/llm-lab/issues/1583) has an explicit implementation gate tied to the main learning-path refactor. This ingestion does not authorize bypassing that gate, adding page metadata, changing concept registries or creating a parallel route.
+The source may eventually complement work on task specialization, but it should not be forced into the existing task-specialization workstream merely because both concern adaptation. Any page-level placement must be decided against the existing page map, concepts, source collections and current editorial backlog. No page, exercise, route step, metadata or registry change is made by this ingestion.
 
-No canonical concept associations are assigned yet. The concept registry must be audited after the full source is available; labels in this review are not new concept identities.
+The four project representations remain distinct: concept graph, computational graph, pedagogical route and implementation path. A DSPy program graph is an external system-design example, not a reason to create a fifth canonical project registry.
 
-## 6. Provisional disposition
+## 7. Provisional disposition
 
-- **Retain as a relevant source** for the distinction between demonstration search, joint instruction/demo search and reflective instruction evolution.
-- **Do not rank the three optimizers**: the accessible evidence does not provide comparable experiments or costs.
-- **Do not infer that GEPA is always superior** because it uses textual feedback; feedback quality and evaluation remain decisive.
-- **Do not equate prompt optimization with fine-tuning**: the indexed source explicitly keeps model weights fixed.
-- **Do not create a new lesson, exercise, concept, graph node or route step** on this evidence alone.
+- **Retain as a relevant source** for the distinction between demonstration search, joint instruction/demo search and reflective prompt evolution.
+- **Retain the score/diagnosis distinction** as the clearest pedagogical contribution visible in the indexed article.
+- **Use the GEPA Pareto explanation** from the primary paper and current DSPy documentation when giving the mechanism more technical depth; do not reduce it to “keep lower-scoring candidates”.
+- **Do not rank the three optimizers** on the accessible article evidence.
+- **Do not generalize fixed weights to all of DSPy**; scope that claim to the three prompt-optimization methods in the article.
+- **Do not equate validation-based candidate selection with final held-out evaluation.**
+- **Do not create a new lesson, exercise, concept, graph node or route step** on this partial scan.
 - **Keep text and visual reuse link-only / unknown** until asset-level rights are checked.
 
-## 7. Remaining gate
+## 8. Remaining gate
 
-When the full article becomes readable, update this review in place and inspect:
+When the full AiEdge article becomes readable, update this review in place and inspect:
 
 1. the full two-module program and its declared search space;
 2. the exact candidate construction and selection procedure for each optimizer;
-3. the worked examples, scores, tables and any numerical assumptions;
+3. the worked examples, scores, tables and numerical assumptions;
 4. the mechanism for retaining exploratory GEPA candidates without deploying an ensemble;
 5. the search-cost accounting (model calls, tokens, trials, runtime and monetary assumptions);
 6. all linked primary sources, DSPy documentation/version references, figures and any supplied code;
-7. the article's conclusion and limitations.
+7. the article's conclusion, limitations and any qualifications missing from the indexed snapshot.
 
-Only then create an atomic extraction, compare its source-local graph and teaching route with the canonical concepts and pages, and decide whether any integration is warranted.
+Only then create a source-local atomic extraction, compare its teaching route and evidence with the existing corpus, and decide whether any integration is warranted.
