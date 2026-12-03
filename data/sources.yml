@@ -8439,7 +8439,7 @@ sources:
   - id: nathan-lambert-cornell-post-training-talk-2026
     title: "Pushing Frontiers in Open Language Model Post-Training"
     creators: ["Nathan Lambert"]
-    source_type: talk-slides
+    source_type: other
     identifiers: {}
     canonical_url: "https://natolambert.com/slides/2026/cornell-post-training/talk#1"
     publisher: "Cornell University"
