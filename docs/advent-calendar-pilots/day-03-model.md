@@ -66,7 +66,7 @@ Le lecteur doit pouvoir concevoir une comparaison contrôlée de tokenizers, exp
 | Practice | Trace Python d’inspection d’un tokenizer réel et exercices dans exercises-text-data |
 | Référentiels canoniques | Concepts et relations dans data/concepts.yml, métadonnées des pages dans leurs fichiers Quarto |
 
-Les prérequis Unicode/UTF-8 et le pipeline général restent des liens vers les pages canoniques lorsque leur rappel n’est pas nécessaire à l’argument. La page ne doit pas répéter le cours de stratégies de tokenisation ni transformer la comparaison en catalogue algorithmique.
+Les prérequis Unicode/UTF-8 et le pipeline général restent des liens vers les pages canoniques lorsque leur rappel n’est pas nécessaire à l’argument. La page ne doit pas répéter le cours de stratégies de tokenisation ni transformer la comparaison en catalogue algorithmique. Elle peut signaler les coûts liés aux paramètres indexés par le vocabulaire et à la projection de sortie, mais ne doit pas enseigner les IDs (Jour 4) ni le lookup et la matrice d’embeddings (Jour 5) : ces notions ont leurs pages propriétaires.
 
 ### 1.7 Sources et traçabilité
 
