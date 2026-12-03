@@ -36,7 +36,7 @@ The order is a teaching sequence, not a prerequisite graph. In particular, multi
 
 The article clearly exposes the three learned projection matrices and the dimensional compatibility constraint for the query-key dot product. This is a useful implementation bridge from the semantic roles of Q/K/V to parameterized linear algebra.
 
-The code uses `nn.Parameter(torch.rand(...))` and omits biases. These are didactic choices, not a faithful specification of a trained GPT block. The tiny dimensions are chosen for inspectability.
+The code uses `nn.Parameter(torch.rand(...))` and omits biases. These are didactic choices, not a faithful specification of a trained GPT block. The tiny dimensions are chosen for inspectability. A static read also finds a local comment/code mismatch in the first compact-module example: the comment says the value output dimension is reduced from 4 to 1, but the immediately following assignment sets it to 4. A later single-head example does set it to 1. This is a documentation inconsistency, not an executed failure.
 
 ### 3.2 Scaled dot-product attention
 
@@ -67,7 +67,7 @@ The article's most useful implementation distinction is the order of masking and
 
 The second formulation is the cleaner standard mathematical construction. This is a good place to explain that causal masking restricts information visibility; it is not itself the attention-scoring rule.
 
-The article's initial unmasked self-attention example can use every token in the toy sequence, including positions to the right. It must not be conflated with the causal version used for autoregressive decoder-only generation.
+The article's initial unmasked self-attention example can use every token in the toy sequence, including positions to the right. It must not be conflated with the causal version used for autoregressive decoder-only generation. The phrase that GPT-like models are trained to read and generate one token at a time should be read as a description of the causal dependency/order, not literal serial execution during teacher-forced training: the masked positions can be computed in parallel.
 
 ### 3.5 Cross-attention
 
