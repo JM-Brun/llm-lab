@@ -5,9 +5,11 @@ absolute positions, pre-LN blocks, tanh-approximated GELU, biases on every
 projection, layer norm with ``eps = 1e-5`` and an output head tied to the
 token embedding. Only the *storage layout* differs, so a checkpoint can be
 loaded by renaming and reshaping arrays, without changing any model code.
-The mapping is the compatibility contract checked by the reference-parity
-tests (milestone G9) and reused to load the published GPT-2 small weights
-(milestone A1):
+The mapping is checked by synthetic state-dict tests and by reference-parity
+tests against a randomly initialized Hugging Face GPT-2 (milestone G9). It is
+designed to load published GPT-2 small weights (milestone A1), but this module
+does not download checkpoints and the published checkpoint has not yet been
+validated in this repository:
 
 ==================================  ===============================  ==========================
 GPT-2 name (Hugging Face)           Reference attribute              Transformation
