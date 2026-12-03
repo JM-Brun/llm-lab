@@ -106,6 +106,18 @@ The examples cited by the author (Jamba, Qwen3.5 and other vendor releases) requ
 | Internet text is exhausted / scaling has hit a hard ceiling | Article-level synthesis; no adequate evidence audited here | Keep as a debated constraint, not a fact |
 | JEPA implies causal world understanding, planning or continual learning | Not established by the inspected VL-JEPA evidence | Do not promote without task-specific evidence |
 
+## Audit of existing LLM Lab coverage
+
+The source is not being integrated into an empty architecture area. The current bilingual corpus already contains:
+
+- `site/fr/hybrid-llm-architectures.qmd` / `site/en/hybrid-llm-architectures.qmd`: a Deepen case study of Nemotron 3/3.5, including Mamba-2, attention, MoE, GQA, MTP, precision and inference trade-offs. This is the natural existing destination for the SSM/hybrid part; the Glukhov article should not duplicate its explanation.
+- `site/fr/jepa-platonic-representation.qmd` / `site/en/jepa-platonic-representation.qmd`: a dedicated JEPA/Platonic Representation Hypothesis treatment grounded in Balestriero–LeCun. The existing source review and primary-paper record already preserve this research line. Glukhov is a secondary overview, not a reason to create a second JEPA page.
+- `site/fr/transformer-architectures.qmd` / `site/en/transformer-architectures.qmd`: a comparison of encoder, encoder–decoder and decoder-only Transformer configurations. It provides a baseline link, but does not itself cover all post-Transformer candidates.
+
+The source catalogue already contains the Mayank Kejriwal JEPA overview and the Balestriero–LeCun primary paper. The extraction therefore proposes existing page destinations for JEPA and hybrid architectures rather than inventing new pages. It does not claim that diffusion language models already have a dedicated lesson.
+
+At the current registry snapshot, no dedicated canonical concept IDs were found for Mamba/SSMs, diffusion language models, JEPA as an architecture family, or world models. The source-level concept associations therefore reuse only existing comparison anchors (next-token prediction, self-attention, autoregressive generation, contextualized representation and the Platonic Representation Hypothesis). This is a source association, not approval to create or rename concepts.
+
 ## Conceptual contribution to LLM Lab
 
 The source exposes a useful architectural comparison space that is not represented by the current canonical concept registry as dedicated concepts:
