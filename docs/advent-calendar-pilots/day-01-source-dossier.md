@@ -352,3 +352,13 @@ Les captures de l'audit navigateur du PR #1862 ont été récupérées depuis l'
 Les captures montrent également que la figure est intégrée dans la colonne de contenu et que les pages conservent leur structure à 390 px ; l'audit automatisé précédent ne signalait aucun débordement horizontal. Cette inspection ponctuelle ne remplace pas la vérification des pages de production après déploiement. Après fusion du correctif, refaire le contrôle ciblé de la figure dans les deux langues, puis poursuivre la revue des tableaux, formules, liens Practice/Deepen et navigation.
 
 La lecture novice FR/EN n'a toujours pas été réalisée ; aucune décision d'acceptation éditoriale n'est enregistrée.
+
+
+### Current placement after the Day 01 editorial reduction — 2026-12-03
+
+- `advent-zipf-alpha-comparison.svg` and its French-localized counterpart remain in the Day 01 story. They are original synthetic curves comparing `α = 0.7, 1.0, 1.3` under a common rank-1 normalization.
+- `advent-zipf-multilingual-models.svg` and its French counterpart are now displayed in `zipf-law-deep-dive`, under the multilingual-observations section. They reconstruct five-language curves from the parameters reported by Lavi-Rotbain and Arnon (2023); they are not raw frequency observations, a universal ranking of languages, or a refit on one shared corpus. No external figure is copied.
+- The detailed five-language table, reconstructed curves, the 100,000-occurrence reference, the sample-size comparison and the stability discussion now live together in the deep dive. The Day 01 story retains a short empirical caveat and a direct link.
+- The Day 01 demonstration passages contain 217 French and 196 English lexical occurrences. Relative to the 100,000-occurrence reference, those are approximately 461× and 510× smaller, respectively. These ratios communicate scale only; 100,000 is not a universal minimum sample threshold.
+
+This is a placement change, not a change to the source interpretation or to the published parameter values.
