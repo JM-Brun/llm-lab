@@ -37,7 +37,7 @@ Imaginons deux équipes qui préparent un modèle de langage à partir du même 
 
 Mais un tokenizer qui produit des séquences plus courtes peut aussi nécessiter un vocabulaire plus grand. Or la taille du vocabulaire intervient dans le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, dans le coût de la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
 
-**Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La compression est un indice utile, pas un verdict.
+**Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La réduction du nombre de tokens est un indice utile, pas un verdict.
 
 Cette page suit ce problème : comprendre ce que change une segmentation, distinguer les coûts qui dépendent de la longueur des séquences de ceux qui dépendent du vocabulaire, puis construire une comparaison dont les conclusions restent dans les limites du protocole.
 :::
