@@ -8074,7 +8074,7 @@ sources:
     language: en
     version: "PMLR 119:10524–10533 (ICML 2020); arXiv:2002.04745v1"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC BY 4.0", url: "https://proceedings.mlr.press/pmlr-license-agreement.html", status: declared}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
