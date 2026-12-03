@@ -1,9 +1,82 @@
 ## Current corpus status — 2026-12-03
 
-### Pending current-corpus run
+### Verified current-corpus run — 2026-12-03
 
-A fresh full-corpus locator and extraction-destination inventory is being run against the 2026-12-03 source state. The resulting raw JSON reports and execution metadata will be recorded as a dated report before any locator-shape conclusions or schema recommendations are updated.
+The opt-in inventory completed successfully on PR head `7a2907a78cf690133cdfe6a675f7449c9b424d7f`, GitHub Actions run [`47135970012`](https://github.com/JM-Brun/llm-lab/actions/runs/47135970012), attempt 1. The locator inventory and companion extraction-destination inventory both completed successfully. The run took 3 seconds for the locator report on Linux x64, CPython 3.12.16, PyYAML 6.0.3 and uv 0.13.7. Exact execution metadata is retained in [`extraction-locator-inventory-2026-12-03.metadata.json`](../reports/source-audits/extraction-locator-inventory-2026-12-03.metadata.json); the raw locator-shape report is [`extraction-locator-inventory-2026-12-03.json`](../reports/source-audits/extraction-locator-inventory-2026-12-03.json). The Actions artifact also contains the full destination/field JSON report (90-day retention).
 
+#### Corpus and locator structure
+
+| Measure | Result |
+|---|---:|
+| Canonical source records | 182 |
+| Extraction YAML files | 140 |
+| Extraction items | 664 |
+| Sources without extraction | 42 |
+| Items without locator | 0 |
+| Scalar locators | 0 |
+| Unsupported locator shapes | 0 |
+| Non-mapping extraction records | 0 |
+| Missing/invalid required locator fields | 0 |
+| YAML or record errors | 0 |
+
+The 42-source no-extraction disposition is maintained in #1211; it is not an extraction-generation target. All 140 declared extraction `source_id` values match filename stems, with zero orphan IDs or duplicate IDs.
+
+| Locator type | Count | Observed value shapes |
+|---|---:|---|
+| `section` | 564 | 475 opaque text, 48 section-like, 25 line-reference-like, 16 page-number-like |
+| `page` | 28 | 18 HTTP(S) URLs, 10 page-number-like |
+| `timestamp` | 14 | 14 timestamp-like |
+| `chapter` | 11 | 11 timestamp-like |
+| `page-section` | 8 | opaque text |
+| `heading` | 7 | opaque text |
+| `figure` | 6 | 5 opaque text, 1 section-like |
+| `file` | 5 | opaque text |
+| `comment` | 4 | opaque text |
+| `paragraph` | 4 | opaque text |
+| `article` | 3 | opaque text |
+| `abstract` | 2 | opaque text |
+| `code` | 2 | opaque text |
+| `external-source` | 2 | opaque text |
+| `table` | 2 | 1 opaque text, 1 section-like |
+| `code-symbol` | 1 | opaque text |
+| `external-code` | 1 | opaque text |
+
+Locator mappings use keys `label,type,value` in 556 cases and `type,value` in 108 cases. `label` remains optional. `section` accounts for 84.9% of all 664 locators and is therefore the dominant semantic review target.
+
+#### Stratified semantic sample — 2026-12-03
+
+A source-file sample covered all 17 observed locator types and all 23 type × value-shape combinations. This is coverage-oriented, not random, and is not a prevalence estimate.
+
+- `section` is heterogeneous: paper section/equation/page references, headings, prose anchors and code line references all occur. Examples include `§2.1–2.2 and §3.2, pp. 9905–9906`, `Definition, lines 19–24`, and `§4.2, pp. 9907–9908; Figures 4–5`.
+- `page` is not URL-only: it includes both full Hugging Face course URLs and page ranges such as `1–2` in the Substack attention article.
+- `chapter` and `timestamp` both contain video timestamps/ranges. Their distinct labels may carry editorial meaning, but the observed values overlap.
+- `page-section`, `figure` and `table` can encode composite anchors (page + equations, figure + section, table + section).
+- `external-source` and `external-code` are descriptive references, not necessarily URLs. Their resolvability depends on source identity and surrounding provenance.
+- `file`, `code` and `code-symbol` identify repository paths or symbols; `heading`, `paragraph`, `comment`, `article` and `abstract` identify textual regions.
+
+One primary-source resolution spot-check was completed: the `jiang-et-al-mistral-7b-2023:gqa-swa-model-configuration` locator `Table 1` resolves to the “Model architecture” table in the paper's [arXiv HTML version](https://arxiv.org/html/2310.06825v1), under section 2. This confirms that representative locator, not all locators in the corpus. The Substack page used for the numeric `page` example was not accessible through the web inspection tool; its page-number interpretation remains a shape observation, not a resolution claim.
+
+#### Companion destination and field inventory
+
+The same run reports 182 sources, 140 extraction files and 664 items; 546 items have candidate destinations, and 397 source-local teaching-route steps are present. It found zero unknown extraction source IDs, filename/source-ID mismatches, malformed records/items or unknown concept references.
+
+| Field | Records with field | References | Unique values |
+|---|---:|---:|---:|
+| Item `candidate_destinations.pages` | 546 | 1,178 | 110 |
+| Item `candidate_destinations.concepts` | 476 | 553 | 85 |
+| Source `related.pages` | 181 | 780 | 118 |
+| Source `related.concepts` | 181 | 711 | 112 |
+| Item `classification.concept_ids` | 500 | 972 | 97 |
+| Item `mapped_concepts` | 46 | 118 | 26 |
+| Item `target_resources` | 46 | 126 | 26 |
+
+All inventoried destination entries are structurally valid. Unknown-concept reference counts are zero. `candidate_destinations` remain editorial proposals, not evidence that a destination page actually integrates the source. `mapped_concepts` and `target_resources` remain distinct authoring fields; source-local teaching routes are not canonical project routes. The `candidate_destinations.route_ids` key occurs in 218 records but has no values; retain this as a report-only observation until its contract is clarified. One source (`djamchid-karatsuba`) has an audit relation but omits the `pages` and `concepts` keys; do not conflate an absent key with an explicit empty array.
+
+#### Decision
+
+The current structural contract remains adequate: mapping locators with non-empty `type` and `value`, optional `label`, and an open type vocabulary. Do not introduce a type-specific hard validator or mass-migrate locators from these counts alone. The most valuable future refinement would be a backward-compatible distinction between URL and page-number locators and a clearer policy for the broad `section` family. A `chapter`/`timestamp` merge is not justified by value-shape overlap alone.
+
+The manual sample and one external resolution check do not establish resolution for all locators, source inspection completeness, claim support, scientific correctness or independent corroboration. Any stricter contract requires source-revision-specific verification, valid/legacy/invalid fixtures, and a full-corpus compatibility run.
 
 The source-register reconciliation in [issue #1211](https://github.com/JM-Brun/llm-lab/issues/1211) has verified the current default branch:
 
