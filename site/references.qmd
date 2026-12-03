@@ -207,34 +207,6 @@ Ces ressources ont été consultées pour comparer les explications, repérer le
 
 Les schémas originaux [flux de données GPT](images/gpt-data-flow.svg), [calcul d'attention](images/attention-calculation-flow.svg) et [auto-attention comparée au MLP](images/attention-vs-mlp.svg) ont été créés pour ce dépôt. Ils synthétisent des concepts présentés dans les références ci-dessus, mais ne sont ni des captures d'écran ni des adaptations pixel à pixel des images des auteurs cités.
 
-## Références pédagogiques — requêtes, clés et valeurs
-
-Ces sources secondaires sont citées dans les pages [Q, K et V](fr/queries-keys-values.qmd) (française et anglaise) pour l'intuition et les exemples. Elles ne sont pas les sources des schémas originaux du dépôt ; aucune de leurs illustrations n'est copiée.
-
-::: {.reference-card}
-### Codefinity — *Queries, Keys, and Values: The Building Blocks*
-
-[Consulter la leçon](https://codefinity.com/courses/v2/e7ee0772-6b82-4a1c-96ba-69b85ddee608/7ce26687-f7a7-4728-be33-7014c6c7b707/a5ac1dbf-dbec-4dd1-a8d6-f3d83cbb905b).
-
-Cours en ligne cité pour deux apports : l'intuition géométrique de Q et K (orientation, alignement, rôle des normes dans le produit scalaire) et l'exemple d'ambiguïté lexicale (*bank*). Ressource pédagogique, pas une source primaire ; les définitions formelles, le calcul et les limites d'interprétation restent ceux des pages du dépôt. Aucun actif visuel n'est réutilisé ; les conditions de réutilisation du contenu du cours ne sont pas établies.
-:::
-
-::: {.reference-card}
-### Nishanthan K — *How Query, Key, and Value (QKV) Work in Transformers* (22 octobre 2026)
-
-[Article DEV Community](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a) · [Miroir Medium contrôlé par l'auteur](https://nishanthan-k.medium.com/how-query-key-and-value-qkv-work-in-transformers-1274bfa14ea8).
-
-Article cité pour une représentation visuelle complémentaire des rôles Q/K/V. L'illustration reste hébergée par sa source et liée depuis les pages, jamais intégrée : les droits de réutilisation ne sont pas établis. Statut détaillé (lien seul, inspection et droits en attente) dans `docs/visual-assets-register.md` et l'[issue #156](https://github.com/JM-Brun/llm-lab/issues/156).
-:::
-
-::: {.reference-card}
-### Neha KK — *Understanding Queries, Keys and Values in Transformers* (31 décembre 2025)
-
-[Lire l'article](https://medium.com/@nkk18072004/understanding-queries-keys-and-values-in-transformers-149ed07c9f8b).
-
-Article cité pour l'exemple linguistique de coréférence (« il » dans « L'animal n'a pas traversé la route parce qu'il était fatigué. »). Il ne fournit ni modèle, ni tête d'attention, ni poids mesurés, ni expérience : l'exemple illustre le flux d'information contextuel, pas un résultat d'observation. Aucun actif réutilisé ; conditions de réutilisation non établies.
-:::
-
 ## Politique de citation
 
 Pour chaque figure externe, indiquer près de l'image : l'auteur ou le détenteur des droits, le titre ou la page source, un lien direct vers la ressource, et toute licence connue. Une URL accessible n'implique pas que l'image soit libre de réutilisation.
@@ -299,9 +271,9 @@ Exemple de visualisations manipulables autour des vecteurs, du produit scalaire,
 Ressources consultées le 5 novembre 2026. Ces ressources secondaires apportent des angles pédagogiques complémentaires aux pages [Q, K et V](fr/queries-keys-values.qmd) et [scaled dot-product attention](fr/scaled-dot-product-attention.qmd). Elles ne remplacent ni les références primaires ni les dérivations du dépôt. Les figures externes restent hébergées par leurs sources : aucune illustration n'est copiée ici.
 
 - **Michael Brenndoerfer**, [*Query, Key, Value: The Foundation of Transformer Attention*](https://mbrenndoerfer.com/writing/query-key-value-attention-mechanism) — explication intermédiaire avec hypothèses explicites pour la variance des scores, déroulé numérique, formes de tenseurs et interprétations géométriques. Les hypothèses de la dérivation et les limites de la trace jouet sont détaillées dans la revue de source.
-- **Codefinity**, [*Queries, Keys, and Values: The Building Blocks*](https://codefinity.com/courses/v2/e7ee0772-6b82-4a1c-96ba-69b85ddee608/7ce26687-f7a7-4728-be33-7014c6c7b707/a5ac1dbf-dbec-4dd1-a8d6-f3d83cbb905b) — intuition géométrique sur Q/K, dépendance du produit scalaire aux normes et exemple d'ambiguïté lexicale (*bank*). Ressource pédagogique, pas source primaire.
-- **Neha KK**, [*Understanding Queries, Keys and Values in Transformers*](https://medium.com/@nkk18072004/understanding-queries-keys-and-values-in-transformers-149ed07c9f8b) — motivation de la séparation des projections et exemple de coréférence. L'exemple ne rapporte aucun modèle, aucune tête, aucun poids mesuré ni expérience ; il illustre un flux d'information possible, pas une observation de résolution de coréférence.
-- **Nishanthan K**, [*How Query, Key, and Value (QKV) Work in Transformers*](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a) — présentation introductive et illustration complémentaire des rôles Q/K/V. Le miroir [Medium de l'auteur](https://nishanthan-k.medium.com/how-query-key-and-value-qkv-work-in-transformers-1274bfa14ea8) est également référencé dans la revue. Les métadonnées de publication et les droits des illustrations restent à vérifier.
+- **Codefinity**, [*Queries, Keys, and Values: The Building Blocks*](https://codefinity.com/courses/v2/e7ee0772-6b82-4a1c-96ba-69b85ddee608/7ce26687-f7a7-4728-be33-7014c6c7b707/a5ac1dbf-dbec-4dd1-a8d6-f3d83cbb905b) — intuition géométrique sur Q/K, dépendance du produit scalaire aux normes et exemple d'ambiguïté lexicale (*bank*). Ressource pédagogique, pas source primaire ; conditions de réutilisation du contenu non établies. Aucun actif visuel n'est repris.
+- **Neha KK**, [*Understanding Queries, Keys and Values in Transformers*](https://medium.com/@nkk18072004/understanding-queries-keys-and-values-in-transformers-149ed07c9f8b) — motivation de la séparation des projections et exemple de coréférence. L'exemple ne rapporte aucun modèle, aucune tête, aucun poids mesuré ni expérience ; il illustre un flux d'information possible, pas une observation de résolution de coréférence. Aucun actif visuel n'est repris ; conditions de réutilisation du contenu non établies.
+- **Nishanthan K**, [*How Query, Key, and Value (QKV) Work in Transformers*](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a) — présentation introductive et illustration complémentaire des rôles Q/K/V. Le miroir [Medium de l'auteur](https://nishanthan-k.medium.com/how-query-key-and-value-qkv-work-in-transformers-1274bfa14ea8) est également référencé pour préserver la provenance contrôlée par l'auteur. Les métadonnées de publication et les droits des illustrations restent à vérifier ; aucune illustration n'est copiée.
 
 La comparaison pédagogique des quatre sources Q/K/V et les décisions d'intégration sont documentées dans le [dossier de comparaison des quatre sources](https://github.com/JM-Brun/llm-lab/blob/main/docs/source-syntheses/qkv-four-source-comparison-2026-11.md) et la [matrice de couverture pédagogique](https://github.com/JM-Brun/llm-lab/blob/main/docs/source-syntheses/qkv-pedagogical-coverage-matrix-2026-11.md). Les revues individuelles et extractions atomiques restent indexées dans le [catalogue des revues de sources](https://github.com/JM-Brun/llm-lab/blob/main/docs/source-reviews/README.md). Une URL accessible ne vaut pas autorisation de réutilisation d'une figure.
 
@@ -347,6 +319,13 @@ Ces ressources complètent le parcours principal. L'ordre recommandé est : **li
 
 Un [PDF miroir tiers fourni pour examen](https://dl.tehrandata.org/book/Build-a-large-language-models.pdf) n'a pas de provenance ni de statut de licence vérifiés. Préférer la page de l'éditeur et les ressources officielles ; ne pas redistribuer ce fichier ni en recopier le contenu.
 
+
+## Études de cas — spécialisation de domaine
+
+Ces deux références de l'Appendix B illustrent des stratégies différentes et ne constituent pas des preuves générales qu'un modèle spécialisé surpasse systématiquement un modèle généraliste. Elles sont proposées comme études de cas facultatives, sans créer de nouvelle leçon ni de nouveau concept canonique.
+
+- **Wu et al. (2023), [*BloombergGPT: A Large Language Model for Finance*](https://arxiv.org/abs/2303.17564v3)** — modèle autorégressif de 50 milliards de paramètres entraîné sur un mélange de 363 milliards de tokens financiers et 345 milliards de tokens généralistes. Le papier rapporte des évaluations sur des benchmarks financiers et généralistes. **Apport pour LLM Lab :** exemple concret de corpus mixte et de pré-entraînement orienté domaine. **Limite :** les résultats dépendent du modèle, des données, du calcul et des benchmarks étudiés ; ils n'isolent pas à eux seuls l'effet causal de la spécialisation des données.
+- **Singhal et al. (2023), [*Towards Expert-Level Medical Question Answering with Large Language Models* (prépublication arXiv v1)](https://arxiv.org/abs/2305.09617v1) ; version publiée : [*Toward expert-level medical question answering with large language models*, Nature Medicine (8 janvier 2025)](https://www.nature.com/articles/s41591-024-03423-7)** — Med-PaLM 2 combine un modèle de base amélioré (PaLM 2), un fine-tuning médical et des stratégies de prompting, notamment l'ensemble refinement et le chain of retrieval. **Apport pour LLM Lab :** cas d'adaptation d'un modèle pré-entraîné et d'évaluation mêlant benchmarks et jugements humains. **Limite :** ce n'est pas un modèle construit de zéro ni une simple expérience de fine-tuning isolée ; les auteurs signalent que les réponses de spécialistes restent préférées dans l'évaluation pilote en conditions réelles. Les scores de benchmark ne constituent pas une garantie de sécurité clinique.
 
 ## Sources scientifiques citées dans le panorama des LLM
 
