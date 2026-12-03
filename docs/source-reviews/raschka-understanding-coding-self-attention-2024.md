@@ -42,9 +42,9 @@ The code uses `nn.Parameter(torch.rand(...))` and omits biases. These are didact
 
 The computational sequence is correctly decomposed:
 
-[
+\\[
 Q=XW_Q,\quad K=XW_K,\quad V=XW_V
-]
+\\]
 
 [
 S=QK^T,\quad A=\operatorname{softmax}(S/\sqrt{d_k}),\quad Z=AV
