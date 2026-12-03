@@ -61,7 +61,7 @@ Le score
 $
 s=u-2v
 $
-avec le seuil $s>0.5$ sépare les deux classes dans l'espace $(u,v)$. Les deux exemples positifs se retrouvent au même point $(1,0)$, tandis que les exemples négatifs sont $(0,0)$ et $(2,1).
+le seuil $s>0.5$ sépare les deux classes dans l'espace $(u,v)$. Les deux exemples positifs se retrouvent au même point $(1,0)$, tandis que les exemples négatifs sont $(0,0)$ et $(2,1).
 
 Le script Python standard intégré à la page vérifie les quatre prédictions après transformation. Il ne constitue ni un entraînement de probe sur un LLM, ni une expérience d'interprétabilité.
 
