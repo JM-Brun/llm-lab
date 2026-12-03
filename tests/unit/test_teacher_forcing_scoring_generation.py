@@ -127,3 +127,39 @@ def test_generation_rejects_non_integer_step_count() -> None:
     weights = np.zeros((4, 3), dtype=np.float64)
     with pytest.raises(ValueError, match="non-negative integer"):
         module["generate_greedy"](weights, np.array([0], dtype=np.int64), 1.5)
+
+
+def test_parameter_gradient_matches_finite_differences() -> None:
+    module = _run_module()
+    weights = np.array(
+        [
+            [1.2, 0.2, -0.4],
+            [-0.2, 1.0, 0.1],
+            [0.1, -0.3, 1.1],
+            [0.1, 1.2, -0.3],
+        ],
+        dtype=np.float64,
+    )
+    contexts = np.array([1, 2, 3], dtype=np.int64)
+    targets = np.array([1, 2, 0], dtype=np.int64)
+    logits = module["forward"](weights, contexts)
+    from llm_lab.foundations.losses import cross_entropy_from_logits, cross_entropy_gradient
+
+    logit_gradient = cross_entropy_gradient(logits, targets)
+    analytical = np.zeros_like(weights)
+    for row, context_id in enumerate(contexts):
+        analytical[context_id] += logit_gradient[row]
+
+    epsilon = 1e-6
+    numerical = np.zeros_like(weights)
+    for row in range(weights.shape[0]):
+        for column in range(weights.shape[1]):
+            plus = weights.copy()
+            minus = weights.copy()
+            plus[row, column] += epsilon
+            minus[row, column] -= epsilon
+            plus_loss = cross_entropy_from_logits(module["forward"](plus, contexts), targets)
+            minus_loss = cross_entropy_from_logits(module["forward"](minus, contexts), targets)
+            numerical[row, column] = (plus_loss - minus_loss) / (2 * epsilon)
+
+    np.testing.assert_allclose(analytical, numerical, rtol=1e-5, atol=1e-7)
