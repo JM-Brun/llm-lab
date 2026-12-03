@@ -129,7 +129,7 @@ items:
       tags: [topic:diffusion-language-models, method:iterative-refinement]
       concept_ids: []
     candidate_destinations: {pages: [], concepts: []}
-    disposition: integrate-by-reference
+    disposition: defer
   - id: rost-glukhov-what-comes-after-llms:jepa-latent-prediction
     kind: architecture
     summary: "The article presents JEPA as predicting target embeddings in a learned representation space rather than directly reconstructing every raw token or pixel. VL-JEPA provides a concrete vision-language example in which continuous text embeddings are predicted and a lightweight text decoder is invoked when textual output is needed."
