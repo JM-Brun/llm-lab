@@ -66,7 +66,9 @@ Le groupe A présente une exactitude empirique de 80 %, cohérente avec une cali
 Cela étaye d'abord une affirmation opérationnelle, limitée aux tâches, données, métriques et protocoles évalués. Un problème inédit apporte un indice de transfert seulement si la nouveauté est contrôlée et la contamination écartée. Ni une performance, ni une formulation à la première personne ne démontrent que le modèle raisonne comme un humain, possède des croyances ou intentions stables, ou éprouve une expérience subjective. Il faut distinguer les comportements observables, les mécanismes qui les produisent et les affirmations plus fortes sur des états mentaux.
 </details>
 
-**Critère de réussite :** formuler une conclusion limitée à la tâche, aux données, à la métrique et au protocole du benchmark, puis distinguer explicitement cette performance d'une preuve de compréhension humaine ou d'expérience subjective.
+**Critère de réussite :** limiter la conclusion à la capacité mesurée et au protocole ; distinguer performance observable, mécanisme de raisonnement et affirmation sur des croyances, intentions ou expériences subjectives.
+
+<a id="g09-self-verification-is-not-independent"></a>
 
 5. **Après une réponse factuelle erronée, on demande au même modèle de vérifier sa réponse. Il affirme qu'elle est correcte et produit une justification. S'agit-il d'une vérification indépendante ? Que faudrait-il ajouter ?**
 
@@ -78,6 +80,8 @@ Non. Une auto-critique peut parfois repérer une erreur, mais elle peut aussi re
 **Critère de réussite :** distinguer réexamen interne et vérification indépendante ; proposer une preuve externe dont le résultat peut être contrôlé.
 
 </details>
+
+<a id="g10-citation-is-not-evidence"></a>
 
 6. **Une réponse contient une citation avec un titre plausible, un lien et une phrase entre guillemets. Quelles vérifications sont nécessaires avant de considérer cette citation comme une preuve ?**
 
