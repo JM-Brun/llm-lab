@@ -226,13 +226,15 @@ def run_experiment() -> dict[str, object]:
             "Availability and storage do not imply indexing or retrieval.",
             "Indexing and retrieval do not imply transmission to the model context.",
             "Transmission makes content available to a consumer but does not guarantee use.",
-            "The rule-based reader makes exploitation observable; it is not evidence about LLM behavior.",
+            "The rule-based reader makes exploitation observable; "
+            "it is not evidence about LLM behavior.",
         ],
         "limitations": [
             "One synthetic document and one synthetic fact are used.",
             "Lexical overlap is not semantic retrieval and does not model embeddings or reranking.",
             "The context consumer is a transparent rule-based extractor, not a language model.",
-            "No factuality, answer quality, calibration, robustness, or generalization claim is evaluated.",
+            "No factuality, answer quality, calibration, robustness, or "
+            "generalization claim is evaluated.",
             "The experiment traces system stages; it does not train or update model parameters.",
         ],
     }
