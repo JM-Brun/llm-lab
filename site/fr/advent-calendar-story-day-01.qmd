@@ -230,7 +230,7 @@ $$
 
 où $\mathcal H$ désigne les contextes considérés et $P_{\text{data}}(h)$ leur proportion dans le corpus.
 
-La fréquence marginale résume donc les probabilités conditionnelles empiriques observées dans le corpus, pondérées par la fréquence de chaque contexte. Elle ne donne pas la probabilité dans un contexte particulier.
+La fréquence marginale résume donc les probabilités conditionnelles empiriques observées dans le corpus, pondérées par la fréquence de chaque contexte. Elle ne donne pas la probabilité dans un contexte particulier. La porte 02 reprend cette distinction pour définir le surprisal d'une cible dans un contexte donné : [Mesurer l'inattendu](surprisal-information-content.qmd).
 
 Un modèle autorégressif calcule au contraire, à chaque position, une probabilité **conditionnelle au contexte précédent** :
 
