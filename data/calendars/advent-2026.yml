@@ -63,11 +63,11 @@ days:
     id: tokenizer-as-compression-engineer
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1667"
     door:
-      fr: "Le tokenizer, ingénieur de compression"
-      en: "The tokenizer as a compression engineer"
+      fr: "Le tokenizer : moins de tokens, mais à quel coût ?"
+      en: "Tokenization: fewer tokens, but at what cost?"
     question:
-      fr: "Quel compromis existe entre taille du vocabulaire et longueur des séquences ?"
-      en: "What trade-off exists between vocabulary size and sequence length?"
+      fr: "Moins de tokens signifie-t-il toujours un meilleur tokenizer ?"
+      en: "Do fewer tokens always make a better tokenizer?"
     deepen_domain: "Texte et tokenisation"
     lesson_page:
       fr: "fr/tokenizer-design-evaluation"
