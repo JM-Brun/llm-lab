@@ -37,7 +37,7 @@ Imagine two teams preparing a language model from the same corpus. They compare 
 
 But a tokenizer that produces shorter sequences may also require a larger vocabulary. Vocabulary size affects vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. A global average may also hide that one language or text type is represented much less efficiently than another.
 
-**So which tokenizer should they choose?** They must compare the same texts, define what “shorter” means, measure model costs, and evaluate performance on the intended tasks. Compression is a useful signal, not a verdict.
+**So which tokenizer should they choose?** They must compare the same texts, define what “shorter” means, measure model costs, and evaluate performance on the intended tasks. A shorter token sequence is a useful signal, not a verdict.
 
 This page follows the decision: understand what segmentation changes, distinguish costs driven by sequence length from those driven by vocabulary size, and build a comparison whose conclusions stay within the protocol's limits.
 :::
