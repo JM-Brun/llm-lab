@@ -128,7 +128,6 @@ Ce mini-exemple établit une propriété du jeu XOR transformé. Il ne démontre
 
 ### Expérience de recherche — Décodabilité et généralisation
 
-### Expérience B — Décodabilité et généralisation
 
 Sur un modèle de langage et une propriété définie précisément :
 
