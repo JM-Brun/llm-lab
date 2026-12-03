@@ -931,3 +931,10 @@ A bilingual learning path should not give one language a materially richer mathe
 
 - **Beginner:** can trace how the target's probability affects the logits and how a gradient indicates the direction of a parameter update.
 - **Experienced reader:** can derive the outer-product gradient for an affine output head, account for mean-reduction scaling, and distinguish a local derivative from an optimizer's full update dynamics.
+
+
+## Lifecycle and owner reconciliation — 2026-12-03
+
+This report is the technical evidence base for the completed audit [#1739](https://github.com/JM-Brun/llm-lab/issues/1739), not a live page-by-page task list. The 20/20 source-to-destination matrix, cross-page distinction/transition synthesis and published-artifact link/anchor checks are complete; the three dossier slug corrections were made in merged PR #1904. No new page, route stage, concept or contribution registry was justified.
+
+The remaining human gates are separately owned: [#1905](https://github.com/JM-Brun/llm-lab/issues/1905) is the deferred owner sign-off of the matrix; #1901 owns manual Q/K/V/computational-spine accessibility; #1902 owns the LLM-overview learner review; #1906 owns Practice-companion accessibility; #447 owns the text-to-attention learner pilot and remains gated by #1901. No participant result or author approval is implied by the completed technical audit. Preserve this report as evidence; do not reopen #1739 or recreate its inventory.
