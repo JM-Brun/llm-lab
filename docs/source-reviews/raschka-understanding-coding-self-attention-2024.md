@@ -1,0 +1,111 @@
+# Sebastian Raschka — Understanding and Coding Self-Attention (2024)
+
+- **Source:** [Understanding and Coding Self-Attention, Multi-Head Attention, Causal-Attention, and Cross-Attention in LLMs](https://magazine.sebastianraschka.com/p/understanding-and-coding-self-attention)
+- **Author:** Sebastian Raschka
+- **Publication date:** 2024-01-14
+- **Publisher:** Ahead of AI
+- **Source type:** implementation-oriented tutorial
+- **Catalogue ID:** `sebastian-raschka-understanding-coding-self-attention-2024`
+- **Related collection:** [Q/K/V and attention](qkv-source-collection.md)
+- **Inspection date:** 2026-12-03
+- **Status:** partially scanned; reviewed for the accessible body
+
+## 1. Scope and access
+
+The page identifies itself as a modernized and extended version of an earlier self-attention article and says it motivated the author's *Build a Large Language Model (From Scratch)* book. The author explicitly assumes readers already know LLMs and basic attention; the stated purpose is to understand attention through a Python/PyTorch walkthrough.
+
+The retrieved page exposed the main body from the introduction through the causal-attention implementation and conclusion. It is marked for paid subscribers. The final **Bonus Topic: Cross-Attention** section is gated: only its heading and a short introductory fragment are visible. Its actual derivation and code were not inspected. This review therefore does not claim coverage of cross-attention.
+
+The source is not fully scanned: linked papers and surveys, embedded image bytes, comments, and runtime behaviour were not audited. Code was read statically, not executed. No figure, code or prose reuse permission was established; retain link-only handling.
+
+## 2. Reconstructed explanatory sequence
+
+1. **Toy input representation.** The article uses the sentence “Life is short, eat dessert first”, constructs a vocabulary from its words, maps them to integer IDs and uses a tiny three-dimensional embedding.
+2. **Learned Q/K/V projections.** Three trainable matrices project each input vector into query, key and value spaces. Query and key dimensions must match for dot products; value width determines context-vector width.
+3. **Unnormalized compatibility scores.** A query is dotted with every key. The resulting score vector/matrix is the unnormalized attention score.
+4. **Scaled normalization and aggregation.** Scores are divided by √(d_k), passed through softmax, and used as coefficients in a weighted sum of value vectors.
+5. **Single-head module.** The preceding operations are assembled into a compact `SelfAttention` PyTorch module.
+6. **Multi-head composition.** The article wraps multiple independent heads in `nn.ModuleList` and concatenates their outputs.
+7. **Causal self-attention.** A triangular mask prevents a position from attending to future positions. The article first shows post-softmax zeroing and renormalization, then the cleaner alternative: set future scores to `-inf` before softmax.
+
+The order is a teaching sequence, not a prerequisite graph. In particular, multi-head attention and causal masking are distinct extensions of the scaled-dot-product operation.
+
+## 3. Technical assessment
+
+### 3.1 Q/K/V as learned projections
+
+The article clearly exposes the three learned projection matrices and the dimensional compatibility constraint for the query-key dot product. This is a useful implementation bridge from the semantic roles of Q/K/V to parameterized linear algebra.
+
+The code uses `nn.Parameter(torch.rand(...))` and omits biases. These are didactic choices, not a faithful specification of a trained GPT block. The tiny dimensions are chosen for inspectability.
+
+### 3.2 Scaled dot-product attention
+
+The computational sequence is correctly decomposed:
+
+[
+Q=XW_Q,\quad K=XW_K,\quad V=XW_V
+]
+
+[
+S=QK^T,\quad A=\operatorname{softmax}(S/\sqrt{d_k}),\quad Z=AV
+]
+
+The article's variance argument explains why the scale grows with √(d_k): under its simplifying assumptions, the variance of a sum of (d_k) terms grows linearly with (d_k). This is a motivation for controlling score scale, not a guarantee that trained query/key coordinates are independent or identically distributed.
+
+### 3.3 Multi-head attention
+
+The `MultiHeadAttentionWrapper` makes independent heads and concatenation easy to see. It is intentionally not a complete modern implementation: it does not show the usual reshape/merge of head dimensions, packed Q/K/V projections, or the final output projection (W_O). The article's code is a teaching scaffold, not an optimized module or full Transformer block.
+
+The suggestion that heads may learn different relationships is a useful capacity intuition, but it should not be turned into a claim that individual heads have stable, human-interpretable functions without empirical analysis.
+
+### 3.4 Causal masking
+
+The article's most useful implementation distinction is the order of masking and normalization:
+
+- Multiplying already-normalized attention weights by a triangular mask sets future weights to zero, but row sums cease to equal one. The example then renormalizes each row.
+- Replacing future **scores** with negative infinity before softmax makes their softmax probabilities zero while preserving normalization over visible positions.
+
+The second formulation is the cleaner standard mathematical construction. This is a good place to explain that causal masking restricts information visibility; it is not itself the attention-scoring rule.
+
+The article's initial unmasked self-attention example can use every token in the toy sequence, including positions to the right. It must not be conflated with the causal version used for autoregressive decoder-only generation.
+
+### 3.5 Cross-attention
+
+**Not assessed.** The page gates the bonus section. The title alone is not evidence for the section's equations, implementation or pedagogical contribution. Revisit only if the gated section becomes accessible.
+
+## 4. Pedagogical contribution and complementarity
+
+The source's main contribution is not a new attention concept. LLM Lab already has canonical Q/K/V, scaled-dot-product, multi-head and causal-mask concepts and bilingual lessons. Its complementary value is the *implementation trace*: parameter matrices → shapes → scores → scaling → softmax → weighted values, followed by two concrete extensions.
+
+Retain the source as an implementation-oriented reference and use it to support targeted clarifications in existing lessons where a genuine learner gap exists. Do not copy its complete derivation into another page, create duplicate concepts, or reproduce its figures/code.
+
+| Contribution | Project disposition | Reason |
+|---|---|---|
+| Toy word-level embedding setup | Already covered | Belongs to text-data/tokenization foundations; keep as the source's local setup only |
+| Explicit learned Q/K/V matrices and shape constraints | Integrate by reference | Complements the existing conceptual Q/K/V explanation |
+| Numerical score → scaling → softmax → value aggregation sequence | Integrate by reference | Useful implementation trail, but a second full derivation would be redundant |
+| Independent heads with `ModuleList` and concatenation | Integrate by reference | Makes multi-head composition concrete; retain implementation caveat |
+| Post-softmax masking versus pre-softmax `-inf` masking | Integrate by reference | A specific explanatory improvement for causal-mask semantics |
+| Cross-attention bonus | Defer | Paywalled content not inspected |
+
+## 5. Relation to other Raschka material
+
+This article is distinct from the *Understanding Large Language Models* reading guide, the book's Chapter 2 tokenizer material, the positional-embedding tutorial and the 2026 full-to-hybrid-attention commentary. It is closely related to the Raschka *Build a Large Language Model (From Scratch)* implementation ecosystem, but the exact magazine URL was not previously represented by a source record or extraction at the time of this audit.
+
+Do not merge this source identity with the book or repository. A shared author and overlapping Q/K/V content do not make them the same source. Conversely, do not duplicate the book's code or concepts merely to mirror this article.
+
+## 6. Integration decisions
+
+- Register one canonical source record and one source-scoped extraction.
+- Associate it with the existing `qkv-attention` collection and existing bilingual Q/K/V, scaled-dot-product and Transformer-block pages.
+- Keep all canonical concepts and computation edges unchanged unless a separate evidence-backed gap is found.
+- Do not add a new cross-attention extraction from the inaccessible bonus section.
+- Do not copy the article's figures or code; retain source links and attribution.
+- Keep `scan_status: partially-scanned`; this review is not a full-page, asset, link or execution audit.
+
+## 7. Remaining work
+
+- [ ] Compare the new extraction against the current Q/K/V collection synthesis and pedagogical coverage matrix; add only genuinely complementary evidence.
+- [ ] Check whether the existing scaled-dot-product lesson needs a concise note explaining why masking scores with `-inf` before softmax is preferable to zeroing normalized weights.
+- [ ] If the cross-attention section becomes accessible, inspect it directly before updating this review or extraction.
+- [ ] No code execution, figure audit or licence verification is claimed by this ingestion.
