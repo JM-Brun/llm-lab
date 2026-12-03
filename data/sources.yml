@@ -8559,7 +8559,7 @@ sources:
       secondary_themes: [probabilistic-foundations-training, inference-efficiency]
       tags:
         - topic:prompt-optimization
-        - tool:dspy
+        - ecosystem:dspy
         - method:bootstrap-few-shot-with-random-search
         - method:mipro-v2
         - method:gepa
