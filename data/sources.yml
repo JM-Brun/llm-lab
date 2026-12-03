@@ -4564,9 +4564,9 @@ sources:
     canonical_url: "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings"
     publisher: "Ahead of AI / Sebastian Raschka"
     publication_date: "2026-11-15"
-    updated_date: null
+    updated_date: "2026-11-19"
     language: en
-    version: "Article published 15 November 2026"
+    version: "Article published 15 November 2026; author update noted 19 November 2026"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
@@ -4599,6 +4599,15 @@ sources:
           - "NoPE length-generalization results are task- and training-regime-dependent."
           - "Partial RoPE reduces positional cosine/sine table width, not the full KV cache; savings are configuration- and dtype-specific."
           - "No reuse licence was established; text, figures and code remain link-only."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Rechecked the live indexed article snapshot and its author update dated 19 November 2026"
+          - "Recorded the author's announcement of a separate supplementary appendix covering additional material including YaRN and ALiBi, with its canonical URL"
+        limitations:
+          - "The supplementary appendix page could not be retrieved in this pass; its contents, equations, examples and claims were not inspected."
+          - "The announcement establishes only that additional material and YaRN/ALiBi are included; it does not support a detailed extraction of either method."
+          - "No new inspection of the original 38 figure pixels, linked Qwen3 notebook execution, or asset reuse rights was performed."
     related:
       pages: [fr/positional-encoding, en/positional-encoding, fr/rope, en/rope, fr/queries-keys-values, en/queries-keys-values, fr/scaled-dot-product-attention, en/scaled-dot-product-attention]
       concepts: [positional-encoding, causal-mask, query, key, attention-score, self-attention]
