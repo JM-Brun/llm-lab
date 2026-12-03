@@ -59,7 +59,7 @@ as the shared prediction mechanism, with distinct operational branches:
 
 This avoids the common conceptual error of presenting likelihood, loss or gradients as steps in ordinary generation. It also avoids pretending that inference and training are unrelated prediction mechanisms.
 
-**Status correction:** this architecture is not a new task. Issue [#575](https://github.com/JM-Brun/llm-lab/issues/575) is closed; the canonical computational spine, graph, route and associated integrations already exist. Remaining work belongs to its existing specialist follow-ups, notably [#584](https://github.com/JM-Brun/llm-lab/issues/584), not to a new graph or replacement of the completed work.
+**Status correction:** this architecture is not a new task. Issues [#575](https://github.com/JM-Brun/llm-lab/issues/575) and [#584](https://github.com/JM-Brun/llm-lab/issues/584) are closed; the canonical computational spine, graph, route and core reader-facing integration already exist. The remaining manual accessibility evidence is owned by [#1901](https://github.com/JM-Brun/llm-lab/issues/1901); concept-graph interaction remains with [#416](https://github.com/JM-Brun/llm-lab/issues/416). Do not reopen completed parent work or create a replacement graph.
 
 ### 2.2 Separation of information types
 
@@ -147,6 +147,60 @@ These are qualitative judgements, not scores. “Strong architecture” must not
 
 ## 5. Recommended direction and backlog alignment
 
+## 5.1 Backlog integration — verified snapshot (2026-12-03)
+
+This section translates the diagnosis into the existing backlog after a live check of open issues and pull requests. It is a routing and dependency map, not a second checklist. The latest issue state remains authoritative; re-check before execution.
+
+### Current priority reality
+
+The live open-P1 filter returns exactly four issues: **#130, #220, #1211 and #78**. They are not four parallel workstreams and their labels do not imply that every dependency is cleared.
+
+| Existing owner | Current priority/state | Audit recommendation and boundary |
+|---|---|---|
+| [#130 — learning-design coordination](https://github.com/JM-Brun/llm-lab/issues/130) | P1, open | Sole cross-cutting arbitration point. Owns coherence, sequencing and dependency decisions; must not absorb specialist checklists. |
+| [#78 — concept-to-code / Build path](https://github.com/JM-Brun/llm-lab/issues/78) | P1, open; implementation gate remains | Owns G0–G9 sequencing and the unresolved G1/G8/G9 path. Planning and source review may continue; implementation is not authorized until the private prerequisite review is explicitly cleared. |
+| [#1211 — source provenance and canonical graph reconciliation](https://github.com/JM-Brun/llm-lab/issues/1211) | P1, open | Owns source provenance, locator semantics and source-graph reconciliation. The audit's warning about source accumulation belongs here and in the existing source-curation owner [#86](https://github.com/JM-Brun/llm-lab/issues/86), not in a new source-audit issue. |
+| [#220 — bilingual formative exercise sequence](https://github.com/JM-Brun/llm-lab/issues/220) | P1, open | Owns the formative exercise sequence and its technical/content checks. Owner review remains explicit; do not create another learner-review or answer-key issue. |
+| [#1554 — canonical registry/contract reconciliation](https://github.com/JM-Brun/llm-lab/issues/1554) | P2, open | Remains a bounded architecture coordination checkpoint. Use it only for concrete ownership/maturity discrepancies; no new graph, registry or broad refactor. |
+| [#656 — G8 pretraining implementation](https://github.com/JM-Brun/llm-lab/issues/656) | P2, open; explicitly gated | Owns backward, optimizer, reproducible loop, validation and checkpoint. Keep the existing prerequisite gate; do not promote to an executable P1 or start implementation prematurely. |
+| [#447 — independent text-to-attention pilot](https://github.com/JM-Brun/llm-lab/issues/447) | P2, open; gated by #1901 | Owns the existing formative pilot. It is not a general project-wide learner study and does not block unrelated implementation. |
+| [#1901 — manual accessibility evidence](https://github.com/JM-Brun/llm-lab/issues/1901) | P2, open; deferred human task | Owns the remaining manual keyboard/touch/screen-reader evidence for Q/K/V and the computational spine. It is not a request for another automated test suite. |
+| [#1902 — learner review of the overview](https://github.com/JM-Brun/llm-lab/issues/1902) | P2, open; deferred human task | Separate scope from #447; do not merge the two learner protocols or claim either has run. |
+| [#1925 — separation of executable work and deferred human validation](https://github.com/JM-Brun/llm-lab/issues/1925) | P2, open | Governs the distinction between implementation-ready work and human-only evidence. Reuse its classifications; do not create another validation queue. |
+| [#1994 — documentation rationalization](https://github.com/JM-Brun/llm-lab/issues/1994) | P2, open | Owns cross-document rationalization. This audit remains a dated strategic diagnostic linked to #130, not a new document inventory or a task list for #1994. |
+
+### Dependencies that materially affect sequencing
+
+1. **G8 implementation:** #78 → private prerequisite-knowledge review → #656 implementation. The review is a hard gate. The audit does not establish that it has been cleared.
+2. **Data path:** #58 is closed and remains the completed tokenized-corpus → training-examples lesson reference. #78 still records the maintained end-to-end tokenizer/corpus pipeline gap (G1). #656 explicitly consumes supplied/synthetic token-ID streams and does not own that pipeline. Keep these scopes separate.
+3. **Learner pilot:** #1901 manual accessibility review → #447 text-to-attention pilot. The pilot remains deferred until the manual review is complete. #1902 is a separate overview review. Neither human task blocks unrelated code/content work.
+4. **Canonical computational spine:** #575 and #584 are closed. Do not reopen them for work already integrated. Route residual manual accessibility to #1901 and concept-graph touch interaction to #416.
+5. **Architecture contracts:** #130 coordinates the learning-design implications; #1554 reconciles canonical owners and maturity; #512/#1233/#416 retain their specialist interoperability, cross-graph and relation semantics. No new universal model is justified.
+6. **Sources:** #1211 owns provenance and graph reconciliation; #86 remains the resource-curation ledger. New sources must demonstrate a distinct pedagogical or scientific contribution before being ingested or promoted.
+
+### Duplicate and overlap decisions
+
+- **No new issue for the audit plan:** #130 already explicitly owns the evidence-backed cross-issue learning-design coordination.
+- **No new training issue:** #656 already specifies the G8 implementation and acceptance evidence; #78 owns the Build sequence and gate.
+- **No new corpus-training issue:** #58 is closed; G1 pipeline work remains visible in #78, while #656 excludes corpus/tokenizer implementation.
+- **No new learner-validation umbrella:** #447, #1901, #1902 and #1925 already separate learner comprehension, manual accessibility and coordination.
+- **No new architecture or graph issue:** #575/#584 are closed; #1554, #512, #1233 and #416 own the remaining bounded architecture contracts.
+- **No new source-ingestion/audit issue:** use #1211 and #86.
+- **No new documentation-rationalization issue:** #1994 is the sole cross-document owner.
+
+### Acceptance criteria for integrating the audit
+
+The audit is considered integrated into backlog governance when:
+
+- [ ] #130 links this diagnostic and uses it as a decision reference without copying specialist acceptance criteria.
+- [ ] Every actionable recommendation is routed to one existing owner, or explicitly marked as a strategic direction with a gate and no implementation issue yet.
+- [ ] Closed issues (#58, #575, #584) are treated as completed references, not active tasks.
+- [ ] The #78 → prerequisite review → #656 dependency is preserved and visible.
+- [ ] Human-only validation (#1901, #447, #1902) remains separate from automated/source work and does not block unrelated tasks.
+- [ ] No duplicate issue, graph, registry, workflow or parallel backlog is created.
+- [ ] Any future priority change is justified by dependency clearance and evidence, not by the audit's strategic emphasis alone.
+
+
 The recommendations below deliberately reuse existing issue owners. They do not create a second backlog and do not silently change current GitHub priorities.
 
 ### A. Protect and finish the active learning-design coordination
@@ -171,7 +225,7 @@ The acceptance evidence should demonstrate a real parameter update and a reprodu
 
 ### D. Keep corpus and Build sequencing with their current owners
 
-**Owners: [#58](https://github.com/JM-Brun/llm-lab/issues/58), [#78](https://github.com/JM-Brun/llm-lab/issues/78) and their linked specialist issues.**
+**Owners: [#78](https://github.com/JM-Brun/llm-lab/issues/78) and its linked specialist issues.** The tokenized-corpus to training-examples lesson issue [#58](https://github.com/JM-Brun/llm-lab/issues/58) is closed and remains a completed content reference, not an active task.
 
 Make the data/tokenizer path executable and explicit, but keep corpus preparation separate from the inference critical path. Ensure the Build route exposes prerequisites, code checkpoints, tests, expected outputs and limitations. Do not infer implementation completion from the presence of a conceptual lesson or a graph node.
 
