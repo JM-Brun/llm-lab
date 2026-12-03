@@ -98,13 +98,23 @@ flowchart TD
     T --> N["NLL : score de la continuation"]
 ```
 
+**Trois usages de la même distribution prédictive**
+
+| Usage | Ce qui est connu | Opération |
+|---|---|---|
+| Génération | Le contexte courant | Le décodage choisit un token, qui est réinjecté dans le contexte. |
+| Scoring / évaluation | Le contexte et la continuation observée | Le *teacher forcing* fournit les préfixes observés ; le masque causal permet de traiter plusieurs positions sans mettre à jour les paramètres. |
+| Apprentissage | Les cibles des exemples d'entraînement | La loss est calculée, la rétropropagation produit les gradients, puis l'optimiseur met à jour les paramètres. |
+
+Cette page développe la branche **scoring** : elle évalue une continuation connue, sans choisir librement les tokens et sans modifier les paramètres.
+
 **Les trois niveaux à ne pas confondre**
 
 | Objet | Question | Quantité |
 |---|---|---|
 | Une cible observée | Quelle probabilité le modèle lui attribue-t-il ? | Surprisal : $-\log_b p_\theta(y\mid c)$ |
 | Une distribution | Quel surprisal moyen attendre avant de connaître l'issue ? | Entropie : $\mathbb{E}[-\log p(X\mid c)]$ |
-| Une continuation observée | Quel score probabiliste reçoit la séquence complète ? | NLL : somme des log-probabilités négatives |
+| Une continuation observée | Quel score probabiliste reçoit la séquence complète ? | NLL : somme des log-probabilités négatives, en nats avec le logarithme naturel |
 
 **Le mécanisme mathématique**
 
