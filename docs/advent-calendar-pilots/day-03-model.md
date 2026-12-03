@@ -9,9 +9,9 @@
 
 ### 1.1 Question directrice
 
-Quel compromis existe entre taille du vocabulaire et longueur des séquences, et dans quelles conditions peut-on parler de compression ?
+Quel compromis existe entre taille du vocabulaire et longueur des séquences, et comment distinguer une réduction de longueur d'une compression informationnelle mesurée en bits ?
 
-Le problème ne consiste pas à trouver le tokenizer qui produit le moins de tokens dans l’absolu. Il s’agit de comparer des représentations d’un même contenu sous des contraintes explicites, en tenant compte des coûts que la segmentation déplace vers le vocabulaire, les embeddings, la projection de sortie, le calcul et la qualité en aval.
+Le problème ne consiste pas à trouver le tokenizer qui produit le moins de tokens dans l’absolu. Il s’agit de comparer des représentations d’un même contenu sous des contraintes explicites, en tenant compte des coûts que la segmentation déplace vers le vocabulaire, les paramètres indexés par le vocabulaire, la projection de sortie, le calcul et la qualité en aval.
 
 ### 1.2 Intention pédagogique
 
@@ -24,7 +24,7 @@ Faire émerger le compromis à partir d’une décision concrète : deux tokeniz
 | 1. Décision concrète | Même corpus, deux segmentations, budget de contexte | Moins de tokens signifie-t-il toujours mieux ? | Faire émerger le compromis plutôt qu’un classement intuitif |
 | 2. Mesure comparable | Texte identique, normalisation, versions, dénominateurs | Que peut-on comparer équitablement ? | Définir un protocole reproductible |
 | 3. Mécanismes | Pipeline, vocabulaire, pré-tokenisation, BPE/WordPiece/Unigramme | Pourquoi les segmentations diffèrent-elles ? | Relier le résultat aux mécanismes sans refaire le cours canonique |
-| 4. Coûts couplés | Longueur, taille du vocabulaire, embeddings, projection de sortie, calcul | Où le coût est-il déplacé ? | Distinguer coût de séquence et coût du modèle |
+| 4. Coûts couplés | Longueur, taille du vocabulaire, paramètres indexés par le vocabulaire, projection de sortie, calcul | Où le coût est-il déplacé ? | Distinguer coût de séquence et coût du modèle |
 | 5. Évaluation | Qualité aval, langues, scripts, tâches et budgets | Le gain de représentation améliore-t-il l’usage ? | Distinguer efficacité intrinsèque et utilité réelle |
 | 6. Décision bornée | Incertitude, reproductibilité, contraintes et limites | Quel tokenizer choisir pour quel objectif ? | Conclure sous contraintes, sans déclarer un vainqueur universel |
 
@@ -49,6 +49,8 @@ La mention d'une notion, même nécessaire au raisonnement, ne justifie pas à e
 - l’algorithme d’apprentissage construit un vocabulaire et des règles ou paramètres de segmentation ;
 - l’encodage transforme un texte en séquence d’identifiants ;
 - la taille du vocabulaire et la longueur de séquence ont des effets distincts sur les coûts ;
+- la dimension cachée $d$ est un paramètre architectural ; elle doit être maintenue constante pour isoler l'effet de $T$ et $V$ ;
+- pour un ratio tokens/octet, employer « densité de segmentation » ou « réduction de longueur » ; réserver « compression informationnelle » à un code et à un modèle probabiliste explicités ;
 - compression, mémoire, calcul et qualité en aval sont des axes de mesure distincts ;
 - les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
 
@@ -66,7 +68,7 @@ Le lecteur doit pouvoir concevoir une comparaison contrôlée de tokenizers, exp
 | Practice | Trace Python d’inspection d’un tokenizer réel et exercices dans exercises-text-data |
 | Référentiels canoniques | Concepts et relations dans data/concepts.yml, métadonnées des pages dans leurs fichiers Quarto |
 
-Les prérequis Unicode/UTF-8 et le pipeline général restent des liens vers les pages canoniques lorsque leur rappel n’est pas nécessaire à l’argument. La page ne doit pas répéter le cours de stratégies de tokenisation ni transformer la comparaison en catalogue algorithmique.
+Les prérequis Unicode/UTF-8 et le pipeline général restent des liens vers les pages canoniques lorsque leur rappel n’est pas nécessaire à l’argument. La page ne doit pas répéter le cours de stratégies de tokenisation ni transformer la comparaison en catalogue algorithmique. Elle peut signaler les coûts liés aux paramètres indexés par le vocabulaire et à la projection de sortie, mais ne doit pas enseigner les IDs (Jour 4) ni le lookup et la matrice d’embeddings (Jour 5) : ces notions ont leurs pages propriétaires. La trace Practice de cette porte expose les fragments et les comptages uniquement ; la trace complète texte → IDs → vecteurs reste dans l'exercice dédié.
 
 ### 1.7 Sources et traçabilité
 

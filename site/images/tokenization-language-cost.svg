@@ -1,18 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" role="img" aria-labelledby="title desc">
 <title id="title">One string, different token segmentations</title>
 <desc id="desc">A schematic example shows the string unbelievable split into two pieces in one possible segmentation and three pieces in another. These are illustrative, not outputs from a named tokenizer.</desc>
-<rect width="1000" height="360" rx="18" fill="#f8fafc"/>
-<text x="36" y="42" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#172554">One string, different segmentations</text>
-<text x="36" y="72" font-family="Arial,sans-serif" font-size="16" fill="#475569">Schematic example only — not output from a real, named tokenizer.</text>
-<text x="40" y="124" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#334155">Input text</text>
-<rect x="40" y="142" width="260" height="52" rx="9" fill="#e2e8f0" stroke="#94a3b8"/>
-<text x="170" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">unbelievable</text>
-<text x="40" y="235" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#334155">Illustrative segmentation A · 2 pieces</text>
-<rect x="40" y="252" width="170" height="48" rx="8" fill="#dbeafe" stroke="#60a5fa"/><text x="125" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e3a8a">un</text>
-<rect x="224" y="252" width="220" height="48" rx="8" fill="#dbeafe" stroke="#60a5fa"/><text x="334" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#1e3a8a">believable</text>
-<text x="520" y="235" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#334155">Illustrative segmentation B · 3 pieces</text>
-<rect x="520" y="252" width="110" height="48" rx="8" fill="#ffedd5" stroke="#fb923c"/><text x="575" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#9a3412">un</text>
-<rect x="644" y="252" width="130" height="48" rx="8" fill="#ffedd5" stroke="#fb923c"/><text x="709" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#9a3412">believ</text>
-<rect x="788" y="252" width="110" height="48" rx="8" fill="#ffedd5" stroke="#fb923c"/><text x="843" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#9a3412">able</text>
-<text x="40" y="333" font-family="Arial,sans-serif" font-size="14" fill="#475569">A smaller token count alone does not establish better model quality.</text>
+<rect width="720" height="760" rx="18" fill="#f8fafc"/>
+<text x="36" y="52" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#172554">One string, different segmentations</text>
+<text x="36" y="88" font-family="Arial,sans-serif" font-size="21" fill="#475569">Schematic example, not a named production tokenizer.</text>
+<text x="40" y="145" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#334155">Input text</text>
+<rect x="40" y="165" width="640" height="82" rx="12" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="360" y="218" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#0f172a">unbelievable</text>
+<rect x="36" y="285" width="648" height="175" rx="16" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+<text x="60" y="326" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#1e3a8a">Segmentation A · 2 fragments</text>
+<rect x="60" y="350" width="180" height="76" rx="10" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="150" y="398" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#1e3a8a">un</text>
+<rect x="260" y="350" width="400" height="76" rx="10" fill="#dbeafe" stroke="#60a5fa"/>
+<text x="460" y="398" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#1e3a8a">believable</text>
+<rect x="36" y="490" width="648" height="175" rx="16" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+<text x="60" y="531" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#9a3412">Segmentation B · 3 fragments</text>
+<rect x="60" y="555" width="150" height="76" rx="10" fill="#ffedd5" stroke="#fb923c"/>
+<text x="135" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#9a3412">un</text>
+<rect x="225" y="555" width="230" height="76" rx="10" fill="#ffedd5" stroke="#fb923c"/>
+<text x="340" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#9a3412">believ</text>
+<rect x="470" y="555" width="190" height="76" rx="10" fill="#ffedd5" stroke="#fb923c"/>
+<text x="565" y="603" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#9a3412">able</text>
+<text x="40" y="710" font-family="Arial,sans-serif" font-size="20" fill="#475569">Fewer tokens alone do not prove better model quality.</text>
 </svg>

@@ -35,11 +35,11 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.callout-note title="A decision that seems obvious — until we look at the whole system"}
 Imagine two teams preparing a language model from the same corpus. They compare two tokenizers: the first turns the texts into shorter sequences. At first glance, the choice seems obvious: fewer tokens mean fewer positions to process and more text fitting into a context window of fixed size.
 
-But a tokenizer that produces shorter sequences may also require a larger vocabulary. Vocabulary size affects embedding parameters and, depending on the architecture, the output projection. A global average may also hide that one language or text type is represented much less efficiently than another.
+But a tokenizer that produces shorter sequences may also require a larger vocabulary. Vocabulary size affects vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. A global average may also hide that one language or text type is represented much less efficiently than another.
 
-**So which tokenizer should they choose?** They must compare the same texts, define what “shorter” means, measure model costs, and evaluate performance on the intended tasks. Compression is a useful signal, not a verdict.
+**So which tokenizer should they choose?** They must compare the same texts, define what “shorter” means, measure model costs, and evaluate performance on the intended tasks. A shorter token sequence is a useful signal, not a verdict.
 
-This page follows that problem: understand the mechanisms that produce segmentations, measure their effects, and build a comparison whose conclusions stay within the limits of its protocol.
+This page follows the decision: understand what segmentation changes, distinguish costs driven by sequence length from those driven by vocabulary size, and build a comparison whose conclusions stay within the protocol's limits.
 :::
 
 ::: {.chapter-lead}
@@ -60,7 +60,7 @@ By the end of this page, you will be able to:
 
 ## One text, three segmentations
 
-Take two occurrences of the same word: **unbelievable unbelievable**. To isolate the effect of segmentation, compare three schematic segmentations. They are constructed for explanation; they do not claim to reproduce any production tokenizer.
+A token is not necessarily a whole word: depending on the available vocabulary, a word may remain one unit or be split into reusable fragments. Take two occurrences of the same word: **unbelievable unbelievable**. To isolate the effect of segmentation, compare three schematic segmentations. They are constructed for explanation; they do not claim to reproduce any production tokenizer. In real tokenizers, boundaries may also depend on spaces and punctuation; they do not necessarily coincide with word boundaries.
 
 | Segmentation | Sequence for the two occurrences | Token positions | Distinct units in this toy vocabulary |
 |---|---|---:|---:|
@@ -74,15 +74,23 @@ Character-level segmentation uses few distinct entries but produces a long seque
 
 For a single occurrence of *unbelievable*, the text contains 12 UTF-8 bytes (the characters in this example are ASCII). Character-level segmentation therefore gives $12/12=1$ token per byte; the two subword segmentations give $2/12=1/6$ and $3/12=1/4$ token per byte, respectively. The inverse ratios are 1, 6, and 4 bytes per token. This makes the metric concrete, but it still does not measure compression in bits: it specifies neither a binary code nor a probabilistic model, and it does not generalize to Unicode text whose characters may occupy multiple bytes.
 
-A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [text-to-vectors practice trace](exercises-text-data.qmd#tokenizer-embedding-trace) reproduces the comparison.
+This ratio should not be confused with surprisal or entropy: surprisal is defined from an event's probability, while entropy averages surprisal under a distribution. A tokens-per-byte rate is neither; see [Measuring the unexpected](surprisal-information-content.qmd).
 
-In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases the size of the embedding tables and, depending on the architecture, the output projection. **Reducing the token count therefore does not automatically make the whole system cheaper.**
+A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. The denominator covers the entire prefix, including spaces and punctuation, because it is the text actually encoded. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) reproduces this observation.
 
-The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires understanding how segments are produced and measuring their effects beyond token count alone.
+In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. **Reducing the token count therefore does not automatically make the whole system cheaper.**
+
+The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires measuring the effects of segmentation beyond token count alone. The mechanisms that construct these segments are covered in [Tokenization strategies](tokenization-strategies.qmd).
+
+In the diagram, $d$ denotes the model's **hidden dimension**: the width of its internal representations. It is held fixed when isolating the effects of $T$ and $V$.
+
+![A tokenizer affects three distinct dimensions: sequence length, vocabulary size, and downstream quality.](../images/tokenizer-tradeoffs.svg){fig-alt="The same corpus passes through a tokenizer. Depending on the choice, sequence length T may decrease while vocabulary size V increases. These changes affect different costs; downstream quality must be measured separately on comparable tasks, languages, and budgets." fig-cap="Length, vocabulary, and quality answer different questions: no single ratio summarizes a tokenizer choice." width=100%}
+
+We will track three distinct quantities: **T** (number of positions), **V** (vocabulary size), and quality measured on the intended tasks.
 
 ## 1. Vocabulary size: architecture and budget
 
-A larger subword vocabulary can represent some texts with fewer tokens, but it changes more than sequence length. With hidden dimension $d$ and vocabulary size $V$, an input embedding table has $Vd$ parameters. A separate output projection over the vocabulary can add another $Vd$ parameters; tying input and output weights removes this duplicate parameter storage. The vocabulary projection still has to be computed. A larger $V$ can therefore increase parameter and memory costs even as it shortens sequences.
+A larger subword vocabulary can represent some texts with fewer tokens, but it changes more than sequence length. It also increases the amount of vocabulary-indexed parameter storage and the cost of the output projection. The magnitude depends on model dimension and whether input and output weights are tied. The input table is explained in [Embedding space](embedding-space.qmd); the output projection is covered in [Logits](logits.qmd). A larger $V$ can therefore increase storage and computation even as it shortens sequences.
 
 The training budget also changes what a comparison means:
 
@@ -97,7 +105,7 @@ Takase et al. studied SentencePiece unigram vocabularies from 5k to 500k on Engl
 
 Imagine an assistant that processes documents in several languages, with a limited context window and a latency constraint. The tokenizer that produces the fewest tokens on average is not necessarily the best choice: we need to know which cost decreases, which cost increases, and for which users.
 
-The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider two fictional tokenizers applied to the same text collection and paired with the same hidden dimension $d$:
+The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider two fictional tokenizers applied to the same text collection, holding the model's hidden dimension $d$ fixed between A and B:
 
 ### Worked example: fewer positions, larger vocabulary
 
@@ -105,13 +113,13 @@ The trade-off becomes concrete when sequence length is considered alongside voca
 |---|---:|---:|
 | Vocabulary size | $V$ | $4V$ |
 | Average sequence length | 120 positions | 80 positions |
-| Input embedding-table parameters | $Vd$ | $4Vd$ |
+| Vocabulary-indexed parameter storage | $\propto V$ | $\propto 4V$ |
 | Output-projection computation (logits, per training sequence) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Position pairs scored by dense attention (per head and layer) | $120^2$ | $80^2$ |
 
-These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For standard dense attention, the number of position pairs falls from $120^2$ to $80^2$, a ratio of $4/9$; this ratio concerns position pairs, not the total cost of the Transformer. But B's embedding table has four times as many parameters.
+These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For standard dense attention, the number of position pairs falls from $120^2$ to $80^2$, a ratio of $4/9$; this ratio concerns position pairs, not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
 
-Output-logit computation introduces another trade-off. In standard causal training, the output projection is applied at every position to produce a distribution over the vocabulary. At fixed hidden dimension, its cost is proportional to $T V d$: $120Vd$ for A versus $80 \times 4Vd = 320Vd$ for B, or $8/3$ times as much. This computation remains necessary when input and output weights are tied: tying avoids storing two separate matrices, but it does not eliminate the vocabulary projection. During generation, logits are usually computed only for the final position; the cost of that projection per generated token remains proportional to $Vd$.
+Output-logit computation introduces another trade-off. In standard causal training, the output projection is applied at every position to produce a distribution over the vocabulary. At fixed hidden dimension, its cost is proportional to $T V d$: $120Vd$ for A versus $80 \times 4Vd = 320Vd$ for B, or $8/3$ times as much. Tying input and output weights can reduce storage, but it does not remove the projection computation; see [Logits](logits.qmd) for the role of this layer. During generation, logits are usually computed only for the final position; the cost of that projection per generated token remains proportional to $Vd$.
 
 We therefore cannot conclude that B is cheaper overall. Total cost also depends on hidden dimension, layers, weight tying, attention implementation, hardware throughput, and the number of tokens processed during training. The table identifies which terms change; it does not add unlike costs into one score.
 
@@ -153,8 +161,8 @@ For fair comparison, report metrics by language and text type, and keep **repres
 A defensible comparison starts by fixing what must remain identical and making the experiment reproducible:
 
 1. Fix the texts, encoding, cleaning, and document handling.
-2. Record the exact tokenizer, package version, encoding identifier, and parameters.
-3. Compare visible tokens and sequence lengths; do not compare IDs across vocabularies as common semantic values.
+2. Record the exact tokenizer, package version, encoding name, and parameters.
+3. Compare visible fragments and sequence lengths; check that the observed boundaries use the same normalization and preprocessing conventions.
 4. Report distributions by language, script, and text type, not only a global average. To compare languages on the same content, use aligned parallel texts when possible; translations do not have the same raw length or necessarily the same lexical units. Native corpora answer a different question and should be analysed separately.
 5. Check vocabulary size, special tokens, coverage, and truncation.
 6. Evaluate downstream quality separately from latency, memory, throughput, and cost.
@@ -162,7 +170,7 @@ A defensible comparison starts by fixing what must remain identical and making t
 
 ### Reproduce the observations with real tokenizers
 
-The [text-to-vectors practice trace](exercises-text-data.qmd#tokenizer-embedding-trace) compares `gpt2` and `cl100k_base` on the same prefix with a pinned `tiktoken` version. To inspect a specific Hugging Face tokenizer separately, with an immutable repository revision, use the dedicated [GPT-2 probe](exercises-text-data.qmd#tokenizer-huggingface-probe). These exercises are not a representative corpus evaluation or a comparison of model quality.
+The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) compares `gpt2` and `cl100k_base` on the same prefix with a pinned `tiktoken` version. It exposes fragments and counts without introducing token IDs or vector lookup. This short comparison is not a representative corpus evaluation or a comparison of model quality.
 
 ### Build a defensible decision
 
@@ -171,7 +179,7 @@ A tokenizer choice should state the priority constraints and accepted trade-offs
 | Dominant constraint | Measures to prioritize | Essential check |
 |---|---|---|
 | Limited context window | Tokens per document and language | Does useful content fit after preprocessing? |
-| Model memory | Vocabulary size, embeddings, output head | Are input and output weights tied? |
+| Model memory | Vocabulary-indexed parameters and output head | Are input and output weights tied? |
 | Latency and throughput | Sequence length, tokenizer time, model time | Measure on the target hardware and batch |
 | Multilingual service | Metrics by language and text type | Do not let a global average hide disparities |
 | Task quality | Downstream scores by task and language | Compare under comparable budgets and protocols |
@@ -188,7 +196,7 @@ The detailed WordPiece and Unigram training and encoding mechanisms are covered 
 
 ## Practise
 
-The reproducible inspection of a real tokenizer and the exercises for the text → tokens → IDs pipeline are collected in the dedicated [Text data exercises](exercises-text-data.qmd#tokenizer-huggingface-probe). The practice collection can grow without making this story longer.
+The reproducible segmentation trace for a real tokenizer is available in [Text data exercises](exercises-text-data.qmd#tokenizer-segmentation-trace). Exercises on IDs and vectors remain in their dedicated lessons, without lengthening this story.
 
 ## Takeaways
 

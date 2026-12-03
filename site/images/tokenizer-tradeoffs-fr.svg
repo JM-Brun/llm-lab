@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1100" role="img" aria-labelledby="title desc">
+<title id="title">Les trois dimensions d'un choix de tokenizer</title>
+<desc id="desc">Un même corpus passe dans un tokenizer. Le choix agit sur la longueur de séquence T, la taille du vocabulaire V et la qualité en aval, qui doit être évaluée séparément. La longueur influence les coûts liés aux positions ; le vocabulaire influence les coûts liés aux représentations et à la projection de sortie.</desc>
+<rect width="720" height="1100" rx="22" fill="#f7f7f0"/>
+<text x="36" y="52" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#183b2c">Un tokenizer agit sur plusieurs dimensions</text>
+<text x="36" y="88" font-family="Arial,sans-serif" font-size="21" fill="#475569">Même corpus · mêmes usages visés · coûts distincts</text>
+<rect x="95" y="120" width="530" height="82" rx="14" fill="#e7eee8" stroke="#527b63" stroke-width="2"/>
+<text x="360" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#183b2c">Texte source / corpus fixe</text>
+<path d="M360 202 V232" stroke="#64748b" stroke-width="3"/>
+<path d="M350 222 L360 235 L370 222" fill="none" stroke="#64748b" stroke-width="3"/>
+<rect x="145" y="240" width="430" height="78" rx="14" fill="#245b42"/>
+<text x="360" y="288" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Choix du tokenizer</text>
+<text x="36" y="355" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#334155">Trois dimensions à comparer</text>
+<rect x="36" y="380" width="648" height="175" rx="16" fill="#e8f0e9" stroke="#4c8060" stroke-width="2"/>
+<rect x="36" y="380" width="12" height="175" rx="6" fill="#4c8060"/>
+<text x="68" y="420" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#245b42">Longueur de séquence · T</text>
+<text x="68" y="462" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#245b42">T peut baisser</text>
+<text x="68" y="500" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#183b2c">Coûts liés aux positions</text>
+<text x="68" y="532" font-family="Arial,sans-serif" font-size="20" fill="#334155">Attention dense : paires ∝ T² · Cache KV : ∝ T</text>
+<rect x="36" y="575" width="648" height="175" rx="16" fill="#edf0f7" stroke="#647aa4" stroke-width="2"/>
+<rect x="36" y="575" width="12" height="175" rx="6" fill="#647aa4"/>
+<text x="68" y="615" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#344b78">Taille du vocabulaire · V</text>
+<text x="68" y="657" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#344b78">V peut augmenter</text>
+<text x="68" y="695" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#263653">Coûts liés au vocabulaire</text>
+<text x="68" y="727" font-family="Arial,sans-serif" font-size="20" fill="#334155">Stockage ∝ V · Projection des logits : ordre de TVd</text>
+<rect x="36" y="770" width="648" height="175" rx="16" fill="#f5eee1" stroke="#b48a45" stroke-width="2"/>
+<rect x="36" y="770" width="12" height="175" rx="6" fill="#b48a45"/>
+<text x="68" y="810" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#80591f">Qualité en aval</text>
+<text x="68" y="852" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#80591f">À mesurer séparément</text>
+<text x="68" y="890" font-family="Arial,sans-serif" font-size="21" fill="#334155">Tâches et langues ciblées · Corpus et budgets comparables</text>
+<text x="68" y="922" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#80591f">Ne se déduit ni de T ni de V</text>
+<rect x="36" y="975" width="648" height="90" rx="14" fill="#183b2c"/>
+<text x="360" y="1015" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">Décider, c'est comparer ces dimensions</text>
+<text x="360" y="1045" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#ffffff">sous un budget explicite, pas minimiser un ratio.</text>
+</svg>

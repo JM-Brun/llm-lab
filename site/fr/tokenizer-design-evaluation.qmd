@@ -35,11 +35,11 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.callout-note title="Une décision qui semble évidente — jusqu'à ce qu'on regarde le système"}
 Imaginons deux équipes qui préparent un modèle de langage à partir du même corpus. Elles comparent deux tokenizers : le premier transforme les textes en séquences plus courtes. À première vue, le choix paraît évident : moins de tokens, c'est moins de positions à traiter et davantage de texte représentable dans un contexte de taille fixe.
 
-Mais un tokenizer qui produit des séquences plus courtes peut aussi nécessiter un vocabulaire plus grand. Or la taille du vocabulaire intervient dans les paramètres d'embedding et, selon l'architecture, dans la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
+Mais un tokenizer qui produit des séquences plus courtes peut aussi nécessiter un vocabulaire plus grand. Or la taille du vocabulaire intervient dans le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, dans le coût de la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
 
-**Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La compression est un indice utile, pas un verdict.
+**Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La réduction du nombre de tokens est un indice utile, pas un verdict.
 
-Cette page suit ce problème : comprendre les mécanismes qui produisent les segmentations, mesurer leurs effets, puis construire une comparaison dont les conclusions restent dans les limites du protocole.
+Cette page suit ce problème : comprendre ce que change une segmentation, distinguer les coûts qui dépendent de la longueur des séquences de ceux qui dépendent du vocabulaire, puis construire une comparaison dont les conclusions restent dans les limites du protocole.
 :::
 
 ::: {.chapter-lead}
@@ -60,7 +60,7 @@ Un tokenizer doit découper le même texte en unités que le modèle pourra trai
 
 ## Un même texte, trois segmentations
 
-Prenons deux occurrences du même mot : **unbelievable unbelievable**. Pour isoler l'effet du découpage, comparons trois segmentations schématiques. Elles sont construites pour l'explication : elles ne prétendent reproduire aucun tokenizer de production.
+Un token n'est pas nécessairement un mot entier : selon le vocabulaire disponible, un mot peut être conservé comme une unité ou découpé en fragments réutilisables. Prenons deux occurrences du même mot : **unbelievable unbelievable**. Pour isoler l'effet du découpage, comparons trois segmentations schématiques. Elles sont construites pour l'explication : elles ne prétendent reproduire aucun tokenizer de production. Dans un tokenizer réel, les frontières peuvent aussi dépendre des espaces et de la ponctuation ; elles ne coïncident donc pas nécessairement avec les frontières des mots.
 
 | Découpage | Séquence produite pour les deux occurrences | Positions-token | Unités distinctes dans ce mini-vocabulaire |
 |---|---|---:|---:|
@@ -74,15 +74,23 @@ Le découpage en caractères utilise peu d'entrées différentes, mais produit u
 
 Pour une seule occurrence de *unbelievable*, le texte contient 12 octets UTF-8 (les caractères de cet exemple sont ASCII). Le découpage caractère par caractère donne donc $12/12=1$ token par octet ; les deux segmentations en sous-mots donnent respectivement $2/12=1/6$ et $3/12=1/4$ token par octet. Les rapports inverses sont 1, 6 et 4 octets par token. Ce calcul rend la métrique concrète, mais ne mesure toujours pas une compression en bits : il ne tient compte ni d'un code binaire ni d'un modèle probabiliste, et il ne généralise pas aux textes Unicode dont les caractères peuvent occuper plusieurs octets.
 
-Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », l'encodage `gpt2` produit 15 tokens et `cl100k_base` en produit 11 avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique texte → vecteurs](exercises-text-data.qmd#tokenizer-embedding-trace) permet de reproduire cette comparaison.
+Ce ratio ne doit pas être confondu avec le surprisal ou l'entropie : le premier s'appuie sur la probabilité d'un événement, la seconde moyenne les surprisals sous une distribution. Un taux tokens/octet ne remplace ni l'un ni l'autre ; voir [Mesurer l'inattendu](surprisal-information-content.qmd).
 
-Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente la taille des tables d'embeddings et, selon l'architecture, celle de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
+Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », l'encodage `gpt2` produit 15 tokens et `cl100k_base` en produit 11 avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Le dénominateur porte sur le préfixe entier, espaces et ponctuation compris, puisqu'il s'agit du texte réellement encodé. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) permet de reproduire cette observation.
 
-La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut regarder les mécanismes qui produisent les segments, puis mesurer leurs effets au-delà du seul nombre de tokens.
+Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, le coût de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
+
+La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut mesurer les effets des segments au-delà du seul nombre de tokens. Les mécanismes qui construisent ces segments sont présentés dans [Stratégies de tokenisation](tokenization-strategies.qmd).
+
+Dans le schéma, $d$ désigne la **dimension cachée** : la largeur des représentations internes du modèle. Elle est supposée fixe lorsque l'on isole les effets de $T$ et $V$.
+
+![Un tokenizer agit sur trois dimensions distinctes : longueur de séquence, taille du vocabulaire et qualité en aval.](../images/tokenizer-tradeoffs-fr.svg){fig-alt="Le même corpus passe dans un tokenizer. Selon le choix, la longueur de séquence T peut diminuer et la taille du vocabulaire V augmenter. Ces changements influencent des coûts distincts ; la qualité en aval doit être mesurée séparément sur des tâches, langues et budgets comparables." fig-cap="La longueur, le vocabulaire et la qualité répondent à trois questions différentes : aucun ratio unique ne résume le choix d'un tokenizer." width=100%}
+
+On suivra donc trois grandeurs distinctes : **T** (nombre de positions), **V** (taille du vocabulaire) et la qualité mesurée sur les tâches visées.
 
 ## 1. Taille du vocabulaire : architecture et budget
 
-Un vocabulaire de sous-mots plus grand peut représenter certains textes avec moins de tokens, mais son effet ne se limite pas à la longueur des séquences. Avec une dimension cachée $d$ et un vocabulaire de taille $V$, la matrice d'embeddings d'entrée contient $Vd$ paramètres. Une projection de sortie distincte sur le vocabulaire peut ajouter $Vd$ paramètres ; lorsque les poids d'entrée et de sortie sont partagés, ce doublon de paramètres disparaît. En revanche, le calcul de la projection sur le vocabulaire reste nécessaire. Augmenter $V$ peut donc accroître le nombre de paramètres et la mémoire, même si les séquences raccourcissent.
+Un vocabulaire de sous-mots plus grand peut représenter certains textes avec moins de tokens, mais son effet ne se limite pas à la longueur des séquences. Il augmente aussi la quantité de paramètres indexés par le vocabulaire et le coût de la projection de sortie. L'ampleur dépend de la dimension du modèle et du partage éventuel des poids d'entrée et de sortie. La structure de la table d'entrée est expliquée dans [Espace des embeddings](embedding-space.qmd) ; le rôle de la projection de sortie est présenté dans [Logits](logits.qmd). Augmenter $V$ peut donc accroître le stockage et le calcul, même si les séquences raccourcissent.
 
 Le budget d'entraînement change également le sens de la comparaison :
 
@@ -97,7 +105,7 @@ Takase et al. ont étudié des vocabulaires unigrammes SentencePiece de 5 000 à
 
 Imaginons un assistant destiné à traiter des documents en plusieurs langues, avec une fenêtre de contexte limitée et une contrainte de latence. Le tokenizer qui produit le moins de tokens en moyenne n'est pas nécessairement le meilleur choix : il faut savoir quel coût diminue, quel coût augmente et pour quels utilisateurs.
 
-Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons deux tokenizers fictifs appliqués au même ensemble de textes et associés à la même dimension cachée $d$ :
+Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons deux tokenizers fictifs appliqués au même ensemble de textes, en maintenant la dimension cachée $d$ du modèle identique entre A et B :
 
 ### Exemple chiffré : moins de positions, vocabulaire plus grand
 
@@ -105,13 +113,13 @@ Le compromis devient concret lorsqu'on met en regard la longueur des séquences 
 |---|---:|---:|
 | Taille du vocabulaire | $V$ | $4V$ |
 | Longueur moyenne d'une séquence | 120 positions | 80 positions |
-| Paramètres de la table d'embeddings d'entrée | $Vd$ | $4Vd$ |
+| Stockage des paramètres indexés par le vocabulaire | $\propto V$ | $\propto 4V$ |
 | Calcul de la projection de sortie (logits, par séquence d'entraînement) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Paires de positions à scorer dans l'attention dense (par tête et par couche) | $120^2$ | $80^2$ |
 
-Ces nombres sont **un exemple construit**, pas les résultats d'un benchmark. Ils isolent plusieurs termes. B réduit la longueur moyenne d'un tiers. Pour une attention dense standard, le nombre de paires de positions passe de $120^2$ à $80^2$, soit un rapport de $4/9$ ; ce ratio concerne les paires de positions, pas le coût total du Transformer. Mais la table d'embeddings de B contient quatre fois plus de paramètres.
+Ces nombres sont **un exemple construit**, pas les résultats d'un benchmark. Ils isolent plusieurs termes. B réduit la longueur moyenne d'un tiers. Pour une attention dense standard, le nombre de paires de positions passe de $120^2$ à $80^2$, soit un rapport de $4/9$ ; ce ratio concerne les paires de positions, pas le coût total du Transformer. Mais le stockage des paramètres indexés par le vocabulaire est multiplié par quatre.
 
-Le calcul des logits introduit un compromis supplémentaire. En entraînement causal standard, la projection de sortie est appliquée à chaque position pour produire une distribution sur le vocabulaire. À dimension cachée fixée, son coût est de l'ordre de $T V d$ : $120Vd$ pour A, contre $80 \times 4Vd = 320Vd$ pour B, soit $8/3$ fois plus. Ce calcul ne disparaît pas lorsque les poids d'entrée et de sortie sont liés : le partage évite de stocker deux matrices distinctes, mais la projection doit toujours être calculée. En génération, les logits sont généralement calculés à la dernière position seulement ; le coût de cette projection par token généré reste proportionnel à $Vd$.
+Le calcul des logits introduit un compromis supplémentaire. En entraînement causal standard, la projection de sortie est appliquée à chaque position pour produire une distribution sur le vocabulaire. À dimension cachée fixée, son coût est de l'ordre de $T V d$ : $120Vd$ pour A, contre $80 \times 4Vd = 320Vd$ pour B, soit $8/3$ fois plus. Le partage éventuel des poids d'entrée et de sortie peut réduire le stockage, mais il ne supprime pas le calcul de projection ; voir [Logits](logits.qmd) pour le rôle de cette couche. En génération, les logits sont généralement calculés à la dernière position seulement ; le coût de cette projection par token généré reste proportionnel à $Vd$.
 
 On ne peut donc pas conclure que B est globalement moins cher. Le coût total dépend aussi de la dimension cachée, des couches, du partage des poids, de l'implémentation de l'attention, du débit matériel et du nombre de tokens traités pendant l'entraînement. Le tableau sert à repérer les termes qui changent, pas à additionner des coûts incomparables.
 
@@ -153,8 +161,8 @@ Pour une comparaison équitable, rapportez les métriques par langue et type de 
 Une comparaison défendable commence par fixer ce qui doit rester identique et par rendre l'expérience reproductible :
 
 1. Fixer les textes, l'encodage, le nettoyage et le traitement des documents.
-2. Enregistrer le tokenizer exact, la version du package, l'identifiant d'encodage et les paramètres.
-3. Comparer les tokens visibles et les longueurs ; ne pas comparer des IDs entre vocabulaires comme des valeurs sémantiques communes.
+2. Enregistrer le tokenizer exact, la version du package, le nom de l'encodage et les paramètres.
+3. Comparer les fragments visibles et les longueurs ; vérifier que les frontières observées utilisent les mêmes conventions de normalisation et de prétraitement.
 4. Ventiler les résultats par langue, écriture et type de texte, pas seulement par moyenne globale. Pour comparer des langues sur un même contenu, utiliser si possible des textes parallèles alignés ; une traduction n'a toutefois ni la même longueur brute ni nécessairement les mêmes unités lexicales. Des corpus natifs répondent à une autre question et doivent être analysés séparément.
 5. Contrôler la taille du vocabulaire, les tokens spéciaux, la couverture et la troncature.
 6. Évaluer séparément qualité en aval, latence, mémoire, débit et coût.
@@ -162,7 +170,7 @@ Une comparaison défendable commence par fixer ce qui doit rester identique et p
 
 ### Reproduire les observations sur des tokenizers réels
 
-La [trace pratique texte → vecteurs](exercises-text-data.qmd#tokenizer-embedding-trace) compare `gpt2` et `cl100k_base` sur le même préfixe avec une version figée de `tiktoken`. Pour inspecter séparément un tokenizer Hugging Face précis, avec dépôt et révision immuable, utiliser le [probe GPT-2 dédié](exercises-text-data.qmd#tokenizer-huggingface-probe). Ces exercices ne constituent pas une évaluation sur corpus représentatif ni une comparaison de qualité entre modèles.
+La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) compare `gpt2` et `cl100k_base` sur le même préfixe avec une version figée de `tiktoken`. Elle expose les fragments et les comptages, sans entrer dans les identifiants ni le lookup des vecteurs. Cette comparaison courte ne constitue pas une évaluation sur corpus représentatif ni une comparaison de qualité entre modèles.
 
 ### Construire une décision défendable
 
@@ -171,7 +179,7 @@ Un choix de tokenizer doit expliciter les contraintes prioritaires et les compro
 | Contrainte dominante | Mesures à examiner en priorité | Vérification indispensable |
 |---|---|---|
 | Fenêtre de contexte limitée | Tokens par document et par langue | Le contenu utile reste-t-il dans la fenêtre après prétraitement ? |
-| Mémoire du modèle | Taille du vocabulaire, embeddings et tête de sortie | Les poids d'entrée et de sortie sont-ils partagés ? |
+| Mémoire du modèle | Paramètres indexés par le vocabulaire et tête de sortie | Les poids d'entrée et de sortie sont-ils partagés ? |
 | Latence et débit | Longueur des séquences, temps de tokenisation et temps du modèle | Mesurer sur le matériel et le batch réellement visés |
 | Service multilingue | Métriques ventilées par langue et type de texte | Ne pas laisser la moyenne globale masquer les écarts |
 | Qualité d'une tâche | Scores en aval, par tâche et langue | Comparer à budgets et protocoles comparables |
@@ -188,7 +196,7 @@ Les mécanismes d'apprentissage et d'encodage de WordPiece et Unigramme sont dé
 
 ## S'exercer
 
-L'inspection reproductible d'un tokenizer réel et les exercices associés à la chaîne texte → tokens → identifiants sont regroupés dans la page dédiée [Exercices — Données textuelles](exercises-text-data.qmd#tokenizer-huggingface-probe). Cette page de pratique peut évoluer sans alourdir le récit.
+La trace reproductible de segmentation d'un tokenizer réel est disponible dans [Exercices — Données textuelles](exercises-text-data.qmd#tokenizer-segmentation-trace). Les exercices sur les identifiants et les vecteurs restent dans leurs pages propriétaires, sans alourdir ce récit.
 
 ## À retenir
 
