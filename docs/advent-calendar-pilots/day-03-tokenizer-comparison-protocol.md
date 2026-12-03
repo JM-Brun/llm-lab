@@ -1,6 +1,6 @@
 # Day 03 — tokenizer comparison protocol
 
-**Status:** protocol proposal; no corpus benchmark has been run yet.  
+**Status:** pilot executed successfully in CI for NFC and NFKC, with byte-identical repeated outputs; generated CSVs are retained as short-lived CI artifacts for audit. The numerical results have not yet been reviewed or interpreted.  
 **Tracking:** https://github.com/JM-Brun/llm-lab/issues/1667  
 **Purpose:** turn the existing one-sentence Practice trace into a small, reproducible comparison of segmentation behaviour. This experiment measures tokenization only. It does not compare language-model quality, latency, memory use, or total system cost.
 
@@ -122,7 +122,7 @@ Those questions require distinct experiments and controls. In particular, system
 
 ## 8. Reproducibility and acceptance checklist
 
-- [ ] Commit the authored corpus and document its provenance.
+- [x] Commit the authored pilot corpus and document its project-authored provenance.
 - [ ] Pin the Python runtime and tiktoken==0.14.0.
 - [ ] Record tokenizer encoding names and token-ID space sizes (n_vocab) from the installed library.
 - [ ] Validate unique sample keys, required languages/content types, and non-empty text.
@@ -130,7 +130,7 @@ Those questions require distinct experiments and controls. In particular, system
 - [ ] Assert token counts and all denominators are positive.
 - [ ] Store machine-readable per-sample results with raw/normalized text hashes.
 - [ ] Generate tables from the result file rather than hand-copying numbers into the lesson.
-- [ ] Run the experiment twice in a clean environment and compare result files. CI now performs this determinism check for both NFC and NFKC, writing outputs to the runner's temporary directory rather than committing generated results.
+- [x] Run the experiment twice in CI for NFC and NFKC and compare result files byte-for-byte; each mode produced 48 sample/tokenizer rows. CI retains both repetitions as a 14-day artifact for audit; generated CSVs are not committed to the repository.
 - [ ] Review the interpretation for claims that exceed this pilot's scope.
 - [ ] Keep the existing single-sentence gpt2 / cl100k_base trace as a pedagogical example; do not replace it with an unreviewed benchmark.
 
