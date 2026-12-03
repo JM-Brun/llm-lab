@@ -39,10 +39,16 @@ pedagogical_model:
         description: "Normalized weights form a weighted sum of value vectors for each query position."
         locator: "Computing the Attention Weights"
         inferred: false
+      - id: src-single-head-module
+        kind: implementation
+        description: "A PyTorch SelfAttention module packages the Q/K/V projections, score matrix, scaled softmax and value aggregation into one forward pass."
+        locator: "Self-Attention"
+        inferred: false
       - id: src-multi-head
         kind: architecture
-        description: "Several attention heads apply separate Q/K/V projections and their outputs are concatenated."
+        description: "A ModuleList instantiates independent SelfAttention modules; each processes the same input sequence and their outputs are concatenated along the feature dimension."
         locator: "Multi-Head Attention"
+        inferred: false
         inferred: false
       - id: src-causal-mask
         kind: mechanism
@@ -67,9 +73,13 @@ pedagogical_model:
         to: src-context-aggregation
         inferred: false
       - from: src-context-aggregation
-        type: replicated-across-heads-in
+        type: encapsulated-by
+        to: src-single-head-module
+        inferred: false
+      - from: src-single-head-module
+        type: instantiated-independently-within
         to: src-multi-head
-        inferred: true
+        inferred: false
       - from: src-scaled-softmax
         type: visibility-constrained-by
         to: src-causal-mask
@@ -110,10 +120,14 @@ pedagogical_model:
       function: normalization-and-aggregation
       moves: ["Apply dimension scaling, softmax and the weighted sum of values."]
     - order: 5
-      section: "Self-Attention and Multi-Head Attention"
+      section: "Self-Attention"
       function: modularization
-      moves: ["Encapsulate one head, then run several heads and concatenate their outputs."]
+      moves: ["Encapsulate the previously derived projections, scores, softmax and value aggregation in a PyTorch module."]
     - order: 6
+      section: "Multi-Head Attention"
+      function: parallel-composition
+      moves: ["Instantiate independent self-attention modules, apply them to the same sequence and concatenate their outputs."]
+    - order: 7
       section: "Causal Self-Attention"
       function: autoregressive-constraint
       moves: ["Mask future positions and compare post-softmax masking with score masking before softmax."]
@@ -181,7 +195,7 @@ items:
       complementarity: {level: high, rationale: "The sequential parameter-and-shape walkthrough complements the project's conceptual Q/K/V explanation."}
       pedagogical_value: {level: high, rationale: "It makes parameter matrices and dimensional compatibility explicit."}
       applicability: {level: high, rationale: "Can support the existing Build-oriented implementation route by reference."}
-      redundancy: {level: medium, rationale: "The equations overlap with existing Q/K/V sources; retain the distinct implementation sequence rather than duplicate exposition."}
+      redundancy: {level: moderate, rationale: "The equations overlap with existing Q/K/V sources; retain the distinct implementation sequence rather than duplicate exposition."}
       evidence_quality: {level: high, rationale: "Direct article equations and code are accessible."}
     classification:
       primary_theme: architectures-mechanisms
@@ -203,7 +217,7 @@ items:
       confidence: well-supported
       scope: "The article's equations, variance explanation and PyTorch implementation."
       assumptions: ["The variance explanation assumes approximately independent score terms with comparable variance."]
-      limitations: ["No independent numerical reproduction was performed."]
+      limitations: ["No independent numerical reproduction was performed.", "The article also describes the scale in terms of keeping attention-weight vector magnitudes similar; the more precise rationale is controlling the variance and scale of pre-softmax logits so softmax does not become excessively sharp under the stated assumptions."]
     technical_assessment: {status: qualified, rationale: "The scaled dot-product formula is standard; the variance argument is a motivating approximation, not a universal exact statement about trained Q/K distributions.", corroborating_sources: ["vaswani-et-al-attention-is-all-you-need-2017"]}
     pedagogical_assessment:
       learner_question: "How do Q and K determine which V information contributes to an output?"
@@ -213,7 +227,7 @@ items:
       complementarity: {level: high, rationale: "The numerical trace and explicit dimensions offer a concrete implementation lens alongside the existing conceptual treatment."}
       pedagogical_value: {level: high, rationale: "The sequence exposes intermediate tensors instead of presenting attention as one opaque formula."}
       applicability: {level: high, rationale: "Useful as a source reference for the existing scaled-dot-product lesson and Build module."}
-      redundancy: {level: medium, rationale: "Do not repeat the project's existing full score-softmax-aggregation derivation."}
+      redundancy: {level: moderate, rationale: "Do not repeat the project's existing full score-softmax-aggregation derivation."}
       evidence_quality: {level: high, rationale: "Directly inspected equations and code; no execution."}
     classification:
       primary_theme: architectures-mechanisms
@@ -267,7 +281,7 @@ items:
       complementarity: {level: high, rationale: "The comparison of two masking orders explains why the pre-softmax formulation is cleaner."}
       pedagogical_value: {level: high, rationale: "It makes the normalization consequence of masking explicit."}
       applicability: {level: high, rationale: "Supports the existing causal-mask explanation and attention implementation."}
-      redundancy: {level: medium, rationale: "The project already has causal-mask content; retain only the implementation comparison."}
+      redundancy: {level: moderate, rationale: "The project already has causal-mask content; retain only the implementation comparison."}
       evidence_quality: {level: high, rationale: "Directly inspected source code and displayed outputs; not executed."}
     classification:
       primary_theme: architectures-mechanisms
