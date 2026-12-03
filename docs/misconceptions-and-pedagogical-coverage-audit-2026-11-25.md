@@ -1,7 +1,7 @@
 # Audit des idées reçues sur les LLMs et plan de couverture pédagogique
 
-**Dernière revue :** 2026-12-02  
-**Statut :** six entrées pilotes bilingues, ancres de preuve et validateur ajoutés dans la PR #2008 ; rendu Quarto, CI et relecture apprenant restent à vérifier.  
+**Dernière revue :** 2026-12-03  
+**Statut :** le pilote P0 (six entrées bilingues, registre, validateur et intégration CI) est fusionné dans la PR #2008 ; CI, rendu Quarto et audit navigateur ciblé ont réussi. Trois expériences bornées ont ensuite été exécutées (EXP-01, EXP-04, EXP-05 ; PRs #2012, #2017, #2021) et l'index d'expériences a été actualisé par #2031. Le travail substantiel restant est l'audit P1 des neuf familles, suivi dans #1633. L'accessibilité manuelle et l'éventuel pilote apprenant restent séparés dans #1901 et #447.  
 **Périmètre :** idées reçues techniques, conceptuelles et sociotechniques sur les LLMs et les systèmes qui les utilisent.
 
 ## 1. Objectif et décision éditoriale
@@ -281,10 +281,12 @@ Une correction n'est pas seulement une réponse vrai/faux. Elle explique pourquo
 
 ## 8. Expériences pilotes proposées
 
-Ces expériences ne sont pas considérées comme réalisées. Elles doivent suivre [le protocole expérimental](experiment-protocol.md).
+Ces six protocoles ont été proposés initialement et suivent [le protocole expérimental](experiment-protocol.md). Depuis cette rédaction, des tranches reproductibles limitées ont été exécutées pour EXP-01 (#2012), EXP-04 (#2017) et EXP-05 (#2021). EXP-02, EXP-03 et EXP-06 restent des propositions. Les démonstrations exécutées ne constituent ni une évaluation d'un LLM entraîné ni une preuve de maîtrise apprenant.
 
 ### EXP-01 — Distribution, décodage et échantillon {#exp-01-distribution-decoding-sample}
 Question : à paramètres et contexte identiques, comment changent distribution et sorties lorsque température, top-k ou top-p changent ? Baseline : logits fixés et greedy. Variantes : températures, sampling, top-k, top-p. Mesures : distribution transformée, diversité, fréquences empiriques, reproductibilité. Contrôles : mêmes logits/prompts, graines et versions. Cibles : A03, D02–D07.
+
+**Exécution initiale :** PR #2012 a étendu l'expérience existante avec sampling catégoriel, fréquences empiriques (10 000 tirages, seed 42) et top-p=0.9. Le rapport reste limité à un vecteur de logits synthétique fixe ; il n'évalue ni qualité de texte, factualité, calibration ni capacité d'un modèle.
 
 ### EXP-02 — Décomposition Q/K/V
 Question : que change une modification indépendante de Q, K ou V lorsque les autres projections et le masque sont fixes ? Baseline : petite séquence et matrices explicites. Mesures : scores, poids, agrégation, sortie. Contrôles : dimensions et entrées fixes. Cibles : C01–C08.
@@ -295,8 +297,12 @@ Question : que conserve ou modifie le passage ID → embedding initial → état
 ### EXP-04 — Teacher forcing, scoring et génération
 Question : quelles entrées et cibles interviennent dans scoring, teacher forcing et génération ? Baseline : séquence courte avec logits inspectables. Variantes : préfixe observé vs token généré, décalage des cibles et masques. Mesures : contexte, cible, log-probabilité, loss et token réinjecté. Cibles : E01–E04, D02, F04.
 
+**Exécution initiale :** PR #2017 a exécuté un modèle bigramme synthétique déterministe, comparé scoring observé, génération libre, teacher forcing, gradient analytique et une mise à jour SGD, avec vérification par différences finies. La baisse de NLL est mesurée sur les mêmes trois cibles que le gradient ; elle ne démontre pas la généralisation.
+
 ### EXP-05 — Chaîne de récupération et exploitation {#exp-05-retrieval-use-chain}
 Question : à quel stade une information externe devient-elle disponible puis exploitable ? Variantes : stockée/non indexée ; indexée/non récupérée ; récupérée/non transmise ; transmise ; transmise avec conflit/bruit. Mesures : rappel/précision, présence dans contexte, fidélité et citations vérifiées. Cibles : F05–F07, G05–G06.
+
+**Exécution initiale :** PR #2021 a instrumenté six états d'une chaîne d'information avec un index lexical déterministe et un consommateur à règles. L'expérience rend observables les frontières stockage/indexation/récupération/transmission/exploitation ; elle ne mesure ni compréhension, factualité ou qualité de réponse d'un LLM.
 
 ### EXP-06 — Fluidité, confiance et exactitude
 Question : confiance exprimée, fluidité et justesse varient-elles ensemble sur des questions vérifiables ? Variantes : sources présentes/absentes, paraphrases, ambiguïtés, contradictions. Mesures : exactitude, abstention, calibration si probabilité interprétable, fidélité aux preuves. Cibles : G01–G10.
@@ -307,7 +313,7 @@ Privilégier des modèles jouets ou petits modèles locaux lorsque cela suffit. 
 
 ### P0 — Pilote bilingue et contrat minimal
 
-Le pilote documentaire des six cas A01, D04, E01, F05, G06 et H01 a été réalisé le 2026-11-27, puis rapproché de l'extraction source et des registres canoniques le 2026-12-02. La matrice détaillée et les décisions sont consignées dans [l'issue #1633](https://github.com/JM-Brun/llm-lab/issues/1633).
+Le pilote documentaire des six cas A01, D04, E01, F05, G06 et H01 a été réalisé le 2026-11-27, puis rapproché de l'extraction source et des registres canoniques le 2026-12-02. La matrice détaillée et les décisions sont consignées dans [l'issue #1633](https://github.com/JM-Brun/llm-lab/issues/1633). Le lot d'implémentation P0 est terminé et les contrôles automatisés finaux sont documentés en section 14.
 
 | Cas | Explication FR/EN | Activité FR/EN | Expérimentation FR/EN | Source Lin (2026) |
 |---|---:|---:|---|---|
@@ -328,18 +334,14 @@ Lin (2026) soutient directement A01, D04, E01 et H01, par les quatre items enreg
 
 Les dix IDs de concept retenus existent dans `data/concepts.yml` et leurs domaines dérivés sont tous déclarés dans `data/domains.yml`. Aucun ID de ressource n'est nécessaire : `data/resources.yml` décrit des ressources non-page, tandis que les preuves du pilote pointent vers des pages Quarto. Les six items d'extraction, l'identifiant de source, les références de concepts et les domaines ont été contrôlés ; aucune référence pendante n'a été détectée.
 
-**Pilote et première implémentation terminés dans la PR #2008 ; P0 de l'issue encore ouvert jusqu'à validation.**
+**Pilote et première implémentation terminés dans la PR #2008 ; CI, rendu Quarto et audit navigateur ciblé validés.**
 
 - Les six entrées sont dans `data/misconceptions.yml`, avec champs bilingues, concepts canoniques, références source/item facultatives et preuves localisées.
 - `site/tools/check_misconception_registry.py` contrôle les IDs, champs bilingues, concepts, paires source/item, pages publiées, ancres, langue, niveaux et critères locaux des activités de niveau 3. Il distingue les protocoles proposés des expériences exécutées.
 - `tests/knowledge/test_misconception_registry.py` couvre le registre courant et les principaux cas d'erreur.
 - Le contrôle est ajouté au workflow CI existant et produit une table de couverture dans le résumé du job ; aucun workflow distinct n'est créé.
 
-Restent à faire avant de clore P0 :
-1. obtenir un passage CI complet et corriger les éventuels défauts révélés ;
-2. rendre et inspecter les pages FR/EN et vérifier les ancres dans le site généré ;
-3. vérifier le rendu mobile et l'accessibilité des nouvelles questions et critères ;
-4. faire relire les activités par un novice et un lecteur technique ; ne pas assimiler cette revue à une preuve d'exécution des expériences.
+Le lot P0 est clos côté implémentation et validation automatisée. Les vérifications manuelles clavier/tactile/lecteur d'écran restent dans #1901 ; l'éventuel pilote apprenant reste dans #447, qui est lui-même soumis au gate de #1901. Ne pas ajouter de campagne de relecture novice/technique à cette issue.
 
 
 Aucune nouvelle page de cours n'est justifiée par ce pilote. Les exercices restent dans les pages dédiées à la pratique.
@@ -354,23 +356,20 @@ Aucune nouvelle page de cours n'est justifiée par ce pilote. Les exercices rest
 
 **Sortie P1 :** chaque idée prioritaire atteint niveau 2 ; les idées critiques choisies atteignent niveau 3 ; aucun simple related ne sert de preuve.
 
-### P2 — Valider par expérimentation et expérience apprenant
-1. Prioriser EXP-01, EXP-04 et EXP-05, puis EXP-02/03/06 selon valeur et coût.
-2. Implémenter les protocoles et enregistrer versions, résultats, limites et échecs.
-3. Faire relire par un novice et un lecteur technique.
-4. Vérifier la capacité à expliquer et transférer, pas seulement reconnaître.
+### P2 — Expérimentation et validation apprenant
+1. Trois tranches reproductibles sont désormais exécutées : EXP-01 (#2012), EXP-04 (#2017) et EXP-05 (#2021), avec rapports et limites explicites.
+2. Ne pas exécuter EXP-02/03/06 par simple complétude du catalogue ; exiger une question pédagogique distincte et un protocole utile.
+3. Garder les niveaux expérimentaux conservateurs : une exécution synthétique ne démontre ni qualité d'un LLM, ni généralisation, ni apprentissage apprenant. Réévaluer chaque entrée de data/misconceptions.yml selon la confusion précise qu'elle prétend couvrir.
+4. L'éventuelle validation apprenant relève de #447 ; l'accessibilité manuelle relève de #1901. Aucune campagne novice/technique indépendante n'est planifiée.
 
-**Sortie P2 :** au moins trois expériences reproductibles ; activités testées et révisées avec retours apprenants.
+**Sortie P2 :** trois démonstrations reproductibles avec résultats et limites documentés ; aucune revendication de transfert ou de maîtrise n'est déduite sans preuve correspondante.
 
-### P3 — Rendre la couverture navigable et maintenable
-1. Créer un index common-misconceptions FR/EN, généré depuis le registre.
-2. Organiser par confusion et mécanisme, pas comme une liste de slogans.
-3. Regrouper par famille, niveau, concept et couverture.
-4. Ajouter des renvois discrets depuis les cours lorsque cela aide.
-5. Documenter ajout, fusion, retrait et révision.
-6. Intégrer les contrôles au validateur/CI existant ; aucun workflow par idée reçue.
+### P3 — Navigation et maintenance
+1. L'index des expériences dans experiments/README.md référence désormais EXP-04 et EXP-05 en FR/EN (PR #2031 fusionnée).
+2. Différer l'index transversal bilingue des idées reçues jusqu'à ce que l'audit P1 démontre qu'il apporte une valeur au-delà du tableau de couverture CI.
+3. Réutiliser le validateur et la CI existants ; aucun workflow par idée reçue.
 
-**Sortie P3 :** index bilingue accessible et généré ; maintenance documentée ; CI signale références invalides et entrées sans preuve.
+**Sortie P3 :** seulement si justifié par l'usage, un index bilingue accessible et dérivé du registre ; aucune duplication des cours, activités ou expériences.
 
 ## 10. Gouvernance et maintenance
 
@@ -396,7 +395,7 @@ Indicateurs : entrées auditées/non auditées ; niveaux de couverture par famil
 
 ## 12. Prochaine action
 
-La prochaine tranche est la validation technique et éditoriale de la PR #2008 : CI, rendu Quarto, inspection des ancres et relecture ciblée. Après cette validation, décider si un index de site apporte une valeur supplémentaire au-delà du tableau de couverture déjà produit dans le résumé CI ; ne pas ajouter une page d'index par défaut. L'extension aux neuf familles attend les retours du pilote.
+La prochaine tranche substantielle est l'audit P1 des neuf familles A–I, suivi dans #1633 : vérifier les pages FR/EN et les activités existantes, distinguer mention/explication/preuve, puis corriger uniquement les lacunes démontrées. Ne pas refaire le pilote P0, ne pas créer de pages ni d'index avant cet audit. Les expériences EXP-01/04/05 sont déjà intégrées ; leurs limites doivent rester visibles.
 
 ## 12. Suivi de validation CI — 2026-12-02
 
@@ -470,7 +469,7 @@ Le défaut résiduel du schéma D04 (`anchor` au lieu de `anchors`) est donc cor
 - Les requêtes inter-graphes Q1–Q7 de l'issue #1233 restent un chantier indépendant et doivent être exécutées/documentées avant toute décision sur Q8–Q12.
 - Les revues d'accessibilité et d'expérience apprenant des issues #1901 et #447 restent des validations humaines distinctes.
 
-**État de décision :** la validation Python/CI et le rendu complet Quarto sont réussis sur le HEAD indiqué ; le job Quarto/browser n'est pas encore terminé. Aucune fusion ni clôture de l'issue n'est justifiée à ce stade.
+**État historique de décision au 2026-12-02 :** à cet instant, le job Quarto/browser était encore en cours ; le résultat final est consigné en section 14. Cette phrase est conservée comme journal de progression, pas comme statut courant.
 
 
 ## 14. Résultat de l'audit navigateur et état après fusion — 2026-12-02
@@ -512,4 +511,4 @@ L'issue [#1633](https://github.com/JM-Brun/llm-lab/issues/1633) reste ouverte : 
 - L'issue #1233 reste indépendante : exécuter et documenter Q1–Q7 avant de décider de Q8–Q12.
 - Les revues d'accessibilité et d'expérience apprenant des issues #1901 et #447 restent des validations humaines distinctes.
 
-**Décision :** P0 est implémenté, fusionné et validé par CI, rendu Quarto et audit navigateur automatisé. Les revues humaines et les expériences restent ouvertes ; l'issue #1633 ne doit donc pas être clôturée sur la seule base de la fusion.
+**Décision au 2026-12-02 :** P0 est implémenté, fusionné et validé par CI, rendu Quarto et audit navigateur automatisé. Les expériences EXP-01/04/05 ont depuis été exécutées dans les limites décrites en section 8. L'audit P1 des neuf familles reste ouvert dans #1633 ; l'accessibilité manuelle et l'éventuel pilote apprenant restent séparés dans #1901 et #447.
