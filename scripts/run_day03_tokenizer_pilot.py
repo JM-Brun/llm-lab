@@ -6,11 +6,11 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
-from importlib.metadata import version
 import json
 import platform
 import sys
 import unicodedata
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
