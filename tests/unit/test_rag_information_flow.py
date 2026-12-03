@@ -1,5 +1,6 @@
 """Regression tests for the EXP-05 information-flow trace."""
 
+import json
 import runpy
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "experiments/rag-information-flow/run.py"
+REPORT = ROOT / "reports/rag-information-flow.json"
 
 
 def _module():
@@ -113,3 +115,10 @@ def test_experiment_report_states_its_scientific_boundary() -> None:
     assert len(report["scenarios"]) == 6
     assert report["scenarios"][-1]["answer"] == "17 days"
     assert any("not a language model" in item for item in report["limitations"])
+
+
+def test_machine_readable_report_matches_experiment_execution() -> None:
+    report = _module()["run_experiment"]()
+    recorded = json.loads(REPORT.read_text(encoding="utf-8"))
+
+    assert recorded == report
