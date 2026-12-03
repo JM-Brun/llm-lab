@@ -42,15 +42,15 @@ The code uses `nn.Parameter(torch.rand(...))` and omits biases. These are didact
 
 The computational sequence is correctly decomposed:
 
-\\[
+\[
 Q=XW_Q,\quad K=XW_K,\quad V=XW_V
-\\]
+\]
 
-[
+\[
 S=QK^T,\quad A=\operatorname{softmax}(S/\sqrt{d_k}),\quad Z=AV
-]
+\]
 
-The article's variance argument explains why the scale grows with √(d_k): under its simplifying assumptions, the variance of a sum of (d_k) terms grows linearly with (d_k). This is a motivation for controlling score scale, not a guarantee that trained query/key coordinates are independent or identically distributed.
+The article gives a variance argument for √(d_k): under the stated simplifying assumptions, the dot product is a sum of d_k independent terms with variance about one, so the raw-score variance grows with d_k; division by √(d_k) brings that variance back to approximately one. This is the precise rationale to retain. The preceding sentence in the article, which describes the scaling as keeping the Euclidean length of the attention-weight vectors at a similar magnitude, is imprecise: the scale is applied to pre-softmax logits, not to the already-normalized attention-weight vectors. The intended effect is to control logit scale and avoid excessively sharp softmax distributions. The independence/unit-variance assumptions are a motivating approximation, not a guarantee about trained query/key coordinates.
 
 ### 3.3 Multi-head attention
 
@@ -75,7 +75,7 @@ The article's initial unmasked self-attention example can use every token in the
 
 ## 4. Pedagogical contribution and complementarity
 
-The source's main contribution is not a new attention concept. LLM Lab already has canonical Q/K/V, scaled-dot-product, multi-head and causal-mask concepts and bilingual lessons. Its complementary value is the *implementation trace*: parameter matrices → shapes → scores → scaling → softmax → weighted values, followed by two concrete extensions.
+The source's main contribution is not a new attention concept. LLM Lab already has canonical Q/K/V, scaled-dot-product, multi-head and causal-mask concepts and bilingual lessons. Its complementary value is the *implementation trace*: parameter matrices → shapes → scores → scaling → softmax → weighted values, followed by a single-head module, independent-head composition and two causal-mask implementations.
 
 Retain the source as an implementation-oriented reference and use it to support targeted clarifications in existing lessons where a genuine learner gap exists. Do not copy its complete derivation into another page, create duplicate concepts, or reproduce its figures/code.
 
@@ -105,7 +105,7 @@ Do not merge this source identity with the book or repository. A shared author a
 
 ## 7. Remaining work
 
-- [ ] Compare the new extraction against the current Q/K/V collection synthesis and pedagogical coverage matrix; add only genuinely complementary evidence.
+- [x] Compare the extraction against the Q/K/V collection synthesis and pedagogical coverage matrix. The implementation sequence is complementary; the core equations remain already covered. The scale wording caveat and the two masking orders are retained as source-review findings.
 - [ ] Check whether the existing scaled-dot-product lesson needs a concise note explaining why masking scores with `-inf` before softmax is preferable to zeroing normalized weights.
 - [ ] If the cross-attention section becomes accessible, inspect it directly before updating this review or extraction.
 - [ ] No code execution, figure audit or licence verification is claimed by this ingestion.
