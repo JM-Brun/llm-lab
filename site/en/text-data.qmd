@@ -82,7 +82,7 @@ A frequency study must state whether it counts lexical forms or units produced b
 | “I” | 1 | 13 | 1 ID | 13 positions |
 | “everything” | 1 | 1 | 2 IDs (every / thing) | 2 positions |
 
-The segmentation of “everything” is **a constructed example**, not a claim about the output of a particular tokenizer. It shows that one lexical type can produce several token types and occurrences. Conversely, one token type may be shared by several lexical forms, as in “talk”, “talking” and “talked”. The mapping between lexical types and token types is therefore not necessarily one-to-one.
+The segmentation of “everything” is **a constructed example**, not a claim about the output of a particular tokenizer. It shows that one lexical type can produce several token types and occurrences. Conversely, a subword such as “talk” could be shared by several lexical forms, depending on the tokenizer. The mapping between lexical types and token types is therefore not necessarily one-to-one.
 
 Normalization happens before counting: lowercasing merges case variants; not lemmatizing keeps inflected forms distinct. Token boundaries and IDs then depend on the selected tokenizer.
 
