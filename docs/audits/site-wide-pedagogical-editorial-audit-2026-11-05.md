@@ -168,3 +168,19 @@ A future session should:
 ## Lifecycle reconciliation — 2026-12-02
 
 This report is preserved as dated evidence. Its historical status tables, unchecked criteria and proposed execution order are not a live backlog. Current responsibilities and follow-up are recorded in the compatibility pointer at the original `docs/` path and in the linked GitHub issues. GitHub Issues/PRs remain the sole operational backlog.
+
+
+## Owner reconciliation — 2026-12-03
+
+This dated audit remains a coordination/evidence record; the issue references in its original coordination and continuation sections are historical, not a live action list. Current status was checked against GitHub:
+
+- #130 remains the P1 cross-cutting learning-design coordinator. It does not absorb specialist issue checklists.
+- #337 remains open for rendered curriculum/navigation reconciliation.
+- #329 remains open for human accessibility/semantics review of the exercise catalogue.
+- #341 remains open for tactile, screen-reader and zoom review of the bilingual homepage.
+- #320 is closed as a deliberately deferred low-priority browser review; do not treat it as an active owner.
+- #347 is closed; do not re-open the old prediction-to-learning review merely because this historical audit lists it.
+- #368 is closed; the bilingual page-template audit is complete and is not an active follow-up.
+- Route-wide Understand visual review is now reopened under #1729; figure-specific manual Q/K/V/computational-spine accessibility remains under #1901.
+
+The earlier recommendation to “reuse #320, #329, #341, and #347” is therefore superseded by this owner-state note. Reuse only the currently open, correctly scoped owners above. No new issue, parallel checklist, or bulk page rewrite is created.
