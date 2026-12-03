@@ -49,7 +49,6 @@ pedagogical_model:
         description: "A ModuleList instantiates independent SelfAttention modules; each processes the same input sequence and their outputs are concatenated along the feature dimension."
         locator: "Multi-Head Attention"
         inferred: false
-        inferred: false
       - id: src-causal-mask
         kind: mechanism
         description: "Future positions are excluded so each position can attend only to itself and earlier positions."
