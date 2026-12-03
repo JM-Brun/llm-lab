@@ -202,7 +202,7 @@ This normalization isolates the effect of $\alpha$:
 
 At rank 1,000, the relative frequencies are approximately $0.0079$, $0.001$ and $0.00013$, respectively. These are theoretical values, not linguistic observations. In a real corpus, the scale factor $C$ also depends on the number of occurrences and the chosen normalization.
 
-### Comparing published results
+### Comparing published results {#comparing-real-corpora}
 
 For an example comparing observed frequencies with Zipf and Zipf–Mandelbrot fits across two corpora, see Koplenig’s (2018) analysis in the [empirical-evaluation deep dive](zipf-law-deep-dive.qmd#empirical-evaluation).
 
