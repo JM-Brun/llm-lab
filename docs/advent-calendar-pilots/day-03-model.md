@@ -30,15 +30,19 @@ Faire émerger le compromis à partir d’une décision concrète : deux tokeniz
 
 ### 1.4 Noyau conceptuel et relations
 
-**Concepts canoniques candidats à relier dans le registre :**
-- tokenizer et tokenization — système et opération qui transforment le texte en unités et identifiants ;
-- subword-tokenization — segmentation en sous-mots ;
-- token-vocabulary — ensemble des unités disponibles ;
-- tokenizer-evaluation — évaluation d’un tokenizer selon des métriques et tâches explicites ;
-- token-fertility — nombre de tokens produits par unité de référence ;
-- multilingual-tokenization — comportement de la segmentation selon les langues et scripts.
+**Concepts canoniques actuellement associés à cette page dans `data/concepts.yml` :**
+- `tokenizer-evaluation` (**supporting**) — évaluation des propriétés intrinsèques du tokenizer et de leurs effets sur le coût et les performances en aval ;
+- `token-fertility` (**supporting**) — nombre moyen de tokens par unité de référence explicitement définie ;
+- `multilingual-tokenization` (**supporting**) — variation de la segmentation et du coût selon les langues, les écritures et les variations linguistiques.
 
-La présence d’un concept dans cette liste ne crée pas automatiquement une relation de prérequis. Les relations doivent rester celles définies et justifiées dans data/concepts.yml.
+Ces trois associations correspondent au rôle réel de cette page : elle traite de l'évaluation et des compromis, sans se substituer aux leçons qui définissent le tokenizer, la tokenisation, les sous-mots ou le vocabulaire.
+
+**Notions canoniques mobilisées comme contexte, mais dont la page n'est pas la ressource propriétaire :**
+- `tokenizer` et `tokenization` (**core**) — système et opération de transformation du texte, présentés dans `text-data` et `tokenization-strategies` ;
+- `subword-tokenization` (**core**) — famille de segmentation développée dans `tokenization-strategies` ;
+- `token-vocabulary` (**core**) — ensemble des unités et identifiants, défini dans `text-data` et `tokenization-strategies`.
+
+La mention d'une notion, même nécessaire au raisonnement, ne justifie pas à elle seule une association de ressource, une relation de prérequis ou un nouveau nœud. Les relations restent celles définies et justifiées dans `data/concepts.yml`.
 
 **Relations explicatives à préserver :**
 - la normalisation et la pré-tokenisation contraignent les unités candidates ;
@@ -90,14 +94,15 @@ model:
     practice_pages:
       - fr/exercises-text-data
       - en/exercises-text-data
-  candidate_concepts:
+  associated_concepts:
+    - tokenizer-evaluation
+    - token-fertility
+    - multilingual-tokenization
+  contextual_concepts:
     - tokenizer
     - tokenization
     - subword-tokenization
     - token-vocabulary
-    - tokenizer-evaluation
-    - token-fertility
-    - multilingual-tokenization
   related_models:
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md
   tags:
@@ -111,6 +116,9 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- Distinguer les concepts canoniques réellement mobilisés des pages simplement citées comme approfondissement.
+- `model.status: in-progress` décrit l'état de validation de ce modèle conceptuel ; il ne remplace pas le statut de publication des pages FR/EN, qui est `published` dans leurs métadonnées de page.
+- Le niveau éditorial `level:advanced` des deux pages décrit la profondeur de l'analyse (métriques, coûts couplés, comparaison et décision) ; il ne crée aucun prérequis technique ni dépendance envers les portes 01 ou 02. La page reste autonome et explicite ses repères d'entrée.
+- Distinguer les concepts associés comme ressources dans le registre des notions seulement mobilisées en contexte ; ne pas promouvoir automatiquement ces dernières en associations ou prérequis.
 - Vérifier les métriques et leurs dénominateurs ; ne pas assimiler longueur en tokens, taille du vocabulaire, coût système et qualité.
+- Le champ `experiment` du manifeste décrit une intention de pratique, pas une expérience déjà exécutée : ne pas le présenter comme un résultat disponible tant qu'une comparaison sur corpus n'est pas réalisée et documentée.
 - Toute modification de l’angle ou de la redistribution relève de #1667 ; la cohérence entre portes relève de #1513.
