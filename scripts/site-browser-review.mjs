@@ -152,9 +152,17 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
     .filter(([, language, slug]) => renderConfig.includes(`${language}/${slug}.qmd`))
     .map(([, language, slug]) => ({ language, page: `${slug}.html` }));
   for (const { language, page } of changedPageTargets) {
-    if (cases.some(testCase => testCase.lang === language && testCase.page === page)) continue;
+    // A page may already have one baseline case (usually desktop). Add every
+    // missing viewport/theme combination instead of treating any existing
+    // case as proof that the page's full responsive matrix is covered.
+    const existingVisualCases = new Set(cases
+      .filter(testCase => testCase.lang === language && testCase.page === page)
+      .map(testCase => `${testCase.label}/${testCase.theme}`));
     cases.push(...visualCases
-      .filter(testCase => testCase.lang === language)
+      .filter(testCase =>
+        testCase.lang === language &&
+        !existingVisualCases.has(`${testCase.label}/${testCase.theme}`)
+      )
       .map(testCase => ({ ...testCase, page, kind: "changed-page" })));
   }
   const changedCompanions = changedFiles
@@ -182,7 +190,7 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
-    const targetedReviewPages = new Set(["exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
+    const targetedReviewPages = new Set(["exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
     const sidebarPilotPages = new Set(["text-data.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "queries-keys-values.html"]);
     // A Quarto sidebar change must inspect the linked section entry and its children.
     // they share page-navigation, responsive, and rendered-math assertions.
@@ -199,6 +207,27 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
     ]);
     for (let i = cases.length - 1; i >= 0; i--) {
       if (!selectedPages.has(cases[i].page)) cases.splice(i, 1);
+    }
+    if (reviewScriptOnly) {
+      // A script-only audit change must exercise the full responsive matrix
+      // for the tokenizer pages whose coverage this script is responsible for.
+      for (const page of [
+        "tokenization-strategies.html",
+        "tokenizer-design-evaluation.html",
+        "tokenizer-multilingual-evaluation.html",
+      ]) {
+        for (const language of ["en", "fr"]) {
+          const existingVisualCases = new Set(cases
+            .filter(testCase => testCase.lang === language && testCase.page === page)
+            .map(testCase => `${testCase.label}/${testCase.theme}`));
+          cases.push(...visualCases
+            .filter(testCase =>
+              testCase.lang === language &&
+              !existingVisualCases.has(`${testCase.label}/${testCase.theme}`)
+            )
+            .map(testCase => ({ ...testCase, page, kind: "tokenizer-responsive-review" })));
+        }
+      }
     }
   } else {
     for (let i = cases.length - 1; i >= 0; i--) {
