@@ -39,12 +39,16 @@ Mais le second tokenizer peut avoir un vocabulaire plus petit. Or la taille du v
 
 **Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La compression est un indice utile, pas un verdict.
 
-Cette page suit ce problème : comprendre les mécanismes qui produisent les segmentations, mesurer leurs effets, puis construire une comparaison dont les conclusions restent dans les limites du protocole.
+Cette page suit ce problème : comprendre ce que change une segmentation, distinguer les coûts qui dépendent de la longueur des séquences de ceux qui dépendent du vocabulaire, puis construire une comparaison dont les conclusions restent dans les limites du protocole.
 :::
 
 ::: {.chapter-lead}
 Un tokenizer doit découper le même texte en unités que le modèle pourra traiter. Des unités plus longues réduisent souvent le nombre de positions à traiter, mais elles agrandissent le vocabulaire et peuvent augmenter d'autres coûts. Le bon choix n'est donc pas celui qui produit le moins de tokens à tout prix : c'est celui qui équilibre représentation, ressources de calcul et qualité sur les usages visés.
 :::
+
+![Un tokenizer agit sur trois dimensions distinctes : longueur de séquence, taille du vocabulaire et qualité en aval.](../images/tokenizer-tradeoffs-fr.svg){fig-alt="Le même corpus passe dans un tokenizer. Le choix influence la longueur de séquence T, la taille du vocabulaire V et la qualité en aval, qui doit être mesurée séparément. La longueur influe sur les coûts liés aux positions ; le vocabulaire influe sur les coûts liés aux représentations et à la projection de sortie." fig-cap="La longueur, le vocabulaire et la qualité répondent à trois questions différentes : aucun ratio unique ne résume le choix d'un tokenizer." width=100%}
+
+Deux variables ne doivent pas être confondues : **T**, le nombre de positions produites pour un texte, et **V**, la taille du vocabulaire disponible. Réduire T peut diminuer certains coûts liés à la séquence ; augmenter V peut accroître les coûts liés au vocabulaire. La qualité en aval constitue une troisième dimension, qui doit être évaluée sur les tâches visées.
 
 *Calendrier de l’Avent 2026 · Porte 3 · environ 15 minutes*
 
@@ -60,7 +64,7 @@ Un tokenizer doit découper le même texte en unités que le modèle pourra trai
 
 ## Un même texte, trois segmentations
 
-Prenons deux occurrences du même mot : **unbelievable unbelievable**. Pour isoler l'effet du découpage, comparons trois segmentations schématiques. Elles sont construites pour l'explication : elles ne prétendent reproduire aucun tokenizer de production.
+Un token n'est pas nécessairement un mot entier : selon le vocabulaire disponible, un mot peut être conservé comme une unité ou découpé en fragments réutilisables. Prenons deux occurrences du même mot : **unbelievable unbelievable**. Pour isoler l'effet du découpage, comparons trois segmentations schématiques. Elles sont construites pour l'explication : elles ne prétendent reproduire aucun tokenizer de production.
 
 | Découpage | Séquence produite pour les deux occurrences | Positions-token | Unités distinctes dans ce mini-vocabulaire |
 |---|---|---:|---:|
