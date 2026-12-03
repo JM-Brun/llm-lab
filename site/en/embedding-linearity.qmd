@@ -27,6 +27,8 @@ Two researchers inspect the activations of the same model. The first trains a li
 The first observation does not justify the second conclusion. A probe tests what an auxiliary model can decode from activations under a given protocol; by itself, it does not reveal the causal computation performed by the network. To understand the distinction, start with deliberately simple geometry, then return to LLM representations.
 :::
 
+*LLM Lab Advent Calendar 2026 · Door 4 · about 14 minutes*
+
 **Practice:** [Mathematical foundations exercises](exercises-foundations.qmd), including the distinction between linear decodability and functional use.
 
 ## What kind of linearity are we talking about?
