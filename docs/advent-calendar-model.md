@@ -88,7 +88,7 @@ Pour chaque histoire :
 6. vérifier les métadonnées et les liens vers les registres canoniques ;
 7. rendre les deux langues et inspecter les pages sur ordinateur et mobile ;
 8. vérifier accessibilité, navigation, figures, équations et liens ;
-9. conduire une relecture non spécialiste sans accompagnement et enregistrer les observations ;
+9. effectuer la lecture éditoriale du propriétaire et consigner les observations concrètes ;
 10. consigner une décision explicite : accepté, à réviser ou différé.
 
 Les validations techniques, scientifiques, visuelles, d’accessibilité et de compréhension apprenant sont des preuves distinctes. Un build vert ne vaut pas validation pédagogique.
