@@ -24,7 +24,7 @@
 <text x="453" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#344b78">Vocabulary size · V</text>
 <text x="453" y="402" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#344b78">V may rise</text>
 <text x="453" y="435" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#263653">Vocabulary-dependent costs</text>
-<text x="453" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Embedding parameters: Vd</text>
+<text x="453" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Vocabulary-indexed storage: ∝ V</text>
 <text x="453" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">Training logits: order of TVd</text>
 <text x="453" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">At each position during training</text>
 <rect x="825" y="320" width="340" height="220" rx="16" fill="#f5eee1" stroke="#b48a45" stroke-width="2"/>
