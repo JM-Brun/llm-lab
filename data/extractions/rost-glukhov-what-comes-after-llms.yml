@@ -77,7 +77,7 @@ items:
       secondary_themes: [scale-research]
       tags: [topic:transformer-limitations, topic:training-data, topic:inference-cost]
       concept_ids: []
-    candidate_destinations: {pages: [], concepts: []}
+    candidate_destinations: {pages: [fr/transformer-architectures, en/transformer-architectures, fr/hybrid-llm-architectures, en/hybrid-llm-architectures], concepts: []}
     disposition: clarify
   - id: rost-glukhov-what-comes-after-llms:selective-state-space-models
     kind: architecture
@@ -94,7 +94,7 @@ items:
       secondary_themes: [scale-research]
       tags: [topic:state-space-models, topic:mamba, method:selective-state-space]
       concept_ids: []
-    candidate_destinations: {pages: [], concepts: []}
+    candidate_destinations: {pages: [fr/hybrid-llm-architectures, en/hybrid-llm-architectures], concepts: []}
     disposition: integrate-by-reference
   - id: rost-glukhov-what-comes-after-llms:state-space-duality
     kind: claim
@@ -111,7 +111,7 @@ items:
       secondary_themes: [mathematical-tools-geometry]
       tags: [topic:mamba-2, topic:state-space-duality]
       concept_ids: []
-    candidate_destinations: {pages: [], concepts: []}
+    candidate_destinations: {pages: [fr/hybrid-llm-architectures, en/hybrid-llm-architectures], concepts: []}
     disposition: clarify
   - id: rost-glukhov-what-comes-after-llms:diffusion-language-models
     kind: architecture
@@ -145,7 +145,7 @@ items:
       secondary_themes: [mathematical-tools-geometry]
       tags: [topic:jepa, topic:latent-prediction, topic:world-models]
       concept_ids: []
-    candidate_destinations: {pages: [], concepts: []}
+    candidate_destinations: {pages: [fr/jepa-platonic-representation, en/jepa-platonic-representation], concepts: [platonic-representation-hypothesis]}
     disposition: clarify
   - id: rost-glukhov-what-comes-after-llms:hybrid-architectures
     kind: architecture
@@ -162,7 +162,7 @@ items:
       secondary_themes: [scale-research]
       tags: [topic:hybrid-architectures, topic:mixture-of-experts]
       concept_ids: []
-    candidate_destinations: {pages: [], concepts: []}
+    candidate_destinations: {pages: [fr/hybrid-llm-architectures, en/hybrid-llm-architectures], concepts: []}
     disposition: integrate-by-reference
   - id: rost-glukhov-what-comes-after-llms:post-transformer-forecast
     kind: claim
