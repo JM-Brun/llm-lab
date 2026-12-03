@@ -595,6 +595,84 @@ def query_concept(index: ProjectIndex, concept_id: str) -> CrossGraphQueryResult
     )
 
 
+@dataclass(frozen=True, slots=True)
+class PageConceptAssociation:
+    """An explicit reverse view of a concept's page-resource association."""
+
+    page_ref: str
+    concept_ref: str
+    concept_id: str
+    relation: str
+    basis: str
+    source_path: str
+    caveat: str
+
+
+@dataclass(frozen=True, slots=True)
+class PageCrossGraphQueryResult:
+    """Page-originating associations followed by their concept evidence results."""
+
+    page_id: str
+    associations: tuple[PageConceptAssociation, ...]
+    concept_results: tuple[CrossGraphQueryResult, ...]
+    gaps: tuple[EvidenceGap, ...] = ()
+
+
+def query_page(index: ProjectIndex, page_id: str) -> PageCrossGraphQueryResult:
+    """Resolve explicit page-to-concept associations, then query each concept's evidence.
+
+    The reverse association is navigational/resource metadata, not proof that every
+    associated concept or extraction item explains the page.
+    """
+    if page_id not in index.pages_by_id:
+        raise KeyError(f"Unknown published page: {page_id}")
+    if index.evidence_projection is None:
+        raise RuntimeError(
+            "Cross-graph evidence is not loaded; build ProjectIndex with include_evidence=True"
+        )
+
+    page_step = _page_step(index, page_id)
+    concepts = index.concepts_for_page(page_id)
+    associations = tuple(
+        PageConceptAssociation(
+            page_ref=page_step.ref,
+            concept_ref=f"concept:{concept['id']}",
+            concept_id=concept["id"],
+            relation="listed-as-concept-resource",
+            basis="concepts[].resources",
+            source_path="data/concepts.yml",
+            caveat=(
+                "Explicit page-resource association only; it does not establish that every "
+                "mapped concept or extraction item explains this page."
+            ),
+        )
+        for concept in concepts
+    )
+    concept_results = tuple(
+        query_concept(index, association.concept_id) for association in associations
+    )
+    gaps = ()
+    if not associations:
+        gaps = (
+            EvidenceGap(
+                kind="no-concept-association",
+                message=(
+                    "No canonical concept lists this page as a resource; no concept evidence "
+                    "paths were inferred from page text, tags or links."
+                ),
+                source_path="data/concepts.yml",
+                basis=("concepts[].resources",),
+            ),
+        )
+
+    return PageCrossGraphQueryResult(
+        page_id=page_id,
+        associations=associations,
+        concept_results=concept_results,
+        gaps=gaps,
+    )
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -603,15 +681,23 @@ def main(argv: list[str] | None = None) -> None:
         default=Path(__file__).resolve().parents[2],
         help="Repository root (defaults to the current checkout).",
     )
-    parser.add_argument(
+    query_group = parser.add_mutually_exclusive_group(required=True)
+    query_group.add_argument(
         "--concept",
         action="append",
-        required=True,
         help="Canonical concept ID to query; may be supplied more than once.",
+    )
+    query_group.add_argument(
+        "--page",
+        action="append",
+        help="Published page ID to query in reverse; may be supplied more than once.",
     )
     args = parser.parse_args(argv)
     index = ProjectIndex.build(args.root, include_evidence=True)
-    results = [query_concept(index, concept_id) for concept_id in args.concept]
+    if args.page:
+        results = [query_page(index, page_id) for page_id in args.page]
+    else:
+        results = [query_concept(index, concept_id) for concept_id in args.concept]
     print(json.dumps([asdict(result) for result in results], ensure_ascii=False, indent=2))  # noqa: T201
 
 
