@@ -1,6 +1,6 @@
 # Formative sequence: text to representations
 
-> **Status: integrated into the bilingual exercise hub and publicly rendered.** The hub's FR/EN desktop/mobile rendering and interaction checks passed in #329/#710. This does not replace the outstanding independent human subject-matter review of the TR-A/B/C answer keys, manual screen-reader and real touch-device review, or a learner evaluation; the activities are formative practice, not a validated instructional intervention. This document operationalizes issue [#220](https://github.com/JM-Brun/llm-lab/issues/220). It reuses canonical lesson content; it is not a new concept chapter. The three bundles are published in the exercise hub (see the integration record below); rendered review remains tracked in [#329](https://github.com/JM-Brun/llm-lab/issues/329), the canonical prerequisite-page review in [#320](https://github.com/JM-Brun/llm-lab/issues/320), and source-level foundational work in the now-closed [#82](https://github.com/JM-Brun/llm-lab/issues/82).
+> **Status: integrated into the bilingual exercise hub and publicly rendered.** FR/EN desktop/mobile rendering and interaction checks passed under #329/#710/#715. The project owner reviews content progressively during normal editorial reading; no separate independent reviewer or learner pilot is planned. Manual screen-reader, real-touch and remaining semantic checks stay with [#329](https://github.com/JM-Brun/llm-lab/issues/329). The activities are formative practice, not a validated instructional intervention. This document operationalizes issue [#220](https://github.com/JM-Brun/llm-lab/issues/220), reuses canonical lesson content and does not create a new concept chapter. The three bundles are published in the existing exercise hub; the canonical prerequisite-page browser review [#320](https://github.com/JM-Brun/llm-lab/issues/320) and foundational source/content work [#82](https://github.com/JM-Brun/llm-lab/issues/82) are closed.
 
 ## Design contract
 
@@ -8,7 +8,7 @@
 - Every prompt targets an observable operation: reconstruct, calculate, trace, predict, or diagnose.
 - Solutions distinguish what follows mathematically from what depends on an architecture or tokenizer.
 - The numerical embedding values are synthetic and reused from the canonical [embedding-space lesson](../site/en/embedding-space.qmd); they are not model parameters.
-- No score is interpreted as evidence of retention or mastery. Transfer is deliberately omitted until the first sequence is complete.
+- No score is interpreted as evidence of retention or mastery. No learner pilot or delayed transfer assessment is planned in this deliverable.
 
 ## Sequence map
 
@@ -501,13 +501,13 @@ Il s'agit de prédictions qualitatives, pas de garanties sur l'amplitude d'un ch
 ## Review and release checklist
 
 - [x] Verify every statement against the current canonical FR/EN pages.
-- [x] Independently recompute the TR-02 matrix selection and TR-03 shapes.
+- [x] Recompute the TR-02 matrix selection and TR-03 shapes independently from the stated IDs and matrix.
 - [x] Check mathematical notation and FR/EN content parity. The internal design document is not itself a learner-facing Quarto page.
 - [x] Review the three bundles as one progression; do not turn every internal draft subpart into a separate compulsory activity.
 - [x] Check that feedback diagnoses the reasoning error, not merely the wrong answer.
-- [x] The integrated exercise hub received FR/EN desktop/mobile rendered review under [#329](https://github.com/JM-Brun/llm-lab/issues/329) and #710, including all nine exercise IDs, MathJax, collapsed disclosures and keyboard activation. This verifies rendering and interaction, not scientific independence, screen-reader support, real touch-device behavior or learning outcomes.
+- [x] The integrated exercise hub received FR/EN desktop/mobile rendered review under [#329](https://github.com/JM-Brun/llm-lab/issues/329) and PRs #710/#715, including the ten stable IDs recorded by the browser report, MathJax, collapsed disclosures and keyboard activation. This verifies rendering and interaction, not screen-reader support, real touch-device behavior or learning outcomes.
 - [x] Integration decision completed: the three bundles are published in the existing bilingual exercise hub; no separate practice destination or duplicate concept pages were created.
-- [x] No transfer assessment is included; revisit it only after the first learning sequence is complete.
+- [x] No learner pilot or delayed transfer assessment is included or planned; do not infer retention or mastery from formative exercise performance.
 
 ## Source-level review record — 2026-11-03
 
@@ -516,8 +516,8 @@ Il s'agit de prédictions qualitatives, pas de garanties sur l'amplitude d'un ch
 - Checked TR-04 classifications and TR-06 controlled predictions against the fixed-lookup/contextualization distinction, architecture-dependent position handling, and causal masking.
 - Compared all six English/French prompt sections: numbered prompts, scaffold stages, claims, hints and feedback have matching structural counts; the substantive conclusions and worked values match.
 - The d/D notation bridge is explicit. Here d in the toy exercise denotes the feature-width role represented by D in the tensor reference; d_h remains the per-head width.
-- This is a source-level review in this session, not a second human expert review or learner evaluation. The bilingual site-render workflow passed in PR #325, but this internal Markdown design document is not itself rendered as a learner page.
-- Browser review after learner-facing integration is tracked in [#329](https://github.com/JM-Brun/llm-lab/issues/329); the canonical prerequisite-page review remains in [#320](https://github.com/JM-Brun/llm-lab/issues/320).
+- This is a source-level technical review, not a second human expert review or learner evaluation. The project owner performs any editorial approval progressively; it is not inferred from this review, PR merges or CI.
+- Browser review after learner-facing integration is tracked in [#329](https://github.com/JM-Brun/llm-lab/issues/329); the canonical prerequisite-page review [#320](https://github.com/JM-Brun/llm-lab/issues/320) is closed.
 
 ## Ownership and evidence
 
@@ -526,7 +526,7 @@ Il s'agit de prédictions qualitatives, pas de garanties sur l'amplitude d'un ch
 - Milestone mapping: [#87](https://github.com/JM-Brun/llm-lab/issues/87).
 - Reader-facing architecture: [#130](https://github.com/JM-Brun/llm-lab/issues/130).
 
-The source-level review above does not constitute a second human expert review or learner evidence. Learner-facing integration is recorded below; rendering and browser validation remain pending until [#329](https://github.com/JM-Brun/llm-lab/issues/329).
+The source-level review above does not constitute a second human expert review or learner evidence. The owner-led editorial review is progressive and no separate reviewer or learner pilot is planned. The automated/rendered checks are complete; the manual accessibility remainder stays in [#329](https://github.com/JM-Brun/llm-lab/issues/329).
 
 
 ## Learner-facing integration record — 2026-11-08
@@ -534,5 +534,5 @@ The source-level review above does not constitute a second human expert review o
 - The three bundles are published in the bilingual exercise hub: [French](../site/fr/exercises.qmd) and [English](../site/en/exercises.qmd), "Text data" collection, under the stable IDs TR-A, TR-B and TR-C.
 - Publication decision: a separate practice destination (the exercise hub), not embedding into lesson pages. Lesson self-checks are unchanged.
 - Formatting follows the hub pattern (collapsed progressive hints and worked solutions). Prompts, hints, worked values, misconception feedback and architectural qualifications are carried over unchanged from this document.
-- Rendered desktop/mobile review of the published pages is tracked in [#329](https://github.com/JM-Brun/llm-lab/issues/329); the canonical prerequisite-page review remains in [#320](https://github.com/JM-Brun/llm-lab/issues/320). Learner-pilot evidence remains downstream in [#447](https://github.com/JM-Brun/llm-lab/issues/447).
-- This record claims neither rendered review, independent second review, nor learner evidence; those gates remain open.
+- FR/EN desktop/mobile rendering and interaction checks are complete under [#329](https://github.com/JM-Brun/llm-lab/issues/329) (PRs #710/#715). Manual screen-reader, real-touch and remaining semantic checks remain with #329. The canonical prerequisite-page review [#320](https://github.com/JM-Brun/llm-lab/issues/320) is closed; no learner pilot or delayed transfer assessment is planned.
+- This record claims no learner-outcome evidence or independent second review. Owner approval is not inferred; manual accessibility checks remain separately tracked in #329.
