@@ -24,7 +24,7 @@ Use the following encodings through the same pinned tiktoken package:
 | cl100k_base | Later, larger vocabulary baseline |
 | o200k_base | More recent, larger vocabulary baseline |
 
-Pin the package to tiktoken==0.14.0, matching the existing Practice trace. Record the Python version, platform, package version, encoding names, and the tokenizer library's reported vocabulary sizes in the result metadata.
+Pin the package to tiktoken==0.14.0, matching the existing Practice trace. It is exposed as the optional project extra tokenizers. Install it with uv sync --extra tokenizers, or python -m pip install tiktoken==0.14.0 in an existing environment. Record the Python version, platform, package version, encoding names, and the tokenizer library's reported vocabulary sizes in the result metadata.
 
 This is a comparison of three encoding definitions exposed by one library, not a controlled comparison of model checkpoints. The encodings differ in training data, vocabulary, design history, and intended use; observed differences cannot be attributed to vocabulary size alone.
 
