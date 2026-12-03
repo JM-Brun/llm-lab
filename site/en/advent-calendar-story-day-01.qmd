@@ -202,9 +202,9 @@ This normalization isolates the effect of $\alpha$:
 
 At rank 1,000, the relative frequencies are approximately $0.0079$, $0.001$ and $0.00013$, respectively. These are theoretical values, not linguistic observations. In a real corpus, the scale factor $C$ also depends on the number of occurrences and the chosen normalization.
 
-### Comparing real corpora
+### Comparing published results
 
-A real curve is not a perfect straight line. **Figure 1 in Koplenig (2018)** presents observed frequencies in two corpora, each sampled at one million lexical occurrences: British English (the British National Corpus) and German (DeReKo), together with Zipf and Zipf–Mandelbrot fits. It allows us to compare observations with models, but not to attribute the differences to language alone: domain, corpus composition and counting conventions also matter. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+For an example comparing observed frequencies with Zipf and Zipf–Mandelbrot fits across two corpora, see Koplenig’s (2018) analysis in the [empirical-evaluation deep dive](zipf-law-deep-dive.qmd#empirical-evaluation).
 
 A second comparison helps visualize estimated parameters across five languages. The figure below reconstructs the **fitted curves** from the $\alpha$ exponents and $\beta$ offsets published by Lavi-Rotbain and Arnon (2023), for child-directed speech corpora.
 
@@ -212,11 +212,11 @@ A second comparison helps visualize estimated parameters across five languages. 
 
 *These curves are calculated from the published model parameters and normalized by the frequency at rank 1. They are not raw observed frequencies or a new fit to the data. Sample sizes and parameters are detailed in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).*
 
-In this study, the main estimates use at least **100,000 lexical occurrences**. For scale, that reference corpus is about **460 times larger** than our 217-occurrence passage. This provides a concrete reference point, not a universal threshold: the required size depends on corpus diversity, the rank range analyzed, the estimation method and the desired uncertainty. The authors compare corpora ranging from 353,104 to more than 6.3 million occurrences; the Zipf–Mandelbrot exponents for the five languages shown here range from 1.30 to 1.57. These values are not directly interchangeable with an exponent from a simple Zipf fit.
+In this study, the main estimates use at least **100,000 lexical occurrences**. For scale, that reference corpus is about **460 times larger** than our 196-occurrence passage. This is a concrete reference point, not a universal threshold. Detailed corpus sizes and parameters are given in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations). Zipf–Mandelbrot parameters are not directly interchangeable with an exponent from a simple Zipf fit.
 
 ### Checking estimate stability
 
-The 100,000-occurrence reference does not guarantee reliability by itself. To check whether an exponent is usable, compare nested samples from the same corpus, keeping the units, conventions, method and rank range fixed. Track the estimate of $\\alpha$, its uncertainty and the residuals. If added text reveals new rare forms or several regimes, a single straight line may remain inadequate. **Two related questions must remain distinct:** Heaps’ law describes how the number of types grows as occurrences accumulate; lexical richness concerns how to characterize vocabulary diversity.
+The 100,000-occurrence reference does not guarantee reliability by itself. Stability depends on the corpus, counting units, rank range and fitting method. Sample-size effects and nested-sample protocols are developed in the [Zipf’s law deep dive](zipf-law-deep-dive.qmd#sample-size-and-stability).
 
 
 ## 4. Corpus frequency and LLM prediction
@@ -271,7 +271,7 @@ An approximate straight line on a log-log plot is not enough to establish that t
 - **Linguistic conventions.** Inflected forms, compounds, contractions, characters and segmentation units change the number of types and their frequencies.
 - **Model choice.** A simple power law, a Zipf-Mandelbrot law or another model may describe the ends of the distribution differently.
 
-Estimation difficulties go beyond reading a plot. Piantadosi (2014), for example, discusses the value of separating samples used to estimate ranks and frequencies, while showing that residuals can retain structure. The method and figure are discussed in [the deep dive on empirical limits](zipf-law-deep-dive.qmd#empirical-evaluation).
+Piantadosi (2014) shows how dependence between ranks and frequencies estimated from the same sample affects fit evaluation. The method and residual analysis are detailed in [the empirical-limits deep dive](zipf-law-deep-dive.qmd#empirical-evaluation).
 
 The reasonable conclusion is therefore: **lexical frequencies often exhibit a Zipf-like regularity, but their exact shape depends on the data, units and analysis method.**
 
@@ -303,7 +303,6 @@ Zipf’s law is a descriptive model of the relation between a form’s rank and 
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — extension of the rank-frequency relation.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — critical review of regularities and estimation methods.
 - Lavi-Rotbain, O. and Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — multilingual study used in the comparison.
-- Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparison of six language corpora and associations with lexical richness.
 
 Historical bibliography and additional studies are collected in the [Zipf's law deep dive](zipf-law-deep-dive.qmd#sources).
 [Back to the Advent Calendar](scientific-calendar.qmd).
