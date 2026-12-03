@@ -128,7 +128,6 @@ This small example establishes a property of the transformed XOR dataset. It doe
 
 ### Research experiment — Decodability and generalization
 
-### Experiment B — Decodability and generalization
 
 For a language model and a precisely defined property:
 
