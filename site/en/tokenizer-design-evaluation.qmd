@@ -35,7 +35,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.callout-note title="A decision that seems obvious — until we look at the whole system"}
 Imagine two teams preparing a language model from the same corpus. They compare two tokenizers: the first turns the texts into shorter sequences. At first glance, the choice seems obvious: fewer tokens mean fewer positions to process and more text fitting into a context window of fixed size.
 
-But the second tokenizer may have a smaller vocabulary. Vocabulary size also affects embedding parameters and, depending on the architecture, the output projection. A global average may also hide that one language or text type is represented much less efficiently than another.
+But the second tokenizer may have a smaller vocabulary. Vocabulary size also affects vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. A global average may also hide that one language or text type is represented much less efficiently than another.
 
 **So which tokenizer should they choose?** They must compare the same texts, define what “shorter” means, measure model costs, and evaluate performance on the intended tasks. Compression is a useful signal, not a verdict.
 
@@ -74,7 +74,7 @@ Character-level segmentation uses few distinct entries but produces a long seque
 
 For a single occurrence of *unbelievable*, the text contains 12 UTF-8 bytes (the characters in this example are ASCII). Character-level segmentation therefore gives $12/12=1$ token per byte; the two subword segmentations give $2/12=1/6$ and $3/12=1/4$ token per byte, respectively. The inverse ratios are 1, 6, and 4 bytes per token. This makes the metric concrete, but it still does not measure compression in bits: it specifies neither a binary code nor a probabilistic model, and it does not generalize to Unicode text whose characters may occupy multiple bytes.
 
-A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [practice trace comparing the encodings](exercises-text-data.qmd#tokenizer-embedding-trace) reproduces this observation.
+A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) reproduces this observation.
 
 In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. **Reducing the token count therefore does not automatically make the whole system cheaper.**
 
@@ -157,8 +157,8 @@ For fair comparison, report metrics by language and text type, and keep **repres
 A defensible comparison starts by fixing what must remain identical and making the experiment reproducible:
 
 1. Fix the texts, encoding, cleaning, and document handling.
-2. Record the exact tokenizer, package version, encoding identifier, and parameters.
-3. Compare visible tokens and sequence lengths; do not compare IDs across vocabularies as common semantic values.
+2. Record the exact tokenizer, package version, encoding name, and parameters.
+3. Compare visible fragments and sequence lengths; check that the observed boundaries use the same normalization and preprocessing conventions.
 4. Report distributions by language, script, and text type, not only a global average. To compare languages on the same content, use aligned parallel texts when possible; translations do not have the same raw length or necessarily the same lexical units. Native corpora answer a different question and should be analysed separately.
 5. Check vocabulary size, special tokens, coverage, and truncation.
 6. Evaluate downstream quality separately from latency, memory, throughput, and cost.
@@ -166,7 +166,7 @@ A defensible comparison starts by fixing what must remain identical and making t
 
 ### Reproduce the observations with real tokenizers
 
-The [text-to-vectors practice trace](exercises-text-data.qmd#tokenizer-embedding-trace) compares `gpt2` and `cl100k_base` on the same prefix with a pinned `tiktoken` version. To inspect a specific Hugging Face tokenizer separately, with an immutable repository revision, use the dedicated [GPT-2 probe](exercises-text-data.qmd#tokenizer-huggingface-probe). These exercises are not a representative corpus evaluation or a comparison of model quality.
+The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) compares `gpt2` and `cl100k_base` on the same prefix with a pinned `tiktoken` version. It exposes fragments and counts without introducing token IDs or vector lookup. This short comparison is not a representative corpus evaluation or a comparison of model quality.
 
 ### Build a defensible decision
 
@@ -175,7 +175,7 @@ A tokenizer choice should state the priority constraints and accepted trade-offs
 | Dominant constraint | Measures to prioritize | Essential check |
 |---|---|---|
 | Limited context window | Tokens per document and language | Does useful content fit after preprocessing? |
-| Model memory | Vocabulary size, embeddings, output head | Are input and output weights tied? |
+| Model memory | Vocabulary-indexed parameters and output head | Are input and output weights tied? |
 | Latency and throughput | Sequence length, tokenizer time, model time | Measure on the target hardware and batch |
 | Multilingual service | Metrics by language and text type | Do not let a global average hide disparities |
 | Task quality | Downstream scores by task and language | Compare under comparable budgets and protocols |
@@ -192,7 +192,7 @@ The detailed WordPiece and Unigram training and encoding mechanisms are covered 
 
 ## Practise
 
-The reproducible inspection of a real tokenizer and the exercises for the text → tokens → IDs pipeline are collected in the dedicated [Text data exercises](exercises-text-data.qmd#tokenizer-huggingface-probe). The practice collection can grow without making this story longer.
+The reproducible segmentation trace for a real tokenizer is available in [Text data exercises](exercises-text-data.qmd#tokenizer-segmentation-trace). Exercises on IDs and vectors remain in their dedicated lessons, without lengthening this story.
 
 ## Takeaways
 
