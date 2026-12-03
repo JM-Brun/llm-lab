@@ -68,11 +68,11 @@ Le seuil $s=0{,}5$ sépare donc les deux classes dans cet espace transformé. La
 
 <div id="fig-advent-xor-linear-separability" class="row g-3" role="group" aria-label="Comparaison des espaces XOR avant et après transformation">
   <figure class="col-12 col-md-6">
-    <img src="../images/advent-xor-input-space.svg" alt="Espace d'entrée : les classes XOR alternent aux quatre sommets du carré. Aucune droite ne les sépare." class="img-fluid">
+    <img src="../images/advent-xor-input-space.svg" alt="Espace d'entrée : les classes XOR alternent aux quatre sommets du carré. Aucune droite ne les sépare." class="img-fluid w-100">
     <figcaption class="text-center small">Espace d'entrée (x1, x2) : les classes alternent, sans séparation linéaire.</figcaption>
   </figure>
   <figure class="col-12 col-md-6">
-    <img src="../images/advent-xor-feature-space.svg" alt="Espace transformé (u,v) : les points négatifs (0,0) et (2,1) sont séparés du point positif (1,0) par la droite u moins 2v égale 0,5." class="img-fluid">
+    <img src="../images/advent-xor-feature-space.svg" alt="Espace transformé (u,v) : les points négatifs (0,0) et (2,1) sont séparés du point positif (1,0) par la droite u moins 2v égale 0,5." class="img-fluid w-100">
     <figcaption class="text-center small">Espace transformé (u, v) : une droite sépare les classes.</figcaption>
   </figure>
 </div>
