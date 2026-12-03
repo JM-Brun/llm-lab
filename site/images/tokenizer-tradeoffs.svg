@@ -15,18 +15,18 @@
 <path d="M600 274 V292 H995 V310" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
 <rect x="35" y="320" width="340" height="220" rx="16" fill="#e8f0e9" stroke="#4c8060" stroke-width="2"/>
 <text x="58" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#245b42">Sequence length · T</text>
-<text x="58" y="402" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#245b42">T ↓</text>
+<text x="58" y="402" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#245b42">T may fall</text>
 <text x="58" y="435" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#183b2c">Position-dependent costs</text>
 <text x="58" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Dense attention: order of T²</text>
 <text x="58" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">KV cache: order of T</text>
 <text x="58" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">At fixed architecture and batch</text>
 <rect x="430" y="320" width="340" height="220" rx="16" fill="#edf0f7" stroke="#647aa4" stroke-width="2"/>
 <text x="453" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#344b78">Vocabulary size · V</text>
-<text x="453" y="402" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#344b78">V ↑</text>
+<text x="453" y="402" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#344b78">V may rise</text>
 <text x="453" y="435" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#263653">Vocabulary-dependent costs</text>
-<text x="453" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Embedding table: order of Vd</text>
-<text x="453" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">Output projection: order of TVd</text>
-<text x="453" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">Projection computed at each training position</text>
+<text x="453" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Embedding parameters: Vd</text>
+<text x="453" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">Training logits: order of TVd</text>
+<text x="453" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">At each position during training</text>
 <rect x="825" y="320" width="340" height="220" rx="16" fill="#f5eee1" stroke="#b48a45" stroke-width="2"/>
 <text x="848" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#80591f">Downstream quality</text>
 <text x="848" y="402" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#80591f">Measure separately</text>
