@@ -1,8 +1,82 @@
 ## Current corpus status — 2026-12-03
 
-### Verified current-corpus run — 2026-12-03
+### Current source/extraction counts — validator run #47148681990
 
-The opt-in inventory completed successfully on PR head `7a2907a78cf690133cdfe6a675f7449c9b424d7f`, GitHub Actions run [`47135970012`](https://github.com/JM-Brun/llm-lab/actions/runs/47135970012), attempt 1. The locator inventory and companion extraction-destination inventory both completed successfully. The run took 3 seconds for the locator report on Linux x64, CPython 3.12.16, PyYAML 6.0.3 and uv 0.13.7. Exact execution metadata is retained in [`extraction-locator-inventory-2026-12-03.metadata.json`](../reports/source-audits/extraction-locator-inventory-2026-12-03.metadata.json); the raw locator-shape report is [`extraction-locator-inventory-2026-12-03.json`](../reports/source-audits/extraction-locator-inventory-2026-12-03.json). The Actions artifact also contains the full destination/field JSON report (90-day retention).
+The canonical source-catalogue validator and source-to-knowledge report pass on the current corpus: **191 source records, 141 extraction files and 671 extraction items**. The report records 50 sources without extraction, 43 unknown publication dates, 152 unknown licence statuses, zero unknown extraction-source references, zero unknown concept references and zero scan-history status mismatches. This confirms corpus identity and item counts; it is not itself a locator-shape audit.
+
+### Verified current-corpus locator-shape run — 2026-12-03
+
+The opt-in inventory completed on PR #2043, head `ae0cf969c58b07acaf88a963f6bf5c086b7d1340`, GitHub Actions run [#47150294973](https://github.com/JM-Brun/llm-lab/actions/runs/47150294973), attempt 1. The locator inventory completed in **2 seconds** on Linux x64, CPython 3.12.16, PyYAML 6.0.3 and uv 0.13.7. The companion destination/field inventory also completed successfully; its full JSON was retained in the 90-day Actions artifact. Exact execution metadata and raw locator report are committed as [metadata](../reports/source-audits/extraction-locator-inventory-2026-12-03.metadata.json) and [JSON](../reports/source-audits/extraction-locator-inventory-2026-12-03.json).
+
+#### Corpus and locator structure
+
+| Measure | Result |
+|---|---:|
+| Canonical source records | 191 |
+| Extraction YAML files | 141 |
+| Extraction items | 671 |
+| Sources without extraction | 50 |
+| Items without locator | 0 |
+| Scalar locators | 0 |
+| Unsupported locator shapes | 0 |
+| Non-mapping extraction records | 0 |
+| Missing/invalid required locator fields | 0 |
+| YAML or record errors | 0 |
+| Unknown extraction source references | 0 |
+| Filename/source_id mismatches | 0 |
+
+All 141 declared extraction source IDs match their filename stems. The validator and inventory establish structural consistency; they do not prove that every locator resolves to the intended passage.
+
+#### Locator types and observed value shapes
+
+The corpus still has **17 locator types and 23 type × value-shape combinations**. The seven items added by the Glukhov extraction are all `section::opaque-text`; this is an already observed combination, so no new locator type, shape or schema rule is justified.
+
+| Locator type | Count | Observed value shapes |
+|---|---:|---|
+| `section` | 571 | 482 opaque text, 48 section-like, 25 line-reference-like, 16 page-number-like |
+| `page` | 28 | 18 HTTP(S) URLs, 10 page-number-like |
+| `timestamp` | 14 | 14 timestamp-like |
+| `chapter` | 11 | 11 timestamp-like |
+| `page-section` | 8 | opaque text |
+| `heading` | 7 | opaque text |
+| `figure` | 6 | 5 opaque text, 1 section-like |
+| `file` | 5 | opaque text |
+| `comment` | 4 | opaque text |
+| `paragraph` | 4 | opaque text |
+| `article` | 3 | opaque text |
+| `abstract` | 2 | opaque text |
+| `code` | 2 | opaque text |
+| `external-source` | 2 | opaque text |
+| `table` | 2 | 1 opaque text, 1 section-like |
+| `code-symbol` | 1 | opaque text |
+| `external-code` | 1 | opaque text |
+
+Locator mappings use keys `label,type,value` in **563** cases and `type,value` in **108** cases; `label` remains optional. `section` accounts for **85.1%** of the 671 locators and remains the dominant semantic review target.
+
+The previous stratified sample still covers every observed type and all 23 type × shape combinations. Because the new extraction adds only an already sampled shape, no additional sample family or locator grammar is required. The sample is coverage-oriented, not random, and is not a prevalence estimate.
+
+#### Companion destination and field inventory
+
+The companion report counts **191 sources, 141 extraction files and 671 items**. **553 items** have candidate destinations; there are **403 source-local teaching-route steps**. It reports zero unknown extraction source IDs, zero filename/source-ID mismatches, zero malformed records/items and zero unknown concept references.
+
+| Field | Records with field | References | Unique values |
+|---|---:|---:|---:|
+| Item `candidate_destinations.pages` | 553 | 1,188 | 110 |
+| Item `candidate_destinations.concepts` | 483 | 553 | 85 |
+| Source `related.pages` | 190 | 792 | 118 |
+| Source `related.concepts` | 190 | 721 | 112 |
+| Source `classification.concept_ids` | 190 | 711 | 110 |
+| Item `classification.concept_ids` | 507 | 972 | 97 |
+| Item `mapped_concepts` | 46 | 118 | 26 |
+| Item `target_resources` | 46 | 126 | 26 |
+
+The report also observes 73 records with `comparison.canonical_routes`, containing 195 route references and 49 distinct route strings. The `candidate_destinations.route_ids` key occurs in 218 records but has no values. This remains a report-only observation until its contract is clarified.
+
+All inventoried destination entries are structurally valid. `candidate_destinations` remain editorial proposals, not evidence that a destination page actually integrates a source. `mapped_concepts` and `target_resources` remain distinct authoring fields; source-local teaching routes are not canonical project routes. Unknown-concept reference counts are zero.
+
+### Historical locator-shape report — 140 files / 664 items (run #47135970012; pre-PR #2039)
+
+The opt-in inventory completed successfully on PR head `7a2907a78cf690133cdfe6a675f7449c9b424d7f`, GitHub Actions run [`47135970012`](https://github.com/JM-Brun/llm-lab/actions/runs/47135970012), attempt 1. The locator inventory and companion extraction-destination inventory both completed successfully. The run took 3 seconds for the locator report on Linux x64, CPython 3.12.16, PyYAML 6.0.3 and uv 0.13.7. The 140-file baseline's raw JSON and metadata remain available in the 90-day Actions artifact for run #47135970012. The canonical repository JSON/metadata paths now point to the refreshed 141-file run #47150294973; the companion destination/field JSON for each run is retained in its respective Actions artifact (90-day retention).
 
 #### Corpus and locator structure
 
@@ -44,7 +118,7 @@ The source-metadata pass also records one evidence-backed publication date and t
 
 Locator mappings use keys `label,type,value` in 556 cases and `type,value` in 108 cases. `label` remains optional. `section` accounts for 84.9% of all 664 locators and is therefore the dominant semantic review target.
 
-#### Stratified semantic sample — 2026-12-03
+#### Stratified semantic sample — 2026-12-03 (140-file baseline)
 
 A source-file sample covered all 17 observed locator types and all 23 type × value-shape combinations. This is coverage-oriented, not random, and is not a prevalence estimate.
 
@@ -453,3 +527,12 @@ Next:
 ### Lifecycle reconciliation — 2026-12-02
 
 The numbered “Next” items above are review leads from the 2026-11-30 report, not a maintained backlog. Current source-level dispositions and provenance work belong to [#1211](https://github.com/JM-Brun/llm-lab/issues/1211). Its 2026-11-30 snapshot records 41 sources without extraction: 23 marked integrated with source-specific dispositions, 6 reviewed, 10 deferred and 2 partially integrated. The earlier “18 integrated/no-extraction” queue is therefore not a current denominator. Keep collection membership with [#1306](https://github.com/JM-Brun/llm-lab/issues/1306), and claim/relation semantics with [#416](https://github.com/JM-Brun/llm-lab/issues/416) / [#512](https://github.com/JM-Brun/llm-lab/issues/512). The stratified locator sample remains evidence about observed shapes; it does not prove that every external locator resolves or supports its associated claim. Consult the live issues for current decisions and do not duplicate their checklists here.
+
+
+### Lifecycle reconciliation — 2026-12-03
+
+The one-time post-PR #2039 refresh is complete. The current full-corpus inventory is 141 files / 671 items, with 17 locator types and 23 type × value-shape combinations. The new extraction adds seven instances of an existing shape and does not justify a schema or validator change.
+
+The companion destination report now records 553 items with candidate destinations and 403 source-local teaching-route steps, with zero unknown concept references and zero malformed entries. These are structural/editorial metadata counts, not proof that each proposed destination is pedagogically appropriate or that each locator resolves.
+
+The opt-in inventory job was run once through the existing workflow; the PR title marker was restored before subsequent commits. No new workflow or validator was introduced. The inventory-refresh task in #1211 is complete. Remaining #1211 work concerns source-by-source metadata decisions and targeted semantic locator resolution, not another corpus-wide inventory until the corpus materially changes.
