@@ -1,3 +1,5 @@
+> **Status — 2026-12-03: historical protocol, not scheduled.** The project owner has decided not to run an external learner pilot, novice-review campaign or learner-data collection. This document preserves the earlier protocol for context only; it is not an active task or release gate and no learner-outcome evidence is claimed.
+
 # Historical learner-validation pilot protocol: text to Q/K/V attention
 
 **Status:** archived / not planned (2026-12-02). This protocol is retained as historical design material only. The project owner has chosen progressive editorial reading during normal project work; no independent participant recruitment, novice-reader campaign or external review is planned. Do not treat this protocol as an active task, release gate or evidence of learner outcomes.
