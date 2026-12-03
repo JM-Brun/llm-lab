@@ -201,7 +201,7 @@ Cette normalisation permet d'isoler l'effet de $\alpha$ :
 
 Au rang 1 000, les fréquences relatives sont respectivement d'environ $0{,}0079$, $0{,}001$ et $0{,}00013$. Ces nombres sont des valeurs théoriques, pas des observations linguistiques. Dans un corpus réel, le facteur d'échelle $C$ dépend aussi du nombre d'occurrences et de la normalisation choisie.
 
-### Confronter des résultats publiés
+### Confronter des résultats publiés {#comparer-des-corpus-reels}
 
 Pour un exemple de confrontation entre fréquences observées et ajustements de Zipf et Zipf–Mandelbrot sur deux corpus, voir l'analyse de Koplenig (2018) dans [l'approfondissement consacré à l'évaluation empirique](zipf-law-deep-dive.qmd#evaluation-empirique).
 
