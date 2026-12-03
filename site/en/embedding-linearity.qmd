@@ -68,11 +68,11 @@ The threshold $s=0.5$ therefore separates the two classes in the transformed spa
 
 <div id="fig-advent-xor-linear-separability" class="row g-3" role="group" aria-label="Comparison of XOR input and transformed feature spaces">
   <figure class="col-12 col-md-6">
-    <img src="../images/advent-xor-input-space.svg" alt="Input space: XOR classes alternate at the four square corners. No line separates them." class="img-fluid">
+    <img src="../images/advent-xor-input-space.svg" alt="Input space: XOR classes alternate at the four square corners. No line separates them." class="img-fluid w-100">
     <figcaption class="text-center small">Input space (x1, x2): classes alternate, with no linear separator.</figcaption>
   </figure>
   <figure class="col-12 col-md-6">
-    <img src="../images/advent-xor-feature-space.svg" alt="Transformed space (u,v): negative points (0,0) and (2,1) are separated from positive point (1,0) by the line u minus 2v equals 0.5." class="img-fluid">
+    <img src="../images/advent-xor-feature-space.svg" alt="Transformed space (u,v): negative points (0,0) and (2,1) are separated from positive point (1,0) by the line u minus 2v equals 0.5." class="img-fluid w-100">
     <figcaption class="text-center small">Transformed space (u, v): a line separates the classes.</figcaption>
   </figure>
 </div>
