@@ -208,6 +208,27 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
     for (let i = cases.length - 1; i >= 0; i--) {
       if (!selectedPages.has(cases[i].page)) cases.splice(i, 1);
     }
+    if (reviewScriptOnly) {
+      // A script-only audit change must exercise the full responsive matrix
+      // for the tokenizer pages whose coverage this script is responsible for.
+      for (const page of [
+        "tokenization-strategies.html",
+        "tokenizer-design-evaluation.html",
+        "tokenizer-multilingual-evaluation.html",
+      ]) {
+        for (const language of ["en", "fr"]) {
+          const existingVisualCases = new Set(cases
+            .filter(testCase => testCase.lang === language && testCase.page === page)
+            .map(testCase => `${testCase.label}/${testCase.theme}`));
+          cases.push(...visualCases
+            .filter(testCase =>
+              testCase.lang === language &&
+              !existingVisualCases.has(`${testCase.label}/${testCase.theme}`)
+            )
+            .map(testCase => ({ ...testCase, page, kind: "tokenizer-responsive-review" })));
+        }
+      }
+    }
   } else {
     for (let i = cases.length - 1; i >= 0; i--) {
       if (!changedPages.has(cases[i].page)) cases.splice(i, 1);
