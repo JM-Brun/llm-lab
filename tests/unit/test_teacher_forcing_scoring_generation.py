@@ -1,0 +1,81 @@
+"""Regression tests for the EXP-04 branch comparison."""
+
+import json
+import runpy
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "experiments/teacher-forcing-scoring-generation/run.py"
+REPORT = ROOT / "reports/teacher-forcing-scoring-generation.json"
+
+
+def _run_module() -> dict[str, object]:
+    return runpy.run_path(str(SCRIPT))
+
+
+def test_exp04_distinguishes_prefill_scoring_generation_and_training() -> None:
+    report = _run_module()["run_experiment"]()
+    measurement = report["measurement"]
+
+    assert measurement["prompt_ids"] == [0, 1]
+    assert measurement["teacher_forced_context_ids"] == [1, 2, 3]
+    assert measurement["teacher_forced_targets"] == [2, 3, 1]
+    assert measurement["generated_ids"] == [2, 3, 2]
+    assert measurement["generated_ids"] != measurement["continuation_targets"]
+
+    assert measurement["sequence_log_likelihood_nats"] == pytest.approx(-2.5563147592531505)
+    assert measurement["sequence_nll_nats"] == pytest.approx(2.5563147592531505)
+    assert measurement["mean_nll_nats"] == pytest.approx(0.8521049197510502)
+    assert measurement["training_loss_before_nats"] == pytest.approx(
+        measurement["mean_nll_nats"]
+    )
+    assert measurement["training_loss_after_nats"] < measurement["training_loss_before_nats"]
+    assert measurement["gradient_l2_norm"] > 0
+    assert measurement["parameter_delta_l2"] > 0
+    assert measurement["parameters_unchanged_after_scoring_and_generation"] is True
+
+
+def test_prefill_last_distribution_matches_first_teacher_forced_target() -> None:
+    measurement = _run_module()["run_experiment"]()["measurement"]
+    np.testing.assert_allclose(
+        measurement["prefill_last_position_probabilities"],
+        measurement["teacher_forced_probabilities"][0],
+        rtol=1e-14,
+        atol=1e-14,
+    )
+
+
+def test_exp04_cli_reproduces_machine_readable_report() -> None:
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT)],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    actual = json.loads(result.stdout)
+    recorded = json.loads(REPORT.read_text(encoding="utf-8"))
+
+    assert actual["experiment_id"] == recorded["experiment_id"] == "EXP-04"
+    assert actual["model"] == recorded["model"]
+    assert actual["measurement"] == recorded["measurement"]
+    assert actual["limitations"] == recorded["limitations"]
+
+
+def test_forward_rejects_context_ids_outside_bos_and_vocabulary() -> None:
+    module = _run_module()
+    weights = np.zeros((4, 3), dtype=np.float64)
+    with pytest.raises(ValueError, match="outside the vocabulary"):
+        module["forward"](weights, np.array([4], dtype=np.int64))
+
+
+def test_generation_rejects_non_integer_step_count() -> None:
+    module = _run_module()
+    weights = np.zeros((4, 3), dtype=np.float64)
+    with pytest.raises(ValueError, match="non-negative integer"):
+        module["generate_greedy"](weights, np.array([0], dtype=np.int64), 1.5)
