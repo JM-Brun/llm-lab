@@ -7,6 +7,8 @@
 
 ## Scope and access
 
+**Review status:** partial article-level scan; linked talk materials remain unreviewed. This distinction is also recorded in the canonical source catalogue and extraction metadata.
+
 The exact article was retrieved through its indexed full-body result. Direct page retrieval was unavailable. The indexed author-authored body includes the introduction, three talk descriptions, six numbered research questions and closing notes.
 
 This is a **pointer/roundup post**, not a paper or a technical tutorial. The three linked talks, slide decks, recordings, embedded Slide 18 and related economic article were not inspected in this pass. Their content must not be inferred from the short descriptions.
