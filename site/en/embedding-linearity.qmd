@@ -21,6 +21,12 @@ related: ["en/exercises-foundations"]
 tags: ["type:deep-dive", "destination:deepen", "topic:linearite-embeddings", "level:advanced", "language:en", "status:published"]
 -->
 
+::: {.callout-note title="Does a correct prediction reveal the network's computation?"}
+Two researchers inspect the activations of the same model. The first trains a linear classifier (a *probe*) and finds that it predicts a property correctly on held-out examples. They conclude that the property is represented along a direction. The second goes further: because the probe can recover it, the model must use it to produce its answer.
+
+The first observation does not justify the second conclusion. A probe tests what an auxiliary model can decode from activations under a given protocol; by itself, it does not reveal the causal computation performed by the network. To understand the distinction, start with deliberately simple geometry, then return to LLM representations.
+:::
+
 **Practice:** [Mathematical foundations exercises](exercises-foundations.qmd), including the distinction between linear decodability and functional use.
 
 ## What kind of linearity are we talking about?
@@ -94,16 +100,33 @@ Hewitt and Liang (EMNLP 2019) show that probe accuracy also depends on the probe
 
 A more powerful probe may recover more information, but then it becomes harder to attribute its performance to the structure of the representation itself.
 
-## 5. Reproducible experiments to add to the repository
+## 5. Reproducing the XOR result
 
-### Experiment A — XOR and representation
+The following calculation uses only the Python standard library. It verifies that the four examples become separable after the transformation $u=x_1+x_2$, $v=x_1x_2$. Non-separability in the original $(x_1,x_2)$ plane follows from the alternating arrangement of the four classes in the figure; the script does not train or analyse an LLM.
 
-1. Generate the four XOR points.
-2. Evaluate a linear classifier on the original coordinates.
-3. Add the feature $x_1x_2$ and evaluate the same type of classifier again.
-4. Compare against an MLP, clearly separating model capacity from representation quality.
+```python
+examples = [((0, 0), 0), ((0, 1), 1), ((1, 0), 1), ((1, 1), 0)]
 
-Expected result: the linear classifier fails in the original space but succeeds after the transformation. This demonstrates a geometric property; it is not direct evidence about LLM representations.
+for (x1, x2), target in examples:
+    u, v = x1 + x2, x1 * x2
+    score = u - 2 * v
+    prediction = int(score > 0.5)
+    print((x1, x2), (u, v), prediction)
+    assert prediction == target
+```
+
+Expected output:
+
+```text
+(0, 0) (0, 0) 0
+(0, 1) (1, 0) 1
+(1, 0) (1, 0) 1
+(1, 1) (2, 1) 0
+```
+
+This small example establishes a property of the transformed XOR dataset. It does not, by itself, demonstrate anything about the activation geometry of a language model.
+
+### Research experiment — Decodability and generalization
 
 ### Experiment B — Decodability and generalization
 
