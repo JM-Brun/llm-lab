@@ -88,7 +88,7 @@ Comment passer de la probabilité attribuée à un token observé à une quantit
 
 À contexte fixé, le modèle produit une distribution prédictive. Le surprisal mesure l'information d'une cible particulière sous cette distribution ; l'entropie en est la moyenne attendue ; la NLL additionne les contributions d'une continuation observée.
 
-```{.mermaid}
+\`\`\`{.mermaid}
 flowchart TD
     C["Contexte c"] --> P["Distribution prédictive pθ(· | c)"]
     P --> Y["Cible observée y"]
@@ -96,29 +96,29 @@ flowchart TD
     P --> H["Entropie : surprisal moyen"]
     S --> T["Répéter sur les préfixes successifs"]
     T --> N["NLL : score de la continuation"]
-```
+\`\`\`
 
 **Les trois niveaux à ne pas confondre**
 
 | Objet | Question | Quantité |
 |---|---|---|
-| Une cible observée | Quelle probabilité le modèle lui attribue-t-il ? | Surprisal : $ -\log_b p_\theta(y\mid c) $ |
-| Une distribution | Quel surprisal moyen attendre avant de connaître l'issue ? | Entropie : $ \mathbb{E}[-\log p(X\mid c)] $ |
+| Une cible observée | Quelle probabilité le modèle lui attribue-t-il ? | Surprisal : $-\log_b p_\theta(y\mid c)$ |
+| Une distribution | Quel surprisal moyen attendre avant de connaître l'issue ? | Entropie : $\mathbb{E}[-\log p(X\mid c)]$ |
 | Une continuation observée | Quel score probabiliste reçoit la séquence complète ? | NLL : somme des log-probabilités négatives |
 
 **Le mécanisme mathématique**
 
 Pour une séquence de tokens dépendants, la règle de chaîne conserve le contexte qui s'allonge :
 
-\\[
+$$
 p_\theta(y_{1:T}\mid c)=\prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t})
-\\]
+$$
 
 En prenant le logarithme négatif, le produit devient une somme de surprisals conditionnels. L'additivité simple $I(x,y)=I(x)+I(y)$ concerne, elle, le cas d'événements indépendants.
 
 **Repères numériques et unités**
 
-- Dans la distribution jouet de la page, (p_\theta(\text{Vous}\mid c)=0{,}60), donc (I_\theta\approx0{,}737) bit.
+- Dans la distribution jouet de la page, $p_\theta(\text{Vous}\mid c)=0{,}60$, donc $I_\theta\approx0{,}737$ bit.
 - Pour les trois tokens illustratifs « Vous », « savez », « , », les probabilités conditionnelles fictives $0{,}60$, $0{,}50$ et $0{,}80$ donnent une probabilité jointe $0{,}24$ et un surprisal total d'environ $2{,}06$ bits.
 - La base du logarithme fixe l'unité : base 2 → bits ; base $e$ → nats ; base 10 → hartleys.
 
@@ -205,7 +205,7 @@ où $p_\theta(y\mid c)$ est la probabilité conditionnelle attribuée à $y$ par
 $$
 I_\theta(\text{Vous}\mid c)
 =-\log_2 p_\theta(\text{Vous}\mid c)
-=-\log_2$0{,}60$
+=-\log_2(0{,}60)
 \approx 0{,}737\text{ bit}.
 $$
 
@@ -414,7 +414,7 @@ $$
 Son surprisal total vaut donc :
 
 $$
-I_\theta(y_{1:3}\mid c)=-\log_2$0{,}24$\approx2{,}06\text{ bits}=0{,}74+1+0{,}32.
+I_\theta(y_{1:3}\mid c)=-\log_2(0{,}24)\approx2{,}06\text{ bits}=0{,}74+1+0{,}32.
 $$
 
 Le calcul se lit dans les deux sens : les trois probabilités conditionnelles se multiplient pour donner la probabilité de la continuation ; leurs trois surprisals s'additionnent pour donner son surprisal total. Les deux opérations expriment la même information sous deux formes mathématiques complémentaires. Ces quelque $2{,}06$ bits décrivent le score de cette séquence sous le modèle considéré. Ils ne sont pas l'entropie de la distribution du modèle.
