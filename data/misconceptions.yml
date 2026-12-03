@@ -104,11 +104,11 @@ misconceptions:
 
         experiment:
           level: 2
-          rationale: "EXP-01 définit baseline, variantes, mesures et contrôles, mais n'a pas été exécutée."
+          rationale: "EXP-01 a été exécutée sur un vecteur de logits synthétique fixe (10 000 tirages, seed 42) ; elle illustre température et sélection, mais ne teste pas directement l'invariance des paramètres d'un LLM."
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-01-distribution-decoding-sample
-              status: proposed
+              status: implemented
 
       en:
         explanation:
@@ -128,7 +128,7 @@ misconceptions:
 
         experiment:
           level: 2
-          rationale: "EXP-01 specifies a baseline, variants, measurements, and controls, but has not been run."
+          rationale: "EXP-01 was run on one fixed synthetic logits vector (10,000 draws, seed 42); it illustrates temperature and selection but does not directly test parameter invariance in an LLM."
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-01-distribution-decoding-sample
@@ -262,11 +262,11 @@ misconceptions:
 
         experiment:
           level: 2
-          rationale: "EXP-05 définit les conditions et mesures d'une expérience de chaîne RAG, mais n'a pas été exécutée."
+          rationale: "EXP-05 a instrumenté six états d'une chaîne avec un index lexical déterministe et un consommateur à règles ; elle rend les frontières observables, sans mesurer la compréhension d'un LLM."
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
-              status: proposed
+              status: implemented
 
       en:
         explanation:
@@ -290,7 +290,7 @@ misconceptions:
 
         experiment:
           level: 2
-          rationale: "EXP-05 specifies conditions and measurements for a RAG-chain experiment, but has not been run."
+          rationale: "EXP-05 instrumented six states of an information chain with a deterministic lexical index and a rule-based consumer; it makes the boundaries observable without measuring LLM understanding."
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
@@ -338,11 +338,11 @@ misconceptions:
 
         experiment:
           level: 2
-          rationale: "EXP-05 propose un protocole pour isoler récupération, transmission et exploitation ; il n'a pas été exécuté."
+          rationale: "EXP-05 a instrumenté six états d'une chaîne d'information ; elle rend observables récupération, transmission et exploitation, sans mesurer la factualité ni la qualité d'une réponse de LLM."
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
-              status: proposed
+              status: implemented
 
       en:
         explanation:
@@ -366,7 +366,7 @@ misconceptions:
 
         experiment:
           level: 2
-          rationale: "EXP-05 proposes a protocol to isolate retrieval, transmission, and use; it has not been run."
+          rationale: "EXP-05 instrumented six states of an information chain; it makes retrieval, transmission, and use observable without measuring factuality or the quality of an LLM answer."
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
