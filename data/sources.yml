@@ -8435,3 +8435,52 @@ sources:
       audit_records:
         - docs/source-reviews/nathan-lambert-post-training-open-models-talks-2026-12.md
         - data/extractions/nathan-lambert-interconnects-post-training-open-models-talks-2026.yml
+
+  - id: nathan-lambert-cornell-post-training-talk-2026
+    title: "Pushing Frontiers in Open Language Model Post-Training"
+    creators: ["Nathan Lambert"]
+    source_type: talk-slides
+    identifiers: {}
+    canonical_url: "https://natolambert.com/slides/2026/cornell-post-training/talk#1"
+    publisher: "Cornell University"
+    publication_date: "2026-11-20"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training, inference-efficiency]
+      tags:
+        - topic:post-training
+        - topic:reinforcement-learning
+        - topic:reasoning-efficiency
+        - topic:rl-scaling-laws
+        - topic:multi-agent-systems
+        - modality:talk-slides
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [research-agenda, historical-context, theory]
+      audiences: [practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [post-training-open-models]
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Retrieved the indexed text of the complete 52-slide Cornell presentation, including its three-part structure, post-training history, compute allocation discussion, six open research problems, examples and concluding reflections."
+          - "Registered as a companion primary presentation to Nathan Lambert's 2026-11-30 Interconnects roundup; no separate concept graph or learner-facing integration was created."
+        limitations:
+          - "The slide text was inspected through indexed page content; the complete rendered slide deck and all visual assets were not independently inspected."
+          - "Referenced papers, datasets, model reports, compute estimates and third-party charts were not independently verified or reproduced."
+          - "No experiments or code were executed."
+          - "No licence or permission to reuse slide text, figures or charts was established; retain link-only handling."
+    related:
+      pages: [fr/post-training, en/post-training, fr/deepen, en/deepen]
+      concepts: []
+      audit_records:
+        - docs/source-reviews/nathan-lambert-cornell-post-training-talk-2026-12.md
