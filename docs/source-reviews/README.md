@@ -65,6 +65,12 @@ The current concept model adds 21 tokenization-specific concepts and typed relat
 | Damien Benveniste — “How LLMs Encode Token Position” | Short-form comparison of learned absolute vectors, sinusoids, RoPE and ALiBi; distinguishes positional information from causal visibility | [Source review](aiedge-positional-encoding-2026-11.md) · [Structured extraction](../../data/extractions/aiedge-how-llms-encode-token-position-2026.yml) · [Cross-source synthesis](../source-syntheses/positional-encoding-source-synthesis-2026-11-26.md) | Partial indexed scan only; full article, figures, examples and implementation remain uninspected |
 | Jothi Moorthy — “When you type a prompt, the LLM sees numbers, not words” | Five-stage prompt → token IDs → embeddings → Transformer → next-token overview | [Source review](jothi-moorthy-llm-processing-linkedin-2026-11.md) | Author text inspected; infographic and comments not inspected; redundant with the bilingual Understand path, so no canonical integration |
 
+## LLM programming, evaluation and prompt optimization
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Damien Benveniste — “How DSPy Searches for Better Prompts” | Demonstration search, joint instruction/demo configuration search and reflective prompt evolution; distinguishes scalar scores from diagnostic feedback | [Source review](aiedge-dspy-prompt-optimization-2026-12.md) | Partial indexed scan only; full article, detailed optimizer procedures, numerical cost analysis, figures, code and linked references remain uninspected; no extraction or curriculum change |
+
 ## How to navigate the evidence
 
 1. **Catalogue** — source identity, version, scan history, rights and links to related artifacts.

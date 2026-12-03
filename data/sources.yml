@@ -8539,3 +8539,53 @@ sources:
       concepts: []
       audit_records:
         - docs/source-reviews/nathan-lambert-cornell-post-training-talk-2026-12.md
+
+  - id: aiedge-how-dspy-searches-for-better-prompts-2026
+    title: "How DSPy Searches for Better Prompts"
+    creators: ["Damien Benveniste"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://newsletter.theaiedge.io/p/how-dspy-searches-for-better-prompts"
+    publisher: "The AiEdge Newsletter"
+    publication_date: "2026-11-30"
+    updated_date: null
+    language: en
+    version: "Indexed search snapshot inspected 2026-12-03"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training, inference-efficiency]
+      tags:
+        - topic:prompt-optimization
+        - tool:dspy
+        - method:bootstrap-few-shot-with-random-search
+        - method:mipro-v2
+        - method:gepa
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [method, architecture, pedagogy]
+      audiences: [learner, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: deferred
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Indexed search snapshot: title, author, publication date, subtitle, introductory explanation and article outline."
+          - "Indexed descriptions of BootstrapFewShotWithRandomSearch, MIPROv2 and GEPA, including the distinction between scalar scores and diagnostic feedback."
+          - "The stated running example: rewrite documentation questions, retrieve passages, then answer with evidence."
+          - "The six visible section headings, including candidate retention and search-cost discussion."
+        limitations:
+          - "Direct retrieval of the canonical article URL returned an access error; the complete article body and section-level explanations were not available."
+          - "No equations, numerical examples, figures, code, comments or outbound references were inspected beyond the indexed summary."
+          - "The search snapshot is sufficient for a preliminary source review, not a complete reconstruction or atomic claim extraction."
+          - "Optimizer details, implementation/API versions, experimental setup and cost calculations remain unverified."
+          - "No text, figure, code or data reuse permission was established; retain link-only."
+    related:
+      pages: []
+      concepts: []
+      audit_records:
+        - docs/source-reviews/aiedge-dspy-prompt-optimization-2026-12.md
