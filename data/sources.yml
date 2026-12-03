@@ -8639,7 +8639,7 @@ sources:
     title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
     creators: ["Albert Gu", "Tri Dao"]
     source_type: paper
-    identifiers: {arxiv: "2312.00752", doi: "10.48550/arXiv.2312.00752}
+    identifiers: {arxiv: "2312.00752", doi: "10.48550/arXiv.2312.00752"}
     canonical_url: "https://arxiv.org/abs/2312.00752"
     publisher: "arXiv"
     publication_date: "2023-12-01"
@@ -8679,7 +8679,7 @@ sources:
     title: "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality"
     creators: ["Tri Dao", "Albert Gu"]
     source_type: paper
-    identifiers: {arxiv: "2405.21060", doi: "10.48550/arXiv.2405.21060}
+    identifiers: {arxiv: "2405.21060", doi: "10.48550/arXiv.2405.21060"}
     canonical_url: "https://arxiv.org/abs/2405.21060"
     publisher: "ICML 2024 / Proceedings of Machine Learning Research"
     publication_date: "2024-05-31"
