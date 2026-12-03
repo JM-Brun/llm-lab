@@ -70,7 +70,9 @@ Le tokenizer transforme le texte en unités discrètes du vocabulaire. Les IDs i
 
 </details>
 
-### Trace de segmentation — comparer deux encodages {#tokenizer-segmentation-trace}
+<a id="tokenizer-segmentation-trace"></a>
+
+### Trace de segmentation — comparer deux encodages {#ex-text-data-tokenizer-segmentation}
 
 Cette trace est volontairement limitée au découpage : elle affiche les fragments, le nombre de tokens et le rapport tokens/octet pour un même texte. Elle ne présente ni les identifiants internes ni les vecteurs.
 
