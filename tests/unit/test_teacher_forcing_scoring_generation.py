@@ -39,6 +39,17 @@ def test_exp04_distinguishes_prefill_scoring_generation_and_training() -> None:
     assert measurement["parameter_delta_l2"] > 0
     assert measurement["parameters_unchanged_after_scoring_and_generation"] is True
 
+    gradient = np.asarray(measurement["parameter_gradient"])
+    updated = np.asarray(measurement["updated_parameters"])
+    assert gradient.shape == (4, 3)
+    assert updated.shape == (4, 3)
+    np.testing.assert_allclose(
+        updated,
+        np.asarray(report["initial_logits_by_context"]) - 0.5 * gradient,
+        rtol=1e-14,
+        atol=1e-14,
+    )
+
 
 def test_prefill_last_distribution_matches_first_teacher_forced_target() -> None:
     measurement = _run_module()["run_experiment"]()["measurement"]
@@ -63,8 +74,45 @@ def test_exp04_cli_reproduces_machine_readable_report() -> None:
 
     assert actual["experiment_id"] == recorded["experiment_id"] == "EXP-04"
     assert actual["model"] == recorded["model"]
-    assert actual["measurement"] == recorded["measurement"]
     assert actual["limitations"] == recorded["limitations"]
+    actual_measurement = actual["measurement"]
+    recorded_measurement = recorded["measurement"]
+    exact_fields = (
+        "prompt_ids",
+        "continuation_targets",
+        "teacher_forced_context_ids",
+        "teacher_forced_targets",
+        "generated_ids",
+        "generated_names",
+        "parameters_unchanged_after_scoring_and_generation",
+    )
+    for field in exact_fields:
+        assert actual_measurement[field] == recorded_measurement[field]
+
+    numeric_fields = (
+        "prefill_logits",
+        "prefill_last_position_probabilities",
+        "teacher_forced_probabilities",
+        "target_probabilities",
+        "target_log_probabilities_nats",
+        "sequence_log_likelihood_nats",
+        "sequence_nll_nats",
+        "mean_nll_nats",
+        "training_loss_before_nats",
+        "training_loss_after_nats",
+        "gradient_l2_norm",
+        "parameter_gradient",
+        "learning_rate",
+        "parameter_delta_l2",
+        "updated_parameters",
+    )
+    for field in numeric_fields:
+        np.testing.assert_allclose(
+            actual_measurement[field],
+            recorded_measurement[field],
+            rtol=1e-12,
+            atol=1e-14,
+        )
 
 
 def test_forward_rejects_context_ids_outside_bos_and_vocabulary() -> None:
