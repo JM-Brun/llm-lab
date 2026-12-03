@@ -76,6 +76,78 @@ $$
   <span>This page follows the <em>scoring / evaluation</em> branch: the continuation tokens are known. Generation and training reuse the predictive distribution, but serve different objectives.</span>
 </div>
 
+## Skeleton view — review in a few minutes {#skeleton-review}
+
+::: {.skeleton-review}
+
+**Guiding question**
+
+How do we turn the probability assigned to an observed token into a quantity of information, and then into a score for a continuation?
+
+**Central idea**
+
+For a fixed context, the model produces a predictive distribution. Surprisal measures the information of one particular target under that distribution; entropy is its expected average; NLL adds the contributions of an observed continuation.
+
+```{.mermaid}
+flowchart TD
+    C["Context c"] --> P["Predictive distribution pθ(· | c)"]
+    P --> Y["Observed target y"]
+    Y --> S["Surprisal −log pθ(y | c)"]
+    P --> H["Entropy: average surprisal"]
+    S --> T["Repeat over successive prefixes"]
+    T --> N["NLL: continuation score"]
+```
+
+**Three levels that must not be conflated**
+
+| Object | Question | Quantity |
+|---|---|---|
+| One observed target | What probability does the model assign to it? | Surprisal: \\( -\log_b p_\theta(y\mid c) \\) |
+| A distribution | What average surprisal should we expect before the outcome is known? | Entropy: \\( \mathbb{E}[-\log p(X\mid c)] \\) |
+| An observed continuation | What probabilistic score does the complete sequence receive? | NLL: sum of negative log-probabilities |
+
+**The mathematical mechanism**
+
+For a sequence of dependent tokens, the chain rule retains the growing context:
+
+\\[
+p_\theta(y_{1:T}\mid c)=\prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t})
+\\]
+
+Taking the negative logarithm turns the product into a sum of conditional surprisals. Simple additivity (I(x,y)=I(x)+I(y)) applies to independent events.
+
+**Numerical and unit landmarks**
+
+- In the page's toy distribution, (p_\theta(\text{Vous}\mid c)=0.60), so (I_\theta\approx0.737) bit.
+- For the three illustrative tokens “Vous”, “savez”, “,”, the fictional conditional probabilities (0.60), (0.50), and (0.80) give a joint probability of (0.24) and a total surprisal of about (2.06) bits.
+- The logarithm base fixes the unit: base 2 → bits; base (e) → nats; base 10 → hartleys.
+
+**Limits to remember**
+
+- The numerical example probabilities are fictional: they illustrate the calculation and do not come from running GPT-2.
+- Readable labels do not guarantee a one-to-one mapping to tokenizer tokens; the exact fragment “ situation” with its leading space is separately verified in the page.
+- Surprisal and NLL measure probabilistic compatibility with an observation, not its truth, quality, or relevance.
+- Average per-token scores depend on the tokenizer; a comparison must also specify context and scoring protocol.
+
+**Active recall**
+
+Why can entropy be greater than the surprisal of one particular token without contradiction? And why is a sequence probability not computed by multiplying independent marginal probabilities?
+
+::: {.callout-tip collapse="true"}
+### Answer outline
+
+Entropy is the expectation of surprisal over all possible outcomes; a token's surprisal concerns only one outcome. For an autoregressive sequence, each probability is conditioned on the initial context and previously observed tokens: the chain rule therefore uses successive conditional probabilities, not marginal probabilities assumed to be independent.
+:::
+
+**Go further**
+
+[Continue to the full explanation below](#full-story) · [Entropy](entropy.qmd) · [Likelihood and log-likelihood](likelihood.qmd) · [Cross-entropy](cross-entropy.qmd) · [Information-theory experiment](experience-information-theory.qmd#surprisal-experiments)
+
+:::
+
+
+<a id="full-story"></a>
+
 ## Starting point: a model predicts the next token
 
 An autoregressive language model does not directly produce “the next word.” From the tokens already present in its context, it computes a probability distribution over the tokens that could come next. We can write this operation as:
