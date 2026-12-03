@@ -78,7 +78,7 @@ $$
 
 ## Vue squelettique — réviser en quelques minutes {#skeleton-review}
 
-::: {.skeleton-review}
+:::: {.skeleton-review}
 
 **Question directrice**
 
@@ -143,7 +143,7 @@ L'entropie est l'espérance des surprisals sur toutes les issues possibles ; le 
 
 [Reprendre le développement complet ci-dessous](#full-story) · [Entropie](entropy.qmd) · [Vraisemblance et log-vraisemblance](vraisemblance.qmd) · [Entropie croisée](cross-entropy.qmd) · [Expérience sur l'information](experience-information-theory.qmd#surprisal-experiments)
 
-:::
+::::
 
 
 <a id="full-story"></a>
