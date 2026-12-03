@@ -58,15 +58,41 @@ Le groupe A présente une exactitude empirique de 80 %, cohérente avec une cali
 
 <a id="h01-benchmark-does-not-prove-human-understanding"></a>
 
-4. **Un modèle obtient un score élevé sur un benchmark bien défini de résumé. Cela établit-il une compréhension humaine ? Que peut-on conclure à la place ?**
+4. **Un modèle obtient un score élevé sur un benchmark de résumé, réussit un problème inédit et dit « je crois que… » ou « j’ai l’intention de… ». Que peut-on conclure sur sa compétence, son mécanisme de raisonnement, ses croyances, ses intentions et son expérience subjective ?**
 
 <details>
 <summary>Afficher le raisonnement</summary>
 
-Cela étaye une affirmation opérationnelle : le modèle réussit sur ce benchmark, avec ses données, sa métrique et son protocole particuliers. Cela ne démontre pas à lui seul une compréhension humaine, une expérience ou une intention. Il faut préciser la capacité mesurée et son périmètre, puis tester séparément la généralisation et les cas d'échec.
+Cela étaye d'abord une affirmation opérationnelle, limitée aux tâches, données, métriques et protocoles évalués. Un problème inédit apporte un indice de transfert seulement si la nouveauté est contrôlée et la contamination écartée. Ni une performance, ni une formulation à la première personne ne démontrent que le modèle raisonne comme un humain, possède des croyances ou intentions stables, ou éprouve une expérience subjective. Il faut distinguer les comportements observables, les mécanismes qui les produisent et les affirmations plus fortes sur des états mentaux.
 </details>
 
-**Critère de réussite :** formuler une conclusion limitée à la tâche, aux données, à la métrique et au protocole du benchmark, puis distinguer explicitement cette performance d'une preuve de compréhension humaine ou d'expérience subjective.
+**Critère de réussite :** limiter la conclusion à la capacité mesurée et au protocole ; distinguer performance observable, mécanisme de raisonnement et affirmation sur des croyances, intentions ou expériences subjectives.
+
+<a id="g09-self-verification-is-not-independent"></a>
+
+5. **Après une réponse factuelle erronée, on demande au même modèle de vérifier sa réponse. Il affirme qu'elle est correcte et produit une justification. S'agit-il d'une vérification indépendante ? Que faudrait-il ajouter ?**
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Non. Une auto-critique peut parfois repérer une erreur, mais elle peut aussi reproduire la même erreur ou rationaliser la réponse initiale. Le modèle et son contexte ne constituent pas, à eux seuls, une source indépendante de preuve. Il faut confronter chaque affirmation importante à des éléments externes vérifiables : source primaire, calcul ou test exécuté dans un environnement contrôlé, ou revue indépendante adaptée au domaine. Il faut aussi vérifier que la preuve porte bien sur l'affirmation précise, et pas seulement sur un sujet voisin.
+
+**Critère de réussite :** distinguer réexamen interne et vérification indépendante ; proposer une preuve externe dont le résultat peut être contrôlé.
+
+</details>
+
+<a id="g10-citation-is-not-evidence"></a>
+
+6. **Une réponse contient une citation avec un titre plausible, un lien et une phrase entre guillemets. Quelles vérifications sont nécessaires avant de considérer cette citation comme une preuve ?**
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Vérifier séparément : (1) que la source existe ; (2) que son identité, sa version, son auteur et sa date sont corrects ; (3) que le passage cité figure réellement dans cette source ; (4) que ce passage soutient l'affirmation précise, dans son contexte et avec les réserves éventuelles. Une référence réelle peut être mal attribuée, tronquée ou simplement sans rapport avec la conclusion. Le format d'une citation ne prouve donc ni l'existence de la source ni son soutien effectif.
+
+**Critère de réussite :** contrôler l'existence, l'identité, le passage et le lien logique entre preuve et affirmation, sans confondre citation présente et affirmation étayée.
+
+</details>
 
 ::: {.language-switch}
 **Langue :** [Français](llm-limits.qmd) · [English](../../en/exercises/llm-limits.qmd)
