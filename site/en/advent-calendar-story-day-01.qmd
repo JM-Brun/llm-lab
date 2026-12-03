@@ -212,7 +212,7 @@ A second comparison helps visualize estimated parameters across five languages. 
 
 *These curves are calculated from the published model parameters and normalized by the frequency at rank 1. They are not raw observed frequencies or a new fit to the data. Sample sizes and parameters are detailed in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations).*
 
-In this study, the main estimates use at least **100,000 lexical occurrences**. For scale, that reference corpus is about **460 times larger** than our 196-occurrence passage. This is a concrete reference point, not a universal threshold. Detailed corpus sizes and parameters are given in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations). Zipf–Mandelbrot parameters are not directly interchangeable with an exponent from a simple Zipf fit.
+In this study, the main estimates use at least **100,000 lexical occurrences**. For scale, that reference corpus is about **510 times larger** than our 196-occurrence passage. This is a concrete reference point, not a universal threshold. Detailed corpus sizes and parameters are given in the [multilingual deep dive](zipf-law-deep-dive.qmd#cross-linguistic-observations). Zipf–Mandelbrot parameters are not directly interchangeable with an exponent from a simple Zipf fit.
 
 ### Checking estimate stability
 
