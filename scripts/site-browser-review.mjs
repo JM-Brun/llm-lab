@@ -80,6 +80,14 @@ const cases = [
       ...testCase, page, kind: "route-context",
     }))
   ),
+  // #1667: explicitly cover the two tokenizer pages whose earlier audit
+  // artifacts contained desktop captures only. Keep the check mobile-focused;
+  // their desktop keyboard/Axe coverage remains in the route-context matrix.
+  ...representationResponsiveCases.flatMap(testCase =>
+    ["tokenization-strategies.html", "tokenizer-design-evaluation.html"].map(page => ({
+      ...testCase, page, kind: "tokenizer-mobile-review",
+    }))
+  ),
   // #1208: review the moved modules at narrow width in both languages as well.
   ...movedModuleResponsiveCases.flatMap(testCase =>
     ["rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html"].map(page => ({
