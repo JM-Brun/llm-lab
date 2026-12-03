@@ -88,7 +88,7 @@ The current project status distinguishes implemented components from planned cap
 
 This is the most consequential capability gap because it interrupts the central learning narrative: **how do parameters learn from examples, and how can we verify that learning changed the model?**
 
-Issue [#656](https://github.com/JM-Brun/llm-lab/issues/656) already owns the G8 training-loop work. It is P2 and explicitly gated by a prerequisite review. Keep that gate. Do not start the implementation, change its priority or create a parallel training issue merely because this audit identifies training as the major strategic gap. The corpus/tokenizer boundary remains with the existing owners, including [#58](https://github.com/JM-Brun/llm-lab/issues/58) and [#78](https://github.com/JM-Brun/llm-lab/issues/78).
+Issue [#656](https://github.com/JM-Brun/llm-lab/issues/656) already owns the G8 training-loop work. It is P2 and explicitly gated by a prerequisite review. Keep that gate. Do not start the implementation, change its priority or create a parallel training issue merely because this audit identifies training as the major strategic gap. The maintained corpus/tokenizer pipeline gap remains with [#78](https://github.com/JM-Brun/llm-lab/issues/78). Issue [#58](https://github.com/JM-Brun/llm-lab/issues/58) is closed and remains a completed lesson reference, not an active owner.
 
 ### 3.2 A graph can establish structure, not understanding
 
@@ -192,13 +192,13 @@ The live open-P1 filter returns exactly four issues: **#130, #220, #1211 and #78
 
 The audit is considered integrated into backlog governance when:
 
-- [ ] #130 links this diagnostic and uses it as a decision reference without copying specialist acceptance criteria.
-- [ ] Every actionable recommendation is routed to one existing owner, or explicitly marked as a strategic direction with a gate and no implementation issue yet.
-- [ ] Closed issues (#58, #575, #584) are treated as completed references, not active tasks.
-- [ ] The #78 → prerequisite review → #656 dependency is preserved and visible.
-- [ ] Human-only validation (#1901, #447, #1902) remains separate from automated/source work and does not block unrelated tasks.
-- [ ] No duplicate issue, graph, registry, workflow or parallel backlog is created.
-- [ ] Any future priority change is justified by dependency clearance and evidence, not by the audit's strategic emphasis alone.
+- [x] #130 links this diagnostic and uses it as a decision reference without copying specialist acceptance criteria.
+- [x] Every actionable recommendation is routed to one existing owner, or explicitly marked as a strategic direction with a gate and no implementation issue yet.
+- [x] Closed issues (#58, #575, #584) are treated as completed references, not active tasks.
+- [x] The #78 → prerequisite review → #656 dependency is preserved and visible.
+- [x] Human-only validation (#1901, #447, #1902) remains separate from automated/source work and does not block unrelated tasks.
+- [x] No duplicate issue, graph, registry, workflow or parallel backlog is created.
+- [x] Any future priority change is justified by dependency clearance and evidence, not by the audit's strategic emphasis alone.
 
 
 The recommendations below deliberately reuse existing issue owners. They do not create a second backlog and do not silently change current GitHub priorities.
@@ -213,7 +213,7 @@ Use #130 to keep the cross-cutting learning design coherent and to route work to
 
 **Owner: [#1554](https://github.com/JM-Brun/llm-lab/issues/1554) (P2).**
 
-Finish the bounded inventory of canonical registries, contracts, maturity and projections. Reuse existing specialists such as #584, #78 and the Practice/Review/calendar owners. Do not create a universal graph, duplicate inventories or new registry families. The goal is to make ownership and maturity unambiguous, not to model every possible relationship.
+Finish the bounded inventory of canonical registries, contracts, maturity and projections. Reuse existing specialists such as #78, #512, #1233 and #416, plus the Practice/Review/calendar owners. Issue #584 is closed; do not treat it as an active owner. Do not create a universal graph, duplicate inventories or new registry families. The goal is to make ownership and maturity unambiguous, not to model every possible relationship.
 
 ### C. Make the from-scratch training path the next major capability milestone
 
@@ -231,13 +231,13 @@ Make the data/tokenizer path executable and explicit, but keep corpus preparatio
 
 ### E. Validate the reader experience at high-risk transitions
 
-**Owners: [#447](https://github.com/JM-Brun/llm-lab/issues/447), [#584](https://github.com/JM-Brun/llm-lab/issues/584), [#1901](https://github.com/JM-Brun/llm-lab/issues/1901), plus existing page-specific issues.**
+**Owners: [#1901](https://github.com/JM-Brun/llm-lab/issues/1901), [#447](https://github.com/JM-Brun/llm-lab/issues/447), [#1902](https://github.com/JM-Brun/llm-lab/issues/1902), plus existing page-specific issues.** Issue #584 is closed; the remaining manual accessibility and learner-review work has these explicit owners.
 
 Finish the accessibility gate before the independent learner session where required. Then run the existing pilot rather than inventing a second protocol. Record observations, language, viewport and limitations without identifying the participant. Use the results to repair concrete transitions and link those repairs to their canonical issues.
 
 ### F. Treat source and bilingual reviews as quality controls, not expansion targets
 
-**Owners:** existing source, foundations and page-value audits, including [#1732](https://github.com/JM-Brun/llm-lab/issues/1732), [#1739](https://github.com/JM-Brun/llm-lab/issues/1739) and [#1741](https://github.com/JM-Brun/llm-lab/issues/1741).
+**Owners:** [#86](https://github.com/JM-Brun/llm-lab/issues/86) for cross-concept resource curation, [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) for source provenance and source-to-claim/page reconciliation, and [#1732](https://github.com/JM-Brun/llm-lab/issues/1732) when Foundations content is in scope. The page-value audit [#1739](https://github.com/JM-Brun/llm-lab/issues/1739) and source-diversity method audit [#1741](https://github.com/JM-Brun/llm-lab/issues/1741) are closed completed references, not active owners.
 
 Prioritise source complementarity, scientific claims, explicit assumptions and equivalent FR/EN learning outcomes. Do not expand the bibliography or add pages unless the audit demonstrates a concrete missing contribution.
 
@@ -268,7 +268,7 @@ This is the project's central educational promise. New architecture and content 
 
 ## 8. Evidence base and limits of this review
 
-This review used the repository's README, [project status](../project-status.md), [project overview](../project-overview.md), [learning path](../learning-path.md), [roadmap](../roadmap.md), [canonical computational spine](../canonical-computational-spine.md), [computational-spine integration hand-off](../computational-spine-integration-plan.md), [architecture implementation hand-off](../llm-lab-architecture-implementation-backlog.md), the computational graph, and the live state/content of issues #130, #575, #584, #656, #447 and #1554.
+This review used the repository's README, [project status](../project-status.md), [project overview](../project-overview.md), [learning path](../learning-path.md), [roadmap](../roadmap.md), [canonical computational spine](../canonical-computational-spine.md), [computational-spine integration hand-off](../computational-spine-integration-plan.md), [architecture implementation hand-off](../llm-lab-architecture-implementation-backlog.md), the computational graph, and live issue checks for #130, #78, #1211, #220, #1554, #656, #58, #575, #584, #86, #416, #447, #512, #1233, #1732, #1739, #1741, #1901, #1902, #1925 and #1994.
 
 It is a strategic and architectural review, not a line-by-line audit of every lesson, Python module, source citation, generated page, accessibility state or experiment. The project owner's explicit page approval remains separate. No claim is made here that every page has been read, every test rerun, every learner transition observed or every upstream Raschka topic fully implemented.
 
