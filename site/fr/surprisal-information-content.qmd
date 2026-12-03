@@ -88,7 +88,7 @@ Comment passer de la probabilité attribuée à un token observé à une quantit
 
 À contexte fixé, le modèle produit une distribution prédictive. Le surprisal mesure l'information d'une cible particulière sous cette distribution ; l'entropie en est la moyenne attendue ; la NLL additionne les contributions d'une continuation observée.
 
-\`\`\`{.mermaid}
+```{.mermaid}
 flowchart TD
     C["Contexte c"] --> P["Distribution prédictive pθ(· | c)"]
     P --> Y["Cible observée y"]
@@ -96,7 +96,7 @@ flowchart TD
     P --> H["Entropie : surprisal moyen"]
     S --> T["Répéter sur les préfixes successifs"]
     T --> N["NLL : score de la continuation"]
-\`\`\`
+```
 
 **Les trois niveaux à ne pas confondre**
 
