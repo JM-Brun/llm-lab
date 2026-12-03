@@ -1,5 +1,10 @@
 ## Current corpus status — 2026-12-03
 
+### Pending current-corpus run
+
+A fresh full-corpus locator and extraction-destination inventory is being run against the 2026-12-03 source state. The resulting raw JSON reports and execution metadata will be recorded as a dated report before any locator-shape conclusions or schema recommendations are updated.
+
+
 The source-register reconciliation in [issue #1211](https://github.com/JM-Brun/llm-lab/issues/1211) has verified the current default branch:
 
 - 182 canonical source records with unique IDs.
