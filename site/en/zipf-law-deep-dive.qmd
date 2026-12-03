@@ -79,9 +79,9 @@ These results show two things:
 
 The study also found that the parameters depend on sample size and the choice of linguistic unit. The authors used a minimum threshold of 100,000 occurrences for their main estimates. They define a word by its orthographic form, aggregate conversations by language and randomly assign ranks to tied forms. Their result is described as *near-Zipfian*: an empirical approximation, not an exact power law. This is another reason not to draw general conclusions from our 196-occurrence text.
 
-![Reference curves for five languages reconstructed from parameters published by Koplenig et al. (2017).](../images/advent-zipf-multilingual-models.svg)
+![Reference curves for five languages reconstructed from parameters published by Lavi-Rotbain and Arnon (2023).](../images/advent-zipf-multilingual-models.svg)
 
-*These curves illustrate published parameters, not a universal language ranking or refits on a shared corpus.*
+*These curves illustrate published parameters, not raw frequencies, a universal language ranking or refits on a shared corpus.*
 
 ## Sample size and estimation stability {#sample-size-and-stability}
 
