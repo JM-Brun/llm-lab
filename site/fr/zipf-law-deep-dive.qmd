@@ -79,6 +79,10 @@ Ces résultats montrent deux choses :
 
 L'étude a également montré que les paramètres dépendent de la taille des échantillons et du choix de l'unité linguistique. Les auteurs ont notamment retenu un seuil minimal de 100 000 occurrences pour leurs estimations principales. Ils définissent un mot par sa forme orthographique, agrègent les conversations par langue et attribuent aléatoirement les rangs aux formes ex æquo. Leur résultat est qualifié de *near-Zipfian* : il s'agit d'une proximité empirique, pas d'une loi de puissance exacte. C'est une raison supplémentaire de ne pas tirer de conclusion générale à partir de notre texte de 217 occurrences.
 
+![Courbes de référence pour cinq langues, reconstruites à partir des paramètres publiés par Koplenig et al. (2017).](../images/advent-zipf-multilingual-models-fr.svg)
+
+*Ces courbes illustrent les paramètres publiés, pas une comparaison universelle des langues ni un réajustement sur un corpus commun.*
+
 ## Taille des échantillons et stabilité des estimations {#sample-size-and-stability}
 
 ### Si le corpus grandit, l'exposant converge-t-il ?
@@ -95,6 +99,8 @@ Des différences empiriques entre langues sont observées, mais $\alpha$ n'est p
 
 Les différences observées doivent être interprétées comme des résultats propres aux corpus, aux unités et aux méthodes considérés, non comme des propriétés intrinsèques des langues. Pour examiner la croissance du nombre de types, voir [l'approfondissement sur la loi de Heaps](heaps-law-deep-dive.qmd) ; pour les mesures de diversité, voir [l'approfondissement sur la richesse lexicale](lexical-richness-deep-dive.qmd).
 
+
+Le texte de la porte 1 compte 217 occurrences lexicales en français et 196 en anglais. Le repère de 100 000 occurrences est donc environ 460 fois supérieur au premier et 510 fois au second. Il donne une échelle, pas un seuil universel.
 
 ## Évaluer un ajustement rang–fréquence {#evaluation-empirique}
 
