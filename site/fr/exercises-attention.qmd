@@ -410,6 +410,8 @@ D. Les poids d'une tête dépendent des valeurs de sa tranche $V$.
 E. Doubler le nombre de têtes double la taille des scores par tête.
 F. Une attention à $H$ têtes de largeur $\text{head\_dim}=d/H$ équivaut à une seule tête de largeur $d$.
 G. Tous les modèles ont autant de têtes de requête que de têtes clés/valeurs.
+H. Un poids d'attention élevé pour un token prouve que ce token a causé la sortie du modèle.
+I. Chaque tête d'attention possède nécessairement une fonction sémantique humaine distincte et stable.
 
 <details>
 <summary>Afficher les indices</summary>
@@ -430,6 +432,8 @@ G. Tous les modèles ont autant de têtes de requête que de têtes clés/valeur
 - **E — Invalide :** les scores d'une tête croisent des requêtes et des clés, forme $(T,T)$ ; quand $H$ change, c'est $\text{head\_dim}$ qui change, pas la forme des scores.
 - **F — Invalide :** $H$ têtes calculent $H$ matrices de scores sur des produits scalaires de largeur $\text{head\_dim}$ ; une seule tête de largeur $d$ calculerait des produits scalaires différents. Ce ne sont pas les mêmes fonctions.
 - **G — Dépendante de l'architecture :** la formulation standard équilibre têtes de requête et têtes clés/valeurs, mais MQA et GQA partagent des têtes K/V entre plusieurs têtes de requête pour réduire le coût du cache KV à l'inférence.
+- **H — Invalide :** un poids est un coefficient relatif dans l'agrégation d'une tête, pas une mesure de l'effet causal du token sur la sortie finale. La sortie dépend aussi des vecteurs $V$, des autres chemins du bloc et des couches suivantes. Pour étudier une contribution causale, il faut définir une intervention et mesurer ses effets en contrôlant les autres facteurs.
+- **I — Invalide comme règle générale :** les têtes utilisent des projections apprises distinctes, mais l'architecture ne garantit pas une spécialisation sémantique lisible et stable. Il faut l'établir pour un modèle, une couche, une tâche et un protocole précis ; une carte d'attention seule ne suffit pas.
 
 **Erreur fréquente :** décrire l'attention multi-têtes comme « plusieurs attentions à la même échelle » : chaque tête travaille dans un sous-espace de largeur $\text{head\_dim}$, avec son propre facteur d'échelle et sa propre normalisation.
 

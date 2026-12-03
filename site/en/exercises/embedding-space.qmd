@@ -73,6 +73,19 @@ This invariance applies only to the input table. To preserve a complete model's 
 
 </details>
 
+<a id="b05-embedding-is-not-a-definition"></a>
+
+5. **Is an embedding vector a definition of the word it represents?** Explain what the row selected by an ID actually contains, why its coordinates cannot be read as a definition, and what can change between two occurrences of the same ID.
+
+<details>
+<summary>Show the reasoning</summary>
+
+No. Row $E_{i,:}$ is a learned parameter vector: it provides an initial numerical representation associated with ID $i$, not a dictionary entry or a list of lexical properties. Its coordinates generally do not have individually readable human interpretations. With a fixed matrix, two occurrences of the same ID retrieve the same initial vector; later states can nevertheless differ because positional processing and Transformer layers incorporate accessible context.
+
+**Success criterion:** distinguish the ID, initial vector, and contextualized state; do not assign a lexical definition to the vector's coordinates.
+
+</details>
+
 ## Recall cards
 
 Try to answer before opening each card. These cards rehearse the key distinctions; the exercises and experiment below ask you to apply them.

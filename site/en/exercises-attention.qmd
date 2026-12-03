@@ -410,6 +410,8 @@ D. A head's weights depend on the values of its $V$ slice.
 E. Doubling the number of heads doubles the size of each head's scores.
 F. An attention with $H$ heads of width $\text{head\_dim}=d/H$ is equivalent to a single head of width $d$.
 G. Every model has as many query heads as key/value heads.
+H. A high attention weight for a token proves that the token caused the model's output.
+I. Every attention head necessarily has a distinct, stable, human-readable semantic function.
 
 <details>
 <summary>Show hints</summary>
@@ -430,6 +432,8 @@ G. Every model has as many query heads as key/value heads.
 - **E — Invalid:** a head's scores cross queries and keys, shape $(T,T)$; when $H$ changes, it is $\text{head\_dim}$ that changes, not the shape of the scores.
 - **F — Invalid:** $H$ heads compute $H$ score matrices from dot products of width $\text{head\_dim}$; a single head of width $d$ would compute different dot products. These are not the same functions.
 - **G — Architecture-dependent:** the standard formulation balances query and key/value heads, but MQA and GQA share K/V heads across several query heads to reduce inference-time KV-cache cost.
+- **H — Invalid:** a weight is a relative coefficient in one head's aggregation, not a measure of the token's causal effect on the final output. The output also depends on the value vectors, other block paths, and later layers. To study causal contribution, define an intervention and measure its effects while controlling other factors.
+- **I — Invalid as a general rule:** heads use distinct learned projections, but the architecture does not guarantee a stable, human-readable semantic specialization. This must be established for a particular model, layer, task, and protocol; an attention map alone is insufficient.
 
 **Common error:** describing multi-head attention as "several attentions at the same scale": each head works in a subspace of width $\text{head\_dim}$, with its own scaling factor and its own normalization.
 

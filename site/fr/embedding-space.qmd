@@ -87,6 +87,8 @@ Dans l’exercice suivant sur l’[entrée du premier bloc](exercises/text-data.
 
 L'expression **adresse de ligne** décrit donc l'accès à la table, pas la position géométrique du token. Le vecteur est une liste de coordonnées ; c'est lui que l'on peut représenter comme un point dans un espace de dimension $d$.
 
+Un vecteur d'embedding initial n'est pas une définition de dictionnaire ni un sens lexical explicite. C'est une représentation numérique apprise, associée à un ID et ajustée par l'objectif d'entraînement. Ses coordonnées ne constituent pas une liste de propriétés lisibles ; l'information exploitable par le modèle se transforme ensuite au fil des couches et du contexte.
+
 ## La matrice en une formule {#embedding-matrix-lookup}
 
 Si le vocabulaire contient $V$ IDs et si chaque vecteur contient $d$ composantes, la matrice a $V$ lignes et $d$ colonnes :

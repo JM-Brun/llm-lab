@@ -89,6 +89,8 @@ In the following [first-block-input exercise](exercises/text-data.qmd#ex-token-t
 
 The phrase **row address** therefore describes access to the table, not the token's geometric position. The vector is a list of coordinates; it is the vector that can be represented as a point in a $d$-dimensional space.
 
+An initial embedding vector is not a dictionary definition or an explicit lexical meaning. It is a learned numerical representation associated with an ID and adjusted by the training objective. Its coordinates are not a list of human-readable properties; the information the model can use is transformed later through the layers and the context.
+
 ## The matrix in one formula {#embedding-matrix-lookup}
 
 If the vocabulary contains $V$ IDs and each vector has $d$ components, the matrix has $V$ rows and $d$ columns:
