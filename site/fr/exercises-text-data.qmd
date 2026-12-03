@@ -198,6 +198,34 @@ Le lookup conserve les axes batch et position, et ajoute l'axe des caractéristi
 
 </details>
 
+#### Trace de segmentation — comparer deux encodages {#tokenizer-segmentation-trace}
+
+Cette trace est volontairement limitée au découpage : elle affiche les fragments, le nombre de tokens et le rapport tokens/octet pour un même texte. Elle ne présente ni les identifiants internes ni les vecteurs.
+
+Installez la version figée avec `python -m pip install tiktoken==0.14.0`.
+
+Les fragments sont affichés sous forme d'octets, et non décodés séparément : une frontière de token peut tomber au milieu de l'encodage UTF-8 d'un caractère. On concatène les fragments avant de décoder pour vérifier la reconstruction exacte.
+
+```python
+import tiktoken
+
+prefix = "C'est une bonne situation, ça, scribe ?"
+n_bytes = len(prefix.encode("utf-8"))
+expected_counts = {"gpt2": 15, "cl100k_base": 11}
+
+for name, expected_count in expected_counts.items():
+    encoding = tiktoken.get_encoding(name)
+    sequence = encoding.encode(prefix)
+    fragments = [encoding.decode_single_token_bytes(item) for item in sequence]
+
+    assert len(fragments) == expected_count
+    assert b"".join(fragments).decode("utf-8") == prefix
+
+    print(f"{name}: {len(fragments)} tokens / {n_bytes} octets")
+    print("  fragments (octets):", fragments)
+    print(f"  tokens/octet: {len(fragments) / n_bytes:.3f}")
+```
+
 #### Trace pratique facultative — du texte aux vecteurs {#tokenizer-embedding-trace}
 
 Cette trace complète l'exercice sur le lookup avec le préfixe français du fil rouge, un tokenizer réel et une table d'embeddings synthétique. Elle affiche le découpage de la phrase entière — notamment les fragments autour de « situation » et « scribe » — puis compare deux tokenizers sur exactement le même texte. Elle suit les objets successifs sans prétendre reproduire les poids internes d'un GPT-2 préentraîné.
