@@ -16,9 +16,7 @@ def _module():
 
 
 def test_full_path_requires_retrieval_transmission_and_context_use() -> None:
-    result = _module()["run_scenario"](
-        "full", store_document=True, index_documents=True
-    )
+    result = _module()["run_scenario"]("full", store_document=True, index_documents=True)
 
     assert result["stored"] is True
     assert result["indexed"] is True
