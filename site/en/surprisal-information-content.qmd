@@ -78,7 +78,7 @@ $$
 
 ## Skeleton view — review in a few minutes {#skeleton-review}
 
-::: {.skeleton-review}
+:::: {.skeleton-review}
 
 **Guiding question**
 
@@ -143,7 +143,7 @@ Entropy is the expectation of surprisal over all possible outcomes; a token's su
 
 [Continue to the full explanation below](#full-story) · [Entropy](entropy.qmd) · [Likelihood and log-likelihood](likelihood.qmd) · [Cross-entropy](cross-entropy.qmd) · [Information-theory experiment](experience-information-theory.qmd#surprisal-experiments)
 
-:::
+::::
 
 
 <a id="full-story"></a>
