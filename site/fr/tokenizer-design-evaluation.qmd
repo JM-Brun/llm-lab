@@ -9,6 +9,7 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/tokenizer-design-evaluation"
+summary: "Analyse le compromis entre longueur des séquences et taille du vocabulaire, puis distingue efficacité de représentation, coût système et qualité en aval pour construire une comparaison défendable."
 scope: "Évalue le compromis entre longueur de représentation, taille du vocabulaire, coûts d’entraînement et d’inférence, et qualité en aval ; compare les budgets et métriques avec leurs dénominateurs, puis construit un protocole et une décision sous contraintes. Les résultats empiriques multilingues détaillés restent dans l’approfondissement dédié."
 purpose: "Évaluer un choix de tokenizer en reliant taille du vocabulaire, longueur, coûts et usages ; construire une comparaison reproductible sans confondre métriques intrinsèques et qualité en aval."
 domain: "text-tokenization"
