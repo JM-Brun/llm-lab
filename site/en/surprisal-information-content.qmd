@@ -102,8 +102,8 @@ flowchart TD
 
 | Object | Question | Quantity |
 |---|---|---|
-| One observed target | What probability does the model assign to it? | Surprisal: \\( -\log_b p_\theta(y\mid c) \\) |
-| A distribution | What average surprisal should we expect before the outcome is known? | Entropy: \\( \mathbb{E}[-\log p(X\mid c)] \\) |
+| One observed target | What probability does the model assign to it? | Surprisal: $ -\log_b p_\theta(y\mid c) $ |
+| A distribution | What average surprisal should we expect before the outcome is known? | Entropy: $ \mathbb{E}[-\log p(X\mid c)] $ |
 | An observed continuation | What probabilistic score does the complete sequence receive? | NLL: sum of negative log-probabilities |
 
 **The mathematical mechanism**
@@ -114,13 +114,13 @@ For a sequence of dependent tokens, the chain rule retains the growing context:
 p_\theta(y_{1:T}\mid c)=\prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t})
 \\]
 
-Taking the negative logarithm turns the product into a sum of conditional surprisals. Simple additivity (I(x,y)=I(x)+I(y)) applies to independent events.
+Taking the negative logarithm turns the product into a sum of conditional surprisals. Simple additivity $I(x,y)=I(x)+I(y)$ applies to independent events.
 
 **Numerical and unit landmarks**
 
 - In the page's toy distribution, (p_\theta(\text{Vous}\mid c)=0.60), so (I_\theta\approx0.737) bit.
-- For the three illustrative tokens “Vous”, “savez”, “,”, the fictional conditional probabilities (0.60), (0.50), and (0.80) give a joint probability of (0.24) and a total surprisal of about (2.06) bits.
-- The logarithm base fixes the unit: base 2 → bits; base (e) → nats; base 10 → hartleys.
+- For the three illustrative tokens “Vous”, “savez”, “,”, the fictional conditional probabilities $0.60$, $0.50$, and $0.80$ give a joint probability of $0.24$ and a total surprisal of about $2.06$ bits.
+- The logarithm base fixes the unit: base 2 → bits; base $e$ → nats; base 10 → hartleys.
 
 **Limits to remember**
 
@@ -205,7 +205,7 @@ where $p_\theta(y\mid c)$ is the conditional probability assigned to $y$ by the 
 $$
 I_\theta(\text{Vous}\mid c)
 =-\log_2 p_\theta(\text{Vous}\mid c)
-=-\log_2(0.60)
+=-\log_2$0.60$
 \approx 0.737\text{ bits}.
 $$
 
@@ -412,7 +412,7 @@ $$
 Its total surprisal is therefore:
 
 $$
-I_\theta(y_{1:3}\mid c)=-\log_2(0.24)\approx2.06\text{ bits}=0.74+1+0.32.
+I_\theta(y_{1:3}\mid c)=-\log_2$0.24$\approx2.06\text{ bits}=0.74+1+0.32.
 $$
 
 The calculation can be read in both directions: the three conditional probabilities multiply to give the continuation's probability; their three surprisals add up to give its total surprisal. Both operations express the same information in two complementary mathematical forms. These approximately $2.06$ bits describe the score of this sequence under the model being considered. They are not the entropy of the model's distribution.
