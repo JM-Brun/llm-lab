@@ -46,10 +46,6 @@ This page follows the decision: understand what segmentation changes, distinguis
 A tokenizer splits text into units the model can process. Longer units often reduce the number of positions, but they enlarge the vocabulary and can increase other costs. The best choice is therefore not the one that produces the fewest tokens at any price: it is the one that balances representation, compute resources, and quality for the intended use.
 :::
 
-![A tokenizer affects three distinct dimensions: sequence length, vocabulary size, and downstream quality.](../images/tokenizer-tradeoffs.svg){fig-alt="The same corpus passes through a tokenizer. The choice affects sequence length T, vocabulary size V, and downstream quality, which must be measured separately. Sequence length influences position-dependent costs; vocabulary size influences representation and output-projection costs." fig-cap="Length, vocabulary, and quality answer different questions: no single ratio summarizes a tokenizer choice." width=100%}
-
-Two variables must not be conflated: **T**, the number of positions produced for a text, and **V**, the size of the available vocabulary. Reducing T can lower some sequence-dependent costs; increasing V can raise vocabulary-dependent costs. Downstream quality is a third dimension and must be evaluated on the intended tasks.
-
 *LLM Lab Advent Calendar 2026 · Door 3 · about 15 minutes*
 
 > **Prerequisites** — No technical background is required. You only need to distinguish source text from the token sequence a model receives; the [Text data](text-data.qmd) page introduces the full pipeline.
@@ -83,6 +79,10 @@ A reproducible trace complements this constructed example: on the same French pr
 In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases the size of the embedding tables and, depending on the architecture, the output projection. **Reducing the token count therefore does not automatically make the whole system cheaper.**
 
 The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires measuring the effects of segmentation beyond token count alone. The mechanisms that construct these segments are covered in [Tokenization strategies](tokenization-strategies.qmd).
+
+![A tokenizer affects three distinct dimensions: sequence length, vocabulary size, and downstream quality.](../images/tokenizer-tradeoffs.svg){fig-alt="The same corpus passes through a tokenizer. The choice affects sequence length T, vocabulary size V, and downstream quality, which must be measured separately. Sequence length influences position-dependent costs; vocabulary size influences representation and output-projection costs." fig-cap="Length, vocabulary, and quality answer different questions: no single ratio summarizes a tokenizer choice." width=100%}
+
+We will track three distinct quantities: **T** (number of positions), **V** (vocabulary size), and quality measured on the intended tasks.
 
 ## 1. Vocabulary size: architecture and budget
 
