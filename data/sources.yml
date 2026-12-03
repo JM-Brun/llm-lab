@@ -5955,7 +5955,7 @@ sources:
     language: en
     version: "arXiv preprint"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-NC-ND-4.0", url: "https://creativecommons.org/licenses/by-nc-nd/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
     classification:
       primary_theme: mathematical-tools-geometry
@@ -5977,6 +5977,14 @@ sources:
         limitations:
           - "Full experimental tables, ablations, dataset provenance and limitations were not audited line by line."
           - "Reported generalization and performance claims remain paper-reported and require reproduction or independent evaluation."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission page: article-level view license link"
+          - "Linked Creative Commons deed: CC BY-NC-ND 4.0"
+        limitations:
+          - "This establishes the article's declared licence only; it does not establish reuse rights for embedded third-party material, code or datasets."
+          - "No publication-date or content-scan status was changed."
     related:
       pages: [en/llm-limits, fr/llm-limits]
       concepts: [contextualized-representation, training-objective]
@@ -6033,7 +6041,7 @@ sources:
     language: en
     version: "arXiv preprint"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-NC-ND-4.0", url: "https://creativecommons.org/licenses/by-nc-nd/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
     classification:
       primary_theme: mathematical-tools-geometry
@@ -6055,6 +6063,14 @@ sources:
         limitations:
           - "Full experimental tables, benchmark splits, licensing, leakage analysis and dataset access conditions were not audited."
           - "The reported benchmark scale and findings are source-reported and not independently reproduced."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission page: article-level view license link"
+          - "Linked Creative Commons deed: CC BY-NC-ND 4.0"
+        limitations:
+          - "This establishes the article's declared licence only; it does not establish reuse rights for embedded third-party material, code or datasets."
+          - "No publication-date or content-scan status was changed."
     related:
       pages: [en/llm-limits, fr/llm-limits]
       concepts: [contextualized-representation]
