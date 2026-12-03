@@ -313,7 +313,7 @@ items:
       concept_ids: []
     candidate_destinations:
       pages: [fr/cross-attention, en/cross-attention]
-      concepts: [cross-attention]
+      concepts: []
       route_ids: []
     disposition: defer
     disposition_rationale: "Record the access limitation only; do not extract or integrate cross-attention details without inspecting the gated text."
