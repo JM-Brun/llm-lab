@@ -192,6 +192,7 @@ model:
 - Porte 01 : modèle individuel dans `docs/advent-calendar-pilots/day-01-model.md`.
 - Porte 02 : modèle individuel dans `docs/advent-calendar-pilots/day-02-model.md`.
 - Porte 03 : modèle individuel dans `docs/advent-calendar-pilots/day-03-model.md`.
+- Porte 04 : modèle individuel dans `docs/advent-calendar-pilots/day-04-model.md` (concepts canoniques à réconcilier).
 - Les reconstructions de sources et comparaisons page–sources des trois portes restent dans le dossier historique consolidé ; les modèles conceptuels n’y sont plus propriétaires.
 - Portes 04 à 24 : vérifier l’existence d’une modélisation individuelle avant d’en créer une ; ne pas créer de doublon si une page de modélisation dédiée existe déjà.
 - Chaque nouvelle page de modélisation doit suivre le contrat **Content / Meta** et être liée à l’issue de la porte et à la présente modélisation commune.
