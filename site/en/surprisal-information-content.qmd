@@ -98,13 +98,23 @@ flowchart TD
     T --> N["NLL: continuation score"]
 ```
 
+**Three uses of the same predictive distribution**
+
+| Use | What is known | Operation |
+|---|---|---|
+| Generation | The current context | Decoding selects a token and feeds it back into the context. |
+| Scoring / evaluation | The context and observed continuation | *Teacher forcing* supplies the observed prefixes; the causal mask allows several positions to be processed without updating parameters. |
+| Training | The targets in the training examples | The loss is computed, backpropagation produces gradients, and the optimizer updates the parameters. |
+
+This page develops the **scoring** branch: it evaluates a known continuation without freely selecting tokens or changing the parameters.
+
 **Three levels that must not be conflated**
 
 | Object | Question | Quantity |
 |---|---|---|
 | One observed target | What probability does the model assign to it? | Surprisal: $-\log_b p_\theta(y\mid c)$ |
 | A distribution | What average surprisal should we expect before the outcome is known? | Entropy: $\mathbb{E}[-\log p(X\mid c)]$ |
-| An observed continuation | What probabilistic score does the complete sequence receive? | NLL: sum of negative log-probabilities |
+| An observed continuation | What probabilistic score does the complete sequence receive? | NLL: sum of negative log-probabilities, in nats with the natural logarithm |
 
 **The mathematical mechanism**
 
