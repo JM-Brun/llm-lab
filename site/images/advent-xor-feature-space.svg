@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 394" role="img" aria-labelledby="title desc">
-  <title id="title">XOR dans l'espace des caractéristiques transformées</title>
-  <desc id="desc">Après la transformation u égale x1 plus x2 et v égale x1 fois x2, les points positifs se regroupent en (1,0) et sont séparés des points négatifs par la droite u moins deux v égale 0,5.</desc>
+  <title id="title">XOR — (u,v)</title>
+  <desc id="desc">u = x₁ + x₂; v = x₁x₂. The line u − 2v = 0.5 separates y = 1 from y = 0.</desc>
   <defs>
     <style>
       .panel{fill:#fbfcfb;stroke:#cbd5ce;stroke-width:2}
