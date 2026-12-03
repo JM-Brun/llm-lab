@@ -198,6 +198,34 @@ Lookup preserves the batch and sequence-position axes and adds the feature axis.
 
 </details>
 
+#### Segmentation trace — compare two encodings {#tokenizer-segmentation-trace}
+
+This trace is deliberately limited to segmentation: it displays the fragments, token count, and tokens-per-byte ratio for the same text. It does not introduce internal token IDs or vectors.
+
+Install the pinned version with `python -m pip install tiktoken==0.14.0`.
+
+Fragments are displayed as bytes rather than decoded independently: a token boundary can fall inside the UTF-8 byte sequence of a character. We concatenate the fragments before decoding to verify exact reconstruction.
+
+```python
+import tiktoken
+
+prefix = "C'est une bonne situation, ça, scribe ?"
+n_bytes = len(prefix.encode("utf-8"))
+expected_counts = {"gpt2": 15, "cl100k_base": 11}
+
+for name, expected_count in expected_counts.items():
+    encoding = tiktoken.get_encoding(name)
+    sequence = encoding.encode(prefix)
+    fragments = [encoding.decode_single_token_bytes(item) for item in sequence]
+
+    assert len(fragments) == expected_count
+    assert b"".join(fragments).decode("utf-8") == prefix
+
+    print(f"{name}: {len(fragments)} tokens / {n_bytes} bytes")
+    print("  fragments (bytes):", fragments)
+    print(f"  tokens/byte: {len(fragments) / n_bytes:.3f}")
+```
+
 #### Optional practical trace — from text to vectors {#tokenizer-embedding-trace}
 
 This trace complements the lookup exercise with the English running-example prefix, a real tokenizer, and a synthetic embedding table. It prints the full segmentation of the prompt, then compares two tokenizers on exactly the same text. It follows the successive objects without claiming to reproduce the internal weights of a pretrained GPT-2.
