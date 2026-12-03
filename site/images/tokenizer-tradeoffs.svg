@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">Three dimensions of a tokenizer choice</title>
+<desc id="desc">The same corpus passes through a tokenizer. The choice affects sequence length T, vocabulary size V, and downstream quality, which must be evaluated separately. Sequence length influences position-dependent costs; vocabulary size influences representation and output-projection costs.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="1200" height="620" rx="22" fill="#f7f7f0"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#183b2c">A tokenizer affects several dimensions</text>
+<text x="48" y="84" font-family="Arial,sans-serif" font-size="17" fill="#475569">Same corpus · same intended uses · several costs to examine</text>
+<rect x="420" y="112" width="360" height="58" rx="12" fill="#e7eee8" stroke="#527b63" stroke-width="2"/>
+<text x="600" y="148" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#183b2c">Fixed source text / corpus</text>
+<path d="M600 170 V205" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="475" y="214" width="250" height="60" rx="12" fill="#245b42"/>
+<text x="600" y="251" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">Tokenizer choice</text>
+<path d="M600 274 V292 H205 V310" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M600 274 V310" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M600 274 V292 H995 V310" fill="none" stroke="#64748b" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="35" y="320" width="340" height="220" rx="16" fill="#e8f0e9" stroke="#4c8060" stroke-width="2"/>
+<text x="58" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#245b42">Sequence length · T</text>
+<text x="58" y="402" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#245b42">T ↓</text>
+<text x="58" y="435" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#183b2c">Position-dependent costs</text>
+<text x="58" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Dense attention: order of T²</text>
+<text x="58" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">KV cache: order of T</text>
+<text x="58" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">At fixed architecture and batch</text>
+<rect x="430" y="320" width="340" height="220" rx="16" fill="#edf0f7" stroke="#647aa4" stroke-width="2"/>
+<text x="453" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#344b78">Vocabulary size · V</text>
+<text x="453" y="402" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#344b78">V ↑</text>
+<text x="453" y="435" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#263653">Vocabulary-dependent costs</text>
+<text x="453" y="470" font-family="Arial,sans-serif" font-size="16" fill="#334155">Embedding table: order of Vd</text>
+<text x="453" y="499" font-family="Arial,sans-serif" font-size="16" fill="#334155">Output projection: order of TVd</text>
+<text x="453" y="525" font-family="Arial,sans-serif" font-size="12" fill="#475569">Projection computed at each training position</text>
+<rect x="825" y="320" width="340" height="220" rx="16" fill="#f5eee1" stroke="#b48a45" stroke-width="2"/>
+<text x="848" y="358" font-family="Arial,sans-serif" font-size="21" font-weight="700" fill="#80591f">Downstream quality</text>
+<text x="848" y="402" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#80591f">Measure separately</text>
+<text x="848" y="445" font-family="Arial,sans-serif" font-size="16" fill="#334155">Target tasks and languages</text>
+<text x="848" y="474" font-family="Arial,sans-serif" font-size="16" fill="#334155">Comparable corpora and budgets</text>
+<text x="848" y="511" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#80591f">Cannot be inferred from T or V</text>
+<rect x="35" y="565" width="1130" height="38" rx="10" fill="#183b2c"/>
+<text x="600" y="590" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#ffffff">A decision compares these dimensions under an explicit budget — it does not minimize one ratio.</text>
+</svg>
