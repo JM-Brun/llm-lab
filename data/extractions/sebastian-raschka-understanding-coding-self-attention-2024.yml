@@ -1,0 +1,324 @@
+schema_version: 1
+source_id: sebastian-raschka-understanding-coding-self-attention-2024
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "Direct retrieval of the Ahead of AI article dated 2024-01-14; inspected the accessible body through the causal-attention implementation and conclusion."
+      - "Reconstructed the source's progression from a toy embedded sentence to learned Q/K/V projections, score normalization, context aggregation, a single-head module, multi-head composition and causal masking."
+    inferred_elements:
+      - "The route below is an editorial reconstruction of the author's exposition, not a formal curriculum published by the author."
+    limitations:
+      - "The Cross-Attention bonus is paywalled in the retrieved page and is not reconstructed."
+      - "The article assumes basic familiarity with LLMs and attention; it is not a first introduction to all Transformer components."
+  source_graph:
+    nodes:
+      - id: src-token-embedding
+        kind: representation
+        description: "A token ID is mapped to a vector representation before attention."
+        locator: "Embedding an Input Sentence"
+        inferred: false
+      - id: src-qkv-projections
+        kind: operation
+        description: "Learned matrices project each input representation into query, key and value vectors."
+        locator: "Defining the Weight Matrices"
+        inferred: false
+      - id: src-attention-scores
+        kind: computation
+        description: "Each query is compared with the keys through a dot product to produce unnormalized scores."
+        locator: "Computing the Unnormalized Attention Weights"
+        inferred: false
+      - id: src-scaled-softmax
+        kind: operation
+        description: "Scores are divided by the square root of key dimension and normalized with softmax."
+        locator: "Computing the Attention Weights"
+        inferred: false
+      - id: src-context-aggregation
+        kind: operation
+        description: "Normalized weights form a weighted sum of value vectors for each query position."
+        locator: "Computing the Attention Weights"
+        inferred: false
+      - id: src-single-head-module
+        kind: implementation
+        description: "A PyTorch SelfAttention module packages the Q/K/V projections, score matrix, scaled softmax and value aggregation into one forward pass."
+        locator: "Self-Attention"
+        inferred: false
+      - id: src-multi-head
+        kind: architecture
+        description: "A ModuleList instantiates independent SelfAttention modules; each processes the same input sequence and their outputs are concatenated along the feature dimension."
+        locator: "Multi-Head Attention"
+        inferred: false
+      - id: src-causal-mask
+        kind: mechanism
+        description: "Future positions are excluded so each position can attend only to itself and earlier positions."
+        locator: "Causal Self-Attention"
+        inferred: false
+    edges:
+      - from: src-token-embedding
+        type: projected-into
+        to: src-qkv-projections
+        inferred: false
+      - from: src-qkv-projections
+        type: compared-to-produce
+        to: src-attention-scores
+        inferred: false
+      - from: src-attention-scores
+        type: scaled-and-normalized-by
+        to: src-scaled-softmax
+        inferred: false
+      - from: src-scaled-softmax
+        type: weights
+        to: src-context-aggregation
+        inferred: false
+      - from: src-context-aggregation
+        type: encapsulated-by
+        to: src-single-head-module
+        inferred: false
+      - from: src-single-head-module
+        type: instantiated-independently-within
+        to: src-multi-head
+        inferred: false
+      - from: src-scaled-softmax
+        type: visibility-constrained-by
+        to: src-causal-mask
+        inferred: false
+    interpretation: "Source-local reconstruction. The source presents multi-head and causal attention as variants built on scaled dot-product attention; the graph is not the canonical Transformer computation graph."
+  learning_outcomes:
+    - status: inferred
+      outcome: "Trace the tensor operations from input embeddings through Q/K/V, attention scores, softmax weights and context vectors."
+      basis: "The article walks through each operation with PyTorch snippets and tensor shapes."
+    - status: inferred
+      outcome: "Explain why scaled dot-product attention divides scores by the square root of key dimension."
+      basis: "The article gives a variance-based motivation for the scaling."
+    - status: inferred
+      outcome: "Distinguish a single attention head, multi-head composition and causal masking."
+      basis: "Separate implementation sections demonstrate each extension."
+  assumed_prerequisites:
+    - status: declared
+      topic: "Basic familiarity with LLMs and attention mechanisms."
+      basis: "The author explicitly states this assumption in the introduction."
+    - status: inferred
+      topic: "Basic Python and PyTorch tensor operations."
+      basis: "The walkthrough uses tensor indexing, matrix multiplication, nn.Parameter, ModuleList and softmax."
+  teaching_route:
+    - order: 1
+      section: "Embedding an Input Sentence"
+      function: setup
+      moves: ["Build a small vocabulary and map a toy sentence to token IDs and vectors."]
+    - order: 2
+      section: "Defining the Weight Matrices"
+      function: parameterization
+      moves: ["Introduce learned projections from input vectors to queries, keys and values."]
+    - order: 3
+      section: "Computing the Unnormalized Attention Weights"
+      function: scoring
+      moves: ["Calculate query-key dot products and assemble the score vector/matrix."]
+    - order: 4
+      section: "Computing the Attention Weights"
+      function: normalization-and-aggregation
+      moves: ["Apply dimension scaling, softmax and the weighted sum of values."]
+    - order: 5
+      section: "Self-Attention"
+      function: modularization
+      moves: ["Encapsulate the previously derived projections, scores, softmax and value aggregation in a PyTorch module."]
+    - order: 6
+      section: "Multi-Head Attention"
+      function: parallel-composition
+      moves: ["Instantiate independent self-attention modules, apply them to the same sequence and concatenate their outputs."]
+    - order: 7
+      section: "Causal Self-Attention"
+      function: autoregressive-constraint
+      moves: ["Mask future positions and compare post-softmax masking with score masking before softmax."]
+  pedagogical_strengths:
+    - "Moves from individual vector calculations to a reusable PyTorch module without hiding the matrix operations."
+    - "Makes the roles of Q, K and V operational: queries select, keys are compared, and values are aggregated."
+    - "Explains the square-root scaling through score variance rather than presenting it as an arbitrary convention."
+    - "Shows why zeroing already-normalized weights requires renormalization, then presents the cleaner -infinity-before-softmax construction."
+    - "Separates causal visibility constraints from the underlying attention score computation."
+  pedagogical_limits:
+    - "The opening vocabulary is word-level and sentence-specific; it should not be mistaken for subword tokenization in an LLM."
+    - "The tiny dimensions and random parameter initialization are for inspection, not representative training configurations."
+    - "The wrapper implementation omits the complete production module structure, including the output projection and common fused/reshaped computation."
+    - "The accessible text does not support a substantive extraction of the Cross-Attention bonus."
+    - "The article does not establish that attention weights provide faithful explanations of model reasoning."
+    - "The first compact-module example has a stale comment: it says d_out_v is reduced from 4 to 1, but the following assignment sets it to 4; a later single-head example sets it to 1. This was not executed."
+    - "The phrase that GPT-like models are trained to read and generate one token at a time describes the causal dependency order, not necessarily serial computation across sequence positions during teacher-forced training."
+  comparison:
+    dossier: "docs/source-reviews/qkv-source-collection.md"
+    canonical_graph: "data/computational-graph.yml"
+    canonical_routes: ["docs/learning-path.md", "site/en/queries-keys-values.qmd", "site/en/scaled-dot-product-attention.qmd"]
+    decision: "Add as an implementation-oriented source for the standard scaled-dot-product and causal-attention path. Reuse existing canonical concepts and lessons; do not create duplicate concept pages or repeat the full derivation."
+    structures_kept_separate:
+      - "Source-local teaching reconstruction"
+      - "Canonical concept and computation graphs"
+      - "Project learning route"
+
+items:
+  - id: sebastian-raschka-understanding-coding-self-attention-2024:toy-token-embedding
+    kind: mechanism
+    summary: "The walkthrough creates a toy word vocabulary, maps a short sentence to integer IDs and uses an embedding layer to obtain vector representations."
+    locator: {type: section, value: "Embedding an Input Sentence", label: "Embedding an Input Sentence"}
+    evidence:
+      kind: source-explanation
+      confidence: well-supported
+      scope: "The article's six-token illustrative sentence and three-dimensional embedding example."
+      assumptions: []
+      limitations: ["The example is intentionally word-level and sentence-specific; it is not a production tokenizer."]
+    technical_assessment: {status: qualified, rationale: "Faithful as a toy setup; not representative of a modern LLM tokenizer or embedding width.", corroborating_sources: []}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:token-id, topic:embedding, topic:self-attention]
+      concept_ids: [token-id, token-embedding, self-attention]
+    candidate_destinations:
+      pages: [fr/queries-keys-values, en/queries-keys-values]
+      concepts: [token-id, token-embedding, self-attention]
+      route_ids: []
+    disposition: already-covered
+    disposition_rationale: "Useful setup for the source's walkthrough, but the project's text-data and embedding lessons already own token IDs and embeddings."
+
+  - id: sebastian-raschka-understanding-coding-self-attention-2024:qkv-learned-projections
+    kind: mechanism
+    summary: "Learned matrices Wq, Wk and Wv project each input representation into query, key and value vectors; query/key dimensions must match for their dot product, while value dimension determines context-vector width."
+    locator: {type: section, value: "Defining the Weight Matrices", label: "Defining the Weight Matrices"}
+    evidence:
+      kind: source-explanation
+      confidence: well-supported
+      scope: "The article's projection equations and stated dimensional constraints."
+      assumptions: []
+      limitations: ["The article uses a simplified parameterization without biases."]
+    technical_assessment: {status: qualified, rationale: "The projection and shape logic is standard; the chosen small dimensions and bias-free code are pedagogical choices.", corroborating_sources: ["vaswani-et-al-attention-is-all-you-need-2017"]}
+    pedagogical_assessment:
+      learner_question: "How do input vectors become the three objects used by attention?"
+      explanatory_lens: "A single input representation is projected into three learned vector spaces with distinct computational roles."
+      teaching_form: [equations, tensor-shapes, code-walkthrough]
+      novelty: {level: low, rationale: "The mechanism is canonical and already represented in LLM Lab."}
+      complementarity: {level: high, rationale: "The sequential parameter-and-shape walkthrough complements the project's conceptual Q/K/V explanation."}
+      pedagogical_value: {level: high, rationale: "It makes parameter matrices and dimensional compatibility explicit."}
+      applicability: {level: high, rationale: "Can support the existing Build-oriented implementation route by reference."}
+      redundancy: {level: moderate, rationale: "The equations overlap with existing Q/K/V sources; retain the distinct implementation sequence rather than duplicate exposition."}
+      evidence_quality: {level: high, rationale: "Direct article equations and code are accessible."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:qkv, topic:self-attention]
+      concept_ids: [query, key, value, self-attention]
+    candidate_destinations:
+      pages: [fr/queries-keys-values, en/queries-keys-values]
+      concepts: [query, key, value, self-attention]
+      route_ids: []
+    disposition: integrate-by-reference
+    disposition_rationale: "Use as a worked implementation reference for learned Q/K/V projections and dimensional checks; do not add another canonical derivation."
+
+  - id: sebastian-raschka-understanding-coding-self-attention-2024:scaled-dot-product-and-context
+    kind: mechanism
+    summary: "For each query, dot products with keys form unnormalized scores; scores are divided by the square root of key dimension, normalized with softmax, and used to form a weighted sum of value vectors."
+    locator: {type: section, value: "Computing the Unnormalized Attention Weights; Computing the Attention Weights", label: "Scores, weights and context"}
+    evidence:
+      kind: source-explanation
+      confidence: well-supported
+      scope: "The article's equations, variance explanation and PyTorch implementation."
+      assumptions: ["The variance explanation assumes approximately independent score terms with comparable variance."]
+      limitations: ["No independent numerical reproduction was performed.", "The article also describes the scale in terms of keeping attention-weight vector magnitudes similar; the more precise rationale is controlling the variance and scale of pre-softmax logits so softmax does not become excessively sharp under the stated assumptions."]
+    technical_assessment: {status: qualified, rationale: "The scaled dot-product formula is standard; the variance argument is a motivating approximation, not a universal exact statement about trained Q/K distributions.", corroborating_sources: ["vaswani-et-al-attention-is-all-you-need-2017"]}
+    pedagogical_assessment:
+      learner_question: "How do Q and K determine which V information contributes to an output?"
+      explanatory_lens: "Separate compatibility scoring, normalization and payload aggregation into inspectable tensor operations."
+      teaching_form: [equations, worked-numbers, code-walkthrough]
+      novelty: {level: low, rationale: "The formula is already canonical."}
+      complementarity: {level: high, rationale: "The numerical trace and explicit dimensions offer a concrete implementation lens alongside the existing conceptual treatment."}
+      pedagogical_value: {level: high, rationale: "The sequence exposes intermediate tensors instead of presenting attention as one opaque formula."}
+      applicability: {level: high, rationale: "Useful as a source reference for the existing scaled-dot-product lesson and Build module."}
+      redundancy: {level: moderate, rationale: "Do not repeat the project's existing full score-softmax-aggregation derivation."}
+      evidence_quality: {level: high, rationale: "Directly inspected equations and code; no execution."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [method:scaled-dot-product-attention, topic:attention-score, topic:attention-weight]
+      concept_ids: [attention-score, attention-weight, scaled-dot-product-attention, softmax]
+    candidate_destinations:
+      pages: [fr/scaled-dot-product-attention, en/scaled-dot-product-attention]
+      concepts: [attention-score, attention-weight, scaled-dot-product-attention, softmax]
+      route_ids: []
+    disposition: integrate-by-reference
+    disposition_rationale: "Retain the source's inspectable calculation sequence as a complementary reference, not as a second canonical lesson."
+
+  - id: sebastian-raschka-understanding-coding-self-attention-2024:multi-head-wrapper
+    kind: architecture
+    summary: "Multi-head attention applies separate attention heads to the same input sequence and concatenates their outputs; the article uses a ModuleList wrapper to make the parallel heads explicit."
+    locator: {type: section, value: "Multi-Head Attention", label: "Multi-Head Attention"}
+    evidence:
+      kind: source-explanation
+      confidence: well-supported
+      scope: "The accessible wrapper code and its explanation."
+      assumptions: []
+      limitations: ["The wrapper is not a complete optimized Transformer multi-head attention implementation."]
+    technical_assessment: {status: qualified, rationale: "The independent-head composition is valid pedagogically; production implementations commonly pack projections, reshape head dimensions and apply an output projection.", corroborating_sources: ["vaswani-et-al-attention-is-all-you-need-2017"]}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:multi-head-attention]
+      concept_ids: [multi-head-attention, self-attention]
+    candidate_destinations:
+      pages: [fr/queries-keys-values, en/queries-keys-values, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+      concepts: [multi-head-attention, self-attention]
+      route_ids: []
+    disposition: integrate-by-reference
+    disposition_rationale: "Useful implementation contrast for independent heads and concatenation; no duplicate multi-head lesson is warranted."
+
+  - id: sebastian-raschka-understanding-coding-self-attention-2024:causal-mask-before-softmax
+    kind: mechanism
+    summary: "Causal self-attention prevents each position from using future positions; the article contrasts masking normalized weights followed by renormalization with replacing future scores by negative infinity before softmax."
+    locator: {type: section, value: "Causal Self-Attention; More efficient masking without renormalization", label: "Causal Self-Attention"}
+    evidence:
+      kind: source-explanation
+      confidence: well-supported
+      scope: "The causal next-token setup, lower-triangular mask, renormalization example and score-level mask code."
+      assumptions: []
+      limitations: ["No kernel-level performance comparison was performed."]
+    technical_assessment: {status: qualified, rationale: "The score-level mask before softmax correctly yields zero probability at masked positions; the article's post-softmax zeroing example requires renormalization to restore row sums.", corroborating_sources: ["vaswani-et-al-attention-is-all-you-need-2017", "pytorch-scaled-dot-product-attention-api"]}
+    pedagogical_assessment:
+      learner_question: "How can a Transformer compute all positions in parallel without leaking future tokens?"
+      explanatory_lens: "Visibility is constrained by a triangular mask before the softmax normalization."
+      teaching_form: [sequence-example, mask-matrix, code-comparison]
+      novelty: {level: low, rationale: "Causal masking is already canonical."}
+      complementarity: {level: high, rationale: "The comparison of two masking orders explains why the pre-softmax formulation is cleaner."}
+      pedagogical_value: {level: high, rationale: "It makes the normalization consequence of masking explicit."}
+      applicability: {level: high, rationale: "Supports the existing causal-mask explanation and attention implementation."}
+      redundancy: {level: moderate, rationale: "The project already has causal-mask content; retain only the implementation comparison."}
+      evidence_quality: {level: high, rationale: "Directly inspected source code and displayed outputs; not executed."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:causal-attention, topic:causal-mask]
+      concept_ids: [causal-mask, self-attention, softmax]
+    candidate_destinations:
+      pages: [fr/scaled-dot-product-attention, en/scaled-dot-product-attention, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+      concepts: [causal-mask, self-attention, softmax]
+      route_ids: []
+    disposition: integrate-by-reference
+    disposition_rationale: "Use as an implementation reference for mask-before-softmax semantics; do not add a separate causal-attention page."
+
+  - id: sebastian-raschka-understanding-coding-self-attention-2024:cross-attention-access-limit
+    kind: limitation
+    summary: "The article's title and conclusion mention cross-attention, but the retrieved page gates the bonus section containing its explanation and code."
+    locator: {type: section, value: "Bonus Topic: Cross-Attention", label: "Bonus Topic: Cross-Attention"}
+    evidence:
+      kind: access-limitation
+      confidence: well-supported
+      scope: "The visible section heading and paywall boundary at the start of the bonus section."
+      assumptions: []
+      limitations: ["No cross-attention mechanism, equations or implementation can be attributed from the inaccessible section."]
+    technical_assessment: {status: not-reviewed, rationale: "The relevant source content was inaccessible.", corroborating_sources: []}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:cross-attention]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/cross-attention, en/cross-attention]
+      concepts: []
+      route_ids: []
+    disposition: defer
+    disposition_rationale: "Record the access limitation only; do not extract or integrate cross-attention details without inspecting the gated text."
+
+canonical_mapping:
+  proposed_concepts: []
+  proposed_relations: []
+  route_implications: []
+  decision_summary: "No new canonical concept is proposed. The contribution is a traceable, implementation-oriented source for existing Q/K/V, scaled-dot-product, multi-head and causal-mask concepts."

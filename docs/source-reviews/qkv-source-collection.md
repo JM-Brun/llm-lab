@@ -1,6 +1,6 @@
 # Q/K/V source collection and comparative synthesis
 
-**Status:** living dossier · **Last reviewed:** 2026-11-27  
+**Status:** living dossier · **Last reviewed:** 2026-12-03  
 **Scope:** external explanations of Query, Key, Value, self-attention and closely related mechanisms.
 
 **Project self-assessment:** the [LLM Lab Q/K/V self-audit and comparative positioning](llm-lab-qkv-self-audit-2026-11.md) evaluates the canonical bilingual lesson as a potential public source, separately from this catalogue of external sources.  
@@ -16,6 +16,7 @@ This page is the entry point for the Q/K/V source collection. It is intentionall
 | `neha-kk-understanding-qkv-medium` | [Neha KK — Understanding Queries, Keys and Values in Transformers](https://medium.com/@nkk18072004/understanding-queries-keys-and-values-in-transformers-149ed07c9f8b) | 2025-12-31 | [YAML extraction](../../data/extractions/neha-kk-understanding-qkv-medium.yml) | [Review](qkv-neha-kk-medium-2026-11.md) | Partially scanned: visible author text now directly reconciled against the live page-text view; actual figure files, linked resources and rights unresolved |
 | `codefinity-qkv-course` | [Codefinity — Queries, Keys, and Values](https://codefinity.com/courses/v2/e7ee0772-6b82-4a1c-96ba-69b85ddee608/7ce26687-f7a7-4728-be33-7014c6c7b707/a5ac1dbf-dbec-4dd1-a8d6-f3d83cbb905b) | Course date not independently verified | [YAML extraction](../../data/extractions/codefinity-qkv-building-blocks.yml) | [Review](qkv-codefinity-course-2026-11.md) | Partially scanned: lesson and parent outline inspected; two interface SVG URLs identified but bytes/rights unresolved; full interactive course, other lessons, assignments and linked resources uninspected |
 | `mbrenndoerfer-qkv-attention-mechanism` | [Michael Brenndoerfer — Query, Key, Value: The Foundation of Transformer Attention](https://mbrenndoerfer.com/writing/query-key-value-attention-mechanism) | 2025-06-01; updated 2025-06-04 | [YAML extraction](../../data/extractions/mbrenndoerfer-qkv-attention-mechanism.yml) | [Review](qkv-mbrenndoerfer-2026-11.md) · [Visual inventory](qkv-brenndoerfer-visual-inventory-2026-11.md) | Partially scanned: chapter text inspected; nine visual teaching moves inventoried but original assets/rights unresolved; code not executed; quiz interactions and linked resources uninspected |
+| `sebastian-raschka-understanding-coding-self-attention-2024` | [Sebastian Raschka — Understanding and Coding Self-Attention, Multi-Head Attention, Causal-Attention, and Cross-Attention in LLMs](https://magazine.sebastianraschka.com/p/understanding-and-coding-self-attention) | 2024-01-14 | [YAML extraction](../../data/extractions/sebastian-raschka-understanding-coding-self-attention-2024.yml) | [Review](raschka-understanding-coding-self-attention-2024.md) | Partially scanned: accessible body through conclusion inspected; Cross-Attention bonus body gated; code not executed; figure assets and rights unresolved |
 | `zsombor-veres-lakos-attention-from-scratch-2026` | [Zsombor Veres-Lakos — Attention from scratch](https://zsomborvereslakos.substack.com/p/attention-from-scratch) | 2026-11-16 | [YAML extraction](../../data/extractions/zsombor-veres-lakos-attention-from-scratch-2026.yml) | [Review](zsombor-veres-lakos-attention-from-scratch-2026-11.md) | Partially scanned: complete 12-page PDF inspected, including worked matrices and figures; live page, comments, links and reuse rights unresolved |
 | `huggingface-transformers-kv-cache-explanation` | [Hugging Face Transformers — Caching](https://huggingface.co/docs/transformers/main/en/cache_explanation) | Living documentation | [Source catalogue](../../data/sources.yml) | [DEV review, community follow-up](qkv-nishanthan-devto-2026-11.md#7-follow-up-scan-reconciliation) | Partially scanned; technical follow-up source, not an additional Q/K/V tutorial |
 
@@ -53,6 +54,18 @@ That agreement is useful pedagogical convergence, not independent experimental v
 | Soft versus hard retrieval | “Closest matches” wording risks implying discrete selection | Four-step formula shows softmax-weighted aggregation | Preserve the distinction; existing attention lesson already teaches the weighted mixture |
 | Directionality / asymmetry | Claims attention is directional/non-symmetric without a matrix example | Not developed | Defer a worked matrix example; qualify that distinct Q/K projections typically yield non-symmetric scores, not universally |
 | KV cache | Reader comment, not article body | Not covered | Track as a separately sourced inference-efficiency topic |
+
+### Implementation-oriented perspective: Raschka (2024)
+
+Raschka's tutorial adds a distinct *code-first* lens to the collection. Unlike the introductory role analogies, it walks through parameter matrices, tensor shapes and intermediate values before packaging the operations into PyTorch modules.
+
+- **Q/K/V projections:** explicit learned matrices and the dimensional requirement that query and key widths match for their dot product.
+- **Scaled dot-product:** an inspectable score → scale → softmax → weighted-value sequence, including a variance-based motivation for the square-root scale.
+- **Multi-head implementation:** independent heads in a `ModuleList`, followed by concatenation. This is a didactic wrapper, not the full optimized module (notably no output projection or fused/reshaped implementation).
+- **Causal masking:** a particularly useful comparison between zeroing normalized weights (which requires renormalization) and masking scores with `-inf` before softmax.
+- **Access boundary:** the article's Cross-Attention bonus is paywalled in the retrieved version. No cross-attention details are inferred from the title or the visible fragment.
+
+**Disposition:** retain as an implementation reference and link it from existing Q/K/V and scaled-dot-product lessons where useful. Do not duplicate their canonical derivations or alter the concept/computation graph on the basis of this tutorial alone. This source has not yet been added to the older five-source pedagogical coverage matrix; a future matrix revision should compare its implementation lens without treating it as another introductory Q/K/V tutorial.
 
 ## 2.1 Three-source baseline: differentiated pedagogical value
 

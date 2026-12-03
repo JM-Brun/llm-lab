@@ -8381,3 +8381,51 @@ sources:
       pages: [fr/deepen, en/deepen, fr/gradients, en/gradients, fr/post-training, en/post-training]
       concepts: [gradient, parameter-update, held-out-evaluation, emergent-ability, operational-competence]
       audit_records: [docs/source-reviews/kejriwal-language-models-self-rewriting-2026.md]
+
+  - id: sebastian-raschka-understanding-coding-self-attention-2024
+    title: "Understanding and Coding Self-Attention, Multi-Head Attention, Causal-Attention, and Cross-Attention in LLMs"
+    creators: ["Sebastian Raschka"]
+    source_type: tutorial
+    identifiers: {}
+    canonical_url: "https://magazine.sebastianraschka.com/p/understanding-and-coding-self-attention"
+    publisher: "Ahead of AI / Sebastian Raschka"
+    publication_date: "2024-01-14"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: []
+      tags: [topic:self-attention, topic:qkv, topic:multi-head-attention, topic:causal-attention, method:scaled-dot-product-attention, ecosystem:pytorch]
+      concept_ids: [query, key, value, attention-score, attention-weight, scaled-dot-product-attention, self-attention, softmax, multi-head-attention, causal-mask, contextualized-representation]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, mathematical-derivation, implementation, pedagogy]
+      audiences: [learner, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [qkv-attention]
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Directly retrieved article metadata, introduction, embedding/token-ID toy example, learned Q/K/V projections, scaled dot-product score calculation, softmax normalization, context-vector aggregation and compact SelfAttention implementation."
+          - "Inspected the multi-head wrapper, independent-head computation and concatenation, causal next-token setup, triangular masking, post-mask renormalization example, and the alternative score-level -infinity mask before softmax."
+          - "Compared the source's scope and explanatory sequence with the existing Q/K/V source collection, canonical attention lessons, implementation and computation graph."
+          - "Inspected the conclusion and the visible opening of the Cross-Attention bonus; the bonus body is behind the subscriber gate."
+        limitations:
+          - "The article is marked for paid subscribers. The retrieved page exposed the main article through the causal-attention implementation and conclusion, but the Cross-Attention bonus section is gated; its derivation and code were not inspected."
+          - "The introductory word-level dictionary and 3-dimensional embeddings are deliberately toy examples, not a production tokenizer or representative model dimensions."
+          - "The multi-head wrapper is a pedagogical implementation; it does not demonstrate the complete fused/reshaped production module or output projection."
+          - "Code snippets were statically inspected, not executed; no numerical or performance reproduction is claimed."
+          - "Embedded figures were not downloaded or visually audited as image assets; no reuse permission was established."
+          - "Linked papers, external surveys, FlashAttention implementations and comments were not independently inspected."
+    related:
+      pages: [fr/queries-keys-values, en/queries-keys-values, fr/scaled-dot-product-attention, en/scaled-dot-product-attention, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+      concepts: [query, key, value, attention-score, attention-weight, scaled-dot-product-attention, self-attention, softmax, multi-head-attention, causal-mask]
+      audit_records:
+        - docs/source-reviews/raschka-understanding-coding-self-attention-2024.md
+        - data/extractions/sebastian-raschka-understanding-coding-self-attention-2024.yml
