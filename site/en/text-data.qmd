@@ -1,7 +1,7 @@
 ---
 title: "From text to tokens: representing language"
 subtitle: "The conceptual path from text to model representations"
-description-meta: "Traces the transformation from source text to the discrete context supplied to the model: preprocessing, tokens, IDs, and embedding lookup. Distinguishes prompt encoding from training-corpus preparation."
+description-meta: "Traces text through tokens, IDs and embeddings, and distinguishes lexical types and occurrences from token types and occurrences. Separates prompt encoding from corpus preparation."
 keywords: ["type:concept-lesson", "destination:understand", "topic:text-data", "level:core", "language:en", "status:published"]
 lang: en
 ---
@@ -9,16 +9,16 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/text-data"
-summary: "Follows an occurrence from text to its token ID and initial vector, compares two tokenizers on the same input, and explains why the tokenizer must stay paired with the weights."
-scope: "Covers the path from text to tokens, tokens to IDs, and IDs to embedding lookup. Distinguishes prompt encoding from corpus preparation; segmentation algorithms belong to the dedicated deep dive."
-purpose: "Explain the text → tokens → IDs → initial vectors chain, compare two tokenizers on the same input, distinguish IDs from numerical quantities, and understand why tokenizer and weights form a contract."
+summary: "Follows text to IDs and initial vectors, distinguishes lexical from tokenized counting units, compares two tokenizers, and explains why tokenizer and weights must stay paired."
+scope: "Covers the path from text to tokens, IDs and embedding lookup; distinguishes lexical types/occurrences from tokenizer types/occurrences; separates prompt encoding from corpus preparation. Segmentation algorithms belong in the dedicated deep dive."
+purpose: "Explain the text → tokens → IDs → initial vectors chain, distinguish four lexical and tokenized counting units, compare two tokenizers, and understand the tokenizer–weights contract."
 suggested_route:
   previous: "en/language-representation"
   next: "en/embedding-space"
 hierarchy:
   parents: []
   children: []
-related: ["en/generation", "en/context-engineering", "en/transformer", "en/embedding-space", "en/text-data-exercises", "en/deepen", "en/tokenization-and-tokenizers", "en/tokenization-strategies"]
+related: ["en/generation", "en/context-engineering", "en/transformer", "en/embedding-space", "en/advent-calendar-story-day-01", "en/text-data-exercises", "en/deepen", "en/tokenization-and-tokenizers", "en/tokenization-strategies"]
 revision_support:
   status: integrated_sufficient
   evidence:
@@ -65,6 +65,28 @@ For this English example, both tokenizers produce nine tokens. This does not mea
 ### Why do two tokenizers produce different sequences?
 
 The same text can produce different sequences because pre-tokenization rules and learned vocabularies differ. The BPE, WordPiece, and unigram mechanisms that explain these differences are covered in the [tokenization-strategy deep dive](tokenization-strategies.qmd#segmentation-algorithm-families). For the core learning path, remember that each ID sequence must be interpreted with the tokenizer that produced it.
+
+## Types and occurrences: counting before and after tokenization {#types-and-occurrences}
+
+A frequency study must state whether it counts lexical forms or units produced by a tokenizer. In both cases, distinguish a **type** (a distinct unit) from an **occurrence** (a position in the text or token sequence).
+
+| Notion | What is counted | Unit |
+|---|---|---|
+| **Lexical type** (*word type*) | Each distinct orthographic form after normalization | A form, such as “I” |
+| **Lexical occurrence** (*word occurrence*) | Each appearance of a form in the text | A position in the text |
+| **Token type** (*model token type*) | Each distinct ID in the vocabulary | A vocabulary entry |
+| **Token occurrence** (*model token occurrence*) | Each position occupied by a token after tokenization | A position in the sequence |
+
+| Form | Lexical types | Lexical occurrences | Token types (hypothetical) | Token occurrences |
+|---|---:|---:|---:|---:|
+| “I” | 1 | 13 | 1 ID | 13 positions |
+| “everything” | 1 | 1 | 2 IDs (every / thing) | 2 positions |
+
+The segmentation of “everything” is **a constructed example**, not a claim about the output of a particular tokenizer. It shows that one lexical type can produce several token types and occurrences. Conversely, one token type may be shared by several lexical forms, as in “talk”, “talking” and “talked”. The mapping between lexical types and token types is therefore not necessarily one-to-one.
+
+Normalization happens before counting: lowercasing merges case variants; not lemmatizing keeps inflected forms distinct. Token boundaries and IDs then depend on the selected tokenizer.
+
+**Key point:** a type is a distinct unit; an occurrence is a position. Always state whether you count lexical forms or tokens, and which conventions you use. The [Day 1 Zipf story](advent-calendar-story-day-01.qmd) applies this distinction to a miniature corpus.
 
 ## A thought experiment: what does the model actually receive? {#text-id-experiment}
 
