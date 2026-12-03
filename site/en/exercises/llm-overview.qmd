@@ -107,6 +107,52 @@ No. The preference may still be in the conversation context; the application may
 
 </details>
 
+<a id="i03-generated-code-is-not-execution"></a>
+
+12. **An LLM produces a Python script to calculate the average of a CSV file. Has the calculation been performed?** Distinguish generated code text, execution, and result verification. Explain the role of the runtime and permissions.
+
+<details>
+<summary>Show the reasoning</summary>
+
+No. The model has produced text describing a procedure; this does not prove that the code was executed, that it could access the file, or that the result is correct. To obtain a result, a user or the application must pass the code to a **runtime** (for example, a Python interpreter) in a defined environment. That environment determines which files, libraries, network resources, and operations the program can access. Execution produces a result or an error; tests, data checks, and independent verification are then needed to assess that result.
+
+**Success criterion:** distinguish generation, execution, and validation; identify the runtime and its permissions; do not infer execution merely because the model supplied code.
+
+</details>
+
+<a id="i05-open-weights-are-not-automatically-open-source"></a>
+
+13. **Two teams announce an “open” model.** Team A provides downloadable weights and inference code, but no training code or sufficient information about the data. Team B provides the parameters, the code used to prepare the data, train, and run the model, as well as detailed data information and terms compatible with the Open Source AI Definition. Can both offerings be given the same label?
+
+<details>
+<summary>Show the reasoning</summary>
+
+No. **Open weights** primarily indicates that learned parameters are accessible; this availability alone says nothing about training code, data provenance and processing, or the rights to modify and redistribute. Under the Open Source Initiative's (OSI) **Open Source AI Definition 1.0**, the preferred form to make modifications to a machine-learning system includes three elements: sufficiently detailed information about training data, the complete code used to prepare data, train, and run the system, and the parameters. The raw data do not all have to be redistributable: the definition also provides for detailed descriptions of unshareable data and identification of public or third-party-obtainable data.
+
+Team A can therefore describe its offering as a model with accessible weights, subject to clarifying its license and usage terms; downloadable weights alone do not establish Open Source AI status under the OSI definition. Team B's release appears closer to the specified requirements, but the actual licenses and freedoms to use, study, modify, and share must still be checked. “Open weights” and “open source” are not synonyms.
+
+Reference: [Open Source AI Definition 1.0 — Open Source Initiative](https://opensource.org/ai/open-source-ai-definition).
+
+**Success criterion:** assess parameters, code, data information, and legal terms separately; do not infer full openness from weight downloads alone.
+
+</details>
+
+<a id="i07-agentic-loop-is-not-a-long-answer"></a>
+
+14. **An assistant must retrieve information from a database, check the result, and then write an answer.** Reconstruct one possible agentic loop. When does the application intervene? What should happen if the tool returns an error or an insufficient observation? Why is this interaction more than a longer answer?
+
+<details>
+<summary>Show the reasoning</summary>
+
+One possible loop is: **goal → plan or next step → structured tool request → application validation and execution → result observation → decision to continue, correct, or stop**. If the observation is insufficient, the model may ask for clarification or propose another action; if the tool fails, the application and orchestrator must pass on the error, apply a retry policy, or stop the task. The loop can repeat until a stopping condition or control limit is reached.
+
+An agent is therefore not simply an LLM that generates more text. Its behavior depends on a system that maintains task state, manages tools and their effects, observes their results, and decides whether another step is needed. The model may propose an action; the application remains responsible for execution, permissions, and side effects.
+
+**Success criterion:** reconstruct the transitions between decision, external execution, and observation; identify at least one error-handling path and one stopping condition; distinguish the model's contribution from the orchestrator's.
+
+</details>
+
+
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/llm-overview.qmd) · [English](llm-overview.qmd)
 :::
