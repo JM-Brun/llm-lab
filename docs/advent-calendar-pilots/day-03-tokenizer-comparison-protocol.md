@@ -24,7 +24,7 @@ Use the following encodings through the same pinned tiktoken package:
 | cl100k_base | Later, larger vocabulary baseline |
 | o200k_base | More recent, larger vocabulary baseline |
 
-Pin the package to tiktoken==0.14.0, matching the existing Practice trace. It is exposed as the optional project extra tokenizers. Install it with uv sync --extra tokenizers, or python -m pip install tiktoken==0.14.0 in an existing environment. Record the Python version, platform, package version, encoding names, and the tokenizer library's reported n_vocab value (the size of its token-ID space, including special-token IDs) in the result metadata. Do not silently interpret n_vocab as a count of ordinary text tokens only.
+Pin the package to tiktoken==0.14.0, matching the existing Practice trace. It is pinned in `docs/requirements-tokenizer-example.txt`, shared with the existing tokenizer trace. In the repository CI environment, install it with `uv pip install --python .venv/bin/python -r docs/requirements-tokenizer-example.txt`. For a standalone environment, install the exact pin with `python -m pip install -r docs/requirements-tokenizer-example.txt`. It is intentionally not a project extra: the main `uv.lock` remains focused on the project and development dependencies. Record the Python version, platform, package version, encoding names, and the tokenizer library's reported n_vocab value (the size of its token-ID space, including special-token IDs) in the result metadata. Do not silently interpret n_vocab as a count of ordinary text tokens only.
 
 This is a comparison of three encoding definitions exposed by one library, not a controlled comparison of model checkpoints. The encodings differ in training data, vocabulary, design history, and intended use; observed differences cannot be attributed to vocabulary size alone.
 
@@ -130,7 +130,7 @@ Those questions require distinct experiments and controls. In particular, system
 - [ ] Assert token counts and all denominators are positive.
 - [ ] Store machine-readable per-sample results with raw/normalized text hashes.
 - [ ] Generate tables from the result file rather than hand-copying numbers into the lesson.
-- [ ] Run the experiment twice in a clean environment and compare result files.
+- [ ] Run the experiment twice in a clean environment and compare result files. CI now performs this determinism check for both NFC and NFKC, writing outputs to the runner's temporary directory rather than committing generated results.
 - [ ] Review the interpretation for claims that exceed this pilot's scope.
 - [ ] Keep the existing single-sentence gpt2 / cl100k_base trace as a pedagogical example; do not replace it with an unreviewed benchmark.
 
