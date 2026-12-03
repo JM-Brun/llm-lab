@@ -100,6 +100,8 @@ These differences must be interpreted as results specific to the corpora, units 
 
 A curve that looks linear on log-log axes is not enough to establish that a power law describes the data well. We must examine observed frequencies, deviations from the model, the selected rank range and parameter stability. Very rare forms are particularly difficult to estimate in a finite corpus.
 
+A complementary comparison appears in Koplenig (2018, Figure 1). Observed frequencies in two corpora of one million lexical occurrences each—the British National Corpus (British English) and DeReKo (German)—are compared with Zipf and Zipf–Mandelbrot fits. The figure makes the difference between observed points and fitted curves visible. It does not, however, allow the differences to be attributed to language alone: domain, corpus composition and counting conventions also matter. [Read the paper and see Figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+
 A methodological problem arises when ranks and frequencies are estimated from the same sample: a fluctuation that increases a form’s observed frequency can also move it up the ranking. Errors on the two axes are then dependent. Some apparent agreement with a rank-frequency relation may therefore come from the ranking procedure itself.
 
 Piantadosi (2014, Figure 1) illustrates this difficulty using the American National Corpus. The figure compares observed frequencies with a Zipf-Mandelbrot fit through a two-dimensional hexbin histogram. Ranks and frequencies are estimated from two independent subcorpora. Dispersion increases in the long tail, and the residuals retain structure that the fitted curve does not capture. [Read the paper and see Figure 1](https://doi.org/10.3758/S13423-014-0585-6).
@@ -181,6 +183,7 @@ Recent work even studies links between token distributions, vocabulary choice an
 - Zipf, G. K. (1949), *Human Behavior and the Principle of Least Effort* — book that widely popularized this regularity.
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — generalization of the rank-frequency relation.
 - Petruszewycz, M. (1973), [*L'histoire de la loi d'Estoup-Zipf : documents*](https://www.numdam.org/item/MSH_1973__44__41_0/) — documentary landmarks on the law’s origins.
+- Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparison of observed distributions and Zipf/Zipf–Mandelbrot fits across two one-million-occurrence corpora.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — critical review of regularities, estimation methods and proposed explanations.
 - Lavi-Rotbain, O. and Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — multilingual study of frequencies in child-directed speech.
 - Linders, G. M. and Louwerse, M. M. (2023), [*Zipf’s law revisited: Spoken dialog, linguistic units, parameters, and the principle of least effort*](https://doi.org/10.3758/s13423-022-02142-9) — extends the analysis to conversation and multiple linguistic units.
