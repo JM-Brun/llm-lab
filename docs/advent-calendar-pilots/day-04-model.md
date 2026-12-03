@@ -60,6 +60,8 @@ Le score $s=u-2v$ et le seuil $s>0.5$ séparent les deux classes dans l'espace $
 
 Le script Python standard intégré à la page vérifie les quatre prédictions après transformation. Il ne constitue ni un entraînement de probe sur un LLM, ni une expérience d'interprétabilité.
 
+La comparaison graphique est distribuée en deux figures indépendantes (`advent-xor-input-space.svg` et `advent-xor-feature-space.svg`) dans une grille responsive : côte à côte sur écran large, empilées sur mobile. Les deux SVG conservent titre, description et textes alternatifs explicites.
+
 ### 1.6 Frontières éditoriales et propriétaires
 
 | Destination | Contenu |
