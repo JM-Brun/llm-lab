@@ -64,7 +64,7 @@ By the end of this page, you will be able to:
 
 ## One text, three segmentations
 
-A token is not necessarily a whole word: depending on the available vocabulary, a word may remain one unit or be split into reusable fragments. Take two occurrences of the same word: **unbelievable unbelievable**. To isolate the effect of segmentation, compare three schematic segmentations. They are constructed for explanation; they do not claim to reproduce any production tokenizer.
+A token is not necessarily a whole word: depending on the available vocabulary, a word may remain one unit or be split into reusable fragments. Take two occurrences of the same word: **unbelievable unbelievable**. To isolate the effect of segmentation, compare three schematic segmentations. They are constructed for explanation; they do not claim to reproduce any production tokenizer. In real tokenizers, boundaries may also depend on spaces and punctuation; they do not necessarily coincide with word boundaries.
 
 | Segmentation | Sequence for the two occurrences | Token positions | Distinct units in this toy vocabulary |
 |---|---|---:|---:|
@@ -78,11 +78,11 @@ Character-level segmentation uses few distinct entries but produces a long seque
 
 For a single occurrence of *unbelievable*, the text contains 12 UTF-8 bytes (the characters in this example are ASCII). Character-level segmentation therefore gives $12/12=1$ token per byte; the two subword segmentations give $2/12=1/6$ and $3/12=1/4$ token per byte, respectively. The inverse ratios are 1, 6, and 4 bytes per token. This makes the metric concrete, but it still does not measure compression in bits: it specifies neither a binary code nor a probabilistic model, and it does not generalize to Unicode text whose characters may occupy multiple bytes.
 
-A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [text-to-vectors practice trace](exercises-text-data.qmd#tokenizer-embedding-trace) reproduces the comparison.
+A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [practice trace comparing the encodings](exercises-text-data.qmd#tokenizer-embedding-trace) reproduces this observation.
 
 In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases the size of the embedding tables and, depending on the architecture, the output projection. **Reducing the token count therefore does not automatically make the whole system cheaper.**
 
-The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires understanding how segments are produced and measuring their effects beyond token count alone.
+The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires measuring the effects of segmentation beyond token count alone. The mechanisms that construct these segments are covered in [Tokenization strategies](tokenization-strategies.qmd).
 
 ## 1. Vocabulary size: architecture and budget
 
