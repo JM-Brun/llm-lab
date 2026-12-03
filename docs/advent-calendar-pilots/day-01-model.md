@@ -108,7 +108,7 @@ L’exemple travaillé de l’histoire sert à enseigner une opération. Les que
 ### 1.7 Sources et traçabilité
 
 - Le dossier source détaillé est [day-01-source-dossier.md](day-01-source-dossier.md).
-- La figure multilingue de l’histoire reconstruit les courbes de Zipf–Mandelbrot à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023) ; elle ne représente pas les fréquences brutes. Les observations et ajustements de Koplenig (2018) restent référencés séparément.
+- La figure multilingue de l’histoire reconstruit les courbes de Zipf–Mandelbrot à partir des paramètres publiés par Lavi-Rotbain et Arnon (2023) ; elle ne représente pas les fréquences brutes. Les observations et ajustements de Koplenig (2018) sont désormais développés dans l’approfondissement empirique ; l’histoire principale conserve un renvoi bref.
 - Les reconstructions des ressources ingérées et la comparaison de leurs apports sont conservées dans [le dossier historique des modèles des portes 01–03](first-three-days-pedagogical-models.md), sous la section des ressources de la porte 01.
 - Les extractions canoniques restent dans `data/extractions/<source-id>.yml`. Cette page ne les remplace pas et ne prétend pas reproduire le modèle des auteurs.
 - La relecture novice est définie dans [day-01-novice-review.md](day-01-novice-review.md). Son protocole n’est pas une preuve de réussite tant qu’il n’a pas été exécuté et documenté.
@@ -121,7 +121,7 @@ Les valeurs qui décrivent la porte (titre, question, pages, statut éditorial, 
 model:
   id: advent-calendar-2026-day-01-zipf
   kind: page-conceptual-model
-  version: 3
+  version: 4
   language: fr
   status: in-progress
   calendar:
@@ -147,7 +147,8 @@ model:
       use: reconstructed Zipf-Mandelbrot curves from published alpha/beta estimates; not raw observations
       page: fr/zipf-law-deep-dive#observations-multilingues
     - source: Koplenig (2018)
-      use: published rank-frequency observations and fits for two one-million-occurrence samples
+      use: comparison of observed rank-frequency distributions with Zipf and Zipf–Mandelbrot fits for two one-million-occurrence corpora
+      page: fr/zipf-law-deep-dive#empirical-evaluation
   related_models:
     source_dossier: docs/advent-calendar-pilots/day-01-source-dossier.md
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md

@@ -35,7 +35,7 @@ This is authoring metadata; it is intentionally not rendered to readers.
 ::: {.callout-note title="Une décision qui semble évidente — jusqu'à ce qu'on regarde le système"}
 Imaginons deux équipes qui préparent un modèle de langage à partir du même corpus. Elles comparent deux tokenizers : le premier transforme les textes en séquences plus courtes. À première vue, le choix paraît évident : moins de tokens, c'est moins de positions à traiter et davantage de texte représentable dans un contexte de taille fixe.
 
-Mais le second tokenizer peut avoir un vocabulaire plus petit. Or la taille du vocabulaire intervient aussi dans les paramètres d'embedding et, selon l'architecture, dans la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
+Mais un tokenizer qui produit des séquences plus courtes peut aussi nécessiter un vocabulaire plus grand. Or la taille du vocabulaire intervient dans les paramètres d'embedding et, selon l'architecture, dans la projection de sortie. Et une moyenne globale peut masquer qu'une langue ou un type de texte est beaucoup moins bien représenté qu'un autre.
 
 **Alors lequel choisir ?** Il faut comparer les mêmes textes, préciser ce que l'on appelle « plus court », mesurer les coûts du modèle et vérifier les performances sur les tâches visées. La compression est un indice utile, pas un verdict.
 
