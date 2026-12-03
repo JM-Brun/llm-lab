@@ -143,6 +143,8 @@ pedagogical_model:
     - "The wrapper implementation omits the complete production module structure, including the output projection and common fused/reshaped computation."
     - "The accessible text does not support a substantive extraction of the Cross-Attention bonus."
     - "The article does not establish that attention weights provide faithful explanations of model reasoning."
+    - "The first compact-module example has a stale comment: it says d_out_v is reduced from 4 to 1, but the following assignment sets it to 4; a later single-head example sets it to 1. This was not executed."
+    - "The phrase that GPT-like models are trained to read and generate one token at a time describes the causal dependency order, not necessarily serial computation across sequence positions during teacher-forced training."
   comparison:
     dossier: "docs/source-reviews/qkv-source-collection.md"
     canonical_graph: "data/computational-graph.yml"
