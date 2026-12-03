@@ -79,6 +79,10 @@ These results show two things:
 
 The study also found that the parameters depend on sample size and the choice of linguistic unit. The authors used a minimum threshold of 100,000 occurrences for their main estimates. They define a word by its orthographic form, aggregate conversations by language and randomly assign ranks to tied forms. Their result is described as *near-Zipfian*: an empirical approximation, not an exact power law. This is another reason not to draw general conclusions from our 196-occurrence text.
 
+![Reference curves for five languages reconstructed from parameters published by Koplenig et al. (2017).](../images/advent-zipf-multilingual-models.svg)
+
+*These curves illustrate published parameters, not a universal language ranking or refits on a shared corpus.*
+
 ## Sample size and estimation stability {#sample-size-and-stability}
 
 ### If the corpus grows, does the exponent converge?
@@ -95,6 +99,8 @@ Empirical differences between languages have been observed, but $\alpha$ is not 
 
 These differences must be interpreted as results specific to the corpora, units and methods considered, not as intrinsic properties of languages. For the growth in the number of types, see [the Heaps’ law deep dive](heaps-law-deep-dive.qmd); for diversity measures, see [the lexical-richness deep dive](lexical-richness-deep-dive.qmd).
 
+
+The Day 1 passages contain 217 French lexical occurrences and 196 English lexical occurrences. The 100,000-occurrence reference is therefore about 460 times the French passage and 510 times the English one. This is a scale comparison, not a universal threshold.
 
 ## Evaluating a rank-frequency fit {#empirical-evaluation}
 
