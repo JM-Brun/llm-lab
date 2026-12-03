@@ -16,7 +16,13 @@
 
 **Understand and Build are separate paths, not paired steps in one route.** A learner may follow either path directly; a concept link between them is contextual, not a prerequisite. **Classification is based on the primary learning objective, not on the presence of equations or code.** A concept lesson may contain a small equation or short illustrative snippet and remain in Understand. A Build milestone may explain only the local mathematics needed to implement the next component. A Deepen page may include runnable code as evidence without becoming an implementation tutorial.
 
-## 2. Reader-facing page inventory
+## 2. Editorial page ownership map (selected pages)
+
+**Coverage boundary — 2026-12-03:** this table is a selected editorial ownership map, not an exhaustive inventory of every published page. The canonical published-page index is derived from `LLM-LAB-PAGE-MAP v1` blocks by `site/tools/page_index.py`; `site/learning-map-data-fr.json` and `site/learning-map-data-en.json` are generated projections of that index.
+
+The current `main` projections contain **159 page-topic identities** in each language, with identical French and English topic sets (the shared bibliography is one identity, not two). By primary destination, the snapshot is **24 Understand, 8 Build, 37 Deepen, 84 Practice, 3 Orient and 3 Reference**: 69 primary learning resources, 84 Practice destinations, 3 orientation pages and 3 reference pages. The table below currently contains 78 selected ownership rows; it intentionally does not enumerate every exercise, revision and supporting destination. Do not compare its row count with the canonical published-page totals.
+
+Recompute these totals from the generated projections after running the canonical page-index builder; do not maintain a second manually edited page count.
 
 Paths are the canonical source files. French and English counterparts are listed together; a counterpart's existence does not establish semantic, scientific, or rendered parity.
 
