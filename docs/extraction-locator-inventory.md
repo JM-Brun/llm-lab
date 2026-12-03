@@ -1,6 +1,14 @@
-## Current corpus status — 2026-12-03
+## Current corpus status — refresh pending after PR #2039 (2026-12-03)
 
-### Verified current-corpus run — 2026-12-03
+### Current source/extraction counts — validator run #47148681990
+
+The canonical source-catalogue validator and source-to-knowledge report pass on the current 191-source corpus: **191 source records, 141 extraction files and 671 extraction items**. The report also records 50 sources without extraction, 43 unknown publication dates, 152 unknown licence statuses, zero unknown extraction-source references, zero unknown concept references and zero scan-history status mismatches. This confirms corpus identity and item counts; it is not a full locator-shape inventory.
+
+### Latest completed locator-shape inventory — historical after PR #2039
+
+The last full locator-shape and companion destination inventory completed on PR head `7a2907a78cf690133cdfe6a675f7449c9b424d7f`, run [#47135970012](https://github.com/JM-Brun/llm-lab/actions/runs/47135970012): 140 files / 664 items. It is now historical relative to the 141-file / 671-item corpus. The new Glukhov extraction contributes seven section locators; the one-time refresh in this PR checks the complete current corpus and updates the report/metadata without changing the locator contract.
+
+### Historical locator-shape report — 140 files / 664 items (2026-12-03)
 
 The opt-in inventory completed successfully on PR head `7a2907a78cf690133cdfe6a675f7449c9b424d7f`, GitHub Actions run [`47135970012`](https://github.com/JM-Brun/llm-lab/actions/runs/47135970012), attempt 1. The locator inventory and companion extraction-destination inventory both completed successfully. The run took 3 seconds for the locator report on Linux x64, CPython 3.12.16, PyYAML 6.0.3 and uv 0.13.7. Exact execution metadata is retained in [`extraction-locator-inventory-2026-12-03.metadata.json`](../reports/source-audits/extraction-locator-inventory-2026-12-03.metadata.json); the raw locator-shape report is [`extraction-locator-inventory-2026-12-03.json`](../reports/source-audits/extraction-locator-inventory-2026-12-03.json). The Actions artifact also contains the full destination/field JSON report (90-day retention).
 
