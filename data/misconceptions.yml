@@ -108,7 +108,7 @@ misconceptions:
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-01-distribution-decoding-sample
-              status: executed
+              status: implemented
 
       en:
         explanation:
@@ -266,7 +266,7 @@ misconceptions:
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
-              status: executed
+              status: implemented
 
       en:
         explanation:
@@ -342,7 +342,7 @@ misconceptions:
           evidence:
             - document: docs/misconceptions-and-pedagogical-coverage-audit-2026-11-25.md
               anchor: exp-05-retrieval-use-chain
-              status: executed
+              status: implemented
 
       en:
         explanation:
