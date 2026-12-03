@@ -31,9 +31,7 @@ def test_exp04_distinguishes_prefill_scoring_generation_and_training() -> None:
     assert measurement["sequence_log_likelihood_nats"] == pytest.approx(-2.5563147592531505)
     assert measurement["sequence_nll_nats"] == pytest.approx(2.5563147592531505)
     assert measurement["mean_nll_nats"] == pytest.approx(0.8521049197510502)
-    assert measurement["training_loss_before_nats"] == pytest.approx(
-        measurement["mean_nll_nats"]
-    )
+    assert measurement["training_loss_before_nats"] == pytest.approx(measurement["mean_nll_nats"])
     assert measurement["training_loss_after_nats"] < measurement["training_loss_before_nats"]
     assert measurement["gradient_l2_norm"] > 0
     assert measurement["parameter_delta_l2"] > 0
