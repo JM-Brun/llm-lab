@@ -3,7 +3,7 @@
 **Role:** long-horizon learning strategy and project principles.  
 **Not a backlog:** GitHub Issues and Pull Requests are the only place to track actionable work, priorities, owners, dependencies and completion state.
 
-For current maturity, see [project status](project-status.md). For current work, use the [live issue filters](backlog-dashboard.md#live-issue-filters) and the [issue-governance contract](issue-governance.md). The former detailed roadmap, including dated audit snapshots and timeboxed task sequences, is preserved in the [archive](archive/roadmaps/repository-roadmap-history-2026-12-02.md).
+For current maturity, see [project status](project-status.md). The [critical project evaluation (2026-12-03)](audits/critical-project-evaluation-2026-12-03.md) records a strategic diagnosis and maps recommendations to existing issue owners; it is not a parallel backlog. For current work, use the [live issue filters](backlog-dashboard.md#live-issue-filters) and the [issue-governance contract](issue-governance.md). The former detailed roadmap, including dated audit snapshots and timeboxed task sequences, is preserved in the [archive](archive/roadmaps/repository-roadmap-history-2026-12-02.md).
 
 ## Strategic direction
 
