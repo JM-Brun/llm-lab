@@ -46,10 +46,6 @@ Cette page suit ce problème : comprendre ce que change une segmentation, distin
 Un tokenizer doit découper le même texte en unités que le modèle pourra traiter. Des unités plus longues réduisent souvent le nombre de positions à traiter, mais elles agrandissent le vocabulaire et peuvent augmenter d'autres coûts. Le bon choix n'est donc pas celui qui produit le moins de tokens à tout prix : c'est celui qui équilibre représentation, ressources de calcul et qualité sur les usages visés.
 :::
 
-![Un tokenizer agit sur trois dimensions distinctes : longueur de séquence, taille du vocabulaire et qualité en aval.](../images/tokenizer-tradeoffs-fr.svg){fig-alt="Le même corpus passe dans un tokenizer. Le choix influence la longueur de séquence T, la taille du vocabulaire V et la qualité en aval, qui doit être mesurée séparément. La longueur influe sur les coûts liés aux positions ; le vocabulaire influe sur les coûts liés aux représentations et à la projection de sortie." fig-cap="La longueur, le vocabulaire et la qualité répondent à trois questions différentes : aucun ratio unique ne résume le choix d'un tokenizer." width=100%}
-
-Deux variables ne doivent pas être confondues : **T**, le nombre de positions produites pour un texte, et **V**, la taille du vocabulaire disponible. Réduire T peut diminuer certains coûts liés à la séquence ; augmenter V peut accroître les coûts liés au vocabulaire. La qualité en aval constitue une troisième dimension, qui doit être évaluée sur les tâches visées.
-
 *Calendrier de l’Avent 2026 · Porte 3 · environ 15 minutes*
 
 > **Prérequis** — Aucun prérequis technique n’est nécessaire. Il suffit de distinguer le texte source de la séquence de tokens qu’un modèle reçoit ; la page [Données textuelles](text-data.qmd) présente le pipeline complet.
@@ -83,6 +79,10 @@ Une trace reproductible complète cet exemple construit : sur le même préfixe 
 Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente la taille des tables d'embeddings et, selon l'architecture, celle de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
 
 La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut mesurer les effets des segments au-delà du seul nombre de tokens. Les mécanismes qui construisent ces segments sont présentés dans [Stratégies de tokenisation](tokenization-strategies.qmd).
+
+![Un tokenizer agit sur trois dimensions distinctes : longueur de séquence, taille du vocabulaire et qualité en aval.](../images/tokenizer-tradeoffs-fr.svg){fig-alt="Le même corpus passe dans un tokenizer. Le choix influence la longueur de séquence T, la taille du vocabulaire V et la qualité en aval, qui doit être mesurée séparément. La longueur influe sur les coûts liés aux positions ; le vocabulaire influe sur les coûts liés aux représentations et à la projection de sortie." fig-cap="La longueur, le vocabulaire et la qualité répondent à trois questions différentes : aucun ratio unique ne résume le choix d'un tokenizer." width=100%}
+
+On suivra donc trois grandeurs distinctes : **T** (nombre de positions), **V** (taille du vocabulaire) et la qualité mesurée sur les tâches visées.
 
 ## 1. Taille du vocabulaire : architecture et budget
 
