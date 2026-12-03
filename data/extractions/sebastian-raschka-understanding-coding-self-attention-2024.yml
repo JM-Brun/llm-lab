@@ -310,9 +310,9 @@ items:
     classification:
       primary_theme: architectures-mechanisms
       tags: [topic:cross-attention]
-      concept_ids: [cross-attention]
+      concept_ids: []
     candidate_destinations:
-      pages: [fr/encoder-decoder-attention, en/encoder-decoder-attention]
+      pages: [fr/cross-attention, en/cross-attention]
       concepts: [cross-attention]
       route_ids: []
     disposition: defer
