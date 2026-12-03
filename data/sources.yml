@@ -8696,7 +8696,7 @@ sources:
       concept_ids: [self-attention, autoregressive-generation]
     metadata:
       technical_level: advanced
-      contribution_types: [theory, derivation, architecture, experiment]
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
     integration_status: reviewed
@@ -8736,7 +8736,7 @@ sources:
       concept_ids: [autoregressive-generation]
     metadata:
       technical_level: advanced
-      contribution_types: [theory, derivation, architecture, experiment]
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
     integration_status: reviewed
@@ -8816,7 +8816,7 @@ sources:
       concept_ids: []
     metadata:
       technical_level: advanced
-      contribution_types: [theory, derivation, architecture, experiment]
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
     integration_status: reviewed
