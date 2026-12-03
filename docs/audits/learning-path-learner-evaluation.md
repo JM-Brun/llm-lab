@@ -326,3 +326,16 @@ Two checkpoints `P` and `Q` are evaluated on the same validation targets. The to
 Relever pour chaque réponse le mécanisme invoqué et le résultat. Appliquer 0 si le mécanisme manque ou contredit la réponse, 1 si une partie seulement est correcte, 2 si le calcul et le mécanisme sont corrects. Consigner à part une erreur arithmétique lorsque le préfixe et l’opération sont corrects. Comparer chaque dimension A/B avec le même barème. Consigner le transfert à part et distinguer un mauvais calcul, une confusion de vocabulaire et l’impossibilité de trouver la leçon. Les premiers écarts servent à améliorer les consignes et les pages.
 
 Record the reasoning and result for each response. Use 0 when the reasoning is absent or contradicts the answer, 1 when only part is correct, and 2 when both the calculation and the mechanism are correct. Record an arithmetic slip separately when the prefix and operation are right. Use the same rubric in each form and compare per dimension. Record the novel transfer case separately and distinguish calculation errors, terminology confusion, and difficulty finding the lesson. Use the first observations to improve the prompts and pages.
+
+
+## Lifecycle and execution boundary — 2026-12-03
+
+This document is a **learner-evaluation protocol**, not an execution log, outcome report or task backlog. Its status remains: no learner session has been conducted and no learner result is claimed.
+
+Use the existing bounded execution owners rather than creating a generic pilot issue:
+- #447: independent text-to-attention pilot, gated by the manual Q/K/V accessibility review #1901.
+- #1902: deferred learner review of the LLM overview and extracted modules.
+- #1905: owner sign-off of the completed 20-lesson contribution matrix.
+- #1906: manual accessibility review of Practice companions.
+
+The protocol may inform these pilots, but their populations, tasks and acceptance criteria remain distinct. A protocol-ready document is not evidence that a session occurred; one participant would remain formative evidence, not a general effectiveness claim.

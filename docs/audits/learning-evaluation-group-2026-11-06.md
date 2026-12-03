@@ -137,3 +137,10 @@ New method rule:
 ## Revalidation log
 
 - 2026-11-06: Compared FR/EN page headers and core explanations for cross-entropy, loss, gradients and experimental evaluation; confirmed counterpart existence and equivalent instructional intent in the inspected sections. Confirmed the local concept sequence and the evaluation page's distinct Practice metadata. Rendered route presentation remains unverified.
+
+
+## Lifecycle reconciliation — 2026-12-03
+
+This is a dated **source-level group audit** of the four learning-evaluation pages and their stage membership. It records the distinction between the conceptual sequence (cross-entropy → loss → gradients) and the separate evaluation activity; it is not a rendered review or learner-outcome report.
+
+The broader Review-route structure/content phase is closed under #1541. Remaining evidence is held by its narrower owners: #1914 for deferred human timing calibration, #1901 for manual Q/K/V/computational-spine accessibility, and #447/#1902 for their separate learner pilots. Do not infer that the audit's source-level conclusions establish rendered usability or learner understanding. Retain the report as a group-level design/evidence record; no new issue or duplicate page inventory is required.

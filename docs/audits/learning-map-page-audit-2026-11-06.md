@@ -56,3 +56,16 @@
 - **Bonus** : scope EN « Six-stage » → « Eight-stage » (`learning-map.qmd` EN) et « six-stage » → « eight-stage » (index EN).
 - **Drift de l'include** : `site/includes/learning-map.html` n'était plus synchronisé avec `render_map_script()` (sans impact en production, la CI régénère l'include à chaque rendu). Include régénéré et verrouillé par `test_committed_include_matches_render_map_script`.
 - **LM-14** : à re-vérifier après le merge de la PR de suivi (page déployée : huit étapes, hreflang, workflow publish vert).
+
+
+## Lifecycle and owner reconciliation — 2026-12-03
+
+This is a source-level audit of the learning-map page and its generator/registry relationships. It does not claim a browser or screen-reader session.
+
+Current ownership is separate:
+- #337 remains open for the rendered curriculum/navigation crosswalk and destination behavior.
+- #1928 remains open for manual keyboard, touch and screen-reader use of the menu/resource map.
+- #416 owns concept-graph interaction semantics.
+- #130 remains the P1 cross-cutting learning-design coordinator, not a replacement for these owners.
+
+The earlier source-level defects and their dispositions remain historical evidence. Do not repeat the generator/source audit without a reproducible regression; do not treat source validation as manual accessibility evidence.

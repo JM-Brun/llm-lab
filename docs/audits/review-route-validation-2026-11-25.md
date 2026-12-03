@@ -329,3 +329,10 @@ The duration estimate is a balance signal, not a content quota. The current poli
 After correcting the estimator and marking clearly optional callouts, the two pages above the 10–15 minute target are **FR Generation (15.5 min)** and **FR Training loop (15.5 min)**. Neither exceeds the 25-minute ceiling. Their extra half-minute retains central integration distinctions; shortening them solely to hit 15 minutes would remove useful content. The remaining warnings are focused lessons below 10 minutes. They should remain concise where their scope and outcome are genuinely narrow rather than being expanded to satisfy a numerical floor.
 
 This duration audit does not replace the content and scientific-caveat review above. It is a measurement of the required reading path under the explicit optional-content contract.
+
+
+## Lifecycle and owner reconciliation — 2026-12-03
+
+The Review-route implementation and content/structure audit owned by [#1541](https://github.com/JM-Brun/llm-lab/issues/1541) is closed. The route topology, 20 bilingual companion pairs, typed revision links, editorial structure, optional-content handling and source-based duration estimates were reconciled there. The dated tables below preserve the review history; they are not an active checklist.
+
+The only explicitly transferred human timing task is [#1914](https://github.com/JM-Brun/llm-lab/issues/1914), deferred for lack of time. Manual accessibility and learner work remain with their specific owners (#1901, #1906, #1928, #447); do not reopen #1541 to repeat source-level work or treat estimated reading time as observed learner time.
