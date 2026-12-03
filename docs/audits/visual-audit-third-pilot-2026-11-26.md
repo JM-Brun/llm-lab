@@ -1,7 +1,7 @@
 # Visual audit pilot — representations and Transformer architecture (2026-11-26)
 
 **Scope:** EN/FR Understand lessons for embedding lookup, contextualized representations and the Transformer architecture.  
-**Status:** source-level review and responsive source changes completed; Quarto build and browser rendering remain unverified.
+**Status (reconciled 2026-12-03):** source changes are merged in #1736; final-head CI, Quarto site/browser audit and secret scanning passed. Full manual viewport inspection, figure accessibility-tree review and asset-rights clearance remain distinct and are not claimed here.
 
 ## Decisions
 
