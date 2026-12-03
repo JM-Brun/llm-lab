@@ -24,7 +24,7 @@ Use the following encodings through the same pinned tiktoken package:
 | cl100k_base | Later, larger vocabulary baseline |
 | o200k_base | More recent, larger vocabulary baseline |
 
-Pin the package to tiktoken==0.14.0, matching the existing Practice trace. It is exposed as the optional project extra tokenizers. Install it with uv sync --extra tokenizers, or python -m pip install tiktoken==0.14.0 in an existing environment. Record the Python version, platform, package version, encoding names, and the tokenizer library's reported vocabulary sizes in the result metadata.
+Pin the package to tiktoken==0.14.0, matching the existing Practice trace. It is exposed as the optional project extra tokenizers. Install it with uv sync --extra tokenizers, or python -m pip install tiktoken==0.14.0 in an existing environment. Record the Python version, platform, package version, encoding names, and the tokenizer library's reported n_vocab value (the size of its token-ID space, including special-token IDs) in the result metadata. Do not silently interpret n_vocab as a count of ordinary text tokens only.
 
 This is a comparison of three encoding definitions exposed by one library, not a controlled comparison of model checkpoints. The encodings differ in training data, vocabulary, design history, and intended use; observed differences cannot be attributed to vocabulary size alone.
 
@@ -43,13 +43,13 @@ Create a small, hand-authored pilot corpus with aligned semantic prompts across 
 - Spanish (Latin script, accents and inverted punctuation)
 - Japanese (Japanese scripts, no whitespace word boundaries in ordinary prose)
 
-Use three content types, each represented in all four languages:
+Use four content types, each represented in all four languages:
 
 1. Everyday instruction: a short practical instruction with punctuation and a number.
 2. Explanatory prose: a short explanation involving a cause, a consequence, and a qualification.
-3. Technical prose: a short passage containing shared technical terms such as token, vocabulary, and model, without forcing identical loanwords where a natural translation differs.
+3. Technical prose: a short passage containing shared technical terms such as token, vocabulary, and model, without forcing identical loanwords where a natural translation differs.\n4. Normalization probe: a short text containing full-width digits (２０２６) in all four languages, so the NFC/NFKC sensitivity run has an intentional compatibility-character case.
 
-This gives 12 aligned samples. Keep each sample approximately 2–3 sentences and long enough to avoid treating one token boundary as a stable language property. The texts should be written by the project, not copied from copyrighted sources.
+This gives 16 aligned samples. Keep each sample approximately 2–3 sentences and long enough to avoid treating one token boundary as a stable language property. The texts should be written by the project, not copied from copyrighted sources.
 
 For every sample, store:
 - stable semantic sample key (for example instruction-01);
@@ -60,7 +60,7 @@ For every sample, store:
 
 Alignment is semantic, not character-for-character. Translation length, lexical choice, morphology, and writing conventions are part of the phenomenon being observed. Do not pool all languages into one aggregate and call the result a language fairness score.
 
-**Limit:** 12 short samples constitute a pilot, not a representative corpus. Any conclusion must be phrased accordingly. A larger corpus sampled from real target workloads is a later validation step.
+**Limit:** 16 short samples constitute a pilot, not a representative corpus. Any conclusion must be phrased accordingly. A larger corpus sampled from real target workloads is a later validation step.
 
 ## 4. Normalization and encoding contract
 
@@ -103,7 +103,7 @@ Publish the per-sample rows first. Then summarize, separately by language, scrip
 - median and interquartile range of UTF-8 bytes per token;
 - paired differences and ratios between tokenizer encodings for the same sample.
 
-Show the individual samples alongside summaries. With only 12 samples, avoid inferential claims and significance testing. Do not calculate a global mean across languages as the headline result: it is sensitive to sample length and language composition.
+Show the individual samples alongside summaries. With only 16 samples, avoid inferential claims and significance testing. Do not calculate a global mean across languages as the headline result: it is sensitive to sample length and language composition.
 
 The aligned translations help control semantic intent, but they do not have equal byte lengths or lexical structure. Interpret differences as tokenizer behaviour on these authored texts, not as an intrinsic property of a language.
 
@@ -124,7 +124,7 @@ Those questions require distinct experiments and controls. In particular, system
 
 - [ ] Commit the authored corpus and document its provenance.
 - [ ] Pin the Python runtime and tiktoken==0.14.0.
-- [ ] Record tokenizer encoding names and vocabulary sizes from the installed library.
+- [ ] Record tokenizer encoding names and token-ID space sizes (n_vocab) from the installed library.
 - [ ] Validate unique sample keys, required languages/content types, and non-empty text.
 - [ ] Assert NFC/NFKC transformations and round-trip decoding.
 - [ ] Assert token counts and all denominators are positive.
