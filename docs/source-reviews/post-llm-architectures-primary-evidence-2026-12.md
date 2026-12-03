@@ -215,7 +215,7 @@ This should be coordinated with the existing computational-graph work (#575 and 
 | V-JEPA 2 / world models | Extend the existing JEPA review only if its current scope needs the action-conditioned world-model distinction; do not silently broaden its claims |
 | Glukhov overview | Keep as secondary landscape reading, not the technical authority |
 
-## 11. Audit of current LLM Lab destinations
+## Audit of current LLM Lab destinations
 
 The bilingual hybrid architecture case study already covers the relevant Mamba-2 / attention / MoE trade-offs and explicitly mentions Gated DeltaNet in its current content. Therefore, the Glukhov article and these primary sources should enrich that existing treatment rather than create a parallel Mamba/DeltaNet lesson.
 
@@ -227,7 +227,7 @@ Consequently:
 - I-JEPA and V-JEPA 2 remain reviewed primary evidence without a page destination. Their possible use in a future JEPA/world-model comparison requires a separate scope decision.
 - No learner-facing page was modified in this ingestion PR.
 
-## 10. Limits of this audit
+## Limits of this audit
 
 - This is a focused primary-source audit based on the accessible paper abstracts, selected paper sections and official publisher/research pages. It is not a full reproduction of experiments.
 - No code, weights, training runs or benchmark results were independently executed.
