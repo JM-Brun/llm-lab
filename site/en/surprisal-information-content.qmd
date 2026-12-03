@@ -88,7 +88,7 @@ How do we turn the probability assigned to an observed token into a quantity of 
 
 For a fixed context, the model produces a predictive distribution. Surprisal measures the information of one particular target under that distribution; entropy is its expected average; NLL adds the contributions of an observed continuation.
 
-```{.mermaid}
+```{mermaid}
 flowchart TD
     C["Context c"] --> P["Predictive distribution pθ(· | c)"]
     P --> Y["Observed target y"]
