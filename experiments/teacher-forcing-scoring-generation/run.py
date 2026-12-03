@@ -148,7 +148,8 @@ def run_experiment() -> dict[str, object]:
         "limitations": [
             "This is a synthetic bigram model, not a Transformer or GPT checkpoint.",
             "The context is one token; no attention, positional encoding, or KV cache is modeled.",
-            "Greedy generation is deterministic; sampling quality and decoding diversity are not evaluated.",
+            "Greedy generation is deterministic; sampling quality and decoding diversity "
+            "are not evaluated.",
             "The analytic gradient and SGD update apply to the toy context-to-logits matrix only.",
             "One fixed sequence and one update do not establish convergence or generalization.",
         ],
@@ -157,7 +158,8 @@ def run_experiment() -> dict[str, object]:
 
 def main() -> None:
     report = run_experiment()
-    output = Path(__file__).resolve().parents[2] / "reports" / "teacher-forcing-scoring-generation.json"
+    report_path = "reports/teacher-forcing-scoring-generation.json"
+    output = Path(__file__).resolve().parents[2] / report_path
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))  # noqa: T201 - reproducible CLI output
 
