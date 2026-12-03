@@ -132,6 +132,8 @@ A future learning sequence should make the shared comparison axes explicit:
 
 The article should be linked as a landscape overview; the primary papers should own formal definitions, algorithms and empirical claims.
 
+The selected primary-paper and official-model links above are verification references for this source review, not yet independent catalogue records. Before any of their claims is promoted into a canonical lesson, reuse an existing primary-source record if present or register and inspect the relevant primary source separately, with claim-level locators and provenance.
+
 ## Next steps
 
 - Audit the existing FR/EN Transformer and hybrid-architecture pages before proposing any page additions.
