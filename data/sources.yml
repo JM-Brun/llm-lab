@@ -8743,7 +8743,7 @@ sources:
     language: en
     version: "ICLR 2025 proceedings paper"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
@@ -8766,6 +8766,14 @@ sources:
           - "No code or model weights were executed."
           - "Benchmark comparisons remain specific to the authors' models and evaluation protocols."
           - "Licence and figure/code reuse rights were not established."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission page: article-level view license link"
+          - "Linked Creative Commons deed: CC BY 4.0"
+        limitations:
+          - "This establishes the article's declared licence only; it does not establish reuse rights for embedded third-party material, code or datasets."
+          - "No publication-date or content-scan status was changed."
     related:
       pages: [en/hybrid-llm-architectures, fr/hybrid-llm-architectures]
       concepts: [autoregressive-generation]
@@ -8903,7 +8911,7 @@ sources:
     language: en
     version: "arXiv preprint and official Meta AI research page"
     revision: null
-    licence: {identifier: null, url: null, status: unknown}
+    licence: {identifier: "CC-BY-4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
     reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
     classification:
       primary_theme: architectures-mechanisms
@@ -8926,6 +8934,14 @@ sources:
           - "No robot system, code, weights or benchmarks were independently executed."
           - "The demonstrated planning results are task-, robot- and protocol-specific."
           - "Licence and figure/code reuse rights were not established."
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv submission page: article-level view license link"
+          - "Linked Creative Commons deed: CC BY 4.0"
+        limitations:
+          - "This establishes the article's declared licence only; it does not establish reuse rights for embedded third-party material, code or datasets."
+          - "No publication-date or content-scan status was changed."
     related:
       pages: []
       concepts: []
