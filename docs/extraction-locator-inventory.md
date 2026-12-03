@@ -20,6 +20,7 @@ The opt-in inventory completed successfully on PR head `7a2907a78cf690133cdfe6a6
 | YAML or record errors | 0 |
 
 The 42-source no-extraction disposition is maintained in #1211; it is not an extraction-generation target. All 140 declared extraction `source_id` values match filename stems, with zero orphan IDs or duplicate IDs.
+The source-metadata pass also records one evidence-backed publication date and the publisher-declared CC BY 4.0 licence for 15 ACL Anthology papers; the current register retains 44 unknown publication dates and 143 unknown licence statuses. These are source-metadata decisions owned by #1211, not locator-validation results.
 
 | Locator type | Count | Observed value shapes |
 |---|---:|---|
