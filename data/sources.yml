@@ -8589,3 +8589,48 @@ sources:
       concepts: []
       audit_records:
         - docs/source-reviews/aiedge-dspy-prompt-optimization-2026-12.md
+
+  - id: rost-glukhov-what-comes-after-llms
+    title: "What Comes After LLMs? Mamba, Diffusion & World Models"
+    creators: ["Rost Glukhov"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.glukhov.org/fr/ai-models/architectures/what-comes-after-llms/"
+    publisher: "Rost Glukhov | AI Systems & Infrastructure"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Requested French URL; inspected indexed content from the corresponding English canonical article"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, mathematical-tools-geometry]
+      tags: [topic:state-space-models, topic:diffusion-language-models, topic:jepa, topic:world-models, topic:hybrid-architectures, method:selective-state-space, method:latent-prediction]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, pedagogy, experiment]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-03"
+        status: partially-scanned
+        inspected_scope:
+          - "Indexed content of the corresponding English canonical article, including the main architecture sections, conclusion and visible reference list"
+          - "Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked against primary papers or official model information"
+        limitations:
+          - "Direct retrieval of the requested French URL failed; the English canonical counterpart was inspected through indexed search content."
+          - "Publication and update dates were not independently established."
+          - "Embedded figures, figure creators and figure reuse rights were not inspected."
+          - "Not every cited reference or production model claim was independently audited."
+          - "No text, figure, code or data reuse rights were established."
+    related:
+      pages: []
+      concepts: []
+      audit_records:
+        - docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md
+        - data/extractions/rost-glukhov-what-comes-after-llms.yml
