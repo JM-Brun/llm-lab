@@ -201,9 +201,9 @@ Cette normalisation permet d'isoler l'effet de $\alpha$ :
 
 Au rang 1 000, les fréquences relatives sont respectivement d'environ $0{,}0079$, $0{,}001$ et $0{,}00013$. Ces nombres sont des valeurs théoriques, pas des observations linguistiques. Dans un corpus réel, le facteur d'échelle $C$ dépend aussi du nombre d'occurrences et de la normalisation choisie.
 
-### Comparer des corpus réels
+### Confronter des résultats publiés
 
-Une courbe réelle ne se réduit pas à une droite parfaite. La **figure 1 de Koplenig (2018)** présente les fréquences observées dans deux corpus d'un million d'occurrences lexicales chacun — anglais britannique (British National Corpus) et allemand (DeReKo) — ainsi que des ajustements de Zipf et de Zipf–Mandelbrot. Elle permet de comparer points observés et modèles, mais pas d'attribuer les différences à la seule langue : domaine, composition et conventions de comptage interviennent aussi. [Consulter l'article et sa figure 1](https://ids-pub.bsz-bw.de/files/7349/Koplenig_Using_the_parameters_of_the_Zipf_Mandelbrot_2018.pdf).
+Pour un exemple de confrontation entre fréquences observées et ajustements de Zipf et Zipf–Mandelbrot sur deux corpus, voir l'analyse de Koplenig (2018) dans [l'approfondissement consacré à l'évaluation empirique](zipf-law-deep-dive.qmd#evaluation-empirique).
 
 Une autre comparaison permet de visualiser les paramètres estimés dans cinq langues. La figure ci-dessous reconstruit les **courbes ajustées** à partir des exposants $\alpha$ et décalages $\beta$ publiés par Lavi-Rotbain et Arnon (2023), pour des corpus de langage adressé aux jeunes enfants.
 
@@ -211,11 +211,11 @@ Une autre comparaison permet de visualiser les paramètres estimés dans cinq la
 
 *Ces courbes sont calculées à partir des paramètres du modèle publiés, puis normalisées par la fréquence au rang 1. Elles ne représentent pas les fréquences brutes observées ni un nouvel ajustement aux données. Les effectifs et les paramètres sont détaillés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues).*
 
-Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. À titre d'échelle, ce corpus de référence est environ **460 fois plus grand** que notre extrait de 217 occurrences. Ce nombre fournit un repère concret, pas un seuil universel : la taille nécessaire dépend de la diversité du corpus, de la plage de rangs analysée, de la méthode d'estimation et de l'incertitude recherchée. Les auteurs comparent des corpus de 353 104 à plus de 6,3 millions d'occurrences ; leurs exposants de Zipf–Mandelbrot varient de 1,30 à 1,57 dans les cinq langues retenues ici. Ces valeurs ne sont pas directement interchangeables avec un exposant de Zipf simple.
+Dans cette étude, les estimations principales reposent sur au moins **100 000 occurrences lexicales**. À titre d'échelle, ce corpus de référence est environ **460 fois plus grand** que notre extrait de 217 occurrences. Ce nombre fournit un repère concret, pas un seuil universel. Les effectifs et paramètres détaillés sont présentés dans [l'approfondissement multilingue](zipf-law-deep-dive.qmd#observations-multilingues). Les paramètres de Zipf–Mandelbrot ne sont pas directement interchangeables avec un exposant de Zipf simple.
 
 ### Vérifier la stabilité d'une estimation
 
-Le repère de 100 000 occurrences ne garantit rien à lui seul. Pour vérifier qu'un exposant est exploitable, on compare des échantillons emboîtés d'un même corpus, avec les mêmes unités, conventions, méthode et plage de rangs. On suit l'estimation de $\\alpha$, son incertitude et les résidus. Si l'ajout de texte révèle de nouvelles formes rares ou plusieurs régimes, une droite unique peut rester inadéquate. **Deux questions voisines doivent rester distinctes :** la loi de Heaps décrit la croissance du nombre de types quand les occurrences s'accumulent ; la richesse lexicale concerne la manière de caractériser la diversité du vocabulaire.
+Le repère de 100 000 occurrences ne garantit rien à lui seul. La stabilité dépend du corpus, des unités, de la plage de rangs et de la méthode d'estimation. Les effets de taille et les protocoles fondés sur des échantillons emboîtés sont développés dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sample-size-and-stability).
 
 
 ## 4. Fréquence dans un corpus et prédiction d'un LLM
@@ -270,7 +270,7 @@ Une droite approximative sur un graphique log–log ne suffit pas à établir qu
 - **Les conventions linguistiques.** Les formes fléchies, les composés, les élisions, les caractères et les unités de segmentation changent le nombre de types et leur fréquence.
 - **Le choix du modèle.** Une loi de puissance simple, une loi de Zipf-Mandelbrot ou un autre modèle peuvent décrire différemment les extrémités de la distribution.
 
-Les difficultés d'estimation ne se résument pas à la lecture d'un graphique. Piantadosi (2014) illustre notamment l'intérêt de séparer les échantillons servant à estimer rangs et fréquences, tout en montrant que les résidus conservent une structure. La méthode et la figure sont discutées dans [l'approfondissement consacré aux limites empiriques](zipf-law-deep-dive.qmd#evaluation-empirique).
+Piantadosi (2014) montre comment la dépendance entre rangs et fréquences estimés sur un même échantillon affecte l'évaluation d'un ajustement. La méthode et l'analyse des résidus sont détaillées dans [l'approfondissement consacré aux limites empiriques](zipf-law-deep-dive.qmd#evaluation-empirique).
 
 La conclusion raisonnable est donc la suivante : **les fréquences lexicales présentent souvent une régularité proche de Zipf, mais sa forme exacte dépend des données, des unités et de la méthode d'analyse.**
 
@@ -302,7 +302,6 @@ La loi de Zipf est un modèle descriptif de la relation entre le rang d'une form
 - Mandelbrot, B. (1953), “An informational theory of the statistical structure of language” — généralisation de la relation rang-fréquence.
 - Piantadosi, S. T. (2014), [*Zipf’s word frequency law in natural language: A critical review and future directions*](https://doi.org/10.3758/S13423-014-0585-6) — revue critique des régularités et des méthodes d'estimation.
 - Lavi-Rotbain, O. et Arnon, I. (2023), [*Zipfian Distributions in Child-Directed Speech*](https://doi.org/10.1162/opmi_a_00070) — étude multilingue mobilisée dans la comparaison.
-- Koplenig, A. (2018), [*Using the parameters of the Zipf–Mandelbrot law to measure diachronic lexical, syntactical and stylistic changes*](https://doi.org/10.1515/cllt-2014-0049) — comparaison de six corpus linguistiques et associations avec la richesse lexicale.
 
 La bibliographie historique et les études complémentaires sont regroupées dans [l'approfondissement sur la loi de Zipf](zipf-law-deep-dive.qmd#sources).
 [Retour au calendrier de l’Avent](scientific-calendar.qmd).
