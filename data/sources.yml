@@ -9077,10 +9077,10 @@ sources:
     identifiers: {isbn: "9781119186847"}
     canonical_url: "https://bayes.cs.ucla.edu/PRIMER/"
     publisher: "Wiley"
-    publication_date: "2016-03-01"
+    publication_date: null
     updated_date: null
     language: en
-    version: "First edition"
+    version: "First edition (March 2016)"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
