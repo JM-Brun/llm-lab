@@ -130,7 +130,7 @@ En prenant le logarithme négatif, le produit devient une somme de surprisals co
 
 - Dans la distribution jouet, l'entropie vaut environ $H_2(X\mid c)=1{,}57$ bit, contre un surprisal de $0{,}737$ bit pour « Vous » : une moyenne peut dépasser la valeur associée à une issue particulière.
 - La cible « Vous » reçoit $p_\theta(\text{Vous}\mid c)=0{,}60$, donc $I_\theta\approx0{,}737$ bit.
-- Pour les trois tokens illustratifs « Vous », « savez », « , », les probabilités conditionnelles fictives $0{,}60$, $0{,}50$ et $0{,}80$ donnent une probabilité jointe $0{,}24$ et un surprisal total d'environ $2{,}06$ bits.
+- Dans le calcul jouet, les trois unités affichées « Vous », « savez », « , » sont traitées comme trois tokens. Avec les probabilités conditionnelles fictives $0{,}60$, $0{,}50$ et $0{,}80$, on obtient une probabilité jointe $0{,}24$ et un surprisal total d'environ $2{,}06$ bits ; les frontières réelles dépendent du tokenizer.
 - La base du logarithme fixe l'unité : base 2 → bits ; base $e$ → nats ; base 10 → hartleys.
 
 **Limites à garder en tête**
