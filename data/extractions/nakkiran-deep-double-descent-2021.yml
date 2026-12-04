@@ -1,0 +1,41 @@
+schema_version: 1
+source_id: nakkiran-deep-double-descent-2021
+items:
+  - id: nakkiran-deep-double-descent-2021:transformer-translation-double-descent
+    kind: result
+    summary: "In six-layer encoder-decoder Transformers for IWSLT'14 German-to-English and a 200k-sentence WMT'14 English-to-French subset, test loss as a function of embedding dimension shows an intermediate rise followed by a decline, while training loss decreases with model size."
+    locator: {type: figure, value: "Figure 8, §5, p. 12", label: "Transformer model-wise double descent"}
+    evidence: {kind: reported-experimental-result, confidence: context-dependent, scope: "The two translation settings and training protocol reported in Figure 8.", assumptions: [], limitations: ["Encoder-decoder neural machine translation, not decoder-only autoregressive pretraining.", "80k gradient steps, 10% label smoothing and no dropout.", "The figure is a paper-reported result; this project has not independently rerun the experiment.", "The paper's test metric is per-token perplexity/loss; do not relabel it as classification error."]}
+    technical_assessment: {status: qualified, rationale: "The figure and caption support a model-size-dependent rise in test loss for the stated translation tasks. Transfer to modern LLM pretraining is an analogy, not a demonstrated result.", corroborating_sources: []}
+    classification: {primary_theme: scale-research, tags: [topic:double-descent, topic:generalization, application:neural-machine-translation], concept_ids: [overfitting, held-out-evaluation, training-loop]}
+    candidate_destinations: {pages: [en/double-descent, fr/double-descent], concepts: [overfitting, held-out-evaluation, training-loop], route_ids: []}
+    disposition: integrate-by-reference
+    disposition_rationale: "Primary empirical evidence that a related non-monotonic test-loss pattern can occur in Transformer language translation; retain the encoder-decoder and task boundaries."
+
+  - id: nakkiran-deep-double-descent-2021:effective-model-complexity
+    kind: definition
+    summary: "Effective model complexity is defined as the maximum number of samples on which a training procedure achieves average training error below a chosen near-zero tolerance."
+    locator: {type: section, value: "Definition 2.1, §2, pp. 4–5", label: "Effective model complexity"}
+    evidence: {kind: formal-definition, confidence: established, scope: "The authors' operational definition EMC_D,ε(T).", assumptions: ["The tolerance ε is selected for the operational definition."], limitations: ["The authors state that ε is not principled and use 0.1 heuristically in their experiments.", "EMC depends on the data distribution and training procedure, not only architecture or parameter count."]}
+    technical_assessment: {status: correct, rationale: "The definition explicitly includes the training procedure and the distribution; it must not be reduced to raw parameter count.", corroborating_sources: []}
+    classification: {primary_theme: scale-research, tags: [topic:double-descent, topic:effective-model-complexity], concept_ids: [overfitting, training-loop]}
+    candidate_destinations: {pages: [en/double-descent, fr/double-descent], concepts: [overfitting, training-loop], route_ids: []}
+    disposition: integrate
+    disposition_rationale: "Use the definition to distinguish parameter count from the effective fitting capacity of a particular training procedure."
+
+  - id: nakkiran-deep-double-descent-2021:generalized-double-descent-hypothesis
+    kind: hypothesis
+    summary: "The authors hypothesize that test behavior is atypical when effective model complexity is close to the number of training samples, with decreasing error in sufficiently under- and over-parameterized regimes."
+    locator: {type: section, value: "Hypothesis 1 and discussion, §2, pp. 4–5", label: "Generalized double-descent hypothesis"}
+    evidence: {kind: author-hypothesis, confidence: context-dependent, scope: "The informal generalized hypothesis and its experimental motivation.", assumptions: [], limitations: ["The authors explicitly call the hypothesis informal.", "The critical interval's width is not characterized generally.", "The mechanism in deep neural networks remains an open question."]}
+    technical_assessment: {status: qualified, rationale: "Present as an explanatory hypothesis supported by selected experiments, not as a theorem or universal law.", corroborating_sources: []}
+    classification: {primary_theme: scale-research, tags: [topic:double-descent, topic:generalization], concept_ids: [overfitting, held-out-evaluation]}
+    candidate_destinations: {pages: [en/double-descent, fr/double-descent], concepts: [overfitting, held-out-evaluation], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Keep the hypothesis, empirical observations, and unresolved mechanism explicitly separate."
+
+canonical_mapping:
+  proposed_concepts: []
+  proposed_relations: []
+  route_implications: []
+  decision_summary: "Use Nakkiran et al. as a bounded primary source for effective model complexity and selected double-descent experiments. The Transformer evidence concerns encoder-decoder translation, not decoder-only LLM pretraining. Existing overfitting, training-loop and held-out-evaluation concepts suffice; no new concept node is introduced."
