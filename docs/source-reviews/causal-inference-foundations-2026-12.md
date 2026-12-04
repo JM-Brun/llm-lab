@@ -185,47 +185,61 @@ Do not add canonical concepts or relations in this first page implementation. Us
 
 ## 8. Remaining work: validation and publication gate
 
-The learning content and its integration are drafted. The remaining work is deliberately limited to validation, correction of concrete defects, and review. It is not a request to expand the causal-inference curriculum.
+The learning content and its integration are drafted. A static repository review has already found and fixed one concrete publication defect: both new pages had `status:published` metadata and were linked from Deepen, but were absent from Quarto's explicit `project.render` list. The French and English pages are now included in `site/_quarto.yml` immediately after their respective Deepen entry points.
+
+### Validation progress (2026-12-04)
+
+Completed by inspection of the PR branch:
+
+- [x] Confirmed both source records use the supported `book` source type; the instructional-source `pedagogical_model` requirement therefore does not apply.
+- [x] Confirmed the two extraction files use their matching source IDs, source-prefixed item IDs, and extraction kinds present in `data/source-taxonomy.yml`.
+- [x] Confirmed the new pages' declared related-page paths exist in the repository tree.
+- [x] Compared the FR/EN page-map tags and related-topic targets; the language pairs are aligned.
+- [x] Confirmed each Deepen page has one visible link to its causal-inference page and a matching hierarchy child declaration.
+- [x] Fixed the missing Quarto render-list entries in `site/_quarto.yml` (commit `32d4769`).
+
+These are static checks against repository contents, not executions of the repository validators. The current execution environment has no local checkout and cannot resolve `github.com`; the attempted clone therefore failed before a working tree could be created. No claim is made that either validator or Quarto has run successfully.
 
 ### Phase A — repository-level metadata and source integrity
 
-- [ ] Validate the YAML syntax of `data/sources.yml` and both source-scoped extraction files.
-- [ ] Run the repository's existing source-catalogue validator against the branch; verify that both new source records resolve to their extraction files and that the existing catalogue entries are unchanged.
-- [ ] Validate the page-map metadata for both new pages: unique IDs, language, domain, parent, status, tags, related-page references, and bilingual counterpart.
-- [ ] Check that both Deepen indexes reference the correct language-specific page exactly once.
+- [ ] Run `uv run python site/tools/check_source_catalogue.py`.
+- [ ] Run `uv run python site/tools/check_page_metadata.py`.
+- [ ] Confirm the validators pass against the complete branch, including all existing catalogue entries and page relations.
+- [x] Confirm each Deepen index references the language-specific page exactly once in its visible content and once in its hierarchy declaration.
+- [x] Confirm both new pages are present in `site/_quarto.yml` under `project.render`.
 - [ ] Resolve only errors attributable to this change; do not broaden the task into a general catalogue or page-map refactor.
 
-**Exit condition:** existing repository validators pass locally, or any unavailable validator and its reason are recorded explicitly. No GitHub Actions run is required for this phase.
+**Exit condition:** both existing validators pass locally, or any unavailable validator and its reason are recorded explicitly. No GitHub Actions run is required for this phase.
 
 ### Phase B — rendering and navigation
 
-- [ ] Render the French page with the repository's configured Quarto environment.
-- [ ] Render the English page with the same environment.
-- [ ] Inspect rendered mathematics, the causal DAG/Mermaid block, callouts, code/inline notation, and responsive layout.
-- [ ] Check all internal links and navigation in both languages, including the Deepen parent and related pages.
-- [ ] Confirm that source links resolve and that the wording does not imply access to or reproduction of material that was only available as a preview.
-- [ ] Check that the French and English versions have equivalent learning objectives, mathematical assumptions, examples, and scope.
+- [ ] Render the French page with the repository's configured Quarto environment: `quarto render site/fr/causal-inference.qmd`.
+- [ ] Render the English page with the same environment: `quarto render site/en/causal-inference.qmd`.
+- [ ] Run the existing math-delimiter check: `uv run python site/tools/check_math_delimiters.py site`.
+- [ ] Inspect rendered mathematics, the causal DAG/Mermaid block, callouts, notation and responsive layout.
+- [ ] Check internal links, source links, language navigation, Deepen parent and related-page navigation in both languages.
+- [ ] Verify FR/EN equivalence of learning objectives, assumptions, calculations and scope.
 
 **Exit condition:** both pages render without errors and the rendered output has been visually and semantically inspected. If Quarto or a required dependency is unavailable, record the exact limitation rather than marking the check complete.
 
 ### Phase C — mathematical and editorial review
 
-- [ ] Recompute the synthetic SCM example independently: observed contrast 3.8, interventional contrast 2.0.
-- [ ] Verify that the stated identification assumptions match the example and that the text distinguishes identification from estimation.
-- [ ] Check that the DAG is presented as an explicit modelling assumption, not as something inferred automatically from observational data.
+- [ ] Independently recompute the synthetic SCM example: observational contrast 3.8; interventional contrast 2.0.
+- [ ] Verify the identification assumptions and the distinction between identification and estimation.
+- [ ] Ensure the DAG is presented as an explicit modelling assumption, not automatically inferred from observational data.
 - [ ] Check terminology consistency for association, intervention, potential outcomes, counterfactual, confounding, and causal masking.
 - [ ] Ensure the LLM examples remain bounded: dataset-generating assumptions, controlled training comparisons, and model-internal interventions are distinct use cases.
-- [ ] Remove any accidental duplication with the existing causal-masking, experimental-evaluation, probability, attention, and interpretability lessons; preserve useful information rather than deleting it.
+- [ ] Check for duplication with existing probability, causal-masking, experimental-evaluation, attention and interpretability lessons; preserve useful information and correct only concrete overlap.
 
 **Exit condition:** no unresolved mathematical inconsistency, misleading causal claim, or material FR/EN divergence remains.
 
 ### Phase D — publication decision
 
 - [ ] Review the final diff and confirm that the change remains within the documented scope.
-- [ ] Record the exact local checks executed and their outcomes in the PR.
+- [ ] Record exact local checks executed and their outcomes in PR #2085; explicitly report unavailable checks.
 - [ ] Keep PR #2085 in draft until Phases A–C are complete.
 - [ ] Request/perform human review, then mark the PR ready only when the evidence supports publication.
-- [ ] Close #2088 only after the accepted changes are merged and the publication state is confirmed.
+- [ ] Close #2088 only after the accepted changes are merged and publication state is confirmed.
 
 **Exit condition:** reviewable, validated PR; no claim that CI passed unless a CI run actually completed successfully.
 
