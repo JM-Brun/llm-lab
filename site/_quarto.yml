@@ -51,6 +51,10 @@ project:
     - images/gpt-data-flow-fr-mobile.svg
     - images/transformer-stack-en-mobile.svg
     - images/transformer-stack-fr-mobile.svg
+    - images/double-descent-schematic-en-mobile.svg
+    - images/double-descent-schematic-fr-mobile.svg
+    - images/advent-scaling-law-exponents-en-mobile.svg
+    - images/advent-scaling-law-exponents-fr-mobile.svg
     - images/llm-generation-process-en-mobile.svg
     - images/llm-generation-process-fr-mobile.svg
     - images/logits-common-shift-en-mobile.svg
