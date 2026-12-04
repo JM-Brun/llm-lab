@@ -4958,6 +4958,7 @@ sources:
       audiences: [learner, practitioner, researcher, educator]
     scan_status: partially-scanned
     integration_status: integrated
+    collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-16"
         status: partially-scanned
@@ -5007,6 +5008,7 @@ sources:
       audiences: [researcher, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-18"
         status: partially-scanned
@@ -5050,6 +5052,7 @@ sources:
       audiences: [researcher, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-18"
         status: partially-scanned
@@ -5085,6 +5088,7 @@ sources:
       audiences: [researcher, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-18"
         status: partially-scanned
@@ -5128,6 +5132,7 @@ sources:
       audiences: [researcher, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-18"
         status: partially-scanned
@@ -5171,6 +5176,7 @@ sources:
       audiences: [researcher, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [visual-learning-tools]
     scan_history:
       - accessed_at: "2026-11-18"
         status: partially-scanned
