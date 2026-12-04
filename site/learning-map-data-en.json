@@ -1697,8 +1697,8 @@
         "1. Three claims that should not be conflated",
         "2. A teaching counterexample: XOR",
         "3. Superposition: more features than dimensions",
-        "3 bis. Features are not always one-dimensional",
-        "4. Why probes can create a misleading impression"
+        "4. Features are not always one-dimensional",
+        "5. Why probes can create a misleading impression"
       ],
       "route": {
         "previous": "en/cosine-similarity",

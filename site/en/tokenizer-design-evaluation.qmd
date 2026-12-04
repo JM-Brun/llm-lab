@@ -90,7 +90,7 @@ We will track three distinct quantities: **T** (number of positions), **V** (voc
 
 ## 1. Vocabulary size: architecture and budget
 
-A larger subword vocabulary can represent some texts with fewer tokens, but it changes more than sequence length. It also increases the amount of vocabulary-indexed parameter storage and the cost of the output projection. The magnitude depends on model dimension and whether input and output weights are tied. The input table is explained in [Embedding space](embedding-space.qmd); the output projection is covered in [Logits](logits.qmd). A larger $V$ can therefore increase storage and computation even as it shortens sequences.
+A larger subword vocabulary can represent some texts with fewer tokens, but it changes more than sequence length. It also increases the amount of vocabulary-indexed parameter storage and the cost of the output projection. The magnitude depends on model dimension and whether input and output weights are tied. The embedding table is a matrix $E\in\mathbb{R}^{V\times d}$, containing $Vd$ parameters. The output projection generally uses a matrix $W_{\mathrm{out}}\in\mathbb{R}^{V\times d}$. If input and output weights are untied, this adds another $Vd$ parameters; if they are tied, storage is shared, but the projection computation is still required. The input table is explained in [Embedding space](embedding-space.qmd); the output projection is covered in [Logits](logits.qmd). A larger $V$ can therefore increase storage and computation even as it shortens sequences.
 
 The training budget also changes what a comparison means:
 
@@ -113,7 +113,8 @@ The trade-off becomes concrete when sequence length is considered alongside voca
 |---|---:|---:|
 | Vocabulary size | $V$ | $4V$ |
 | Average sequence length | 120 positions | 80 positions |
-| Vocabulary-indexed parameter storage | $\propto V$ | $\propto 4V$ |
+| Embedding table ($V\times d$) | $Vd$ | $4Vd$ |
+| Output matrix (untied weights; storage shared when tied) | $Vd$ | $4Vd$ |
 | Output-projection computation (logits, per training sequence) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Position pairs scored by dense attention (per head and layer) | $120^2$ | $80^2$ |
 

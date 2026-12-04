@@ -43,7 +43,9 @@ The scientific question is not simply whether linearity exists. It is to specify
 2. **Linear accessibility / decodability:** a simple linear model can recover the feature from the activations.
 3. **Functional use:** the network actually uses the feature in the computation that produces its output.
 
-These properties are not equivalent. A feature may be present in a distributed code without being easily decoded by a linear boundary. And an accurate linear probe does not, by itself, demonstrate that the feature is causally used by the model.
+These properties are not equivalent. A simplified ideal case makes the terms more precise: if $z$ measures a feature's strength and $h\in\mathbb{R}^d$ is the activation, for a fixed context $c$ and a non-zero direction $u$, a representation carried by that direction can be written as $h(z,c)=h_0(c)+zu$. In this ideal case, choosing $w=u$ and $b=-u^\top h_0(c)$ gives $w^\top h+b=z\lVert u\rVert^2$: the feature is therefore linearly decodable. A linear probe asks a more general question: do there exist $w$ and $b$ that predict $z$ (or its class) from $h$? Neither, by itself, demonstrates that the network functionally uses the feature.
+
+A feature may also be present in a distributed code without being easily decoded by a linear boundary. And an accurate linear probe does not, by itself, demonstrate that the feature is causally used by the model.
 
 Park, Choe, and Veitch formalize different versions of the linear representation hypothesis using counterfactual pairs, in output (word) representation space and input (context) space. Their work also shows that interpreting projections and similarities depends on the chosen inner product, which need not be the usual Euclidean one. Garg, Kleinberg, and Peng (COLT 2026) explicitly distinguish linear representation from linear accessibility and quantify the additional difficulty imposed by linear decoding in a sparse representation setting.
 
@@ -89,7 +91,7 @@ This matters: “linear” does not mean “one feature per neuron,” “easy t
 
 Barin-Pacela et al. (UAI 2026) study out-of-distribution compositional generalization for linear probes and sparse autoencoders. Their central distinction remains relevant: linear representation does not imply linear accessibility. **Version note:** the PMLR proceedings page describes an amortization-gap explanation, but the authors' later arXiv v2 (which includes a corrigendum) revises that interpretation: in the reported experiments, dictionary learning is the binding constraint, and replacing the SAE encoder with per-example iterative inference on the same learned dictionary does not close the gap. Do not summarize the work as establishing that amortized inference alone causes SAE compositional failures; cite the version being discussed.
 
-## 3 bis. Features are not always one-dimensional
+## 4. Features are not always one-dimensional
 
 Engels et al. show that some internal language-model features are better described by **irreducible multidimensional structures** than by a single direction. Their most intuitive example is circular: days of the week and months can form rings, a geometry suited to periodicity. The authors connect these structures to modular-arithmetic computation and investigate their role with interventions. This qualifies the strong claim “one concept = one direction” without invalidating cases where a linear direction is a good approximation.
 
@@ -101,7 +103,7 @@ Tiblias et al. extend this line of work with *Supervised Multi-Dimensional Scali
 - [Project code and data (repository now named `tmlr2026-manifold-analysis`)](https://github.com/UKPLab/tmlr2026-manifold-analysis) for inspecting the protocol and attempting a reproduction. The repository describes the software as experimental; this is not evidence that the results have been independently reproduced.
 - [*Toy Models of Superposition*](https://transformer-circuits.pub/2022/toy_model/) for interactive visualizations and geometric intuitions about superposition.
 
-## 4. Why probes can create a misleading impression
+## 5. Why probes can create a misleading impression
 
 Hewitt and Liang (EMNLP 2019) show that probe accuracy also depends on the probe's ability to learn the task, not only on information in the representations. They propose control tasks to measure probe selectivity. At a minimum, this motivates controlling for:
 
@@ -113,7 +115,7 @@ Hewitt and Liang (EMNLP 2019) show that probe accuracy also depends on the probe
 
 A more powerful probe may recover more information, but then it becomes harder to attribute its performance to the structure of the representation itself.
 
-## 5. Reproducing the XOR result
+## 6. Reproducing the XOR result
 
 The following calculation uses only the Python standard library. It verifies that the four examples become separable after the transformation $u=x_1+x_2$, $v=x_1x_2$. Non-separability in the original $(x_1,x_2)$ plane follows from the alternating arrangement of the four classes in the figure; the script does not train or analyse an LLM.
 

@@ -26,9 +26,9 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 | 1. Inférence tentante | Activations, probe linéaire, prédiction sur données tenues à l'écart | Un probe performant révèle-t-il le calcul du réseau ? | Séparer observation de décodabilité et conclusion causale |
 | 2. Trois affirmations | Représentation linéaire, accessibilité/décodabilité, utilisation fonctionnelle | Que signifie exactement « linéaire » ? | Employer chaque terme pour une affirmation précise |
 | 3. Contre-exemple XOR | Quatre points, séparabilité, transformation de caractéristiques | Pourquoi le résultat dépend-il de l'espace de représentation ? | Reconstruire la transformation et le séparateur dans l'espace transformé |
-| 4. Transfert prudent aux LLM | Activations, couche, probe, distribution d'évaluation | Que mesure réellement un probe ? | Décrire la portée du résultat sans attribuer un mécanisme non observé |
-| 5. Limites géométriques | Superposition, caractéristiques distribuées, géométries multidimensionnelles | Une caractéristique correspond-elle toujours à une direction isolée ? | Comprendre pourquoi une direction unique n'est pas une hypothèse universelle |
-| 6. Qualité de la preuve | Contrôles, capacité du probe, généralisation, interventions | Quelles preuves renforcent une interprétation ? | Distinguer décodabilité, robustesse hors distribution et usage causal |
+| 4. Limites géométriques | Superposition, caractéristiques distribuées, géométries multidimensionnelles | Une caractéristique correspond-elle toujours à une direction isolée ? | Comprendre pourquoi une direction unique n'est pas une hypothèse universelle |
+| 5. Contrôles des probes | Capacité et régularisation, baselines, tâches de contrôle, partitions | Que mesure réellement un probe ? | Décrire la portée du résultat sans attribuer un mécanisme non observé |
+| 6. Qualité de la preuve | Généralisation hors distribution, incertitude, interventions contrôlées | Quelles preuves renforcent une interprétation ? | Distinguer décodabilité, robustesse et usage causal |
 
 ### 1.4 Noyau conceptuel et relations
 
@@ -40,6 +40,7 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 - `exercises-foundations` — exercices de distinction entre décodabilité linéaire et utilisation fonctionnelle.
 
 **Relations explicatives à préserver :**
+- Les activations analysées sont des états internes associés à un point d'extraction et à une couche déterminés. Le crosswalk les situe dans les états cachés contextualisés ; il faut préciser le point d'extraction pour distinguer les états initiaux, avant les blocs, des états transformés par les blocs.
 - la séparabilité linéaire est relative à un espace de caractéristiques et à une représentation donnée ;
 - la géométrie des directions dépend aussi du produit scalaire : un changement inversible de coordonnées préserve la séparabilité linéaire si le décodeur est transformé en conséquence, mais ne préserve généralement pas les angles ni les similarités cosinus ;
 - XOR n'est pas séparable par une droite dans ses coordonnées d'entrée ; après ajout de la caractéristique produit, les points sont séparables dans l'espace transformé ;
@@ -91,7 +92,7 @@ Les expériences de probe sur un LLM décrites dans la page restent des protocol
 model:
   id: advent-calendar-2026-day-04-linear-representation
   kind: page-conceptual-model
-  version: 1
+  version: 2
   language: fr
   status: in-progress
   calendar:
@@ -108,12 +109,18 @@ model:
       - fr/exercises-foundations
       - en/exercises-foundations
   associated_concepts: []
-  concept_reconciliation: pending
+  contextual_concepts:
+    - contextualized-representation
   contextual_pages:
     - fr/embedding-space
     - en/embedding-space
     - fr/cosine-similarity
     - en/cosine-similarity
+  computational_graph:
+    source: data/computational-graph.yml
+    analyzed_nodes: [contextualized-hidden-states]
+  related_models:
+    computational_spine: docs/canonical-computational-spine.md
   tags:
     - type:page-model
     - topic:linear-representation
@@ -127,7 +134,9 @@ model:
 
 - `model.status: in-progress` décrit la validation de ce modèle ; il ne remplace pas le statut de publication des pages FR/EN.
 - Le niveau avancé des pages décrit la profondeur scientifique ; il ne crée aucun prérequis vers les portes précédentes.
-- Ne pas remplir `associated_concepts` avant une vérification des identifiants, définitions et relations dans `data/concepts.yml`.
+- `contextualized-representation` est un concept de contexte, pas une association de ressource : la page étudie la géométrie et l'interprétation d'activations, elle ne définit pas la représentation contextualisée.
+- Conserver `associated_concepts: []` tant qu'aucun concept canonique existant ne décrit précisément l'objet propre de cette page ; ne pas créer un concept de linéarité ou de probing uniquement pour remplir le champ.
+- Le nœud `contextualized-hidden-states` situe les activations dans le calcul ; il n'est ni un prérequis pédagogique ni une nouvelle notion du registre.
 - Conserver la séparation entre représentation linéaire, décodabilité linéaire et usage fonctionnel dans chaque langue.
 - La visualisation XOR et le script valident un exemple mathématique jouet, pas une hypothèse sur un LLM.
 - L'expérience de probing/généralisation reste une proposition tant qu'un protocole précis n'a pas été exécuté et documenté.

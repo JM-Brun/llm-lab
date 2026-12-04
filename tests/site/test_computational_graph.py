@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import runpy
 from pathlib import Path
 from typing import Any
@@ -237,3 +238,36 @@ def test_views_must_resolve_nodes_edges_and_branch_membership() -> None:
     errors = validate_graph(data)
 
     assert any("endpoint outside the view" in error for error in errors)
+
+
+def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> None:
+    """Keep optional page-model crosswalks anchored to the canonical graph."""
+    root = Path(__file__).resolve().parents[2]
+    registry = yaml.safe_load(
+        (root / "data" / "computational-graph.yml").read_text(encoding="utf-8")
+    )
+    node_ids = {node["id"] for node in registry["nodes"]}
+    model_paths = sorted((root / "docs" / "advent-calendar-pilots").glob("day-*-model.md"))
+    yaml_blocks = re.compile(r"~~~yaml\s*\n(.*?)\n~~~", re.DOTALL)
+    checked_models = 0
+
+    for path in model_paths:
+        source = path.read_text(encoding="utf-8")
+        for block in yaml_blocks.findall(source):
+            document = yaml.safe_load(block)
+            model = document.get("model", {}) if isinstance(document, dict) else {}
+            crosswalk = model.get("computational_graph") if isinstance(model, dict) else None
+            if crosswalk is None:
+                continue
+
+            checked_models += 1
+            assert crosswalk["source"] == "data/computational-graph.yml"
+            assert (root / crosswalk["source"]).is_file()
+            node_lists = {key: value for key, value in crosswalk.items() if key.endswith("_nodes")}
+            assert node_lists
+            for field, identifiers in node_lists.items():
+                assert isinstance(identifiers, list), f"{path}: {field} must be a list"
+                assert all(isinstance(identifier, str) for identifier in identifiers)
+                assert set(identifiers) <= node_ids, f"{path}: unknown node in {field}"
+
+    assert checked_models > 0
