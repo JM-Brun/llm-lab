@@ -2,7 +2,7 @@
 title: "How does an error travel back along multiple paths?"
 subtitle: "Backpropagation adds contributions before moving upstream"
 description-meta: "An independent story about the chain rule in a branched computation graph and derivative accumulation at a shared node."
-keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:en", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
 ---
@@ -13,15 +13,15 @@ id: "en/advent-calendar-story-day-19"
 summary: "Explains why contributions from multiple paths in a computation graph add when they reach the same variable."
 scope: "The chain rule in a branched graph, accumulation at a shared node, and the reach of this intuition in deep networks."
 purpose: "Explain why an early parameter receives the sum of contributions from every differentiable path that depends on it."
-domain: "learning-and-optimization"
+domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
   next: null
 hierarchy:
   parents: []
   children: []
-related: ["en/gradients", "en/exercises/gradients"]
-tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:en", "status:planned"]
+related: ["en/gradients", "en/gradients-exercises"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:en", "status:published"]
 -->
 
 *Independent story · about 12 minutes · preview in progress*
