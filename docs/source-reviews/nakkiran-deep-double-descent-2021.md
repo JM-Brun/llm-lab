@@ -20,7 +20,7 @@ This is a bounded claim-driven inspection, not a full scan of all appendices or 
 | Claim | Primary locator | Qualification |
 |---|---|---|
 | Effective model complexity depends on the training procedure and data distribution, not just parameter count | Definition 2.1, §2 | The near-zero tolerance is heuristic; the authors use 0.1 in experiments |
-| Test loss can rise and fall again as Transformer embedding dimension increases | Figure 8, §5 | Encoder–decoder translation; IWSLT'14 and subsampled WMT'14; 80k steps, 10% label smoothing, no dropout |
+| Test loss can rise and fall again as Transformer embedding dimension increases | Figure 8, §5 | Encoder–decoder translation; IWSLT'14 and subsampled WMT'14; Adam, 80k steps, 10% label smoothing, no dropout |
 | The generalized hypothesis is not a theorem | Hypothesis 1 and discussion, §2 | The critical interval and mechanism are not fully characterized |
 
 ## Transfer limits
