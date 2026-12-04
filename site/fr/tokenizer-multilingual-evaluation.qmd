@@ -58,7 +58,7 @@ Les publications ci-dessous sont complémentaires : elles ne mesurent pas toutes
 
 #### Goldman et al. (2024) — compression et performances
 
-[ *Unpacking Tokenization: Evaluating Text Compression and its Correlation with Model Performance*](https://aclanthology.org/2024.findings-acl.134/)
+[*Unpacking Tokenization: Evaluating Text Compression and its Correlation with Model Performance*](https://aclanthology.org/2024.findings-acl.134/)
 
 - **Question :** la compression est-elle associée aux performances des modèles ?
 - **Apport :** analyse empiriquement le lien entre compression du texte et résultats en aval dans les configurations étudiées.
