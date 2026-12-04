@@ -2,7 +2,7 @@
 title: "Que prédit vraiment une loi d’échelle ?"
 subtitle: "Un exposant change quand le protocole change"
 description-meta: "Une étude empirique montre comment le comptage du calcul et le réglage de l'entraînement modifient une extrapolation compute-optimal."
-keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:fr", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
 ---
@@ -21,7 +21,7 @@ hierarchy:
   parents: []
   children: []
 related: ["fr/scaling-laws", "fr/evaluation-experimentale"]
-tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:fr", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:fr", "status:published"]
 -->
 
 *Histoire indépendante · environ 10 minutes · aperçu en cours de rédaction*
