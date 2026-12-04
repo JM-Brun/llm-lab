@@ -1,0 +1,119 @@
+---
+title: "Pourquoi l’erreur peut-elle remonter avant de redescendre ?"
+subtitle: "La double descente révèle une zone critique entre deux régimes"
+description-meta: "Une leçon sur le seuil d’interpolation, la complexité effective et les limites des observations de double descente."
+keywords: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:planned"]
+lang: fr
+toc: true
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/double-descent"
+summary: "Présente la double descente comme un phénomène empirique lié à une zone critique de capacité effective."
+scope: "Double descente en fonction de la taille du modèle, du temps d'entraînement et du nombre d'échantillons ; seuil d'interpolation, complexité effective et limites des observations. N'établit pas de loi universelle pour les LLM."
+purpose: "Interpréter une courbe de double descente, distinguer taille paramétrique et complexité effective, et préciser les conditions expérimentales nécessaires à son interprétation."
+domain: "scale-research"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["fr/training-loop", "fr/scaling-laws", "fr/experimental-evaluation"]
+tags: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:planned"]
+-->
+
+*Leçon permanente · environ 10 minutes · aperçu en cours de rédaction*
+
+## Deux intuitions qui semblent incompatibles
+
+Une intuition classique de l’apprentissage statistique dit qu’un modèle trop simple sous-ajuste, puis qu’un modèle trop complexe finit par surajuster. L’erreur de test suit alors une courbe en U : elle diminue, atteint un minimum, puis augmente.
+
+Une autre intuition, familière en apprentissage profond, est que des réseaux beaucoup plus grands que nécessaire pour mémoriser les données peuvent pourtant bien généraliser. Ajouter des paramètres ne dégrade donc pas systématiquement les performances.
+
+La **double descente** relie ces observations dans certains régimes : l’erreur de test peut diminuer, remonter près du moment où le modèle devient capable d’interpoler les données d’entraînement, puis diminuer à nouveau lorsque la capacité augmente davantage.
+
+![Schéma conceptuel de la double descente : l'erreur de test présente une seconde baisse après une zone critique proche du seuil d'interpolation, tandis que l'erreur d'entraînement diminue.](../images/double-descent-schematic-fr.svg){#fig-double-descent-schematic-fr fig-alt="Schéma non issu de mesures. En augmentant la complexité effective, l'erreur de test diminue d'abord, remonte dans une zone critique autour du seuil d'interpolation, puis rediminue. L'erreur d'entraînement baisse jusqu'à devenir presque nulle." width=100%}
+
+*Schéma explicatif, pas une courbe expérimentale. La forme, la position et l’amplitude de la remontée dépendent du problème et de la procédure d’apprentissage.*
+
+## Le seuil d’interpolation n’est pas un nombre magique de paramètres
+
+Le seuil d’interpolation désigne ici la transition vers un régime où la procédure d’apprentissage parvient à obtenir une erreur d’entraînement proche de zéro. Dans une expérience où l’on augmente la taille d’une famille de modèles, ce seuil peut apparaître comme une capacité minimale à partir de laquelle les exemples d’entraînement sont ajustés presque parfaitement.
+
+Il faut toutefois distinguer trois objets :
+
+- **Nombre de paramètres** : une propriété de l’architecture.
+- **Capacité effective** : ce que le modèle et la procédure d’apprentissage arrivent effectivement à ajuster.
+- **Erreur d’entraînement** : le résultat mesuré sur les exemples utilisés pour apprendre.
+
+Ces quantités sont liées, mais ne sont pas interchangeables. L’optimiseur, le nombre d’itérations, la régularisation, l’augmentation des données, le bruit des étiquettes et la distribution des exemples peuvent déplacer le seuil observé.
+
+Nakkiran et al. proposent la notion de *effective model complexity* (EMC) : le nombre maximal d’échantillons sur lesquels une procédure d’apprentissage donnée atteint une erreur d’entraînement suffisamment proche de zéro. Cette définition dépend donc à la fois de la distribution des données, de la famille de modèles et de la procédure d’apprentissage. Elle permet aussi de comprendre pourquoi entraîner plus longtemps peut modifier la capacité effective, même si l’architecture ne change pas.
+
+Leur hypothèse généralisée reste explicitement informelle : le seuil de tolérance au « presque zéro », la largeur de la zone critique et les conditions de transition ne sont pas déterminés par une règle générale. Il serait donc trompeur de lire l’axe horizontal de la figure comme un simple nombre universel de paramètres.
+
+## Une observation sur des Transformers de traduction
+
+Le phénomène n’est pas limité aux réseaux de classification d’images. Nakkiran et al. étudient aussi des Transformers encodeur-décodeur à six couches, en faisant varier leur dimension d’embedding \(d_{\mathrm{model}}\) et en ajustant proportionnellement la largeur des couches feed-forward (\(d_{\mathrm{ff}}=4d_{\mathrm{model}}\)).
+
+Le protocole rapporté pour cette expérience utilise 80 000 pas de gradient, une cross-entropie avec lissage des étiquettes de 10 % et aucun dropout. Les auteurs étudient notamment :
+
+- IWSLT’14 allemand → anglais, avec environ 160 000 phrases ;
+- WMT’14 anglais → français, sous-échantillonné à 200 000 phrases.
+
+Lorsque la dimension du modèle augmente, la loss d’entraînement diminue. La loss de test, mesurée par token, présente pourtant une remontée intermédiaire avant de rediminuer. Les auteurs rapportent ce comportement sans bruit artificiel ajouté aux étiquettes pour ces expériences de traduction.
+
+C’est un résultat intéressant pour l’étude des modèles de langage, mais sa portée doit rester précise : il s’agit de traduction neuronale avec un Transformer encodeur-décodeur, et non d’une expérience sur le pré-entraînement autoregressif d’un GPT ou d’un LLM contemporain. Il montre qu’un phénomène analogue peut apparaître dans une tâche de modélisation du langage ; il ne prouve pas qu’il apparaîtra dans tout entraînement de LLM.
+
+## Pourquoi la remontée apparaît-elle ?
+
+L’interprétation proposée par les auteurs est liée à la zone où la procédure ajuste tout juste les exemples. Dans cette région critique, un modèle peut être suffisamment flexible pour interpoler les données, mais pas encore disposer d’une grande latitude pour le faire de plusieurs façons. Une petite quantité de bruit ou une inadéquation entre la famille de modèles et la distribution peut alors fortement affecter la solution obtenue.
+
+Au-delà de cette zone, plusieurs solutions interpolantes peuvent devenir accessibles. La procédure d’optimisation peut en trouver une qui ajuste les données d’entraînement tout en conservant une meilleure performance sur des données nouvelles.
+
+Cette intuition aide à comprendre les courbes observées, mais ne constitue pas une explication mécaniste complète des réseaux profonds. Les auteurs soulignent eux-mêmes que le mécanisme de la double descente dans les réseaux neuronaux reste une question ouverte.
+
+Le bruit d’étiquetage accentue souvent la remontée. Il n’est cependant pas une condition nécessaire dans tous les cas : les auteurs rapportent aussi des remontées ou plateaux dans certaines expériences sans bruit ajouté. À l’inverse, une régularisation ou un arrêt anticipé peut atténuer ou masquer le phénomène selon le protocole.
+
+## Ce que la double descente ne permet pas de conclure
+
+La double descente ne signifie pas que « plus grand est toujours meilleur », pas plus qu’elle ne réfute le compromis biais-variance classique. Elle indique que l’évolution de l’erreur peut être plus complexe qu’une courbe en U unique, en particulier autour du seuil d’interpolation.
+
+Avant d’interpréter une courbe, il faut connaître :
+
+1. la variable balayée : largeur, nombre de paramètres, nombre d’exemples ou durée d’entraînement ;
+2. la famille de modèles et la procédure d’optimisation ;
+3. la définition de l’erreur et la partition sur laquelle elle est mesurée ;
+4. la présence de bruit, de régularisation, d’augmentation de données ou d’arrêt anticipé ;
+5. la manière dont le seuil d’interpolation est identifié.
+
+Sans ces éléments, une courbe isolée ne permet pas d’attribuer la remontée à la capacité du modèle, ni de prédire le comportement d’une autre architecture.
+
+## Vérifier son interprétation
+
+Un modèle voit son erreur d’entraînement continuer à diminuer lorsque sa largeur augmente. Son erreur de test diminue d’abord, remonte dans une région intermédiaire, puis redescend.
+
+- Laquelle de ces deux erreurs permet d’identifier directement l’interpolation des données d’entraînement ?
+- Peut-on déduire le seuil à partir du seul nombre de paramètres ?
+- Si l’on change l’optimiseur ou le nombre d’itérations, faut-il s’attendre à retrouver exactement la même position du pic ?
+
+**Éléments de réponse :** l’erreur d’entraînement renseigne sur l’interpolation ; le nombre de paramètres ne suffit pas à lui seul, car la capacité effective dépend de la procédure et des données ; enfin, le seuil et la zone critique peuvent se déplacer lorsque l’on modifie l’optimisation ou le protocole.
+
+## À retenir
+
+La double descente décrit une remontée possible de l’erreur de généralisation autour d’une zone critique, suivie d’une nouvelle baisse dans un régime plus surparamétré. Elle invite à regarder ensemble architecture, données et procédure d’apprentissage. Ce n’est ni une loi universelle, ni une recommandation consistant à augmenter systématiquement la taille des modèles.
+
+La [boucle d’entraînement](training-loop.qmd) explique les pertes et les mises à jour ; les [lois d’échelle](scaling-laws.qmd) traitent une autre question, celle des relations empiriques entre ressources d’entraînement et performance ; l’[évaluation expérimentale](evaluation-experimentale.qmd) aide à construire un protocole de comparaison défendable.
+
+### Sources
+
+- Nakkiran, P. et al. (2021), [*Deep double descent: where bigger models and more data hurt*](https://doi.org/10.1088/1742-5468/ac3a74), *Journal of Statistical Mechanics: Theory and Experiment*. Version antérieure publiée à ICLR 2020. Les détails expérimentaux et les données sont indiqués dans l’article.
+- [Données expérimentales des auteurs](https://gitlab.com/harvard-machine-learning/double-descent) — données brutes des expériences rapportées.
+
+[Retour au calendrier scientifique](scientific-calendar.qmd).
+
+::: {.language-switch}
+**Langue :** [Français](double-descent.qmd) · [English](../en/double-descent.qmd)
+:::
