@@ -62,7 +62,7 @@ Their generalized hypothesis is explicitly informal: the tolerance for “near z
 
 The phenomenon is not limited to image-classification networks. Nakkiran et al. also study six-layer encoder–decoder Transformers, varying their embedding dimension \(d_{\mathrm{model}}\) and scaling the feed-forward width proportionally (\(d_{\mathrm{ff}}=4d_{\mathrm{model}}\)).
 
-The reported setup for this experiment uses 80,000 gradient steps, label-smoothed cross-entropy with 10% label smoothing, and no dropout. The authors study, among other settings:
+The reported setup for this experiment uses Adam for 80,000 gradient steps, label-smoothed cross-entropy with 10% label smoothing, and no dropout. The authors study, among other settings:
 
 - IWSLT’14 German → English, with about 160,000 sentences;
 - WMT’14 English → French, subsampled to 200,000 sentences.
