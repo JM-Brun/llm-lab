@@ -74,7 +74,7 @@ Le tokenizer transforme le texte en unités discrètes du vocabulaire. Les IDs i
 
 ### Trace de segmentation — comparer deux encodages {#ex-text-data-tokenizer-segmentation}
 
-Cette trace est volontairement limitée au découpage : elle affiche les fragments, le nombre de tokens et le rapport tokens/octet pour un même texte. Elle montre aussi le découpage réel du mot « situation » par deux encodages BPE. Elle ne présente ni les identifiants internes ni les vecteurs.
+Cette trace est volontairement limitée au découpage : elle affiche les fragments, le nombre de tokens et le rapport tokens/octet pour un même texte. Elle montre aussi le découpage réel du mot isolé « situation » par deux encodages BPE. Elle ne présente ni les identifiants internes ni les vecteurs.
 
 Installez la version figée avec `python -m pip install tiktoken==0.14.0`. Les encodages `gpt2` et `cl100k_base` sont deux tokenizers BPE au niveau des octets ; leurs frontières ne sont pas des découpages morphologiques garantis.
 
