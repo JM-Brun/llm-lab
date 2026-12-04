@@ -1,6 +1,6 @@
 # Advent calendar — operational entry point
 
-**Status snapshot:** 2026-12-04  
+**Status snapshot:** 2026-12-05  
 **Current focus:** editorial and technical completion of Days 01–10.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
 
@@ -19,10 +19,12 @@ The superseded curriculum-summary design and earlier execution notes remain in t
 
 The immediate objective is **not to produce as many doors as possible**. It is to finish the first ten with defensible intellectual value, clear ownership, no duplicate lessons, and explicit separation between source correctness, technical availability, rendered review and editorial approval.
 
+**Current validation baseline:** `main` is green after PR #2094 (CI, Quarto publish and Secret Scanning all succeeded on merge commit `407a73ad0213c0fcb120eadd884af799627eadf5`). This does not imply the open PRs are green.
+
 ### Priority 0 — close existing gates before expanding
 
 1. **Day 02 Skeleton View pilot — #2072 / merged PR #2073.** The bilingual implementation is merged and the narrative bodies were preserved. CI, Quarto and secret scanning passed, but the inspected browser artifact did not contain Day 02 captures. Inspect the actual FR/EN desktop and narrow-mobile pages (or run a targeted browser check), especially horizontal table scrolling, keyboard focus, Mermaid/MathJax and the recall block. Complete the bounded keyboard/heading/print/no-JavaScript check. Do not start Skeleton View batch 1 until this gate is recorded.
-2. **Day 03 tokenizer PR sequence — #1667, PRs #2093 and #2086.** PR #2093 is out of draft, but it is not validated: CI run [#9776](https://github.com/JM-Brun/llm-lab/actions/runs/47428160204) reports 875 passed, 1 skipped and 2 failed. Both failures are FR/EN generated-map freshness assertions; the tracked `compression-revision` projections omit the reverse related links to `tokenizer-design-evaluation` and `unicode-text` introduced by the tokenizer-page update. Python quality/domain checks and secret scanning passed; Quarto was still running at the last check. Regenerate the projections with the canonical command recorded in #1667, then rerun CI and Quarto; do not merge until both succeed. PR #2086 remains draft, diverged and non-mergeable: reconcile it only after #2093 is integrated, regenerate FR/EN map artifacts with the canonical generator, then rerun the full required checks. Keep Day 02 untouched and preserve the Day 03 comparison protocol, metrics and conclusions.
+2. **Day 03 tokenizer PR sequence — #1667, PRs #2093 and #2086.** PR #2093 is out of draft but not merge-ready: its latest inspected CI run [#47428160204](https://github.com/JM-Brun/llm-lab/actions/runs/47428160204) reports 875 passed, 1 skipped and 2 failed, both FR/EN generated-map freshness assertions. The missing related links are `tokenizer-design-evaluation` and `unicode-text` in the `compression-revision` projections. Quarto and Secret Scanning passed on the inspected head; CI remains the blocker. PR #2086 remains draft, behind main and non-mergeable; its own map freshness assertions also fail. Do not hand-edit generated files or merge either PR before canonical regeneration and fresh checks. The canonical generator is `uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py`. A complete checkout is currently unavailable in the execution environment, so regeneration has not been performed. Coordinate one regeneration from a complete, up-to-date integration state, then rerun CI and Quarto on each resulting PR head. Keep Day 02 untouched and preserve the Day 03 comparison protocol, metrics and conclusions.
 3. **First-five collection review — #1664.** Reuse the page-specific evidence; do not repeat the audits. Remaining collection work is targeted rendered FR/EN inspection and explicit owner decisions on Day 03 and Day 04 reuse. Day 01 remains intact; Day 02 remains editorially frozen.
 
 ### Priority 1 — finish the first ten in coherent order
