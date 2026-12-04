@@ -73,9 +73,9 @@ This is relevant evidence for studying language models, but its scope must remai
 
 ## Why might the rise appear?
 
-The authors' intuition is that near the threshold, few interpolating solutions are accessible; a small amount of noise or model misspecification can therefore strongly affect the solution. In the overparameterized regime, the set of solutions that fit the training examples becomes larger. The optimizer's implicit bias may then favor a solution that memorizes the training data without losing as much test performance.
+In their discussion, the authors offer an intuition framed in terms of SGD's implicit bias: near the threshold, there may effectively be only one interpolating solution, highly sensitive to noise or misspecification; beyond it, many interpolating solutions become accessible, and SGD may find one that absorbs the noise while retaining good performance on the distribution.
 
-This intuition helps interpret the observed curves, but it is not a complete mechanistic explanation of deep networks. The authors themselves note that the mechanism of double descent in neural networks remains an open question.
+This intuition is not an established mechanistic explanation. In particular, it should not be presented as the demonstrated explanation of the translation experiment in Figure 8, which uses Adam. The authors state that the mechanism of double descent in deep networks remains an open question.
 
 Label noise often accentuates the rise. It is not, however, necessary in every reported case: the authors also report rises or plateaus in some experiments without added noise. Conversely, regularization or early stopping can attenuate or hide the phenomenon depending on the protocol.
 
