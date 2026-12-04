@@ -55,6 +55,10 @@ The causal question concerns an intervention:
 
 The operator \(do(X=x)\) means that we set \(X\) to value \(x\) in the system under study, rather than selecting units that already have that value. The two expressions are not generally equal.
 
+::: {.callout-note}
+An intervention must be defined precisely. Not every variable corresponds to a treatment that can be set coherently. Before writing \(do(X=x)\), specify what it means to change \(X\), for whom, and under which conditions.
+:::
+
 ### Potential outcomes: define the target effect
 
 For each unit \(i\), imagine two potential outcomes:
