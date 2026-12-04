@@ -62,7 +62,7 @@ Leur hypothèse généralisée reste explicitement informelle : le seuil de tol�
 
 Le phénomène n’est pas limité aux réseaux de classification d’images. Nakkiran et al. étudient aussi des Transformers encodeur-décodeur à six couches, en faisant varier leur dimension d’embedding \(d_{\mathrm{model}}\) et en ajustant proportionnellement la largeur des couches feed-forward (\(d_{\mathrm{ff}}=4d_{\mathrm{model}}\)).
 
-Le protocole rapporté pour cette expérience utilise 80 000 pas de gradient, une cross-entropie avec lissage des étiquettes de 10 % et aucun dropout. Les auteurs étudient notamment :
+Le protocole rapporté pour cette expérience utilise Adam pendant 80 000 pas de gradient, une cross-entropie avec lissage des étiquettes de 10 % et aucun dropout. Les auteurs étudient notamment :
 
 - IWSLT’14 allemand → anglais, avec environ 160 000 phrases ;
 - WMT’14 anglais → français, sous-échantillonné à 200 000 phrases.
