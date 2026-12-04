@@ -114,6 +114,7 @@ The trade-off becomes concrete when sequence length is considered alongside voca
 | Vocabulary size | $V$ | $4V$ |
 | Average sequence length | 120 positions | 80 positions |
 | Embedding table ($V\times d$) | $Vd$ | $4Vd$ |
+| Output matrix (untied weights; storage shared when tied) | $Vd$ | $4Vd$ |
 | Output-projection computation (logits, per training sequence) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Position pairs scored by dense attention (per head and layer) | $120^2$ | $80^2$ |
 
