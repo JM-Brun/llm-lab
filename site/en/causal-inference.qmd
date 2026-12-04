@@ -199,7 +199,7 @@ A score difference after a modification is not automatically a complete causal e
 
 ### Studying internal mechanisms
 
-Activation patching, ablation, and causal scrubbing intervene on internal states of a trained model to test mechanistic hypotheses. These are interventions on the model's computation, not experiments on the population that generated the training data.
+Activation patching, ablation, and [causal scrubbing](https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing-a-method-for-rigorously-testing) intervene on internal states of a trained model to test mechanistic hypotheses. These are interventions on the model's computation, not experiments on the population that generated the training data.
 
 We must therefore keep three objects distinct:
 
