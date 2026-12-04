@@ -1472,6 +1472,15 @@ sources:
         limitations:
           - "This records the licence declared for the arXiv-hosted article only; it does not establish separate publisher/proceedings rights or reuse rights for embedded third-party material, code, datasets or separately hosted assets."
           - "Existing reuse fields and publication dates were not changed."
+      - accessed_at: "2026-12-04"
+        status: partially-scanned
+        inspected_scope:
+          - "Resolved the five existing extraction-item locator families against the pinned arXiv v5 PDF (arXiv:2104.09864v5; PDF dated 9 November 2023): §§3.1–3.2, Eqs. (11)–(16); §3.2, Eqs. (14)–(16); §3.3 and §3.4.3, Eqs. (35)–(37), Fig. 2; §3.3, Eqs. (17)–(19); §§4.1–4.5, Tables 1–5 and §4.5.5."
+          - "Checked each locator against the section heading, equation/table/figure numbering and the claim scope represented by the corresponding extraction item."
+        limitations:
+          - "This is a locator-resolution sample for the existing five extraction items, not a new full-paper review or independent reproduction."
+          - "No linked implementation, checkpoint, training run or benchmark was executed."
+          - "The paper's reported results remain bounded by their stated datasets, baselines, metrics and training configurations."
     related:
       pages: [en/positional-encoding, fr/positional-encoding, en/rope, fr/rope]
       concepts: [positional-encoding]
