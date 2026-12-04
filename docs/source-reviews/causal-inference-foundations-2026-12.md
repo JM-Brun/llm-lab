@@ -197,7 +197,7 @@ Completed by inspection of the PR branch:
 - [x] Compared the FR/EN page-map tags and related-topic targets; the language pairs are aligned.
 - [x] Confirmed each Deepen page has one visible link to its causal-inference page and a matching hierarchy child declaration.
 - [x] Fixed the missing Quarto render-list entries in `site/_quarto.yml` (commit `32d4769`).
-- [x] Re-synchronized the branch with the two commits added to `main` (#2090 tokenizer refinements and #2091 calendar handoff) using merge commit `68d887b`; their changed paths were disjoint from this PR. The branch is now 40 commits ahead and 0 behind `main`.
+- [x] Re-synchronized the branch with the two commits added to `main` (#2090 tokenizer refinements and #2091 calendar handoff) using merge commit `68d887b`; their changed paths were disjoint from this PR. The branch is up to date with `main` (0 commits behind).
 
 These are static checks against repository contents, not executions of the repository validators. The arithmetic and identification assumptions of the synthetic SCM have also been independently checked by hand. The current execution environment has no local checkout and cannot resolve `github.com`; the attempted clone therefore failed before a working tree could be created. No claim is made that either validator or Quarto has run successfully. On the latest PR head, GitHub reports CI, Quarto, and Secret scanning workflow runs as `skipped`; these are not successful validation results.
 
