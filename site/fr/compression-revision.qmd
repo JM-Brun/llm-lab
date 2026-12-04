@@ -17,7 +17,7 @@ suggested_route:
   previous: null
   next: "fr/universal-artificial-intelligence"
 hierarchy:
-  parents: []
+  parents: ["fr/deepen"]
   children: ["fr/universal-artificial-intelligence"]
 related: ["fr/entropy", "fr/cross-entropy", "fr/vraisemblance", "fr/tokenizer-design-evaluation", "fr/unicode-text", "fr/llm-evolution", "fr/llm-computational-complexity"]
 tags: ["type:concept-bridge", "destination:deepen", "topic:compression", "level:core", "language:fr", "status:published"]
