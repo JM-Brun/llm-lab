@@ -2603,12 +2603,12 @@
       "purpose": "Évaluer un choix de tokenizer en reliant taille du vocabulaire, longueur, coûts et usages ; construire une comparaison reproductible sans confondre métriques intrinsèques et qualité en aval.",
       "covered_stages": [],
       "section_headings": [
-        "Un même texte, trois segmentations",
+        "Un même mot, quatre façons de le découper",
         "1. Taille du vocabulaire : architecture et budget",
         "2. Coût système : séquences, vocabulaire et calcul",
         "Exemple chiffré : moins de positions, vocabulaire plus grand",
-        "3. Qualité : ce que les métriques permettent de conclure",
-        "Mesurer la représentation sans confondre longueur et qualité"
+        "3. Qualité : ce que la longueur ne dit pas",
+        "4. Comparer et décider sous contraintes"
       ],
       "route": {
         "previous": null,
