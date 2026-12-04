@@ -17,6 +17,7 @@ For a concise explanation of the project, start with [Project overview](project-
 | Audit pages or a learning path | [Audit skill routing](../.agents/skills/audit-skill-routing/SKILL.md) | The selected specialist skill and its owning workflow |
 | Audit or change canonical knowledge models | [Information architecture](information-architecture.md) | [Knowledge architecture audit skill](../.agents/skills/knowledge-architecture-audit/SKILL.md) |
 | Understand the computation/dataflow model | [Canonical computational spine](canonical-computational-spine.md) | [Computational graph schema](computational-graph-schema.md) |
+| Understand causal inference and causal analysis of LLMs | [Causal reasoning and causal analysis](causal-reasoning-and-llms.md) | [Canonical computational spine](canonical-computational-spine.md), [learning path](learning-path.md) |
 | Query project structure and coverage | [Project Intelligence Layer](project-intelligence-layer.md) | [Site tooling guide](../site/tools/README.md), [metric registry](project-metric-registry.md) |
 | Understand sources, provenance and extraction records | [Source lineage architecture](source-lineage-architecture.md) | [Source catalogue schema](source-catalogue-schema.md), [source process audit](source-process-audit.md) |
 | Understand calendars and editorial collections | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md#46-stories--editorial-collections-calendars-and-future-projects) | [2026 calendar redesign](advent-calendar-editorial-redesign.md), [Skeleton View contract](calendar-skeleton-view-contract.md), [next steps](advent-calendar-next-steps.md) |
@@ -71,7 +72,7 @@ GitHub Issues and Pull Requests are the sole operational backlog. Documentation 
 
 Dated audit reports and review evidence are organized in [audits/](audits/). They preserve observations, decisions and validation limits; they are not current work queues.
 
-Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). Consult GitHub issues and pull requests for live status and follow-up ownership.
+Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). Consult GitHub Issues and Pull Requests for live status and follow-up ownership.
 
 For the next focused pass after the December 2 curriculum/documentation batch, consult the [next-pass handoff](archive/operational-handoffs/documentation-rationalization-next-pass-2026-12-02.md). The [intermediate follow-up](archive/operational-handoffs/documentation-rationalization-follow-up-2026-12-02.md) and [initial handoff](archive/operational-handoffs/documentation-rationalization-next-session-2026-12-02.md) preserve the earlier review sequence. All are dated session aids, not backlogs.
 
