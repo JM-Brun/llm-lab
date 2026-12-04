@@ -64,7 +64,7 @@ In the line “C'est une bonne situation, ça, scribe ?”, the word *situation*
 
 A **subword** is a fragment of a word. It becomes a token when the tokenizer includes it as a vocabulary unit. The terms are related, but they are not interchangeable: *subword* describes the form of a fragment; *token* is the unit actually encoded by the tokenizer.
 
-Compare four schematic segmentations. To make the comparison clear, each displayed block represents one token:
+Compare four schematic segmentations. The table makes the different granularities explicit; a figure repeating the same blocks and counts would add no further information.
 
 | Strategy | Segmentation of `situation` | Tokens |
 |---|---|---:|
@@ -72,8 +72,6 @@ Compare four schematic segmentations. To make the comparison clear, each display
 | **B — Whole word** | `situation` | 1 |
 | **C — Two subwords** | `situ · ation` | 2 |
 | **D — Three subwords** | `si · tu · ation` | 3 |
-
-![Four schematic segmentations of situation: nine characters, the whole word, two fragments, and three fragments.](../images/tokenization-language-cost.svg){fig-alt="Four rows represent situation as nine characters, one whole block, two blocks situ and ation, then three blocks si, tu, and ation." fig-cap="Four granularities for the same word. Segmentations B, C, and D are constructed examples, not tokenizer outputs." width=95%}
 
 Strategies C and D do not claim to recover French morphemes. They simply illustrate two subword granularities: D subdivides the first fragment of C. A learned tokenizer may produce different, sometimes less intuitive boundaries. B is also an idealized baseline: a real tokenizer is not required to keep this word as a single token.
 
@@ -98,17 +96,30 @@ This calculation measures **segmentation density**: how many tokens are needed t
 
 Token count and information content are therefore different things. Surprisal and entropy depend on probabilities, not on token counts alone; see [Measuring the unexpected](surprisal-information-content.qmd).
 
-A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the BPE encodings `gpt2` and `cl100k_base` produce 15 and 11 tokens, respectively, with `tiktoken==0.14.0`; both decode back to the exact original text. The trace also displays, separately, how each tokenizer actually segments the word “situation” when it is encoded in isolation. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. The denominator covers the entire prefix, including spaces and punctuation, because it is the text actually encoded. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) reproduces this observation.
+Now consider a complete sentence: “C'est une bonne situation, ça, scribe ?”. The two real BPE encodings produce the following results with `tiktoken==0.14.0`:
 
-In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. **Reducing the token count therefore does not automatically make the whole system cheaper.**
+| Encoding | Tokens for the sentence | UTF-8 bytes | Tokens per byte | Reconstruction |
+|---|---:|---:|---:|---|
+| `gpt2` | 15 | 40 | 0.375 | Exact |
+| `cl100k_base` | 11 | 40 | 0.275 | Exact |
 
-The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? Answering it requires measuring the effects of segmentation beyond token count alone. The mechanisms that construct these segments are covered in [Tokenization strategies](tokenization-strategies.qmd).
+The table compares the same text, including spaces and punctuation. It answers “how many tokens are needed?”; it does not display the exact token boundaries. Those boundaries, along with the fragments produced for the isolated word “situation”, remain available in the [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace), which reproduces the results. This short sentence is not a representative corpus and measures neither downstream quality nor total model cost.
 
-In the diagram, $d$ denotes the model's **hidden dimension**: the width of its internal representations. It is held fixed when isolating the effects of $T$ and $V$.
+Let us define the quantities used in the cost analysis:
 
-![A tokenizer affects three distinct dimensions: sequence length, vocabulary size, and downstream quality.](../images/tokenizer-tradeoffs.svg){fig-alt="The same corpus passes through a tokenizer. Depending on the choice, sequence length T may decrease while vocabulary size V increases. These changes affect different costs; downstream quality must be measured separately on comparable tasks, languages, and budgets." fig-cap="Length, vocabulary, and quality answer different questions: no single ratio summarizes a tokenizer choice." width=100%}
+- $T$: sequence length, or the number of token positions;
+- $V$: vocabulary size, or the number of distinct units available;
+- $d$: hidden dimension, the width of the model's internal representations.
 
-We will track three distinct quantities: **T** (number of positions), **V** (vocabulary size), and quality measured on the intended tasks.
+To isolate the effects of $T$ and $V$, we will hold $d$ fixed. This assumption simplifies the comparison; it does not mean that all real models have the same hidden dimension.
+
+In a Transformer, reducing $T$ can lower sequence-processing cost, particularly attention cost. Increasing $V$, however, increases vocabulary-indexed parameter storage and can raise output-projection cost. **Reducing the token count therefore does not automatically make the whole system cheaper.**
+
+The design question is: which segmentation gives a good trade-off for the target languages, texts, architecture, and budget? To answer it, we must distinguish the different cost paths rather than focus on token count alone.
+
+![Two tokenization-related cost paths: sequence length T affects position processing and the KV cache; vocabulary size V affects vocabulary parameters and output projection.](../images/tokenizer-cost-paths.svg){fig-alt="The T path links sequence length to attention cost, KV-cache memory, and context window. The V path links vocabulary size to embedding storage and output-projection computation. Downstream quality is measured separately." fig-cap="Two cost families and an independent quality measure. Their effects combine in the system; neither path alone determines total cost." width=100%}
+
+We will track three distinct dimensions: sequence length $T$, vocabulary size $V$, and quality measured on the intended tasks.
 
 ## 1. Vocabulary size: architecture and budget
 
