@@ -9114,8 +9114,8 @@ sources:
     source_type: book
     identifiers: {}
     canonical_url: "https://www.bradyneal.com/Introduction_to_Causal_Inference-Dec17_2020-Neal.pdf"
-    publisher: "Course lecture notes"
-    publication_date: "2020-12-17"
+    publisher: null
+    publication_date: null
     updated_date: null
     language: en
     version: "Course lecture notes PDF dated 2020-12-17"
