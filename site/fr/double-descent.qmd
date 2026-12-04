@@ -73,9 +73,9 @@ C’est un résultat intéressant pour l’étude des modèles de langage, mais 
 
 ## Pourquoi la remontée apparaît-elle ?
 
-L’intuition avancée par les auteurs est la suivante : près du seuil, peu de solutions interpolantes sont accessibles ; un peu de bruit ou une mauvaise spécification peut donc dégrader fortement la solution. En régime surparamétré, l’ensemble des solutions capables d’ajuster les exemples s’élargit. Le biais implicite de l’optimiseur peut alors favoriser une solution qui mémorise les données d’entraînement sans perdre autant en test.
+Dans leur discussion, les auteurs avancent une intuition qu’ils formulent notamment en termes de biais implicite de SGD : près du seuil, il n’existerait effectivement qu’une solution interpolante, très sensible au bruit ou à une mauvaise spécification ; au-delà, de nombreuses solutions interpolantes deviennent accessibles, et SGD peut en trouver une qui absorbe le bruit tout en conservant une bonne performance sur la distribution.
 
-Cette intuition aide à comprendre les courbes observées, mais ne constitue pas une explication mécaniste complète des réseaux profonds. Les auteurs soulignent eux-mêmes que le mécanisme de la double descente dans les réseaux neuronaux reste une question ouverte.
+Cette intuition n’est pas une explication mécaniste établie. Elle ne doit notamment pas être présentée comme l’explication démontrée de l’expérience de traduction de la figure 8, qui utilise Adam. Les auteurs indiquent que le mécanisme de la double descente dans les réseaux profonds reste une question ouverte.
 
 Le bruit d’étiquetage accentue souvent la remontée. Il n’est cependant pas une condition nécessaire dans tous les cas : les auteurs rapportent aussi des remontées ou plateaux dans certaines expériences sans bruit ajouté. À l’inverse, une régularisation ou un arrêt anticipé peut atténuer ou masquer le phénomène selon le protocole.
 
