@@ -58,25 +58,47 @@ Le bon tokenizer ne minimise pas un compteur isolé : il équilibre longueur des
 - interpréter avec prudence les métriques et études sur les écarts multilingues.
 :::
 
-## Un même texte, trois segmentations
+## Un même mot, quatre façons de le découper
 
-Un token n'est pas nécessairement un mot entier : selon le vocabulaire disponible, un mot peut être conservé comme une unité ou découpé en fragments réutilisables. Prenons deux occurrences du même mot : **unbelievable unbelievable**. Pour isoler l'effet du découpage, comparons trois segmentations schématiques. Elles sont construites pour l'explication : elles ne prétendent reproduire aucun tokenizer de production. Dans un tokenizer réel, les frontières peuvent aussi dépendre des espaces et de la ponctuation ; elles ne coïncident donc pas nécessairement avec les frontières des mots.
+Dans « C'est une bonne situation, ça, scribe ? », le mot *situation* suffit à illustrer le problème. Un tokenizer transforme le texte en unités auxquelles il associe des identifiants. Ces unités sont les **tokens**. Selon le vocabulaire et la méthode utilisés, un token peut représenter un mot entier, un fragment de mot, un caractère ou une séquence d'octets. Dans un encodage réel, il peut aussi inclure un espace ou un signe de ponctuation : les frontières des tokens ne coïncident donc pas nécessairement avec celles des mots.
 
-| Découpage | Séquence produite pour les deux occurrences | Positions-token | Unités distinctes dans ce mini-vocabulaire |
-|---|---|---:|---:|
-| Caractères | `u n b e l i e v a b l e` × 2 | 24 | 8 |
-| Sous-mots A | `un · believable` × 2 | 4 | 2 |
-| Sous-mots B | `un · believ · able` × 2 | 6 | 3 |
+Un **sous-mot** est un fragment de mot. Il devient un token lorsque le tokenizer l'a retenu comme unité de son vocabulaire. Les deux notions sont liées, mais ne sont pas synonymes : *sous-mot* décrit la forme d'un fragment ; *token* désigne l'unité effectivement encodée par le tokenizer.
 
-![Une même chaîne peut être représentée par deux fragments ou trois selon le découpage. Schéma explicatif, sans tokenizer de production identifié.](../images/tokenization-language-cost-fr.svg){fig-alt="Le texte unbelievable est découpé en un + believable dans la segmentation A, et en un + believ + able dans la segmentation B." fig-cap="À texte source identique, le nombre de positions dépend du vocabulaire et de la stratégie de segmentation." width=95%}
+Comparons quatre segmentations schématiques. Pour rendre la comparaison lisible, chaque bloc représente ici un token :
 
-Le découpage en caractères utilise peu d'entrées différentes, mais produit une séquence longue. Les sous-mots raccourcissent la séquence en ajoutant des unités au vocabulaire. Cet exemple ne mesure ni une compression en bits ni la qualité d'un modèle : il rend visible un compromis de représentation.
+| Stratégie | Découpage de `situation` | Tokens |
+|---|---|---:|
+| **A — Caractères** | `s · i · t · u · a · t · i · o · n` | 9 |
+| **B — Mot entier** | `situation` | 1 |
+| **C — Deux sous-mots** | `situ · ation` | 2 |
+| **D — Trois sous-mots** | `si · tu · ation` | 3 |
 
-Pour une seule occurrence de *unbelievable*, le texte contient 12 octets UTF-8 (les caractères de cet exemple sont ASCII). Le découpage caractère par caractère donne donc $12/12=1$ token par octet ; les deux segmentations en sous-mots donnent respectivement $2/12=1/6$ et $3/12=1/4$ token par octet. Les rapports inverses sont 1, 6 et 4 octets par token. Ce calcul rend la métrique concrète, mais ne mesure toujours pas une compression en bits : il ne tient compte ni d'un code binaire ni d'un modèle probabiliste, et il ne généralise pas aux textes Unicode dont les caractères peuvent occuper plusieurs octets.
+![Quatre segmentations schématiques du mot situation : neuf caractères, le mot entier, deux fragments et trois fragments.](../images/tokenization-language-cost-fr.svg){fig-alt="Quatre lignes représentent situation avec neuf caractères, un bloc entier, deux blocs situ et ation, puis trois blocs si, tu et ation." fig-cap="Quatre granularités pour un même mot. Les segmentations B, C et D sont des exemples construits, pas des sorties de tokenizer." width=95%}
 
-Ce ratio ne doit pas être confondu avec le surprisal ou l'entropie : le premier s'appuie sur la probabilité d'un événement, la seconde moyenne les surprisals sous une distribution. Un taux tokens/octet ne remplace ni l'un ni l'autre ; voir [Mesurer l'inattendu](surprisal-information-content.qmd).
+Les stratégies C et D ne prétendent pas retrouver les morphèmes du français. Elles illustrent seulement deux granularités de sous-mots : D subdivise davantage le premier fragment de C. Un tokenizer appris peut produire d'autres frontières, parfois moins intuitives. B est également une baseline idéale : un tokenizer réel n'est pas tenu de conserver ce mot comme un token unique.
 
-Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », l'encodage `gpt2` produit 15 tokens et `cl100k_base` en produit 11 avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Le dénominateur porte sur le préfixe entier, espaces et ponctuation compris, puisqu'il s'agit du texte réellement encodé. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) permet de reproduire cette observation.
+**Commençons par compter.** *Situation* contient 9 lettres. Comme ces lettres sont ASCII, le mot occupe aussi 9 octets UTF-8 : dans cet exemple, une lettre correspond à un octet.
+
+Les quatre stratégies produisent donc 9, 1, 2 et 3 tokens pour le même texte. Le texte source reste identique ; seule la granularité de sa représentation change.
+
+**Comparons maintenant les longueurs.** Divisons le nombre de tokens par les 9 octets du mot :
+
+| Stratégie | Calcul | Tokens par octet |
+|---|---:|---:|
+| A — Caractères | $9/9$ | 1 |
+| B — Mot entier | $1/9$ | $1/9$ |
+| C — Deux sous-mots | $2/9$ | $2/9$ |
+| D — Trois sous-mots | $3/9$ | $1/3$ |
+
+Dans l'autre sens, cela représente respectivement 1, 9, 4,5 et 3 octets par token. Les deux ratios décrivent la même comparaison, dans des sens inverses.
+
+Il faut aussi distinguer **longueur de séquence** et **taille du vocabulaire**. Pour ce seul mot, les stratégies A, B, C et D mobilisent respectivement 7, 1, 2 et 3 unités distinctes. Ce sont les entrées du mini-vocabulaire de cet exemple ; les nombres 9, 1, 2 et 3 mesurent la longueur de la séquence. Sur un corpus réel, le vocabulaire se construit à partir de l'ensemble des textes.
+
+Ce calcul mesure une **densité de segmentation** : combien de tokens sont nécessaires pour représenter une quantité donnée de texte. Il ne mesure pas une compression en bits. Pour parler de compression informationnelle, il faudrait aussi préciser un codage binaire et un modèle probabiliste. Et, avec d'autres caractères Unicode, un caractère peut occuper plusieurs octets.
+
+Le nombre de tokens et la quantité d'information sont donc deux choses différentes. Le surprisal et l'entropie reposent sur des probabilités, pas sur le seul comptage des tokens ; voir [Mesurer l'inattendu](surprisal-information-content.qmd).
+
+Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », les encodages BPE `gpt2` et `cl100k_base` produisent respectivement 15 et 11 tokens avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. La trace affiche aussi, séparément, le découpage réel du mot « situation » lorsqu'il est encodé isolément par chacun de ces deux tokenizers. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Le dénominateur porte sur le préfixe entier, espaces et ponctuation compris, puisqu'il s'agit du texte réellement encodé. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) permet de reproduire cette observation.
 
 Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, le coût de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
 
@@ -114,7 +136,8 @@ Le compromis devient concret lorsqu'on met en regard la longueur des séquences 
 | Taille du vocabulaire | $V$ | $4V$ |
 | Longueur moyenne d'une séquence | 120 positions | 80 positions |
 | Table d'embeddings ($V\times d$) | $Vd$ | $4Vd$ |
-| Matrice de sortie (poids non liés ; stockage partagé s'ils sont liés) | $Vd$ | $4Vd$ |
+| Matrice de sortie (stockage additionnel) | $0$ si poids liés ; $Vd$ sinon | $0$ si poids liés ; $4Vd$ sinon |
+| Stockage total embeddings + sortie | $Vd$ si poids liés ; $2Vd$ sinon | $4Vd$ si poids liés ; $8Vd$ sinon |
 | Calcul de la projection de sortie (logits, par séquence d'entraînement) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Paires de positions à scorer dans l'attention dense (par tête et par couche) | $120^2$ | $80^2$ |
 

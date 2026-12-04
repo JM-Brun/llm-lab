@@ -2601,12 +2601,12 @@
       "purpose": "Evaluate vocabulary and sequence trade-offs, build a reproducible comparison, and make a constrained design decision without conflating representation cost, system cost, and downstream quality.",
       "covered_stages": [],
       "section_headings": [
-        "One text, three segmentations",
+        "One word, four ways to segment it",
         "1. Vocabulary size: architecture and budget",
         "2. System cost: sequences, vocabulary, and compute",
         "Worked example: fewer positions, larger vocabulary",
-        "3. Quality: what the metrics can establish",
-        "Measuring representation without conflating length and quality"
+        "3. Quality: what sequence length does not tell us",
+        "4. Comparing and deciding under constraints"
       ],
       "route": {
         "previous": null,
