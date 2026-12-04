@@ -4,22 +4,12 @@
 <rect x="1" y="1" width="978" height="468" rx="16" fill="#fbfcf8" stroke="#d7dfd4"/>
 <text x="34" y="42" font-family="sans-serif" font-size="22" font-weight="700" fill="#20352a">Estimated exponent a · RefinedWeb results</text>
 <text x="34" y="68" font-family="sans-serif" font-size="13" fill="#52645a">N*(C) ∝ Cᵃ · 95% confidence intervals</text>
-<g stroke="#c3cec5" stroke-dasharray="4 5"><path d="M350 95V390"/><path d="M500 95V390"/><path d="M650 95V390"/><path d="M800 95V390"/></g>
-<g font-family="sans-serif" font-size="14" fill="#20352a">
-<text x="34" y="128">Kaplan reproduction</text>
-<text x="34" y="188">Count output-head FLOPs</text>
-<text x="34" y="248">Corrected warmup</text>
-<text x="34" y="308">Cosine decay</text>
-<text x="34" y="368">Optimizer tuned, no decay</text>
-</g>
-<g stroke="#28734d" stroke-width="5" stroke-linecap="round" fill="none">
-<path d="M845 122H875"/><path d="M655 182H685"/><path d="M355 242H385"/><path d="M310 302H340"/><path d="M205 362H235"/>
-</g>
-<g fill="#28734d" stroke="#fbfcf8" stroke-width="2"><circle cx="860" cy="122" r="7"/><circle cx="670" cy="182" r="7"/><circle cx="370" cy="242" r="7"/><circle cx="325" cy="302" r="7"/><circle cx="220" cy="362" r="7"/></g>
-<g font-family="sans-serif" font-size="14" fill="#20352a">
-<text x="886" y="127">0.835</text><text x="696" y="187">0.706</text><text x="396" y="247">0.602</text><text x="351" y="307">0.571</text><text x="246" y="367">0.497</text>
-</g>
-<path d="M170 395H920" stroke="#829187" stroke-width="2"/>
+<g stroke="#c3cec5" stroke-dasharray="4 5"><path d="M200 95V390"/><path d="M350 95V390"/><path d="M500 95V390"/><path d="M650 95V390"/><path d="M800 95V390"/></g>
+<g font-family="sans-serif" font-size="14" fill="#20352a"><text x="34" y="128">Kaplan reproduction</text><text x="34" y="188">Count output-head FLOPs</text><text x="34" y="248">Corrected warmup</text><text x="34" y="308">Cosine decay</text><text x="34" y="368">Optimizer tuned, no decay</text></g>
+<g stroke="#28734d" stroke-width="5" stroke-linecap="round" fill="none"><path d="M755 122H800"/><path d="M560 182H605"/><path d="M410 242H455"/><path d="M365 302H410"/><path d="M260 362H275"/></g>
+<g fill="#28734d" stroke="#fbfcf8" stroke-width="2"><circle cx="777.5" cy="122" r="7"/><circle cx="582.5" cy="182" r="7"/><circle cx="432.5" cy="242" r="7"/><circle cx="387.5" cy="302" r="7"/><circle cx="267.5" cy="362" r="7"/></g>
+<g font-family="sans-serif" font-size="14" fill="#20352a"><text x="812" y="127">0.835</text><text x="617" y="187">0.706</text><text x="467" y="247">0.602</text><text x="422" y="307">0.571</text><text x="287" y="367">0.497</text></g>
+<path d="M200 395H920" stroke="#829187" stroke-width="2"/>
 <g font-family="sans-serif" font-size="13" fill="#52645a" text-anchor="middle"><text x="200" y="420">0.45</text><text x="350" y="420">0.55</text><text x="500" y="420">0.65</text><text x="650" y="420">0.75</text><text x="800" y="420">0.85</text><text x="920" y="420">0.93</text></g>
 <text x="490" y="450" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#52645a">Points = estimates; segments = 95% CI; values reported in Figure 1</text>
 </svg>
