@@ -55,6 +55,10 @@ La question causale porte sur une intervention :
 
 L'opérateur \(do(X=x)\) signifie que l'on fixe \(X\) à la valeur \(x\) dans le système étudié, plutôt que de sélectionner les individus qui possèdent déjà cette valeur. Les deux expressions ne sont généralement pas égales.
 
+::: {.callout-note}
+Une intervention doit être définie précisément. Toutes les variables ne correspondent pas à un traitement que l'on peut fixer de manière cohérente. Avant d'écrire \(do(X=x)\), il faut donc préciser ce que signifie concrètement modifier \(X\), pour qui et dans quelles conditions.
+:::
+
 ### Résultats potentiels : définir l'effet recherché
 
 Pour chaque unité \(i\), imaginons deux résultats potentiels :
