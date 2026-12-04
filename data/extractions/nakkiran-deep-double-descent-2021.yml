@@ -3,7 +3,7 @@ source_id: nakkiran-deep-double-descent-2021
 items:
   - id: nakkiran-deep-double-descent-2021:transformer-translation-double-descent
     kind: result
-    summary: "In six-layer encoder-decoder Transformers for IWSLT'14 German-to-English and a 200k-sentence WMT'14 English-to-French subset, test loss as a function of embedding dimension shows an intermediate rise followed by a decline, while training loss decreases with model size."
+    summary: "In six-layer encoder-decoder Transformers for IWSLT'14 German-to-English and a 200k-sentence WMT'14 English-to-French subset, test loss as a function of embedding dimension shows an intermediate rise followed by a decline, while training loss decreases with model size. The Transformer runs use Adam."
     locator: {type: figure, value: "Figure 8, §5, p. 12", label: "Transformer model-wise double descent"}
     evidence: {kind: reported-experimental-result, confidence: context-dependent, scope: "The two translation settings and training protocol reported in Figure 8.", assumptions: [], limitations: ["Encoder-decoder neural machine translation, not decoder-only autoregressive pretraining.", "80k gradient steps, 10% label smoothing and no dropout.", "The figure is a paper-reported result; this project has not independently rerun the experiment.", "The paper's test metric is per-token perplexity/loss; do not relabel it as classification error."]}
     technical_assessment: {status: qualified, rationale: "The figure and caption support a model-size-dependent rise in test loss for the stated translation tasks. Transfer to modern LLM pretraining is an analogy, not a demonstrated result.", corroborating_sources: []}
