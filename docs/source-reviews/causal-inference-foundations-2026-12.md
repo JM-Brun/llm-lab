@@ -142,7 +142,48 @@ Keep collider bias as a short warning/example, not a full d-separation treatment
 - **Mechanistic interpretability:** activation patching and circuit interventions manipulate internal states of a trained model. These are model-internal interventions and should be taught through the existing #1232/#1239/#1240 work, not conflated with population-level causal inference.
 - **Architecture:** a Transformer computational graph represents operations and dataflow. It is not automatically a causal model of the external data-generating process.
 
-## 7. Next decisions
+## 7. Existing concept and page crosswalk
+
+The targeted registry/page audit found the following:
+
+| Existing asset | Current responsibility | Decision for causal inference |
+|---|---|---|
+| data/concepts.yml: causal-mask | Autoregressive restriction on future-token information flow. | Keep unchanged. It is not statistical causal inference. |
+| site/fr/probabilites.qmd / site/en/probabilities.qmd | Softmax, next-token conditional distributions, normalization, calibration and factual interpretation. | Link as a prerequisite/reference only. Do not overload these pages with DAGs or interventions. |
+| site/fr/evaluation-experimentale.qmd / site/en/experimental-evaluation.qmd | Practice exercise on estimands, grouping, leakage, selection, average precision, uncertainty and reproducibility. | Link as an applied companion. It is not currently a causal-DAG or identification lesson. |
+| site/fr/causal-masking.qmd / English counterpart | Autoregressive masking and prefix invariance. | Preserve its narrow meaning of “causal”. |
+| site/fr/scaled-dot-product-attention.qmd / English counterpart | Attention calculation and the limits of interpreting attention weights. | Preserve the warning that attention weights do not establish causal importance. |
+| site/fr/llm-limits.qmd / English counterpart | Limits of next-token objectives and evidence about model behavior. | Use as motivation and link target, not as the causal-inference foundation. |
+| site/fr/deepen.qmd / English counterpart | Optional deep dives grouped by intellectual question. | Best home for one new, self-contained bilingual page. |
+
+No canonical concept currently represents statistical causal inference, causal DAGs, confounding, potential outcomes, SCMs or interventions. The existing causal-mask is the only direct lexical match and is semantically distinct. The probabilistic-foundations-training domain already covers probabilities, objectives and optimization, but adding every causal term to that domain would not by itself provide the missing conceptual model.
+
+### Integration decision
+
+Create one concise bilingual Deepen page, tentatively titled:
+
+- FR: **Raisonnement causal : des données aux interventions sur les LLM**
+- EN: **Causal reasoning: from data to interventions on LLMs**
+
+Place it under the existing **Scale and research questions** section of the Deepen map, where it complements evidence assessment and experimental claims. Do not insert it into the core probabilities page, the causal-masking lesson, or the existing Practice protocol.
+
+The page should follow this sequence:
+
+1. prediction versus a causal question;
+2. potential outcomes and the missing-counterfactual problem;
+3. a causal DAG as an explicit model of assumptions;
+4. confounding, with the three-variable worked SCM in §4;
+5. conditioning versus intervention and the \(do\)-operator;
+6. identification assumptions: consistency, conditional exchangeability and positivity;
+7. bounded LLM applications and the boundary with model-internal interventions.
+
+Keep collider bias as a short caution, not a full d-separation course. Defer frontdoor adjustment, do-calculus, causal discovery, sensitivity analysis, longitudinal methods and a broad survey of causal representation learning.
+
+### Canonical concept decision
+
+Do not add canonical concepts or relations in this first page implementation. Use the terms in the page with source citations and explicit definitions. Reconsider canonical promotion only if a second or third page reuses the same concept definitions or if the existing interpretability workstream requires stable cross-page concept links. This is a deliberate source-local decision, not an assertion that the concepts are unimportant.
+
+## 8. Next decisions
 
 - Validate this crosswalk against the canonical concept registry and current bilingual page routes.
 - Decide whether the compact Deepen module should be a new page or a section in an existing statistical/evaluation page.
