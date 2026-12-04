@@ -122,7 +122,33 @@ A causal investigation in LLM Lab should be small, explicit, and reproducible. U
 
 For model-internal interventions, the computational graph identifies candidate locations and data dependencies. The experiment record supplies the causal question and evidence. Neither representation replaces the other.
 
-## 6. Suggested learning progression
+## 6. Audit of existing learning content
+
+The current bilingual site already contains several relevant elements. They should be reused rather than duplicated.
+
+| Existing page / resource | What it already teaches | Causal-analysis status | Recommended action |
+|---|---|---|---|
+| `scaled-dot-product-attention` (FR/EN) | Distinguishes scores, normalized weights, value contributions, and final output. Explicitly states that softmax weights do not prove semantic relevance or causality. It warns that attention maps alone do not establish causal or semantic explanations. | Strong conceptual guardrail; not a causal-inference lesson. | Preserve. Link it from the future mechanistic-interpretability material. Do not add a generic second warning about attention weights. |
+| Embedded `attention-intervention` lab (FR/EN) | Lets learners change a toy query, key, value, or future-position access and compare scores, weights, contributions, and output. It explicitly says that changing the toy query does not retrain (W_Q). | A useful controlled intervention on a hand-specified attention calculation, not an intervention on a trained model's internal activations. It demonstrates sensitivity of a local computation, not a complete causal explanation of model behavior. | Reuse as the first bridge. Clarify this scope when connecting it to mechanistic interpretability; do not relabel it as activation patching. |
+| `causal-masking` (FR/EN) | Defines the autoregressive information constraint, its position in the attention calculation, prefix invariance, and tests for future-token leakage. | Computational/architectural causality, not Pearl-style causal inference. The page already teaches this distinction implicitly through its precise scope. | Preserve. Add a cross-link to the causal-reasoning guide only if a future page needs to contrast the two meanings; avoid expanding this core lesson into causal inference. |
+| `llm-limits` (FR/EN) | States that the next-token objective does not guarantee truth, calibration, human-like understanding, generalization, or a causal explanation from an isolated attention pattern. | Clear epistemic boundary, but no causal-model framework or intervention method. | Preserve. A future Deepen page can use it as the motivation for asking what evidence would support a mechanistic claim. |
+| `experimental-evaluation` (Practice, FR/EN) | Teaches target estimands, grouping, leakage, selection bias, average precision, uncertainty, and reproducibility for a scientific-passage ranker. | Strong experimental-method foundation, but the exercise is not a causal-inference protocol and does not identify causal effects. | Reuse selected ideas about estimands, dependence, controls, and uncertainty. Do not present its ranking exercise as a causal experiment. |
+| `training-loop` (FR/EN) and the canonical computational spine | Explain forward computation, loss, gradients, optimizer updates, validation, and the distinction between training and evaluation. | They describe computation and parameter updates; they do not isolate the causal effect of a training choice on downstream behavior. | Keep their current scope. A future controlled training comparison can reference them without changing the core lesson. |
+
+### Audit conclusion
+
+LLM Lab is not starting from zero:
+
+- The attention lesson already contains a mathematically careful warning against interpreting attention weights as causal importance.
+- Its interactive toy lab already uses the language and structure of intervention, making it a natural pedagogical bridge.
+- The causal-masking lesson already explains a different, architectural meaning of *causal* and includes a prefix-invariance test.
+- The limits and evaluation pages already establish that objectives and scores do not, by themselves, justify broad claims.
+
+The main gap is therefore **not another explanation of causal masking or another attention-weight disclaimer**. It is a method for moving from a hypothesis about a model mechanism to a controlled intervention on a trained model, with a well-defined behavioral outcome, controls, replications, and appropriately bounded conclusions. A second gap is foundational causal inference for data-generating processes (DAGs, confounding, interventions, identification, and counterfactuals).
+
+The audit supports a staged approach: reuse the existing attention lab; introduce causal-inference foundations in an optional Deepen treatment; then add one model-internal intervention experiment only when a small implementation and reproducible evaluation are available. No existing core page needs to be rewritten for this purpose.
+
+## 7. Suggested learning progression
 
 A future Deepen sequence could introduce causal reasoning from general foundations toward LLM-specific investigations. This is a **content proposal**, not an approved new route or a request to add nine pages immediately.
 
@@ -140,7 +166,7 @@ A future Deepen sequence could introduce causal reasoning from general foundatio
 
 The sequence should be adapted to existing pages and domains after an audit. Avoid duplicating existing material on probability, statistics, attention, causal masking, training, or interpretability. A short introductory treatment can be linked from existing pages before a full Deepen sequence is justified.
 
-## 7. A first practical LLM Lab experiment
+## 8. A first practical LLM Lab experiment
 
 A useful first experiment is a **bounded activation intervention**, not an attempt to infer a complete causal graph for a Transformer.
 
@@ -159,7 +185,7 @@ This experiment should be added only when its implementation can expose the rele
 
 A complementary data-level exercise can use a synthetic structural causal model with a known confounder. It can demonstrate how an observational association differs from an interventional effect without claiming that the synthetic example describes a real LLM training corpus.
 
-## 8. Modeling and documentation rules
+## 9. Modeling and documentation rules
 
 Until repeated concrete needs justify a canonical representation, apply these rules:
 
@@ -173,7 +199,7 @@ Until repeated concrete needs justify a canonical representation, apply these ru
 
 This is consistent with the project's one-owner-per-information-kind principle and avoids a speculative graph subsystem.
 
-## 9. Terminology
+## 10. Terminology
 
 | Term | Working meaning in this document |
 |---|---|
@@ -188,7 +214,7 @@ This is consistent with the project's one-owner-per-information-kind principle a
 | Activation patching | Replacing an internal activation with a reference activation to test a hypothesized mechanism |
 | Mechanistic interpretability | Study of internal computational mechanisms that implement model behaviors |
 
-## 10. References and further reading
+## 11. References and further reading
 
 The following sources provide complementary foundations. They should be consulted directly before detailed claims or teaching material are derived from them.
 
@@ -206,7 +232,7 @@ The following sources provide complementary foundations. They should be consulte
 
 The references are starting points, not endorsements of every claim or technique. Any future page should cite the specific result or method it uses and preserve its limitations.
 
-## 11. Non-goals
+## 12. Non-goals
 
 - Do not equate causal masking with causal inference.
 - Do not infer causation from attention weights, correlations, feature visualizations, or a computational DAG alone.
