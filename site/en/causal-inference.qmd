@@ -90,12 +90,12 @@ Consider three variables:
 
 If \(U\) influences both treatment assignment and the outcome, we obtain:
 
-\`\`\`{mermaid}
+```{mermaid}
 flowchart LR
     U["U: baseline factor"] --> X["X: treatment"]
     U --> Y["Y: outcome"]
     X --> Y
-\`\`\`
+```
 
 The path \(X\leftarrow U\rightarrow Y\) connects treatment and outcome without passing through the effect of \(X\) on \(Y\). It is a backdoor path. The association between \(X\) and \(Y\) then combines the causal effect of interest with the association induced by \(U\).
 
