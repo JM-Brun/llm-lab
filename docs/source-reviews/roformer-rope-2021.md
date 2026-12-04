@@ -62,3 +62,18 @@ Le papier rappelle également que le pré-entraînement d'un Transformer requier
 - **Concepts :** réutilisation du concept canonique existant `positional-encoding` ; aucun nouvel identifiant de concept n'est créé.
 - **Données inconnues et droits :** aucune date, licence ou permission de réutilisation n'est inventée ou élargie.
 - **À ne pas conclure :** la présence d'une rotation ne garantit ni l'extrapolation en longueur, ni la décroissance monotone de chaque score, ni une supériorité générale sur les autres méthodes.
+
+
+## 8. Locator-resolution check — 2026-12-04
+
+The five existing extraction items were checked against the pinned [arXiv v5 PDF](https://arxiv.org/pdf/2104.09864v5) (the source record's `revision: arXiv v5`; PDF dated 9 November 2023). The locator targets resolve as follows:
+
+| Extraction item | Declared locator | Resolution and claim boundary |
+|---|---|---|
+| `rotary-qk-relative-offset` | §§3.1–3.2, Eqs. (11)–(16) | Resolved. §3.1 formulates the relative-position inner-product condition (11); §3.2 derives the 2D construction and its even-dimensional generalization, culminating in the Q/K score identity (16). |
+| `orthogonal-rotation-norm-preservation` | §3.2, Eqs. (14)–(16) | Resolved. Equation (15) defines the block-diagonal rotation matrix; the text immediately after (16) explicitly states orthogonality. The extraction's norm-preservation claim follows from orthogonality, while its scope limitation remains necessary. |
+| `frequency-schedule-long-term-decay` | §§3.3–3.4.3, Eqs. (35)–(37), Fig. 2 | Resolved. §3.3 announces the property; §3.4.3 supplies the complex-sum expression, Abel transformation and bound. Figure 2 visualizes the relative upper bound. This is not a monotonicity result for each attention logit or weight. |
+| `linear-attention-adaptation` | §3.3, Eqs. (17)–(19) | Resolved. The general similarity form, factorized linear-attention form and RoPE adaptation are all in §3.3. The denominator caveat and non-probabilistic-normalization qualification appear immediately after (19). |
+| `reported-benchmark-scope` | §§4.1–4.5, Tables 1–5 and §4.5.5 | Resolved. The five experimental sections and corresponding tables are present; §4.5.5 explicitly records the authors' limitations. |
+
+**Disposition:** all five existing locators resolve to the intended targets in the recorded v5 revision. No locator or extraction content change is required. This check does not constitute a reproduction, a full new source review, or evidence that the paper's empirical claims generalize beyond the reported settings. The source remains `partially-scanned` for the existing reasons.
