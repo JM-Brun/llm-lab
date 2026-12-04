@@ -50,6 +50,7 @@ La mention d'une notion, même nécessaire au raisonnement, ne justifie pas à e
 - l’encodage transforme un texte en séquence d’identifiants ;
 - la taille du vocabulaire et la longueur de séquence ont des effets distincts sur les coûts ;
 - la dimension cachée $d$ est un paramètre architectural ; elle doit être maintenue constante pour isoler l'effet de $T$ et $V$ ;
+- la table d'embeddings $E\in\mathbb{R}^{V\times d}$ contient $Vd$ paramètres ; la matrice de sortie $W_{\mathrm{out}}\in\mathbb{R}^{V\times d}$ ajoute un stockage distinct si les poids ne sont pas liés, tandis que le partage des poids ne supprime pas le calcul des logits ;
 - pour un ratio tokens/octet, employer « densité de segmentation » ou « réduction de longueur » ; réserver « compression informationnelle » à un code et à un modèle probabiliste explicités ;
 - compression, mémoire, calcul et qualité en aval sont des axes de mesure distincts ;
 - les résultats dépendent du corpus, de la langue, du tokenizer, du modèle, du budget et de la tâche.
