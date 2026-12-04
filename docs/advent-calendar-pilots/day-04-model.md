@@ -32,7 +32,7 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 
 ### 1.4 Noyau conceptuel et relations
 
-**Concept canonique existant à considérer :** `contextualized-representation` décrit l'état vectoriel associé à une occurrence de token et constitue le candidat le plus proche pour les activations étudiées ici. Il ne représente toutefois pas l'hypothèse de représentation linéaire, la décodabilité ou l'usage fonctionnel comme concepts distincts. Le modèle ne crée aucun concept ni relation ; le rattachement de la page à cette entrée reste à valider avec le registre et ses conventions de ressources.
+**Concept canonique mobilisé comme contexte, et non comme ressource associée :** `contextualized-representation` décrit l'état vectoriel associé à une occurrence de token ; il aide donc à situer les activations étudiées. Il ne représente toutefois ni l'hypothèse de représentation linéaire, ni la décodabilité, ni l'usage fonctionnel comme concepts distincts. Le modèle le référence dans `contextual_concepts`, tandis que `associated_concepts` reste vide : la page étudie la géométrie et l'interprétation d'activations, sans définir elle-même la représentation contextualisée. Aucun concept ni aucune relation ne sont créés.
 
 **Pages de contexte, non propriétaires de cette histoire :**
 - `embedding-space` — introduction à l'espace des embeddings et aux représentations vectorielles ;
