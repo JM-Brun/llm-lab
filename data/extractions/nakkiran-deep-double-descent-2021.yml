@@ -24,7 +24,7 @@ items:
     disposition_rationale: "Use the definition to distinguish parameter count from the effective fitting capacity of a particular training procedure."
 
   - id: nakkiran-deep-double-descent-2021:generalized-double-descent-hypothesis
-    kind: hypothesis
+    kind: claim
     summary: "The authors hypothesize that test behavior is atypical when effective model complexity is close to the number of training samples, with decreasing error in sufficiently under- and over-parameterized regimes."
     locator: {type: section, value: "Hypothesis 1 and discussion, §2, pp. 4–5", label: "Generalized double-descent hypothesis"}
     evidence: {kind: author-hypothesis, confidence: context-dependent, scope: "The informal generalized hypothesis and its experimental motivation.", assumptions: [], limitations: ["The authors explicitly call the hypothesis informal.", "The critical interval's width is not characterized generally.", "The mechanism in deep neural networks remains an open question."]}
