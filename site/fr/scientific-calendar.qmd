@@ -99,12 +99,12 @@ Les portes 1, 2, 3 et 19 à 22 sont accessibles : une histoire publiée, cinq ap
   <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-20.qmd" aria-label="Jour 20, aperçu : Quand le pas d’optimisation devient-il trop grand ?">
   <span class="advent-door__top"><span>20 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">20</span><span class="advent-door__title">Quand le pas d’optimisation devient-il trop grand ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>Taux d’apprentissage · Courbure</span><strong>Ouvrir ↗</strong></span>
   </a>
-  <div class="advent-door advent-door--planned advent-door--research" aria-label="Jour 21, en préparation : Quand un modèle devient moins bon avant de s’améliorer">
-  <span class="advent-door__top"><span>21 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">21</span><span class="advent-door__title">Quand un modèle devient moins bon avant de s’améliorer</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Double descente</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--research" aria-label="Jour 22, en préparation : Les grands modèles deviennent-ils prévisibles ?">
-  <span class="advent-door__top"><span>22 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">22</span><span class="advent-door__title">Les grands modèles deviennent-ils prévisibles ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Lois d’échelle</span></span>
-  </div>
+  <a class="advent-door advent-door--open advent-door--research" href="double-descent.qmd" aria-label="Jour 21, aperçu : Quand un modèle devient moins bon avant de s’améliorer">
+  <span class="advent-door__top"><span>21 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">21</span><span class="advent-door__title">Quand un modèle devient moins bon avant de s’améliorer</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Double descente</span><strong>Ouvrir ↗</strong></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--research" href="advent-calendar-story-day-22.qmd" aria-label="Jour 22, aperçu : Que prédit vraiment une loi d’échelle ?">
+  <span class="advent-door__top"><span>22 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">22</span><span class="advent-door__title">Que prédit vraiment une loi d’échelle ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Lois d’échelle · Extrapolation</span><strong>Ouvrir ↗</strong></span>
+  </a>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Jour 23, en préparation : Et si le modèle pouvait consulter une bibliothèque ?">
   <span class="advent-door__top"><span>23 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">23</span><span class="advent-door__title">Et si le modèle pouvait consulter une bibliothèque ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>RAG · Mémoire externe</span></span>
   </div>
