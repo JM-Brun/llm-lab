@@ -149,6 +149,17 @@ The repository already has a substantial, separate interpretability workstream. 
 These issues have narrower and more mature scopes than the general pedagogical proposal in this document. The present document supplies the conceptual framing and the audit of learner-facing material; it does not supersede their source review, ontology decisions, or experiment ownership. Reuse their evidence and decisions when the corresponding work resumes. Do not create a duplicate issue for activation patching or circuit validation.
 
 
+### Detailed source review and worked example
+
+The first targeted source review is now recorded in [the causal-inference foundations dossier](source-reviews/causal-inference-foundations-2026-12.md). Two sources are registered with source-scoped extractions:
+
+- Brady Neal, *Introduction to Causal Inference from a Machine Learning Perspective* (course lecture notes snapshot dated 2020-12-17): selected as the primary ML-facing progression from potential outcomes through causal graphs and SCMs.
+- Pearl, Glymour and Jewell, *Causal Inference in Statistics: A Primer* (2016): selected as a complementary reference for Simpson's paradox, graph structures, d-separation and interventions. Access is partial; the UCLA site exposes chapter previews and selected materials.
+
+Hernán and Robins, *Causal Inference: What If*, remains a recommended optional reference for study design and longitudinal confounding, but is not part of the first extraction. The latest online version can change without a documented revision history, and a 2024 snapshot was used only for a targeted contents-level review.
+
+The dossier includes a fully specified three-variable SCM where the observational contrast is 3.8 while the interventional contrast is 2. This gives a small, reproducible example of confounding; it is synthetic and its assumptions are explicit. No canonical causal concepts or relations have been added.
+
 ### Foundational source-catalogue audit
 
 A targeted audit of the 192 records currently in `data/sources.yml` found no source record whose primary subject is general statistical causal inference. In particular, the catalogue does not yet contain a dedicated source record for causal DAGs and confounding, structural causal models, potential outcomes, intervention/identification, or counterfactual reasoning.
