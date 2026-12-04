@@ -31,11 +31,11 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 
 ## Ouvrir une case
 
-Les portes 1, 2 et 3 sont accessibles : une histoire publiée, un aperçu en cours de rédaction et une leçon Deepen existante dont la réutilisation reste à valider. Les autres cases affichent leur sujet et leur statut éditorial.
+Les portes 1, 2, 3 et 19 à 22 sont accessibles : une histoire publiée, cinq aperçus et une leçon Deepen existante dont la réutilisation reste à valider. Un aperçu accessible n’équivaut pas à une validation éditoriale.
 
-<div class="advent-progress" role="status" aria-label="Trois portes accessibles sur vingt-quatre : une histoire publiée, une leçon existante en audit de réutilisation et un aperçu">
-  <div class="advent-progress__label"><strong>3 / 24</strong><span>accessibles · 1 histoire publiée, 1 leçon en audit de réutilisation, 1 aperçu</span><span class="advent-progress__note">Les 24 portes restent affichées toute l’année.</span></div>
-  <div class="advent-progress__track" aria-hidden="true"><span style="width:12.5%"></span></div>
+<div class="advent-progress" role="status" aria-label="Sept portes accessibles sur vingt-quatre : une histoire publiée, cinq aperçus et une leçon existante en audit de réutilisation">
+  <div class="advent-progress__label"><strong>7 / 24</strong><span>accessibles · 1 histoire publiée, 5 aperçus, 1 leçon en audit de réutilisation</span><span class="advent-progress__note">Les 24 portes restent affichées toute l’année.</span></div>
+  <div class="advent-progress__track" aria-hidden="true"><span style="width:29.1667%"></span></div>
 </div>
 
 <div class="advent-calendar-grid" aria-label="Calendrier de l’Avent 2026, 24 cases numérotées dans l’ordre des jours">
