@@ -160,14 +160,14 @@ No canonical concept currently represents statistical causal inference, causal D
 
 ### Integration decision
 
-Create one concise bilingual Deepen page, tentatively titled:
+One concise bilingual Deepen page has now been drafted on PR #2085:
 
 - FR: **Raisonnement causal : des données aux interventions sur les LLM**
 - EN: **Causal reasoning: from data to interventions on LLMs**
 
 Place it under the existing **Scale and research questions** section of the Deepen map, where it complements evidence assessment and experimental claims. Do not insert it into the core probabilities page, the causal-masking lesson, or the existing Practice protocol.
 
-The page should follow this sequence:
+The draft follows this sequence:
 
 1. prediction versus a causal question;
 2. potential outcomes and the missing-counterfactual problem;
@@ -183,9 +183,10 @@ Keep collider bias as a short caution, not a full d-separation course. Defer fro
 
 Do not add canonical concepts or relations in this first page implementation. Use the terms in the page with source citations and explicit definitions. Reconsider canonical promotion only if a second or third page reuses the same concept definitions or if the existing interpretability workstream requires stable cross-page concept links. This is a deliberate source-local decision, not an assertion that the concepts are unimportant.
 
-## 8. Next decisions
+## 8. Remaining validation
 
-- Validate this crosswalk against the canonical concept registry and current bilingual page routes.
-- Decide whether the compact Deepen module should be a new page or a section in an existing statistical/evaluation page.
-- Only then propose canonical concepts or typed relations, with reuse/add/source-local decisions documented.
+- Run focused source-catalogue and page-map validation against the branch contents.
+- Check the bilingual Quarto render, Mermaid diagram, local links and page navigation.
+- Review the draft content before marking the pages ready for publication.
+- Keep canonical concepts source-local unless later reuse justifies a documented promotion.
 - Do not create a new graph schema, registry, validator or workflow.
