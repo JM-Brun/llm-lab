@@ -69,53 +69,53 @@ This is a learning crosswalk, not a new canonical concept registry. Existing con
 
 ## 4. Worked synthetic example: a confounded treatment
 
-Let (U) be a binary baseline factor, (X) a binary treatment, and (Y) an outcome:
+Let \(U\) be a binary baseline factor, \(X\) a binary treatment, and \(Y\) an outcome:
 
-[
+\[
 U\sim\operatorname{Bernoulli}(0.5)
-]
+\]
 
-[
+\[
 P(X=1\mid U=1)=0.8,\qquad P(X=1\mid U=0)=0.2
-]
+\]
 
-[
+\[
 Y=2X+3U
-]
+\]
 
-The causal graph is (U\rightarrow X), (U\rightarrow Y), and (X\rightarrow Y). The factor (U) is a common cause of treatment and outcome.
+The causal graph is \(U\rightarrow X\), \(U\rightarrow Y\), and \(X\rightarrow Y\). The factor \(U\) is a common cause of treatment and outcome.
 
 By Bayes' rule:
 
-[
+\[
 P(U=1\mid X=1)=0.8,\qquad P(U=1\mid X=0)=0.2.
-]
+\]
 
 Thus the observed conditional means are:
 
-[
+\[
 E[Y\mid X=1]=2+3(0.8)=4.4
-]
+\]
 
-[
+\[
 E[Y\mid X=0]=3(0.2)=0.6
-]
+\]
 
-and the observational contrast is (4.4-0.6=3.8).
+and the observational contrast is \(4.4-0.6=3.8\).
 
-Under intervention, the distribution of (U) is not changed by setting (X):
+Under intervention, the distribution of \(U\) is not changed by setting \(X\):
 
-[
+\[
 E[Y\mid do(X=1)]=2+3(0.5)=3.5
-]
+\]
 
-[
+\[
 E[Y\mid do(X=0)]=3(0.5)=1.5.
-]
+\]
 
-The causal contrast is therefore (3.5-1.5=2), which is also the individual treatment effect in this additive structural model.
+The causal contrast is therefore \(3.5-1.5=2\), which is also the individual treatment effect in this additive structural model.
 
-The discrepancy (3.8\neq2) is the confounding contribution. This is a deliberately transparent synthetic SCM, not an empirical estimate. Positivity holds because both treatment levels have non-zero probability for both values of (U). If (U) were observed, adjustment for (U) would recover the causal contrast under the stated model and consistency assumptions.
+The discrepancy \(3.8\neq2\) is the confounding contribution. This is a deliberately transparent synthetic SCM, not an empirical estimate. Positivity holds because both treatment levels have non-zero probability for both values of \(U\). If \(U\) were observed, adjustment for \(U\) would recover the causal contrast under the stated model and consistency assumptions.
 
 This example is preferable to a vague “correlation is not causation” slogan: the data-generating process, observational contrast and interventional contrast are all inspectable and exactly calculable.
 
