@@ -1,35 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1100" role="img" aria-labelledby="title desc">
-<title id="title">Three dimensions of a tokenizer choice</title>
-<desc id="desc">The same corpus passes through a tokenizer. The choice affects sequence length T, vocabulary size V, and downstream quality, which must be evaluated separately. Sequence length influences position-dependent costs; vocabulary size influences representation and output-projection costs.</desc>
-<rect width="720" height="1100" rx="22" fill="#f7f7f0"/>
-<text x="36" y="52" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#183b2c">A tokenizer affects several dimensions</text>
-<text x="36" y="88" font-family="Arial,sans-serif" font-size="21" fill="#475569">Same corpus · same intended uses · distinct costs</text>
-<rect x="95" y="120" width="530" height="82" rx="14" fill="#e7eee8" stroke="#527b63" stroke-width="2"/>
-<text x="360" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#183b2c">Fixed source text / corpus</text>
-<path d="M360 202 V232" stroke="#64748b" stroke-width="3"/>
-<path d="M350 222 L360 235 L370 222" fill="none" stroke="#64748b" stroke-width="3"/>
-<rect x="145" y="240" width="430" height="78" rx="14" fill="#245b42"/>
-<text x="360" y="288" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">Tokenizer choice</text>
-<text x="36" y="355" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#334155">Three dimensions to compare</text>
-<rect x="36" y="380" width="648" height="175" rx="16" fill="#e8f0e9" stroke="#4c8060" stroke-width="2"/>
-<rect x="36" y="380" width="12" height="175" rx="6" fill="#4c8060"/>
-<text x="68" y="420" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#245b42">Sequence length · T</text>
-<text x="68" y="462" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#245b42">T may decrease</text>
-<text x="68" y="500" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#183b2c">Position-dependent costs</text>
-<text x="68" y="532" font-family="Arial,sans-serif" font-size="20" fill="#334155">Dense attention pairs ∝ T² · KV cache ∝ T</text>
-<rect x="36" y="575" width="648" height="175" rx="16" fill="#edf0f7" stroke="#647aa4" stroke-width="2"/>
-<rect x="36" y="575" width="12" height="175" rx="6" fill="#647aa4"/>
-<text x="68" y="615" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#344b78">Vocabulary size · V</text>
-<text x="68" y="657" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#344b78">V may increase</text>
-<text x="68" y="695" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#263653">Vocabulary-dependent costs</text>
-<text x="68" y="727" font-family="Arial,sans-serif" font-size="20" fill="#334155">Storage ∝ V · Logit projection: order of TVd</text>
-<rect x="36" y="770" width="648" height="175" rx="16" fill="#f5eee1" stroke="#b48a45" stroke-width="2"/>
-<rect x="36" y="770" width="12" height="175" rx="6" fill="#b48a45"/>
-<text x="68" y="810" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#80591f">Downstream quality</text>
-<text x="68" y="852" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#80591f">Measure separately</text>
-<text x="68" y="890" font-family="Arial,sans-serif" font-size="21" fill="#334155">Target tasks and languages · Comparable budgets</text>
-<text x="68" y="922" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#80591f">Cannot be inferred from T or V</text>
-<rect x="36" y="975" width="648" height="90" rx="14" fill="#183b2c"/>
-<text x="360" y="1015" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">A decision compares these dimensions</text>
-<text x="360" y="1045" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#ffffff">under an explicit budget, not one ratio.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" role="img" aria-labelledby="title desc">
+<title id="title">Three dimensions for comparing a tokenizer</title>
+<desc id="desc">Sequence length T, vocabulary size V, and downstream quality are distinct dimensions. T affects attention and the KV cache; V affects storage and logit projection; quality is measured on the intended tasks.</desc>
+<rect width="720" height="620" rx="18" fill="#fbfaf6"/>
+<text x="36" y="52" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#25382f">Three dimensions to compare</text>
+<rect x="36" y="82" width="648" height="72" rx="12" fill="#eceee8"/>
+<text x="360" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#25382f">Same corpus · same intended uses</text>
+<rect x="36" y="184" width="648" height="112" rx="12" fill="#e5edf5" stroke="#7894b2" stroke-width="1.5"/>
+<text x="62" y="229" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#355b83">T</text>
+<text x="116" y="225" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#24384b">Sequence length</text>
+<text x="116" y="263" font-family="Arial,sans-serif" font-size="19" fill="#40566c">Attention · KV cache · context window</text>
+<rect x="36" y="318" width="648" height="112" rx="12" fill="#e5f0e8" stroke="#7ca38a" stroke-width="1.5"/>
+<text x="62" y="363" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#32634b">V</text>
+<text x="116" y="359" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#28533d">Vocabulary size</text>
+<text x="116" y="397" font-family="Arial,sans-serif" font-size="19" fill="#405b49">Parameter storage · logit projection</text>
+<rect x="36" y="452" width="648" height="112" rx="12" fill="#f8ead8" stroke="#c89a66" stroke-width="1.5"/>
+<text x="62" y="497" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#9a5c22">Q</text>
+<text x="116" y="493" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#774519">Downstream quality</text>
+<text x="116" y="531" font-family="Arial,sans-serif" font-size="19" fill="#795b3e">Target tasks · languages · comparable budgets</text>
 </svg>
