@@ -2,7 +2,7 @@
 title: "Pourquoi l’erreur peut-elle remonter avant de redescendre ?"
 subtitle: "La double descente révèle une zone critique entre deux régimes"
 description-meta: "Une leçon sur le seuil d’interpolation, la complexité effective et les limites des observations de double descente."
-keywords: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:published"]
 lang: fr
 toc: true
 ---
@@ -21,7 +21,7 @@ hierarchy:
   parents: []
   children: []
 related: ["fr/training-loop", "fr/scaling-laws", "fr/evaluation-experimentale"]
-tags: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:published"]
 -->
 
 *Leçon permanente · environ 10 minutes · aperçu en cours de rédaction*
