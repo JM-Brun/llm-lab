@@ -40,7 +40,7 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 - `exercises-foundations` — exercices de distinction entre décodabilité linéaire et utilisation fonctionnelle.
 
 **Relations explicatives à préserver :**
-Les activations analysées sont des états internes associés à un point d'extraction et à une couche déterminés. Dans le graphe computationnel, elles se rattachent aux entrées de blocs et aux états cachés contextualisés ; elles ne doivent pas être confondues avec les embeddings initiaux avant contextualisation.
+- Les activations analysées sont des états internes associés à un point d'extraction et à une couche déterminés. Dans le graphe computationnel, elles se rattachent aux entrées de blocs et aux états cachés contextualisés ; elles ne doivent pas être confondues avec les embeddings initiaux avant contextualisation.
 - la séparabilité linéaire est relative à un espace de caractéristiques et à une représentation donnée ;
 - la géométrie des directions dépend aussi du produit scalaire : un changement inversible de coordonnées préserve la séparabilité linéaire si le décodeur est transformé en conséquence, mais ne préserve généralement pas les angles ni les similarités cosinus ;
 - XOR n'est pas séparable par une droite dans ses coordonnées d'entrée ; après ajout de la caractéristique produit, les points sont séparables dans l'espace transformé ;
