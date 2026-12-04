@@ -115,7 +115,7 @@ E[Y\mid do(X=0)]=3(0.5)=1.5.
 
 The causal contrast is therefore \(3.5-1.5=2\), which is also the individual treatment effect in this additive structural model.
 
-The discrepancy \(3.8\neq2\) is the confounding contribution. This is a deliberately transparent synthetic SCM, not an empirical estimate. Positivity holds because both treatment levels have non-zero probability for both values of \(U\). If \(U\) were observed, adjustment for \(U\) would recover the causal contrast under the stated model and consistency assumptions.
+The discrepancy \(3.8\neq2\) is the confounding contribution. This is a deliberately transparent synthetic SCM, not an empirical estimate. Positivity holds because both treatment levels have non-zero probability for both values of \(U\). If \(U\) were observed, adjustment for \(U\) would recover the causal contrast under the stated model, conditional exchangeability given \(U\), positivity and consistency assumptions.
 
 This example is preferable to a vague “correlation is not causation” slogan: the data-generating process, observational contrast and interventional contrast are all inspectable and exactly calculable.
 
