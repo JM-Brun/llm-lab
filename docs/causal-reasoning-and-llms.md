@@ -58,7 +58,7 @@ This use of *causal* describes an autoregressive or left-to-right information co
 Causal inference studies how outcomes would change under interventions on variables. It distinguishes:
 
 - **Observation:** conditioning on or comparing values that occur in the observed data.
-- **Intervention:** setting a variable through an explicitly defined operation, conventionally written (do(X=x)).
+- **Intervention:** setting a variable through an explicitly defined operation, conventionally written $do(X=x)$.
 - **Counterfactual:** reasoning about an outcome under an alternative condition for a particular unit or situation, relative to what was observed.
 
 A DAG represents assumptions about the direction of causal relationships. A structural causal model (SCM) makes the mechanisms more explicit, typically by specifying variables, structural equations, and exogenous factors.
@@ -182,7 +182,7 @@ This is consistent with the project's one-owner-per-information-kind principle a
 | Confounder | A variable that is a common cause of variables whose association is being studied |
 | Mediator | A variable on a causal pathway through which an effect is transmitted |
 | Collider | A variable caused by two or more variables; conditioning on it can induce an association |
-| Intervention | An operation that sets a variable, represented with (do(\cdot)) notation |
+| Intervention | An operation that sets a variable, represented with $do(\cdot)$ notation |
 | Counterfactual | An outcome under an alternative condition for a specified unit or situation |
 | Ablation | Removal or neutralization of a component or signal for an experiment |
 | Activation patching | Replacing an internal activation with a reference activation to test a hypothesized mechanism |
