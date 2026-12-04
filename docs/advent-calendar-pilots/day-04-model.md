@@ -26,9 +26,9 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 | 1. Inférence tentante | Activations, probe linéaire, prédiction sur données tenues à l'écart | Un probe performant révèle-t-il le calcul du réseau ? | Séparer observation de décodabilité et conclusion causale |
 | 2. Trois affirmations | Représentation linéaire, accessibilité/décodabilité, utilisation fonctionnelle | Que signifie exactement « linéaire » ? | Employer chaque terme pour une affirmation précise |
 | 3. Contre-exemple XOR | Quatre points, séparabilité, transformation de caractéristiques | Pourquoi le résultat dépend-il de l'espace de représentation ? | Reconstruire la transformation et le séparateur dans l'espace transformé |
-| 4. Transfert prudent aux LLM | Activations, couche, probe, distribution d'évaluation | Que mesure réellement un probe ? | Décrire la portée du résultat sans attribuer un mécanisme non observé |
-| 5. Limites géométriques | Superposition, caractéristiques distribuées, géométries multidimensionnelles | Une caractéristique correspond-elle toujours à une direction isolée ? | Comprendre pourquoi une direction unique n'est pas une hypothèse universelle |
-| 6. Qualité de la preuve | Contrôles, capacité du probe, généralisation, interventions | Quelles preuves renforcent une interprétation ? | Distinguer décodabilité, robustesse hors distribution et usage causal |
+| 4. Limites géométriques | Superposition, caractéristiques distribuées, géométries multidimensionnelles | Une caractéristique correspond-elle toujours à une direction isolée ? | Comprendre pourquoi une direction unique n'est pas une hypothèse universelle |
+| 5. Contrôles des probes | Capacité et régularisation, baselines, tâches de contrôle, partitions | Que mesure réellement un probe ? | Décrire la portée du résultat sans attribuer un mécanisme non observé |
+| 6. Qualité de la preuve | Généralisation hors distribution, incertitude, interventions contrôlées | Quelles preuves renforcent une interprétation ? | Distinguer décodabilité, robustesse et usage causal |
 
 ### 1.4 Noyau conceptuel et relations
 
