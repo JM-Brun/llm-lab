@@ -183,10 +183,58 @@ Keep collider bias as a short caution, not a full d-separation course. Defer fro
 
 Do not add canonical concepts or relations in this first page implementation. Use the terms in the page with source citations and explicit definitions. Reconsider canonical promotion only if a second or third page reuses the same concept definitions or if the existing interpretability workstream requires stable cross-page concept links. This is a deliberate source-local decision, not an assertion that the concepts are unimportant.
 
-## 8. Remaining validation
+## 8. Remaining work: validation and publication gate
 
-- Run focused source-catalogue and page-map validation against the branch contents.
-- Check the bilingual Quarto render, Mermaid diagram, local links and page navigation.
-- Review the draft content before marking the pages ready for publication.
-- Keep canonical concepts source-local unless later reuse justifies a documented promotion.
-- Do not create a new graph schema, registry, validator or workflow.
+The learning content and its integration are drafted. The remaining work is deliberately limited to validation, correction of concrete defects, and review. It is not a request to expand the causal-inference curriculum.
+
+### Phase A — repository-level metadata and source integrity
+
+- [ ] Validate the YAML syntax of `data/sources.yml` and both source-scoped extraction files.
+- [ ] Run the repository's existing source-catalogue validator against the branch; verify that both new source records resolve to their extraction files and that the existing catalogue entries are unchanged.
+- [ ] Validate the page-map metadata for both new pages: unique IDs, language, domain, parent, status, tags, related-page references, and bilingual counterpart.
+- [ ] Check that both Deepen indexes reference the correct language-specific page exactly once.
+- [ ] Resolve only errors attributable to this change; do not broaden the task into a general catalogue or page-map refactor.
+
+**Exit condition:** existing repository validators pass locally, or any unavailable validator and its reason are recorded explicitly. No GitHub Actions run is required for this phase.
+
+### Phase B — rendering and navigation
+
+- [ ] Render the French page with the repository's configured Quarto environment.
+- [ ] Render the English page with the same environment.
+- [ ] Inspect rendered mathematics, the causal DAG/Mermaid block, callouts, code/inline notation, and responsive layout.
+- [ ] Check all internal links and navigation in both languages, including the Deepen parent and related pages.
+- [ ] Confirm that source links resolve and that the wording does not imply access to or reproduction of material that was only available as a preview.
+- [ ] Check that the French and English versions have equivalent learning objectives, mathematical assumptions, examples, and scope.
+
+**Exit condition:** both pages render without errors and the rendered output has been visually and semantically inspected. If Quarto or a required dependency is unavailable, record the exact limitation rather than marking the check complete.
+
+### Phase C — mathematical and editorial review
+
+- [ ] Recompute the synthetic SCM example independently: observed contrast 3.8, interventional contrast 2.0.
+- [ ] Verify that the stated identification assumptions match the example and that the text distinguishes identification from estimation.
+- [ ] Check that the DAG is presented as an explicit modelling assumption, not as something inferred automatically from observational data.
+- [ ] Check terminology consistency for association, intervention, potential outcomes, counterfactual, confounding, and causal masking.
+- [ ] Ensure the LLM examples remain bounded: dataset-generating assumptions, controlled training comparisons, and model-internal interventions are distinct use cases.
+- [ ] Remove any accidental duplication with the existing causal-masking, experimental-evaluation, probability, attention, and interpretability lessons; preserve useful information rather than deleting it.
+
+**Exit condition:** no unresolved mathematical inconsistency, misleading causal claim, or material FR/EN divergence remains.
+
+### Phase D — publication decision
+
+- [ ] Review the final diff and confirm that the change remains within the documented scope.
+- [ ] Record the exact local checks executed and their outcomes in the PR.
+- [ ] Keep PR #2085 in draft until Phases A–C are complete.
+- [ ] Request/perform human review, then mark the PR ready only when the evidence supports publication.
+- [ ] Close #2088 only after the accepted changes are merged and the publication state is confirmed.
+
+**Exit condition:** reviewable, validated PR; no claim that CI passed unless a CI run actually completed successfully.
+
+### Explicitly out of scope for this completion
+
+- No new causal graph registry, relation type, schema, validator, workflow, or visualization subsystem.
+- No canonical concept promotion in this first iteration. Revisit only when repeated cross-page reuse creates a concrete need.
+- No full ingestion of Neal, Pearl et al., or Hernán & Robins; the existing source-scope and access limitations remain.
+- No expansion into frontdoor adjustment, do-calculus, causal discovery, sensitivity analysis, longitudinal methods, or a full causal-representation-learning survey.
+- No duplication of activation patching or circuit-analysis work owned by #1232/#1239/#1240.
+
+The current implementation is a content draft, not yet publication-validated.
