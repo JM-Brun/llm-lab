@@ -3208,6 +3208,16 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 .skeleton-review > p:last-child { margin-bottom: 0; }
 .skeleton-review strong { color: #14532d; }
 .skeleton-review table { display: table; width: 100%; font-size: .94rem; }
+.skeleton-review .skeleton-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.skeleton-review .skeleton-table-scroll:focus-visible {
+  outline: 2px solid var(--llm-brand-action);
+  outline-offset: 3px;
+}
 .skeleton-review th { background: rgba(22, 163, 74, .08); }
 .skeleton-review .mermaid,
 .skeleton-review pre.mermaid { max-width: 100%; overflow-x: auto; }
@@ -3216,7 +3226,7 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 #full-story { scroll-margin-top: 5rem; }
 @media (max-width: 600px) {
   .skeleton-review { padding: 1rem; margin-inline: -.15rem; }
-  .skeleton-review table { font-size: .84rem; }
+  .skeleton-review table { min-width: 34rem; font-size: .84rem; }
 }
 @media print {
   .skeleton-review { break-inside: avoid; box-shadow: none; background: white; }
