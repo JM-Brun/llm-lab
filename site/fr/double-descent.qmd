@@ -73,9 +73,7 @@ C’est un résultat intéressant pour l’étude des modèles de langage, mais 
 
 ## Pourquoi la remontée apparaît-elle ?
 
-L’interprétation proposée par les auteurs est liée à la zone où la procédure ajuste tout juste les exemples. Dans cette région critique, un modèle peut être suffisamment flexible pour interpoler les données, mais pas encore disposer d’une grande latitude pour le faire de plusieurs façons. Une petite quantité de bruit ou une inadéquation entre la famille de modèles et la distribution peut alors fortement affecter la solution obtenue.
-
-Au-delà de cette zone, plusieurs solutions interpolantes peuvent devenir accessibles. La procédure d’optimisation peut en trouver une qui ajuste les données d’entraînement tout en conservant une meilleure performance sur des données nouvelles.
+L’intuition avancée par les auteurs est la suivante : près du seuil, peu de solutions interpolantes sont accessibles ; un peu de bruit ou une mauvaise spécification peut donc dégrader fortement la solution. En régime surparamétré, l’ensemble des solutions capables d’ajuster les exemples s’élargit. Le biais implicite de l’optimiseur peut alors favoriser une solution qui mémorise les données d’entraînement sans perdre autant en test.
 
 Cette intuition aide à comprendre les courbes observées, mais ne constitue pas une explication mécaniste complète des réseaux profonds. Les auteurs soulignent eux-mêmes que le mécanisme de la double descente dans les réseaux neuronaux reste une question ouverte.
 
