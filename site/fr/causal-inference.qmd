@@ -199,7 +199,7 @@ Une différence de score après modification n'est pas automatiquement une expli
 
 ### Étudier les mécanismes internes
 
-L'activation patching, l'ablation et le causal scrubbing interviennent sur des états internes d'un modèle entraîné pour tester des hypothèses mécanistiques. Ce sont des interventions sur le calcul du modèle, pas des expériences sur la population qui a produit les données d'entraînement.
+L'activation patching, l'ablation et le [causal scrubbing](https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing-a-method-for-rigorously-testing) interviennent sur des états internes d'un modèle entraîné pour tester des hypothèses mécanistiques. Ce sont des interventions sur le calcul du modèle, pas des expériences sur la population qui a produit les données d'entraînement.
 
 Il faut donc conserver trois objets distincts :
 
