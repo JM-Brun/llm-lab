@@ -23,6 +23,8 @@ This section records the current content sequence. It is separate from the imple
 - [PR #1970](https://github.com/JM-Brun/llm-lab/pull/1970) — merged: chain rule, shared-path gradient accumulation and a gradient reaching an early-layer parameter.
 - [PR #1974](https://github.com/JM-Brun/llm-lab/pull/1974) — merged: quadratic learning-rate stability, curvature and conditioning, with the exact scope of the convex-quadratic bound stated.
 - [PR #2087](https://github.com/JM-Brun/llm-lab/pull/2087) — merged: bilingual Day 21 double-descent lesson, Day 22 empirical scaling-law story, source provenance records, responsive figures, and the missing Day 19/20 Quarto render-list wiring.
+- PR #2087 validation: 875 tests passed (1 skipped); Python/domain, source/extraction, page-metadata/learning-graph and concept/resource registry checks passed; full Quarto render, local-link checks, rendered bilingual browser audit and secret scanning passed.
+- The 2026 calendar now exposes 7/24 doors: Day 01 published, Days 02/19/20/21/22 previews, and Day 03's existing Deepen lesson under reuse audit.
 - The canonical calendar manifest maps Days 18–20 to existing likelihood, gradients and training-loop lessons with reuse-audit status; it does not request duplicate permanent lessons. Day 21 now has a distinct bilingual double-descent lesson because the reuse audit found a separate learning outcome. Day 22 keeps the existing scaling-laws lesson and adds only a focused empirical calendar story.
 
 ### Immediate remaining work
