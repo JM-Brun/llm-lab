@@ -34,9 +34,13 @@ Une autre intuition, familière en apprentissage profond, est que des réseaux b
 
 La **double descente** relie ces observations dans certains régimes : l’erreur de test peut diminuer, remonter près du moment où le modèle devient capable d’interpoler les données d’entraînement, puis diminuer à nouveau lorsque la capacité augmente davantage.
 
-![Schéma conceptuel de la double descente : l'erreur de test présente une seconde baisse après une zone critique proche du seuil d'interpolation, tandis que l'erreur d'entraînement diminue.](../images/double-descent-schematic-fr.svg){#fig-double-descent-schematic-fr fig-alt="Schéma non issu de mesures. En augmentant la complexité effective, l'erreur de test diminue d'abord, remonte dans une zone critique autour du seuil d'interpolation, puis rediminue. L'erreur d'entraînement baisse jusqu'à devenir presque nulle." width=100%}
-
-*Schéma explicatif, pas une courbe expérimentale. La forme, la position et l’amplitude de la remontée dépendent du problème et de la procédure d’apprentissage.*
+<figure>
+  <picture>
+    <source media="(max-width: 600px)" srcset="../images/double-descent-schematic-fr-mobile.svg">
+    <img src="../images/double-descent-schematic-fr.svg" alt="Schéma conceptuel, pas des données expérimentales. L'erreur de test diminue, remonte près du seuil d'interpolation, puis diminue de nouveau. L'erreur d'entraînement diminue avec la complexité effective." style="width:100%;height:auto">
+  </picture>
+  <figcaption>Schéma explicatif, pas une courbe expérimentale. La forme, la position et l’amplitude de la remontée dépendent du problème et de la procédure d’apprentissage.</figcaption>
+</figure>
 
 ## Le seuil d’interpolation n’est pas un nombre magique de paramètres
 
