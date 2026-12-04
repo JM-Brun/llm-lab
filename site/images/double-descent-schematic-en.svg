@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
 <title id="title">Conceptual double-descent diagram</title>
-<desc id="desc">Test error falls, rises around a critical region near the interpolation threshold, then falls again. Training error decreases until it is nearly zero. This is not experimental data.</desc>
+<desc id="desc">Test error first decreases, rises around a critical region near the interpolation threshold, then decreases again. Training error decreases with complexity. This is not experimental data.</desc>
 <rect x="1" y="1" width="958" height="518" rx="18" fill="#fbfcf8" stroke="#d7dfd4"/>
 <text x="42" y="48" font-family="sans-serif" font-size="24" font-weight="700" fill="#20352a">Double descent: two error trajectories</text>
 <rect x="448" y="92" width="125" height="320" fill="#f3eadf" opacity=".8"/>
 <g stroke="#829187" stroke-width="2" fill="none"><path d="M110 100V412H900"/></g>
 <g stroke="#c3cec5" stroke-dasharray="5 6"><path d="M110 170H900"/><path d="M110 250H900"/><path d="M110 330H900"/></g>
-<path d="M125 355 C230 315 320 275 405 300 C465 320 500 390 545 355 C635 290 705 220 885 175" fill="none" stroke="#28734d" stroke-width="5" stroke-linecap="round"/>
-<path d="M125 370 C220 335 315 310 390 300 C445 290 480 155 525 118 C575 90 615 250 670 300 C735 345 805 355 885 365" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+<path d="M125 190 C230 300 320 320 400 285 C455 260 480 125 525 115 C580 105 625 265 680 315 C740 350 810 365 885 370" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+<path d="M125 180 C230 245 320 300 420 350 C465 372 510 382 885 390" fill="none" stroke="#28734d" stroke-width="5" stroke-linecap="round"/>
 <path d="M510 98V412" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="8 7"/>
-<g font-family="sans-serif" fill="#20352a"><text x="40" y="88" font-size="15">Error</text><text x="505" y="444" text-anchor="middle" font-size="15">Interpolation threshold</text><text x="505" y="470" text-anchor="middle" font-size="13" fill="#52645a">critical region (schematic)</text><text x="505" y="500" text-anchor="middle" font-size="17">Increasing effective complexity →</text></g>
+<g font-family="sans-serif" fill="#20352a"><text x="40" y="88" font-size="15">Error</text><text x="510" y="444" text-anchor="middle" font-size="15">Interpolation threshold</text><text x="510" y="470" text-anchor="middle" font-size="13" fill="#52645a">critical region (schematic)</text><text x="505" y="500" text-anchor="middle" font-size="17">Increasing effective complexity →</text></g>
 <g font-family="sans-serif" font-size="16"><line x1="660" y1="70" x2="700" y2="70" stroke="#8a5a2b" stroke-width="5"/><text x="710" y="76" fill="#20352a">Test error</text><line x1="660" y1="100" x2="700" y2="100" stroke="#28734d" stroke-width="5"/><text x="710" y="106" fill="#20352a">Training error</text></g>
 <text x="42" y="490" font-family="sans-serif" font-size="12" fill="#52645a">Conceptual schematic — no values or curves taken from a published experiment</text>
 </svg>
