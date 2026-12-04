@@ -20,7 +20,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["fr/training-loop", "fr/scaling-laws", "fr/experimental-evaluation"]
+related: ["fr/training-loop", "fr/scaling-laws", "fr/evaluation-experimentale"]
 tags: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:fr", "status:planned"]
 -->
 
