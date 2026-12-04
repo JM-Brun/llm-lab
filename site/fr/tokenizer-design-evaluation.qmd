@@ -19,7 +19,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/tokenization-and-tokenizers"]
   children: ["fr/tokenizer-multilingual-evaluation"]
-related: ["fr/tokenization-strategies", "fr/text-data", "fr/unicode-text", "fr/exercises-text-data"]
+related: ["fr/tokenization-strategies", "fr/text-data", "fr/unicode-text", "fr/compression-revision", "fr/exercises-text-data"]
 tags: ["type:deep-dive", "destination:deepen", "topic:tokenizer-design-evaluation", "level:advanced", "language:fr", "status:published"]
 -->
 
@@ -92,9 +92,13 @@ Dans l'autre sens, cela représente respectivement 1, 9, 4,5 et 3 octets par tok
 
 Il faut aussi distinguer **longueur de séquence** et **taille du vocabulaire**. Pour ce seul mot, les stratégies A, B, C et D mobilisent respectivement 7, 1, 2 et 3 unités distinctes. Ce sont les entrées du mini-vocabulaire de cet exemple ; les nombres 9, 1, 2 et 3 mesurent la longueur de la séquence. Sur un corpus réel, le vocabulaire se construit à partir de l'ensemble des textes.
 
-Ce calcul mesure une **densité de segmentation** : combien de tokens sont nécessaires pour représenter une quantité donnée de texte. Il ne mesure pas une compression en bits. Pour parler de compression informationnelle, il faudrait aussi préciser un codage binaire et un modèle probabiliste. Et, avec d'autres caractères Unicode, un caractère peut occuper plusieurs octets.
+Ce calcul mesure une **densité de segmentation** : combien de tokens sont nécessaires pour représenter une quantité donnée de texte. Il compare la longueur de la séquence produite par le tokenizer à la taille du texte source en octets UTF-8. Il ne dit pas combien de bits seraient nécessaires pour stocker ou transmettre ce texte.
 
-Le nombre de tokens et la quantité d'information sont donc deux choses différentes. Le surprisal et l'entropie reposent sur des probabilités, pas sur le seul comptage des tokens ; voir [Mesurer l'inattendu](surprisal-information-content.qmd).
+Pour mesurer une compression sans perte, il faut comparer deux représentations binaires du même contenu : par exemple, le texte UTF-8 initial et le flux binaire effectivement produit par un compresseur. Ce dernier dépend d'un codeur et, dans le cas d'une compression prédictive, d'un modèle probabiliste. Pour un token observé dans un contexte donné, le coût idéal associé au modèle est son surprisal, $-\log_2 p(token\mid contexte)$ bits. Sur une séquence, ces coûts conditionnels s'additionnent. Un codeur entropique peut approcher cette longueur idéale, mais il faut que le décodeur dispose du même modèle, du même tokenizer et des mêmes conventions. Si ces éléments doivent être transmis avec le texte, leur coût doit aussi entrer dans le bilan.
+
+Le nombre de tokens ne détermine donc pas à lui seul la longueur du code binaire. Un tokenizer peut produire moins de tokens sans que le flux compressé final soit plus court : les probabilités attribuées aux tokens, la taille du vocabulaire, le codage choisi et les informations auxiliaires comptent également. La [fiche de révision sur la compression et les LLM](compression-revision.qmd) développe le lien entre prédiction, surprisal et codage binaire ; [Mesurer l'inattendu](surprisal-information-content.qmd) définit le surprisal et l'entropie.
+
+La comparaison en octets dépend aussi de l'encodage du texte. En UTF-8, les caractères ASCII courants occupent un octet, le « é » précomposé en occupe deux, et le symbole « € » en occupe trois. Il faut distinguer les points de code Unicode des caractères perçus : un graphème peut réunir plusieurs points de code. Les octets UTF-8 ne sont ni les tokens ni leurs identifiants. La page [Unicode, UTF-8 et normalisation](unicode-text.qmd) détaille ces différences.
 
 Passons maintenant à une phrase complète : « C'est une bonne situation, ça, scribe ? ». Les deux encodages BPE réels produisent les résultats suivants avec `tiktoken==0.14.0` :
 
@@ -103,7 +107,7 @@ Passons maintenant à une phrase complète : « C'est une bonne situation, ça, 
 | `gpt2` | 15 | 40 | 0,375 | Exacte |
 | `cl100k_base` | 11 | 40 | 0,275 | Exacte |
 
-Le tableau compare le même texte, espaces et ponctuation compris. Il répond à la question « combien de tokens sont nécessaires ? » ; il ne prétend pas afficher les frontières exactes des tokens. Celles-ci, ainsi que les fragments du mot isolé « situation », restent consultables dans la [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace), qui permet de reproduire les résultats. Cette phrase courte ne représente pas un corpus et ne mesure ni la qualité en aval ni le coût total d'un modèle.
+Le tableau compare le même texte, espaces et ponctuation compris, et indique combien de tokens chaque encodage produit. Pour voir concrètement les fragments obtenus — dans la phrase complète comme pour le mot isolé « situation » — consultez la [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace), qui permet aussi de reproduire les comptages. Cette phrase courte ne représente pas un corpus et ne mesure ni la qualité en aval ni le coût total d'un modèle.
 
 Notons dès maintenant les grandeurs qui serviront à raisonner sur les coûts :
 
