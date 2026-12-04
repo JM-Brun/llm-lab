@@ -218,7 +218,7 @@ These are static checks against repository contents, not executions of the repos
 - [ ] Run the existing math-delimiter check: `uv run python site/tools/check_math_delimiters.py site`.
 - [ ] Inspect rendered mathematics, the causal DAG/Mermaid block, callouts, notation and responsive layout.
 - [ ] Check internal links, source links, language navigation, Deepen parent and related-page navigation in both languages.
-- [ ] Verify FR/EN equivalence of learning objectives, assumptions, calculations and scope.
+- [x] Verify FR/EN equivalence of learning objectives, assumptions, calculations and scope at source level; rendered equivalence remains unverified.
 
 **Exit condition:** both pages render without errors and the rendered output has been visually and semantically inspected. If Quarto or a required dependency is unavailable, record the exact limitation rather than marking the check complete.
 
@@ -226,9 +226,9 @@ These are static checks against repository contents, not executions of the repos
 
 - [x] Independently recompute the synthetic SCM example: Bayes gives `P(U=1|X=1)=0.8` and `P(U=1|X=0)=0.2`; observed means are `4.4` and `0.6` (contrast `3.8`), while intervention means are `3.5` and `1.5` (contrast `2`).0.
 - [x] Verify the example's identification assumptions: consistency holds by construction; positivity holds because both treatment probabilities are strictly between 0 and 1 in both `U` strata; conditional exchangeability holds given `U`, which determines the potential outcomes and the treatment assignment mechanism. The page separately distinguishes identification from estimation.
-- [ ] Ensure the DAG is presented as an explicit modelling assumption, not automatically inferred from observational data.
-- [ ] Check terminology consistency for association, intervention, potential outcomes, counterfactual, confounding, and causal masking.
-- [ ] Ensure the LLM examples remain bounded: dataset-generating assumptions, controlled training comparisons, and model-internal interventions are distinct use cases.
+- [x] Ensure the DAG is presented as an explicit modelling assumption, not automatically inferred from observational data.
+- [x] Check terminology consistency for association, intervention, potential outcomes, counterfactual, confounding, and causal masking.
+- [x] Ensure the LLM examples remain bounded: dataset-generating assumptions, controlled training comparisons, and model-internal interventions are distinct use cases.
 - [ ] Check for duplication with existing probability, causal-masking, experimental-evaluation, attention and interpretability lessons; preserve useful information and correct only concrete overlap.
 
 **Exit condition:** no unresolved mathematical inconsistency, misleading causal claim, or material FR/EN divergence remains.
