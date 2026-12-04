@@ -93,12 +93,12 @@ Doors 1, 2, 3, and 19–22 are accessible: one published story, five previews, a
   <div class="advent-door advent-door--planned advent-door--language" aria-label="Day 18, in preparation : Why add log-probabilities instead of multiplying probabilities?">
   <span class="advent-door__top"><span>December 18</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">18</span><span class="advent-door__title">Why add log-probabilities instead of multiplying probabilities?</span><span class="advent-door__bottom"><span class="advent-door__topic">Language & information</span><span>Likelihood · Numerical stability</span></span>
   </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 19, in preparation: How does an error travel back along multiple paths?">
-  <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">19</span><span class="advent-door__title">How does an error travel back along multiple paths?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Chain rule · Gradients</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 20, in preparation: When does an optimization step become too large?">
-  <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span></span>
-  </div>
+  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-19.qmd" aria-label="Day 19, preview: How does an error travel back along multiple paths?">
+  <span class="advent-door__top"><span>December 19</span><span class="advent-door__status">Preview · under review</span></span><span class="advent-door__number">19</span><span class="advent-door__title">How does an error travel back along multiple paths?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Chain rule · Gradients</span><strong>Open ↗</strong></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-20.qmd" aria-label="Day 20, preview: When does an optimization step become too large?">
+  <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">Preview · under review</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span><strong>Open ↗</strong></span>
+  </a>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 21, in preparation : When a model gets worse before it gets better">
   <span class="advent-door__top"><span>December 21</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">21</span><span class="advent-door__title">When a model gets worse before it gets better</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Double descent</span></span>
   </div>
