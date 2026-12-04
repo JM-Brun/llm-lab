@@ -90,12 +90,12 @@ Considérons trois variables :
 
 Si \(U\) influence à la fois le choix du traitement et le résultat, on obtient :
 
-\`\`\`{mermaid}
+```{mermaid}
 flowchart LR
     U["U : facteur initial"] --> X["X : traitement"]
     U --> Y["Y : résultat"]
     X --> Y
-\`\`\`
+```
 
 Le chemin \(X\leftarrow U\rightarrow Y\) relie le traitement au résultat sans passer par l'effet de \(X\) sur \(Y\). C'est un chemin de confusion (*backdoor path*). L'association entre \(X\) et \(Y\) mélange alors l'effet causal recherché et l'association induite par \(U\).
 
@@ -159,7 +159,7 @@ Sous intervention, on fixe \(X\), mais la distribution de \(U\) reste inchangée
 
 La différence causale vaut donc \(3.5-1.5=2\), soit l'effet direct défini dans le modèle.
 
-<text style="color: var(--bs-secondary-color)">La différence 3,8 contre 2 ne vient pas d'une erreur de calcul : elle provient de la composition différente des groupes observés.</text>
+La différence 3,8 contre 2 ne vient pas d'une erreur de calcul : elle provient de la composition différente des groupes observés.
 
 Dans cet exemple, les deux traitements restent possibles pour chaque valeur de \(U\) : la positivité est satisfaite. Si \(U\) est observé, si l'échangeabilité conditionnelle sachant \(U\) est plausible et si la cohérence du traitement est respectée, un ajustement sur \(U\) permet de retrouver l'effet causal moyen. Ces hypothèses sont ici garanties par le mécanisme synthétique choisi ; elles ne le sont pas automatiquement dans une étude réelle.
 
