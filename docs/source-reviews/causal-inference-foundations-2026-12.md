@@ -1,0 +1,150 @@
+# Causal-inference foundations — source review
+
+**Review date:** 2026-12-04  
+**Status:** targeted review; not a complete literature review  
+**Owner:** issue [#2088](https://github.com/JM-Brun/llm-lab/issues/2088)  
+**Architecture note:** [Causal reasoning and LLM analysis](../causal-reasoning-and-llms.md)
+
+## 1. Decision
+
+Use two complementary sources for the first pedagogical foundation:
+
+1. **Brady Neal, _Introduction to Causal Inference from a Machine Learning Perspective_** as the primary learning sequence. Its course notes move from motivation and potential outcomes to graphical models, structural causal models, interventions and adjustment. The ML-facing framing and minimal prerequisite of basic probability make it a particularly good fit for LLM Lab.
+2. **Pearl, Glymour and Jewell, _Causal Inference in Statistics: A Primer_** as a complementary reference for graph structures, d-separation, Simpson's paradox and interventions. Its first chapter and chapter previews offer precise terminology and compact examples.
+
+Do not attempt to ingest both books in full. Retain the source-scoped items needed to design a short Deepen module. The broader _What If_ book by Hernán and Robins remains a valuable optional reference for study design, target-trial thinking and longitudinal confounding, but is not part of this first extraction: it would broaden the scope before the core distinction between association and intervention is established.
+
+## 2. Source inspection and limitations
+
+### Brady Neal
+
+- Source identity: [course page](https://www.bradyneal.com/causal-inference-course); [PDF snapshot dated 2020-12-17](https://www.bradyneal.com/Introduction_to_Causal_Inference-Dec17_2020-Neal.pdf).
+- Inspected: course framing and prerequisites; the 132-page PDF preface and table of contents; targeted passages in Chapters 1–4.
+- Relevant structure:
+  - Chapter 1: motivation, Simpson's paradox, association versus causation.
+  - Chapter 2: potential outcomes, the fundamental problem, exchangeability, positivity and consistency.
+  - Chapter 3: graph terminology, Bayesian networks, causal graphs, chains, forks, colliders and d-separation.
+  - Chapter 4: do-operator, interventional distributions, modularity, truncated factorization, backdoor adjustment and structural causal models.
+- Strength: unusually direct bridge between potential outcomes and graphical/structural causal models, presented for ML learners.
+- Limitations: this is explicitly course lecture notes/a draft, not a verified final textbook. The snapshot is dated 2020; several later chapters in the contents are marked “Coming Soon”. Bibliographic notes were incomplete in the preface. The review was targeted, not line-by-line.
+- Rights: no reproduction permission established; link-only use.
+
+### Pearl, Glymour and Jewell
+
+- Source identity: [UCLA companion page](https://bayes.cs.ucla.edu/PRIMER/); [Wiley bibliographic record](https://www.wiley.com/en-us/causal-inference-in-statistics-a-primer-p-9781119186847).
+- Inspected: front matter, preface, table of contents, Chapter 1 PDF, and accessible preview PDFs/material for Chapters 2–4.
+- Relevant structure:
+  - Chapter 1: statistical and causal models, Simpson's paradox, probability/statistics, graphs and structural causal models.
+  - Chapter 2: graphical models, chains, forks, colliders and d-separation.
+  - Chapter 3: effects of interventions and do-operator.
+  - Chapter 4: the companion site exposes a preview; it was not treated as full-text access.
+- Strength: precise causal-graph vocabulary and carefully constructed examples. The primer explicitly links causal assumptions to data rather than treating graph edges as correlations.
+- Limitations: the companion site provides previews and selected materials; this review does not claim full-book access. Errata are listed as last revised 2021-08-13.
+- Rights: the preview PDFs carry a “please do not distribute without permission” notice; link-only use.
+
+### Hernán and Robins
+
+- Source identity: [What If book page](https://miguelhernan.org/whatifbook); [Harvard-hosted 2024 PDF snapshot](https://www.hsph.harvard.edu/miguel-hernan/wp-content/uploads/sites/1268/2024/04/hernanrobins_WhatIf_26apr24.pdf).
+- Inspected: author page describing the book's three-part structure and downloadable code/data; indexed contents for the 2024 snapshot and targeted accessible extracts around graphical representation, confounding and identification versus estimation.
+- Relevant structure: causal inference without models; with models; and from complex longitudinal data. The contents include causal diagrams, confounding, selection bias, measurement bias, random variability, identification versus estimation, and later longitudinal methods.
+- Strength: complements the graph/SCM approach with explicit causal-question formulation, study design, and the practical limitations of observational evidence.
+- Limitations: the author states that the online text may be revised without documenting changes. The currently linked latest PDF was not fully retrievable in this review; the inspected snapshot is dated 2024-04-26. It is not necessary for the first compact module.
+- Decision: keep as a recommended reference for a later practice/deepening extension, not a core first-pass extraction.
+
+## 3. Synthesis: minimal learning concepts
+
+| Learning concept | Why it is needed | Primary source support |
+|---|---|---|
+| Causal question / estimand | Specify what intervention and outcome are being compared before choosing a method. | Neal Ch. 2; Hernán & Robins Ch. 1 |
+| Potential outcomes | Define outcomes under alternative treatment assignments and expose the missing-counterfactual problem. | Neal Ch. 2 |
+| DAG / causal graph | Make assumptions about direct causes and common causes explicit. | Neal Ch. 3; Pearl et al. Chs. 1–2 |
+| Confounder | Explain why observed treatment/outcome association may include a non-causal path. | Neal Chs. 2–3; Pearl et al. Ch. 1 |
+| Chain, fork, collider | Understand when conditioning blocks or opens association paths. | Neal Ch. 3; Pearl et al. Ch. 2 |
+| SCM | Express a causal model using structural equations and exogenous factors. | Neal Ch. 4; Pearl et al. Ch. 1 |
+| Observation vs intervention | Distinguish conditioning from setting a variable through an intervention. | Neal Ch. 4; Pearl et al. Ch. 3 |
+| Identification vs estimation | Separate whether the causal quantity follows from assumptions/data from how it is estimated. | Neal Chs. 4–6; Hernán & Robins Ch. 10 |
+| Counterfactual | Reason about the unobserved outcome under an alternative treatment for the same unit. | Neal Ch. 2 |
+
+This is a learning crosswalk, not a new canonical concept registry. Existing concept IDs should be reused where applicable; no new canonical concepts or relation types are proposed by this review.
+
+## 4. Worked synthetic example: a confounded treatment
+
+Let (U) be a binary baseline factor, (X) a binary treatment, and (Y) an outcome:
+
+[
+U\sim\operatorname{Bernoulli}(0.5)
+]
+
+[
+P(X=1\mid U=1)=0.8,\qquad P(X=1\mid U=0)=0.2
+]
+
+[
+Y=2X+3U
+]
+
+The causal graph is (U\rightarrow X), (U\rightarrow Y), and (X\rightarrow Y). The factor (U) is a common cause of treatment and outcome.
+
+By Bayes' rule:
+
+[
+P(U=1\mid X=1)=0.8,\qquad P(U=1\mid X=0)=0.2.
+]
+
+Thus the observed conditional means are:
+
+[
+E[Y\mid X=1]=2+3(0.8)=4.4
+]
+
+[
+E[Y\mid X=0]=3(0.2)=0.6
+]
+
+and the observational contrast is (4.4-0.6=3.8).
+
+Under intervention, the distribution of (U) is not changed by setting (X):
+
+[
+E[Y\mid do(X=1)]=2+3(0.5)=3.5
+]
+
+[
+E[Y\mid do(X=0)]=3(0.5)=1.5.
+]
+
+The causal contrast is therefore (3.5-1.5=2), which is also the individual treatment effect in this additive structural model.
+
+The discrepancy (3.8\neq2) is the confounding contribution. This is a deliberately transparent synthetic SCM, not an empirical estimate. Positivity holds because both treatment levels have non-zero probability for both values of (U). If (U) were observed, adjustment for (U) would recover the causal contrast under the stated model and consistency assumptions.
+
+This example is preferable to a vague “correlation is not causation” slogan: the data-generating process, observational contrast and interventional contrast are all inspectable and exactly calculable.
+
+## 5. Proposed compact learning integration
+
+Do not create a long causal-inference track. A single bilingual Deepen module can be structured around one question:
+
+**Why does observing (X=x) differ from setting (X=x)?**
+
+1. Start with a predictive question and an observational contrast.
+2. Introduce potential outcomes and the missing-counterfactual problem.
+3. Draw the three-node confounding DAG and read the backdoor path.
+4. Define (do(X=x)) through the structural model.
+5. Calculate the synthetic example above by hand.
+6. State the identification assumptions and distinguish identification from estimation.
+7. Bridge to LLMs: a dataset shortcut may be predictive because a contextual factor influences both a feature and a label; this is a hypothesis about the data-generating process, not a claim that the model's computational graph is a causal DAG.
+
+Keep collider bias as a short warning/example, not a full d-separation treatment in the first module. Reserve frontdoor adjustment, do-calculus, causal discovery, sensitivity analysis and longitudinal methods for later deepening.
+
+## 6. LLM Lab boundary and use cases
+
+- **Dataset/evaluation:** causal graphs can make assumptions about label generation, selection and shortcut features explicit. They do not prove that a dataset's graph is correct.
+- **Training comparisons:** randomized or carefully controlled runs can estimate the effect of a training change on an outcome metric. A causal claim still depends on controlled conditions, replication, metric validity and the scope of the intervention.
+- **Mechanistic interpretability:** activation patching and circuit interventions manipulate internal states of a trained model. These are model-internal interventions and should be taught through the existing #1232/#1239/#1240 work, not conflated with population-level causal inference.
+- **Architecture:** a Transformer computational graph represents operations and dataflow. It is not automatically a causal model of the external data-generating process.
+
+## 7. Next decisions
+
+- Validate this crosswalk against the canonical concept registry and current bilingual page routes.
+- Decide whether the compact Deepen module should be a new page or a section in an existing statistical/evaluation page.
+- Only then propose canonical concepts or typed relations, with reuse/add/source-local decisions documented.
+- Do not create a new graph schema, registry, validator or workflow.
