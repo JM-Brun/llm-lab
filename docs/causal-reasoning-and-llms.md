@@ -140,9 +140,11 @@ The current bilingual site already contains several relevant elements. They shou
 The repository already has a substantial, separate interpretability workstream. Do not recreate it under a generic causal-reasoning initiative:
 
 - [#1232 — activation patching, attribution, and circuit-validation concepts](https://github.com/JM-Brun/llm-lab/issues/1232) owns the methodological distinctions and source-review follow-up.
-- [#1220 — canonical interpretability concepts](https://github.com/JM-Brun/llm-lab/issues/1220) owns the decision about stable model objects/methods, bilingual concept definitions, and mapping to existing pages and graph concepts.
+- [#1220 — canonical interpretability concepts](https://github.com/JM-Brun/llm-lab/issues/1220) owns the decision about stable model objects/methods and their boundaries.
+- [#1240 — integrate validated circuit concepts](https://github.com/JM-Brun/llm-lab/issues/1240) owns their eventual bilingual page and canonical-graph integration, after concept decisions are reviewed.
 - [#1241 — minimal attribution-versus-intervention circuit experiment](https://github.com/JM-Brun/llm-lab/issues/1241) already owns the optional bounded reproduction comparing direct activation patching with gradient-based attribution. It is explicitly deferred if compute or protocol costs are not justified.
-- [#1233](https://github.com/JM-Brun/llm-lab/issues/1233), [#512](https://github.com/JM-Brun/llm-lab/issues/512), and [#416](https://github.com/JM-Brun/llm-lab/issues/416) own related cross-graph evidence traversal, interoperability, and typed concept-relation semantics.
+- [#1233](https://github.com/JM-Brun/llm-lab/issues/1233) owns read-only, evidence-aware cross-domain discovery; [#512](https://github.com/JM-Brun/llm-lab/issues/512) owns the interoperability mapping and claim-level provenance work.
+- The typed concept-relation contract and the semantic review of the current assertions are already implemented/reconciled (including [PR #1870](https://github.com/JM-Brun/llm-lab/pull/1870)). [#416](https://github.com/JM-Brun/llm-lab/issues/416) now owns the remaining human validation of the concept graph's tactile interaction, not relation semantics.
 
 These issues have narrower and more mature scopes than the general pedagogical proposal in this document. The present document supplies the conceptual framing and the audit of learner-facing material; it does not supersede their source review, ontology decisions, or experiment ownership. Reuse their evidence and decisions when the corresponding work resumes. Do not create a duplicate issue for activation patching or circuit validation.
 
