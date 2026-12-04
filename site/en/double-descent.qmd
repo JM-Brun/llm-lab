@@ -2,7 +2,7 @@
 title: "Why can test error rise before it falls again?"
 subtitle: "Double descent reveals a critical region between two regimes"
 description-meta: "A lesson on the interpolation threshold, effective model complexity, and the limits of double-descent observations."
-keywords: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:en", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:en", "status:published"]
 lang: en
 toc: true
 ---
@@ -21,7 +21,7 @@ hierarchy:
   parents: []
   children: []
 related: ["en/training-loop", "en/scaling-laws", "en/experimental-evaluation"]
-tags: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:en", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:double-descent", "level:advanced", "language:en", "status:published"]
 -->
 
 *Permanent lesson · about 10 minutes · preview in progress*
