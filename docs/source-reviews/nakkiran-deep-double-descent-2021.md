@@ -25,7 +25,7 @@ This is a bounded claim-driven inspection, not a full scan of all appendices or 
 
 ## Transfer limits
 
-- Figure 8 is a neural machine-translation experiment, not decoder-only GPT pretraining.
+- Figure 8 is a neural machine-translation experiment, not decoder-only GPT pretraining; it uses Adam, so the paper's separate intuition about SGD's implicit bias is not a demonstrated explanation of this result.
 - Do not turn the observed curve into a universal rule about increasing LLM parameter counts.
 - Do not equate raw parameter count with effective model complexity.
 - Label noise accentuates several reported peaks but is not necessary for every observed peak or plateau.
