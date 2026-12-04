@@ -2,7 +2,7 @@
 title: "Comment une erreur remonte-t-elle par plusieurs chemins ?"
 subtitle: "La rétropropagation additionne les contributions avant de poursuivre"
 description-meta: "Une histoire autonome sur la règle de chaîne dans un graphe ramifié et l'accumulation des dérivées au nœud partagé."
-keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:fr", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
 ---
@@ -13,15 +13,15 @@ id: "fr/advent-calendar-story-day-19"
 summary: "Explique pourquoi les contributions de plusieurs chemins du graphe de calcul s'additionnent lorsqu'elles atteignent une même variable."
 scope: "Règle de chaîne dans un graphe ramifié, accumulation au nœud partagé et portée de cette intuition pour les réseaux profonds."
 purpose: "Expliquer pourquoi un paramètre précoce reçoit la somme des contributions de tous les chemins différentiables qui en dépendent."
-domain: "learning-and-optimization"
+domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
   next: null
 hierarchy:
   parents: []
   children: []
-related: ["fr/gradients", "fr/exercises/gradients"]
-tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:fr", "status:planned"]
+related: ["fr/gradients", "fr/gradients-exercises"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagation", "level:overview", "language:fr", "status:published"]
 -->
 
 *Histoire indépendante · environ 12 minutes · aperçu en cours de rédaction*

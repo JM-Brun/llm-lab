@@ -2,7 +2,7 @@
 title: "When does an optimization step become too large?"
 subtitle: "One parabola reveals three convergence regimes"
 description-meta: "An independent story about learning-rate stability: contraction, damped oscillation, and divergence on a convex quadratic."
-keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-learning-rate", "level:overview", "language:en", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-learning-rate", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
 ---
@@ -13,15 +13,15 @@ id: "en/advent-calendar-story-day-20"
 summary: "Distinguishes stable, oscillating, and divergent gradient-descent regimes on a convex quadratic."
 scope: "Studies the effect of learning rate on a one-dimensional quadratic, then states what this model does and does not establish about network training."
 purpose: "Explain the stability bound for a constant gradient step and why it depends on curvature."
-domain: "learning-and-optimization"
+domain: "probabilistic-foundations-training"
 suggested_route:
   previous: null
   next: null
 hierarchy:
   parents: []
   children: []
-related: ["en/training-loop", "en/exercises/training-loop"]
-tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-learning-rate", "level:overview", "language:en", "status:planned"]
+related: ["en/training-loop", "en/training-loop-exercises"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-learning-rate", "level:overview", "language:en", "status:published"]
 -->
 
 *Independent story · about 12 minutes · preview in progress*

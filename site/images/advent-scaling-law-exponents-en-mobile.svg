@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 720" role="img" aria-labelledby="title desc">
+<title id="title">Scaling-law exponents, mobile view</title>
+<desc id="desc">Five estimates of exponent a with their 95 percent confidence intervals for RefinedWeb, across the configurations reported by Porian et al.</desc>
+<rect x="1" y="1" width="418" height="718" rx="14" fill="#fbfcf8" stroke="#d7dfd4"/>
+<text x="20" y="34" font-family="sans-serif" font-size="21" font-weight="700" fill="#20352a">Exponent a · RefinedWeb</text>
+<text x="20" y="61" font-family="sans-serif" font-size="15" fill="#52645a">Estimates and 95% CIs · N*(C) ∝ Cᵃ</text>
+<g font-family="sans-serif" fill="#20352a">
+<text x="20" y="112" font-size="17" font-weight="700">Kaplan reproduction</text><text x="20" y="137" font-size="15">0.835 [0.82, 0.85]</text>
+<text x="20" y="212" font-size="17" font-weight="700">Count output-head FLOPs</text><text x="20" y="237" font-size="15">0.706 [0.69, 0.72]</text>
+<text x="20" y="312" font-size="17" font-weight="700">Corrected warmup</text><text x="20" y="337" font-size="15">0.602 [0.59, 0.62]</text>
+<text x="20" y="412" font-size="17" font-weight="700">Cosine decay</text><text x="20" y="437" font-size="15">0.571 [0.56, 0.59]</text>
+<text x="20" y="512" font-size="17" font-weight="700">Optimizer tuned, no decay</text><text x="20" y="537" font-size="15">0.497 [0.49, 0.50]</text>
+</g>
+<g stroke="#28734d" stroke-width="5" stroke-linecap="round" fill="none"><path d="M328 168H351"/><path d="M227 268H250"/><path d="M149 368H172"/><path d="M126 468H149"/><path d="M71 568H79"/></g>
+<g fill="#28734d" stroke="#fbfcf8" stroke-width="2"><circle cx="339" cy="168" r="7"/><circle cx="239" cy="268" r="7"/><circle cx="158" cy="368" r="7"/><circle cx="134" cy="468" r="7"/><circle cx="77" cy="568" r="7"/></g>
+<path d="M40 620H390" stroke="#829187" stroke-width="2"/>
+<g font-family="sans-serif" font-size="13" fill="#52645a" text-anchor="middle"><text x="40" y="646">0.45</text><text x="157" y="646">0.60</text><text x="273" y="646">0.75</text><text x="390" y="646">0.90</text></g>
+<text x="20" y="686" font-family="sans-serif" font-size="13" fill="#52645a">Intervals reported in Figure 1</text>
+</svg>

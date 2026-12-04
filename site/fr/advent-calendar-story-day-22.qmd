@@ -1,0 +1,126 @@
+---
+title: "Que prédit vraiment une loi d’échelle ?"
+subtitle: "Un exposant change quand le protocole change"
+description-meta: "Une étude empirique montre comment le comptage du calcul et le réglage de l'entraînement modifient une extrapolation compute-optimal."
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:fr", "status:published"]
+lang: fr
+toc: true
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/advent-calendar-story-day-22"
+summary: "Suit une étude empirique où les estimations de taille optimale changent avec les conventions de calcul et le protocole d'entraînement."
+scope: "Exemple travaillé d'ajustement compute-optimal N*(C), incertitude et extrapolation dans Porian et al. (2024). Ne remplace pas la synthèse générale des lois d'échelle."
+purpose: "Lire un exposant de loi d'échelle en identifiant la grandeur ajustée, les hypothèses de calcul, les incertitudes et la portée de l'extrapolation."
+domain: "scale-research"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["fr/scaling-laws", "fr/evaluation-experimentale"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:fr", "status:published"]
+-->
+
+*Histoire indépendante · environ 10 minutes · aperçu en cours de rédaction*
+
+## Une loi de puissance peut-elle choisir la taille d’un modèle ?
+
+Quand on dispose d’un budget de calcul donné, faut-il l’investir dans un modèle plus grand ou dans davantage de tokens d’entraînement ? Les lois d’échelle (*scaling laws*) cherchent à décrire empiriquement comment la loss varie avec ces ressources.
+
+Mais une prédiction compute-optimal dépend d’une chaîne de choix : définition du calcul, mesure de la taille du modèle, durée de warmup, taille des batchs et réglage de l’optimiseur. Une courbe très bien ajustée ne rend pas ces choix invisibles.
+
+L’étude de Porian et al. (NeurIPS 2024) est intéressante précisément parce qu’elle reprend une divergence connue entre les lois de Kaplan et de Chinchilla, puis examine plusieurs facteurs méthodologiques qui la produisent.
+
+## Ce que l’on cherche à ajuster
+
+Notons \(N\) le nombre de paramètres retenu pour mesurer la taille du modèle, \(D\) le nombre de tokens d’entraînement et \(C\) le budget de calcul. L’étude utilise l’approximation :
+
+\[
+C \approx 6ND.
+\]
+
+À budget \(C\) fixé, cette relation lie donc la taille du modèle et la quantité de données : augmenter \(N\) laisse moins de calcul disponible pour \(D\), et inversement.
+
+Les auteurs définissent \(N^*(C)\) comme la taille du modèle qui minimise la loss sous cette contrainte. Ils ajustent ensuite une loi de puissance :
+
+\[
+N^*(C) \approx N_0^* C^a.
+\]
+
+L’exposant \(a\) décrit comment la taille compute-optimal estimée évolue avec le budget. Il ne décrit ni la croissance d’une capacité cognitive, ni une relation universelle entre nombre de paramètres et qualité aval.
+
+Une convention compte particulièrement : dans la définition usuelle de l’étude, \(N\) additionne les paramètres des couches linéaires, exclut les embeddings et inclut la tête de sortie qui produit les logits. Pour reproduire le calcul de Kaplan, les auteurs excluent d’abord cette tête ; ils la réintègrent ensuite dans le comptage des FLOPs. Les deux premières lignes du tableau ne reposent donc pas sur exactement la même convention de comptage.
+
+## Une estimation qui se déplace avec le protocole
+
+Les auteurs entraînent des Transformers décodeurs seuls avec OpenLM, sur OpenWebText2 (environ 30 milliards de tokens) et RefinedWeb (environ 600 milliards). Leur grille comprend 16 tailles de modèles, de 5 millions à 901 millions de paramètres. Ils évaluent sur 160 millions de tokens tenus à l’écart de l’entraînement et rapportent plus de 900 entraînements.
+
+Le tableau ci-dessous reprend les résultats RefinedWeb de la figure 1. Les intervalles sont les intervalles de confiance à 95 % publiés pour l’exposant \(a\) et pour la taille optimale estimée au budget de calcul utilisé par Chinchilla, \(C_C=5{,}88\times10^{23}\) FLOPs.
+
+| Configuration | Exposant \(a\) (IC 95 %) | \(R^2\) | \(N^*(C_C)\) (IC 95 %) |
+|---|---:|---:|---:|
+| Reproduction Kaplan | 0,835 [0,82 ; 0,85] | 0,999 | 3 T [3 T ; 4 T] |
+| Comptage des FLOPs de la tête de sortie | 0,706 [0,69 ; 0,72] | 0,998 | 787 B [630 B ; 916 B] |
+| Warmup corrigé | 0,602 [0,59 ; 0,62] | 0,993 | 292 B [249 B ; 355 B] |
+| Décroissance cosinus, sans réglage par taille | 0,571 [0,56 ; 0,59] | 0,998 | 183 B [152 B ; 240 B] |
+| Réglage de l’optimiseur, sans décroissance | 0,497 [0,49 ; 0,50] | 0,997 | 77 B [70 B ; 86 B] |
+
+*Résultats RefinedWeb rapportés dans Porian et al. (2024). T = milliers de milliards de paramètres ; B = milliards. Les intervalles sont ceux de l’étude, pas des intervalles recalculés ici.*
+
+<figure>
+  <picture>
+    <source media="(max-width: 600px)" srcset="../images/advent-scaling-law-exponents-fr-mobile.svg">
+    <img src="../images/advent-scaling-law-exponents-fr.svg" alt="Cinq estimations de l’exposant a, de 0,835 à 0,497. Les segments représentent les intervalles de confiance à 95 % publiés par les auteurs." style="width:100%;height:auto">
+  </picture>
+  <figcaption>Les deux dernières configurations partent du warmup corrigé et correspondent à deux variantes distinctes, pas à deux étapes successives.</figcaption>
+</figure>
+
+Les changements ne forment pas une simple succession de cinq corrections indépendantes. La reproduction de Kaplan est d’abord corrigée en comptant les FLOPs de la tête de sortie, puis en adaptant la durée du warmup. À partir de cette configuration, les auteurs examinent deux variantes : appliquer une décroissance cosinus sans réglage spécifique par taille, ou régler le taux d’apprentissage, la taille du batch et le paramètre \(\beta_2\) d’AdamW sans décroissance du taux.
+
+Le résultat est frappant : l’exposant estimé passe de 0,835 à 0,497. Au budget \(C_C\), la taille optimale extrapolée passe de 3 000 milliards à 77 milliards de paramètres. Le réglage de l’optimiseur rapproche donc fortement l’estimation de la loi de Chinchilla, dans ce protocole.
+
+Cela ne signifie pas que « la bonne valeur » de l’exposant est désormais connue pour tous les modèles. Cela montre que l’exposant mesuré peut être sensible à des détails méthodologiques qui semblent secondaires si l’on ne regarde que la forme de la courbe.
+
+## Un bon ajustement n’est pas une garantie d’extrapolation
+
+Les auteurs estiment d’abord \(N^*(C)\) pour plusieurs budgets de calcul à partir de courbes *IsoFLOP* — la loss comparée entre tailles de modèles pour un budget fixé. Ils utilisent une procédure de bruit et d’interpolation pour estimer les optima et leur incertitude, puis ajustent la loi de puissance par régression linéaire pondérée dans l’espace logarithmique. Les intervalles proviennent d’ajustements sur des échantillons bootstrap.
+
+Les \(R^2\) élevés indiquent que la loi de puissance décrit bien les points retenus dans le domaine étudié. Ils ne prouvent pas que la forme fonctionnelle restera correcte très loin de ce domaine.
+
+C’est particulièrement important ici : la grille expérimentale s’arrête à 901 millions de paramètres, alors que les estimations à \(C_C\) vont de 77 milliards à 3 000 milliards. Ces valeurs sont des extrapolations du fit, pas des modèles de cette taille effectivement entraînés dans l’expérience. Les intervalles quantifient l’incertitude selon la procédure statistique de l’étude ; ils ne couvrent pas automatiquement toutes les erreurs de spécification du modèle, les changements d’architecture ou les régimes de calcul absents de l’échantillon.
+
+Enfin, une loss de validation plus faible ne garantit pas à elle seule une amélioration de toutes les capacités aval. Une loi d’échelle décrit une relation empirique entre variables définies dans un protocole donné. Elle ne prédit pas directement le raisonnement, la robustesse, l’alignement ou les performances sur un benchmark non étudié.
+
+## La bonne question à poser devant une loi d’échelle
+
+Avant de reprendre un exposant publié pour planifier un entraînement, il faut demander :
+
+- Quelle grandeur est ajustée : loss, taille optimale, nombre de tokens ou ratio tokens/paramètres ?
+- Comment sont définis les paramètres et le calcul ?
+- Quels modèles, corpus, budgets et procédures d’optimisation ont réellement été observés ?
+- Quelle partie du résultat est interpolée, et quelle partie est extrapolée ?
+- Les intervalles reflètent-ils seulement la variabilité statistique du fit, ou aussi les incertitudes de modèle et de protocole ?
+
+La leçon n’est pas que les lois d’échelle seraient inutiles. C’est qu’un exposant n’a de sens qu’avec les conventions et le domaine expérimental qui l’ont produit.
+
+## À retenir
+
+Les lois d’échelle permettent de construire des prévisions quantitatives, mais leur fiabilité dépend de la définition des variables, du protocole d’entraînement et de la distance entre les observations et la zone extrapolée. L’étude de Porian et al. montre qu’un comptage plus complet du calcul, un warmup adapté et un réglage des hyperparamètres peuvent déplacer fortement une estimation compute-optimal.
+
+La [leçon canonique sur les lois d’échelle](scaling-laws.qmd) présente les relations empiriques entre paramètres, données et calcul. Cette histoire en examine un cas précis ; elle ne remplace pas la synthèse générale.
+
+### Sources
+
+- Porian, T. et al. (2024), [*Resolving Discrepancies in Compute-Optimal Scaling of Language Models*](https://papers.nips.cc/paper_files/paper/2024/file/b6341525cd84f3be0ef203e4d7cd8556-Paper-Conference.pdf), *Advances in Neural Information Processing Systems 37*. Voir notamment la figure 1 et les sections 2–3.
+- [Code et données des auteurs](https://github.com/formll/resolving-scaling-law-discrepancies) — résultats expérimentaux et scripts d’analyse permettant de reproduire les tableaux et figures.
+- Kaplan, J. et al. (2020), [*Scaling Laws for Neural Language Models*](https://arxiv.org/abs/2001.08361).
+- Hoffmann, J. et al. (2022), [*Training Compute-Optimal Large Language Models*](https://arxiv.org/abs/2203.15556).
+
+[Retour au calendrier scientifique](scientific-calendar.qmd).
+
+::: {.language-switch}
+**Langue :** [Français](advent-calendar-story-day-22.qmd) · [English](../en/advent-calendar-story-day-22.qmd)
+:::

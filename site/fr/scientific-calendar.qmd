@@ -31,11 +31,11 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 
 ## Ouvrir une case
 
-Les portes 1, 2 et 3 sont accessibles : une histoire publiée, un aperçu en cours de rédaction et une leçon Deepen existante dont la réutilisation reste à valider. Les autres cases affichent leur sujet et leur statut éditorial.
+Les portes 1, 2, 3 et 19 à 22 sont accessibles : une histoire publiée, cinq aperçus et une leçon Deepen existante dont la réutilisation reste à valider. Un aperçu accessible n’équivaut pas à une validation éditoriale.
 
-<div class="advent-progress" role="status" aria-label="Trois portes accessibles sur vingt-quatre : une histoire publiée, une leçon existante en audit de réutilisation et un aperçu">
-  <div class="advent-progress__label"><strong>3 / 24</strong><span>accessibles · 1 histoire publiée, 1 leçon en audit de réutilisation, 1 aperçu</span><span class="advent-progress__note">Les 24 portes restent affichées toute l’année.</span></div>
-  <div class="advent-progress__track" aria-hidden="true"><span style="width:12.5%"></span></div>
+<div class="advent-progress" role="status" aria-label="Sept portes accessibles sur vingt-quatre : une histoire publiée, cinq aperçus et une leçon existante en audit de réutilisation">
+  <div class="advent-progress__label"><strong>7 / 24</strong><span>accessibles · 1 histoire publiée, 5 aperçus, 1 leçon en audit de réutilisation</span><span class="advent-progress__note">Les 24 portes restent affichées toute l’année.</span></div>
+  <div class="advent-progress__track" aria-hidden="true"><span style="width:29.1667%"></span></div>
 </div>
 
 <div class="advent-calendar-grid" aria-label="Calendrier de l’Avent 2026, 24 cases numérotées dans l’ordre des jours">
@@ -93,18 +93,18 @@ Les portes 1, 2 et 3 sont accessibles : une histoire publiée, un aperçu en cou
   <div class="advent-door advent-door--planned advent-door--language" aria-label="Jour 18, en préparation : Pourquoi additionner les logarithmes plutôt que multiplier les probabilités ?">
   <span class="advent-door__top"><span>18 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">18</span><span class="advent-door__title">Pourquoi additionner les logarithmes plutôt que multiplier les probabilités ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Langage & information</span><span>Vraisemblance · Stabilité numérique</span></span>
   </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Jour 19, en préparation : Comment une erreur remonte-t-elle par plusieurs chemins ?">
-  <span class="advent-door__top"><span>19 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">19</span><span class="advent-door__title">Comment une erreur remonte-t-elle par plusieurs chemins ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>Règle de chaîne · Gradients</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Jour 20, en préparation : Quand le pas d’optimisation devient-il trop grand ?">
-  <span class="advent-door__top"><span>20 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">20</span><span class="advent-door__title">Quand le pas d’optimisation devient-il trop grand ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>Taux d’apprentissage · Courbure</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--research" aria-label="Jour 21, en préparation : Quand un modèle devient moins bon avant de s’améliorer">
-  <span class="advent-door__top"><span>21 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">21</span><span class="advent-door__title">Quand un modèle devient moins bon avant de s’améliorer</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Double descente</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--research" aria-label="Jour 22, en préparation : Les grands modèles deviennent-ils prévisibles ?">
-  <span class="advent-door__top"><span>22 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">22</span><span class="advent-door__title">Les grands modèles deviennent-ils prévisibles ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Lois d’échelle</span></span>
-  </div>
+  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-19.qmd" aria-label="Jour 19, aperçu : Comment une erreur remonte-t-elle par plusieurs chemins ?">
+  <span class="advent-door__top"><span>19 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">19</span><span class="advent-door__title">Comment une erreur remonte-t-elle par plusieurs chemins ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>Règle de chaîne · Gradients</span><strong>Ouvrir ↗</strong></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-20.qmd" aria-label="Jour 20, aperçu : Quand le pas d’optimisation devient-il trop grand ?">
+  <span class="advent-door__top"><span>20 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">20</span><span class="advent-door__title">Quand le pas d’optimisation devient-il trop grand ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>Taux d’apprentissage · Courbure</span><strong>Ouvrir ↗</strong></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--research" href="double-descent.qmd" aria-label="Jour 21, aperçu : Quand un modèle devient moins bon avant de s’améliorer">
+  <span class="advent-door__top"><span>21 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">21</span><span class="advent-door__title">Quand un modèle devient moins bon avant de s’améliorer</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Double descente</span><strong>Ouvrir ↗</strong></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--research" href="advent-calendar-story-day-22.qmd" aria-label="Jour 22, aperçu : Que prédit vraiment une loi d’échelle ?">
+  <span class="advent-door__top"><span>22 décembre</span><span class="advent-door__status">Aperçu · relecture en cours</span></span><span class="advent-door__number">22</span><span class="advent-door__title">Que prédit vraiment une loi d’échelle ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>Lois d’échelle · Extrapolation</span><strong>Ouvrir ↗</strong></span>
+  </a>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Jour 23, en préparation : Et si le modèle pouvait consulter une bibliothèque ?">
   <span class="advent-door__top"><span>23 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">23</span><span class="advent-door__title">Et si le modèle pouvait consulter une bibliothèque ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Généralisation & systèmes</span><span>RAG · Mémoire externe</span></span>
   </div>

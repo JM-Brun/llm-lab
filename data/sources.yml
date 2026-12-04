@@ -9019,3 +9019,91 @@ sources:
       pages: []
       concepts: []
       audit_records: [docs/source-reviews/post-llm-architectures-primary-evidence-2026-12.md, docs/source-reviews/rost-glukhov-what-comes-after-llms-2026-12.md]
+
+  - id: nakkiran-deep-double-descent-2021
+    title: "Deep double descent: where bigger models and more data hurt"
+    creators: ["Preetum Nakkiran", "Gal Kaplun", "Yamini Bansal", "Tristan Yang", "Boaz Barak", "Ilya Sutskever"]
+    source_type: paper
+    identifiers: {doi: "10.1088/1742-5468/ac3a74", arxiv: "1912.02292"}
+    canonical_url: "https://doi.org/10.1088/1742-5468/ac3a74"
+    publisher: "Journal of Statistical Mechanics: Theory and Experiment / IOP Publishing"
+    publication_date: "2021-12-29"
+    updated_date: null
+    language: en
+    version: "Published journal version; updated from ICLR 2020"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:double-descent, topic:generalization, topic:interpolation-threshold, method:empirical-study]
+      concept_ids: [overfitting, held-out-evaluation, training-loop]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, theory]
+      audiences: [learner, researcher]
+    scan_status: partially-scanned
+    integration_status: integrated
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-04"
+        status: partially-scanned
+        inspected_scope:
+          - "Journal metadata, abstract, introduction, Definition 2.1 and the informal generalized double-descent hypothesis"
+          - "Experimental setup for ResNets, CNNs and Transformers; model-wise results and Figure 8 translation experiment"
+          - "Discussion of label noise, early stopping, unresolved mechanism and raw-data availability"
+        limitations:
+          - "Claim-driven inspection of the sections used by the lesson; appendices and all experimental settings were not exhaustively audited."
+          - "The raw experimental data were not downloaded or independently reproduced."
+          - "Figure reuse rights were not established; the project uses an original conceptual schematic and cites the paper."
+          - "The Transformer result concerns encoder-decoder translation, not decoder-only LLM pretraining."
+    related:
+      pages: [fr/double-descent, en/double-descent]
+      concepts: [overfitting, held-out-evaluation, training-loop]
+      audit_records: [docs/source-reviews/nakkiran-deep-double-descent-2021.md, data/extractions/nakkiran-deep-double-descent-2021.yml]
+
+  - id: porian-compute-optimal-scaling-2024
+    title: "Resolving Discrepancies in Compute-Optimal Scaling of Language Models"
+    creators: ["Tomer Porian", "Mitchell Wortsman", "Jenia Jitsev", "Ludwig Schmidt", "Yair Carmon"]
+    source_type: paper
+    identifiers: {doi: "10.52202/079017-3189", arxiv: "2406.19146"}
+    canonical_url: "https://papers.nips.cc/paper_files/paper/2024/file/b6341525cd84f3be0ef203e4d7cd8556-Paper-Conference.pdf"
+    publisher: "Advances in Neural Information Processing Systems 37 / NeurIPS 2024"
+    publication_date: "2024"
+    updated_date: null
+    language: en
+    version: "Published NeurIPS 2024 main-conference paper"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:scaling-laws, topic:compute-optimal-training, topic:extrapolation, method:power-law-fitting]
+      concept_ids: [pretraining, held-out-evaluation, training-loop]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: integrated
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-04"
+        status: partially-scanned
+        inspected_scope:
+          - "NeurIPS 2024 conference identity, abstract, Figure 1 and Table 1"
+          - "Equations 1–4, parameter-count convention, model grid, corpora and held-out evaluation in §2"
+          - "IsoFLOP estimation, weighted log-space fitting, bootstrap uncertainty and main comparisons in §§2–3"
+          - "Author-released code and data repository landing page"
+        limitations:
+          - "Claim-driven inspection of the sections used by the calendar story; appendices were not exhaustively audited."
+          - "The authors' analysis code and experiment data were not executed or independently reproduced."
+          - "The paper's confidence intervals do not capture every model-specification or transfer uncertainty."
+          - "The Kaplan-reproduction row uses a different output-head counting convention; the cosine-decay and optimizer-tuned configurations branch from the corrected-warmup setup."
+          - "No reuse rights were established for paper figures or data assets; the project uses an original plot of published summary statistics."
+    related:
+      pages: [fr/advent-calendar-story-day-22, en/advent-calendar-story-day-22, fr/scaling-laws, en/scaling-laws]
+      concepts: [pretraining, held-out-evaluation, training-loop]
+      audit_records: [docs/source-reviews/porian-compute-optimal-scaling-2024.md, data/extractions/porian-compute-optimal-scaling-2024.yml]

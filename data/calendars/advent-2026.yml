@@ -378,9 +378,9 @@ days:
     lesson_page:
       fr: "fr/double-descent"
       en: "en/double-descent"
-    page_status: create
-    lesson_scope: "Double descente, seuil d’interpolation, biais-variance et limites de généralisation des observations."
-    experiment: "Étudier une courbe jouet et distinguer observation empirique et loi universelle."
+    page_status: in-progress
+    lesson_scope: "Leçon canonique sur la double descente, le seuil d’interpolation et la complexité effective ; distingue taille paramétrique et capacité de la procédure d’apprentissage, et borne les observations empiriques."
+    experiment: "Interpréter une courbe schématique et confronter ses limites à l’expérience publiée sur les Transformers de traduction."
   - day: 22
     id: scaling-laws
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1687"
@@ -394,9 +394,12 @@ days:
     lesson_page:
       fr: "fr/scaling-laws"
       en: "en/scaling-laws"
+    story_page:
+      fr: "fr/advent-calendar-story-day-22"
+      en: "en/advent-calendar-story-day-22"
     page_status: reuse-audit
-    lesson_scope: "Lois de puissance empiriques, compromis paramètres-données-calcul et incertitude d’extrapolation."
-    experiment: "Ajuster une loi de puissance à des données synthétiques et examiner l’incertitude."
+    lesson_scope: "La leçon canonique présente les relations empiriques paramètres-données-calcul ; le récit du calendrier travaille une étude compute-optimal pour examiner l'effet des conventions de calcul, du warmup et du réglage de l'optimiseur sur l'exposant et l'extrapolation."
+    experiment: "Lire les estimations d'exposant et leurs intervalles, distinguer les variantes expérimentales et évaluer la portée d'une extrapolation."
   - day: 23
     id: retrieval-augmented-generation
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1688"
