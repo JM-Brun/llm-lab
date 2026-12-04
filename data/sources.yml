@@ -9084,7 +9084,7 @@ sources:
       concept_ids: [pretraining, held-out-evaluation, training-loop]
     metadata:
       technical_level: advanced
-      contribution_types: [experiment, empirical-analysis]
+      contribution_types: [experiment]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
     integration_status: integrated
