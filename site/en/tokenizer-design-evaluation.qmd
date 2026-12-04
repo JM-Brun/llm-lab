@@ -60,7 +60,7 @@ By the end of this page, you will be able to:
 
 ## One word, four ways to segment it
 
-Let's take a word from the sentence that accompanies this page: *situation*. A tokenizer turns text into units and assigns each unit an ID. These units are **tokens**. Depending on the vocabulary and method, a token may represent a whole word, part of a word, a character, or a sequence of bytes.
+In the line “C'est une bonne situation, ça, scribe ?”, the word *situation* is enough to illustrate the problem. A tokenizer turns text into units and assigns each unit an ID. These units are **tokens**. Depending on the vocabulary and method, a token may represent a whole word, part of a word, a character, or a sequence of bytes.
 
 A **subword** is a fragment of a word. It becomes a token when the tokenizer includes it as a vocabulary unit. The terms are related, but they are not interchangeable: *subword* describes the form of a fragment; *token* is the unit actually encoded by the tokenizer.
 
