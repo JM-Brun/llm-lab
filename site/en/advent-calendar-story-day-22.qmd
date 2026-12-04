@@ -2,7 +2,7 @@
 title: "What does a scaling law really predict?"
 subtitle: "An exponent changes when the protocol changes"
 description-meta: "An empirical study shows how compute accounting and training choices change a compute-optimal extrapolation."
-keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:en", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
 ---
@@ -21,7 +21,7 @@ hierarchy:
   parents: []
   children: []
 related: ["en/scaling-laws", "en/experimental-evaluation"]
-tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:en", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:en", "status:published"]
 -->
 
 *Independent story · about 10 minutes · preview in progress*
