@@ -68,7 +68,11 @@ The table below reproduces the RefinedWeb results from Figure 1. The intervals a
 | Cosine decay, no per-size tuning | 0.571 [0.56, 0.59] | 0.998 | 183 B [152 B, 240 B] |
 | Optimizer tuning, no decay | 0.497 [0.49, 0.50] | 0.997 | 77 B [70 B, 86 B] |
 
-<caption>RefinedWeb results reported by Porian et al. (2024). T = trillion parameters; B = billion. Intervals are reported by the study, not recalculated here.</caption>
+*RefinedWeb results reported by Porian et al. (2024). T = trillion parameters; B = billion. Intervals are reported by the study, not recalculated here.*
+
+![Estimated compute-optimal scaling exponent and 95% confidence intervals across the five configurations in the study.](../images/advent-scaling-law-exponents-en.svg){#fig-scaling-law-exponents-en fig-alt="Five estimates of exponent a, from 0.835 to 0.497. Segments show the 95% confidence intervals reported by the authors." width=100%}
+
+*The final two configurations branch from the corrected-warmup setup and are distinct alternatives, not successive steps.*
 
 These changes are not a simple sequence of five independent corrections. The Kaplan reproduction is first corrected by counting the output head's FLOPs, then by adapting warmup duration. From that configuration, the authors examine two variants: applying cosine decay without per-size tuning, or tuning the learning rate, batch size, and AdamW's \(\beta_2\) parameter without decay.
 
