@@ -74,6 +74,10 @@ project:
     - index.qmd
     - fr/scientific-calendar.qmd
     - fr/advent-calendar-story-day-01.qmd
+    - fr/advent-calendar-story-day-19.qmd
+    - fr/advent-calendar-story-day-20.qmd
+    - fr/double-descent.qmd
+    - fr/advent-calendar-story-day-22.qmd
     - fr/surprisal-information-content.qmd
     - fr/forward-pass.qmd
     - fr/advent-calendar.qmd
