@@ -191,6 +191,7 @@ sources:
       audiences: [learner, practitioner, maintainer]
     scan_status: partially-scanned
     integration_status: deferred
+    collections: [qkv-attention]
     scan_history:
       - accessed_at: "2026-11-04"
         status: partially-scanned
@@ -4704,6 +4705,7 @@ sources:
       audiences: [learner, practitioner, educator]
     scan_status: partially-scanned
     integration_status: partially-integrated
+    collections: [tokenization-embeddings]
     scan_history:
       - accessed_at: "2026-11-17"
         status: partially-scanned
