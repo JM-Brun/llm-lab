@@ -119,6 +119,9 @@ La question de conception devient : quelle segmentation donne un bon compromis p
 
 ![Deux chemins de coûts liés à la tokenisation : la longueur de séquence T agit sur le traitement des positions et le cache KV ; la taille V agit sur les paramètres du vocabulaire et la projection de sortie.](../images/tokenizer-cost-paths-fr.svg){fig-alt="Le chemin T relie la longueur de séquence au coût de l'attention, à la mémoire du cache KV et à la fenêtre de contexte. Le chemin V relie la taille du vocabulaire au stockage des embeddings et au calcul de la projection de sortie. La qualité en aval est mesurée séparément." fig-cap="Deux familles de coûts, plus une mesure de qualité indépendante. Les effets se combinent dans le système ; aucun chemin ne suffit à lui seul à établir le coût total." width=100%}
 
+
+> **Hypothèses des ordres de grandeur.** Ces expressions isolent des dépendances, pas des coûts complets : $O(T^2d)$ décrit l'attention dense sur une séquence complète, à dimensions fixées, par couche ; $O(T)$ décrit le cache KV lorsque le batch, le nombre de couches, les têtes KV et leur dimension restent fixes ; $O(Vd)$ décrit le stockage d'une table d'embeddings ; $O(TVd)$ décrit la projection de sortie calculée à toutes les positions (cas typique de l'entraînement). En génération, cette dernière projection est généralement calculée à la seule position courante, soit un coût en $O(Vd)$ par token généré. Les variantes d'attention, le calcul effectivement matérialisé et les choix d'architecture modifient ces coûts : il faut vérifier les dimensions et mesurer l'implémentation visée.
+
 On suivra donc trois dimensions distinctes : la longueur $T$, la taille du vocabulaire $V$ et la qualité mesurée sur les tâches visées.
 
 ## 1. Taille du vocabulaire : architecture et budget
