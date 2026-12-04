@@ -13,7 +13,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["en/next-concept-modeling", "en/contextualized-representations-advanced", "en/embeddings-deep-dive", "en/rag-memory-boundaries", "en/document-retrieval", "en/advent-calendar-story-day-01", "en/surprisal-information-content", "en/tokenization-and-tokenizers", "en/forward-pass"]
+  children: ["en/next-concept-modeling", "en/contextualized-representations-advanced", "en/embeddings-deep-dive", "en/rag-memory-boundaries", "en/document-retrieval", "en/advent-calendar-story-day-01", "en/surprisal-information-content", "en/tokenization-and-tokenizers", "en/forward-pass", "en/causal-inference"]
 related: []
 tags:
   - "type:entry-point"
@@ -165,6 +165,7 @@ The core route introduces autoregressive generation and its minimum operations. 
 
 - [From GPT-2 to contemporary LLM systems](llm-evolution.qmd) — a cross-cutting synthesis from scale and post-training to reasoning and tool-using systems.
 - [Scaling laws: parameters, data, and compute](scaling-laws.qmd) — empirical relationships between training resources and loss, and limits to extrapolation.
+- [Causal reasoning: from data to interventions on LLMs](causal-inference.qmd) — distinguish association from causal effects, make assumptions explicit with a DAG, and understand what an intervention can establish.
 - [Emergence](emergence.qmd) — gradual improvement, metric-induced thresholds, and genuine discontinuities.
 - [From shared observations to shared representations: JEPA and the Platonic Representation Hypothesis](jepa-platonic-representation.qmd) — positive-pair graphs, good versus bad views, a conditional convergence theorem, and a qualified reading of cross-modal alignment evidence.
 - [Language Models Can Rewrite Their Own Weights](https://arxiv.org/abs/2611.21885) — a research case study in direct weight editing without gradients, paired tests, and repair of a corrupted copy. Results on Qwen3.5-27B are promising, but no recursive loop is demonstrated. [Mayank Kejriwal's commentary](https://aiscientist.substack.com/p/language-models-can-rewrite-their) (28 November 2026).

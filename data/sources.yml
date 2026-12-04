@@ -9107,3 +9107,105 @@ sources:
       pages: [fr/advent-calendar-story-day-22, en/advent-calendar-story-day-22, fr/scaling-laws, en/scaling-laws]
       concepts: [pretraining, held-out-evaluation, training-loop]
       audit_records: [docs/source-reviews/porian-compute-optimal-scaling-2024.md, data/extractions/porian-compute-optimal-scaling-2024.yml]
+
+  - id: brady-neal-introduction-causal-inference-2020
+    title: "Introduction to Causal Inference from a Machine Learning Perspective"
+    creators: ["Brady Neal"]
+    source_type: book
+    identifiers: {}
+    canonical_url: "https://www.bradyneal.com/Introduction_to_Causal_Inference-Dec17_2020-Neal.pdf"
+    publisher: "Course lecture notes"
+    publication_date: "2020-12-17"
+    updated_date: null
+    language: en
+    version: "Course lecture notes PDF dated 2020-12-17"
+    revision: "2020-12-17"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags:
+        - topic:causal-inference
+        - method:potential-outcomes
+        - method:causal-dag
+        - method:structural-causal-model
+        - method:do-operator
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, mathematical-derivation, pedagogy]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-04"
+        status: partially-scanned
+        inspected_scope:
+          - "Course page, prerequisites, and course schedule"
+          - "Full 132-page PDF table of contents and preface"
+          - "Targeted passages from Chapters 1–4: association versus causation, potential outcomes, confounding, DAG structures, do-operator, interventional distributions, and structural causal models"
+        limitations:
+          - "The PDF is explicitly course lecture notes/a draft dated 2020-12-17; this is not evidence of a current, completed textbook edition."
+          - "The scan was targeted, not a line-by-line review of all 132 pages."
+          - "Later chapters are listed in the contents but several are explicitly marked Coming Soon in this snapshot."
+          - "Bibliographic notes were described as incomplete in the preface."
+          - "No licence or permission to reproduce text, figures, slides, or code was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records:
+        - docs/source-reviews/causal-inference-foundations-2026-12.md
+
+  - id: pearl-glymour-jewell-causal-inference-primer-2016
+    title: "Causal Inference in Statistics: A Primer"
+    creators: ["Judea Pearl", "Madelyn Glymour", "Nicholas P. Jewell"]
+    source_type: book
+    identifiers: {isbn: "9781119186847"}
+    canonical_url: "https://bayes.cs.ucla.edu/PRIMER/"
+    publisher: "Wiley"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "First edition (March 2016)"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags:
+        - topic:causal-inference
+        - method:causal-dag
+        - method:structural-causal-model
+        - method:do-operator
+        - method:causal-adjustment
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, mathematical-derivation, pedagogy]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-04"
+        status: partially-scanned
+        inspected_scope:
+          - "UCLA-hosted companion page, front matter, preface, table of contents, and publisher bibliographic metadata"
+          - "Chapter 1 PDF: preliminaries on statistical and causal models, Simpson's paradox, probability/statistics, graphs, and SCM introduction"
+          - "Chapter 2 PDF preview: graphical models, chains, forks, colliders, and d-separation"
+          - "Chapter 3 PDF preview: effects of interventions and do-operator"
+          - "Chapter 4 preview availability and chapter-level bibliographic context"
+        limitations:
+          - "The UCLA companion site exposes previews and selected chapter materials; this scan does not claim complete access to the full book."
+          - "Chapter 2–4 materials are preview PDFs, not a verified complete text of the corresponding chapters."
+          - "The site lists errata last revised 2021-08-13; no newer errata review was performed."
+          - "The publisher identifies the first edition as March 2016, 160 pages."
+          - "No licence or permission to reproduce text or figures was established; retain link-only handling."
+    related:
+      pages: []
+      concepts: []
+      audit_records:
+        - docs/source-reviews/causal-inference-foundations-2026-12.md
