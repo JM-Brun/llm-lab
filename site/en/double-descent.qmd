@@ -34,9 +34,13 @@ Another intuition, familiar in deep learning, is that networks much larger than 
 
 **Double descent** connects these observations in some regimes: test error can decrease, rise near the point where a model becomes able to interpolate the training data, and then decrease again as capacity grows further.
 
-![Conceptual double-descent diagram: test error has a second decline after a critical region near the interpolation threshold, while training error decreases.](../images/double-descent-schematic-en.svg){#fig-double-descent-schematic-en fig-alt="Conceptual, non-measured diagram. As effective model complexity increases, test error first decreases, rises in a critical region around the interpolation threshold, and then decreases again. Training error falls until it is nearly zero." width=100%}
-
-*Explanatory schematic, not experimental data. The shape, position, and amplitude of the rise depend on the problem and training procedure.*
+<figure>
+  <picture>
+    <source media="(max-width: 600px)" srcset="../images/double-descent-schematic-en-mobile.svg">
+    <img src="../images/double-descent-schematic-en.svg" alt="Conceptual schematic, not experimental data. Test error decreases, rises near the interpolation threshold, then decreases again. Training error decreases with effective complexity." style="width:100%;height:auto">
+  </picture>
+  <figcaption>Explanatory schematic, not experimental data. The shape, position, and amplitude of the rise depend on the problem and training procedure.</figcaption>
+</figure>
 
 ## The interpolation threshold is not a magic parameter count
 
