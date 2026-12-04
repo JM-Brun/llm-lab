@@ -198,7 +198,7 @@ Completed by inspection of the PR branch:
 - [x] Confirmed each Deepen page has one visible link to its causal-inference page and a matching hierarchy child declaration.
 - [x] Fixed the missing Quarto render-list entries in `site/_quarto.yml` (commit `32d4769`).
 
-These are static checks against repository contents, not executions of the repository validators. The current execution environment has no local checkout and cannot resolve `github.com`; the attempted clone therefore failed before a working tree could be created. No claim is made that either validator or Quarto has run successfully. On the latest PR head, GitHub reports CI, Quarto, and Secret scanning workflow runs as `skipped`; these are not successful validation results.
+These are static checks against repository contents, not executions of the repository validators. The arithmetic and identification assumptions of the synthetic SCM have also been independently checked by hand. The current execution environment has no local checkout and cannot resolve `github.com`; the attempted clone therefore failed before a working tree could be created. No claim is made that either validator or Quarto has run successfully. On the latest PR head, GitHub reports CI, Quarto, and Secret scanning workflow runs as `skipped`; these are not successful validation results.
 
 ### Phase A — repository-level metadata and source integrity
 
@@ -224,8 +224,8 @@ These are static checks against repository contents, not executions of the repos
 
 ### Phase C — mathematical and editorial review
 
-- [ ] Independently recompute the synthetic SCM example: observational contrast 3.8; interventional contrast 2.0.
-- [ ] Verify the identification assumptions and the distinction between identification and estimation.
+- [x] Independently recompute the synthetic SCM example: Bayes gives `P(U=1|X=1)=0.8` and `P(U=1|X=0)=0.2`; observed means are `4.4` and `0.6` (contrast `3.8`), while intervention means are `3.5` and `1.5` (contrast `2`).0.
+- [x] Verify the example's identification assumptions: consistency holds by construction; positivity holds because both treatment probabilities are strictly between 0 and 1 in both `U` strata; conditional exchangeability holds given `U`, which determines the potential outcomes and the treatment assignment mechanism. The page separately distinguishes identification from estimation.
 - [ ] Ensure the DAG is presented as an explicit modelling assumption, not automatically inferred from observational data.
 - [ ] Check terminology consistency for association, intervention, potential outcomes, counterfactual, confounding, and causal masking.
 - [ ] Ensure the LLM examples remain bounded: dataset-generating assumptions, controlled training comparisons, and model-internal interventions are distinct use cases.
