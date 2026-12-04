@@ -263,11 +263,7 @@ def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> No
             checked_models += 1
             assert crosswalk["source"] == "data/computational-graph.yml"
             assert (root / crosswalk["source"]).is_file()
-            node_lists = {
-                key: value
-                for key, value in crosswalk.items()
-                if key.endswith("_nodes")
-            }
+            node_lists = {key: value for key, value in crosswalk.items() if key.endswith("_nodes")}
             assert node_lists
             for field, identifiers in node_lists.items():
                 assert isinstance(identifiers, list), f"{path}: {field} must be a list"
