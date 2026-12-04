@@ -76,6 +76,93 @@ $$
   <span>La page suit la branche <em>scoring / évaluation</em> : les tokens de la continuation sont connus. Génération et apprentissage réutilisent la même distribution prédictive, mais répondent à d'autres objectifs.
 </div>
 
+## Vue squelettique — réviser en quelques minutes {#skeleton-review}
+
+:::: {.skeleton-review}
+
+**Question directrice**
+
+Comment passer de la probabilité attribuée à un token observé à une quantité d'information, puis au score d'une continuation ?
+
+**Idée centrale**
+
+À contexte fixé, le modèle produit une distribution prédictive. Le surprisal mesure l'information d'une cible particulière sous cette distribution ; l'entropie en est la moyenne attendue ; la NLL additionne les contributions d'une continuation observée.
+
+```{mermaid}
+flowchart TD
+    C["Contexte c"] --> P["Distribution prédictive pθ(· | c)"]
+    P --> Y["Cible observée y"]
+    Y --> S["Surprisal −log pθ(y | c)"]
+    P --> H["Entropie : surprisal moyen"]
+    S --> T["Répéter sur les préfixes successifs"]
+    T --> N["NLL : score de la continuation"]
+```
+
+**Trois usages de la même distribution prédictive**
+
+::: {.skeleton-table-scroll tabindex="0" role="region" aria-label="Tableau horizontal : trois usages de la distribution prédictive"}
+| Usage | Ce qui est connu | Opération |
+|---|---|---|
+| Génération | Le contexte courant | Le décodage choisit un token, qui est réinjecté dans le contexte. |
+| Scoring / évaluation | Le contexte et la continuation observée | Le *teacher forcing* fournit les préfixes observés ; le masque causal permet de traiter plusieurs positions sans mettre à jour les paramètres. |
+| Apprentissage | Les cibles des exemples d'entraînement | La loss est calculée, la rétropropagation produit les gradients, puis l'optimiseur met à jour les paramètres. |
+:::
+
+Cette page développe la branche **scoring** : elle évalue une continuation connue, sans choisir librement les tokens et sans modifier les paramètres.
+
+**Les trois niveaux à ne pas confondre**
+
+::: {.skeleton-table-scroll tabindex="0" role="region" aria-label="Tableau horizontal : surprisal, entropie et NLL"}
+| Objet | Question | Quantité |
+|---|---|---|
+| Une cible observée | Quelle probabilité le modèle lui attribue-t-il ? | Surprisal : $-\log_b p_\theta(y\mid c)$ |
+| Une distribution | Quel surprisal moyen attendre avant de connaître l'issue ? | Entropie : $\mathbb{E}[-\log p(X\mid c)]$ |
+| Une continuation observée | Quel score probabiliste reçoit la séquence complète ? | NLL : somme des log-probabilités négatives, en nats avec le logarithme naturel |
+:::
+
+**Le mécanisme mathématique**
+
+Pour une séquence de tokens dépendants, la règle de chaîne conserve le contexte qui s'allonge :
+
+$$
+p_\theta(y_{1:T}\mid c)=\prod_{t=1}^{T}p_\theta(y_t\mid c,y_{<t})
+$$
+
+En prenant le logarithme négatif, le produit devient une somme de surprisals conditionnels. L'additivité simple $I(x,y)=I(x)+I(y)$ concerne, elle, le cas d'événements indépendants.
+
+**Repères numériques et unités**
+
+- Dans la distribution jouet, l'entropie vaut environ $H_2(X\mid c)=1{,}57$ bit, contre un surprisal de $0{,}737$ bit pour « Vous » : une moyenne peut dépasser la valeur associée à une issue particulière.
+- La cible « Vous » reçoit $p_\theta(\text{Vous}\mid c)=0{,}60$, donc $I_\theta\approx0{,}737$ bit.
+- Dans le calcul jouet, les trois unités affichées « Vous », « savez », « , » sont traitées comme trois tokens. Avec les probabilités conditionnelles fictives $0{,}60$, $0{,}50$ et $0{,}80$, on obtient une probabilité jointe $0{,}24$ et un surprisal total d'environ $2{,}06$ bits ; les frontières réelles dépendent du tokenizer.
+- La base du logarithme fixe l'unité : base 2 → bits ; base $e$ → nats ; base 10 → hartleys.
+
+**Limites à garder en tête**
+
+- Les probabilités des exemples numériques sont fictives : elles illustrent le calcul et ne proviennent pas d'une exécution de GPT-2.
+- Les libellés lisibles ne garantissent pas une correspondance un-à-un avec les tokens du tokenizer ; le fragment exact « situation » avec espace initial est un cas vérifié séparément dans la page.
+- Surprisal et NLL mesurent une compatibilité probabiliste avec une observation, pas sa vérité, sa qualité ou sa pertinence.
+- La moyenne par token dépend du tokenizer ; une comparaison exige aussi de préciser le contexte et le protocole de scoring.
+
+**Rappel actif**
+
+Pourquoi l'entropie peut-elle être supérieure au surprisal d'un token particulier sans contradiction ? Et pourquoi la probabilité d'une séquence ne se calcule-t-elle pas en multipliant des probabilités marginales indépendantes ?
+
+::: {.callout-tip collapse="true"}
+### Éléments de réponse
+
+L'entropie est l'espérance des surprisals sur toutes les issues possibles ; le surprisal d'un token ne concerne qu'une issue. Pour une séquence autorégressive, chaque probabilité est conditionnée par le contexte initial et les tokens déjà observés : la règle de chaîne utilise donc des probabilités conditionnelles successives, pas des marginales supposées indépendantes.
+:::
+
+**Pour approfondir**
+
+[Reprendre le développement complet ci-dessous](#full-story) · [Entropie](entropy.qmd) · [Vraisemblance et log-vraisemblance](vraisemblance.qmd) · [Entropie croisée](cross-entropy.qmd) · [Expérience sur l'information](experience-information-theory.qmd#surprisal-experiments)
+
+::::
+
+
+<a id="full-story"></a>
+
 ## Le point de départ : un modèle prédit le prochain token
 
 Un modèle de langage autorégressif ne produit pas directement « le mot suivant ». À partir des tokens déjà présents dans le contexte, il calcule une distribution de probabilité sur les tokens susceptibles de venir ensuite. On peut écrire cette opération :
