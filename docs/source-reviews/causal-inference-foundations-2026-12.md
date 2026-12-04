@@ -198,7 +198,7 @@ Completed by inspection of the PR branch:
 - [x] Confirmed each Deepen page has one visible link to its causal-inference page and a matching hierarchy child declaration.
 - [x] Fixed the missing Quarto render-list entries in `site/_quarto.yml` (commit `32d4769`).
 
-These are static checks against repository contents, not executions of the repository validators. The current execution environment has no local checkout and cannot resolve `github.com`; the attempted clone therefore failed before a working tree could be created. No claim is made that either validator or Quarto has run successfully. On the current PR head, GitHub reports the CI and Quarto workflow runs as `skipped` and Secret scanning as `in_progress`; these are not successful validation results.
+These are static checks against repository contents, not executions of the repository validators. The current execution environment has no local checkout and cannot resolve `github.com`; the attempted clone therefore failed before a working tree could be created. No claim is made that either validator or Quarto has run successfully. On the latest PR head, GitHub reports CI, Quarto, and Secret scanning workflow runs as `skipped`; these are not successful validation results.
 
 ### Phase A — repository-level metadata and source integrity
 
