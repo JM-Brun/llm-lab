@@ -71,6 +71,8 @@ Le lecteur doit pouvoir concevoir une comparaison contrôlée de tokenizers, exp
 
 Les prérequis Unicode/UTF-8 et le pipeline général restent des liens vers les pages canoniques lorsque leur rappel n’est pas nécessaire à l’argument. La page ne doit pas répéter le cours de stratégies de tokenisation ni transformer la comparaison en catalogue algorithmique. Elle peut signaler les coûts liés aux paramètres indexés par le vocabulaire et à la projection de sortie, mais ne doit pas enseigner les identifiants de tokens ni le lookup de la table d’embeddings : ces mécanismes restent dans leurs pages propriétaires, notamment Espace des embeddings. Le rôle et le calcul de la projection de sortie restent dans Logits. Cette frontière est définie par les pages canoniques, pas par le numéro d’une porte du calendrier. La trace Practice de cette porte expose les fragments et les comptages uniquement ; la trace complète texte → IDs → vecteurs reste dans l'exercice dédié.
 
+**Position dans le graphe computationnel :** la porte s'ancre sur `tokenization` et `token-id-encoding`, qui représentent la transformation du texte en unités et identifiants. `embedding-lookup` et `vocabulary-projection` sont des nœuds de contexte pour expliquer les coûts induits par $V$ ; la page n'enseigne ni ne remplace leurs pages propriétaires. Ces références sont un crosswalk vers `data/computational-graph.yml`, pas une seconde définition des opérations.
+
 ### 1.7 Sources et traçabilité
 
 Les reconstructions des ressources et la comparaison page–sources restent dans la section porte 03 de [first-three-days-pedagogical-models.md](first-three-days-pedagogical-models.md). Les extractions détaillées restent dans data/extractions/<source-id>.yml.
@@ -81,7 +83,7 @@ Les reconstructions des ressources et la comparaison page–sources restent dans
 model:
   id: advent-calendar-2026-day-03-tokenizer
   kind: page-conceptual-model
-  version: 1
+  version: 2
   language: fr
   status: in-progress
   calendar:
@@ -106,8 +108,13 @@ model:
     - tokenization
     - subword-tokenization
     - token-vocabulary
+  computational_graph:
+    source: data/computational-graph.yml
+    primary_nodes: [tokenization, token-id-encoding]
+    cost_context_nodes: [embedding-lookup, vocabulary-projection]
   related_models:
     source_synthesis: docs/advent-calendar-pilots/first-three-days-pedagogical-models.md
+    computational_spine: docs/canonical-computational-spine.md
   tags:
     - type:page-model
     - topic:tokenizer-design-evaluation
