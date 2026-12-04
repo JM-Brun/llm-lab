@@ -148,6 +148,34 @@ The repository already has a substantial, separate interpretability workstream. 
 
 These issues have narrower and more mature scopes than the general pedagogical proposal in this document. The present document supplies the conceptual framing and the audit of learner-facing material; it does not supersede their source review, ontology decisions, or experiment ownership. Reuse their evidence and decisions when the corresponding work resumes. Do not create a duplicate issue for activation patching or circuit validation.
 
+
+### Foundational source-catalogue audit
+
+A targeted audit of the 192 records currently in `data/sources.yml` found no source record whose primary subject is general statistical causal inference. In particular, the catalogue does not yet contain a dedicated source record for causal DAGs and confounding, structural causal models, potential outcomes, intervention/identification, or counterfactual reasoning.
+
+There are already related but non-substitutable records:
+
+- `chan-causal-scrubbing-2022`: a model-internal method for testing mechanistic interpretability hypotheses through resampling. It belongs to the existing circuit-method workstream.
+- `marks-sparse-feature-circuits-2025`: a study of sparse feature circuits and model-internal causal graphs. It is not a general introduction to causal inference.
+- Sources/pages about causal attention or causal masking concern autoregressive information flow, not statistical causal inference.
+
+This is a catalogue-level gap, not evidence that no relevant material appears incidentally in any other source. The targeted scan searched the canonical records for the foundational topics above; source contents still need to be inspected before any scan-status or integration claim is made.
+
+A focused follow-up now owns this gap: [#2088 — build the foundational causal-inference layer](https://github.com/JM-Brun/llm-lab/issues/2088). Its scope is source review, minimal concept mapping and a compact bilingual Deepen proposal. It explicitly does not reopen the circuit-method audit in #1232/#1239 or concept integration in #1240.
+
+### Initial source candidates
+
+The following sources are complementary candidates, not yet ingested or validated for LLM Lab:
+
+| Source | Potential contribution | Caution / role |
+|---|---|---|
+| Brady Neal, [Introduction to Causal Inference from a Machine Learning Perspective](https://www.bradyneal.com/causal-inference-course) | A progression explicitly aimed at ML learners: potential outcomes, graphical models, SCMs, adjustment, identification, confounding, counterfactuals and causal discovery. | The online textbook is a draft and the course page dates from 2020; pin the exact version and inspect the relevant chapters rather than treating the entire course as one source snapshot. |
+| Pearl, Glymour & Jewell, [Causal Inference in Statistics: A Primer](https://bayes.cs.ucla.edu/PRIMER/) | Compact mathematical treatment of graphs, SCMs, interventions, adjustment and counterfactual reasoning. | The publisher/UCLA pages expose front matter, contents and chapter previews; record precisely what is accessible. Do not imply that a full-text scan was completed if only previews are available. |
+| Hernán & Robins, [Causal Inference: What If](https://miguelhernan.org/whatifbook) | Freely available treatment with a complementary potential-outcomes and study-design framing; includes code and data. | The online book is continuously revised and its authors warn that corrections may not be documented. Record the accessed edition/date and exact chapters inspected. |
+
+The initial pedagogical choice should be a small complementary core, not a three-book survey. Neal is a strong candidate for the ML-facing teaching spine; Pearl et al. can support precise graph/SCM terminology; Hernán and Robins can provide the counterfactual and study-design perspective. Final selection belongs to #2088 after inspection.
+
+
 ### Audit conclusion
 
 LLM Lab is not starting from zero:
@@ -233,6 +261,8 @@ The following sources provide complementary foundations. They should be consulte
 
 ### Causal inference
 
+- Brady Neal, [*Introduction to Causal Inference from a Machine Learning Perspective*](https://www.bradyneal.com/causal-inference-course). An ML-oriented course and draft text covering potential outcomes, graphical models, structural causal models, adjustment, identification, confounding, counterfactuals and causal discovery.
+- Miguel A. Hernán and James M. Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook). A freely available, continuously revised treatment of causal inference with code and data.
 - Judea Pearl, Madelyn Glymour, and Nicholas P. Jewell, [*Causal Inference in Statistics: A Primer*](https://www.wiley.com/en-us/Causal+Inference+in+Statistics%3A+A+Primer-p-9781119186847). A concise introduction to causal diagrams, interventions, and identification.
 - Jonas Peters, Dominik Janzing, and Bernhard Schölkopf, [*Elements of Causal Inference: Foundations and Learning Algorithms*](https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/). A mathematical treatment of causal models and learning.
 - Judea Pearl and Dana Mackenzie, [*The Book of Why*](https://www.basicbooks.com/titles/judea-pearl/the-book-of-why/9780465097616/). A broader conceptual introduction.
