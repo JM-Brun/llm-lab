@@ -127,7 +127,7 @@ Use these dimensions consistently:
 - **`topic`**: a stable kebab-case subject/grouping identifier for the page; use the same identifier for French and English counterparts even when their filenames differ. It is not a canonical concept ID.
 - **`level`**: `overview`, `core`, `applied`, `advanced`, `reference`. This describes the page's editorial depth or role, **not whether it is mandatory in the guided route**. Route membership and optionality are defined independently by `pages` and `optional_pages` in `data/guided-route.yml`. A page can therefore be `level:core` and still be an optional route companion: it may explain a foundational idea without being required to follow the main sequence.
 - **`language`**: `fr`, `en`, or `shared` for language-neutral resources.
-- **`status`**: `published`, `planned`, or `retired`. Do not label a planned page as published.
+- **`status`**: `published`, `planned`, or `retired`. `published` means the page is part of the rendered site; it does not mean the owner has approved the editorial content. Calendar previews can therefore be technically published while their door and page copy explicitly say that review is ongoing. Do not label an unrendered draft as published.
 
 ## 5. Stable identifiers and bilingual parity
 
