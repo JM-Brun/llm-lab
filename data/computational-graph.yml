@@ -308,7 +308,7 @@ nodes:
       fr: "États transformés par les blocs ; chaque bloc reçoit les états du bloc précédent et recalcule ses projections Q/K/V."
       en: "States transformed by the blocks; each block receives the previous block's states and recomputes its Q/K/V projections."
     branches: [shared-prediction, transformer-block]
-    resources: [fr/contextualized-representations, en/contextualized-representations, fr/transformer, en/transformer]
+    resources: [fr/contextualized-representations, en/contextualized-representations, fr/transformer, en/transformer, fr/linearite-embeddings, en/embedding-linearity]
   - id: final-hidden-states
     kind: data
     role: representation
