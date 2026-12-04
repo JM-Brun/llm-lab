@@ -1,0 +1,55 @@
+schema_version: 1
+source_id: brady-neal-introduction-causal-inference-2020
+
+items:
+  - id: brady-neal-introduction-causal-inference-2020:potential-outcomes-and-missing-counterfactuals
+    kind: definition
+    summary: "The potential-outcomes formulation defines an individual's treatment effect by comparing outcomes under alternative treatment assignments; only the outcome corresponding to the treatment actually received is observed, so the individual contrast is missing."
+    locator: {type: section, value: "Chapter 2, §§2.1–2.2, pp. 6–8", label: "Potential outcomes and the fundamental problem"}
+    evidence:
+      kind: formal-definition
+      confidence: well-supported
+      scope: "The course notes define individual treatment effects and explain the fundamental problem as the impossibility of observing both potential outcomes for the same individual."
+      assumptions: ["The treatment and its alternative are sufficiently well-defined for potential outcomes to be meaningful."]
+      limitations: ["The extraction does not review the later chapters on estimation or counterfactual identification."]
+    disposition: integrate
+    disposition_rationale: "Core foundation for distinguishing prediction of observed outcomes from causal-effect questions."
+
+  - id: brady-neal-introduction-causal-inference-2020:confounding-in-causal-graphs
+    kind: mechanism
+    summary: "A common cause of treatment and outcome creates a non-causal path between them; the observed association can therefore combine the causal effect with confounding association."
+    locator: {type: section, value: "Chapter 2, §§2.3.2–2.3.4; Chapter 3, §§3.4–3.8", label: "Exchangeability, graphical structures, and flow of association"}
+    evidence:
+      kind: formal-derivation
+      confidence: well-supported
+      scope: "The notes connect conditional exchangeability and unconfoundedness to graphical paths, including chains, forks, colliders and d-separation."
+      assumptions: ["The causal graph is a substantive model of the data-generating process, not a graph inferred merely from correlation."]
+      limitations: ["The selected passages do not constitute a complete treatment of causal discovery or latent-variable graph identification."]
+    disposition: integrate
+    disposition_rationale: "Provides the bridge from potential outcomes to graphical reasoning."
+
+  - id: brady-neal-introduction-causal-inference-2020:conditioning-versus-intervention
+    kind: definition
+    summary: "Conditioning on treatment selects units that received that treatment; intervening sets treatment for the target population and is represented with the do-operator. These distributions are not generally equal."
+    locator: {type: section, value: "Chapter 4, §4.1, pp. 32–34", label: "The do-operator and interventional distributions"}
+    evidence:
+      kind: formal-definition
+      confidence: well-supported
+      scope: "The notes explicitly contrast conditioning and intervening and connect interventional distributions to potential outcomes."
+      assumptions: ["The intervention is well-defined within the causal model."]
+      limitations: ["The extraction does not reproduce the full identification derivations or do-calculus rules."]
+    disposition: integrate
+    disposition_rationale: "Central distinction for the proposed learning progression."
+
+  - id: brady-neal-introduction-causal-inference-2020:structural-causal-models-and-backdoor
+    kind: method
+    summary: "The notes introduce structural equations, interventions, modularity, truncated factorization and backdoor adjustment as tools for expressing causal mechanisms and identifying interventional quantities."
+    locator: {type: section, value: "Chapter 4, §§4.2–4.7, pp. 34–47", label: "Causal models and adjustment"}
+    evidence:
+      kind: formal-derivation
+      confidence: well-supported
+      scope: "These topics are explicitly listed and developed in the inspected chapter sections."
+      assumptions: ["Identification depends on the causal model and its assumptions; adjustment is not an automatic consequence of fitting a regression."]
+      limitations: ["Only targeted sections were inspected; later methods such as frontdoor adjustment and do-calculus were not reviewed in depth."]
+    disposition: defer
+    disposition_rationale: "Retain as a candidate for a later mathematical deepening after the minimal DAG and intervention lesson is designed."
