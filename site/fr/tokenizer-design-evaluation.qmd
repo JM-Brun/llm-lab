@@ -114,6 +114,7 @@ Le compromis devient concret lorsqu'on met en regard la longueur des séquences 
 | Taille du vocabulaire | $V$ | $4V$ |
 | Longueur moyenne d'une séquence | 120 positions | 80 positions |
 | Table d'embeddings ($V\times d$) | $Vd$ | $4Vd$ |
+| Matrice de sortie (poids non liés ; stockage partagé s'ils sont liés) | $Vd$ | $4Vd$ |
 | Calcul de la projection de sortie (logits, par séquence d'entraînement) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Paires de positions à scorer dans l'attention dense (par tête et par couche) | $120^2$ | $80^2$ |
 
