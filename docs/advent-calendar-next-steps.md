@@ -1,68 +1,63 @@
 # Advent calendar — operational entry point
 
 **Status snapshot:** 2026-12-04  
-**Live source of truth:** GitHub issues and pull requests. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
+**Current focus:** editorial and technical completion of Days 01–10.  
+**Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
 
 ## Canonical documents and ownership
 
-- [Editorial specification](advent-calendar-editorial-redesign.md): approved independent-story promise, audience, slate and production principles.
+- [Editorial specification](advent-calendar-editorial-redesign.md): independent-story promise, audience, slate and production principles.
 - [Collection Content/Meta model](advent-calendar-model.md): shared model and 24-door index; it references, but does not replace, the canonical manifest and concept registry.
-- [Novice-review protocol](advent-calendar-novice-review.md): retained as historical methodology only. No independent reader sessions, external pilot or campaign are planned; collection issue #1926 is closed as `not_planned`.
-- [Pilot content drafts](advent-calendar-pilot-content.md): retained editorial source material; not a canonical lesson or a substitute for published pages.
+- [Canonical manifest](../data/calendars/advent-2026.yml): day order, questions, destinations, statuses and explicit crosswalk references.
+- [Novice-review protocol](advent-calendar-novice-review.md): historical methodology only. No independent reader sessions, external pilot or campaign are planned.
+- [Pilot content drafts](advent-calendar-pilot-content.md): editorial source material, not canonical lessons or a substitute for published pages.
 - [Thematic landscape](advent-calendar-thematic-landscape.md): candidate reservoir only; it does not extend or modify the approved 2026 slate.
 
-The superseded curriculum-summary design is retained in the [documentation archive](archive/retired-designs/advent-calendar-design.md). Earlier session-by-session execution notes are preserved in [the archived handoff](archive/operational-handoffs/advent-calendar-next-steps-history-2026-12-02.md).
+The superseded curriculum-summary design and earlier execution notes remain in the documentation archive.
 
 ## Current handoff — 2026-12-04
 
-**Collection availability:** 7/24 doors have accessible destinations in the bilingual site:
-- Day 01: published story.
-- Days 02, 19, 20, 21 and 22: previews, not editorial approvals.
-- Day 03: existing Deepen lesson accessible while its reuse audit remains open.
+The immediate objective is **not to produce as many doors as possible**. It is to finish the first ten with defensible intellectual value, clear ownership, no duplicate lessons, and explicit separation between source correctness, technical availability, rendered review and editorial approval.
 
-[PR #2087](https://github.com/JM-Brun/llm-lab/pull/2087) is merged. It integrates Days 19, 20 and 22 as bilingual calendar stories, Day 21 as a bilingual Deepen lesson, their bounded source records/extractions and responsive figures, and fixes the missing Day 19/20 entries in the explicit Quarto render list. The validation run passed 875 tests (1 skipped), Python/domain and source/page/concept/resource checks, full Quarto rendering, local links, rendered bilingual browser review and secret scanning.
+### Priority 0 — close existing gates before expanding
 
-**Next executable work:**
-1. **Owner editorial review of Days 19–22** (#1684–#1687). Review the scientific framing and narrative in the rendered FR/EN pages; record only concrete corrections. Optional device/assistive-technology observations remain manual and are not implied by CI.
-2. **Collection integrity and crosswalk** (#1513). Reconcile all 24 manifest destinations and explicit concept/computational associations against canonical registries; preserve intentional empty relations and planned doors. Do not infer links from title or prose mentions.
-3. **Continue the next authorized calendar batch** from the individual issues. Day 06 and Days 09–18, 23–24 still require their own scope/reuse decisions. In particular, a manifest `create` status is not authorization to draft; do not jump ahead of the owning issue.
-4. **Keep shared visual/accessibility work with its existing owners:** #1729 (Understand route), #1901 (Q/K/V and computational spine), #1928 (menu/resource map), #156 (asset provenance). Do not reproduce their checklists here.
+1. **Day 02 Skeleton View pilot — #2072 / merged PR #2073.** The bilingual implementation is merged and the narrative bodies were preserved. CI, Quarto and secret scanning passed, but the inspected browser artifact did not contain Day 02 captures. Inspect the actual FR/EN desktop and narrow-mobile pages (or run a targeted browser check), especially horizontal table scrolling, keyboard focus, Mermaid/MathJax and the recall block. Complete the bounded keyboard/heading/print/no-JavaScript check. Do not start Skeleton View batch 1 until this gate is recorded.
+2. **Day 03 tokenizer PR sequence — #1667, PRs #2093 and #2086.** PR #2093 is out of draft, but it is not validated: CI run [#9776](https://github.com/JM-Brun/llm-lab/actions/runs/47428160204) reports 875 passed, 1 skipped and 2 failed. Both failures are FR/EN generated-map freshness assertions; the tracked `compression-revision` projections omit the reverse related links to `tokenizer-design-evaluation` and `unicode-text` introduced by the tokenizer-page update. Python quality/domain checks and secret scanning passed; Quarto was still running at the last check. Regenerate the projections with the canonical command recorded in #1667, then rerun CI and Quarto; do not merge until both succeed. PR #2086 remains draft, diverged and non-mergeable: reconcile it only after #2093 is integrated, regenerate FR/EN map artifacts with the canonical generator, then rerun the full required checks. Keep Day 02 untouched and preserve the Day 03 comparison protocol, metrics and conclusions.
+3. **First-five collection review — #1664.** Reuse the page-specific evidence; do not repeat the audits. Remaining collection work is targeted rendered FR/EN inspection and explicit owner decisions on Day 03 and Day 04 reuse. Day 01 remains intact; Day 02 remains editorially frozen.
 
-The calendar's technical availability, reuse decision, editorial approval and learner validation are separate states. No independent reader campaign or external learner pilot is planned.
+### Priority 1 — finish the first ten in coherent order
 
-## Live owners
-
-| Concern | Owner | Current role |
+| Day | Owner | Current decision / next useful action |
 |---|---|---|
-| Collection coherence, manifest, crosswalk and publication coordination | [#1513](https://github.com/JM-Brun/llm-lab/issues/1513) | Collection-level owner; no duplicate day-level checklists |
-| First-five story-led quality and reuse coordination | [#1664](https://github.com/JM-Brun/llm-lab/issues/1664) | Cross-day editorial decisions; page owners retain local changes |
-| Day 01 — Zipf | [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) | Preserve current content; owner-led status decision and targeted rendered checks |
-| Day 02 — surprisal | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | Editorial freeze; fix only reproducible scientific/render/navigation defects |
-| Day 03 — tokenizer | [#1667](https://github.com/JM-Brun/llm-lab/issues/1667) | Existing lesson under reuse audit; no duplicate story |
-| Day 04 — representation geometry | [#1668](https://github.com/JM-Brun/llm-lab/issues/1668) | Preserve canonical content; responsive XOR fix integrated; owner decides reuse |
-| Day 05 — contextual representations | [#1669](https://github.com/JM-Brun/llm-lab/issues/1669) | Controlled fixed-continuation contrast integrated; owner decides reuse |
-| Day 06 — positional encoding | [#1671](https://github.com/JM-Brun/llm-lab/issues/1671) | Story and scientific/rendered acceptance; page remains planned |
-| Day 07 — Q/K/V | [#1672](https://github.com/JM-Brun/llm-lab/issues/1672) | Story/experiment; canonical destination is core Q/K/V, advanced page optional |
-| Day 08 — attention-score scaling | [#1673](https://github.com/JM-Brun/llm-lab/issues/1673) | Story and scientific/rendered acceptance |
-| Day 09 — softmax and statistical physics | [#1674](https://github.com/JM-Brun/llm-lab/issues/1674) | Approve the distinctive Boltzmann/Gibbs and partition-function scope before drafting |
-| Source/media rights | [#156](https://github.com/JM-Brun/llm-lab/issues/156) | Canonical owner for asset provenance and permissions |
-| Understand visual route | [#1729](https://github.com/JM-Brun/llm-lab/issues/1729) | Route-wide visual audit; do not duplicate page-level checks |
+| 01 — Zipf | [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) | Preserve the complete story and its accepted 20-minute indicative duration. PR #1896 is merged. Remaining: targeted published FR/EN desktop/mobile inspection, route media rights to #156, and record the owner's explicit status decision. Do not shorten or redistribute content. |
+| 02 — Surprisal | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | Narrative is frozen. PRs #1932 and #2010 are integrated; Skeleton View #2073 is merged. Only fix reproducible scientific, calculation, rendering, navigation or accessibility defects. Complete the #2072 pilot gate first. |
+| 03 — Tokenizer | [#1667](https://github.com/JM-Brun/llm-lab/issues/1667) | Reuse the existing tokenizer-design-evaluation lesson; no duplicate lesson. Inspect the missing final mobile/browser artifact from #2060. Finish #2093 checks, then reconcile #2086. Preserve all six multilingual studies and methodological caveats. Owner must decide whether this existing lesson is a standalone calendar door. |
+| 04 — Geometry of representations | [#1668](https://github.com/JM-Brun/llm-lab/issues/1668) | Preserve the mathematics and the distinctions representation / decodability / functional use. XOR responsive correction #2049 is integrated and inspected. Resolve #2086 after Day 03 sequencing; owner decides reuse of the existing lesson. Do not rewrite for symmetry. |
+| 05 — Contextual representations | [#1669](https://github.com/JM-Brun/llm-lab/issues/1669) | Preserve the fixed-continuation (collapsed) controlled contrast and explicitly conceptual figure. PRs #1817 and #1831 are integrated. Remaining: targeted published FR/EN inspection and owner decision on autonomous reuse; do not imply measured activations. |
+| 06 — Positional encoding as signal | [#1671](https://github.com/JM-Brun/llm-lab/issues/1671) | Story remains unpublished: both QMD front matters say `status: planned`, while the manifest says `page_status: in-progress`; do not reconcile that status until owner approval to publish. PR #1826 is merged and moved the Fourier-feature transfer exercise to existing Practice pages; it did not create or validate the story. Next: finish the bilingual story with explicit frequency/phase conventions and distinguish generic Fourier features from the original Transformer encoding. |
+| 07 — Q/K/V | [#1672](https://github.com/JM-Brun/llm-lab/issues/1672) | Reuse the core queries-keys-values lesson; advanced page remains optional. Q/K/V interventions and q-vector lab change are integrated (#1887); Practice navigation is reused. Remaining: reproducible FR/EN render, formula, figure and responsive checks. Do not create a duplicate story unless a distinct reader outcome is demonstrated. |
+| 08 — Attention scaling | [#1673](https://github.com/JM-Brun/llm-lab/issues/1673) | Keep reuse-audit. Source-level audit is now complete: under zero means, unit variances, within-dimension independence and independence across dimensions, the dot-product variance is `d_k`; Gaussianity is used only for the reproducible simulation. Do not rewrite the derivation again. Remaining: inspect published FR/EN rendering and record the owner's reuse/acceptance decision. |
+| 09 — Softmax and statistical physics | [#1674](https://github.com/JM-Brun/llm-lab/issues/1674) | The proposed `softmax-temperature-statistical-mechanics` destination does not exist. Existing `probabilites` / `probabilities` covers softmax and conditional distributions; its revision metadata points to `decoding-strategies` for temperature. Compare these sources first. Create a Deepen story only if the Boltzmann mapping (energy, inverse temperature, partition function, entropy) adds a distinct outcome; otherwise reuse canonical pages and remove the duplicate proposal. |
+| 10 — Causal information barrier | [#1675](https://github.com/JM-Brun/llm-lab/issues/1675) | The proposed `causal-information-flow` destination does not exist. Existing bilingual `causal-masking` already explains the `j ≤ i` rule, additive mask before softmax, shifted targets, autoregressive factorization and distinctions from padding/loss masks. Treat it as the reuse baseline. A new story needs a distinct controlled information-flow/leakage demonstration, not another triangular-mask explanation; distinguish computational order from causal inference. |
 
-## Current collection-level evidence
+### Priority 2 — collection reconciliation after day-level decisions
 
-- The canonical manifest contains 24 doors, each with a tracking issue and a page status. Calendar order is editorial/production order, not a reader prerequisite chain.
-- Seven doors are currently accessible: Day 01 published; Days 02, 19, 20, 21 and 22 previews; Day 03 existing Deepen lesson under reuse audit. Availability does not imply editorial approval.
-- The collection model indexes all 24 doors. Individual page models and crosswalks are maintained by their owning issues; use the current manifest and canonical registries rather than historical crosswalk counts in older comments.
-- Day 01's full content and 20-minute indicative duration are accepted by the owner; do not shorten it to meet a uniform target.
-- Day 02 is intentionally preserved. Day 03's existing Deepen lesson is accessible while reuse as a standalone door remains under review. Day 04's responsive XOR correction is integrated; reuse remains an owner decision.
-- Days 19, 20 and 22 have bilingual calendar story pages; Day 21 has a bilingual Deepen lesson. PR #2087 integrates these destinations and fixes the explicit Quarto render list. Their current status is preview, not editorial approval.
-- Day 06 remains planned and outside the render list. Day 09 and other later candidates remain subject to their own scope issues; a proposed `page_status: create` is not authorization to draft.
+- **#1513 owns collection coherence:** reconcile the 24-door manifest, page destinations, publication state and explicit concept/computational associations from the day owners. Do not infer a relation from a title or prose mention.
+- Resolve observed manifest/handoff status drift (notably Days 01–02) from the actual published destinations and owner decisions; do not change statuses merely because a file exists or a PR merged.
+- Keep the 24 stories independent. Calendar order is editorial/seasonal, not a prerequisite chain.
+- Reconcile old crosswalk snapshots from the current manifest and canonical registries; preserve intentional empty relations and planned doors.
+- Consume, but do not copy, the results of #1729 (Understand route), #1901 (Q/K/V), #1928 (menu/resource map) and #156 (asset provenance).
+
+### Skeleton View rollout — one owner, one gate
+
+[#2072](https://github.com/JM-Brun/llm-lab/issues/2072) is the sole owner of the shared Skeleton View contract and rollout. Day 02 is the pilot. Only after its rendered/accessibility gate passes should batch 1 (Days 01, 03, 04 and 05) be considered. Each skeleton must be derived from its actual story, preserve every narrative paragraph/result/source/qualification, and adapt its visual form to the subject. Later days 06–24 should be grouped by genuinely similar reasoning structures, not processed mechanically. No generator, flashcard system, new registry or per-day issue is authorized.
 
 ## Operating rules
 
-1. Read the latest state of the owning issue before acting; this snapshot is a navigation aid, not a live status mirror.
-2. Keep the 24 stories independent for readers. Chronological production does not create prerequisite edges.
-3. Reuse canonical lessons and dedicated Practice pages. Do not create duplicate concept pages, exercise hubs, registries or per-concept workflows.
+1. Read the latest owning issue and relevant PR before acting; this page is a routing aid, not a live mirror.
+2. Preserve useful content. Move or specialize material only when there is a clear destination and no information loss.
+3. Reuse canonical lessons and dedicated Practice pages. Do not create duplicate concept pages, exercise hubs, registries, crosswalks or per-concept workflows.
 4. Keep scientific correctness, technical checks, rendered/accessibility review and owner-led editorial approval as separate evidence.
 5. No independent novice review, external reader pilot or collection-wide human-validation campaign is planned. The owner performs editorial reading and approval progressively.
-6. Update the collection model and manifest only when an owning issue provides a verified decision; do not infer concept IDs or fill crosswalks by title matching.
+6. A manifest create status is not authorization to draft; a successful CI or merged PR is not editorial approval.
+7. Update the manifest and collection model only when an owning issue provides a verified decision. Never fill crosswalks by title matching.
