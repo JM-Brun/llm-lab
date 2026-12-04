@@ -19,7 +19,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: ["fr/universal-artificial-intelligence"]
-related: ["fr/entropy", "fr/cross-entropy", "fr/vraisemblance", "fr/llm-evolution", "fr/llm-computational-complexity"]
+related: ["fr/entropy", "fr/cross-entropy", "fr/vraisemblance", "fr/tokenizer-design-evaluation", "fr/unicode-text", "fr/llm-evolution", "fr/llm-computational-complexity"]
 tags: ["type:concept-bridge", "destination:deepen", "topic:compression", "level:core", "language:fr", "status:published"]
 -->
 
@@ -68,6 +68,16 @@ L^*(x_{1:T})=-\sum_{t=1}^{T}\log_2 p(x_t\mid x_{<t}).
 $$
 
 **Lecture :** plus le modèle attribue une probabilité élevée au token observé, moins son coût idéal est élevé. La cross-entropy moyenne mesure ce coût moyen sous une distribution de données et une convention de logarithme données.
+
+### Nombre de tokens et longueur binaire : deux calculs différents
+
+Un tokenizer transforme le texte en une suite de symboles appartenant à un vocabulaire. Il ne choisit pas, à lui seul, le code binaire qui stockera cette suite.
+
+Supposons un vocabulaire de taille $V$ et une séquence de $T$ tokens. Avec un codage à largeur fixe compact, chaque identifiant nécessite $\lceil\log_2 V\rceil$ bits ; la séquence occupe alors $T\lceil\log_2 V\rceil$ bits, hors en-tête et métadonnées. En pratique, un logiciel peut stocker chaque identifiant dans un entier de 16 ou 32 bits : la taille du fichier dépend alors aussi du format de stockage.
+
+Un codage prédictif exploite au contraire les probabilités conditionnelles. Sa longueur idéale est $-\sum_t\log_2 p(x_t\mid x_{<t})$ bits. Deux séquences contenant le même nombre de tokens peuvent donc avoir des coûts idéaux différents, et deux tokenizers qui produisent des nombres de tokens différents ne peuvent pas être classés sur ce seul critère.
+
+Pour parler de compression du texte, il faut comparer le flux binaire effectivement produit à une référence explicite — par exemple les octets UTF-8 du texte initial — sur exactement le même contenu. Il faut également préciser si le modèle, le tokenizer et le décodeur sont déjà partagés ou si leur transmission est comptée. La page [Concevoir et évaluer un tokenizer](tokenizer-design-evaluation.qmd) examine la densité de segmentation ; la page [Unicode, UTF-8 et normalisation](unicode-text.qmd) détaille la représentation du texte source.
 
 ::: {.callout-warning title="Une probabilité ne suffit pas à décompresser"}
 Il faut un codeur et un décodeur compatibles (par exemple arithmétiques), le même modèle, le même tokenizer, le même ordre des symboles et des conventions numériques identiques. Le décodage doit reconstruire exactement la séquence. Générer une continuation plausible n'est pas décompresser le corpus. Les poids du LLM ne sont pas une archive littérale du corpus d'entraînement : ils paramètrent un modèle de probabilité, sans constituer un protocole de restitution exacte.
