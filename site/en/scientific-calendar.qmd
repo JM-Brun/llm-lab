@@ -31,11 +31,11 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 
 ## Open a door
 
-Doors 1, 2, and 3 are accessible: one published story, one in-progress preview, and one existing Deepen lesson whose reuse remains under review. The other doors show their planned topic and editorial status.
+Doors 1, 2, 3, and 19–22 are accessible: one published story, five previews, and one existing Deepen lesson whose reuse remains under review. An accessible preview is not editorial approval.
 
-<div class="advent-progress" role="status" aria-label="Three doors accessible out of twenty-four: one published story, one existing lesson under reuse review, and one preview">
-  <div class="advent-progress__label"><strong>3 / 24</strong><span>accessible · 1 published story, 1 lesson under reuse review, 1 preview</span><span class="advent-progress__note">All 24 doors remain listed year-round.</span></div>
-  <div class="advent-progress__track" aria-hidden="true"><span style="width:12.5%"></span></div>
+<div class="advent-progress" role="status" aria-label="Seven doors accessible out of twenty-four: one published story, five previews, and one existing lesson under reuse review">
+  <div class="advent-progress__label"><strong>7 / 24</strong><span>accessible · 1 published story, 5 previews, 1 lesson under reuse review</span><span class="advent-progress__note">All 24 doors remain listed year-round.</span></div>
+  <div class="advent-progress__track" aria-hidden="true"><span style="width:29.1667%"></span></div>
 </div>
 
 <div class="advent-calendar-grid" aria-label="2026 Advent calendar, 24 doors in chronological order">
