@@ -68,7 +68,11 @@ Le tableau ci-dessous reprend les résultats RefinedWeb de la figure 1. Les inte
 | Décroissance cosinus, sans réglage par taille | 0,571 [0,56 ; 0,59] | 0,998 | 183 B [152 B ; 240 B] |
 | Réglage de l’optimiseur, sans décroissance | 0,497 [0,49 ; 0,50] | 0,997 | 77 B [70 B ; 86 B] |
 
-<caption>Résultats RefinedWeb rapportés dans Porian et al. (2024). T = milliers de milliards de paramètres ; B = milliards. Les intervalles sont ceux de l’étude, pas des intervalles recalculés ici.</caption>
+*Résultats RefinedWeb rapportés dans Porian et al. (2024). T = milliers de milliards de paramètres ; B = milliards. Les intervalles sont ceux de l’étude, pas des intervalles recalculés ici.*
+
+![Estimations de l’exposant de la loi compute-optimal et intervalles de confiance à 95 % dans les cinq configurations de l’étude.](../images/advent-scaling-law-exponents-fr.svg){#fig-scaling-law-exponents-fr fig-alt="Cinq estimations de l’exposant a, de 0,835 à 0,497. Les segments représentent les intervalles de confiance à 95 % publiés par les auteurs." width=100%}
+
+*Les deux dernières configurations partent du warmup corrigé et correspondent à deux variantes distinctes, pas à deux étapes successives.*
 
 Les changements ne forment pas une simple succession de cinq corrections indépendantes. La reproduction de Kaplan est d’abord corrigée en comptant les FLOPs de la tête de sortie, puis en adaptant la durée du warmup. À partir de cette configuration, les auteurs examinent deux variantes : appliquer une décroissance cosinus sans réglage spécifique par taille, ou régler le taux d’apprentissage, la taille du batch et le paramètre \(\beta_2\) d’AdamW sans décroissance du taux.
 
