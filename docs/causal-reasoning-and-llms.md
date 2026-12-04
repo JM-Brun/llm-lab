@@ -149,6 +149,12 @@ The repository already has a substantial, separate interpretability workstream. 
 These issues have narrower and more mature scopes than the general pedagogical proposal in this document. The present document supplies the conceptual framing and the audit of learner-facing material; it does not supersede their source review, ontology decisions, or experiment ownership. Reuse their evidence and decisions when the corresponding work resumes. Do not create a duplicate issue for activation patching or circuit validation.
 
 
+### Bilingual Deepen integration
+
+A compact bilingual Deepen page has been drafted at `site/fr/causal-inference.qmd` and `site/en/causal-inference.qmd`, and linked from the existing Deepen maps under “Scale and research questions”. It introduces potential outcomes, causal DAG assumptions, confounding, interventions, identification assumptions, and bounded LLM examples. It deliberately does not expand the existing probability, causal-masking, experimental-evaluation, or attention lessons.
+
+The new terms remain source-local for now. The existing `causal-mask` concept is not repurposed, and no new canonical concepts or relation types are added until cross-page reuse justifies promotion.
+
 ### Detailed source review and worked example
 
 The first targeted source review is now recorded in [the causal-inference foundations dossier](source-reviews/causal-inference-foundations-2026-12.md). Two sources are registered with source-scoped extractions:
