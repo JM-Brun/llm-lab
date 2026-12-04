@@ -74,9 +74,9 @@ Le tokenizer transforme le texte en unités discrètes du vocabulaire. Les IDs i
 
 ### Trace de segmentation — comparer deux encodages {#ex-text-data-tokenizer-segmentation}
 
-Cette trace est volontairement limitée au découpage : elle affiche les fragments, le nombre de tokens et le rapport tokens/octet pour un même texte. Elle ne présente ni les identifiants internes ni les vecteurs.
+Cette trace est volontairement limitée au découpage : elle affiche les fragments, le nombre de tokens et le rapport tokens/octet pour un même texte. Elle montre aussi le découpage réel du mot isolé « situation » par deux encodages BPE. Elle ne présente ni les identifiants internes ni les vecteurs.
 
-Installez la version figée avec `python -m pip install tiktoken==0.14.0`.
+Installez la version figée avec `python -m pip install tiktoken==0.14.0`. Les encodages `gpt2` et `cl100k_base` sont deux tokenizers BPE au niveau des octets ; leurs frontières ne sont pas des découpages morphologiques garantis.
 
 Les fragments sont affichés sous forme d'octets, et non décodés séparément : une frontière de token peut tomber au milieu de l'encodage UTF-8 d'un caractère. On concatène les fragments avant de décoder pour vérifier la reconstruction exacte.
 
@@ -84,19 +84,30 @@ Les fragments sont affichés sous forme d'octets, et non décodés séparément 
 import tiktoken
 
 prefix = "C'est une bonne situation, ça, scribe ?"
+word = "situation"
 n_bytes = len(prefix.encode("utf-8"))
 expected_counts = {"gpt2": 15, "cl100k_base": 11}
 
 for name, expected_count in expected_counts.items():
     encoding = tiktoken.get_encoding(name)
+
+    # La phrase complète permet de comparer les longueurs sur le même contexte.
     sequence = encoding.encode(prefix)
     fragments = [encoding.decode_single_token_bytes(item) for item in sequence]
 
     assert len(fragments) == expected_count
     assert b"".join(fragments).decode("utf-8") == prefix
 
-    print(f"{name}: {len(fragments)} tokens / {n_bytes} octets")
-    print("  fragments (octets):", fragments)
+    # Le mot isolé rend visibles les frontières choisies par le tokenizer.
+    word_ids = encoding.encode(word)
+    word_fragments = [
+        encoding.decode_single_token_bytes(item) for item in word_ids
+    ]
+    assert b"".join(word_fragments).decode("utf-8") == word
+
+    print(f"{name}: {len(fragments)} tokens pour la phrase / {n_bytes} octets")
+    print("  fragments de la phrase (octets):", fragments)
+    print(f"  situation: {len(word_ids)} tokens -> {word_fragments}")
     print(f"  tokens/octet: {len(fragments) / n_bytes:.3f}")
 ```
 
