@@ -60,7 +60,7 @@ Le bon tokenizer ne minimise pas un compteur isolé : il équilibre longueur des
 
 ## Un même mot, quatre façons de le découper
 
-Reprenons un mot de la phrase qui accompagne cette page : *situation*. Un tokenizer transforme le texte en unités auxquelles il associe des identifiants. Ces unités sont les **tokens**. Selon le vocabulaire et la méthode utilisés, un token peut représenter un mot entier, un fragment de mot, un caractère ou une séquence d'octets.
+Dans « C'est une bonne situation, ça, scribe ? », le mot *situation* suffit à illustrer le problème. Un tokenizer transforme le texte en unités auxquelles il associe des identifiants. Ces unités sont les **tokens**. Selon le vocabulaire et la méthode utilisés, un token peut représenter un mot entier, un fragment de mot, un caractère ou une séquence d'octets.
 
 Un **sous-mot** est un fragment de mot. Il devient un token lorsque le tokenizer l'a retenu comme unité de son vocabulaire. Les deux notions sont liées, mais ne sont pas synonymes : *sous-mot* décrit la forme d'un fragment ; *token* désigne l'unité effectivement encodée par le tokenizer.
 
