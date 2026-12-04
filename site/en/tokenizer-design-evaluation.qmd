@@ -58,25 +58,47 @@ By the end of this page, you will be able to:
 - interpret metrics and studies of multilingual disparities with appropriate caution.
 :::
 
-## One text, three segmentations
+## One word, four ways to segment it
 
-A token is not necessarily a whole word: depending on the available vocabulary, a word may remain one unit or be split into reusable fragments. Take two occurrences of the same word: **unbelievable unbelievable**. To isolate the effect of segmentation, compare three schematic segmentations. They are constructed for explanation; they do not claim to reproduce any production tokenizer. In real tokenizers, boundaries may also depend on spaces and punctuation; they do not necessarily coincide with word boundaries.
+Let's take a word from the sentence that accompanies this page: *situation*. A tokenizer turns text into units and assigns each unit an ID. These units are **tokens**. Depending on the vocabulary and method, a token may represent a whole word, part of a word, a character, or a sequence of bytes.
 
-| Segmentation | Sequence for the two occurrences | Token positions | Distinct units in this toy vocabulary |
-|---|---|---:|---:|
-| Characters | `u n b e l i e v a b l e` × 2 | 24 | 8 |
-| Subwords A | `un · believable` × 2 | 4 | 2 |
-| Subwords B | `un · believ · able` × 2 | 6 | 3 |
+A **subword** is a fragment of a word. It becomes a token when the tokenizer includes it as a vocabulary unit. The terms are related, but they are not interchangeable: *subword* describes the form of a fragment; *token* is the unit actually encoded by the tokenizer.
 
-![The same string can be represented by two or three fragments depending on the segmentation. Explanatory diagram, not an identified production tokenizer.](../images/tokenization-language-cost.svg){fig-alt="The text unbelievable is segmented as un plus believable in segmentation A, and as un plus believ plus able in segmentation B." fig-cap="For the same source text, the number of positions depends on the vocabulary and segmentation strategy." width=95%}
+Compare four schematic segmentations. To make the comparison clear, each displayed block represents one token:
 
-Character-level segmentation uses few distinct entries but produces a long sequence. Subwords shorten the sequence by adding vocabulary units. This example measures neither bit-level compression nor model quality: it makes a representation trade-off visible.
+| Strategy | Segmentation of `situation` | Tokens |
+|---|---|---:|
+| **A — Characters** | `s · i · t · u · a · t · i · o · n` | 9 |
+| **B — Whole word** | `situation` | 1 |
+| **C — Two subwords** | `situ · ation` | 2 |
+| **D — Three subwords** | `si · tu · ation` | 3 |
 
-For a single occurrence of *unbelievable*, the text contains 12 UTF-8 bytes (the characters in this example are ASCII). Character-level segmentation therefore gives $12/12=1$ token per byte; the two subword segmentations give $2/12=1/6$ and $3/12=1/4$ token per byte, respectively. The inverse ratios are 1, 6, and 4 bytes per token. This makes the metric concrete, but it still does not measure compression in bits: it specifies neither a binary code nor a probabilistic model, and it does not generalize to Unicode text whose characters may occupy multiple bytes.
+![Four schematic segmentations of situation: nine characters, the whole word, two fragments, and three fragments.](../images/tokenization-language-cost.svg){fig-alt="Four rows represent situation as nine characters, one whole block, two blocks situ and ation, then three blocks si, tu, and ation." fig-cap="Four granularities for the same word. Segmentations B, C, and D are constructed examples, not tokenizer outputs." width=95%}
 
-This ratio should not be confused with surprisal or entropy: surprisal is defined from an event's probability, while entropy averages surprisal under a distribution. A tokens-per-byte rate is neither; see [Measuring the unexpected](surprisal-information-content.qmd).
+Strategies C and D do not claim to recover French morphemes. They simply illustrate two subword granularities: D subdivides the first fragment of C. A learned tokenizer may produce different, sometimes less intuitive boundaries. B is also an idealized baseline: a real tokenizer is not required to keep this word as a single token.
 
-A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the `gpt2` encoding produces 15 tokens and `cl100k_base` produces 11 with `tiktoken==0.14.0`; both decode back to the exact original text. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. The denominator covers the entire prefix, including spaces and punctuation, because it is the text actually encoded. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) reproduces this observation.
+**Start by counting.** *Situation* has 9 letters. Since these letters are ASCII, the word also occupies 9 UTF-8 bytes: in this example, one letter corresponds to one byte.
+
+The four strategies therefore produce 9, 1, 2, and 3 tokens for the same text. The source text stays the same; only the granularity of its representation changes.
+
+**Now compare their lengths.** Divide the number of tokens by the word's 9 bytes:
+
+| Strategy | Calculation | Tokens per byte |
+|---|---:|---:|
+| A — Characters | $9/9$ | 1 |
+| B — Whole word | $1/9$ | $1/9$ |
+| C — Two subwords | $2/9$ | $2/9$ |
+| D — Three subwords | $3/9$ | $1/3$ |
+
+The inverse ratio gives the same comparison in the other direction: 1, 9, 4.5, and 3 bytes per token, respectively.
+
+We should also distinguish **sequence length** from **vocabulary size**. For this single word, strategies A, B, C, and D use 7, 1, 2, and 3 distinct units, respectively. These are the entries in this example's toy vocabulary; the counts 9, 1, 2, and 3 measure sequence length. In a real corpus, the vocabulary is built from the full collection of texts.
+
+This calculation measures **segmentation density**: how many tokens are needed to represent a given amount of text. It does not measure compression in bits. To discuss information-theoretic compression, we would also need to specify a binary code and a probabilistic model. And with other Unicode characters, one character may occupy several bytes.
+
+Token count and information content are therefore different things. Surprisal and entropy depend on probabilities, not on token counts alone; see [Measuring the unexpected](surprisal-information-content.qmd).
+
+A reproducible trace complements this constructed example: on the same French prefix, “C'est une bonne situation, ça, scribe ?”, the BPE encodings `gpt2` and `cl100k_base` produce 15 and 11 tokens, respectively, with `tiktoken==0.14.0`; both decode back to the exact original text. The trace also displays, separately, the actual fragments assigned to the word “situation” by each tokenizer. This prefix contains 40 UTF-8 bytes, so the rates are $15/40=0.375$ and $11/40=0.275$ tokens per byte, or about 2.67 and 3.64 bytes per token. The denominator covers the entire prefix, including spaces and punctuation, because it is the text actually encoded. This observation shows that sequence length depends on the selected encoding even when the text is fixed. It does not identify a winner: one short sentence is not a representative corpus, and this count measures neither downstream quality nor total model cost. The [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace) reproduces this observation.
 
 In a Transformer, fewer positions can reduce sequence-processing cost, including attention cost. A larger vocabulary, however, increases vocabulary-indexed parameter storage and, depending on the architecture, output-projection cost. **Reducing the token count therefore does not automatically make the whole system cheaper.**
 
