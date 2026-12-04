@@ -11,5 +11,4 @@
 <path d="M510 98V412" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="8 7"/>
 <g font-family="sans-serif" fill="#20352a"><text x="40" y="88" font-size="15">Error</text><text x="510" y="444" text-anchor="middle" font-size="15">Interpolation threshold</text><text x="510" y="470" text-anchor="middle" font-size="13" fill="#52645a">critical region (schematic)</text><text x="505" y="500" text-anchor="middle" font-size="17">Increasing effective complexity →</text></g>
 <g font-family="sans-serif" font-size="16"><line x1="660" y1="70" x2="700" y2="70" stroke="#8a5a2b" stroke-width="5"/><text x="710" y="76" fill="#20352a">Test error</text><line x1="660" y1="100" x2="700" y2="100" stroke="#28734d" stroke-width="5"/><text x="710" y="106" fill="#20352a">Training error</text></g>
-<text x="42" y="490" font-family="sans-serif" font-size="12" fill="#52645a">Conceptual schematic — no values or curves taken from a published experiment</text>
 </svg>
