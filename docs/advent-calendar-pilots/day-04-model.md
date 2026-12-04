@@ -40,7 +40,7 @@ Le fil narratif ne doit pas présenter XOR comme un modèle miniature de l'inter
 - `exercises-foundations` — exercices de distinction entre décodabilité linéaire et utilisation fonctionnelle.
 
 **Relations explicatives à préserver :**
-- Les activations analysées sont des états internes associés à un point d'extraction et à une couche déterminés. Dans le graphe computationnel, elles se rattachent aux entrées de blocs et aux états cachés contextualisés ; elles ne doivent pas être confondues avec les embeddings initiaux avant contextualisation.
+- Les activations analysées sont des états internes associés à un point d'extraction et à une couche déterminés. Le crosswalk les situe dans les états cachés contextualisés ; il faut préciser le point d'extraction pour distinguer les états initiaux, avant les blocs, des états transformés par les blocs.
 - la séparabilité linéaire est relative à un espace de caractéristiques et à une représentation donnée ;
 - la géométrie des directions dépend aussi du produit scalaire : un changement inversible de coordonnées préserve la séparabilité linéaire si le décodeur est transformé en conséquence, mais ne préserve généralement pas les angles ni les similarités cosinus ;
 - XOR n'est pas séparable par une droite dans ses coordonnées d'entrée ; après ajout de la caractéristique produit, les points sont séparables dans l'espace transformé ;
@@ -118,7 +118,7 @@ model:
     - en/cosine-similarity
   computational_graph:
     source: data/computational-graph.yml
-    analyzed_nodes: [transformer-block-input, contextualized-hidden-states]
+    analyzed_nodes: [contextualized-hidden-states]
   related_models:
     computational_spine: docs/canonical-computational-spine.md
   tags:
@@ -136,7 +136,7 @@ model:
 - Le niveau avancé des pages décrit la profondeur scientifique ; il ne crée aucun prérequis vers les portes précédentes.
 - `contextualized-representation` est un concept de contexte, pas une association de ressource : la page étudie la géométrie et l'interprétation d'activations, elle ne définit pas la représentation contextualisée.
 - Conserver `associated_concepts: []` tant qu'aucun concept canonique existant ne décrit précisément l'objet propre de cette page ; ne pas créer un concept de linéarité ou de probing uniquement pour remplir le champ.
-- Les nœuds `transformer-block-input` et `contextualized-hidden-states` situent les activations dans le calcul ; ils ne sont ni des prérequis pédagogiques ni de nouvelles notions du registre.
+- Le nœud `contextualized-hidden-states` situe les activations dans le calcul ; il n'est ni un prérequis pédagogique ni une nouvelle notion du registre.
 - Conserver la séparation entre représentation linéaire, décodabilité linéaire et usage fonctionnel dans chaque langue.
 - La visualisation XOR et le script valident un exemple mathématique jouet, pas une hypothèse sur un LLM.
 - L'expérience de probing/généralisation reste une proposition tant qu'un protocole précis n'a pas été exécuté et documenté.
