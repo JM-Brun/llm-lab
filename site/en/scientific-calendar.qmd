@@ -99,12 +99,12 @@ Doors 1, 2, 3, and 19–22 are accessible: one published story, five previews, a
   <a class="advent-door advent-door--open advent-door--mechanisms" href="advent-calendar-story-day-20.qmd" aria-label="Day 20, preview: When does an optimization step become too large?">
   <span class="advent-door__top"><span>December 20</span><span class="advent-door__status">Preview · under review</span></span><span class="advent-door__number">20</span><span class="advent-door__title">When does an optimization step become too large?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Learning rate · Curvature</span><strong>Open ↗</strong></span>
   </a>
-  <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 21, in preparation : When a model gets worse before it gets better">
-  <span class="advent-door__top"><span>December 21</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">21</span><span class="advent-door__title">When a model gets worse before it gets better</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Double descent</span></span>
-  </div>
-  <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 22, in preparation : Do larger models become predictable?">
-  <span class="advent-door__top"><span>December 22</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">22</span><span class="advent-door__title">Do larger models become predictable?</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Scaling laws</span></span>
-  </div>
+  <a class="advent-door advent-door--open advent-door--research" href="double-descent.qmd" aria-label="Day 21, preview: When a model gets worse before it gets better">
+  <span class="advent-door__top"><span>December 21</span><span class="advent-door__status">Preview · under review</span></span><span class="advent-door__number">21</span><span class="advent-door__title">When a model gets worse before it gets better</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Double descent</span><strong>Open ↗</strong></span>
+  </a>
+  <a class="advent-door advent-door--open advent-door--research" href="advent-calendar-story-day-22.qmd" aria-label="Day 22, preview: What does a scaling law really predict?">
+  <span class="advent-door__top"><span>December 22</span><span class="advent-door__status">Preview · under review</span></span><span class="advent-door__number">22</span><span class="advent-door__title">What does a scaling law really predict?</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>Scaling laws · Extrapolation</span><strong>Open ↗</strong></span>
+  </a>
   <div class="advent-door advent-door--planned advent-door--research" aria-label="Day 23, in preparation : What if the model could look things up?">
   <span class="advent-door__top"><span>December 23</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">23</span><span class="advent-door__title">What if the model could look things up?</span><span class="advent-door__bottom"><span class="advent-door__topic">Generalization & systems</span><span>RAG · External memory</span></span>
   </div>
