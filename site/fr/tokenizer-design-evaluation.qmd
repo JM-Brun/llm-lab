@@ -64,7 +64,7 @@ Dans « C'est une bonne situation, ça, scribe ? », le mot *situation* suffit �
 
 Un **sous-mot** est un fragment de mot. Il devient un token lorsque le tokenizer l'a retenu comme unité de son vocabulaire. Les deux notions sont liées, mais ne sont pas synonymes : *sous-mot* décrit la forme d'un fragment ; *token* désigne l'unité effectivement encodée par le tokenizer.
 
-Comparons quatre segmentations schématiques. Pour rendre la comparaison lisible, chaque bloc représente ici un token :
+Comparons quatre segmentations schématiques. Le tableau suffit ici à rendre visibles les différentes granularités : une figure qui reprendrait les mêmes blocs et les mêmes nombres n'ajouterait pas d'information.
 
 | Stratégie | Découpage de `situation` | Tokens |
 |---|---|---:|
@@ -72,8 +72,6 @@ Comparons quatre segmentations schématiques. Pour rendre la comparaison lisible
 | **B — Mot entier** | `situation` | 1 |
 | **C — Deux sous-mots** | `situ · ation` | 2 |
 | **D — Trois sous-mots** | `si · tu · ation` | 3 |
-
-![Quatre segmentations schématiques du mot situation : neuf caractères, le mot entier, deux fragments et trois fragments.](../images/tokenization-language-cost-fr.svg){fig-alt="Quatre lignes représentent situation avec neuf caractères, un bloc entier, deux blocs situ et ation, puis trois blocs si, tu et ation." fig-cap="Quatre granularités pour un même mot. Les segmentations B, C et D sont des exemples construits, pas des sorties de tokenizer." width=95%}
 
 Les stratégies C et D ne prétendent pas retrouver les morphèmes du français. Elles illustrent seulement deux granularités de sous-mots : D subdivise davantage le premier fragment de C. Un tokenizer appris peut produire d'autres frontières, parfois moins intuitives. B est également une baseline idéale : un tokenizer réel n'est pas tenu de conserver ce mot comme un token unique.
 
@@ -98,17 +96,30 @@ Ce calcul mesure une **densité de segmentation** : combien de tokens sont néce
 
 Le nombre de tokens et la quantité d'information sont donc deux choses différentes. Le surprisal et l'entropie reposent sur des probabilités, pas sur le seul comptage des tokens ; voir [Mesurer l'inattendu](surprisal-information-content.qmd).
 
-Une trace reproductible complète cet exemple construit : sur le même préfixe français, « C'est une bonne situation, ça, scribe ? », les encodages BPE `gpt2` et `cl100k_base` produisent respectivement 15 et 11 tokens avec `tiktoken==0.14.0` ; les deux décodages restituent exactement le texte. La trace affiche aussi, séparément, le découpage réel du mot « situation » lorsqu'il est encodé isolément par chacun de ces deux tokenizers. Ce préfixe compte 40 octets UTF-8 : les taux sont donc $15/40=0{,}375$ et $11/40=0{,}275$ token par octet, soit environ 2,67 et 3,64 octets par token. Le dénominateur porte sur le préfixe entier, espaces et ponctuation compris, puisqu'il s'agit du texte réellement encodé. Cette observation montre que la longueur dépend bien de l'encodage choisi, même à texte fixé. Elle ne désigne pas un gagnant : une phrase courte ne représente pas un corpus, et ce comptage ne mesure ni la qualité en aval ni le coût total d'un modèle. La [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace) permet de reproduire cette observation.
+Passons maintenant à une phrase complète : « C'est une bonne situation, ça, scribe ? ». Les deux encodages BPE réels produisent les résultats suivants avec `tiktoken==0.14.0` :
 
-Dans un Transformer, moins de positions peut réduire le coût de traitement de la séquence, notamment celui de l'attention. En revanche, un vocabulaire plus grand augmente le stockage des paramètres indexés par le vocabulaire et, selon l'architecture, le coût de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
+| Encodage | Tokens pour la phrase | Octets UTF-8 | Tokens par octet | Reconstruction |
+|---|---:|---:|---:|---|
+| `gpt2` | 15 | 40 | 0,375 | Exacte |
+| `cl100k_base` | 11 | 40 | 0,275 | Exacte |
 
-La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut mesurer les effets des segments au-delà du seul nombre de tokens. Les mécanismes qui construisent ces segments sont présentés dans [Stratégies de tokenisation](tokenization-strategies.qmd).
+Le tableau compare le même texte, espaces et ponctuation compris. Il répond à la question « combien de tokens sont nécessaires ? » ; il ne prétend pas afficher les frontières exactes des tokens. Celles-ci, ainsi que les fragments du mot isolé « situation », restent consultables dans la [trace pratique de segmentation](exercises-text-data.qmd#tokenizer-segmentation-trace), qui permet de reproduire les résultats. Cette phrase courte ne représente pas un corpus et ne mesure ni la qualité en aval ni le coût total d'un modèle.
 
-Dans le schéma, $d$ désigne la **dimension cachée** : la largeur des représentations internes du modèle. Elle est supposée fixe lorsque l'on isole les effets de $T$ et $V$.
+Notons dès maintenant les grandeurs qui serviront à raisonner sur les coûts :
 
-![Un tokenizer agit sur trois dimensions distinctes : longueur de séquence, taille du vocabulaire et qualité en aval.](../images/tokenizer-tradeoffs-fr.svg){fig-alt="Le même corpus passe dans un tokenizer. Selon le choix, la longueur de séquence T peut diminuer et la taille du vocabulaire V augmenter. Ces changements influencent des coûts distincts ; la qualité en aval doit être mesurée séparément sur des tâches, langues et budgets comparables." fig-cap="La longueur, le vocabulaire et la qualité répondent à trois questions différentes : aucun ratio unique ne résume le choix d'un tokenizer." width=100%}
+- $T$ : longueur de la séquence, c'est-à-dire le nombre de positions-token ;
+- $V$ : taille du vocabulaire, c'est-à-dire le nombre d'unités distinctes disponibles ;
+- $d$ : dimension cachée, largeur des représentations internes du modèle.
 
-On suivra donc trois grandeurs distinctes : **T** (nombre de positions), **V** (taille du vocabulaire) et la qualité mesurée sur les tâches visées.
+Pour isoler les effets de $T$ et $V$, nous maintiendrons $d$ constant. Cette hypothèse simplifie la comparaison ; elle ne signifie pas que tous les modèles réels ont la même dimension.
+
+Dans un Transformer, réduire $T$ peut diminuer le coût du traitement de la séquence, notamment celui de l'attention. En revanche, augmenter $V$ accroît le stockage des paramètres indexés par le vocabulaire et peut augmenter le coût de la projection de sortie. **Réduire le nombre de tokens ne rend donc pas automatiquement le système moins coûteux.**
+
+La question de conception devient : quelle segmentation donne un bon compromis pour les langues, les textes, l'architecture et le budget visés ? Pour y répondre, il faut distinguer les différents chemins de coûts plutôt que de s'en tenir au nombre de tokens.
+
+![Deux chemins de coûts liés à la tokenisation : la longueur de séquence T agit sur le traitement des positions et le cache KV ; la taille V agit sur les paramètres du vocabulaire et la projection de sortie.](../images/tokenizer-cost-paths-fr.svg){fig-alt="Le chemin T relie la longueur de séquence au coût de l'attention, à la mémoire du cache KV et à la fenêtre de contexte. Le chemin V relie la taille du vocabulaire au stockage des embeddings et au calcul de la projection de sortie. La qualité en aval est mesurée séparément." fig-cap="Deux familles de coûts, plus une mesure de qualité indépendante. Les effets se combinent dans le système ; aucun chemin ne suffit à lui seul à établir le coût total." width=100%}
+
+On suivra donc trois dimensions distinctes : la longueur $T$, la taille du vocabulaire $V$ et la qualité mesurée sur les tâches visées.
 
 ## 1. Taille du vocabulaire : architecture et budget
 
