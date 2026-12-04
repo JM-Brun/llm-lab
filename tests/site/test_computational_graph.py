@@ -239,6 +239,7 @@ def test_views_must_resolve_nodes_edges_and_branch_membership() -> None:
 
     assert any("endpoint outside the view" in error for error in errors)
 
+
 def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> None:
     """Keep optional page-model crosswalks anchored to the canonical graph."""
     root = Path(__file__).resolve().parents[2]
@@ -247,7 +248,7 @@ def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> No
     )
     node_ids = {node["id"] for node in registry["nodes"]}
     model_paths = sorted((root / "docs" / "advent-calendar-pilots").glob("day-*-model.md"))
-    yaml_blocks = re.compile(r"~~~yaml\\s*\\n(.*?)\\n~~~", re.DOTALL)
+    yaml_blocks = re.compile(r"~~~yaml\s*\n(.*?)\n~~~", re.DOTALL)
     checked_models = 0
 
     for path in model_paths:
