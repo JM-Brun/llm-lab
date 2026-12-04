@@ -130,7 +130,7 @@ Taking the negative logarithm turns the product into a sum of conditional surpri
 
 - In the toy distribution, entropy is about $H_2(X\mid c)=1.57$ bits, compared with a surprisal of $0.737$ bit for “Vous”: an average can exceed the value associated with one particular outcome.
 - The target “Vous” receives $p_\theta(\text{Vous}\mid c)=0.60$, so $I_\theta\approx0.737$ bit.
-- For the three illustrative tokens “Vous”, “savez”, “,”, the fictional conditional probabilities $0.60$, $0.50$, and $0.80$ give a joint probability of $0.24$ and a total surprisal of about $2.06$ bits.
+- In the toy calculation, the three displayed units “Vous”, “savez”, “,” are treated as three tokens. With fictional conditional probabilities $0.60$, $0.50$, and $0.80$, they give a joint probability of $0.24$ and a total surprisal of about $2.06$ bits; actual token boundaries depend on the tokenizer.
 - The logarithm base fixes the unit: base 2 → bits; base $e$ → nats; base 10 → hartleys.
 
 **Limits to remember**
