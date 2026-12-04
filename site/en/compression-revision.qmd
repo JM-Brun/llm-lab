@@ -19,7 +19,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: ["en/universal-artificial-intelligence"]
-related: ["en/entropy", "en/cross-entropy", "en/likelihood", "en/llm-evolution", "en/llm-computational-complexity"]
+related: ["en/entropy", "en/cross-entropy", "en/likelihood", "en/tokenizer-design-evaluation", "en/unicode-text", "en/llm-evolution", "en/llm-computational-complexity"]
 tags: ["type:concept-bridge", "destination:deepen", "topic:compression", "level:core", "language:en", "status:published"]
 -->
 
@@ -69,7 +69,17 @@ $$
 
 **Interpretation:** the higher the probability assigned to an observed token, the lower its ideal code cost. Average cross-entropy measures this average cost under a given data distribution and logarithm convention.
 
-::: {.callout-warning title="A probability distribution is not enough to decompress"}
+### Token count and binary code length are different calculations
+
+A tokenizer turns text into a sequence of symbols from a vocabulary. It does not, by itself, choose the binary code used to store that sequence.
+
+Suppose the vocabulary has size $V$ and the sequence contains $T$ tokens. With a compact fixed-width code, each ID requires $\lceil\log_2 V\rceil$ bits, so the sequence occupies $T\lceil\log_2 V\rceil$ bits, excluding headers and metadata. In practice, software may store each ID in a 16- or 32-bit integer, so file size also depends on the storage format.
+
+Predictive coding instead exploits conditional probabilities. Its ideal length is $-\sum_t\log_2 p(x_t\mid x_{<t})$ bits. Two sequences with the same number of tokens can therefore have different ideal costs, and two tokenizers that produce different token counts cannot be ranked by token count alone.
+
+To claim that text has been compressed, compare the binary stream actually produced with an explicit baseline — for example, the original text's UTF-8 bytes — using exactly the same content. Also state whether the model, tokenizer, and decoder are already shared or whether their transmission is included. [Designing and evaluating a tokenizer](tokenizer-design-evaluation.qmd) examines segmentation density; [Unicode, UTF-8, and normalization](unicode-text.qmd) explains the representation of the source text.
+
+::: {.callout-warning title="A probability distribution is not enough to decompress"
 A compatible encoder and decoder (for example, arithmetic coders), the same model, tokenizer, symbol order, and numerical conventions are required. Decoding must reconstruct the exact sequence. Generating a plausible continuation is not decompressing the corpus. LLM weights are not a literal archive of the training corpus: they parameterize a probability model but do not provide an exact-reconstruction protocol.
 :::
 
