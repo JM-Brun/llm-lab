@@ -90,7 +90,7 @@ On suivra donc trois grandeurs distinctes : **T** (nombre de positions), **V** (
 
 ## 1. Taille du vocabulaire : architecture et budget
 
-Un vocabulaire de sous-mots plus grand peut représenter certains textes avec moins de tokens, mais son effet ne se limite pas à la longueur des séquences. Il augmente aussi la quantité de paramètres indexés par le vocabulaire et le coût de la projection de sortie. L'ampleur dépend de la dimension du modèle et du partage éventuel des poids d'entrée et de sortie. La structure de la table d'entrée est expliquée dans [Espace des embeddings](embedding-space.qmd) ; le rôle de la projection de sortie est présenté dans [Logits](logits.qmd). Augmenter $V$ peut donc accroître le stockage et le calcul, même si les séquences raccourcissent.
+Un vocabulaire de sous-mots plus grand peut représenter certains textes avec moins de tokens, mais son effet ne se limite pas à la longueur des séquences. Il augmente aussi la quantité de paramètres indexés par le vocabulaire et le coût de la projection de sortie. L'ampleur dépend de la dimension du modèle et du partage éventuel des poids d'entrée et de sortie. La table d'embeddings est une matrice $E\in\mathbb{R}^{V\times d}$ : elle contient $Vd$ paramètres. La projection de sortie utilise généralement une matrice $W_{\mathrm{out}}\in\mathbb{R}^{V\times d}$. Si les poids d'entrée et de sortie ne sont pas partagés, cette matrice ajoute elle aussi $Vd$ paramètres ; s'ils sont liés, le stockage est partagé, mais le calcul de projection reste nécessaire. La structure de la table d'entrée est expliquée dans [Espace des embeddings](embedding-space.qmd) ; le rôle de la projection de sortie est présenté dans [Logits](logits.qmd). Augmenter $V$ peut donc accroître le stockage et le calcul, même si les séquences raccourcissent.
 
 Le budget d'entraînement change également le sens de la comparaison :
 
@@ -113,7 +113,7 @@ Le compromis devient concret lorsqu'on met en regard la longueur des séquences 
 |---|---:|---:|
 | Taille du vocabulaire | $V$ | $4V$ |
 | Longueur moyenne d'une séquence | 120 positions | 80 positions |
-| Stockage des paramètres indexés par le vocabulaire | $\propto V$ | $\propto 4V$ |
+| Table d'embeddings ($V\times d$) | $Vd$ | $4Vd$ |
 | Calcul de la projection de sortie (logits, par séquence d'entraînement) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Paires de positions à scorer dans l'attention dense (par tête et par couche) | $120^2$ | $80^2$ |
 
