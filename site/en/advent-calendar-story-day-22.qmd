@@ -1,0 +1,118 @@
+---
+title: "What does a scaling law really predict?"
+subtitle: "An exponent changes when the protocol changes"
+description-meta: "An empirical study shows how compute accounting and training choices change a compute-optimal extrapolation."
+keywords: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:en", "status:planned"]
+lang: en
+toc: true
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/advent-calendar-story-day-22"
+summary: "Follows an empirical study in which optimal-size estimates change with compute-accounting conventions and the training protocol."
+scope: "Worked example of fitting compute-optimal N*(C), uncertainty, and extrapolation in Porian et al. (2024). Does not replace the general scaling-laws synthesis."
+purpose: "Read a scaling-law exponent by identifying the fitted quantity, compute assumptions, uncertainty, and scope of extrapolation."
+domain: "scale-research"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["en/scaling-laws", "en/experimental-evaluation"]
+tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-scaling-law-extrapolation", "level:overview", "language:en", "status:planned"]
+-->
+
+*Independent story · about 10 minutes · preview in progress*
+
+## Can a power law choose a model size?
+
+Given a fixed compute budget, should it be spent on a larger model or on more training tokens? Scaling laws seek to describe empirically how loss varies with these resources.
+
+But a compute-optimal prediction depends on a chain of choices: how compute is counted, how model size is measured, warmup duration, batch size, and optimizer tuning. A very good curve fit does not make these choices disappear.
+
+The study by Porian et al. (NeurIPS 2024) is interesting precisely because it revisits a known discrepancy between the Kaplan and Chinchilla scaling laws, then examines methodological factors that contribute to it.
+
+## What is being fitted?
+
+Let \(N\) be the parameter count used to measure model size, \(D\) the number of training tokens, and \(C\) the compute budget. The study uses the approximation:
+
+\[
+C \approx 6ND.
+\]
+
+At a fixed budget \(C\), this relationship links model size and data quantity: increasing \(N\) leaves less compute available for \(D\), and vice versa.
+
+The authors define \(N^*(C)\) as the model size that minimizes loss under this constraint. They then fit a power law:
+
+\[
+N^*(C) \approx N_0^* C^a.
+\]
+
+The exponent \(a\) describes how the estimated compute-optimal model size changes with budget. It does not describe the growth of a cognitive capability, nor a universal relationship between parameter count and downstream quality.
+
+One convention matters in particular: in the study's usual definition, \(N\) counts parameters in the model's linear layers, excludes embeddings, and includes the output head that produces logits. To reproduce Kaplan's calculation, the authors initially exclude this head; they then count it when correcting the FLOP accounting. The first two rows of the table therefore do not use exactly the same counting convention.
+
+## An estimate that moves with the protocol
+
+The authors train decoder-only Transformers with OpenLM on OpenWebText2 (about 30 billion tokens) and RefinedWeb (about 600 billion). Their grid contains 16 model sizes, from 5 million to 901 million parameters. They evaluate on 160 million tokens held out from training and report more than 900 training runs.
+
+The table below reproduces the RefinedWeb results from Figure 1. The intervals are the 95% confidence intervals reported for exponent \(a\) and for the estimated optimal size at the compute budget used by Chinchilla, \(C_C=5.88\times10^{23}\) FLOPs.
+
+| Configuration | Exponent \(a\) (95% CI) | \(R^2\) | \(N^*(C_C)\) (95% CI) |
+|---|---:|---:|---:|
+| Kaplan reproduction | 0.835 [0.82, 0.85] | 0.999 | 3 T [3 T, 4 T] |
+| Count output-head FLOPs | 0.706 [0.69, 0.72] | 0.998 | 787 B [630 B, 916 B] |
+| Corrected warmup | 0.602 [0.59, 0.62] | 0.993 | 292 B [249 B, 355 B] |
+| Cosine decay, no per-size tuning | 0.571 [0.56, 0.59] | 0.998 | 183 B [152 B, 240 B] |
+| Optimizer tuning, no decay | 0.497 [0.49, 0.50] | 0.997 | 77 B [70 B, 86 B] |
+
+<caption>RefinedWeb results reported by Porian et al. (2024). T = trillion parameters; B = billion. Intervals are reported by the study, not recalculated here.</caption>
+
+These changes are not a simple sequence of five independent corrections. The Kaplan reproduction is first corrected by counting the output head's FLOPs, then by adapting warmup duration. From that configuration, the authors examine two variants: applying cosine decay without per-size tuning, or tuning the learning rate, batch size, and AdamW's \(\beta_2\) parameter without decay.
+
+The result is striking: the estimated exponent moves from 0.835 to 0.497. At budget \(C_C\), the extrapolated optimal size moves from 3,000 billion to 77 billion parameters. Optimizer tuning therefore brings the estimate much closer to the Chinchilla law in this particular setup.
+
+This does not mean that “the correct exponent” is now known for every model. It shows that the measured exponent can be sensitive to methodological details that may seem secondary when looking only at the shape of the curve.
+
+## A good fit is not a guarantee of extrapolation
+
+The authors first estimate \(N^*(C)\) for several compute budgets using *IsoFLOP* curves — loss compared across model sizes at a fixed budget. They use a noise-and-interpolation procedure to estimate optima and their uncertainty, then fit the power law with weighted linear regression in log space. Confidence intervals come from fits to bootstrap samples.
+
+The high \(R^2\) values indicate that the power law describes the selected points well within the studied domain. They do not prove that the functional form will remain correct far outside that domain.
+
+This matters especially here: the experimental grid stops at 901 million parameters, while the estimates at \(C_C\) range from 77 billion to 3,000 billion. These values are extrapolations from the fit, not models of those sizes actually trained in the experiment. The intervals quantify uncertainty under the study's statistical procedure; they do not automatically cover all model-specification errors, architecture changes, or compute regimes absent from the sample.
+
+Finally, lower validation loss alone does not guarantee improvement in every downstream capability. A scaling law describes an empirical relationship between variables defined within a given protocol. It does not directly predict reasoning, robustness, alignment, or performance on an unstudied benchmark.
+
+## The right questions to ask of a scaling law
+
+Before using a published exponent to plan a training run, ask:
+
+- What is being fitted: loss, optimal model size, token count, or token-to-parameter ratio?
+- How are parameters and compute defined?
+- Which models, corpora, budgets, and optimization procedures were actually observed?
+- Which part of the result is interpolation, and which part is extrapolation?
+- Do the intervals reflect only statistical variability in the fit, or also model and protocol uncertainty?
+
+The lesson is not that scaling laws are useless. It is that an exponent has meaning only together with the conventions and experimental domain that produced it.
+
+## Takeaway
+
+Scaling laws can support quantitative forecasts, but their reliability depends on variable definitions, the training protocol, and the distance between observations and the extrapolated region. Porian et al. show that more complete compute accounting, an adapted warmup, and hyperparameter tuning can substantially move a compute-optimal estimate.
+
+The canonical [Scaling-laws lesson](scaling-laws.qmd) introduces empirical relationships between parameters, data, and compute. This story examines one concrete case; it does not replace the general synthesis.
+
+### Sources
+
+- Porian, T. et al. (2024), [*Resolving Discrepancies in Compute-Optimal Scaling of Language Models*](https://papers.nips.cc/paper_files/paper/2024/file/b6341525cd84f3be0ef203e4d7cd8556-Paper-Conference.pdf), *Advances in Neural Information Processing Systems 37*. See Figure 1 and Sections 2–3.
+- [Authors' code and data](https://github.com/formll/resolving-scaling-law-discrepancies) — experimental results and analysis scripts for reproducing the tables and figures.
+- Kaplan, J. et al. (2020), [*Scaling Laws for Neural Language Models*](https://arxiv.org/abs/2001.08361).
+- Hoffmann, J. et al. (2022), [*Training Compute-Optimal Large Language Models*](https://arxiv.org/abs/2203.15556).
+
+[Back to the scientific calendar](scientific-calendar.qmd).
+
+::: {.language-switch}
+**Language:** [Français](../fr/advent-calendar-story-day-22.qmd) · [English](advent-calendar-story-day-22.qmd)
+:::
