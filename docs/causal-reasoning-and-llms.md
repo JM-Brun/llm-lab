@@ -135,6 +135,17 @@ The current bilingual site already contains several relevant elements. They shou
 | `experimental-evaluation` (Practice, FR/EN) | Teaches target estimands, grouping, leakage, selection bias, average precision, uncertainty, and reproducibility for a scientific-passage ranker. | Strong experimental-method foundation, but the exercise is not a causal-inference protocol and does not identify causal effects. | Reuse selected ideas about estimands, dependence, controls, and uncertainty. Do not present its ranking exercise as a causal experiment. |
 | `training-loop` (FR/EN) and the canonical computational spine | Explain forward computation, loss, gradients, optimizer updates, validation, and the distinction between training and evaluation. | They describe computation and parameter updates; they do not isolate the causal effect of a training choice on downstream behavior. | Keep their current scope. A future controlled training comparison can reference them without changing the core lesson. |
 
+### Existing interpretability work and backlog ownership
+
+The repository already has a substantial, separate interpretability workstream. Do not recreate it under a generic causal-reasoning initiative:
+
+- [#1232 — activation patching, attribution, and circuit-validation concepts](https://github.com/JM-Brun/llm-lab/issues/1232) owns the methodological distinctions and source-review follow-up.
+- [#1220 — canonical interpretability concepts](https://github.com/JM-Brun/llm-lab/issues/1220) owns the decision about stable model objects/methods, bilingual concept definitions, and mapping to existing pages and graph concepts.
+- [#1241 — minimal attribution-versus-intervention circuit experiment](https://github.com/JM-Brun/llm-lab/issues/1241) already owns the optional bounded reproduction comparing direct activation patching with gradient-based attribution. It is explicitly deferred if compute or protocol costs are not justified.
+- [#1233](https://github.com/JM-Brun/llm-lab/issues/1233), [#512](https://github.com/JM-Brun/llm-lab/issues/512), and [#416](https://github.com/JM-Brun/llm-lab/issues/416) own related cross-graph evidence traversal, interoperability, and typed concept-relation semantics.
+
+These issues have narrower and more mature scopes than the general pedagogical proposal in this document. The present document supplies the conceptual framing and the audit of learner-facing material; it does not supersede their source review, ontology decisions, or experiment ownership. Reuse their evidence and decisions when the corresponding work resumes. Do not create a duplicate issue for activation patching or circuit validation.
+
 ### Audit conclusion
 
 LLM Lab is not starting from zero:
