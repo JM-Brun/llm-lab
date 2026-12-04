@@ -1,6 +1,6 @@
 # Calendar Skeleton View — synthesis and revision contract
 
-**Status:** proposed implementation contract, tracked by [#2072](https://github.com/JM-Brun/llm-lab/issues/2072)  
+**Status:** implementation contract for the Day 02 pilot, tracked by [#2072](https://github.com/JM-Brun/llm-lab/issues/2072)  
 **Scope:** reader-facing synthesis/revision presentation for the 24 independent Advent Calendar 2026 stories.
 
 ## 1. Purpose
@@ -98,9 +98,10 @@ The skeleton should not attempt to compress every proof, derivation or example i
 - Distinctions, assumptions, units and limitations are retained.
 - It is concise enough for a short review but not so compressed that relations become ambiguous.
 
-### Interaction and rendering
-- Read and Review modes are discoverable and keyboard accessible.
-- The default reading experience remains unchanged.
+### Navigation and rendering
+- The skeleton is visible near the beginning of the page and reachable from the table of contents.
+- The complete story follows in its original order; no tabbed hide/show mode is required.
+- Links from the skeleton resolve to the relevant sections of the full story and to existing canonical resources.
 - The skeleton works at desktop and mobile widths and in a direct page load.
 - Equations, diagrams, tables and callouts remain legible.
 - The view is usable without client-side state and does not create inaccessible duplicate content.
