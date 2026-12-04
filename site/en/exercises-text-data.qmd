@@ -74,9 +74,9 @@ The tokenizer maps text to discrete vocabulary entries. The IDs index the embedd
 
 ### Segmentation trace — compare two encodings {#ex-text-data-tokenizer-segmentation}
 
-This trace is deliberately limited to segmentation: it displays the fragments, token count, and tokens-per-byte ratio for the same text. It does not introduce internal token IDs or vectors.
+This trace is deliberately limited to segmentation: it displays the fragments, token count, and tokens-per-byte ratio for the same text. It also shows how two BPE encodings segment the isolated word “situation”. It does not introduce internal token IDs or vectors.
 
-Install the pinned version with `python -m pip install tiktoken==0.14.0`.
+Install the pinned version with `python -m pip install tiktoken==0.14.0`. The `gpt2` and `cl100k_base` encodings are byte-level BPE tokenizers; their boundaries are not guaranteed to correspond to morphemes.
 
 Fragments are displayed as bytes rather than decoded independently: a token boundary can fall inside the UTF-8 byte sequence of a character. We concatenate the fragments before decoding to verify exact reconstruction.
 
@@ -84,19 +84,30 @@ Fragments are displayed as bytes rather than decoded independently: a token boun
 import tiktoken
 
 prefix = "C'est une bonne situation, ça, scribe ?"
+word = "situation"
 n_bytes = len(prefix.encode("utf-8"))
 expected_counts = {"gpt2": 15, "cl100k_base": 11}
 
 for name, expected_count in expected_counts.items():
     encoding = tiktoken.get_encoding(name)
+
+    # The full sentence lets us compare sequence lengths in the same context.
     sequence = encoding.encode(prefix)
     fragments = [encoding.decode_single_token_bytes(item) for item in sequence]
 
     assert len(fragments) == expected_count
     assert b"".join(fragments).decode("utf-8") == prefix
 
+    # The isolated word makes the boundaries chosen by each tokenizer visible.
+    word_ids = encoding.encode(word)
+    word_fragments = [
+        encoding.decode_single_token_bytes(item) for item in word_ids
+    ]
+    assert b"".join(word_fragments).decode("utf-8") == word
+
     print(f"{name}: {len(fragments)} tokens / {n_bytes} bytes")
-    print("  fragments (bytes):", fragments)
+    print("  sentence fragments (bytes):", fragments)
+    print(f"  situation: {len(word_ids)} tokens -> {word_fragments}")
     print(f"  tokens/byte: {len(fragments) / n_bytes:.3f}")
 ```
 
