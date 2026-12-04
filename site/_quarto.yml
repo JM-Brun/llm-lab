@@ -694,9 +694,6 @@ website:
                     - fr/scaling-laws.qmd
                     - fr/double-descent.qmd
                     - fr/emergence.qmd
-                    - en/scaling-laws.qmd
-                    - en/double-descent.qmd
-                    - en/emergence.qmd
 
                     - fr/llm-evolution.qmd
                     - fr/jepa-platonic-representation.qmd
@@ -975,6 +972,7 @@ website:
                 - section: "Scale and research questions"
                   contents:
                     - en/scaling-laws.qmd
+                    - en/double-descent.qmd
                     - en/emergence.qmd
 
                     - en/llm-evolution.qmd
