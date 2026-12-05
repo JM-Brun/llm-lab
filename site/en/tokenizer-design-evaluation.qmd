@@ -19,7 +19,7 @@ suggested_route:
 hierarchy:
   parents: ["en/tokenization-and-tokenizers"]
   children: ["en/tokenizer-multilingual-evaluation"]
-related: ["en/tokenization-strategies", "en/text-data", "en/unicode-text", "en/exercises-text-data"]
+related: ["en/tokenization-strategies", "en/text-data", "en/unicode-text", "en/compression-revision", "en/exercises-text-data"]
 tags: ["type:deep-dive", "destination:deepen", "topic:tokenizer-design-evaluation", "level:advanced", "language:en", "status:published"]
 -->
 
@@ -92,9 +92,13 @@ The inverse ratio gives the same comparison in the other direction: 1, 9, 4.5, a
 
 We should also distinguish **sequence length** from **vocabulary size**. For this single word, strategies A, B, C, and D use 7, 1, 2, and 3 distinct units, respectively. These are the entries in this example's toy vocabulary; the counts 9, 1, 2, and 3 measure sequence length. In a real corpus, the vocabulary is built from the full collection of texts.
 
-This calculation measures **segmentation density**: how many tokens are needed to represent a given amount of text. It does not measure compression in bits. To discuss information-theoretic compression, we would also need to specify a binary code and a probabilistic model. And with other Unicode characters, one character may occupy several bytes.
+This calculation measures **segmentation density**: how many tokens are needed to represent a given amount of text. It compares the length of the tokenizer's sequence with the source text's size in UTF-8 bytes. It does not tell us how many bits would be needed to store or transmit the text.
 
-Token count and information content are therefore different things. Surprisal and entropy depend on probabilities, not on token counts alone; see [Measuring the unexpected](surprisal-information-content.qmd).
+To measure lossless compression, we must compare two binary representations of the same content: for example, the original UTF-8 text and the binary stream actually emitted by a compressor. That stream depends on a coding method and, for predictive compression, a probabilistic model. For an observed token in a given context, the model's ideal cost is its surprisal, $-\log_2 p(token\mid context)$ bits. These conditional costs add up over a sequence. An entropy coder can approach this ideal length, but the decoder must have access to the same model, tokenizer, and conventions. If these components must be transmitted alongside the text, their cost also belongs in the accounting.
+
+Token count alone therefore does not determine binary code length. A tokenizer may produce fewer tokens without making the final compressed stream shorter: token probabilities, vocabulary size, the coding method, and side information also matter. The [Compression and LLMs revision sheet](compression-revision.qmd) develops the connection between prediction, surprisal, and binary coding; [Measuring the unexpected](surprisal-information-content.qmd) defines surprisal and entropy.
+
+Byte comparisons also depend on the text encoding. In UTF-8, common ASCII characters use one byte, precomposed “é” uses two, and “€” uses three. Unicode code points must also be distinguished from perceived characters: a grapheme can contain several code points. UTF-8 bytes are neither tokens nor token IDs. [Unicode, UTF-8, and normalization](unicode-text.qmd) explains these distinctions in more detail.
 
 Now consider a complete sentence: “C'est une bonne situation, ça, scribe ?”. The two real BPE encodings produce the following results with `tiktoken==0.14.0`:
 
@@ -103,7 +107,7 @@ Now consider a complete sentence: “C'est une bonne situation, ça, scribe ?”
 | `gpt2` | 15 | 40 | 0.375 | Exact |
 | `cl100k_base` | 11 | 40 | 0.275 | Exact |
 
-The table compares the same text, including spaces and punctuation. It answers “how many tokens are needed?”; it does not display the exact token boundaries. Those boundaries, along with the fragments produced for the isolated word “situation”, remain available in the [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace), which reproduces the results. This short sentence is not a representative corpus and measures neither downstream quality nor total model cost.
+The table compares the same text, including spaces and punctuation, and shows how many tokens each encoding produces. To inspect the actual fragments — both in the full sentence and for the isolated word “situation” — see the [tokenization practice trace](exercises-text-data.qmd#tokenizer-segmentation-trace), which also reproduces the counts. This short sentence is not a representative corpus and measures neither downstream quality nor total model cost.
 
 Let us define the quantities used in the cost analysis:
 
