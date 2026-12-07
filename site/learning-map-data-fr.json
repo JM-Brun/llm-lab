@@ -720,7 +720,7 @@
       "covered_stages": [],
       "section_headings": [
         "Entropie de la distribution du prochain token",
-        "Exemple numérique : la distribution du scribe",
+        "Exemple numérique : une distribution illustrative",
         "Entropie prédictive et token observé : deux questions différentes",
         "Entropie, température et génération",
         "Ce que l'entropie ne permet pas de conclure",
@@ -802,8 +802,8 @@
         "Scorer une séquence observée : le préfixe est connu",
         "Exemple : trois unités observées",
         "De la vraisemblance à la perte",
-        "Perplexité",
-        "Pour approfondir"
+        "Somme et moyenne : deux questions différentes",
+        "Perplexité"
       ],
       "route": {
         "previous": "fr/entropy",
@@ -835,7 +835,7 @@
       "covered_stages": [],
       "section_headings": [
         "Objectif pour un token",
-        "Calcul repris du fil rouge",
+        "Calcul numérique : la cible « Vous »",
         "Quand le token choisi et la cible diffèrent",
         "Intuition visuelle : la perte mesure la surprise du token observé",
         "Lien avec le gradient",
@@ -1068,7 +1068,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 124
+      "rank": 130
     },
     {
       "id": "fr/build-path",
@@ -1398,8 +1398,8 @@
         "2. Du modèle paramétré à l'objectif d'entraînement",
         "3. Cibles souples et divergence KL",
         "4. Pourquoi le logarithme ? Une justification sous hypothèses explicites",
-        "5. Du code probabiliste à la distillation",
-        "De la cible observée à la cible enseignante"
+        "Caractériser l'information d'un événement par l'additivité",
+        "5. Du code probabiliste à la distillation"
       ],
       "route": {
         "previous": null,
@@ -1832,6 +1832,108 @@
       "rank": 57
     },
     {
+      "id": "fr/advent-calendar-story-day-19",
+      "title": "Comment une erreur remonte-t-elle par plusieurs chemins ?",
+      "href": "advent-calendar-story-day-19.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "overview",
+      "type": "deep-dive",
+      "topic": "advent-story-backpropagation",
+      "domain": "probabilistic-foundations-training",
+      "scope": "Règle de chaîne dans un graphe ramifié, accumulation au nœud partagé et portée de cette intuition pour les réseaux profonds.",
+      "summary": "Explique pourquoi les contributions de plusieurs chemins du graphe de calcul s'additionnent lorsqu'elles atteignent une même variable.",
+      "purpose": "Expliquer pourquoi un paramètre précoce reçoit la somme des contributions de tous les chemins différentiables qui en dépendent.",
+      "covered_stages": [],
+      "section_headings": [
+        "Une variable, deux conséquences",
+        "Pourquoi faut-il additionner ?",
+        "Un calcul inspectable",
+        "Ce que fait réellement la rétropropagation",
+        "Gradient et mise à jour sont deux opérations",
+        "Une question pour vérifier l'intuition"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/gradients",
+        "fr/gradients-exercises"
+      ],
+      "rank": 58
+    },
+    {
+      "id": "fr/advent-calendar-story-day-20",
+      "title": "Quand le pas d’optimisation devient-il trop grand ?",
+      "href": "advent-calendar-story-day-20.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "overview",
+      "type": "deep-dive",
+      "topic": "advent-story-learning-rate",
+      "domain": "probabilistic-foundations-training",
+      "scope": "Étudie l'effet du taux d'apprentissage sur une quadratique unidimensionnelle, puis précise ce que ce modèle permet ou non de conclure sur l'entraînement des réseaux.",
+      "summary": "Distingue les régimes stable, oscillant et divergent d'une descente de gradient sur une quadratique convexe.",
+      "purpose": "Expliquer la borne de stabilité d'un pas de gradient constant et pourquoi elle dépend de la courbure.",
+      "covered_stages": [],
+      "section_headings": [
+        "Un algorithme progresse… puis s'éloigne",
+        "Une parabole, un gradient, une règle de mise à jour",
+        "La courbure déplace la falaise",
+        "Pourquoi ce n'est pas une règle universelle pour les LLM",
+        "Une question pour vérifier le raisonnement",
+        "Sources"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/training-loop",
+        "fr/training-loop-exercises"
+      ],
+      "rank": 59
+    },
+    {
+      "id": "fr/advent-calendar-story-day-22",
+      "title": "Que prédit vraiment une loi d’échelle ?",
+      "href": "advent-calendar-story-day-22.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "overview",
+      "type": "deep-dive",
+      "topic": "advent-story-scaling-law-extrapolation",
+      "domain": "scale-research",
+      "scope": "Exemple travaillé d'ajustement compute-optimal N*(C), incertitude et extrapolation dans Porian et al. (2024). Ne remplace pas la synthèse générale des lois d'échelle.",
+      "summary": "Suit une étude empirique où les estimations de taille optimale changent avec les conventions de calcul et le protocole d'entraînement.",
+      "purpose": "Lire un exposant de loi d'échelle en identifiant la grandeur ajustée, les hypothèses de calcul, les incertitudes et la portée de l'extrapolation.",
+      "covered_stages": [],
+      "section_headings": [
+        "Une loi de puissance peut-elle choisir la taille d’un modèle ?",
+        "Ce que l’on cherche à ajuster",
+        "Une estimation qui se déplace avec le protocole",
+        "Un bon ajustement n’est pas une garantie d’extrapolation",
+        "La bonne question à poser devant une loi d’échelle",
+        "Sources"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/scaling-laws",
+        "fr/evaluation-experimentale"
+      ],
+      "rank": 60
+    },
+    {
       "id": "fr/compression-revision",
       "title": "Fiche de révision — Compression et LLM",
       "href": "compression-revision.html",
@@ -1857,7 +1959,9 @@
         "previous": null,
         "next": "fr/universal-artificial-intelligence"
       },
-      "parents": [],
+      "parents": [
+        "fr/deepen"
+      ],
       "children": [
         "fr/universal-artificial-intelligence"
       ],
@@ -1865,10 +1969,12 @@
         "fr/entropy",
         "fr/cross-entropy",
         "fr/vraisemblance",
+        "fr/tokenizer-design-evaluation",
+        "fr/unicode-text",
         "fr/llm-evolution",
         "fr/llm-computational-complexity"
       ],
-      "rank": 58
+      "rank": 61
     },
     {
       "id": "fr/contextualized-representations-advanced",
@@ -1906,7 +2012,7 @@
         "fr/rope",
         "fr/transformer"
       ],
-      "rank": 59
+      "rank": 62
     },
     {
       "id": "fr/decoding-strategies",
@@ -1944,7 +2050,7 @@
         "fr/exercises-generation",
         "fr/decoding-strategies-exercises"
       ],
-      "rank": 60
+      "rank": 63
     },
     {
       "id": "fr/deepen",
@@ -1981,10 +2087,13 @@
         "fr/document-retrieval",
         "fr/advent-calendar-story-day-01",
         "fr/surprisal-information-content",
-        "fr/tokenization-and-tokenizers"
+        "fr/tokenization-and-tokenizers",
+        "fr/compression-revision",
+        "fr/forward-pass",
+        "fr/causal-inference"
       ],
       "related": [],
-      "rank": 61
+      "rank": 64
     },
     {
       "id": "fr/document-retrieval",
@@ -2022,7 +2131,42 @@
         "fr/in-context-learning",
         "fr/document-retrieval-exercises"
       ],
-      "rank": 62
+      "rank": 65
+    },
+    {
+      "id": "fr/double-descent",
+      "title": "Pourquoi l’erreur peut-elle remonter avant de redescendre ?",
+      "href": "double-descent.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "double-descent",
+      "domain": "scale-research",
+      "scope": "Double descente en fonction de la taille du modèle, du temps d'entraînement et du nombre d'échantillons ; seuil d'interpolation, complexité effective et limites des observations. N'établit pas de loi universelle pour les LLM.",
+      "summary": "Présente la double descente comme un phénomène empirique lié à une zone critique de capacité effective.",
+      "purpose": "Interpréter une courbe de double descente, distinguer taille paramétrique et complexité effective, et préciser les conditions expérimentales nécessaires à son interprétation.",
+      "covered_stages": [],
+      "section_headings": [
+        "Deux intuitions qui semblent incompatibles",
+        "Le seuil d’interpolation n’est pas un nombre magique de paramètres",
+        "Une observation sur des Transformers de traduction",
+        "Pourquoi la remontée apparaît-elle ?",
+        "Ce que la double descente ne permet pas de conclure",
+        "Vérifier son interprétation"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/training-loop",
+        "fr/scaling-laws",
+        "fr/evaluation-experimentale"
+      ],
+      "rank": 66
     },
     {
       "id": "fr/embeddings-deep-dive",
@@ -2061,7 +2205,7 @@
         "fr/linearite-embeddings",
         "fr/tokenizer-design-evaluation"
       ],
-      "rank": 63
+      "rank": 67
     },
     {
       "id": "fr/emergence",
@@ -2097,7 +2241,86 @@
         "fr/evaluation-experimentale",
         "fr/emergence-exercises"
       ],
-      "rank": 64
+      "rank": 68
+    },
+    {
+      "id": "fr/causal-inference",
+      "title": "Raisonnement causal : des données aux interventions sur les LLM",
+      "href": "causal-inference.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "causal-inference",
+      "domain": "scale-research",
+      "scope": "Distingue association et effet causal, présente résultats potentiels, DAG, confusion, SCM, intervention et hypothèses d'identification. Relie ces outils à l'évaluation et à l'analyse des LLM sans les confondre avec le masque causal ou le graphe computationnel.",
+      "summary": "Introduction compacte à l'inférence causale et à ses usages prudents dans l'analyse des données et des LLM.",
+      "purpose": "Permettre au lecteur de formuler une question causale, lire un graphe causal comme un ensemble d'hypothèses, calculer un exemple de confusion et borner les conclusions possibles.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. Deux quantités qui ne répondent pas à la même question",
+        "Résultats potentiels : définir l'effet recherché",
+        "2. Un graphe causal formalise des hypothèses",
+        "Trois structures à reconnaître",
+        "3. Exemple calculable : une association confondue",
+        "4. Identifier n'est pas estimer"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/probabilites",
+        "fr/evaluation-experimentale",
+        "fr/causal-masking",
+        "fr/llm-limits",
+        "fr/training-loop",
+        "fr/scaled-dot-product-attention"
+      ],
+      "rank": 120
+    },
+    {
+      "id": "fr/forward-pass",
+      "title": "La passe avant (*forward pass*)",
+      "href": "forward-pass.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "overview",
+      "type": "deep-dive",
+      "topic": "forward-pass",
+      "domain": "architectures-mechanisms",
+      "scope": "Décrit l'entrée tokenisée, les embeddings et l'information positionnelle, les blocs Transformer et la projection finale vers le vocabulaire ; distingue les logits de la distribution obtenue par softmax.",
+      "summary": "Présente le calcul de la passe avant d'un Transformer causal, depuis les représentations d'entrée jusqu'aux logits.",
+      "purpose": "Situer le forward pass dans la chaîne de prédiction et comprendre ce que calcule la fonction f_theta.",
+      "covered_stages": [],
+      "section_headings": [
+        "Le rôle de la passe avant",
+        "Les grandes étapes dans un Transformer de type GPT",
+        "Un calcul, plusieurs positions",
+        "Ce que la passe avant ne fait pas"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/transformer",
+        "fr/queries-keys-values",
+        "fr/scaled-dot-product-attention",
+        "fr/causal-masking",
+        "fr/logits",
+        "fr/probabilites",
+        "fr/surprisal-information-content"
+      ],
+      "rank": 121
     },
     {
       "id": "fr/heaps-law-deep-dive",
@@ -2130,7 +2353,7 @@
         "fr/zipf-law-deep-dive",
         "fr/lexical-richness-deep-dive"
       ],
-      "rank": 116
+      "rank": 122
     },
     {
       "id": "fr/hybrid-llm-architectures",
@@ -2167,7 +2390,7 @@
         "fr/scaling-laws",
         "fr/hybrid-llm-architectures-exercises"
       ],
-      "rank": 117
+      "rank": 123
     },
     {
       "id": "fr/jepa-platonic-representation",
@@ -2204,7 +2427,7 @@
         "fr/llm-limits",
         "fr/jepa-platonic-representation-exercises"
       ],
-      "rank": 118
+      "rank": 124
     },
     {
       "id": "fr/lexical-richness-deep-dive",
@@ -2239,7 +2462,7 @@
         "fr/zipf-law-deep-dive",
         "fr/heaps-law-deep-dive"
       ],
-      "rank": 119
+      "rank": 125
     },
     {
       "id": "fr/llm-evolution",
@@ -2284,7 +2507,7 @@
         "fr/evaluation-experimentale",
         "fr/llm-evolution-exercises"
       ],
-      "rank": 120
+      "rank": 126
     },
     {
       "id": "fr/multimodal-architectures",
@@ -2321,7 +2544,7 @@
         "fr/transformer-architectures",
         "fr/llm-evolution"
       ],
-      "rank": 121
+      "rank": 127
     },
     {
       "id": "fr/next-concept-modeling",
@@ -2359,7 +2582,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures"
       ],
-      "rank": 122
+      "rank": 128
     },
     {
       "id": "fr/rag-memory-boundaries",
@@ -2399,7 +2622,7 @@
         "fr/post-training",
         "fr/document-retrieval"
       ],
-      "rank": 123
+      "rank": 129
     },
     {
       "id": "fr/scaling-laws",
@@ -2430,7 +2653,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 153
     },
     {
       "id": "fr/score-centering",
@@ -2465,7 +2688,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 148
+      "rank": 154
     },
     {
       "id": "fr/surprisal-information-content",
@@ -2482,12 +2705,12 @@
       "purpose": "Calculer le surprisal d'un token observé, distinguer cette valeur de l'entropie prédictive et décomposer le score d'une séquence.",
       "covered_stages": [],
       "section_headings": [
+        "Vue squelettique — réviser en quelques minutes",
+        "Éléments de réponse",
         "Le point de départ : un modèle prédit le prochain token",
         "D'une probabilité à l'information d'une observation",
         "Pourquoi un logarithme négatif ? Et dans quelle unité ?",
-        "Le contexte détermine la probabilité — donc le surprisal",
-        "Du surprisal à l'entropie : passer d'une issue à toutes les issues possibles",
-        "D'un token observé à une séquence : la règle de chaîne"
+        "Le contexte détermine la probabilité — donc le surprisal"
       ],
       "route": {
         "previous": null,
@@ -2503,9 +2726,10 @@
         "fr/cross-entropy",
         "fr/language-modeling-math",
         "fr/experience-information-theory",
-        "fr/logits"
+        "fr/logits",
+        "fr/probabilites"
       ],
-      "rank": 149
+      "rank": 155
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -2546,7 +2770,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 151
+      "rank": 157
     },
     {
       "id": "fr/tokenization-strategies",
@@ -2586,7 +2810,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 152
+      "rank": 158
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -2599,7 +2823,7 @@
       "topic": "tokenizer-design-evaluation",
       "domain": "text-tokenization",
       "scope": "Évalue le compromis entre longueur de représentation, taille du vocabulaire, coûts d’entraînement et d’inférence, et qualité en aval ; compare les budgets et métriques avec leurs dénominateurs, puis construit un protocole et une décision sous contraintes. Les résultats empiriques multilingues détaillés restent dans l’approfondissement dédié.",
-      "summary": "",
+      "summary": "Analyse le compromis entre longueur des séquences et taille du vocabulaire, puis distingue efficacité de représentation, coût système et qualité en aval pour construire une comparaison défendable.",
       "purpose": "Évaluer un choix de tokenizer en reliant taille du vocabulaire, longueur, coûts et usages ; construire une comparaison reproductible sans confondre métriques intrinsèques et qualité en aval.",
       "covered_stages": [],
       "section_headings": [
@@ -2624,9 +2848,10 @@
         "fr/tokenization-strategies",
         "fr/text-data",
         "fr/unicode-text",
+        "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 153
+      "rank": 159
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -2662,7 +2887,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 154
+      "rank": 160
     },
     {
       "id": "fr/unicode-text",
@@ -2696,7 +2921,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 155
+      "rank": 161
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -2734,7 +2959,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 156
+      "rank": 162
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -2771,7 +2996,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 157
+      "rank": 163
     },
     {
       "id": "fr/exercises",
@@ -2982,10 +3207,10 @@
       "section_headings": [
         "Données textuelles",
         "Reconstruire la chaîne des représentations",
+        "Trace de segmentation — comparer deux encodages",
         "Calculer un lookup et suivre les formes des tenseurs",
         "Distinguer identité, position et contexte",
-        "Construire des fenêtres et aligner les cibles",
-        "Compter les fusions BPE et encoder un nouveau mot"
+        "Construire des fenêtres et aligner les cibles"
       ],
       "route": {
         "previous": null,
@@ -3195,6 +3420,7 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
+        "5. Diagnostiquer le masque de loss après collation",
         "Choisir l'intervention"
       ],
       "route": {
@@ -3238,7 +3464,7 @@
       "related": [
         "fr/causal-masking"
       ],
-      "rank": 65
+      "rank": 69
     },
     {
       "id": "fr/compression-revision-exercises",
@@ -3267,7 +3493,7 @@
       "related": [
         "fr/compression-revision"
       ],
-      "rank": 66
+      "rank": 70
     },
     {
       "id": "fr/context-engineering-exercises",
@@ -3300,7 +3526,7 @@
         "fr/context-engineering",
         "fr/in-context-learning"
       ],
-      "rank": 67
+      "rank": 71
     },
     {
       "id": "fr/contextualized-representations-exercises",
@@ -3331,7 +3557,7 @@
       "related": [
         "fr/contextualized-representations"
       ],
-      "rank": 68
+      "rank": 72
     },
     {
       "id": "fr/corpus-preparation-exercises",
@@ -3359,7 +3585,7 @@
       "related": [
         "fr/corpus-preparation"
       ],
-      "rank": 69
+      "rank": 73
     },
     {
       "id": "fr/cross-attention-exercises",
@@ -3388,7 +3614,7 @@
       "related": [
         "fr/cross-attention"
       ],
-      "rank": 70
+      "rank": 74
     },
     {
       "id": "fr/cross-entropy-exercises",
@@ -3416,7 +3642,7 @@
       "related": [
         "fr/cross-entropy"
       ],
-      "rank": 71
+      "rank": 75
     },
     {
       "id": "fr/decoding-strategies-exercises",
@@ -3445,7 +3671,7 @@
       "related": [
         "fr/decoding-strategies"
       ],
-      "rank": 72
+      "rank": 76
     },
     {
       "id": "fr/document-retrieval-exercises",
@@ -3478,7 +3704,7 @@
         "fr/document-retrieval",
         "fr/rag-memory-boundaries"
       ],
-      "rank": 73
+      "rank": 77
     },
     {
       "id": "fr/embedding-space-exercises",
@@ -3509,7 +3735,7 @@
       "related": [
         "fr/embedding-space"
       ],
-      "rank": 74
+      "rank": 78
     },
     {
       "id": "fr/embeddings-deep-dive-exercises",
@@ -3538,7 +3764,7 @@
       "related": [
         "fr/embeddings-deep-dive"
       ],
-      "rank": 75
+      "rank": 79
     },
     {
       "id": "fr/emergence-exercises",
@@ -3566,7 +3792,7 @@
       "related": [
         "fr/emergence"
       ],
-      "rank": 76
+      "rank": 80
     },
     {
       "id": "fr/entropy-exercises",
@@ -3596,7 +3822,7 @@
       "related": [
         "fr/entropy"
       ],
-      "rank": 77
+      "rank": 81
     },
     {
       "id": "fr/generation-exercises",
@@ -3626,7 +3852,7 @@
         "fr/generation",
         "fr/exercises-generation"
       ],
-      "rank": 78
+      "rank": 82
     },
     {
       "id": "fr/gpt-config-walkthrough-exercises",
@@ -3654,7 +3880,7 @@
       "related": [
         "fr/gpt-config-walkthrough"
       ],
-      "rank": 79
+      "rank": 83
     },
     {
       "id": "fr/gpt-generation-walkthrough-exercises",
@@ -3682,7 +3908,7 @@
       "related": [
         "fr/gpt-generation-walkthrough"
       ],
-      "rank": 80
+      "rank": 84
     },
     {
       "id": "fr/gpt-model-walkthrough-exercises",
@@ -3710,7 +3936,7 @@
       "related": [
         "fr/gpt-model-walkthrough"
       ],
-      "rank": 81
+      "rank": 85
     },
     {
       "id": "fr/gpt-ops-walkthrough-exercises",
@@ -3738,7 +3964,7 @@
       "related": [
         "fr/gpt-ops-walkthrough"
       ],
-      "rank": 82
+      "rank": 86
     },
     {
       "id": "fr/gradients-exercises",
@@ -3769,7 +3995,7 @@
         "fr/gradients",
         "fr/cross-entropy"
       ],
-      "rank": 83
+      "rank": 87
     },
     {
       "id": "fr/hybrid-llm-architectures-exercises",
@@ -3798,7 +4024,7 @@
       "related": [
         "fr/hybrid-llm-architectures"
       ],
-      "rank": 84
+      "rank": 88
     },
     {
       "id": "fr/in-context-learning-exercises",
@@ -3826,7 +4052,7 @@
       "related": [
         "fr/in-context-learning"
       ],
-      "rank": 85
+      "rank": 89
     },
     {
       "id": "fr/jepa-platonic-representation-exercises",
@@ -3858,7 +4084,7 @@
       "related": [
         "fr/jepa-platonic-representation"
       ],
-      "rank": 86
+      "rank": 90
     },
     {
       "id": "fr/llm-computational-complexity-exercises",
@@ -3887,7 +4113,7 @@
       "related": [
         "fr/llm-computational-complexity"
       ],
-      "rank": 87
+      "rank": 91
     },
     {
       "id": "fr/llm-evolution-exercises",
@@ -3915,7 +4141,7 @@
       "related": [
         "fr/llm-evolution"
       ],
-      "rank": 88
+      "rank": 92
     },
     {
       "id": "fr/llm-limits-exercises",
@@ -3943,7 +4169,7 @@
       "related": [
         "fr/llm-limits"
       ],
-      "rank": 89
+      "rank": 93
     },
     {
       "id": "fr/llm-overview-exercises",
@@ -3959,7 +4185,9 @@
       "summary": "Questions de compréhension associées au panorama des modèles de langage.",
       "purpose": "Distinguer architecture, adaptation, récupération d'information, rôles du format de message et demandes d'outil produites par le modèle de leur exécution côté application.",
       "covered_stages": [],
-      "section_headings": [],
+      "section_headings": [
+        "Vérifier sa compréhension"
+      ],
       "route": {
         "previous": null,
         "next": null
@@ -3969,7 +4197,7 @@
       "related": [
         "fr/llm-overview"
       ],
-      "rank": 90
+      "rank": 94
     },
     {
       "id": "fr/logits-exercises",
@@ -4001,7 +4229,7 @@
         "fr/transformer",
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 91
+      "rank": 95
     },
     {
       "id": "fr/loss-exercises",
@@ -4031,7 +4259,7 @@
       "related": [
         "fr/loss"
       ],
-      "rank": 92
+      "rank": 96
     },
     {
       "id": "fr/multimodal-architectures-exercises",
@@ -4060,7 +4288,7 @@
       "related": [
         "fr/multimodal-architectures"
       ],
-      "rank": 93
+      "rank": 97
     },
     {
       "id": "fr/next-concept-modeling-exercises",
@@ -4088,7 +4316,7 @@
       "related": [
         "fr/next-concept-modeling"
       ],
-      "rank": 94
+      "rank": 98
     },
     {
       "id": "fr/positional-encoding-exercises",
@@ -4106,7 +4334,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "Comparer deux préfixes visibles",
+        "Suivre un token à rang fixe",
+        "Transférer au token final",
         "Cartes de rappel"
       ],
       "route": {
@@ -4118,7 +4347,7 @@
       "related": [
         "fr/positional-encoding"
       ],
-      "rank": 95
+      "rank": 99
     },
     {
       "id": "fr/probabilites-exercises",
@@ -4135,7 +4364,10 @@
       "purpose": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier l’idée essentielle"
+        "Vérifier l’idée essentielle",
+        "Calculer une distribution à partir des logits",
+        "Probabilité conditionnelle et fréquence marginale",
+        "Poursuivre selon l'usage de la distribution"
       ],
       "route": {
         "previous": null,
@@ -4149,7 +4381,7 @@
         "fr/exercises-generation",
         "fr/decoding-strategies"
       ],
-      "rank": 96
+      "rank": 100
     },
     {
       "id": "fr/queries-keys-values-exercises",
@@ -4166,7 +4398,8 @@
       "purpose": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier l'idée essentielle"
+        "Vérifier l'idée essentielle",
+        "Parcours d'exercices progressifs"
       ],
       "route": {
         "previous": null,
@@ -4178,7 +4411,7 @@
         "fr/queries-keys-values",
         "fr/exercises-attention"
       ],
-      "rank": 97
+      "rank": 101
     },
     {
       "id": "fr/rag-memory-boundaries-exercises",
@@ -4195,12 +4428,12 @@
       "purpose": "Savoir identifier ce qui est effectivement visible par le modèle, localiser les défaillances et construire une évaluation séparant récupération et génération.",
       "covered_stages": [],
       "section_headings": [
+        "Vérifier sa compréhension",
         "1. Identifier la frontière de transmission",
         "2. Diagnostiquer un RAG qui échoue",
         "3. Distinguer RAG, mémoire et ICL",
         "4. Concevoir une expérience contrôlée",
-        "5. Séparer qualité de récupération et qualité d'exploitation",
-        "6. Gouverner une mémoire"
+        "5. Séparer qualité de récupération et qualité d'exploitation"
       ],
       "route": {
         "previous": null,
@@ -4209,11 +4442,9 @@
       "parents": [],
       "children": [],
       "related": [
-        "fr/rag-memory-boundaries",
-        "fr/context-engineering",
-        "fr/in-context-learning"
+        "fr/rag-memory-boundaries"
       ],
-      "rank": 98
+      "rank": 102
     },
     {
       "id": "fr/rope-exercises",
@@ -4241,7 +4472,7 @@
       "related": [
         "fr/rope"
       ],
-      "rank": 99
+      "rank": 103
     },
     {
       "id": "fr/scaled-dot-product-attention-exercises",
@@ -4270,7 +4501,7 @@
       "related": [
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 100
+      "rank": 104
     },
     {
       "id": "fr/score-centering-exercises",
@@ -4302,7 +4533,7 @@
       "related": [
         "fr/score-centering"
       ],
-      "rank": 101
+      "rank": 105
     },
     {
       "id": "fr/sinusoidal-positional-encoding-exercises",
@@ -4331,7 +4562,7 @@
       "related": [
         "fr/sinusoidal-positional-encoding"
       ],
-      "rank": 102
+      "rank": 106
     },
     {
       "id": "fr/tensors-exercises",
@@ -4363,7 +4594,7 @@
       "related": [
         "fr/tensors"
       ],
-      "rank": 103
+      "rank": 107
     },
     {
       "id": "fr/text-data-exercises",
@@ -4396,7 +4627,7 @@
         "fr/text-data",
         "fr/embedding-space"
       ],
-      "rank": 104
+      "rank": 108
     },
     {
       "id": "fr/tokenization-strategies-exercises",
@@ -4427,7 +4658,7 @@
       "related": [
         "fr/tokenization-strategies"
       ],
-      "rank": 105
+      "rank": 109
     },
     {
       "id": "fr/training-examples-exercises",
@@ -4460,7 +4691,7 @@
       "related": [
         "fr/training-examples"
       ],
-      "rank": 106
+      "rank": 110
     },
     {
       "id": "fr/training-loop-exercises",
@@ -4489,7 +4720,7 @@
       "related": [
         "fr/training-loop"
       ],
-      "rank": 107
+      "rank": 111
     },
     {
       "id": "fr/transformer-architectures-exercises",
@@ -4517,7 +4748,7 @@
       "related": [
         "fr/transformer-architectures"
       ],
-      "rank": 108
+      "rank": 112
     },
     {
       "id": "fr/transformer-block-walkthrough-exercises",
@@ -4545,7 +4776,7 @@
       "related": [
         "fr/transformer-block-walkthrough"
       ],
-      "rank": 109
+      "rank": 113
     },
     {
       "id": "fr/transformer-exercises",
@@ -4563,7 +4794,7 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier l’idée essentielle",
-        "Pistes de réponse",
+        "Poursuivre le calcul, étape par étape",
         "Lire le schéma fondateur de 2017"
       ],
       "route": {
@@ -4576,7 +4807,7 @@
         "fr/transformer",
         "fr/transformer-history"
       ],
-      "rank": 110
+      "rank": 114
     },
     {
       "id": "fr/unicode-text-exercises",
@@ -4604,7 +4835,7 @@
       "related": [
         "fr/unicode-text"
       ],
-      "rank": 111
+      "rank": 115
     },
     {
       "id": "fr/universal-artificial-intelligence-exercises",
@@ -4637,7 +4868,7 @@
       "related": [
         "fr/universal-artificial-intelligence"
       ],
-      "rank": 112
+      "rank": 116
     },
     {
       "id": "fr/vraisemblance-exercises",
@@ -4655,7 +4886,7 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "Calculer la vraisemblance du fil rouge",
+        "Calculer la vraisemblance d'une continuation observée",
         "Générer ou scorer à partir du même préfixe"
       ],
       "route": {
@@ -4668,7 +4899,7 @@
         "fr/vraisemblance",
         "fr/generation"
       ],
-      "rank": 113
+      "rank": 117
     },
     {
       "id": "fr/zipf-law-exercises",
@@ -4700,7 +4931,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 114
+      "rank": 118
     },
     {
       "id": "fr/experience-information-theory",
@@ -4736,7 +4967,7 @@
         "fr/revision-information-theory",
         "fr/surprisal-information-content"
       ],
-      "rank": 115
+      "rank": 119
     },
     {
       "id": "fr/revision-causal-masking",
@@ -4765,7 +4996,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 125
+      "rank": 131
     },
     {
       "id": "fr/revision-context-engineering",
@@ -4794,7 +5025,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 126
+      "rank": 132
     },
     {
       "id": "fr/revision-contextualized-representations",
@@ -4824,7 +5055,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 127
+      "rank": 133
     },
     {
       "id": "fr/revision-cross-entropy",
@@ -4853,7 +5084,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 128
+      "rank": 134
     },
     {
       "id": "fr/revision-embedding-space",
@@ -4882,7 +5113,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 129
+      "rank": 135
     },
     {
       "id": "fr/revision-entropy",
@@ -4913,7 +5144,7 @@
       "related": [
         "fr/synthese-entropie"
       ],
-      "rank": 130
+      "rank": 136
     },
     {
       "id": "fr/revision-gradients",
@@ -4942,7 +5173,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 131
+      "rank": 137
     },
     {
       "id": "fr/revision-in-context-learning",
@@ -4971,7 +5202,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 138
     },
     {
       "id": "fr/revision-inference-generation",
@@ -5001,7 +5232,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 133
+      "rank": 139
     },
     {
       "id": "fr/revision-information-theory",
@@ -5034,7 +5265,7 @@
       "related": [
         "fr/experience-information-theory"
       ],
-      "rank": 134
+      "rank": 140
     },
     {
       "id": "fr/revision-language-representation",
@@ -5067,7 +5298,7 @@
         "fr/revision-text-data",
         "fr/revision-embedding-space"
       ],
-      "rank": 135
+      "rank": 141
     },
     {
       "id": "fr/revision-llm-overview",
@@ -5096,7 +5327,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 142
     },
     {
       "id": "fr/revision-logits",
@@ -5125,7 +5356,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 143
     },
     {
       "id": "fr/revision-loss",
@@ -5154,7 +5385,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 144
     },
     {
       "id": "fr/revision-positional-encoding",
@@ -5185,7 +5416,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 145
     },
     {
       "id": "fr/revision-probabilites",
@@ -5214,7 +5445,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 146
     },
     {
       "id": "fr/revision-queries-keys-values",
@@ -5244,7 +5475,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 141
+      "rank": 147
     },
     {
       "id": "fr/revision-scaled-dot-product-attention",
@@ -5273,7 +5504,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 142
+      "rank": 148
     },
     {
       "id": "fr/revision-text-data",
@@ -5306,7 +5537,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 143
+      "rank": 149
     },
     {
       "id": "fr/revision-training-loop",
@@ -5335,7 +5566,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 150
     },
     {
       "id": "fr/revision-transformer",
@@ -5364,7 +5595,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 145
+      "rank": 151
     },
     {
       "id": "fr/revision-vraisemblance",
@@ -5393,7 +5624,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 146
+      "rank": 152
     },
     {
       "id": "fr/synthese-entropie",
@@ -5435,7 +5666,7 @@
         "fr/loss",
         "fr/compression-revision"
       ],
-      "rank": 150
+      "rank": 156
     },
     {
       "id": "reference/references",
@@ -5466,7 +5697,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 158
+      "rank": 164
     }
   ],
   "navigation": [
@@ -5636,6 +5867,7 @@
               "title": "Attention, position et architectures",
               "pages": [
                 "fr/attention-score-scaling",
+                "fr/forward-pass",
                 "fr/contextualized-representations-advanced",
                 "fr/queries-keys-values-advanced",
                 "fr/cross-attention",
@@ -5694,6 +5926,7 @@
               "title": "Échelle et questions de recherche",
               "pages": [
                 "fr/scaling-laws",
+                "fr/double-descent",
                 "fr/emergence",
                 "fr/llm-evolution",
                 "fr/jepa-platonic-representation"
@@ -7096,7 +7329,7 @@
     {
       "id": "teacher-forcing",
       "label": "Teacher forcing",
-      "definition": "Stratégie qui fournit les tokens précédents observés comme contexte lors du calcul des prédictions d'entraînement, plutôt que les tokens générés par le modèle.",
+      "definition": "Stratégie qui utilise les tokens précédents observés comme contexte lors du calcul des prédictions, plutôt que les tokens générés par le modèle ; elle est notamment utilisée pendant l'entraînement et permet aussi le scoring teacher-forced de séquences observées.",
       "importance": "core",
       "domains": [
         "probabilistic-foundations-training"
@@ -7864,11 +8097,16 @@
       "id": "surprisal",
       "label": "Surprise informationnelle",
       "definition": "Quantité d'information associée à un événement observé, égale à l'opposé du logarithme de sa probabilité.",
-      "importance": "supporting",
+      "importance": "core",
       "domains": [
         "probabilistic-foundations-training"
       ],
       "resources": [
+        {
+          "id": "fr/surprisal-information-content",
+          "title": "Mesurer l'inattendu : du prochain token au surprisal",
+          "href": "surprisal-information-content.html"
+        },
         {
           "id": "fr/entropy",
           "title": "Entropie : incertitude sur le prochain token",
@@ -7888,11 +8126,6 @@
           "id": "fr/compression-revision",
           "title": "Fiche de révision — Compression et LLM",
           "href": "compression-revision.html"
-        },
-        {
-          "id": "fr/surprisal-information-content",
-          "title": "Mesurer l'inattendu : du prochain token au surprisal",
-          "href": "surprisal-information-content.html"
         }
       ],
       "code_resources": []
@@ -8666,6 +8899,18 @@
       "rationale": "La distillation contribue à la compression lorsque l'étudiant est plus petit ou moins coûteux que l'enseignant."
     },
     {
+      "from": "conditional-distribution",
+      "type": "contributes-to",
+      "to": "surprisal",
+      "rationale": "La distribution conditionnelle fournit la probabilité attribuée au token observé dans son contexte ; son opposé logarithmique définit le surprisal conditionnel."
+    },
+    {
+      "from": "surprisal",
+      "type": "contributes-to",
+      "to": "entropy",
+      "rationale": "L'entropie est l'espérance du surprisal lorsque l'événement est tiré selon la distribution considérée."
+    },
+    {
       "from": "surprisal",
       "type": "contributes-to",
       "to": "predictive-compression"
@@ -9035,6 +9280,12 @@
       "from": "teacher-forcing",
       "type": "applies-to",
       "to": "training-example"
+    },
+    {
+      "from": "teacher-forcing",
+      "type": "applies-to",
+      "to": "held-out-evaluation",
+      "rationale": "Le scoring d'une séquence observée conditionne chaque prédiction sur les tokens précédents réellement présents dans les données, sans mettre à jour les paramètres."
     },
     {
       "from": "cross-entropy",
