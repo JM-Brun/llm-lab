@@ -64,6 +64,8 @@ In the line “C'est une bonne situation, ça, scribe ?”, the word *situation*
 
 A **subword** is a fragment of a word. It becomes a token when the tokenizer includes it as a vocabulary unit. The terms are related, but they are not interchangeable: *subword* describes the form of a fragment; *token* is the unit actually encoded by the tokenizer.
 
+In practice, a tokenizer is more than a rule that splits words. Depending on its configuration, it may first normalize the text, pre-segment it, and then apply a segmentation model associated with a vocabulary. The result is a sequence of tokens, which are then mapped to IDs. Spaces, punctuation, and tokenizer-specific conventions can affect token boundaries. The components and algorithms are explained in [Tokenization strategies](tokenization-strategies.qmd); those details are not required to understand the comparison that follows.
+
 Compare four schematic segmentations. The table makes the different granularities explicit; a figure repeating the same blocks and counts would add no further information.
 
 | Strategy | Segmentation of `situation` | Tokens |

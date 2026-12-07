@@ -64,6 +64,8 @@ Dans « C'est une bonne situation, ça, scribe ? », le mot *situation* suffit �
 
 Un **sous-mot** est un fragment de mot. Il devient un token lorsque le tokenizer l'a retenu comme unité de son vocabulaire. Les deux notions sont liées, mais ne sont pas synonymes : *sous-mot* décrit la forme d'un fragment ; *token* désigne l'unité effectivement encodée par le tokenizer.
 
+Concrètement, un tokenizer ne se réduit pas à une règle qui coupe les mots. Selon sa configuration, il peut d'abord normaliser le texte, le pré-segmenter, puis appliquer un modèle de segmentation associé à un vocabulaire. Le résultat est une suite de tokens, ensuite associés à des identifiants. Les espaces, la ponctuation et les conventions propres au tokenizer peuvent influencer les frontières. Les détails de ces composants et des algorithmes sont présentés dans [Stratégies de tokenisation](tokenization-strategies.qmd) ; ils ne sont pas nécessaires pour comprendre la comparaison qui suit.
+
 Comparons quatre segmentations schématiques. Le tableau suffit ici à rendre visibles les différentes granularités : une figure qui reprendrait les mêmes blocs et les mêmes nombres n'ajouterait pas d'information.
 
 | Stratégie | Découpage de `situation` | Tokens |

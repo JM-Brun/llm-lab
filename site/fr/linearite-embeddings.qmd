@@ -37,6 +37,10 @@ En interprétabilité des réseaux de neurones, on suppose souvent qu'un concept
 
 La question scientifique n'est pas simplement de savoir si la linéarité existe. Elle est de préciser **quel concept, dans quelle couche, avec quelle définition de la représentation, sur quelle distribution et pour quelle opération**.
 
+### Que mesure-t-on dans les activations ?
+
+À une position de token donnée, une couche du Transformer produit un **vecteur d'état interne** (ou vecteur d'activation), par exemple $h_t^{(\ell)}\in\mathbb{R}^d$, où $t$ désigne la position, $\ell$ la couche et $d$ la dimension cachée. Ce vecteur dépend du token et de son contexte ; il rassemble $d$ composantes numériques. Il ne faut pas le confondre avec l'activation d'un neurone unique, ni supposer que chaque composante correspond à une caractéristique interprétable. Le point exact d'extraction compte aussi : on peut mesurer l'état avant ou après un sous-bloc ou une couche, selon la convention retenue. Un probe reçoit ces vecteurs comme entrées et apprend à prédire une propriété à partir d'eux.
+
 ## 1. Trois affirmations à ne pas confondre
 
 1. **Représentation linéaire :** la présence ou l'intensité d'une caractéristique contribue à l'activation selon une direction ou une combinaison linéaire de directions.
