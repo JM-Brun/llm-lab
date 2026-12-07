@@ -14,7 +14,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/forward-pass", "fr/causal-inference"]
+  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/compression-revision", "fr/forward-pass", "fr/causal-inference"]
 related: []
 tags:
   - "type:entry-point"
@@ -137,6 +137,7 @@ Les itinéraires sont des suggestions de lecture, pas des prérequis. Les pages 
 **Point d'entrée :** commencez par [la vraisemblance](vraisemblance.qmd) et [la loss](loss.qmd) ; les approfondissements relient ces objets sans les confondre.
 
 - [Information propre et surprisal](surprisal-information-content.qmd) — information d’un événement, surprisal conditionnel et règle de chaîne ; distinguer le score observé de l’entropie prédictive.
+- [Fiche de révision — Compression et LLM](compression-revision.qmd) — relie probabilités conditionnelles, longueur idéale d'un code et codage binaire, tout en distinguant compression des données, compression du modèle et mémoire d'exécution.
 - [Formaliser mathématiquement la modélisation du langage](language-modeling-math.qmd) — factorisation autorégressive, entropie croisée et divergence KL.
 - [La chaîne mathématique de l'entraînement d'un LLM](mathematical-foundations.qmd) — des logits aux gradients, en distinguant les objets mathématiques.
 - [Centrage du score en RL hors politique](score-centering.qmd) — correction de la dérive du gradient lorsque les distributions du sampler et du trainer diffèrent.
