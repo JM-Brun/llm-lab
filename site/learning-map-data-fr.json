@@ -1696,11 +1696,11 @@
       "covered_stages": [],
       "section_headings": [
         "Que signifie « linéaire » ici ?",
+        "Que mesure-t-on dans les activations ?",
         "1. Trois affirmations à ne pas confondre",
         "2. Le contre-exemple pédagogique : XOR",
         "3. Superposition : plus de caractéristiques que de dimensions",
-        "4. Les caractéristiques ne sont pas toujours unidimensionnelles",
-        "5. Pourquoi les probes peuvent donner une fausse impression"
+        "4. Les caractéristiques ne sont pas toujours unidimensionnelles"
       ],
       "route": {
         "previous": "fr/cosine-similarity",
