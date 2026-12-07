@@ -14,7 +14,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/forward-pass"]
+  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/forward-pass", "fr/causal-inference"]
 related: []
 tags:
   - "type:entry-point"
@@ -166,6 +166,7 @@ Le parcours principal présente la génération autorégressive et ses opératio
 
 - [De GPT-2 aux systèmes LLM contemporains](llm-evolution.qmd) — synthèse transversale des évolutions de l'échelle au post-entraînement, du raisonnement aux systèmes utilisant des outils.
 - [Lois d'échelle : paramètres, données et calcul](scaling-laws.qmd) — relations empiriques entre ressources d'entraînement et perte, et limites d'extrapolation.
+- [Raisonnement causal : des données aux interventions sur les LLM](causal-inference.qmd) — distinguer association et effet causal, expliciter les hypothèses avec un DAG et comprendre ce qu'une intervention permet de conclure.
 - [Émergence](emergence.qmd) — amélioration graduelle, effets de seuil liés aux métriques et véritables discontinuités.
 - [JEPA et l'hypothèse de représentation platonique](jepa-platonic-representation.qmd) — graphes de paires positives, bonnes et mauvaises vues, théorème de convergence conditionnel et lecture qualifiée des preuves d'alignement intermodal.
 - [Réécriture des poids par un LLM](https://arxiv.org/abs/2611.21885) — étude de cas sur l'édition directe des poids sans gradients, les tests appariés et la réparation d'une copie corrompue ; résultats prometteurs sur Qwen3.5-27B, mais aucune boucle récursive n'est démontrée. [Commentaire de Mayank Kejriwal](https://aiscientist.substack.com/p/language-models-can-rewrite-their) (28 novembre 2026).

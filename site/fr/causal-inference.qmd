@@ -1,0 +1,230 @@
+---
+title: "Raisonnement causal : des données aux interventions sur les LLM"
+subtitle: "Distinguer prédiction, association, intervention et explication"
+description-meta: "Introduction à l'inférence causale pour l'analyse des données et des LLM : résultats potentiels, graphes causaux, confusion, interventions et limites des conclusions."
+lang: fr
+keywords: ["type:deep-dive", "destination:deepen", "topic:causal-inference", "level:advanced", "language:fr", "status:published"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/causal-inference"
+summary: "Introduction compacte à l'inférence causale et à ses usages prudents dans l'analyse des données et des LLM."
+scope: "Distingue association et effet causal, présente résultats potentiels, DAG, confusion, SCM, intervention et hypothèses d'identification. Relie ces outils à l'évaluation et à l'analyse des LLM sans les confondre avec le masque causal ou le graphe computationnel."
+purpose: "Permettre au lecteur de formuler une question causale, lire un graphe causal comme un ensemble d'hypothèses, calculer un exemple de confusion et borner les conclusions possibles."
+suggested_route:
+  previous: null
+  next: null
+domain: "scale-research"
+hierarchy:
+  parents: ["fr/deepen"]
+  children: []
+related: ["fr/probabilites", "fr/evaluation-experimentale", "fr/causal-masking", "fr/llm-limits", "fr/training-loop", "fr/scaled-dot-product-attention"]
+tags: ["type:deep-dive", "destination:deepen", "topic:causal-inference", "level:advanced", "language:fr", "status:published"]
+-->
+
+# Prédire n'est pas expliquer
+
+Un modèle peut très bien prédire une variable à partir d'une autre sans que cette dernière en soit la cause. Cette distinction est centrale en science des données : **la prédiction demande ce qui est associé à un résultat ; l'inférence causale demande ce qui changerait si l'on intervenait sur un facteur**.
+
+Pour un LLM, ces questions apparaissent à plusieurs niveaux :
+
+- un indice présent dans un corpus aide-t-il à prédire une étiquette, ou reflète-t-il un biais de collecte ?
+- une modification du protocole d'entraînement améliore-t-elle réellement une capacité mesurée ?
+- une activation interne contribue-t-elle causalement à un comportement donné, ou lui est-elle seulement corrélée ?
+
+Un graphe causal peut aider à formaliser ces questions. Il ne constitue toutefois ni une visualisation automatique des corrélations, ni une preuve en soi.
+
+## 1. Deux quantités qui ne répondent pas à la même question
+
+Notons \(X\) un traitement ou facteur d'intérêt, et \(Y\) un résultat.
+
+La différence observée entre les groupes est :
+
+\[
+\mathbb{E}[Y\mid X=1]-\mathbb{E}[Y\mid X=0].
+\]
+
+Elle compare les individus qui ont effectivement reçu \(X=1\) à ceux qui ont reçu \(X=0\). Ces groupes peuvent différer par d'autres caractéristiques.
+
+La question causale porte sur une intervention :
+
+\[
+\mathbb{E}[Y\mid do(X=1)]-\mathbb{E}[Y\mid do(X=0)].
+\]
+
+L'opérateur \(do(X=x)\) signifie que l'on fixe \(X\) à la valeur \(x\) dans le système étudié, plutôt que de sélectionner les individus qui possèdent déjà cette valeur. Les deux expressions ne sont généralement pas égales.
+
+::: {.callout-note}
+Une intervention doit être définie précisément. Toutes les variables ne correspondent pas à un traitement que l'on peut fixer de manière cohérente. Avant d'écrire \(do(X=x)\), il faut donc préciser ce que signifie concrètement modifier \(X\), pour qui et dans quelles conditions.
+:::
+
+### Résultats potentiels : définir l'effet recherché
+
+Pour chaque unité \(i\), imaginons deux résultats potentiels :
+
+- \(Y_i(1)\) : le résultat si cette unité reçoit le traitement ;
+- \(Y_i(0)\) : le résultat si elle ne le reçoit pas.
+
+Son effet individuel serait :
+
+\[
+\tau_i=Y_i(1)-Y_i(0).
+\]
+
+L'effet moyen dans la population est :
+
+\[
+ATE=\mathbb{E}[Y(1)-Y(0)].
+\]
+
+Le problème fondamental est qu'une même unité ne révèle qu'un seul de ces deux résultats : celui qui correspond au traitement effectivement reçu. L'autre est contrefactuel. On ne peut donc pas observer directement chaque effet individuel en comparant deux mondes pour la même unité.
+
+Cette formulation oblige à préciser la question : quel traitement, quelle population, quel résultat et quel horizon temporel ? « Quel est l'effet de l'entraînement ? » est trop vague. « Quel est l'effet de l'ajout d'une étape de filtrage des données sur le score X, à budget de calcul et protocole d'évaluation fixés ? » est déjà plus exploitable.
+
+## 2. Un graphe causal formalise des hypothèses
+
+Un graphe causal dirigé acyclique — un DAG — représente des variables et des relations causales supposées. Une flèche \(A\rightarrow B\) signifie que le modèle considère \(A\) comme une cause directe de \(B\), toutes choses égales dans la structure retenue.
+
+Considérons trois variables :
+
+- \(U\) : une caractéristique initiale ;
+- \(X\) : un traitement ;
+- \(Y\) : un résultat.
+
+Si \(U\) influence à la fois le choix du traitement et le résultat, on obtient :
+
+```{mermaid}
+flowchart LR
+    U["U : facteur initial"] --> X["X : traitement"]
+    U --> Y["Y : résultat"]
+    X --> Y
+```
+
+Le chemin \(X\leftarrow U\rightarrow Y\) relie le traitement au résultat sans passer par l'effet de \(X\) sur \(Y\). C'est un chemin de confusion (*backdoor path*). L'association entre \(X\) et \(Y\) mélange alors l'effet causal recherché et l'association induite par \(U\).
+
+Un DAG n'est pas découvert en lisant simplement les corrélations. Il encode des hypothèses issues de la connaissance du système, du protocole et de l'ordre temporel. Les données peuvent mettre certaines implications du graphe à l'épreuve, mais elles ne suffisent généralement pas à déterminer seules le graphe causal.
+
+### Trois structures à reconnaître
+
+- **Chaîne** : \(X\rightarrow M\rightarrow Y\). L'effet de \(X\) passe par un médiateur \(M\).
+- **Fourche** : \(X\leftarrow U\rightarrow Y\). Une cause commune peut confondre l'association entre \(X\) et \(Y\).
+- **Collider** : \(X\rightarrow C\leftarrow Y\). Conditionner sur \(C\), ou sur certains de ses descendants, peut créer une association qui n'existait pas auparavant.
+
+Cela explique pourquoi « contrôler toutes les variables disponibles » n'est pas une stratégie sûre. Ajuster sur un médiateur peut retirer une partie de l'effet recherché ; ajuster sur un collider peut introduire un biais.
+
+## 3. Exemple calculable : une association confondue
+
+Considérons un modèle structurel synthétique :
+
+\[
+U\sim\operatorname{Bernoulli}(0.5)
+\]
+
+\[
+P(X=1\mid U=1)=0.8,\qquad
+P(X=1\mid U=0)=0.2
+\]
+
+\[
+Y=2X+3U.
+\]
+
+Le facteur \(U\) influence à la fois l'attribution du traitement \(X\) et le résultat \(Y\). Le traitement a par ailleurs un effet direct de \(2\) sur \(Y\).
+
+Par la formule de Bayes :
+
+\[
+P(U=1\mid X=1)=0.8,\qquad
+P(U=1\mid X=0)=0.2.
+\]
+
+Les moyennes observées sont donc :
+
+\[
+\mathbb{E}[Y\mid X=1]=2+3(0.8)=4.4
+\]
+
+\[
+\mathbb{E}[Y\mid X=0]=3(0.2)=0.6.
+\]
+
+La différence observée vaut \(4.4-0.6=3.8\).
+
+Sous intervention, on fixe \(X\), mais la distribution de \(U\) reste inchangée :
+
+\[
+\mathbb{E}[Y\mid do(X=1)]=2+3(0.5)=3.5
+\]
+
+\[
+\mathbb{E}[Y\mid do(X=0)]=3(0.5)=1.5.
+\]
+
+La différence causale vaut donc \(3.5-1.5=2\), soit l'effet direct défini dans le modèle.
+
+La différence 3,8 contre 2 ne vient pas d'une erreur de calcul : elle provient de la composition différente des groupes observés.
+
+Dans cet exemple, les deux traitements restent possibles pour chaque valeur de \(U\) : la positivité est satisfaite. Si \(U\) est observé, si l'échangeabilité conditionnelle sachant \(U\) est plausible et si la cohérence du traitement est respectée, un ajustement sur \(U\) permet de retrouver l'effet causal moyen. Ces hypothèses sont ici garanties par le mécanisme synthétique choisi ; elles ne le sont pas automatiquement dans une étude réelle.
+
+## 4. Identifier n'est pas estimer
+
+Trois étapes doivent rester séparées :
+
+1. **Définir l'estimand** : quel effet veut-on connaître, pour quelle population et quel résultat ?
+2. **Identifier l'effet** : les données disponibles et les hypothèses causales permettent-elles d'exprimer cet effet à partir de quantités observables ?
+3. **Estimer l'effet** : quelle méthode statistique calcule cette quantité, avec quelle incertitude et quelles limites ?
+
+Dans le cas simple d'un ajustement sur \(U\), les hypothèses usuelles comprennent :
+
+- **Cohérence** : le résultat observé correspond au résultat potentiel associé au traitement effectivement reçu, pour une intervention suffisamment bien définie.
+- **Échangeabilité conditionnelle** : après conditionnement sur les facteurs pertinents \(U\), l'attribution du traitement est indépendante des résultats potentiels.
+- **Positivité** : chaque traitement considéré reste possible dans les strates de \(U\) visées.
+
+Un graphe aide à expliciter les hypothèses et à choisir les variables d'ajustement. Il ne garantit pas qu'elles soient vraies. Une variable non mesurée, une mauvaise définition du traitement, une sélection des observations ou une erreur de mesure peuvent encore invalider l'analyse.
+
+## 5. À quoi cela sert dans l'étude des LLM ?
+
+### Comprendre les raccourcis d'un jeu de données
+
+Supposons qu'un modèle prédise une étiquette à partir d'un indice de provenance. Cet indice peut être prédictif parce que la provenance influence à la fois les caractéristiques visibles et la manière dont les exemples ont été annotés. Le modèle peut alors exploiter une régularité propre au corpus plutôt qu'un signal qui se maintiendra dans une autre population.
+
+Un DAG permet de formuler cette hypothèse de confusion et d'identifier les variables à examiner. Il ne prouve pas que ce mécanisme est réel : il faut le confronter à la collecte des données, à des partitions adaptées, à des analyses de sensibilité ou à des interventions contrôlées.
+
+### Évaluer une modification de l'entraînement
+
+Pour mesurer l'effet d'un changement — filtrage, augmentation, objectif, architecture — on peut comparer des expériences contrôlées. Il faut définir le résultat, fixer les autres facteurs pertinents, répéter les essais lorsque l'aléa d'entraînement compte et distinguer l'effet mesuré sur un benchmark de toute affirmation générale sur les capacités.
+
+Une différence de score après modification n'est pas automatiquement une explication causale complète. Elle soutient une conclusion limitée à l'intervention, au modèle, au protocole et à la population d'évaluation considérés.
+
+### Étudier les mécanismes internes
+
+L'activation patching, l'ablation et le [causal scrubbing](https://www.alignmentforum.org/posts/JvZhhzycHu2Yd57RN/causal-scrubbing-a-method-for-rigorously-testing) interviennent sur des états internes d'un modèle entraîné pour tester des hypothèses mécanistiques. Ce sont des interventions sur le calcul du modèle, pas des expériences sur la population qui a produit les données d'entraînement.
+
+Il faut donc conserver trois objets distincts :
+
+| Objet | Question |
+|---|---|
+| Graphe causal statistique | Quelles hypothèses relient les variables d'un phénomène ou d'un jeu de données ? |
+| Graphe computationnel | Quelles opérations transforment les tenseurs et font circuler l'information dans le modèle ? |
+| Intervention mécanistique | Que devient le comportement si l'on modifie ou remplace un état interne précis ? |
+
+## 6. Ne pas confondre les sens du mot « causal »
+
+Dans LLM Lab, le terme apparaît déjà dans plusieurs contextes :
+
+- Le **masque causal** interdit à une position d'accéder aux tokens futurs. Il impose une contrainte d'information autorégressive ; il ne décrit pas une relation de cause à effet au sens de l'inférence causale.
+- Le **graphe computationnel** décrit les opérations et les dépendances de calcul. Une dépendance de calcul ne suffit pas à démontrer une explication causale d'un phénomène externe.
+- Le **graphe de connaissances** décrit des relations sémantiques entre concepts. Ses liens ne sont pas des flèches causales par défaut.
+
+Le raisonnement causal complète ces représentations ; il ne les remplace pas et ne justifie pas un nouveau registre de graphes.
+
+## Pour approfondir
+
+- Brady Neal, [*Introduction to Causal Inference from a Machine Learning Perspective*](https://www.bradyneal.com/causal-inference-course) — support pédagogique orienté ML, utilisé ici pour les résultats potentiels, les graphes et les SCM.
+- Judea Pearl, Madelyn Glymour et Nicholas Jewell, [*Causal Inference in Statistics: A Primer*](https://bayes.cs.ucla.edu/PRIMER/) — référence pour les graphes, les hypothèses causales et les interventions.
+- Miguel Hernán et James Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) — complément pour la formulation des questions causales, les études observationnelles et les méthodes longitudinales.
+- [Évaluer un modèle : du score au protocole expérimental](evaluation-experimentale.qmd) — exercice sur estimande, dépendances, fuite et incertitude.
+- [Masquage causal](causal-masking.qmd) — le sens autorégressif du terme « causal ».
+- [Limites des LLM](llm-limits.qmd) — distinguer l'objectif de prédiction et les conclusions sur le comportement.
+
