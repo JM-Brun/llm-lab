@@ -37,6 +37,10 @@ In neural-network interpretability, it is often assumed that a concept—sentime
 
 The scientific question is not simply whether linearity exists. It is to specify **which concept, in which layer, under which definition of representation, on which distribution, and for which operation**.
 
+### What do activations measure?
+
+At a given token position, a Transformer layer produces an **internal state vector** (or activation vector), for example $h_t^{(\ell)}\in\mathbb{R}^d$, where $t$ is the position, $\ell$ the layer, and $d$ the hidden dimension. This vector depends on the token and its context and contains $d$ numerical components. It should not be confused with the activation of a single neuron, and its individual components should not automatically be treated as interpretable features. The exact extraction point also matters: the state may be measured before or after a sub-block or layer, depending on the convention. A probe takes these vectors as inputs and learns to predict a property from them.
+
 ## 1. Three claims that should not be conflated
 
 1. **Linear representation:** the presence or strength of a feature contributes to the activation along a direction or a linear combination of directions.

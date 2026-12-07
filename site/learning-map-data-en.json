@@ -1694,12 +1694,12 @@
       "purpose": "Explain the distinct claims grouped under the linearity hypothesis, use a counterexample to reason about representation dependence, and evaluate what probing or steering evidence does—and does not—establish.",
       "covered_stages": [],
       "section_headings": [
+        "What do activations measure?",
         "What kind of linearity are we talking about?",
         "1. Three claims that should not be conflated",
         "2. A teaching counterexample: XOR",
         "3. Superposition: more features than dimensions",
-        "4. Features are not always one-dimensional",
-        "5. Why probes can create a misleading impression"
+        "4. Features are not always one-dimensional"
       ],
       "route": {
         "previous": "en/cosine-similarity",
