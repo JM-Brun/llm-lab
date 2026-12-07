@@ -1,9 +1,9 @@
 # Visual asset register
 
 **Tracking issue:** [#156 — Audit all embedded visual assets](https://github.com/JM-Brun/llm-lab/issues/156)  
-**Snapshot date:** 2026-10-30  
+**Snapshot baseline:** 2026-10-30; repository file count reconciled 2026-12-07  
 **Scope:** visual files under `site/images/` and externally hosted image assets embedded by the published Quarto pages.  
-**Status:** initial source-level inventory; not a legal opinion, exhaustive rendered-DOM audit, or browser visual inspection.
+**Status:** incrementally reconciled source-level register. The current repository count is 126 local SVG files; the per-file source mapping and rendered-DOM inventory remain incomplete. This is not a legal opinion or browser visual inspection.
 
 **Pedagogical review contract:** [Pedagogical visual design and review process](pedagogical-visual-design-process.md). This document tracks assets and provenance; the companion process decides whether a visual earns its place, how it should be designed and placed, and how its caption, alternative text and rendered behavior are validated.
 
@@ -17,7 +17,7 @@ Attribution establishes provenance; it does not by itself grant permission. Conv
 
 [LICENSE.md](../LICENSE.md) offers project code under MIT and original project-authored prose in Quarto pages and documentation under CC BY-SA 4.0. The CC BY-SA grant explicitly excludes all non-text assets, including the **126 local SVG files found under `site/images/` by the recursive Git-tree audit on 2026-11-27** (see #156), unless and until a separate asset-level licence is explicitly recorded. This repository-path count is not a count of figures embedded in the published site; the rendered-DOM inventory remains incomplete. The provenance findings and their evidence are tracked separately below; provenance confirmation does not itself grant a licence. Externally hosted figures and other third-party material remain subject to their respective rights holders' terms; attribution or a source link is not, by itself, permission to reuse an asset.
 
-The licence boundary remains independent of the provenance findings below: no asset-level licence has been declared for the 81 local SVGs. Third-party embeds retain their separate rights assessments. Do not remove, replace, hide, or disable an existing illustration solely because its rights are uncertain.
+The repository licence does not grant an asset-level licence for any of the 126 local SVG files. Each asset's rights must be assessed against its own provenance, source terms and intended use; this statement does not imply that every file has the same rights status. Third-party embeds retain their separate rights assessments. Do not remove, replace, hide, or disable an existing illustration solely because its rights are uncertain.
 
 ## Externally hosted images currently embedded
 
@@ -48,7 +48,7 @@ The references page links to the original sources and records that these images 
 
 ## Local visual assets under `site/images/`
 
-The original 2026-10-30 source-level scan found 32 SVG files. A fresh recursive directory enumeration on 2026-11-12 finds 56 files; the table below now records the current EN/FR Quarto references. “Project-managed” describes repository location, not a verified legal licence. Authorship and reuse terms must be assessed against the per-file evidence recorded below.
+The original 2026-10-30 source-level scan found 32 SVG files; a recursive enumeration on 2026-11-12 found 56. Both counts are historical. The table below preserves the source-reference mapping established during that phase; it is not an exhaustive register of the current 126-file repository inventory. Later additions are recorded in dated sections below, but a complete 126-path reconciliation remains open under #156. “Project-managed” describes repository location, not a verified legal licence. Authorship and reuse terms must be assessed against the per-file evidence recorded below.
 
 | File(s) | Referenced from | Initial classification |
 |---|---|---|
