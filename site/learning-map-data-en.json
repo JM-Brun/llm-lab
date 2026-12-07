@@ -1989,10 +1989,10 @@
       "section_headings": [
         "The mental map",
         "1. Predict to code",
+        "Token count and binary code length are different calculations",
         "2 bis. Entropy, surprise, and utility are not synonyms",
         "2. Reduce the model",
-        "MDL: count the model as well as the data",
-        "3. Keep the budgets separate"
+        "MDL: count the model as well as the data"
       ],
       "route": {
         "previous": null,

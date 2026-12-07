@@ -1990,10 +1990,10 @@
       "section_headings": [
         "La carte mentale",
         "1. Prédire pour coder",
+        "Nombre de tokens et longueur binaire : deux calculs différents",
         "2 bis. Entropie, surprise et utilité ne sont pas synonymes",
         "2. Réduire le modèle",
-        "MDL : compter le modèle autant que les données",
-        "3. Ne pas confondre les budgets"
+        "MDL : compter le modèle autant que les données"
       ],
       "route": {
         "previous": null,
