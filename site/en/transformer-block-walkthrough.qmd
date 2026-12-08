@@ -137,7 +137,7 @@ The factor $1/\sqrt{2L}$ accounts for the two residual contributions per block a
 
 Parameter creation follows: normalizations start at identity (`gamma` ones, `beta` zeros), then four `(d, d)` matrices for the Q, K, V and O projections, and two matrices for the MLP (`d -> mlp_hidden_dim -> d`).
 
-### Changing the number of heads: what the configuration actually changes
+## Changing the number of heads: what the configuration actually changes
 
 Keep the residual width fixed at $d=64$.
 
