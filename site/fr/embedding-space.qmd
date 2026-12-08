@@ -127,7 +127,7 @@ Les numéros d'ID sont des étiquettes, pas des propriétés des vecteurs : renu
 
 Le tokenizer fixe le vocabulaire et l'association entre tokens et IDs ; il ne fournit pas les valeurs de $E$. Ces valeurs sont des **paramètres appris du réseau** : elles sont initialisées, puis ajustées pendant l'entraînement. Lorsqu'un exemple utilise l'ID $i$, le gradient de la perte peut contribuer à l'ajustement de la ligne $E_{i,:}$. Le lookup sélectionne cette ligne ; il ne calcule pas lui-même son contenu.
 
-Cette matrice relie deux dimensions indépendantes : $V$ lignes, une par ID, et $d$ composantes par vecteur. La [vue d'ensemble des dimensions du modèle](language-representation.qmd#le-parcours-des-representations--dimensions-et-dependances) montre où cet axe du vocabulaire disparaît après le lookup, puis réapparaît dans les logits.
+Cette matrice relie deux dimensions indépendantes : $V$ lignes, une par ID, et $d$ composantes par vecteur. La [vue d'ensemble des dimensions du modèle](language-representation.qmd#representation-dimensions-dependencies) montre où cet axe du vocabulaire disparaît après le lookup, puis réapparaît dans les logits.
 
 ## Du vecteur initial à la représentation contextualisée {#du-lookup-a-la-representation-contextualisee}
 
