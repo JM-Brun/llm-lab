@@ -44,7 +44,9 @@ V, T, and d_model are different quantities. V indexes possible token identities;
 | Embedding lookup E[token_ids] | (B, T, d_model) | Replaces each ID with its corresponding row; the vocabulary axis is no longer an activation axis. |
 | Initial hidden states | (B, T, d_model) | Token vectors combined with positional information according to the architecture. |
 | Residual stream between blocks | (B, T, d_model) | Standard blocks preserve sequence length and residual width at their external interface. |
-| Standard MHA Q/K/V (illustrative) | (B, H, T, d_head) each | Each head receives projected query, key and value features. In standard equal-width MHA, H × d_head = d_model. |
+| Query heads (MHA/GQA/MQA) | (B, H_q, T, d_head) | One query head per attention head. In common equal-width query projections, H_q × d_head = d_model. |
+| Key/value heads (standard MHA) | (B, H_q, T, d_head) | Standard MHA has as many K/V heads as query heads. |
+| Key/value heads (GQA/MQA) | (B, H_kv, T, d_head) | Keys and values are shared across fewer heads; H_kv < H_q. |
 | MLP intermediate activations | (B, T, d_ff) | A position-wise nonlinear transformation; the output projection returns to d_model. |
 | Final hidden states | (B, T, d_model) | One contextualized representation per input position. |
 | Vocabulary logits | (B, T, V) | One unnormalized score for every vocabulary item at every position. |
@@ -201,8 +203,8 @@ The French and English lessons must have equivalent conceptual coverage and reci
 
 - Keep the original Transformer encoder–decoder diagram distinct from the decoder-only GPT path used by the main route.
 - Do not claim that every positional mechanism is added to token embeddings.
-- Do not assume H × d_head = d_model for every architecture; state it as the conventional equal-width MHA arrangement.
-- Distinguish query-head count from key/value-head count in GQA and MQA.
+- State the conventional query-projection relation H_q × d_head = d_model only when it matches the architecture's projection layout; do not generalize it to every variant.
+- Distinguish query-head count H_q from key/value-head count H_kv: GQA/MQA share K/V heads, with H_kv < H_q.
 - State the matrix orientation whenever writing a projection equation.
 - Distinguish structural shape compatibility from semantic compatibility and learned quality.
 - Do not imply that changing V necessarily changes d_model, or that changing T necessarily changes learned weight shapes.
