@@ -98,7 +98,7 @@ $$
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
 $$
 
-Les formes obtenues sont $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$. L'écriture simplifie ici le traitement positionnel et les éventuelles normalisations d'entrée du bloc.
+Les formes obtenues sont $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$. L'écriture simplifie ici les éventuelles normalisations d'entrée du bloc. La flèche de position vers $H^{(0)}$ illustre les embeddings positionnels absolus ; avec RoPE, l'information de position transforme plutôt Q et K après leur projection. Ces mécanismes sont des variantes architecturales, pas deux opérations obligatoirement cumulées.
 
 ### Ce qui les distingue réellement
 
