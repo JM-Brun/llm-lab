@@ -551,6 +551,8 @@ async function runCase(testCase, caseIndex) {
         }
 
         await page.emulateMedia({ media: "print" });
+        // A4 width in CSS pixels: measure the actual paper layout, not the desktop viewport.
+        await page.setViewportSize({ width: 794, height: 1123 });
         const printLayout = await review.evaluate(node => {
           const regions = [...node.querySelectorAll(".skeleton-table-scroll")];
           const tables = [...node.querySelectorAll("table")];
