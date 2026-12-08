@@ -71,3 +71,45 @@ The immediate objective is **not to produce as many doors as possible**. It is t
 5. No independent novice review, external reader pilot or collection-wide human-validation campaign is planned. The owner performs editorial reading and approval progressively.
 6. A manifest create status is not authorization to draft; a successful CI or merged PR is not editorial approval.
 7. Update the manifest and collection model only when an owning issue provides a verified decision. Never fill crosswalks by title matching.
+
+## Revue visuelle transversale — 2026-12-08
+
+Cette revue couvre les portes 01–24 à partir des sources du dépôt et des issues propriétaires. Elle ne constitue ni une autorisation de création de page, ni une approbation éditoriale, ni une demande d'ajouter systématiquement une figure.
+
+### Critère de décision
+
+Un visuel est retenu uniquement s'il accomplit au moins une fonction pédagogique identifiable que le texte, une équation ou un tableau ne remplissent pas aussi bien : rendre visible une transformation, comparer des interventions contrôlées, exposer une structure, ou faire apparaître une conséquence quantitative. Un visuel qui répète une table, une formule ou un schéma déjà présent est écarté.
+
+Pour toute figure retenue : données/construction traçables ; distinction explicite entre schéma conceptuel, calcul synthétique et observation empirique ; légende et texte alternatif informatifs ; équivalence FR/EN ; rendu responsive. Une figure ne doit jamais suggérer une mesure réelle si elle représente un exemple construit.
+
+### Bilan par lots
+
+| Portes | Constat visuel | Décision |
+|---|---|---|
+| 01–02 | Zipf dispose de deux graphiques complémentaires ; surprisal dispose d'un diagramme de flux et de deux graphiques sur probabilité, surprisal et entropie. | Couverture suffisante ; préserver le Jour 02. |
+| 03 | Le SVG des chemins de coût relie longueur de séquence, taille du vocabulaire et coûts système. Le tableau de segmentation apporte déjà la comparaison détaillée. | Garder le SVG ; pas de second schéma de segmentation. |
+| 04–05 | XOR dispose de deux schémas complémentaires ; contextualisation dispose du contraste contrôlé « bank » et d'un schéma Attention/MLP, plus un diagramme Mermaid. | Visuels déjà ciblés ; aucune figure générique supplémentaire. |
+| 06 | Le SVG des échelles fréquentielles existe, mais la page reste planifiée/hors rendu publié. | Attendre l'admission et l'inspection rendue FR/EN. |
+| 07 | Les figures Q/K/V et matrices d'attention montrent les transformations et les dimensions. | Couverture suffisante ; pas de doublon. |
+| 08 | Pas de figure dans la leçon ; tableau théorique et simulation NumPy existent. | Piste conditionnelle : distributions de produits scalaires bruts et mis à l'échelle, issue #1673. Ne pas représenter softmax/gradients non calculés. |
+| 09–10 | Pages non créées ; décisions de périmètre en attente. | Pistes conditionnelles : énergie → poids de Boltzmann → partition (#1674) ; intervention d'une seule case du masque avec Q/K/V fixes (#1675). Aucune figure avant arbitrage et calcul vérifié. |
+| 11–12 | Pages Deepen non créées ; spécifications scientifiques disponibles. | Pistes conditionnelles : facteur de gradient selon la profondeur avec cas favorable et contre-exemple (#1676) ; invariances comparées de LayerNorm/RMSNorm sur un même vecteur (#1677). Réutiliser le schéma Pre-LN existant. |
+| 13–16 | Les portes réutilisent les leçons canoniques vraisemblance et stratégies de décodage. La première a déjà une figure de scoring de séquence ; la seconde un pipeline logits → température/softmax → filtres → sélection. | Pas de nouvelle figure par défaut. Les exemples/tableaux existants couvrent les comparaisons ; toute exception doit correspondre à un résultat distinct approuvé. |
+| 17–18 | La porte 17 réutilise cross-entropy et Practice : le calcul de codage y a été intégré, sans page calendrier distincte. La porte 18 réutilise vraisemblance, dont le visuel montre produit des probabilités et somme des logarithmes. | Pas de figure calendrier supplémentaire ; les tâches 17–18 sont fermées comme créations séparées non nécessaires. |
+| 19–20 | Le récit 19 a un graphe ramifié où les contributions de gradient s'additionnent ; le récit 20 compare convergence monotone, oscillation et divergence sur une quadratique. | Un visuel par récit, directement lié à son résultat ; pas d'ajout. |
+| 21–22 | Double descente a un schéma conceptuel explicitement non expérimental ; scaling laws a une figure des exposants avec intervalles de confiance. | Couverture pertinente ; préserver les qualifications et l'incertitude. |
+| 23 | RAG/mémoire contient un diagramme Mermaid de la chaîne de transmission de l'information. | Visuel de processus utile ; vérifier son rendu dans l'inspection publiée, pas besoin d'un second diagramme générique. |
+| 24 | Le tableau reconstruit précisément les cinq poids quantifiés ; aucune figure n'est présente dans la source. | Piste conditionnelle : droite graduée des niveaux INT4, valeurs d'origine, reconstructions et clipping. Issue #1689 ; ne pas implémenter avant lecture éditoriale. |
+
+### Décisions et frontières
+
+- Les issues #1673–#1677 et #1689 portent les propositions visuelles détaillées ; elles ne valent pas approbation de création.
+- Les portes 13–18 réutilisent les leçons canoniques. Ne pas recréer une page ou une figure calendrier pour satisfaire une symétrie visuelle.
+- Les portes 19–23 disposent déjà de visuels spécifiques ; ne pas ajouter d'illustrations décoratives.
+- Les pages 06, 09–12 et 24 ne doivent pas être considérées comme publiées parce qu'un fichier ou une proposition de figure existe.
+- Le prochain travail utile est de traiter les décisions éditoriales et, lorsqu'une page est admise, de vérifier le visuel dans le rendu FR/EN. La revue de sources seule ne valide ni le rendu final ni l'accessibilité effective.
+- Les issues propriétaires restent la source de détail ; cette section est une synthèse de collection, pas un second backlog.
+
+### Correction de cohérence — porte 20
+
+L'inspection des SVG FR/EN du jour 20 a révélé deux défauts de représentation : plusieurs marqueurs ne coïncidaient pas avec les sommets des polylignes ; de plus, le panneau divergent utilisait une échelle verticale de 60 px par unité, contre 120 px par unité dans les deux autres panneaux, sans l'indiquer. [PR #2140](https://github.com/JM-Brun/llm-lab/pull/2140) regroupe les corrections : alignement des marqueurs, mention explicite de l'échelle ×0,5 dans les SVG et les textes alternatifs FR/EN. La récurrence et le récit restent inchangés. Les contrôles CI, Quarto site/browser et Secret Scanning de la PR sont maintenant tous en succès. La PR #2139, qui ne portait que l'alignement des marqueurs, a été fermée car son contenu est inclus dans #2140.
