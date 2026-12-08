@@ -63,6 +63,7 @@ stages:
     compact_title: {fr: "Encoder", en: "Encode"}
     conceptual_focus:
       language-representation:
+        visit: preview
         mobilizes: ["concept:token"]
         objects: ["concept:token-id", "concept:token-embedding", "concept:contextualized-representation"]
         outcome:
