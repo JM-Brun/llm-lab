@@ -133,9 +133,9 @@ Each story starts with a distinctive question, makes its reasoning visible, and 
 
 ## Edition status
 
-The calendar lists the 24 topics planned for the 2026 edition. **Three doors are accessible**: one published story (Day 1), one in-progress preview (Day 2), and one existing Deepen lesson whose reuse as a calendar door remains under review (Day 3). The remaining 21 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
+The calendar lists the 24 topics planned for the 2026 edition. **Seven doors are accessible**: one published story (Day 1), five previews (Days 2 and 19–22), and one existing Deepen lesson whose reuse as a calendar door remains under review (Day 3). The remaining 17 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
 
-Day 1, about Zipf’s law, is published as a reading version open to feedback. Day 2, about information content and surprisal, is an in-progress preview. Day 3 links to the existing tokenizer evaluation lesson; its suitability as a self-contained calendar reading is still under review. Days 19 and 20 remain in preparation. Their topics connect to the canonical Gradients and Training-loop lessons; their detailed calculations remain on the dedicated Practice pages.
+Day 1, about Zipf’s law, is published as a reading version open to feedback. Day 2, about information content and surprisal, is accessible as a preview; its editorial review remains to be completed. Day 3 links to the existing tokenizer evaluation lesson; its suitability as a self-contained calendar reading is still under review. Days 19, 20, 21, and 22 are also accessible as previews, covering backpropagation, learning rate, double descent, and scaling laws respectively. Each lesson remains a permanent Deepen page, accompanied by Practice resources and links to neighbouring knowledge.
 
 ## Explore further
 
