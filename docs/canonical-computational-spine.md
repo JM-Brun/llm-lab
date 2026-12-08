@@ -47,9 +47,9 @@ The exact placement/order of normalization and residual operations depends on th
 
 The input and block computations must distinguish **learned parameters** from **activations produced by applying them**.
 
-- The embedding matrix \(E\in\mathbb{R}^{|V|\times d_{model}}\) is a learned lookup table. A token ID \(i\) selects row \(E[i,:]\); the integer ID is an address, not a vector.
-- For a block input \(X\in\mathbb{R}^{T\times d_{model}}\), the attention projections compute \(Q=XW_Q\), \(K=XW_K\), and \(V=XW_V\). For one head, \(W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}\) and \(W_V\in\mathbb{R}^{d_{model}\times d_v}\).
-- \(E,W_Q,W_K,W_V\) are learned parameters. The retrieved embeddings and \(Q,K,V\) are activations, dependent on the input and current parameter values.
+- The embedding matrix $E\in\mathbb{R}^{|V|\times d_{model}}$ is a learned lookup table. A token ID $i$ selects row $E[i,:]$; the integer ID is an address, not a vector.
+- For a block input $X\in\mathbb{R}^{T\times d_{model}}$, the attention projections compute $Q=XW_Q$, $K=XW_K$, and $V=XW_V$. For one head, $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ and $W_V\in\mathbb{R}^{d_{model}\times d_v}$.
+- $E,W_Q,W_K,W_V$ are learned parameters. The retrieved embeddings and $Q,K,V$ are activations, dependent on the input and current parameter values.
 - The same projection matrices are applied across positions within a block. Successive blocks have their own learned projections. Multi-head implementations may store per-head projections in fused tensors without changing the mathematical distinction.
 - Training gradients can update these matrices; inference and scoring use them without parameter updates.
 
