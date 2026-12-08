@@ -32,15 +32,15 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 12 | `probabilites` | Source-level audit | Keep; register or clarify two untracked PyTorch references |
 | 13 | `entropy` | Source-level audit | Keep; align FR/EN desktop/mobile figure labels and track Cover & Thomas |
 | 14 | `generation` | Source-level audit | Keep the core loop; retain serving optimizations as optional depth; reconcile FR/EN source-link parity |
-| 15 | `in-context-learning` | Not yet audited here | Keep context use distinct from weight updates |
-| 16 | `context-engineering` | Not yet audited here | Keep system/context design distinct from model computation |
-| 17 | `vraisemblance` | Not yet audited here | Reuse once for observed-target scoring |
-| 18 | `cross-entropy` | Not yet audited here | Distinguish per-target loss from aggregate evaluation |
-| 19 | `loss` | Not yet audited here | Training objective |
-| 20 | `gradients` | Not yet audited here | Backpropagation and parameter sensitivity |
-| 21 | `training-loop` | Not yet audited here | Training orchestration; implementation belongs to Build |
+| 15 | `in-context-learning` | Source-level audit | Keep; retain the bounded Min/Yoo synthesis and optional mechanistic/Bayesian explanations |
+| 16 | `context-engineering` | Source-level audit | Keep; context assembly is an application-layer concern, not a Transformer operation |
+| 17 | `vraisemblance` | Source-level audit | Keep; route the English perplexity LaTeX defect through #1732 |
+| 18 | `cross-entropy` | Source-level audit | Keep; track code-length LaTeX and bibliography provenance gaps |
+| 19 | `loss` | Source-level audit | Keep; PyTorch source-to-page relation corrected in PR #2150 |
+| 20 | `gradients` | Source-level audit | Keep; desktop backpropagation arrow correction proposed in PR #2151 |
+| 21 | `training-loop` | Source-level audit | Keep; toy experiment reproduced; LaTeX and scope wording follow-ups recorded |
 
-This is not a list of mandatory prerequisites. Build remains independent under #78.
+**Source-level status (2026-12-08): 21/21 bilingual page pairs have been reviewed at source level.** This does not close the rendered-page, responsive or accessibility gates; the published HTML remains inaccessible to the current audit tools. This is not a list of mandatory prerequisites. Build remains independent under #78.
 
 ---
 
@@ -948,6 +948,85 @@ The catalogue associates six source records with both language pages. Their inte
 
 ---
 
+
+## 16. Context engineering — fr/context-engineering
+
+**Contract:** stage context-use, after in-context learning and before scoring. The page explains how an application selects, organizes and transmits information to a model; it does not add a new Transformer computation.
+
+**Scientific fit:** the page distinguishes (1) information available to the surrounding system, (2) information selected and assembled, and (3) the actual token sequence transmitted to the model. It also distinguishes this system-level context from the causal prefix available at each prediction position. ICL, RAG, memory, tool use and fine-tuning are not treated as interchangeable mechanisms. The software-repository example makes selection and provenance concrete.
+
+**Sources and limits:** Anthropic's 2025 engineering article supports context curation and iterative assembly as an industrial practice, not a universal standard. Liu et al.'s *Lost in the Middle* supports position sensitivity in the tested long-context retrieval settings; it is not a universal law for all tasks or models. OWASP's prompt-injection guidance supports the security discussion but is evolving practice guidance, not a single experimental result. These three references appear in the page bibliography but were not found in the canonical source/resource registries at the inspected snapshot; this is a P2 provenance gap, not a reason to ingest them again without a bounded review.
+
+**Decision:** keep the bilingual pages without substantive rewrite. The context/system boundary, the three context levels and the security limitations are useful. No new concept, route step or Transformer operation is justified. The source-level figure was reviewed, but published browser, responsive and accessibility checks remain open.
+
+## 17. Likelihood — fr/vraisemblance
+
+**Contract:** stage scoring. The page scores a continuation already observed under a fixed model and reference prefix. It must remain distinct from generation, training and the predictive entropy of the full next-token distribution.
+
+**Scientific fit:** the chain-rule factorization, product-to-log-sum transition, distinction between total and mean token cost, and perplexity definition are consistent. The page correctly states that the product of conditional probabilities does not imply token independence. It qualifies perplexity comparisons by corpus, tokenizer, evaluated positions, normalization and reduction convention. The transition from predictive entropy to observed-target likelihood, then to cross-entropy at one position, is explicit.
+
+**Source and boundary:** the earlier PR #604 clarification of reference-prefix scoring, teacher forcing and fixed parameters is reused; do not reopen it without a concrete defect. Goodfellow et al. is listed as further reading, but its full text was not re-audited in this tranche. FR/EN structure and mathematical claims align; localized continuation examples are not contradictions.
+
+**Known defect:** the English bits-based perplexity expression contains double-escaped LaTeX for the bar/ell notation. It is recorded under #1732. Do not edit the page before that issue's Phase 1 gate is lifted.
+
+**Decision:** keep the lesson and its current position. No new section or page is needed. Browser rendering and the LaTeX output remain unverified.
+
+## 18. Cross-entropy — fr/cross-entropy
+
+**Contract:** stage scoring. The page turns a known target and predicted distribution into a local penalty, then hands aggregation to Loss. For target distribution q and prediction p, the core expression is H(q,p) = -sum_i q_i log p_i; the one-hot case is the observed-token NLL.
+
+**Scientific fit:** the distinction from predictive entropy H(p), the one-hot special case, the derivative with respect to logits, the chosen-token/observed-target distinction, the alignment of logits and targets, and the separation between causal visibility and loss masking are correct. Perplexity remains owned by Likelihood. The gradient formula is scoped to an unweighted one-hot target at one position.
+
+**Source comparison:** the PyTorch CrossEntropyLoss API review is bounded to logits, target forms, shapes, ignore_index and reductions; no runtime behavior was independently executed. The 3Blue1Brown Part 2 source, extraction and synthesis already exist. Its codebook mismatch, P/Q versus q/p notation, log-loss justification and soft-target/distillation material are integrated in language-modeling-math (Deepen), not duplicated in Understand. Shannon's coding-theory contribution is not treated as a specification for neural training. Cover & Thomas and the standalone PyTorch LogSoftmax API are linked in the page but were not found in sources.yml/resources.yml at the inspected snapshot.
+
+**Editorial boundary:** the code-length subsection is more detailed than the core target-penalty lesson and partly overlaps the Deepen synthesis. Preserve its useful information, but consider reducing it to a short bridge and a link to the deeper derivation; keep the Practice exercise and its anchor. Collapsed NumPy/PyTorch details remain optional and must not become prerequisites for Understand.
+
+**Known defects:** double-escaped LaTeX commands occur in the code-length block in both language pages and in the matching bilingual exercise. These are source-level findings recorded under #1732. No correction is made before the Foundations gate. The desktop/mobile figure assets were inspected statically and their separate probability/loss scales are correctly explained; no browser rendering is claimed.
+
+**Decision:** keep the core lesson and route. No new concept or page is required. Resolve the LaTeX and source-provenance gaps through their existing owners.
+
+## 19. Loss — fr/loss
+
+**Contract:** stage training. Aggregate per-position penalties over valid targets and explain the reduction that produces the scalar objective. The page correctly separates predictive distribution, local penalty, aggregate loss, gradient and optimizer update.
+
+**Scientific fit:** the mean over valid positions excludes ignored targets from both numerator and denominator. The illustrative token losses (0.511, 0.693 and 0.223 nats) sum to 1.427 and average to 0.476 nats/token. The page distinguishes token mean from sequence/batch aggregation and qualifies weighted-mean conventions. The difference between causal visibility and loss inclusion is explicit: a token may be ignored as a target yet remain visible as an input and influence later valid positions. Teacher forcing is explained as conditioning on reference tokens, not as the loss or optimizer itself; this complements Likelihood rather than duplicating it.
+
+**Sources and ownership:** the PyTorch CrossEntropyLoss source scan already covered ignore_index and reduction semantics, but its related.pages metadata omitted the bilingual Loss pages. That provenance relation is proposed in PR #2150. Build owns shifted-pair construction, windows, packing and implementation; Practice owns the exercises. The Loss lesson only teaches the conceptual contract.
+
+**Practice and visual checks:** the validation-loss exercise correctly shows that averaging batch means without weighting by valid-token counts can reverse model ranking. The visible-target/ignored-target exercise correctly distinguishes input visibility from target inclusion. The four SVG assets separate causal visibility from loss inclusion and include descriptions/alt text. These are source-level checks, not rendered browser or accessibility validation.
+
+**Decision:** keep. No new page, concept or route edge is justified. The source relation is the only metadata change proposed in this tranche.
+
+## 20. Gradients — fr/gradients
+
+**Contract:** receive the scalar loss, derive its local signal with respect to logits, propagate it through the model by the chain rule, and distinguish the resulting parameter gradient from the optimizer update.
+
+**Scientific fit:** for an unweighted one-hot target, d ell/d z_i = p_i - 1[i=y]. For a mean over valid positions, the factor 1/|M| applies and ignored logits receive zero direct derivative from this objective. This does not imply that the corresponding hidden representation receives no gradient: it may influence valid positions through attention as a key/value. The Jacobian-transpose-vector expression is dimensionally consistent when z is the flattened vector of relevant logits. The current affine-head example z = Wh + b with h = (1,2) and g_z = (-0.4,0.2,0.1,0.1) yields d ell/dW = g_z h^T with rows (-0.4,-0.8), (0.2,0.4), (0.1,0.2), (0.1,0.2).
+
+**Source comparison:** the existing PyTorch Autograd and gradcheck reviews cover reverse-mode differentiation, graph recreation, chain-rule traversal, finite-difference checks, double-precision defaults and documented limitations. The existing source review's h=(1,-1) numerical example belongs to the Practice output-projection exercise; the current page's h=(1,2) example was checked separately.
+
+**Known defects:** the desktop FR/EN gradient figures route the loss connector directly to the parameter-gradient box, leaving the logit-gradient box disconnected. PR #2151 changes the connector to enter the logit-gradient box before the chain-rule and parameter-gradient boxes. Mobile variants already state the sequence correctly. The bilingual Practice exercise ex-chain-rule-shared-paths contains double-escaped LaTeX commands; the issue is recorded in #1732. The finite-difference formula should also use theta ± epsilon e_i, or state that only coordinate theta_i varies while all others remain fixed.
+
+**Decision:** keep the three-level explanation. Do not move exercises into the lesson or combine gradient computation with the optimizer step. Review PR #2151 and defer the LaTeX/notation corrections until the Foundations gate is lifted.
+
+## 21. Training loop — fr/training-loop
+
+**Contract:** close the Understand route by connecting batch → forward pass → loss → backpropagation → optimizer update → next iteration, while keeping validation as a fixed-parameter measurement. Build remains the owner of implementation dependencies and code proofs.
+
+**Scientific fit:** the page distinguishes steps, batches and epochs; training, validation and test; and gradient calculation from parameter update. The toy experiment is explicitly a first-order Markov model, not a Transformer. Reproduction with seed 0 and equivalent loss/gradient functions gives the displayed checkpoint sequence: training loss 2.485, 1.599, 1.366, 1.263, 1.206, 1.170, 1.147; validation loss 2.485, 2.030, 2.006, 2.037, 2.078, 2.121, 2.162. This confirms the validation minimum near step 100 and later overfitting in this toy setting. The reproduction did not import the repository package or run the full test suite.
+
+**Sources:** Cameron Wolfe's reviewed article supports causal next-token pretraining and the broad training/inference loop, but it does not explicitly define teacher forcing and its linked NanoGPT implementation was not independently audited. Raschka and OpenAI sources support careful interpretation of perplexity and held-out evaluation; their chart assets were not reused. The optional Adam, AdamW, Goodfellow, Karpathy, PyTorch AdamW and Hugging Face references in Further reading were not found in the source/resource registries and were not audited in this tranche; they remain supplementary links, not inspected evidence.
+
+**Scope precision:** qualify “pretraining is the same loop at scale” as causal next-token pretraining of a GPT. Narrow “supervised fine-tuning and related methods” so it does not imply that all preference- or RL-based post-training uses an unchanged objective and loop. The Post-training page owns those distinctions. The local losses module used by the collapsed code example has no dedicated resources.yml entry; this is a P2 discoverability question, not a mathematical defect.
+
+**Known defects:** double-escaped LaTeX occurs in the bilingual quadratic-stability callout and the matching Practice exercise. These source-level findings are recorded under #1732. The quadratic derivation itself is correct: for a positive-definite quadratic and constant-rate full-batch gradient descent, 0 < eta < 2/lambda_max(H); for lambda = 2, 0 < eta < 1.
+
+**Visual decision:** the bilingual training-loop and optimizer-comparison desktop/mobile SVGs were inspected statically. Their training/validation paths and SGD/Newton/Adam distinctions are coherent; titles, descriptions, alt text and captions are present. No browser, responsive or accessibility-tree validation is claimed.
+
+**Decision:** keep the progression and toy experiment. No new concept, route stage or page is required. Keep optimizer comparisons in the optional exploration layer and route the remaining wording, provenance and rendering issues to their existing owners.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
@@ -961,6 +1040,13 @@ The catalogue associates six source records with both language pages. Their inte
 - Build: implementation and training-resumption details.
 - Practice: executable traces, controlled perturbations and exercises.
 
+- Context engineering: application/system selection and assembly of the context that reaches the model; do not model it as a Transformer layer.
+- Likelihood: score an observed continuation under a fixed model and reference prefix.
+- Cross-entropy: compute the target-relative penalty at one position; keep the general distribution case and one-hot/NLL relationship explicit.
+- Loss: aggregate valid per-position penalties into the training objective, with masks and reduction conventions.
+- Gradients: propagate the loss derivative from logits to parameters; keep the optimizer update separate.
+- Training loop: repeat forward, loss, backward and parameter update; validation is a fixed-parameter measurement, not an update.
+
 No information should be deleted solely to shorten a page. Every proposed move must name its destination and preserve a working link.
 
 ## Immediate next work
@@ -971,5 +1057,5 @@ No information should be deleted solely to shorten a page. Every proposed move m
 4. Resolve the two unregistered PyTorch references linked by probabilites (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
 5. Correct the candidate-token labels in all four entropy SVG variants and resolve the unregistered Cover & Thomas reference.
 6. Resolve the generation page's bilingual Brij-link parity and the unregistered Nishanthan K reference; keep the serving/latency material optional.
-7. Continue in route order with context-engineering, reusing existing RAG/context-assembly source reviews and the application-boundary audit.
+7. Source-level review of pages 16–21 is now complete; do not repeat those audits. Route the remaining work to the existing owners: #1729 for visual validation, #1732 for the Foundations read-only gate and LaTeX findings, #78 for Build, #2145 for page-level coordination, and the focused PRs #2150/#2151 for provenance and the gradient visual.
 8. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
