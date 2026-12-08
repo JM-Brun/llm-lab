@@ -428,3 +428,36 @@ These are source-level findings. Fixes are intentionally deferred until the audi
 No lesson page, source anomaly, concept, relation, domain, route, destination, renderer or navigation entry was changed by the Phase 1 audit. The documentation above records findings and work still to be done; it is not an implementation approval.
 
 **Immediate next action:** complete the rendered-page and scientific review in section 14.5.A, then obtain explicit owner acceptance of the coverage matrix before starting the concept delta in Phase 2.
+
+
+
+### 14.7 Complementary source-level review (2026-12-08)
+
+This tranche extends the targeted mathematical/theoretical sample review. It is a read-only scientific and ownership audit; it does not authorize page, concept, relation, domain, route, destination or navigation changes.
+
+#### Pages reviewed
+
+| FR / EN page pair | Canonical pedagogical role | Findings | Foundations decision |
+|---|---|---|---|
+| `synthese-entropie` / `entropy-synthesis` | Practice-facing synthesis sheet | Correctly distinguishes predictive entropy over the full next-token distribution from the surprisal of the observed token; connects likelihood, one-hot cross-entropy, loss, perplexity and ideal coding lengths. It preserves the caveat that ideal code lengths do not by themselves establish practical compression. | Keep as a revision/synthesis projection; no separate concept or duplicate Foundations lesson. |
+| `experience-information-theory` (FR/EN) | Practice / reproducible experiment | Covers Shannon entropy, cross-entropy, KL, predictive \(\\mathcal V\\)-information, entropy rate and the distinction between attention-row KL-to-uniform and context–key mutual information. The page explicitly bounds the experiments to synthetic distributions and finite predictor families, not trained-LLM evidence. | Keep as an experiment; do not move its extensions into Understand or create a parallel theory page. |
+| `queries-keys-values-advanced` (FR/EN) | Deepen / Transformer formalization | Matrix and per-position Q/K/V projections have compatible shapes. The displayed gradients through \(O=AV\), row-wise softmax, scaled scores and projection matrices are dimensionally consistent for the standard attention case. MQA/GQA sharing is distinguished from parameter tying. | Keep as an applied Transformer deep dive; it is not a general linear-algebra or differential-calculus course. |
+
+#### Scientific checks
+
+- **Entropy synthesis:** \(H(p)=\\mathbb E_{X\\sim p}[-\\log p(X)]\) is used consistently. The sheet does not equate low entropy with truth or the presence of a predictive distribution with an implemented entropy coder.
+- **Predictive \(\\mathcal V\\)-information:** the definitions \(H_{\\mathcal V}(Y\\mid X)=\\inf_{f\\in\\mathcal V}\\mathbb E[-\\log f_X(Y)]\) and \(I_{\\mathcal V}(X\\to Y)=H_{\\mathcal V}(Y\\mid\\varnothing)-H_{\\mathcal V}(Y\\mid X)\) are coherent. The optional-ignorance explanation matches Xu et al. (ICLR 2020): the family must permit a predictor to ignore its side information, which ensures non-negativity at population level. The finite-family implementation validates constant versions of every output distribution; its tests cover correlated, independent, constant-only and invalid-family cases. Scripts/tests were inspected statically, not executed.
+- **XOR example:** two independent uniform bits determine their XOR, so the Shannon mutual information is one bit. A constant-only predictive family cannot exploit the dependency, whereas a family containing the XOR rule can. This illustrates the difference between statistical dependency and predictability under a restricted model family.
+- **Entropy rate:** for the specified symmetric four-state Markov chain, the stationary marginal is uniform and has entropy two bits per symbol; every transition row has the same entropy, so the entropy rate is the conditional transition entropy and is lower. The page correctly distinguishes this asymptotic source benchmark from finite zlib output, including container overhead.
+- **Attention-row KL:** the repeated-row example has positive KL to uniform but zero context–key mutual information. The identity for mutual information correctly uses the marginal key distribution as the KL reference. The page appropriately warns that attention weights are not automatically calibrated conditional probabilities.
+- **Q/K/V:** with \(Q=XW_Q\), \(K=XW_K\), \(V=XW_V\), \(S=QK^\\top/\\sqrt{d_k}+M\), \(A=\\operatorname{softmax}(S)\), and \(O=AV\), the stated matrix gradient chain is consistent. The page explains that a dot product depends on both vector norms and angle, and is not generally cosine similarity.
+
+#### Boundaries and unresolved items
+
+- The FR/EN versions preserve the same mathematical claims and limitations; differences in examples and wording are localization, not a substantive divergence.
+- The information-theory scripts and unit tests were inspected as source. No runtime execution, Quarto build, deployed HTML inspection, keyboard test, responsive test or accessibility-tree inspection is claimed by this tranche.
+- The Q/K/V advanced page describes MQA/GQA sharing qualitatively; it does not settle the explicit \(H_q/H_{kv}\) notation and head-dimension convention tracked in #2127.
+- The separate audit of the canonical output-probability pages is already recorded in #2145; this tranche does not count it as a new page review.
+- No new mathematical concept, relation, domain, page, destination or route is justified by these three page groups.
+
+**Phase 1 remains open.** Published-page inspection of the 42-page sample and explicit owner acceptance of the coverage matrix remain mandatory. The source-level review above is additional evidence, not a substitute for either gate.
