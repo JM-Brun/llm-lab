@@ -26,11 +26,11 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 6 | `contextualized-representations` | Source-level audit | Keep; existing causal-boundary example and caveats are well placed |
 | 7 | `transformer` | Source-level audit | Keep architecture overview; reassess duplicate generation-flow figure and unregistered optional Dev.to link |
 | 8 | `queries-keys-values` | Source-level audit | Keep; reconcile the stale analogy description and callout wording in page/source dossiers |
-| 9 | `scaled-dot-product-attention` | Not yet audited here | Keep score-scaling derivations in Deepen |
-| 10 | `causal-masking` | Not yet audited here | Check allowed/blocked convention and causal invariant |
-| 11 | `logits` | Not yet audited here | Check vocabulary axis and output projection |
-| 12 | `probabilites` | Not yet audited here | Check normalization axis and distribution semantics |
-| 13 | `entropy` | Not yet audited here | Distinguish distribution uncertainty from observed-token surprisal |
+| 9 | `scaled-dot-product-attention` | Source-level audit | Keep; correct stale source-association summary in its pilot dossier |
+| 10 | `causal-masking` | Source-level audit | Keep; remove or populate empty FR/EN Practice headings |
+| 11 | `logits` | Source-level audit | Keep; optional cleanup of repeated `(B,T,V)` explanation |
+| 12 | `probabilites` | Source-level audit | Keep; register or clarify two untracked PyTorch references |
+| 13 | `entropy` | Source-level audit | Keep; align FR/EN desktop/mobile figure labels and track Cover & Thomas |
 | 14 | `generation` | Not yet audited here | Reuse once for its inference branch |
 | 15 | `in-context-learning` | Not yet audited here | Keep context use distinct from weight updates |
 | 16 | `context-engineering` | Not yet audited here | Keep system/context design distinct from model computation |
