@@ -302,4 +302,3 @@ def test_embedding_and_qkv_parameter_matrices_are_distinct_from_activations() ->
     assert "query-projection-weights" in views["transformer-block"]["nodes"]
     assert "key-projection-weights" in views["transformer-block"]["nodes"]
     assert "value-projection-weights" in views["transformer-block"]["nodes"]
-
