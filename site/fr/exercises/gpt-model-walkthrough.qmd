@@ -38,6 +38,18 @@ tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-model-e
 
 
 3. Les logits des positions du préfixe doivent rester identiques, à la tolérance numérique près : les tokens futurs ne doivent pas influencer les prédictions antérieures. Ce test apporte une preuve ciblée pour les entrées et configurations testées ; il ne démontre pas à lui seul la causalité pour toute entrée possible.
+
+4. Dans cette implémentation, on passe de $V=50$ à $V=60$ sans changer $d$, $T$ ni les blocs. Quelles formes de paramètres changent ? Lesquelles restent identiques ?
+5. On passe de $d=16$ à $d=24$ avec $H=2$. Quelles parties du modèle doivent être redimensionnées ? La table des positions change-t-elle de nombre de lignes ?
+6. On passe de $T=16$ à $T=32$ en conservant $V$, $d$, $H$ et le nombre de blocs. Quels paramètres augmentent dans cette implémentation ? Les matrices d'attention et du MLP doivent-elles changer de forme ?
+
+<details>
+<summary>Afficher les réponses et le raisonnement des questions 4 à 6</summary>
+
+4. La table de tokens passe de $(50,16)$ à $(60,16)$ ; la tête de sortie non liée passe de $(16,50)$ à $(16,60)$ et son biais de $(50)$ à $(60)$. Les blocs, la table de positions $(16,16)$ et les autres paramètres peuvent conserver leurs formes. Les nouvelles lignes/colonnes doivent être initialisées et apprises ; les IDs et le tokenizer doivent être cohérents avec ce nouveau vocabulaire.
+5. La largeur résiduelle change : embeddings de tokens $(50,24)$, embeddings de positions $(16,24)$, projections d'attention, normalisations, projections d'entrée/sortie du MLP et tête de sortie doivent être adaptées. La largeur de tête devient $d_{head}=24/2=12$. Le nombre de lignes de la table de positions reste $T=16$.
+6. La table de positions passe de $(16,16)$ à $(32,16)$. La longueur maximale des activations et le masque causal changent ; les matrices de poids des blocs, dont les projections d'attention et du MLP, gardent leurs formes. Le coût d'exécution augmente avec la longueur de séquence.
+</details>
 </details>
 
 ::: {.language-switch}
