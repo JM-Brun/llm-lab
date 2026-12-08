@@ -72,14 +72,14 @@ Q forms the query; K provides keys compared with queries to compute scores; V ca
 <details>
 <summary>6. What are the typical dimensions for one head?</summary>
 
-If $X\in\mathbb{R}^{T\times d_{model}}$, then $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$, $W_V\in\mathbb{R}^{d_{model}\times d_v}$, $Q,K\in\mathbb{R}^{T\times d_k}$, and $V\in\mathbb{R}^{T\times d_v}$.
+If $X\in\mathbb{R}^{T\times d_{model}}$, then $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$, $W_V\in\mathbb{R}^{d_{model}\times d_v}$, $Q,K\in\mathbb{R}^{T\times d_k}$, and $V\in\mathbb{R}^{T\times d_v}$ for one head. In MHA, $H_q=H_{kv}$; in GQA/MQA, $H_{kv}<H_q$.
 
 </details>
 
 <details>
 <summary>7. Are the same Q/K/V matrices used at every position and in every layer?</summary>
 
-Within one block, the same projections are applied to all positions. Successive blocks have their own projection matrices.
+Within one block, the same projections are applied to all positions. Successive blocks have their own matrices. Across heads, standard MHA has $H_q=H_{kv}$; GQA/MQA share K/V heads across multiple Q heads ($H_{kv}<H_q$).
 
 </details>
 
