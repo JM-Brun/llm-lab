@@ -414,6 +414,7 @@ PROGRESSIVE_MAP_TEMPLATE = r"""<script>
         .then(hydrate)
         .catch(function () {
           clearNode(viewport);
+          setStatus(copy.loadError);
           viewport.appendChild(el("p", "map-load-error", copy.loadError));
           var retry = el("button", "map-back", copy.retry);
           retry.type = "button";
