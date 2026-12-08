@@ -133,9 +133,9 @@ Chaque histoire part d’une question singulière, rend le raisonnement visible 
 
 ## Où en est l’édition ?
 
-La liste présente les 24 sujets prévus pour l’édition 2026. **Trois portes sont accessibles** : une histoire publiée (jour 1), un aperçu en cours de rédaction (jour 2) et une leçon Deepen existante dont la réutilisation comme porte reste à valider (jour 3). Les 21 autres portes restent en préparation éditoriale et pourront évoluer si un sujet se révèle redondant, insuffisamment documenté ou moins intéressant qu’une autre piste.
+La liste présente les 24 sujets prévus pour l’édition 2026. **Sept portes sont accessibles** : une histoire publiée (jour 1), cinq aperçus (jours 2 et 19 à 22) et une leçon Deepen existante dont la réutilisation comme porte reste à valider (jour 3). Les 17 autres portes restent en préparation éditoriale et pourront évoluer si un sujet se révèle redondant, insuffisamment documenté ou moins intéressant qu’une autre piste.
 
-La porte 1, consacrée à la loi de Zipf, est publiée en version de lecture ouverte aux retours. La porte 2, consacrée à l’information propre et au surprisal, est disponible en aperçu mais n’a pas encore achevé sa validation scientifique et pédagogique. La porte 3 donne accès à la leçon existante sur l’évaluation des tokenizers ; son adéquation à une lecture autonome du calendrier reste en audit. Les portes 19 et 20 restent en préparation. Leurs sujets sont reliés aux leçons canoniques sur les gradients et la boucle d’entraînement. Chaque leçon reste une page Deepen permanente, accompagnée de ressources de pratique et de liens vers les connaissances voisines.
+La porte 1, consacrée à la loi de Zipf, est publiée en version de lecture ouverte aux retours. La porte 2, consacrée à l’information propre et au surprisal, est accessible en aperçu ; sa relecture éditoriale reste à achever. La porte 3 donne accès à la leçon existante sur l’évaluation des tokenizers ; son adéquation à une lecture autonome du calendrier reste en audit. Les portes 19, 20, 21 et 22 sont également accessibles en aperçu, respectivement sur la rétropropagation, le taux d’apprentissage, la double descente et les lois d’échelle. Chaque leçon reste une page Deepen permanente, accompagnée de ressources de pratique et de liens vers les connaissances voisines.
 
 ## Pour aller plus loin
 
