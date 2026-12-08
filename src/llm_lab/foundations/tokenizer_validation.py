@@ -137,7 +137,7 @@ def compare_gpt2_tokenizer_mapping(
                 raise
             raise ImportError(
                 "Install the optional tokenizer dependency with "
-                "pip install -r docs/requirements-tokenizer-validation.txt"
+                "pip install -r docs/requirements-tokenizer-example.txt"
             ) from exc
         selected_encoding = cast(GPT2Encoding, tiktoken.get_encoding(encoding_name))
     else:
