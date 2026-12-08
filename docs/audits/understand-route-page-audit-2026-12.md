@@ -22,7 +22,7 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 2 | `language-representation` | Source-level audit | Keep as bridge; narrow specialist detail in section 6; browser continuity under #2127 |
 | 3 | `text-data` | Source-level audit | Keep; reconcile stale source-dossier example |
 | 4 | `embedding-space` | Source-level audit | Keep; expose the FR Practice link consistently; decide whether localized worked examples are intentional |
-| 5 | `positional-encoding` | Not yet audited here | Reuse positional source synthesis and #1739 |
+| 5 | `positional-encoding` | Source-level audit | Keep; consider making the Shaw-style relative-vector mechanism visible in the comparison table/figure |
 | 6 | `contextualized-representations` | Not yet audited here | Reuse contextualized research and pedagogical audits |
 | 7 | `transformer` | Not yet audited here | Respect system-overview / mechanism boundary |
 | 8 | `queries-keys-values` | Not yet audited here | Reuse Q/K/V source reviews |
@@ -220,6 +220,69 @@ There is one concrete source-level parity issue:
 **Keep the lesson and its existing figure.** Its central lookup explanation is strong and aligned with the route. No new image, geometry section or implementation detail is justified. The only clear learner-facing correction is the visibility/parity of the French Practice link; example-sequence harmonization is a small editorial decision, not a correctness defect.
 
 **Validation boundary:** source files, page metadata, existing audit records and desktop/mobile SVG assets were inspected. Live rendering, mobile layout, keyboard navigation and accessibility were not independently revalidated here. The prior #1493 audit records earlier checks, but its remaining mobile check and its historical claims must not be treated as current evidence without a new run.
+
+---
+
+## 5. Positional encoding — `fr/positional-encoding`
+
+**Contract:** second lesson in the `representations` stage. Explain why token content alone does not encode order, compare where positional mechanisms enter the computation, and distinguish explicit position information, implicit order and causal visibility.
+
+### Fit and scientific content
+
+The page is strongly aligned with the route. It begins with the same token ID receiving the same initial embedding at different sequence positions, then motivates the need for an ordering signal. It makes the key distinction explicit:
+
+- absolute position can be injected into the input representation;
+- relative information can enter attention through learned relative vectors, score biases or RoPE;
+- causal masking restricts which positions are visible;
+- NoPE omits an explicit positional transform, while nested causal prefixes may still provide an implicit order signal.
+
+The page correctly states that NoPE does not provide an explicit absolute coordinate or relative distance and does not guarantee length generalization. It also distinguishes RoPE's Q/K rotations after projection from additive position embeddings and from score biases.
+
+The permutation example (“the cat chases the dog” versus “the dog chases the cat”) is an effective motivation. The advanced, collapsed derivation formalizes permutation equivariance only under the stated assumptions: content-only self-attention without positional signal or order-dependent mask. The page correctly qualifies the causal-mask case.
+
+### Comparable sources and their contribution
+
+The canonical [positional-encoding source synthesis](../source-syntheses/positional-encoding-source-synthesis-2026-11-26.md) already provides a strong cross-source comparison. No new ingestion is warranted.
+
+| Source | Distinct contribution | Boundary |
+|---|---|---|
+| Vaswani et al. (2017), *Attention Is All You Need* | Original sinusoidal absolute encodings, frequency schedule and fixed-offset motivation | Detailed trigonometric derivation belongs in the sinusoidal deep dive; no guarantee of arbitrary-length generalization |
+| Shaw et al. (2018) | Learned relative-position representations that affect key compatibility and value aggregation | Distinct from a scalar bias added only to attention scores |
+| Raffel et al. (2020), T5 | Learned scalar bias indexed by bucketed query–key relative offset, added before softmax | Bucket counts and caps are configuration-specific |
+| Press et al. (2022), ALiBi | Fixed, head-specific linear distance penalty on attention scores | Reported extrapolation is tied to the paper's model and evaluation protocol |
+| Su et al. (2021), RoFormer | Position-dependent rotations of projected Q/K create a relative-offset contribution to their dot product | Full rotation algebra, frequency schedules and implementation conventions belong in the RoPE deep dive |
+| Raschka (2026), positional embeddings in modern LLMs | Comparative modern overview including partial RoPE, NoPE, hybrid layers, relative bias and implementation conventions | Article text inspected; 38 figures were audited by captions/context, not pixel-by-pixel; linked notebook was not executed |
+| Khan et al. (2026), partial RoPE | Experimental qualification of partial-rotation fractions and precomputed sine/cosine table size | Results are specific to the tested model sizes, data and training protocol; not a universal “10% RoPE” rule |
+| Jay Alammar, Harvard NLP and Stanford EE269 | Visual and implementation-oriented explanations of positional matrices, code and frequency interpretation | Pedagogical/implementation comparators, not additional primary mechanisms |
+
+The source compilation deliberately separates primary papers from explanatory articles and implementation references. Its evidence limits should remain visible: for example, the Raschka figure review was caption-and-context only, and the linked Qwen3 notebook was statically inspected but not run.
+
+### One small coverage gap in the comparison table
+
+The prose names Shaw-style relative representations and correctly says they can enter both compatibility and value aggregation. The compact table and the three-panel figure, however, show only:
+1. absolute input addition;
+2. RoPE on Q/K;
+3. relative score bias (T5/ALiBi).
+
+This is a defensible schematic of three common insertion points, but it does not visually distinguish Shaw-style relative vectors from scalar score biases. A reader could therefore leave with the impression that all relative mechanisms either rotate Q/K or add a scalar bias.
+
+**Candidate refinement:** add one concise row to the comparison table for Shaw-style relative representations (“key compatibility and value aggregation”), or explicitly label the figure as a selective schematic and point to the prose row. A fourth full visual panel is not automatically necessary; avoid overloading the core lesson.
+
+### Placement and pedagogical quality
+
+The core page keeps the main distinction at a useful level. The permutation-equivariance derivation and sinusoidal geometry are folded under Further exploration; the full RoPE derivation, frequency schedules, partial RoPE and implementation conventions belong in the existing deep dives. The Practice page owns controlled questions about order, position and generalization.
+
+The page is not a second Q/K/V lesson: it locates the insertion points and links to the relevant lessons. It also avoids equating the causal mask with a positional vector.
+
+### Visual and bilingual status
+
+The original figure and its mobile counterpart explain where absolute addition, Q/K rotation and score bias enter. The figure is meaningful and not decorative. FR and EN page structures expose Practice and Further exploration separately.
+
+Source-level inspection only. Live layout, mobile rendering, figure scaling, keyboard navigation and accessibility were not independently checked in this pass. The existing #1739 contribution audit and source synthesis are bounded historical evidence, not a current browser certificate.
+
+### Decision
+
+**Keep; no refactor or new page justified.** Consider a small clarification for the Shaw-style relative-vector mechanism in the summary table or figure caption. Keep the technical derivations and architecture-specific variants in Deepen. No new source ingestion is needed.
 
 ---
 
