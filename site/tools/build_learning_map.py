@@ -1378,6 +1378,7 @@ def render_prediction_use_comparison(
 
 def render_global_conceptual_skeleton(
     stages: list[ResolvedGuidedRouteStage],
+    visits: list[ConceptualVisit],
     transitions: list[ResolvedGuidedRouteTransition],
     language: str,
 ) -> str:
@@ -1392,6 +1393,7 @@ def render_global_conceptual_skeleton(
                 "s’ouvrent sans masquer la progression globale."
             ),
             "question": "Question",
+            "result": "Résultat",
             "signature": "Signature",
             "criterion": "Critère de lecture",
             "input": "Entrée applicative en amont",
@@ -1412,6 +1414,7 @@ def render_global_conceptual_skeleton(
                 "without hiding the overall progression."
             ),
             "question": "Question",
+            "result": "Result",
             "signature": "Signature",
             "criterion": "Reading criterion",
             "input": "Upstream application input",
@@ -1443,14 +1446,31 @@ def render_global_conceptual_skeleton(
         question = escape_markdown_text(getattr(overview.question, language))
         signature = overview.signature.strip()
         criterion = escape_markdown_text(getattr(overview.criterion, language))
+        stage_concepts: list[str] = []
+        for visit in visits:
+            if visit.stage_id != stage.id:
+                continue
+            for reference in (*visit.mobilizes, *visit.objects):
+                if "](learning-map.html#mode=concepts&concept=" in reference and reference not in stage_concepts:
+                    stage_concepts.append(reference)
+        concept_links = []
+        for reference in stage_concepts:
+            match = re.fullmatch(r"\\[([^\\]]+)\\]\\(([^)]+)\\)", reference)
+            if match:
+                concept_links.append(
+                    f'<a href="{escape(match.group(2), quote=True)}">{escape(match.group(1))}</a>'
+                )
+        concept_summary = " · ".join(concept_links) or result
         lines.extend(
             [
                 "<li>",
                 f'<details class="conceptual-route-stage" data-stage-id="{escape(stage.id, quote=True)}">',
                 (
                     f'<summary><a href="#guided-stage-{escape(stage.id, quote=True)}">'
-                    f"{title}</a> — {result}</summary>"
+                    f"{title}</a> — {concept_summary}</summary>"
                 ),
+                "",
+                f"**{labels['result']}.** {result}",
                 "",
                 f"**{labels['question']}.** {question}",
                 "",
@@ -1564,7 +1584,9 @@ def render_conceptual_route(
         parts = separator.join(stage_links)
         lines.append(f"- **{french if fr else english}** · {parts}")
 
-    lines.extend(["", render_global_conceptual_skeleton(stages, transitions or [], language)])
+    lines.extend(
+        ["", render_global_conceptual_skeleton(stages, visits, transitions or [], language)]
+    )
 
     summary = "Comparer les usages" if fr else "Compare uses"
     lines.extend(
