@@ -967,7 +967,7 @@ The catalogue associates six source records with both language pages. Their inte
 
 **Source and boundary:** the earlier PR #604 clarification of reference-prefix scoring, teacher forcing and fixed parameters is reused; do not reopen it without a concrete defect. Goodfellow et al. is listed as further reading, but its full text was not re-audited in this tranche. FR/EN structure and mathematical claims align; localized continuation examples are not contradictions.
 
-**Known defect:** the English bits-based perplexity expression contains double-escaped LaTeX for the bar/ell notation. It is recorded under #1732. Do not edit the page before that issue's Phase 1 gate is lifted.
+**Known defects:** the English bits-based perplexity expression contains double-escaped LaTeX for the bar/ell notation; it is recorded under #1732 and must not be edited before that issue's Phase 1 gate is lifted. The English mobile likelihood SVG also used French decimal commas in its visible product formula; the one-line correction is proposed in [PR #2154](https://github.com/JM-Brun/llm-lab/pull/2154). The desktop and accessible description already used decimal points. Neither issue has been browser-render validated.
 
 **Decision:** keep the lesson and its current position. No new section or page is needed. Browser rendering and the LaTeX output remain unverified.
 
