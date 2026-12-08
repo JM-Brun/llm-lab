@@ -7,6 +7,7 @@ Hugging Face model revision as the checkpoint; no model weights are needed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -35,6 +36,7 @@ class TokenizerMappingReport:
     special_token_count: int
     vocabulary_size: int
     end_of_text_id: int
+    tokenizer_json_sha256: str
 
     def as_dict(self) -> dict[str, str | int | bool]:
         """Return a JSON-serializable report."""
@@ -45,6 +47,7 @@ class TokenizerMappingReport:
             "special_token_count": self.special_token_count,
             "vocabulary_size": self.vocabulary_size,
             "end_of_text_id": self.end_of_text_id,
+            "tokenizer_json_sha256": self.tokenizer_json_sha256,
             "exact_match": True,
         }
 
@@ -129,8 +132,8 @@ def compare_gpt2_tokenizer_mapping(
         encoding = tiktoken.get_encoding(encoding_name)
 
     path = Path(tokenizer_json_path)
-    with path.open(encoding="utf-8") as stream:
-        document = json.load(stream)
+    raw_bytes = path.read_bytes()
+    document = json.loads(raw_bytes)
     if not isinstance(document, dict):
         raise ValueError("tokenizer.json root must be an object")
 
@@ -199,4 +202,5 @@ def compare_gpt2_tokenizer_mapping(
         special_token_count=len(expected_special),
         vocabulary_size=expected_vocab_size,
         end_of_text_id=int(encoding.eot_token),
+        tokenizer_json_sha256=hashlib.sha256(raw_bytes).hexdigest(),
     )
