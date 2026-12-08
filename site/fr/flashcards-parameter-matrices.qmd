@@ -72,14 +72,14 @@ Q formule la requête ; K fournit les clés comparées aux requêtes pour calcul
 <details>
 <summary>6. Quelles sont les dimensions typiques pour une tête ?</summary>
 
-Si $X\in\mathbb{R}^{T\times d_{model}}$, alors $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$, $W_V\in\mathbb{R}^{d_{model}\times d_v}$, $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$.
+Si $X\in\mathbb{R}^{T\times d_{model}}$, alors $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$, $W_V\in\mathbb{R}^{d_{model}\times d_v}$, $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$ pour une tête. En MHA, $H_q=H_{kv}$ ; en GQA/MQA, $H_{kv}<H_q$.
 
 </details>
 
 <details>
 <summary>7. Les mêmes matrices Q/K/V sont-elles utilisées à toutes les positions et dans toutes les couches ?</summary>
 
-Dans un bloc donné, les mêmes projections sont appliquées à toutes les positions. Les blocs successifs ont leurs propres matrices de projection.
+Dans un bloc donné, les mêmes projections sont appliquées à toutes les positions. Les blocs successifs ont leurs propres matrices. Entre têtes, MHA standard a $H_q=H_{kv}$ ; GQA/MQA partagent les têtes K/V entre plusieurs têtes Q ($H_{kv}<H_q$).
 
 </details>
 
