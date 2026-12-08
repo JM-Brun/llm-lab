@@ -78,6 +78,7 @@ project:
     - index.qmd
     - fr/scientific-calendar.qmd
     - fr/advent-calendar-story-day-01.qmd
+    - fr/advent-calendar-story-day-06.qmd
     - fr/advent-calendar-story-day-19.qmd
     - fr/advent-calendar-story-day-20.qmd
     - fr/double-descent.qmd
@@ -92,6 +93,7 @@ project:
     - en/index.qmd
     - en/scientific-calendar.qmd
     - en/advent-calendar-story-day-01.qmd
+    - en/advent-calendar-story-day-06.qmd
     - en/advent-calendar-story-day-19.qmd
     - en/advent-calendar-story-day-20.qmd
     - en/double-descent.qmd
