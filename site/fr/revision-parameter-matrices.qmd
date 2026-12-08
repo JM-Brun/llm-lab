@@ -42,7 +42,7 @@ flowchart TB
   pos["Information positionnelle<br/>selon l’architecture"] --> h0["États initiaux H⁽⁰⁾<br/>T × d_model"]
   emb --> h0
   h0 --> hin["Entrée du bloc ℓ<br/>H⁽ℓ⁾"]
-  subgraph learned["Paramètres appris d’une tête du bloc ℓ"]
+  subgraph learned["Paramètres d’une tête Q et de sa tête K/V associée"]
     WQ["W_Q<br/>d_model × d_k"]
     WK["W_K<br/>d_model × d_k"]
     WV["W_V<br/>d_model × d_v"]
@@ -71,7 +71,7 @@ flowchart TB
   class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
 ~~~
 
-Le schéma représente une tête d’attention : les dimensions de Q, K et V sont données par tête. En multi-têtes, les projections peuvent être regroupées dans des tenseurs fusionnés avant séparation des têtes.
+Le schéma isole une tête de requête et sa tête K/V associée. En MHA standard, $H_q=H_{kv}$. En GQA/MQA, le nombre de têtes K/V est inférieur au nombre de têtes de requête : une tête K/V est partagée par plusieurs têtes de requête ($H_{kv}<H_q$). Les implémentations peuvent regrouper les projections dans des tenseurs fusionnés.
 
 **Lecture du schéma :**
 
@@ -100,7 +100,7 @@ $$
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
 $$
 
-Les formes obtenues sont $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$. L'écriture simplifie ici les éventuelles normalisations d'entrée du bloc. La flèche de position vers $H^{(0)}$ illustre les embeddings positionnels absolus ; avec RoPE, l'information de position transforme plutôt Q et K après leur projection. Ces mécanismes sont des variantes architecturales, pas deux opérations obligatoirement cumulées.
+Les formes obtenues sont $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$ pour cette tête. En GQA/MQA, la même tête K/V peut servir à plusieurs têtes Q. L'écriture simplifie ici les éventuelles normalisations d'entrée du bloc. La flèche de position vers $H^{(0)}$ illustre les embeddings positionnels absolus ; avec RoPE, l'information de position transforme plutôt Q et K après leur projection. Ces mécanismes sont des variantes architecturales, pas deux opérations obligatoirement cumulées.
 
 ### Ce qui les distingue réellement
 
@@ -108,7 +108,7 @@ Les formes obtenues sont $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\
 
 **WQ, WK et WV sont des transformations linéaires.** Elles ne dépendent pas directement de l'identité d'un token : elles s'appliquent aux états vectoriels de toutes les positions.
 
-Dans un bloc donné, les mêmes matrices sont partagées entre les positions de la séquence. En revanche, les blocs successifs possèdent leurs propres projections apprises. En multi-têtes, chaque tête dispose de projections distinctes dans la formulation mathématique ; les implémentations peuvent les regrouper dans des tenseurs fusionnés.
+Dans un bloc donné, les mêmes matrices sont partagées entre les positions de la séquence. En revanche, les blocs successifs possèdent leurs propres projections apprises. **Le partage entre têtes dépend de l'architecture :** en MHA standard, chaque tête de requête possède sa tête K/V correspondante ($H_q=H_{kv}$). En GQA, plusieurs têtes de requête partagent une tête K/V ($H_{kv}<H_q$) ; en MQA, toutes les têtes de requête partagent une seule tête K/V. Les implémentations peuvent regrouper les projections dans des tenseurs fusionnés.
 
 ## 3. Paramètres ou activations ? {#parameters-vs-activations}
 
@@ -153,7 +153,7 @@ Le lookup sélectionne la même ligne de $E$ pour un même ID, à paramètres fi
 
 </details>
 
-[Tester ces distinctions avec les cartes mémoire](flashcards-parameter-matrices.qmd).
+Pour replacer ces formes dans le parcours global, voir la [carte des dimensions et dépendances](language-representation.qmd#representation-dimensions-dependencies). [Tester ces distinctions avec les cartes mémoire](flashcards-parameter-matrices.qmd).
 
 ::: {.language-switch}
 **Langue** · [Français](../fr/revision-parameter-matrices.qmd) · [English](../en/revision-parameter-matrices.qmd)
