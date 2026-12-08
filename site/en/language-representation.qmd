@@ -185,12 +185,14 @@ The usual shapes of the main objects are:
 | Token IDs | $(B,T)$ | One discrete identifier per position |
 | Embedding table $E$ | $(V,d_{model})$ | One learned row per ID |
 | Lookup $E[IDs]$ | $(B,T,d_{model})$ | One vector of width $d_{model}$ per position |
-| Queries, keys and values (MHA) | $(B,H,T,d_{head})$ | Projected representations in each head |
+| Queries (MHA/GQA/MQA) | $(B,H_q,T,d_{head})$ | One query head per attention head |
+| Keys and values (MHA) | $(B,H_q,T,d_{head})$ | Standard MHA has as many K/V heads as query heads |
+| Keys and values (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Fewer K/V heads than query heads, with $H_{kv}<H_q$ |
 | MLP intermediate activations | $(B,T,d_{ff})$ | Internal width of the nonlinear transformation |
 | Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
 | Logits | $(B,T,V)$ | One score for every candidate token at every position |
 
-The Q/K/V shapes above describe standard multi-head attention; GQA/MQA variants use fewer K/V heads than query heads. In standard equal-width multi-head attention, $H \times d_{head}=d_{model}$. Do not apply this equality unchanged to every variant. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
+The Q/K/V shapes above describe standard multi-head attention; GQA/MQA variants use fewer K/V heads than query heads. In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
 ### Why does the vocabulary axis disappear and then return?
 
