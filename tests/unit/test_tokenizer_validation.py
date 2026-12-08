@@ -82,9 +82,7 @@ def test_injected_encoding_does_not_require_tiktoken_package_metadata(
     def missing_package(_: str) -> str:
         raise PackageNotFoundError("tiktoken")
 
-    monkeypatch.setattr(
-        "llm_lab.foundations.tokenizer_validation.version", missing_package
-    )
+    monkeypatch.setattr("llm_lab.foundations.tokenizer_validation.version", missing_package)
 
     report = compare_gpt2_tokenizer_mapping(path, encoding=FakeGPT2Encoding())
 
