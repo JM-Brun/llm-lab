@@ -65,9 +65,17 @@ The shared computation maps a token context through embedding lookup, positional
 
 The registry contains both a high-level `forward-computation` node and a more detailed representation/Transformer subgraph. They are different levels of abstraction, not two sequential forward passes. Future visualizations should choose one level or explicitly reveal the detail; they must not draw both as consecutive operations.
 
-### Transformer block
+### Transformer block and learned projection parameters
 
-Q, K, and V projections consume the input hidden states of a Transformer block. The resulting attention computation, causal constraint, value aggregation, residual/normalization and MLP contribute to the block output. The block is repeated across layers.
+Q, K, and V projections consume the input hidden states of a Transformer block. Their parameter matrices are distinct from their runtime outputs:
+
+- \`token-embedding-matrix\` is the learned table \`E\` consumed by the embedding lookup; token IDs select rows.
+- \`query-projection-weights\`, \`key-projection-weights\` and \`value-projection-weights\` are learned matrices consumed by the corresponding projection operations.
+- The outputs Q, K and V remain activation/data nodes, not parameter nodes.
+
+The same Q/K/V matrices are applied at all positions within a block; successive blocks have their own projections. The registry's \`representation-pipeline\` and \`transformer-block\` views now include the matching parameter nodes and consuming edges. Their bilingual \`resources\` continue to point to the canonical embedding and Q/K/V lessons.
+
+The resulting attention computation, causal constraint, value aggregation, residual/normalization and MLP contribute to the block output. The block is repeated across layers.
 
 This representation intentionally avoids saying that Q/K/V are calculated after the final contextualized states. The exact ordering of residual and normalization operations remains architecture-dependent; the first graph records a conceptual block computation rather than a universal Pre-LN/Post-LN implementation.
 
