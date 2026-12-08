@@ -16,11 +16,11 @@ curl --fail --location --retry 3 \
   --output ./artifacts/gpt2-small/tokenizer.json
 ```
 
-Install the project's pinned optional tokenizer dependency and run the
+Install the existing pinned optional tokenizer dependency and run the
 full-vocabulary comparison:
 
 ```bash
-python -m pip install -r docs/requirements-tokenizer-validation.txt
+python -m pip install -r docs/requirements-tokenizer-example.txt
 PYTHONPATH=src python scripts/validate_gpt2_tokenizer_mapping.py \
   --tokenizer-json ./artifacts/gpt2-small/tokenizer.json
 ```
