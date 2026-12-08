@@ -318,6 +318,59 @@ async function waitForMath(page) {
   });
 }
 
+async function checkLearningMapRetry(context, mapUrl, lang) {
+  const page = await context.newPage();
+  let attempts = 0;
+  try {
+    // Exercise the JSON fallback rather than the normal inline-data fast path.
+    await page.addInitScript(() => {
+      const querySelector = Document.prototype.querySelector;
+      Document.prototype.querySelector = function (selector) {
+        if (selector === "script[data-map-data]") return null;
+        return querySelector.call(this, selector);
+      };
+    });
+    await page.route("**/learning-map-data-*.json", async route => {
+      attempts += 1;
+      if (attempts === 1) {
+        await route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          body: JSON.stringify({ error: "temporary test failure" }),
+        });
+      } else {
+        await route.continue();
+      }
+    });
+    await page.goto(mapUrl, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.locator("[data-map-viewport] .map-load-error").waitFor({ state: "visible" });
+
+    const expectedError = lang === "fr"
+      ? "Impossible de charger les données de la carte."
+      : "Could not load the map data.";
+    const expectedRetry = lang === "fr" ? "Réessayer" : "Retry";
+    const status = await page.locator("[data-map-status]").innerText();
+    const retry = page.locator("[data-map-viewport] button");
+    const retryLabel = (await retry.innerText()).trim();
+    if (status !== expectedError || retryLabel !== expectedRetry) {
+      throw new Error(`learning-map ${lang} failure is not announced or retry is not localized`);
+    }
+
+    await retry.click();
+    await page.locator("[data-map-viewport] .map-area-card").first().waitFor({ state: "visible" });
+    const focusRestored = await page.evaluate(() => {
+      const mode = document.querySelector("[data-map-mode]");
+      return Boolean(mode && mode === document.activeElement);
+    });
+    if (attempts !== 2 || !focusRestored) {
+      throw new Error(`learning-map ${lang} retry did not recover data and restore focus`);
+    }
+    return { attempts, errorAnnounced: true, retryLabel, focusRestored };
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkLocalizedSearch(context, mapUrl, lang) {
   const page = await context.newPage();
   try {
@@ -1229,7 +1282,26 @@ async function runCase(testCase, caseIndex) {
     } // end runInteractiveAudit keyboard checks
 
     if (kind === "learning-map") {
+      const mapSearch = page.locator("[data-map-search]");
+      const expectedNoResults = lang === "fr"
+        ? "Aucun résultat pour cette recherche."
+        : "No results for this search.";
+      await mapSearch.fill("__llm_lab_no_matching_resource_2026__");
+      const emptyResult = page.locator("[data-map-viewport] .map-empty");
+      await emptyResult.waitFor({ state: "visible" });
+      const emptyText = (await emptyResult.innerText()).trim();
+      const emptyStatus = (await page.locator("[data-map-status]").innerText()).trim();
+      if (emptyText !== expectedNoResults || emptyStatus !== expectedNoResults) {
+        throw new Error(`learning-map ${lang} empty search state is not visible and announced`);
+      }
+      item.learningMapEmptySearch = { query: "__llm_lab_no_matching_resource_2026__", message: emptyText };
+      await mapSearch.fill("");
+      await page.locator("[data-map-viewport] .map-area-card").first().waitFor({ state: "visible" });
+
       item.localizedSiteSearch = await checkLocalizedSearch(context, url, lang);
+      if (label === "desktop" && theme === "light") {
+        item.learningMapRetry = await checkLearningMapRetry(context, url, lang);
+      }
       const mode = page.locator("[data-map-mode]");
       if (await mode.count() !== 1) throw new Error("learning-map mode selector is missing");
       if (await page.locator('label[for="learning-map-mode"]').count() !== 1) {
