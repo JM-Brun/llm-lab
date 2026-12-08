@@ -2,7 +2,7 @@
 title: "Quantifier les poids d’un LLM : du réel aux codes entiers"
 subtitle: "Échelle, saturation et compromis de précision"
 description-meta: "Construire une quantification symétrique sur 4 bits, calculer l’erreur de reconstruction et comprendre les limites de la calibration et du déploiement."
-keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:fr", "status:published"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:fr", "status:planned"]
 lang: fr
 toc: true
 ---
@@ -18,7 +18,7 @@ suggested_route:
   previous: null
   next: null
 hierarchy:
-  parents: ["fr/deepen"]
+  parents: []
   children: []
 related: ["fr/compression-revision", "fr/llm-computational-complexity"]
 tags:
@@ -27,7 +27,7 @@ tags:
   - "topic:quantization"
   - "level:advanced"
   - "language:fr"
-  - "status:published"
+  - "status:planned"
 -->
 
 ::: {.chapter-lead}
