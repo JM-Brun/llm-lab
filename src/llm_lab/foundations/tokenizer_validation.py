@@ -1,4 +1,4 @@
-"""Exact GPT-2 byte-level BPE vocabulary comparison against tiktoken.
+""""Exact GPT-2 byte-level BPE vocabulary comparison against tiktoken.
 
 The validator compares token *bytes* and IDs, not vocabulary sizes or decoded
 Unicode strings. It consumes the tokenizer.json from the same immutable
@@ -11,7 +11,7 @@ import hashlib
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Protocol
 
@@ -97,12 +97,24 @@ def _special_tokens(document: Mapping[str, object]) -> dict[str, int]:
             continue
         content = item.get("content")
         token_id = item.get("id")
-        if not isinstance(content, str) or not isinstance(token_id, int):
+        if (
+            not isinstance(content, str)
+            or not isinstance(token_id, int)
+            or isinstance(token_id, bool)
+        ):
             raise ValueError("special added tokens need string content and integer IDs")
         if content in result and result[content] != token_id:
             raise ValueError(f"conflicting IDs for special token {content!r}")
         result[content] = token_id
     return result
+
+
+def _installed_tiktoken_version() -> str:
+    """Return package provenance without requiring the optional package."""
+    try:
+        return version("tiktoken")
+    except PackageNotFoundError:
+        return "not-installed (injected encoding)"
 
 
 def compare_gpt2_tokenizer_mapping(
@@ -193,7 +205,7 @@ def compare_gpt2_tokenizer_mapping(
         raise ValueError("tiktoken vocabulary is not the expected GPT-2 vocabulary")
     return TokenizerMappingReport(
         encoding_name=encoding_name,
-        tiktoken_version=version("tiktoken") if encoding is not None else "unknown",
+        tiktoken_version=_installed_tiktoken_version(),
         regular_token_count=len(expected_regular),
         special_token_count=len(expected_special),
         vocabulary_size=expected_vocab_size,
