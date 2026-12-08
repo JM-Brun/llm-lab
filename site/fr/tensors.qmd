@@ -39,7 +39,7 @@ La forme d’un tenseur décrit l’organisation numérique des représentations
 
 **Questions et exercices :** [ouvrir la page dédiée](exercises/tensors.qmd) pour prévoir des formes, suivre les axes et estimer le coût en paramètres.
 
-La [vue d'ensemble des dimensions et dépendances](language-representation.qmd#le-parcours-des-representations--dimensions-et-dependances) présente d'abord la chaîne complète, les rôles de $V$, $T$ et $d_{model}$ et les conséquences d'un changement d'architecture. Cette page en approfondit les formes et les axes.
+La [vue d'ensemble des dimensions et dépendances](language-representation.qmd#representation-dimensions-dependencies) présente d'abord la chaîne complète, les rôles de $V$, $T$ et $d_{model}$ et les conséquences d'un changement d'architecture. Cette page en approfondit les formes et les axes.
 
 ## Formes courantes dans un LLM
 
