@@ -31,7 +31,7 @@ Cette page est la quatrième étape (4 sur 5) de la visite guidée du code de r�
 ::: {.callout-tip title="L'assemblage du GPT en une minute" #revision-summary}
 Le modèle transforme les IDs de forme $(B,T)$ en embeddings de tokens auxquels s'ajoutent les positions, traverse la pile de blocs, applique la normalisation finale puis une tête de sortie non liée pour produire des logits de forme $(B,T,V)$. Les tests de préfixe invariant vérifient que les positions passées ne dépendent pas des tokens futurs.
 
-La [carte des dimensions et dépendances](../language-representation.qmd#representation-dimensions-dependencies) fournit le cadre général ; cette visite montre une implémentation précise : embeddings positionnels absolus appris et tête de sortie non liée.
+La [carte des dimensions et dépendances](language-representation.qmd#representation-dimensions-dependencies) fournit le cadre général ; cette visite montre une implémentation précise : embeddings positionnels absolus appris et tête de sortie non liée.
 :::
 
 :::: {.callout-note .learning-outcomes collapse="true" title="Objectifs d'apprentissage"}
