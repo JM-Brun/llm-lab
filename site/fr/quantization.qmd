@@ -4,6 +4,7 @@ subtitle: "Échelle, saturation et compromis de précision"
 description-meta: "Construire une quantification symétrique sur 4 bits, calculer l’erreur de reconstruction et comprendre les limites de la calibration et du déploiement."
 keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:fr", "status:published"]
 lang: fr
+toc: true
 ---
 
 <!--
