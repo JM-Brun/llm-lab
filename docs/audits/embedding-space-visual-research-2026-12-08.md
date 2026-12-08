@@ -247,7 +247,13 @@ A Build visual should be tied to a specific implementation snapshot:
 - whether the weights are random, pretrained or trained during the lab;
 - extraction code and reproducibility instructions.
 
-A random embedding table can demonstrate shape and lookup but cannot support claims about semantic neighbourhoods. A pretrained or trained table can support exploratory analysis only when its source, tokenizer compatibility and extraction procedure are recorded.
+**Repository audit: a checkpoint-loading path already exists, but the published checkpoint is not yet validated.** The reference implementation includes `gpt2_weights.py` and `load_gpt2_state_dict`, with a `GPT2_SMALL_CONFIG` for the published GPT-2 small dimensions. The loader maps GPT-2 parameter names and layouts into the NumPy reference model, including the input table `wte.weight`. Its tests currently establish the mapping using synthetic state dictionaries and numerical parity against a locally initialized, random Hugging Face GPT-2. They do **not** establish successful loading or parity with the published GPT-2 checkpoint: the module's own documentation explicitly says that checkpoint has not yet been validated in the repository.
+
+This changes the status from “no loading mechanism” to “loading mechanism implemented; real checkpoint integration still unverified”. The next Build experiment should therefore validate the published checkpoint before creating a trained-weight visual. A narrow table-inspection experiment need not instantiate the entire NumPy GPT: it can extract only `wte.weight` from the checkpoint, then pass that matrix to the existing `embedding_inspection` helpers. This avoids loading and converting all 124M parameters merely to inspect the input table.
+
+The tokenizer must be the GPT-2 tokenizer with the checkpoint's exact ID-to-token mapping, not merely any tokenizer with 50,257 entries. Record the repository/revision, file hash, tokenizer encoding/version, matrix shape and dtype. The existing `TiktokenTokenizer("gpt2")` is the natural candidate, but its ID mapping should be checked against the checkpoint's published tokenizer assets before claiming compatibility.
+
+A random embedding table can demonstrate shape and lookup but cannot support claims about semantic neighbourhoods. A pretrained table can support exploratory analysis only after checkpoint loading, tokenizer compatibility and extraction have been validated.
 
 ### 4.4 Practice: separate deterministic mechanics from exploratory interpretation
 
@@ -357,7 +363,7 @@ For any newly authored LLM Lab SVG, follow the asset lifecycle in [visual-assets
 3. **Practice next:** create separate deterministic exercises for lookup, vector comparison and projection interpretation.
 4. **Review:** create a concise synthesis card after the concepts and their boundaries are stable.
 5. **Main-path heatmap:** rejected for the current revision. The existing toy vector, matrix explanation and lookup figure already cover the required numerical structure; the Deepen page links to an external static-vector heatmap for learners who want a richer example. Reopen only for a later multi-row comparison or a reproducible trained-table inspector.
-6. **Build inspector:** defer until a meaningful trained/pretrained embedding table can be extracted reproducibly from an identified model.
+6. **Build inspector:** the repository already has a GPT-2 state-dict loader and input-table inspection helpers. Defer the visual itself until the published GPT-2 small checkpoint and exact tokenizer mapping have been validated; the existing synthetic-state and random-reference tests are not checkpoint validation.
 7. **Calendar:** no placement until a specific editorial theme and calendar page are selected.
 8. **Rights and rendering:** no third-party image is embedded by this proposal. Any later asset must pass the existing visual design and asset-register contracts.
 
@@ -381,6 +387,7 @@ The research has been translated into a small, targeted editorial change:
 - Added the Distill t-SNE article beside the existing projection figure, in both FR and EN. The wording explicitly limits the cited caveats to t-SNE rather than transferring them mechanically to PCA or UMAP.
 - Preserved the existing project-authored lookup and projection figures; no third-party image was copied and no new asset was introduced.
 - Corrected escaped newline sequences in this dossier that had broken a table row and section boundaries.
+- Audited the Build implementation after the visual-allocation pass: `gpt2_weights.py` already maps GPT-2 checkpoint parameters, `GPT2_SMALL_CONFIG` records the published small-model dimensions, and `embedding_inspection.py` already provides deterministic row lookup and cosine neighbours. The tests cover synthetic state-dict mapping and parity with a randomly initialized Hugging Face GPT-2, not the published checkpoint. The dossier now records this precise implementation/validation boundary and narrows the next experiment to validating the real checkpoint and tokenizer before any semantic visualization.
 
 The current proposal therefore enriches the existing Deepen destination rather than changing the core lookup lesson. The numerical heatmap was evaluated against the current lesson and rejected for this revision: the toy vector, matrix notation and lookup figure already cover the required concept, while the Deepen page now points to Jay Alammar's richer static-vector heatmap. No new asset is warranted until a distinct multi-row or trained-weight learning objective exists.
 
@@ -393,6 +400,9 @@ Still needed before any visual change:
 - complete a rendered/browser inspection of the related Deepen pages and exercises (their source content has now been inspected);
 - check the current Embedding Projector interface and available demo datasets;
 - verify exact licences before reproducing any external asset;
+- validate the published GPT-2 small checkpoint against the existing `load_gpt2_state_dict` mapping and the reference model's expected logits before using its input table as empirical evidence;
+- verify the exact GPT-2 tokenizer ID-to-token mapping against the checkpoint's tokenizer assets (vocabulary size alone is insufficient);
+- extract only `wte.weight` for the first trained-weight inspector, recording checkpoint revision, file hash, tensor shape, dtype and extraction procedure;
 - validate any new toy matrix or projection with deterministic source data and documented parameters;
 - check the current calendar editorial plan before considering a story;
 - update the canonical visual asset register when an asset is actually added, moved, revised or retired.
