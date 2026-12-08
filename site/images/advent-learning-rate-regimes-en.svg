@@ -7,8 +7,8 @@
 <g fill="none" stroke="#28734d" stroke-width="3"><polyline points="75,140 115,200 155,230 195,245 235,252 275,256"/></g>
 <g fill="#28734d"><circle cx="75" cy="140" r="5"/><circle cx="115" cy="200" r="5"/><circle cx="155" cy="230" r="5"/><circle cx="195" cy="245" r="5"/><circle cx="235" cy="252" r="5"/><circle cx="275" cy="256" r="5"/></g>
 <g fill="none" stroke="#8a5a2b" stroke-width="3"><polyline points="395,140 435,320 475,230 515,275 555,252.5 595,263.75"/></g>
-<g fill="#8a5a2b"><circle cx="395" cy="140" r="5"/><circle cx="435" cy="320" r="5"/><circle cx="475" cy="215" r="5"/><circle cx="515" cy="275" r="5"/><circle cx="555" cy="245" r="5"/><circle cx="595" cy="260" r="5"/></g>
+<g fill="#8a5a2b"><circle cx="395" cy="140" r="5"/><circle cx="435" cy="320" r="5"/><circle cx="475" cy="230" r="5"/><circle cx="515" cy="275" r="5"/><circle cx="555" cy="252.5" r="5"/><circle cx="595" cy="263.75" r="5"/></g>
 <g fill="none" stroke="#a34c3b" stroke-width="3"><polyline points="715,200 755,332 795,174 835,364 875,136 915,409"/></g>
-<g fill="#a34c3b"><circle cx="715" cy="205" r="5"/><circle cx="755" cy="315" r="5"/><circle cx="795" cy="140" r="5"/><circle cx="835" cy="365" r="5"/><circle cx="875" cy="105" r="5"/><circle cx="915" cy="395" r="5"/></g>
+<g fill="#a34c3b"><circle cx="715" cy="200" r="5"/><circle cx="755" cy="332" r="5"/><circle cx="795" cy="174" r="5"/><circle cx="835" cy="364" r="5"/><circle cx="875" cy="136" r="5"/><circle cx="915" cy="409" r="5"/></g>
 <g font-family="sans-serif" fill="#52645a" font-size="13"><text x="170" y="420" text-anchor="middle">Iteration k →</text><text x="490" y="420" text-anchor="middle">Iteration k →</text><text x="810" y="420" text-anchor="middle">Iteration k →</text><text x="490" y="450" text-anchor="middle">Sequences of θₖ · θ₀ = 1 · λ = 1 · θₖ₊₁ = (1 − ηλ) θₖ</text></g>
 </svg>
