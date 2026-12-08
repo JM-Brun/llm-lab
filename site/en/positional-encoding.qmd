@@ -52,7 +52,7 @@ As the context grows during generation, each new token receives a rank in the se
   - **ALiBi** (*Attention with Linear Biases*): instead of learning positional vectors, it adds a penalty to the score that increases with the distance between positions. The slope depends on the attention head. This simple choice biases attention toward nearby positions and was proposed in part to facilitate evaluation at lengths beyond those used for training; it is not a universal guarantee of extrapolation.
   - **RoPE** (*Rotary Position Embedding*): this method applies position-dependent rotations to queries and keys after their projections, before the $QK^\top$ product. Combining the two rotations makes the score depend on the relative offset. RoPE belongs to the relative family; its particular insertion point distinguishes it visually from biases added directly to scores.
 
-The main distinction is between **absolute** and **relative** information; RoPE is one relative mechanism, not a third disjoint family. Shaw, T5, and ALiBi also belong to the relative family, but they do not modify the computation at the same point. The diagram compares three representative insertion points: absolute addition at the input, Q/K rotation, and a relative bias added to attention scores before softmax. Shaw's representation is described in the table: it affects both compatibility and aggregation, and cannot be reduced to a single scalar bias. The causal mask remains a separate visibility constraint.
+The main distinction is between **absolute** and **relative** information; RoPE is one relative mechanism, not a third disjoint family. Shaw, T5, and ALiBi also belong to the relative family, but they do not modify the computation at the same point. The diagram and table compare three representative insertion points: absolute addition at the input, Q/K rotation, and a relative bias added to attention scores before softmax. Shaw's representation, explained in the text, affects both compatibility and aggregation and cannot be reduced to a single scalar bias. The causal mask remains a separate visibility constraint.
 
 | Mechanism | Insertion point | Example | Main effect |
 |---|---|---|---|
@@ -65,7 +65,7 @@ The main distinction is between **absolute** and **relative** information; RoPE 
     <source media="(max-width: 600px)" srcset="../images/positional-entry-points-en-mobile.svg">
     <img src="../images/positional-entry-points-en.svg" alt="Three insertion points: add an absolute vector to the embedding before Transformer blocks; rotate queries and keys with RoPE after projection without rotating V; or add a relative bias to QK scores before softmax." style="width:100%;height:auto">
   </picture>
-  <figcaption>These mechanisms inject positional information at different points in the computation. RoPE belongs to the relative family and acts on Q and K. Shaw's relative representations, which modify both compatibility and aggregation, are described in the table. Causal masking remains a separate visibility constraint.</figcaption>
+  <figcaption>These mechanisms inject positional information at different points in the computation. RoPE belongs to the relative family and acts on Q and K. Shaw's relative representations, which modify both compatibility and aggregation, are explained in the text. Causal masking remains a separate visibility constraint.</figcaption>
 </figure>
 
 ### A permutation reveals the problem
