@@ -461,3 +461,52 @@ This tranche extends the targeted mathematical/theoretical sample review. It is 
 - No new mathematical concept, relation, domain, page, destination or route is justified by these three page groups.
 
 **Phase 1 remains open.** Published-page inspection of the 42-page sample and explicit owner acceptance of the coverage matrix remain mandatory. The source-level review above is additional evidence, not a substitute for either gate.
+
+
+
+### 14.8 Numerical representation and scaling-law pages — supplementary source review (2026-12-08)
+
+This supplementary review checks two additional bilingual source groups. It does not expand the original 42-file published-page sample: the quantization lesson is explicitly marked `status:planned` and is absent from `site/_quarto.yml`'s render list. It is therefore a source/draft audit, not a published-page inspection.
+
+#### Quantization — `quantization` FR/EN (planned deep dive)
+
+**Scientific checks**
+
+- The affine quantization/dequantization pair is coherent: integer code by rounding, zero-point offset and clipping; reconstruction uses the scale and zero-point. The symmetric example fixes the zero-point to zero and deliberately uses ([-7,7]), leaving the (-8) two's-complement code unused. The page explicitly states that this is a pedagogical convention, not a universal INT4 format.
+- The worked values produce codes ([-5,-2,1,4,7]), reconstructions ([-1.0,-0.4,0.2,0.8,1.4]), MAE (0.106), MSE (0.02414), and maximum absolute error (0.33). These values were independently recalculated from the source vector and scale.
+- The counterfactual scale (1.73/7) gives MAE approximately (0.0703); the page correctly warns that selecting the threshold from the evaluation vector is not an independent calibration protocol.
+- The PyTorch snippet is consistent with the displayed calculation. Its use of int8 storage for 4-bit codes is explicitly disclosed; it does not claim to implement packed INT4, a checkpoint format or an optimized kernel.
+- The distinctions between weight-only and weight/activation precision, PTQ and QAT, weight checkpoint and KV-cache budgets, and representation format versus runtime kernel are important and correctly separated. The claims about GPTQ, AWQ and SmoothQuant are scoped as distinct methods/configurations.
+- The text correctly avoids equating a small local reconstruction error with a small end-to-end model-output change, and does not promise a speedup proportional to bit-width reduction.
+
+**Registry and lifecycle finding**
+
+- A canonical concept `quantization` already exists in `data/concepts.yml`, with bilingual definitions and membership in `inference-efficiency`; it is related to `model-compression`. It must not be proposed as a new concept.
+- Its current concept resources are the computational-complexity and compression-revision pages, not this quantization deep dive. This is a potential future page-to-concept association decision, not an approved registry edit.
+- The lesson's FR/EN page metadata consistently says `status:planned`, and the page is absent from the Quarto render list. Preserve this distinction: it is not part of the published 42-file review and should not be described as a published page.
+- The page covers one important application of reduced numerical precision; it does not provide a general treatment of floating-point representation, rounding error, conditioning or numerical stability.
+
+**Decision:** retain the existing `quantization` concept identity. Keep this page as a planned applied deep dive; do not create a second concept or claim it closes the general numerical-analysis gap.
+
+#### Scaling laws — `scaling-laws` FR/EN
+
+- The bilingual pages share the same central scope and power-law illustration (L(N)\approx L_\infty+aN^{-\alpha}). Both explicitly state that the expression is illustrative, that (N) is one possible scale variable, and that actual studies consider several variables, correction terms and restricted validity domains.
+- The pages distinguish parameter count, data and compute; they avoid treating parameter count as a sufficient measure of model quality or a universal definition of an LLM. They also distinguish a scaling law from an empirical correlation between predictive compression and benchmark performance.
+- The claims about compute-optimal allocation are appropriately qualified as protocol-dependent. The linked internal review of Porian et al. (NeurIPS 2024) records a bounded inspection of equations 1–4, model grid, corpora, held-out evaluation, IsoFLOP fitting, bootstrap uncertainty and the main methodological comparisons. It explicitly notes that the authors' code was not run and that fitted confidence intervals do not capture all model-specification or transfer uncertainty.
+- The Huang et al. compression result is correctly labelled a complementary empirical signal, not a scaling law or causal result. The existing source review records the 31-model/12-benchmark setup and preserves the distinction between predictive/statistical compression and model compression.
+- The FR and EN lesson bodies are substantively aligned. No mathematical contradiction was identified in the displayed power-law expression or in the stated limits.
+
+**Registry finding and decision**
+
+- No canonical `scaling-laws` concept identity or equivalent scale-law concept was found in `data/concepts.yml`; the page is a bilingual `concept-lesson` with a distinct objective and the source catalogue already links the Porian record to both language pages.
+- This strengthens the earlier finding that `scaling-laws` is the strongest candidate for a concept identity. It is still a Phase 2 candidate, not an approved addition: scope should distinguish empirical scaling relations, compute-optimal allocation and broader scale research, without turning a single power-law equation into the concept.
+- The current lesson is an advanced overview, not a derivation of all compute-optimal laws. The detailed Porian fit belongs to its existing research story/source review rather than being duplicated wholesale here.
+
+#### Updated coverage interpretation
+
+| Candidate area | What this tranche establishes | Remaining gap |
+|---|---|---|
+| Quantization | Applied quantization is covered by an existing canonical concept and a planned bilingual deep dive; the worked example is numerically consistent. | General numerical analysis (floating-point representation, rounding, conditioning, stability) remains distinct and is not closed by quantization. |
+| Scaling laws | A bilingual advanced lesson and linked, bounded research evidence exist; the lesson carefully qualifies empirical scope. | A stable concept identity remains a Phase 2 decision; the concept must not collapse into one empirical formula or one compute-allocation recipe. |
+
+No learner-facing source, concept registry, relation, domain, route, destination or navigation file was changed. No browser rendering, Quarto build or runtime execution is claimed.
