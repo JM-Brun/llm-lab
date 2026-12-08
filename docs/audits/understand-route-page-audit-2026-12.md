@@ -616,6 +616,66 @@ The dedicated exercise link already appears near the top of each page, so the le
 
 ---
 
+## 11. Logits — `fr/logits`
+
+**Contract:** first lesson in the `prediction` stage. Explain how the final hidden state at a prediction position is projected into (V) real-valued scores indexed by the input vocabulary; interpret ranking and score gaps without confusing logits with probabilities, confidence or truth. Softmax, temperature and distribution interpretation belong to the next page.
+
+### Fit against the route and page skeleton
+
+The lesson meets this contract:
+
+- It starts from the final Transformer state and the output projection, then introduces a small four-token vocabulary and a two-dimensional state.
+- The worked example explicitly computes each output score as a row-wise dot product (z_i=w_i\cdot h), with no bias in this toy case. The four results ((\ln 6,\ln 2,0,0)) are correct.
+- It defines (z\in\mathbb{R}^{V}), explains that one component corresponds to each vocabulary ID, and distinguishes the vocabulary axis from the sequence-position axis.
+- It gives the batched shape ((B,T,V)), and correctly notes that autoregressive generation generally uses the current/final position's scores to choose the next token.
+- It explains argmax as a ranking operation, not a probability or truth judgment.
+- It establishes common-shift invariance of softmax and derives (log(p_i/p_j)=z_i-z_j), so the gap between two logits is the log-ratio of their probabilities.
+- It correctly distinguishes adding a common constant (no change to softmax) from multiplying logits by a positive factor (ranking preserved, distribution concentration may change).
+- It keeps the conversion to probabilities and temperature on the next page.
+
+The worked arithmetic checks out: with (h=(1,-1)), the output rows produce ((\ln 6,\ln 2,0,0)); softmax therefore gives ((0.6,0.2,0.1,0.1)) on the four toy candidates. The page itself links to the next page for the distribution calculation rather than duplicating it.
+
+### Source comparison — existing audits are sufficient
+
+The canonical comparison is already in [Logits and Gradients — PyTorch documentation audit](../source-reviews/logits-gradients-pytorch-docs-2026-11-27.md). It checked the bilingual pages, cross-entropy, exercises, page metadata and official PyTorch references. The same audit also compares the page with Jay Alammar's [Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/).
+
+| Source | Distinct contribution | Comparison and boundary |
+|---|---|---|
+| LLM Lab's current bilingual lesson and its toy projection | Makes the output projection and the (V)-indexed score vector inspectable with a hand-checkable example | The project example is more explicit about matrix rows, the dot product and the vocabulary dimension than the broad GPT-2 visual walkthrough. |
+| PyTorch `CrossEntropyLoss` documentation | Confirms that the loss accepts unnormalized logits and incorporates the stable log-softmax/cross-entropy computation | Correctly used as an implementation/API confirmation, not as the mathematical source for the definition of a logit. The API is version-sensitive. |
+| Jay Alammar, *The Illustrated GPT-2*, “Model Output” | Visualizes the final representation being multiplied by the vocabulary projection, with GPT-2's embedding/output weight tying | Useful architecture-specific comparator. The source is GPT-2-specific and simplifies some normalization/training details; the project audit correctly decided not to add another paragraph or reuse its figure. Weight tying is optional by architecture, not a universal rule. |
+
+The lesson does not need a broader tutorial bibliography. Its mathematical example and invariance derivation are self-contained; PyTorch validates the loss-input contract, while Alammar supplies a bounded GPT-2 comparison. No new ingestion is warranted.
+
+### Pedagogy and visual assessment
+
+**Strengths**
+
+- The pipeline stepper makes the transition Transformer state → vocabulary projection → logits → probabilities visible without teaching the next page prematurely.
+- The four-candidate table gives the reader a concrete operation before the abstract (V)-dimensional definition.
+- The common-shift figure has desktop and mobile SVG variants. It compares (z=(2,1)) with (z'=(102,101)), keeps the gap equal to one, and reports the same softmax probabilities (73.1%, 26.9%). The visual directly supports the key invariant rather than decorating the page.
+- The page distinguishes three levels that are often conflated: raw score, relative ranking and normalized probability.
+- The link to the contextualized-representations exercise connects the vocabulary axis to the sequence-position axis; the dedicated Practice page separately checks vocabulary size, argmax and common-shift invariance.
+- The supplementary section places cross-entropy and weight tying in the broader LLM context without turning them into prerequisites for the core lesson.
+
+### Minor redundancy and boundary observations
+
+1. **Repeated batch shape:** the ((B,T,V)) shape is introduced at the end of “Definition and dimensions” and then repeated in the following paragraph, which adds the important input-vocabulary compatibility constraint. These two paragraphs could be combined without losing information. This is a small editorial cleanup, not a correctness defect.
+2. **Toy token labels:** the French and English examples use readable words (“Vous”, “Je”, etc.; “They”, “Aqueducts”, etc.) for four illustrative vocabulary entries. The page explicitly calls this a toy vocabulary, so this is not a false claim that production vocabularies contain whole words only. Keep the toy qualifier.
+3. **Weight tying:** correctly appears only in the collapsed supplementary LLM section and is explicitly architecture-dependent. Do not move it into the core contract or imply every GPT ties input and output weights.
+4. **No need to add the Alammar figure:** the project table and common-shift figure already provide the specific learning evidence required; reproducing a GPT-2 diagram would add redundancy and unresolved asset-rights questions.
+
+### Decision and priority
+
+**Keep the page and its current worked example/figure.** Its level is appropriate as the bridge between causal computation and output probabilities. The source comparison supports the existing synthesis; no additional source, graph node or core section is justified.
+
+- **P0:** none identified.
+- **P1:** none identified.
+- **P2:** combine the two adjacent ((B,T,V)) explanations at the next page edit; this is optional polish.
+- **Validation:** the prior 2026-11-27 audit is source-level historical evidence. This pass inspected current FR/EN source and SVG text, but did not run Quarto, inspect live browser rendering, or repeat accessibility/learner checks.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
