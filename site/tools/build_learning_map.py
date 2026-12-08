@@ -1570,7 +1570,7 @@ def render_conceptual_route(
     lines.extend(
         [
             "",
-            "<details class=\"conceptual-route-uses\">",
+            '<details class="conceptual-route-uses">',
             f"<summary>{summary}</summary>",
             "",
             render_prediction_use_comparison(stages, language, stage_anchor_prefix="guided-stage-"),
@@ -1580,7 +1580,9 @@ def render_conceptual_route(
 
     count = len({visit.page.id for visit in visits})
     label = f"Squelette des {count} leçons" if fr else f"Skeleton of the {count} lessons"
-    lines.extend(["", "<details class=\"conceptual-route-lessons\">", f"<summary>{label}</summary>", ""])
+    lines.extend(
+        ["", '<details class="conceptual-route-lessons">', f"<summary>{label}</summary>", ""]
+    )
     review_label = "Fiche de révision" if fr else "Review sheet"
     for stage in stages:
         lines.extend([f"**{escape_markdown_text(stage.title)}**", ""])
