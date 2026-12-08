@@ -71,6 +71,10 @@ flowchart TB
   class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
 ~~~
 
+<text>
+Le schéma représente une tête d’attention : les dimensions de Q, K et V sont données par tête. En multi-têtes, les projections peuvent être regroupées dans des tenseurs fusionnés avant séparation des têtes.
+</text>
+
 **Lecture du schéma :**
 
 - $E$ est une table indexée par les IDs : chaque ID sélectionne une ligne.
