@@ -41,7 +41,7 @@ In a causal model, the mask specifies which positions a query may access: for a 
 
 Some architectures described as **NoPE** (*No Positional Embeddings*) add no explicit positional mechanism. In a causal Transformer, the accessible prefixes are nested: position 4 can access positions 0 through 4, while position 5 can access positions 0 through 5. Because each position therefore has a prefix of a different length, the mask structure can provide an implicit ordering signal. It does not provide an absolute coordinate or an explicit representation of the distance between two tokens, and it does not guarantee reliable generalization to longer contexts.
 
-As the context grows during generation, each new token receives a rank in the sequence. The model must therefore process both the token's content and its relation to the positions already present.
+As the context grows during generation, each new token receives a rank in the sequence. The model must therefore process both the token's content and its relation to the positions already present. In the course's running example, the reply eventually continues: “They built roads between distant towns.” Each newly generated token takes its place in that growing sequence.
 
 ## Two families, with several mechanisms
 
