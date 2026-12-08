@@ -60,8 +60,9 @@ def main() -> None:
         from transformers import AutoModelForCausalLM
     except ImportError as exc:
         raise SystemExit(
-            "Install the optional dependencies in docs/requirements-embedding-checkpoint.txt "
-            "and docs/requirements-gpt2-reference.txt first."
+            "Install optional dependencies from "
+            "docs/requirements-embedding-checkpoint.txt and "
+            "docs/requirements-gpt2-reference.txt first."
         ) from exc
 
     # Load the exact same local file into both implementations. The NumPy
@@ -93,7 +94,10 @@ def main() -> None:
         if getattr(reference.config, name, None) != expected
     }
     if config_mismatches:
-        raise ValueError(f"pinned GPT-2 config does not match the reference contract: {config_mismatches}")
+        raise ValueError(
+            "pinned GPT-2 config does not match the reference contract: "
+            f"{config_mismatches}"
+        )
 
     # Fixed, in-vocabulary token-ID sequences make the comparison deterministic
     # and independent of tokenizer installation. Tokenizer IDs are validated
