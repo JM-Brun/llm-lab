@@ -19,7 +19,9 @@ The superseded curriculum-summary design and earlier execution notes remain in t
 
 The immediate objective is **not to produce as many doors as possible**. It is to finish the first ten with defensible intellectual value, clear ownership, no duplicate lessons, and explicit separation between source correctness, technical availability, rendered review and editorial approval.
 
-**Current validation baseline:** the tokenizer/compression clarification #2093 and operational handoff refresh #2110 were merged on 2026-12-07. The Day 03–04 clarification PR #2086 was merged on 2026-12-08 after its exact-head test suite, Python quality/domain checks, Quarto full render/browser audit and Secret Scanning passed. These technical checks do not constitute editorial approval.
+**Current validation baseline:** the tokenizer/compression clarification #2093 and operational handoff refresh #2110 were merged on 2026-12-07. The Day 03–04 clarification PR #2086 was merged on 2026-12-08 after its exact-head test suite, Python quality/domain checks, Quarto full render/browser audit and Secret Scanning passed. The handoff reconciliation PR #2112 was then merged after CI, Quarto site and Secret Scanning passed. These technical checks do not constitute editorial approval.
+
+**Day 24 integration note:** PR #2111 merged the bilingual quantization lesson sources on 2026-12-08 (merge commit `f2dc408f928542a49d2608a503049b4b41e63918`). The FR/EN files deliberately remain `status:planned`, outside `project.render`, Deepen navigation and the published sidebar. Exact-head CI, Quarto site and Secret Scanning passed. This is source integration only; the remaining gate is the owner's editorial review. If approved, publish in a separate change that updates page status/navigation and regenerates canonical bilingual map projections. Do not treat the merge as publication or repeat completed technical checks without a specific defect.
 
 ### Priority 0 — close existing gates before expanding
 
