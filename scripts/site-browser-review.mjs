@@ -1219,6 +1219,17 @@ async function runCase(testCase, caseIndex) {
         };
       }).filter(x => x.right > window.innerWidth + 1 || x.left < -1)
         .sort((a, b) => b.right - a.right).slice(0, 60),
+      displayMathOverflowCandidates: [...document.querySelectorAll('mjx-container[display="true"]')].map(el => {
+        const r = el.getBoundingClientRect();
+        const parent = el.closest("p") || el.parentElement;
+        const bounds = parent?.getBoundingClientRect();
+        return {
+          text: (el.innerText || "").trim().slice(0, 100),
+          left: Math.round(r.left), right: Math.round(r.right),
+          parentLeft: bounds ? Math.round(bounds.left) : null,
+          parentRight: bounds ? Math.round(bounds.right) : null,
+        };
+      }).filter(x => x.parentLeft !== null && (x.left < x.parentLeft - 1 || x.right > x.parentRight + 1)),
       marginOverflow: [...document.querySelectorAll("body *")].map(el => {
         const r = el.getBoundingClientRect();
         const style = getComputedStyle(el);
@@ -2403,6 +2414,11 @@ async function runCase(testCase, caseIndex) {
       );
     }
 
+    if (item.layout.displayMathOverflowCandidates?.length) {
+      report.failures.push(
+        `${pagePath}/${lang}/${label}/${theme}: display math exceeds its content container: ${JSON.stringify(item.layout.displayMathOverflowCandidates)}`
+      );
+    }
     if (item.layout.horizontalOverflow || item.learningMapLayout?.horizontalOverflow) {
       let overflowing = (item.layout.overflowCandidates || []).filter(c => c.right <= item.layout.documentWidth + 1).slice(0, 10).map(c => `${c.tag}${c.className ? "." + String(c.className).split(" ")[0] : ""}[left=${c.left},right=${c.right}]`).join(" | ");
       if (!overflowing) {
