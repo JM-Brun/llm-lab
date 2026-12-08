@@ -173,7 +173,7 @@ flowchart TD
 | $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
 | $T$ | Number of sequence positions | Activation axes, attention, causal mask |
 | $d_{model}$ | Residual-stream width | Embeddings, hidden states, block interfaces |
-| $H$ | Number of query heads | Attention decomposition |
+| $H_q$ | Number of query heads | Attention decomposition |
 | $d_{head}$ | Width of one head | Q, K, and V projections |
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
