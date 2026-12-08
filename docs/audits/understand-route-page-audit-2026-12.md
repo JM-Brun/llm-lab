@@ -21,7 +21,7 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 1 | `llm-overview` | First-pass source audit | Keep; targeted metadata/source-traceability follow-up |
 | 2 | `language-representation` | Source-level audit | Keep as bridge; narrow specialist detail in section 6; browser continuity under #2127 |
 | 3 | `text-data` | Source-level audit | Keep; reconcile stale source-dossier example |
-| 4 | `embedding-space` | Not yet audited here | Reuse #1493, existing pedagogical audit and 2026-12-08 visual research |
+| 4 | `embedding-space` | Source-level audit | Keep; expose the FR Practice link consistently; decide whether localized worked examples are intentional |
 | 5 | `positional-encoding` | Not yet audited here | Reuse positional source synthesis and #1739 |
 | 6 | `contextualized-representations` | Not yet audited here | Reuse contextualized research and pedagogical audits |
 | 7 | `transformer` | Not yet audited here | Respect system-overview / mechanism boundary |
@@ -165,6 +165,61 @@ The current `text-data` page and `tokenizer-design-evaluation.qmd` use the exact
 **Visual status:** the lesson uses an inspectable token-output block, concise tables and a pipeline stepper rather than a large decorative diagram. The reproducible trace is correctly routed to Practice. No additional generic tokenizer infographic is justified without a demonstrated learning gap. Live rendering, mobile wrapping, stepper behavior, equations, links and FR/EN parity remain unverified.
 
 **Decision:** keep; no new ingestion and no algorithmic expansion. Reconcile the stale source dossier example, preserve the tokenizer/checkpoint contract, and keep detailed algorithm, Unicode and tokenizer-quality material in specialist destinations.
+
+---
+
+## 4. From IDs to vectors — `fr/embedding-space`
+
+**Contract:** first lesson in the `representations` stage. The reader should trace an ordered ID sequence to the corresponding ordered embedding rows and explain why repeated occurrences of the same ID retrieve the same initial vector at a fixed table. The lesson owns lookup; positional processing and contextualization are the next lessons.
+
+### Fit and scientific content
+
+The current FR page follows the contract closely:
+
+- It starts from the actual prefix and points to the exact final GPT-2 token ID, while keeping the generated continuation separate from the observed prefix.
+- It distinguishes sequence position (t), token ID (i_t), row address and stored vector.
+- It follows a toy sequence through the lookup in order and makes the repeated-ID invariant explicit.
+- It defines (E\in\mathbb{R}^{V\times d}), a single lookup (E_{i,:}\in\mathbb{R}^{d}), and the sequence result (X\in\mathbb{R}^{T\times d}).
+- It distinguishes tokenizer-provided IDs from learned embedding parameters and explains that gradients can contribute to updating a selected row during training.
+- It clearly separates initial lookup from later positional processing and contextualized hidden states.
+
+The core mathematical claims are correct at the stated level. The page does not claim that IDs encode semantics or that the initial lookup already uses neighbouring tokens.
+
+### Source comparison and evidence limits
+
+The existing [embedding-space intellectual-contribution audit](../source-syntheses/embedding-space-intellectual-contributions-pilot-2026-11.md) and [pedagogical audit](representations-pedagogical-audit.md) already provide the canonical source comparison. No new ingestion is warranted.
+
+| Source | What it supports | What it does not support |
+|---|---|---|
+| Hesam Sheikh Hessani, *LLM Embeddings Explained* | Introductory explanation of token IDs, lookup, and the distinction between initial and contextualized representations | Treating all embedding families as equivalent; the interactive atlas was not manually operated in the audit |
+| Raschka, chapter 2 | Vocabulary/ID input contract and the transition toward token embeddings | The existing extraction is primarily about tokenization/vocabulary; do not over-attribute the full lookup lesson to this extraction |
+| PyTorch `torch.nn.Embedding` documentation | API-specific semantics: integer indices select rows and the output gains an embedding-dimension axis | Evidence that the project GPT uses PyTorch; the project's reference path is NumPy-based, and the API review is not code execution |
+| Ethayarajh (2019) | Empirical context-dependence of representations in the evaluated ELMo/BERT/GPT-2 settings | The lookup operation itself or a universal interpretation of hidden states |
+| Li et al. (2020), Steck et al. (2024) | Sentence-level geometry, anisotropy and limits of cosine similarity | Core token lookup; these belong to the geometry/similarity destinations |
+
+The visual guide by Hesam is a pedagogical comparator, not a primary technical authority. The external Rushang Chauhan illustration remains subject to asset-specific reuse review under #156; it must not be copied merely with attribution.
+
+### Visual and Practice assessment
+
+The lesson already has a project-authored lookup figure with a dedicated mobile composition. It distinguishes the row address from the vector stored in the row, which is exactly the visual job required here. The 2026-12-08 visual research explicitly recommends **not** adding another generic Token ID → row → vector flowchart. The existing table, matrix formula and figure are complementary; a second generic illustration would be redundant.
+
+The Practice hub owns the more extended questions: matrix parameter count, projection limits, positional mechanism comparison, coordinated ID renumbering and distinguishing an embedding from a definition. These are appropriately outside the core explanation.
+
+### Bilingual and navigation discrepancy
+
+There is one concrete source-level parity issue:
+
+- The English page has a visible `## Practice` section with a direct link to its dedicated Practice page.
+- The French page has no corresponding `## Exercices` section; its Practice link is nested inside the collapsed supplementary-resources block.
+- The current French worked example uses `[5,17,42,5,17]` and “le scribe décrit le scribe”, while the English page and the dedicated text-data exercise use `[17,42,8,17]` with a different localized phrase. The French change was introduced intentionally in #2122 to restore the running narrative, so this is not automatically a scientific error. However, the page should make clear that the worked sequence is illustrative and separate from the exercise sequence (which it currently does), and the language versions should offer equivalent visibility of Practice.
+
+**Candidate action:** add a visible French `## Exercices` section analogous to English, linking to `exercises/embedding-space.qmd`, and remove the hidden duplicate Practice bullet from the supplementary block. Decide separately whether to harmonize the toy sequences or retain localized examples with an explicit distinction. Do not silently overwrite the French narrative motif.
+
+### Decision
+
+**Keep the lesson and its existing figure.** Its central lookup explanation is strong and aligned with the route. No new image, geometry section or implementation detail is justified. The only clear learner-facing correction is the visibility/parity of the French Practice link; example-sequence harmonization is a small editorial decision, not a correctness defect.
+
+**Validation boundary:** source files, page metadata, existing audit records and desktop/mobile SVG assets were inspected. Live rendering, mobile layout, keyboard navigation and accessibility were not independently revalidated here. The prior #1493 audit records earlier checks, but its remaining mobile check and its historical claims must not be treated as current evidence without a new run.
 
 ---
 
