@@ -764,5 +764,7 @@ No information should be deleted solely to shorten a page. Every proposed move m
 
 1. Reconcile the stale token-count example in the tokenization source-collection dossier.
 2. Resolve the bounded editorial follow-ups already identified: `language-representation` section 6 with #2127; the French Practice link in `embedding-space`; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
-3. Continue in route order with `scaled-dot-product-attention`, reusing its existing source reviews and the attention-score-scaling Deepen page rather than duplicating its derivation.
-4. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence.
+3. Apply the small structural cleanup to `causal-masking`: remove or populate the empty FR/EN Practice headings. Consider merging the repeated `(B,T,V)` explanation in `logits` at its next edit.
+4. Resolve the two unregistered PyTorch references linked by `probabilites` (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
+5. Continue in route order with `entropy`, reusing the existing entropy source reviews and synthesis. Keep the core lesson focused on the concept and its relation to uncertainty; move derivations, coding exercises and advanced information-theoretic treatment to their existing destinations.
+6. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
