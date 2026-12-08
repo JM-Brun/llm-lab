@@ -58,7 +58,9 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
         "</aside>", 1
     )[0]
-    input_label = "Entrée applicative en amont" if language == "fr" else "Upstream application input"
+    input_label = (
+        "Entrée applicative en amont" if language == "fr" else "Upstream application input"
+    )
     assert input_label in input_note
     causal_note = (
         "ordre de lecture est pédagogique"
@@ -79,9 +81,9 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     assert " → " in branches and " ↔ " in branches
     assert ("pas un prérequis" if language == "fr" else "not a prerequisite") in branches
 
-    uses = projection.split('<details class="conceptual-route-uses">', 1)[1].split(
-        "</details>", 1
-    )[0]
+    uses = projection.split('<details class="conceptual-route-uses">', 1)[1].split("</details>", 1)[
+        0
+    ]
     details = projection.split('<details class="conceptual-route-lessons">', 1)[1].split(
         "</details>", 1
     )[0]
