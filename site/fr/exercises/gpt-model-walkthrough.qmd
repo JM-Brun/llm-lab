@@ -47,31 +47,23 @@ assert model.b_head.shape == (50,)
 assert logits.shape == (2, 3, 50)     # (B, T, V)
 ```
 
-1. Pourquoi `position_embedding[:seq_len]` et non `position_embedding` tout court ?
-2. Avec `V=50, T=16, d=16, H=2, L=2, hidden=32`, calculez le nombre total de paramètres sans exécuter le code.
-
-
+1. Pourquoi utiliser position_embedding[:seq_len] et non toute la table position_embedding ?
+2. Avec V=50, T=16, d=16, H=2, L=2 et hidden=32, calculez le nombre total de paramètres sans exécuter le code.
 3. Un test d'invariance de préfixe compare les logits d'un préfixe seul à ceux des mêmes positions lorsque des tokens futurs sont ajoutés. Quel résultat attend-on, et que ne permet-il pas de conclure à lui seul ?
-<details>
-<summary>Afficher les réponses et le raisonnement</summary>
-
-1. La table a toujours `context_length` lignes ; une séquence plus courte n'utilise que les premières `seq_len`. Sans la tranche, l'addition `(B, T, d) + (T_max, d)` échouerait dès que `T < T_max`.
-2. Par bloc : `4×16×16 + 4×16 + 2×32×16 + 32 + 16 + 4×16 = 1024+64+1024+48+64 = 2224`. Deux blocs : `4448`. Embeddings : `2×50×16 = 1600` (table + tête non liée) ; positions `16×16 = 256` ; norme finale `32` ; biais de sortie `50`. Total : `4448 + 1600 + 256 + 32 + 50 = 6386`.
-
-
-3. Les logits des positions du préfixe doivent rester identiques, à la tolérance numérique près : les tokens futurs ne doivent pas influencer les prédictions antérieures. Ce test apporte une preuve ciblée pour les entrées et configurations testées ; il ne démontre pas à lui seul la causalité pour toute entrée possible.
-
 4. Dans cette implémentation, on passe de $V=50$ à $V=60$ sans changer $d$, $T$ ni les blocs. Quelles formes de paramètres changent ? Lesquelles restent identiques ?
 5. On passe de $d=16$ à $d=24$ avec $H=2$. Quelles parties du modèle doivent être redimensionnées ? La table des positions change-t-elle de nombre de lignes ?
 6. On passe de $T=16$ à $T=32$ en conservant $V$, $d$, $H$ et le nombre de blocs. Quels paramètres augmentent dans cette implémentation ? Les matrices d'attention et du MLP doivent-elles changer de forme ?
 
 <details>
-<summary>Afficher les réponses et le raisonnement des questions 4 à 6</summary>
+<summary>Afficher les réponses et le raisonnement</summary>
 
+1. La table a toujours context_length lignes ; une séquence plus courte n'utilise que les premières seq_len. Sans la tranche, l'addition (B, T, d) + (T_max, d) échouerait dès que T < T_max.
+2. Par bloc : 4×16×16 + 4×16 + 2×32×16 + 32 + 16 + 4×16 = 2224. Deux blocs : 4448. Embeddings : 2×50×16 = 1600 (table + tête non liée) ; positions 16×16 = 256 ; norme finale 32 ; biais de sortie 50. Total : 4448 + 1600 + 256 + 32 + 50 = 6386.
+3. Les logits des positions du préfixe doivent rester identiques, à la tolérance numérique près : les tokens futurs ne doivent pas influencer les prédictions antérieures. Ce test apporte une preuve ciblée pour les entrées et configurations testées ; il ne démontre pas à lui seul la causalité pour toute entrée possible.
 4. La table de tokens passe de $(50,16)$ à $(60,16)$ ; la tête de sortie non liée stockée en $(V,d)$ passe elle aussi de $(50,16)$ à $(60,16)$, et son biais de $(50)$ à $(60)$. Les blocs, la table de positions $(16,16)$ et les autres paramètres peuvent conserver leurs formes. Les nouvelles lignes doivent être initialisées ; dans un modèle entraînable, elles devraient ensuite être apprises. Ici, le modèle de référence ne comporte pas de boucle d'entraînement. Les IDs et le tokenizer doivent être cohérents avec ce nouveau vocabulaire.
 5. La largeur résiduelle change : embeddings de tokens $(50,24)$, embeddings de positions $(16,24)$, projections d'attention, normalisations, projections d'entrée/sortie du MLP et tête de sortie doivent être adaptées. La largeur de tête devient $d_{head}=24/2=12$. Le nombre de lignes de la table de positions reste $T=16$.
 6. La table de positions passe de $(16,16)$ à $(32,16)$. La longueur maximale des activations et le masque causal changent ; les matrices de poids des blocs, dont les projections d'attention et du MLP, gardent leurs formes. Le coût d'exécution augmente avec la longueur de séquence.
-</details>
+
 </details>
 
 ::: {.language-switch}
