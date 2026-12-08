@@ -39,6 +39,19 @@ def test_tracked_map_list_matches_canonical_sidebar(language: str) -> None:
     )
 
 
+def test_tracked_interactive_map_script_matches_renderer() -> None:
+    """The shared interactive script remains a tracked projection of its renderer."""
+    fragment = ROOT / "site" / "includes" / "learning-map.html"
+    expected = RENDERERS["render_map_script"]()
+
+    assert fragment.is_file(), f"Missing tracked map script: {fragment}"
+    assert fragment.read_text(encoding="utf-8") == expected, (
+        f"Stale map script: {fragment}. Regenerate with "
+        "uv run --no-project --with-requirements docs/requirements-history-validation.txt "
+        "--python 3.12 python site/tools/build_learning_map.py"
+    )
+
+
 @pytest.mark.parametrize("language", ["fr", "en"])
 def test_tracked_interactive_map_matches_renderer(language: str) -> None:
     """The interactive shell and its inline data match the production build."""
