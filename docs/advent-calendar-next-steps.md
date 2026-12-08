@@ -109,3 +109,7 @@ Pour toute figure retenue : données/construction traçables ; distinction expli
 - Les pages 06, 09–12 et 24 ne doivent pas être considérées comme publiées parce qu'un fichier ou une proposition de figure existe.
 - Le prochain travail utile est de traiter les décisions éditoriales et, lorsqu'une page est admise, de vérifier le visuel dans le rendu FR/EN. La revue de sources seule ne valide ni le rendu final ni l'accessibilité effective.
 - Les issues propriétaires restent la source de détail ; cette section est une synthèse de collection, pas un second backlog.
+
+### Défaut de cohérence corrigé en cours — porte 20
+
+L'inspection directe des SVG FR/EN du jour 20 a révélé que plusieurs marqueurs circulaires des panneaux « oscillant » et « divergent » ne coïncidaient pas avec les sommets des polylignes. Le tracé principal était cohérent avec la récurrence, mais les marqueurs représentaient d'autres valeurs. La correction est isolée dans [PR #2139](https://github.com/JM-Brun/llm-lab/pull/2139) ; elle aligne les marqueurs sur les coordonnées des courbes sans changer les calculs ni le récit. Le rendu Quarto/browser sur le head corrigé reste à vérifier avant fusion.
