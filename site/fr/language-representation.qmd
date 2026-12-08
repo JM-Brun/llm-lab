@@ -170,12 +170,13 @@ flowchart TD
 | $V$ | Nombre de tokens du vocabulaire | IDs valides, lignes de $E$, classes de sortie |
 | $T$ | Nombre de positions dans la séquence | Axes des activations, attention, masque causal |
 | $d_{model}$ | Largeur du flux résiduel | Embeddings, états cachés, interfaces des blocs |
-| $H_q$ | Nombre de têtes de requête | Décomposition de l'attention |
+| $H_q$ | Nombre de têtes de requête | Décomposition de l'attention ; dimension de Q |
+| $H_{kv}$ | Nombre de têtes clés/valeurs | Dimension de K et V ; égale à $H_q$ en MHA, plus petite en GQA/MQA |
 | $d_{head}$ | Largeur d'une tête | Projections Q, K et V |
 | $d_{ff}$ | Largeur intermédiaire du MLP | Activations internes du MLP |
 | $N_{layers}$ | Nombre de blocs empilés | Profondeur du réseau, pas un axe d'activation |
 
-Voici les formes usuelles des principaux objets. Pour Q, K et V, la forme indiquée correspond à l'attention multi-tête standard ; les variantes GQA/MQA utilisent moins de têtes K/V que de têtes de requête.
+Les formes suivantes distinguent explicitement les têtes de requête et les têtes K/V. En MHA standard, elles sont en même nombre ; en GQA/MQA, les clés et valeurs sont partagées entre moins de têtes.
 
 | Étape | Forme typique | Ce que représente la forme |
 |---|---:|---|
@@ -225,7 +226,7 @@ flowchart TD
 | Permutation des IDs | Même permutation sur les lignes d'embeddings, paramètres de sortie indexés par token et états de l'optimiseur | Calcul interne du Transformer |
 | Nouvelle largeur $d_{model}$ | Embeddings, résiduel, projections d'attention, MLP, normalisations et tête de sortie | Vocabulaire et tokenizer |
 | Nouvelle longueur $T$ | Masque, positions, limites de contexte, cache KV et budget mémoire/calcul | $V$ et généralement les formes des poids des blocs |
-| Nouvelle configuration $H$ ou $d_{ff}$ | Projections d'attention ou dimensions intermédiaires du MLP | Tokenizer et vocabulaire |
+| Nouvelle configuration $H_q$, $H_{kv}$ ou $d_{ff}$ | Projections d'attention, partage des têtes K/V ou dimensions intermédiaires du MLP | Tokenizer et vocabulaire |
 | Nouveau nombre de blocs | Profondeur et paramètres des blocs ajoutés | Interface externe des blocs existants |
 
 Une permutation cohérente de tous les paramètres indexés par token peut préserver la fonction du modèle. En revanche, changer la segmentation ou ajouter des tokens n'est pas une simple permutation : les associations apprises peuvent ne plus correspondre et les nouveaux paramètres doivent être initialisés puis adaptés. Modifier $d_{model}$ est beaucoup plus profond qu'augmenter $T$ : le premier change les interfaces de nombreuses matrices, tandis que le second concerne d'abord le traitement des positions et les ressources d'exécution.
