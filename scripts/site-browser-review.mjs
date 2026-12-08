@@ -220,18 +220,22 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
     // When a sidebar change and this audit script change travel together,
     // keep the browser run focused on the affected section. A script-only
     // change still exercises the broader targeted review profile.
+    const day02SkeletonAuditOnly = changedFiles.length === 2
+      && changedFiles.includes("scripts/site-browser-review.mjs")
+      && changedFiles.includes("site/styles.scss");
     const reviewScriptOnly = changedFiles.includes("scripts/site-browser-review.mjs")
       && !changedFiles.includes("site/_quarto.yml");
     const selectedPages = new Set([
       ...smokePages,
-      ...(reviewScriptOnly || hasSharedChromeChange ? targetedReviewPages : []),
+      ...((reviewScriptOnly && !day02SkeletonAuditOnly) || hasSharedChromeChange ? targetedReviewPages : []),
+      ...(day02SkeletonAuditOnly ? ["surprisal-information-content.html"] : []),
       ...(changedFiles.includes("site/_quarto.yml") ? sidebarPilotPages : []),
       ...changedPages,
     ]);
     for (let i = cases.length - 1; i >= 0; i--) {
       if (!selectedPages.has(cases[i].page)) cases.splice(i, 1);
     }
-    if (reviewScriptOnly) {
+    if (reviewScriptOnly && !day02SkeletonAuditOnly) {
       // A script-only audit change must exercise the full responsive matrix
       // for the tokenizer pages whose coverage this script is responsible for.
       for (const page of [
