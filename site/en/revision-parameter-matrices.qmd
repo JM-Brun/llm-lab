@@ -98,7 +98,7 @@ $$
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
 $$
 
-The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$. This notation abstracts away positional processing and any block-input normalization.
+The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$. This notation abstracts away any block-input normalization. The positional arrow into $H^{(0)}$ illustrates absolute positional embeddings; with RoPE, positional information instead transforms Q and K after their projections. These are architecture-dependent alternatives, not two operations that must always be combined.
 
 ### What actually distinguishes them
 
