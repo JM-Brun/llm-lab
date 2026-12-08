@@ -1,6 +1,7 @@
 """Tests for exact GPT-2 tokenizer mapping validation."""
 
 import hashlib
+from typing import ClassVar
 import json
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from llm_lab.foundations.tokenizer_validation import (
 class FakeGPT2Encoding:
     eot_token = 2
     n_vocab = 3
-    special_tokens_set = {"<|endoftext|>"}
+    special_tokens_set: ClassVar[set[str]] = {"<|endoftext|>"}
 
     @staticmethod
     def decode_single_token_bytes(token: int) -> bytes:
