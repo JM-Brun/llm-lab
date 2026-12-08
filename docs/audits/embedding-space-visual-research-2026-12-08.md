@@ -64,7 +64,7 @@ The current ecosystem already covers much of the proposed teaching sequence. The
 1. curate and cross-link the best external references from the existing Deepen dossier, rather than adding a new page;
 2. inspect the existing Practice experiment and decide whether its instructions already make the distinction between original-space neighbours and projected positions sufficiently operational;
 3. ensure the existing projection figure and its caption are not interpreted as empirical evidence about the LLM Lab model;
-4. decide whether a small numerical heatmap adds a distinct learning outcome to the main lesson. This remains the only plausible new core visual candidate, and it may still be rejected.
+4. decide whether a small numerical heatmap adds a distinct learning outcome. The source comparison below now supports rejecting it for the current main lesson: the page already includes a concrete toy vector, the matrix notation and a lookup figure; the Deepen page now links to a source that already provides the richer static-vector heatmap.
 
 ## 3. Candidate source review
 
@@ -196,7 +196,7 @@ The same page already integrates [Apple Embedding Atlas](https://apple.github.io
 | Learning space | Learner question | Recommended visual / activity | Decision |
 |---|---|---|---|
 | Understand — embedding-space | What is stored in one embedding row, and how does an ID select it? | Existing bilingual lookup diagram and matrix notation | **Keep; no duplicate flowchart** |
-| Understand — embedding-space | What do the components of a vector look like numerically? | Small original heatmap with a few toy vectors, labelled as illustrative | **Candidate; add only if it clarifies beyond the existing table/vector example** |
+| Understand — embedding-space | What do the components of a vector look like numerically? | Existing toy vector, matrix notation and lookup figure; use Jay Alammar as an optional richer static-vector visual reference | **No new heatmap: current marginal value is too low** |
 | Understand — cosine similarity | How are two vectors compared? | Geometric angle / dot-product illustration tied to the exact similarity definition | **Keep the geometry with the cosine lesson, not duplicated in embedding-space** |
 | Understand — contextualized representations | Why can the same initial embedding lead to different hidden states? | Existing same-lookup / different-context figure | **Reuse existing figure; do not duplicate** |
 | Deepen — geometry of representations | What did static word embeddings reveal, and what are their limitations? | Jay Alammar heatmap, analogy discussion, Stanford Word2Vec context-window source; project-authored explanatory figures if needed | **Primary destination for richer historical and geometric material** |
@@ -209,9 +209,9 @@ The same page already integrates [Apple Embedding Atlas](https://apple.github.io
 
 ### 4.1 Main path: minimal additions
 
-The main lesson should remain focused on the lookup contract. The existing figure already covers the central operation. A new heatmap is justified only if it answers a distinct question that the current text and toy vector do not answer.
+The main lesson should remain focused on the lookup contract. The existing figure covers the central operation; the text also gives a concrete toy vector and explains the matrix dimensions. The Deepen page now links to Jay Alammar's heatmap, which already demonstrates component-wise visualization for static word embeddings. **Decision for this revision: do not add a new heatmap to the main lesson.** It would add another numerical view without a sufficiently distinct learning outcome, and a synthetic multi-row matrix could be mistaken for actual GPT weights unless carefully qualified.
 
-If adopted, the heatmap should:
+Reconsider a project-authored heatmap only if a later lesson needs learners to compare multiple rows, inspect signed values, or understand a concrete trained table. If adopted, it should:
 - use a tiny, clearly labelled synthetic matrix or a verified, explicitly sourced example;
 - show rows as token IDs / tokens and columns as vector dimensions;
 - encode signed values with a diverging colour scale and a visible legend;
@@ -356,7 +356,7 @@ For any newly authored LLM Lab SVG, follow the asset lifecycle in [visual-assets
 2. **Deepen first:** curate external references in the existing dossier with explicit object/limitation labels. The Jay Alammar, Stanford CS224N and Distill references have now been added to the FR/EN deep-dive pages; TensorFlow Projector remains an alternative tool, not a second default integration.
 3. **Practice next:** create separate deterministic exercises for lookup, vector comparison and projection interpretation.
 4. **Review:** create a concise synthesis card after the concepts and their boundaries are stable.
-5. **Main-path heatmap:** decide only after comparing a proposed toy heatmap against the current vector example and matrix explanation. If it does not add a distinct learning outcome, do not add it.
+5. **Main-path heatmap:** rejected for the current revision. The existing toy vector, matrix explanation and lookup figure already cover the required numerical structure; the Deepen page links to an external static-vector heatmap for learners who want a richer example. Reopen only for a later multi-row comparison or a reproducible trained-table inspector.
 6. **Build inspector:** defer until a meaningful trained/pretrained embedding table can be extracted reproducibly from an identified model.
 7. **Calendar:** no placement until a specific editorial theme and calendar page are selected.
 8. **Rights and rendering:** no third-party image is embedded by this proposal. Any later asset must pass the existing visual design and asset-register contracts.
@@ -382,7 +382,7 @@ The research has been translated into a small, targeted editorial change:
 - Preserved the existing project-authored lookup and projection figures; no third-party image was copied and no new asset was introduced.
 - Corrected escaped newline sequences in this dossier that had broken a table row and section boundaries.
 
-The current proposal therefore enriches the existing Deepen destination rather than changing the core lookup lesson. The numerical heatmap remains a candidate, not an approved asset: it should be created only if a concrete comparison against the current vector/matrix explanation demonstrates a distinct learning outcome.
+The current proposal therefore enriches the existing Deepen destination rather than changing the core lookup lesson. The numerical heatmap was evaluated against the current lesson and rejected for this revision: the toy vector, matrix notation and lookup figure already cover the required concept, while the Deepen page now points to Jay Alammar's richer static-vector heatmap. No new asset is warranted until a distinct multi-row or trained-weight learning objective exists.
 
 ## 11. Scope and remaining validation
 
