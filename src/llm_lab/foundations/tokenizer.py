@@ -7,7 +7,7 @@ text/token boundary without making tiktoken a mandatory package dependency.
 from collections.abc import Collection
 from importlib import import_module
 from importlib.metadata import version
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 from numpy.typing import NDArray
@@ -107,7 +107,7 @@ class TiktokenTokenizer:
             raise ValueError("token_ids must contain integer values")
         if np.any(ids < 0) or np.any(ids >= self.vocab_size):
             raise ValueError(f"token ids must be in [0, {self.vocab_size})")
-        return self._encoding.decode(ids.astype(np.int64, copy=False).tolist())
+        return cast(str, self._encoding.decode(ids.astype(np.int64, copy=False).tolist()))
 
     def assert_compatible(self, config: GPTConfig) -> None:
         """Raise when the tokenizer ID space and model output vocabulary differ.
