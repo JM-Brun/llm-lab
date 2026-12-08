@@ -42,7 +42,7 @@ flowchart TB
   pos["Information positionnelle<br/>selon l’architecture"] --> h0["États initiaux H⁽⁰⁾<br/>T × d_model"]
   emb --> h0
   h0 --> hin["Entrée du bloc ℓ<br/>H⁽ℓ⁾"]
-  subgraph learned["Paramètres appris du bloc ℓ"]
+  subgraph learned["Paramètres appris d’une tête du bloc ℓ"]
     WQ["W_Q<br/>d_model × d_k"]
     WK["W_K<br/>d_model × d_k"]
     WV["W_V<br/>d_model × d_v"]
