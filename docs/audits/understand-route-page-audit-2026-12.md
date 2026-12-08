@@ -25,7 +25,7 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 5 | `positional-encoding` | Source-level audit | Keep; consider making the Shaw-style relative-vector mechanism visible in the comparison table/figure |
 | 6 | `contextualized-representations` | Source-level audit | Keep; existing causal-boundary example and caveats are well placed |
 | 7 | `transformer` | Source-level audit | Keep architecture overview; reassess duplicate generation-flow figure and unregistered optional Dev.to link |
-| 8 | `queries-keys-values` | Not yet audited here | Reuse Q/K/V source reviews |
+| 8 | `queries-keys-values` | Source-level audit | Keep; reconcile the stale analogy description and callout wording in page/source dossiers |
 | 9 | `scaled-dot-product-attention` | Not yet audited here | Keep score-scaling derivations in Deepen |
 | 10 | `causal-masking` | Not yet audited here | Check allowed/blocked convention and causal invariant |
 | 11 | `logits` | Not yet audited here | Check vocabulary axis and output projection |
@@ -403,6 +403,65 @@ The earlier #574 and #1805 audits provide historical route/browser evidence, but
 ### Decision
 
 **Keep the page and its main architecture figure.** Its level is appropriate for the first computation-stage lesson. Reassess the second full generation-flow figure for redundancy with the panorama, and register or remove the unreviewed DEV Community link. Do not pull Q/K/V derivations, attention mathematics or Build implementation into this overview.
+
+---
+
+## 8. Queries, keys and values — `fr/queries-keys-values`
+
+**Contract:** second lesson in the `computation` stage. Explain why self-attention projects the same block input into Q, K and V; distinguish compatibility computation (Q/K) from aggregated content (V); predict the effect of changing one projection in isolation.
+
+### Fit and scientific content
+
+The page is appropriately scoped to the role of the three learned projections:
+
+- It motivates the need to use information from other positions with a pronoun-coreference example, while explicitly saying that this does not prove a particular head resolves coreference.
+- It distinguishes Q (query), K (what is compared) and V (content to aggregate).
+- It shows the two functional paths: Q/K determine attention weights; V supplies the vectors combined with those weights.
+- It explains why three distinct learned projections are formed from the same input stream.
+- It distinguishes the first block's input from later contextualized block states and qualifies the reference GPT's learned additive position embedding versus RoPE applied to Q/K after projection.
+- It gives the project Pre-LN input (X=\operatorname{LN}_1(H_{in})), the equations (Q=XW_Q), (K=XW_K), (V=XW_V), and the sequence-level shapes.
+- It notes that (d_k) and (d_v) need not be equal and that cross-attention has a different provenance for Q versus K/V.
+- It states the useful counterfactual: changing V alone does not change attention weights, although it can change the aggregated content.
+- It warns against treating attention weights as a universal semantic relevance score or as nearest-neighbour retrieval in the initial embedding space.
+
+This meets the route outcome without duplicating the next lesson's scaled dot-product calculation, softmax normalization or weighted-sum derivation.
+
+### Source comparison and existing synthesis
+
+The project already has a large Q/K/V source corpus, a pedagogical coverage matrix, a four-source comparison, complementary-perspectives synthesis, a page-level claim-to-source traceability audit and a dedicated visual comparison. Reuse these records; no new ingestion is warranted.
+
+| Source | Distinct contribution integrated or deferred | Evidence boundary |
+|---|---|---|
+| Nishanthan K (DEV) | Compact functional/visual walkthrough and warnings against semantic-similarity or winner-take-all readings | Author text and comment thread inspected; some image bytes/rights and linked material unresolved |
+| Neha KK (Medium) | Explicit rationale for separating matching (Q/K) from payload (V), plus pronoun-coreference motivation | Visible text reconciled; figures and linked resources not fully inspected |
+| Codefinity | Geometric Q/K lens, bank/river polysemy and formative-question patterns | Lesson and parent outline inspected; course and image assets not fully inspected |
+| Michael Brenndoerfer | Variance derivation, numerical trace, shapes and aggregation geometry | Article text inspected; figures inventoried by teaching move, not fully inspected as original assets; code not executed |
+| Sebastian Raschka (2024) | Implementation-oriented treatment of self-, multi-head, causal and cross-attention | Accessible article body inspected; bonus cross-attention material gated; code not executed |
+| Zsombor Veres-Lakos (2026) | Meeting analogy from Q/K/V through context vector, output projection and residual update | Complete 12-page PDF inspected; live page, comments, links and reuse rights unresolved |
+| Vaswani et al. (2017) | Primary formulation for learned projections and self-attention data flow | Focused review of relevant sections, not a complete paper audit |
+| Jose Parreño Garcia (Part 4) | Complementary explanatory framing cited in the page | Visible article body reviewed; figures and code not inspected |
+
+The source collection correctly distinguishes page-visible citations from the broader construction corpus and from primary technical evidence. Repeated tutorial explanations are pedagogical convergence, not independent experimental validation.
+
+### Pedagogical and visual assessment
+
+The pronoun example and the recommendation-engine analogy perform different jobs: the first motivates contextual information flow; the second separates matching from payload. The page has two project-owned figures:
+1. the Q/K/V projection flow;
+2. the scores → weights → output matrix sequence.
+
+They are complementary and both have mobile variants. The current source-level visual audit and PR #1030 provide prior rendered/screenshot evidence. The outstanding manual keyboard, touch and screen-reader observations remain under #1901; no new visual framework or duplicate accessibility issue is justified.
+
+The geometry of dot products, norm-versus-angle distinctions, gradient paths, multi-head variants and detailed numerical work are correctly deferred to the advanced Q/K/V page, the scaled-attention lesson or Build.
+
+### Documentation drift and wording issue
+
+The current page contains a callout titled **“Une autre intuition : un moteur de recommandation”**. Its body then says that a Transformer does not consult a “catalogue de fiches”. The current page source no longer contains the earlier index-card analogy described in the older Q/K/V complementary-perspectives dossier. The label “another intuition” and the catalogue-of-cards wording therefore refer to a removed analogy and are now locally confusing.
+
+**Candidate refinement:** rename the callout to **“Une analogie fonctionnelle : un moteur de recommandation”** (and the EN equivalent), and rewrite the qualification so it contrasts a recommendation system's explicit catalogue with continuous learned Q/K/V vectors and a weighted sum. Update the older synthesis to describe the current analogy rather than claiming the index-card analogy remains on the page. Do not add a second analogy.
+
+### Decision
+
+**Keep the page and both figures.** Its scientific and pedagogical scope is appropriate, its hand-off to scaled attention is clear, and its source coverage is unusually well documented. Make only the small analogy/dossier wording reconciliation. Retain #1901 as the owner of the deferred manual accessibility observations.
 
 ---
 
