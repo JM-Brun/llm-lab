@@ -570,11 +570,21 @@ async function runCase(testCase, caseIndex) {
               throw new Error(`Skeleton table region ${index + 1} has no horizontal scroll range: ${JSON.stringify(dimensions)}`);
             }
 
-            for (let step = 0; step < 30; step++) await page.keyboard.press("ArrowRight");
-            const keyboardScrollLeft = await region.evaluate(node => node.scrollLeft);
+            // ArrowRight advances by a browser/platform-dependent amount. A
+            // fixed number of key presses can stop well before the final column
+            // on a wider table, even though keyboard scrolling works correctly.
+            // Keep pressing until the region reaches its end, or until a generous
+            // bound derived from its actual scroll range is exhausted.
+            const maxKeyboardSteps = Math.min(1000, Math.ceil(dimensions.maxScrollLeft) + 20);
+            let keyboardScrollLeft = 0;
+            for (let step = 0; step < maxKeyboardSteps; step++) {
+              await page.keyboard.press("ArrowRight");
+              keyboardScrollLeft = await region.evaluate(node => node.scrollLeft);
+              if (dimensions.maxScrollLeft - keyboardScrollLeft <= 2) break;
+            }
             if (keyboardScrollLeft <= 0 ||
-                await region.evaluate(node => node.scrollWidth - node.clientWidth - node.scrollLeft) > 2) {
-              throw new Error(`Keyboard scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${keyboardScrollLeft}).`);
+                dimensions.maxScrollLeft - keyboardScrollLeft > 2) {
+              throw new Error(`Keyboard scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${keyboardScrollLeft}, maxScrollLeft=${dimensions.maxScrollLeft}, keyPresses=${maxKeyboardSteps}).`);
             }
 
             await region.evaluate(node => { node.scrollLeft = 0; });
@@ -1219,6 +1229,17 @@ async function runCase(testCase, caseIndex) {
         };
       }).filter(x => x.right > window.innerWidth + 1 || x.left < -1)
         .sort((a, b) => b.right - a.right).slice(0, 60),
+      displayMathOverflowCandidates: [...document.querySelectorAll('mjx-container[display="true"]')].map(el => {
+        const r = el.getBoundingClientRect();
+        const parent = el.closest("p") || el.parentElement;
+        const bounds = parent?.getBoundingClientRect();
+        return {
+          text: (el.innerText || "").trim().slice(0, 100),
+          left: Math.round(r.left), right: Math.round(r.right),
+          parentLeft: bounds ? Math.round(bounds.left) : null,
+          parentRight: bounds ? Math.round(bounds.right) : null,
+        };
+      }).filter(x => x.parentLeft !== null && (x.left < x.parentLeft - 1 || x.right > x.parentRight + 1)),
       marginOverflow: [...document.querySelectorAll("body *")].map(el => {
         const r = el.getBoundingClientRect();
         const style = getComputedStyle(el);
@@ -2403,6 +2424,11 @@ async function runCase(testCase, caseIndex) {
       );
     }
 
+    if (item.layout.displayMathOverflowCandidates?.length) {
+      report.failures.push(
+        `${pagePath}/${lang}/${label}/${theme}: display math exceeds its content container: ${JSON.stringify(item.layout.displayMathOverflowCandidates)}`
+      );
+    }
     if (item.layout.horizontalOverflow || item.learningMapLayout?.horizontalOverflow) {
       let overflowing = (item.layout.overflowCandidates || []).filter(c => c.right <= item.layout.documentWidth + 1).slice(0, 10).map(c => `${c.tag}${c.className ? "." + String(c.className).split(" ")[0] : ""}[left=${c.left},right=${c.right}]`).join(" | ");
       if (!overflowing) {

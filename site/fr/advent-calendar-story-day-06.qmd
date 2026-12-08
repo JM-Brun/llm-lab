@@ -24,7 +24,7 @@ related: ["fr/positional-encoding","fr/sinusoidal-positional-encoding-exercises"
 tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-sine-wave", "level:overview", "language:fr", "status:planned"]
 -->
 
-*Histoire indépendante · environ 10 minutes · Pilote A — brouillon pour relecture*
+*Histoire indépendante · environ 10 minutes*
 
 ## Une position est un nombre. Est-ce déjà une représentation ?
 
@@ -77,12 +77,12 @@ Les *Fourier features* de Tancik et ses coauteurs répondent à une difficulté 
 Une banque simple de caractéristiques sinusoïdales peut s’écrire :
 
 $$
-\gamma(x)=
-[
-\sin(2\pi b_1x),\cos(2\pi b_1x),
-\dots,
-\sin(2\pi b_mx),\cos(2\pi b_mx)
-].
+\gamma(x)=\left[
+\begin{gathered}
+\sin(2\pi b_1x),\;\cos(2\pi b_1x),\;\dots\\
+\sin(2\pi b_mx),\;\cos(2\pi b_mx)
+\end{gathered}
+\right].
 $$
 
 Chaque fréquence $b_j$, exprimée en cycles par unité de $x$, fournit une paire de coordonnées à phase nulle : à $x=0$, le sinus vaut 0 et le cosinus vaut 1. Avec $m$ fréquences, la représentation contient $2m$ caractéristiques scalaires. Dans le Transformer original, un vecteur de dimension $d_{\text{model}}$ utilise ainsi $d_{\text{model}}/2$ paires sinus–cosinus (pour une dimension paire). Attention aux unités : si $x=p$ désigne l'indice entier de position, la formule originale utilise la fréquence angulaire $\omega_i=10000^{-2i/d_{\text{model}}}$ en radians par position. Dans la convention $\sin(2\pi b_i x)$ utilisée ici, cela correspond à $b_i=\omega_i/(2\pi)$ cycles par position. Les basses fréquences changent lentement lorsque $x$ varie ; les hautes fréquences changent plus rapidement. La représentation donne donc au modèle plusieurs « horloges » qui ne battent pas au même rythme.
