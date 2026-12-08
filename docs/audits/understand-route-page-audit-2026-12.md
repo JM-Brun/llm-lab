@@ -465,6 +465,81 @@ The current page contains a callout titled **“Une autre intuition : un moteur 
 
 ---
 
+## 9. Scaled dot-product attention — `fr/scaled-dot-product-attention`
+
+**Contract:** third lesson in the `computation` stage. Reconstruct one attention row from Q/K compatibility scores through scaling, optional masking, row-wise softmax and weighted aggregation of V; justify the shapes and the normalization axis. The lesson should explain the mathematical operation, not derive the scale from first principles, teach causal-mask construction, or implement an optimized kernel.
+
+### Fit against the route and page skeleton
+
+The page fits the contract closely:
+
+- The opening states the function of Q/K and V and explicitly bounds what softmax weights do not establish.
+- The one-minute summary and pipeline stepper establish the order: scores → scaling → optional mask → softmax → aggregation.
+- The symbolic contract uses (Q,K\in\mathbb{R}^{T\times d_k}), (V\in\mathbb{R}^{T\times d_v}), (S=QK^\top\), (S'=S/\sqrt{d_k}), (S''=S'+M), (A=\operatorname{softmax}(S'')), and (O=AV\).
+- It explicitly identifies row (i) as query (i), column (j) as key (j), and the key axis as the normalization axis. This resolves the apparent difference with column-vector presentations without claiming that one notation is universal.
+- It defines the optional additive hard mask as 0 for allowed pairs and (-\infty) for disallowed pairs, applied before softmax.
+- The five expandable steps repeat the operation with the shape of each intermediate, which supports reconstruction rather than mere formula recognition.
+- It distinguishes attention softmax over sequence positions from the later vocabulary softmax over output logits.
+- The counterexamples correctly separate relative weights from absolute similarity, semantic relevance, causal influence and mutual information.
+
+The mathematical sequence and dimensions are correct for the stated single-head, row-oriented convention. The page is explicit that each **non-empty** row normalizes over accessible keys; the all-masked-row edge case is delegated to the causal-masking lesson, where it belongs.
+
+### Source comparison — existing ingested material is sufficient
+
+The [2026-11-26 learning-page pilot](../source-syntheses/scaled-dot-product-attention-learning-page-pilot-2026-11.md) already contains the page blueprint, source contribution map, claim-to-evidence map, and current source-relation reconciliation. The [Vaswani focused review](../source-reviews/vaswani-attention-formulation-2026-11.md), the [3Blue1Brown / Transformer pedagogical comparison](../source-reviews/transformer-attention-pedagogical-comparison-2026-11.md), the [Jay Joshi review](../source-reviews/jay-joshi-transformer-mathematics-attention-2026-11.md), and the [Raschka self-attention review](../source-reviews/raschka-understanding-coding-self-attention-2024.md) provide the necessary comparison. No new ingestion is warranted.
+
+| Source | Distinct contribution | How the lesson uses or bounds it |
+|---|---|---|
+| Vaswani et al. (2017), §3.2.1, Eq. (1), Fig. 2 | Primary mathematical definition (operatorname{softmax}(QK^\top/\sqrt{d_k})V); sequence of matrix product, scale, optional mask, softmax and weighted-value product | Correctly used as the formal anchor. The paper's equation does not itself write the additive mask term; Fig. 2 shows an optional mask. |
+| 3Blue1Brown, *Attention in Transformers, step by step* | Staged visual explanation, geometric intuition and retrieval questions at transitions | Useful pedagogical comparator. Its column-vector convention is compatible after transposition; the page makes its own row/query and column/key convention explicit. The video itself was not independently watched in the recorded review. |
+| Jay Joshi, *The Mathematics of a Transformer… Part 2* | Four-stage narrative linking Q/K/V, scaled scores, softmax, weighted values and output projection | Sequencing comparator only. The indexed text was inspected, but figures, code and promised hand-checkable numerical values were not available; the lesson correctly does not import unverified details. |
+| Jay Alammar, *The Illustrated GPT-2* | Places attention within decoder-only GPT, causal masking and multi-head architecture | Architecture bridge, not the mathematical source for the operator; no third-party figure is reproduced. |
+| Raschka (2024), *Understanding and Coding Self-Attention* | Implementation-oriented progression from projections through scaled scores, softmax, aggregation, multi-head and causal attention | Useful bridge to Build and the following causal-mask lesson. Code was read statically, not executed; implementation choices are not treated as the universal mathematical definition. |
+| Dao et al. (2022), *FlashAttention* | IO-aware exact dense-attention algorithm, tiling and online softmax | Correctly confined to optional Deepen. It changes execution/data movement, not the mathematical attention function or allowed connectivity. |
+| PyTorch SDPA API | Framework-specific operator, mask, dropout and backend-dispatch contract | Correctly confined to the optional Build/API bridge. Calling SDPA does not prove that a FlashAttention backend was selected; boolean-mask semantics are API-specific. |
+
+The lesson is a synthesis rather than a list of tutorial summaries: it keeps the primary operator, uses pedagogical sources for sequencing and intuition, and routes framework and GPU execution details elsewhere. The three visible external references (Vaswani, Dao and PyTorch) have different evidence roles; the wider `related.pages` set is not a denominator for citations or independent corroboration.
+
+### Pedagogy and visual assessment
+
+**Strengths**
+
+- The main figure distinguishes the Q/K path (weights) from the V path (content), then shows their convergence at (O=AV). Its caption explicitly separates raw scores, normalized weights and output.
+- The mobile SVG changes the composition to a vertical flow and preserves the two-path explanation. A separate rendered mobile/browser inspection has not been performed in this pass.
+- The five expandable steps are a good scaffold: each gives the operation and shape without burying the learner in a second full numeric derivation.
+- The optional interactive intervention is unusually valuable because it separates causal dependencies:
+  - changing V alone leaves the weights fixed but changes the aggregate;
+  - changing K changes the scores and weights;
+  - changing Q changes the row's scores and weights;
+  - masking a future position removes it before normalization.
+- The interaction has a static worked example and a textual explanation, so the mathematical content is not solely dependent on the control.
+- The false-fallacy callout goes beyond the generic “attention is not explanation” slogan: it distinguishes the direct term (α_{ij}v_j) from its norm and from the downstream effect after output projection, residuals, normalization and MLP.
+
+**Boundaries and minor observations**
+
+- The page intentionally does not include a second full numerical calculation. The dedicated Practice page links to the existing AT-0 worked calculation in the broader attention exercise collection. This avoids duplication and is consistent with the pilot's blueprint.
+- The variance derivation and simulation are in `attention-score-scaling`; mask construction and fully masked rows are in `causal-masking`; tensor conventions and API semantics are reference/Build material; FlashAttention is optional Deepen. These are correct boundaries, not omissions.
+- The page's inline intervention is an optional lab, not a substitute for the Practice hub. Keep the dedicated exercise link visible and preserve the distinction between conceptual reconstruction and assessed calculation.
+- The attention-versus-mutual-information section is mathematically careful and useful as an epistemic guardrail. It should not expand into a general information-theory lesson here.
+
+### Documentation drift found in the existing source pilot
+
+The learning-page pilot contains an older diversity paragraph that still says there are 16 `related.pages` associations and mentions a Karatsuba outlier. Later in the same file, the 2026-11-30 canonical reconciliation corrects the count to **17** and explains that Karatsuba was a false positive because it has no `related.pages` association to this page. The later reconciliation also records the 17 source IDs and their individual dispositions.
+
+This is a contradiction inside the audit dossier, not a problem in the learner-facing page or current source registry. **Correct only the stale earlier counts and outlier statement** so the document's earlier summary agrees with its later verified reconciliation. Do not remove any of the 17 current source-page associations on the basis of the obsolete paragraph.
+
+### Decision and priority
+
+**Keep the bilingual lesson and its current visual/interactive structure.** No new page, route step, source ingestion, concept node, or core mathematical section is justified.
+
+- **P0:** none identified at source level.
+- **P1:** correct the stale 16-source / Karatsuba-outlier statements in the existing pilot dossier; the later 17-source reconciliation is the verified basis.
+- **P2:** rendered FR/EN and responsive inspection, plus keyboard/touch/screen-reader checks, remain separate validation gates. Existing historical visual/a11y records are not a fresh certificate for the current published build.
+
+**Validation boundary:** page source, bilingual text, existing source reviews, Practice/revision companions, interaction include, script reference and desktop/mobile SVG source were inspected. No fresh Quarto build, live browser rendering, accessibility test or learner pilot is claimed.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
