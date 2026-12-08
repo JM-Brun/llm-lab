@@ -2,7 +2,7 @@
 title: "Quantizing LLM weights: from real values to integer codes"
 subtitle: "Scale, saturation, and the precision trade-off"
 description-meta: "Build a symmetric 4-bit quantization example, calculate reconstruction error, and understand calibration and deployment limits."
-keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:en", "status:published"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:en", "status:planned"]
 lang: en
 toc: true
 ---
@@ -18,7 +18,7 @@ suggested_route:
   previous: null
   next: null
 hierarchy:
-  parents: ["en/deepen"]
+  parents: []
   children: []
 related: ["en/compression-revision", "en/llm-computational-complexity"]
 tags:
@@ -27,7 +27,7 @@ tags:
   - "topic:quantization"
   - "level:advanced"
   - "language:en"
-  - "status:published"
+  - "status:planned"
 -->
 
 ::: {.chapter-lead}
