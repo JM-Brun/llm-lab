@@ -4,6 +4,7 @@ subtitle: "Scale, saturation, and the precision trade-off"
 description-meta: "Build a symmetric 4-bit quantization example, calculate reconstruction error, and understand calibration and deployment limits."
 keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:en", "status:published"]
 lang: en
+toc: true
 ---
 
 <!--
