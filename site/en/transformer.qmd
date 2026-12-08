@@ -135,6 +135,8 @@ Attention is part of a block; the block is the repeated unit; the Transformer al
 
 <span id="transformer-to-logits"></span>
 
+Residual-stream width, head configuration, MLP width, and block count play different roles. The [dimension and dependency map](language-representation.qmd#representation-dimensions-dependencies) places them in the complete path without conflating width, sequence length, and vocabulary size.
+
 ## 3. From representations to logits
 
 The output of the final block is the network's **final state**. The final normalization and the output head then produce the **logits**: one unnormalized score for every vocabulary token. The output head is a simple linear projection: each `d_model`-dimensional representation becomes a vector of `vocab_size` scores (50,257 for GPT-2).

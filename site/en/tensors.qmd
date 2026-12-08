@@ -39,6 +39,8 @@ A tensor's shape describes how representations are organised numerically, not wh
 
 **Questions and exercises:** use the [dedicated practice page](exercises/tensors.qmd) to predict tensor shapes, track axes, and estimate parameter cost.
 
+The [overview of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies) first presents the complete path, the roles of $V$, $T$, and $d_{model}$, and the consequences of architectural changes. This page deepens the treatment of shapes and axes.
+
 ## Common shapes in an LLM
 
 These conventions are common:

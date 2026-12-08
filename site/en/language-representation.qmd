@@ -9,9 +9,9 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/language-representation"
-summary: "Introduces the motivation for numerical language representations and distinguishes identifiers from learned vectors and contextualized states."
-scope: "Explains why neural networks use numerical objects to process language, what learned vectors make computable, and why representations are subsequently context-dependent. Concrete tokenization, detailed lookup, vector geometry, and Transformer mechanisms remain in their dedicated lessons."
-purpose: "Explain why language must be represented by mathematical objects a network can manipulate, how learned vectors make linguistic regularities usable by the network, and why context subsequently transforms these representations."
+summary: "Explains the motivation for numerical representations, distinguishes IDs, initial vectors and contextualized states, then connects model dimensions to dependencies between interfaces."
+scope: "Explains why neural networks use numerical objects to process language, distinguishes IDs, initial embeddings and contextualized states, and provides a map of dimensions and dependencies across the text-to-logits path. Concrete tokenization, detailed lookup, vector geometry, tensor derivations and Transformer mechanisms remain in their dedicated lessons."
+purpose: "Explain why language must be represented by mathematical objects a network can manipulate, distinguish vocabulary, sequence and hidden-stream dimensions, and show what must be adapted when a representation contract changes."
 suggested_route:
   previous: "en/llm-overview"
   next: "en/text-data"
@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap explains why the network needs learnable numerical representations to exploit linguistic regularities, then distinguishes the ID, initial vector, and contextualized state."
+      note: "The recap distinguishes the ID, initial vector and contextualized state, then connects V, T, d_model, heads, MLP width and depth to interfaces and architectural changes."
 tags:
   - "type:concept-bridge"
   - "destination:understand"
@@ -150,7 +150,93 @@ Do not confuse these three objects:
 Language must be represented by mathematical objects the network can transform and adjust. **Learned vectors** make some linguistic regularities usable by the model's computations; Transformer layers then construct states that depend on context. A vector is not a definition of meaning: it is a computational representation learned from usage and the training objective.
 :::
 
-## 6. Where the learning path goes next
+## 6. The representation path: dimensions and dependencies {#representation-dimensions-dependencies}
+
+The path from text to logits can be summarized as a chain of interfaces. Each stage receives an object with a particular shape and produces another object. For a dense causal Transformer, with batch size $B$ and sequence length $T$, the usual dimensions are:
+
+```{mermaid}
+flowchart TD
+    A["Raw text"] --> B["Tokenizer and vocabulary"]
+    B --> C["Token IDs: (B, T)"]
+    D["Embedding table E: (V, d_model)"] --> E["Lookup E[IDs]: (B, T, d_model)"]
+    C --> E
+    E --> F["Initial states: (B, T, d_model)"]
+    P["Positional information"] --> F
+    F --> G["N_layers Transformer blocks"]
+    G --> H["Final states: (B, T, d_model)"]
+    H --> I["Output projection: d_model to V"]
+    I --> J["Logits: (B, T, V)"]
+```
+
+| Symbol | What it counts | Where it appears |
+|---|---|---|
+| $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
+| $T$ | Number of sequence positions | Activation axes, attention, causal mask |
+| $d_{model}$ | Residual-stream width | Embeddings, hidden states, block interfaces |
+| $H_q$ | Number of query heads | Attention decomposition; Q dimension |
+| $H_{kv}$ | Number of key/value heads | K/V dimension; equal to $H_q$ in MHA and smaller in GQA/MQA |
+| $d_{head}$ | Width of one head | Q, K, and V projections |
+| $d_{ff}$ | MLP intermediate width | Internal MLP activations |
+| $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
+
+The following shapes distinguish query heads from key/value heads explicitly. Standard MHA uses the same number of each; GQA/MQA share keys and values across fewer heads.
+
+| Stage | Typical shape | What the shape represents |
+|---|---:|---|
+| Token IDs | $(B,T)$ | One discrete identifier per position |
+| Embedding table $E$ | $(V,d_{model})$ | One learned row per ID |
+| Lookup $E[IDs]$ | $(B,T,d_{model})$ | One vector of width $d_{model}$ per position |
+| Queries (MHA/GQA/MQA) | $(B,H_q,T,d_{head})$ | One query head per attention head |
+| Keys and values (MHA) | $(B,H_q,T,d_{head})$ | Standard MHA has as many K/V heads as query heads |
+| Keys and values (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Fewer K/V heads than query heads, with $H_{kv}<H_q$ |
+| MLP intermediate activations | $(B,T,d_{ff})$ | Internal width of the nonlinear transformation |
+| Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
+| Logits | $(B,T,V)$ | One score for every candidate token at every position |
+
+In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
+
+### Why does the vocabulary axis disappear and then return?
+
+The embedding matrix has shape $E \in \mathbb{R}^{V \times d_{model}}$. Lookup uses each ID as a row index and produces a $(B,T,d_{model})$ tensor. The vocabulary is therefore not an activation axis carried through the Transformer blocks. After the final block, the output projection maps each hidden state of width $d_{model}$ to $V$ scores: the logits have shape $(B,T,V)$.
+
+The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters. Storage conventions may transpose the output matrix, so always state the orientation being used.
+
+### If one component changes, what must be adapted?
+
+```{mermaid}
+flowchart TD
+    T["Tokenizer rules"] --> V["Vocabulary and ID mapping"]
+    V --> E["Embedding-table rows"]
+    V --> O["Token-indexed output parameters"]
+    D["d_model"] --> E
+    D --> A["Attention projections and residual stream"]
+    D --> M["MLP interfaces"]
+    D --> O
+    H["Head configuration"] --> A
+    F["d_ff"] --> M
+    L["T and context limit"] --> P["Mask, positions, cache, and memory"]
+    N["N_layers"] --> R["Block stack"]
+    E --> R
+    A --> R
+    M --> R
+    R --> O
+```
+
+| Change | What must be adapted or checked | What can often remain unchanged |
+|---|---|---|
+| New tokenizer or segmentation | ID sequences, vocabulary, token-indexed parameters, and input/output correspondence; $T$ may also change for the same text | Internal block dimensions |
+| New vocabulary size $V$ | Number of rows in $E$, vocabulary dimension of the output head, possible biases, and metadata | $d_{model}$ and Transformer blocks |
+| ID permutation | Same permutation on embedding rows, token-indexed output parameters, and optimizer state | Internal Transformer computation |
+| New width $d_{model}$ | Embeddings, residual stream, attention projections, MLP, normalization, and output head | Vocabulary and tokenizer |
+| New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $V$ and usually block weight shapes |
+| New $H_q$, $H_{kv}$, or $d_{ff}$ configuration | Attention projections, K/V sharing, or MLP intermediate dimensions | Tokenizer and vocabulary |
+| New number of blocks | Network depth and parameters of added blocks | External interface of existing blocks |
+
+A consistent permutation of all token-indexed parameters can preserve the model's function. Changing segmentation or adding tokens is not just a permutation: learned associations may no longer correspond, and new parameters need initialization followed by training or adaptation. Changing $d_{model}$ is much more extensive than increasing $T$: the former changes interfaces across many matrices, whereas the latter primarily affects position handling and runtime resources.
+
+For detailed shapes, storage conventions, and PyTorch examples, see [the tensor reference](tensors.qmd). This page provides the overview; it does not replace the dedicated lessons or technical reference.
+
+## 7. Where the learning path goes next
 
 We can now study each step without confusing its role:
 

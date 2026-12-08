@@ -135,6 +135,8 @@ L'attention est une partie du bloc ; le bloc est l'unité répétée ; le Transf
 
 <span id="transformer-to-logits"></span>
 
+La largeur du flux résiduel, la configuration des têtes, la largeur du MLP et le nombre de blocs ne jouent pas le même rôle. La [carte des dimensions et dépendances](language-representation.qmd#representation-dimensions-dependencies) les replace dans le chemin complet, sans confondre largeur, longueur de séquence et taille du vocabulaire.
+
 ## 3. Des représentations aux logits
 
 La sortie du dernier bloc est l'**état final** du réseau. La normalisation finale puis la tête de sortie produisent les **logits** : un score non normalisé pour chaque token du vocabulaire. La tête de sortie est une simple projection linéaire : chaque représentation de dimension `d_model` devient un vecteur de `vocab_size` scores (50 257 pour GPT-2).
