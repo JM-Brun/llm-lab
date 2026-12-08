@@ -29,6 +29,8 @@
   - [Révision — Pourquoi représenter le langage numériquement ?](revision-language-representation.html)
   - [Révision — Du texte aux tokens](revision-text-data.html)
   - [Révision — Embeddings et recherche dans la table](revision-embedding-space.html)
+  - [Fiche de synthèse — Matrices apprises du Transformer](revision-parameter-matrices.html)
+  - [Cartes mémoire — Matrices apprises et activations](flashcards-parameter-matrices.html)
   - [Révision — Information positionnelle](revision-positional-encoding.html)
   - [Révision — Représentations contextualisées](revision-contextualized-representations.html)
   - [Révision — Calcul d’un Transformer GPT](revision-transformer.html)
