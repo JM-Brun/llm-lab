@@ -1,0 +1,160 @@
+---
+title: "Synthesis sheet — Learned Transformer matrices"
+description-meta: "A conceptual map of the learned matrices E and WQ/WK/WV, their roles, dimensions, and relationship to activations."
+keywords: ["type:concept-bridge", "destination:practice", "topic:revision-parameter-matrices", "level:core", "language:en", "status:published"]
+lang: en
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/revision-parameter-matrices"
+scope: "A cross-lesson synthesis sheet on the embedding matrix, Q/K/V projections, and the distinction between learned parameters and computed activations."
+purpose: "Reconstruct the path from IDs to contextualized states by identifying learned matrices, the operations they parameterize, and tensor dimensions."
+revision_role: revision_sheet
+revision_of:
+  - "en/language-representation"
+  - "en/embedding-space"
+  - "en/transformer"
+  - "en/queries-keys-values"
+  - "en/scaled-dot-product-attention"
+  - "en/contextualized-representations"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: []
+tags: ["type:concept-bridge", "destination:practice", "topic:revision-parameter-matrices", "level:core", "language:en", "status:published"]
+-->
+
+[Back to language representation](language-representation.qmd) · [Embeddings](embedding-space.qmd) · [Q, K, V](queries-keys-values.qmd) · [Review plan](review-path.qmd)
+
+This sheet brings together one central idea: **learned matrices define the model's transformations; activations are the results of applying those transformations to a sequence**.
+
+## 1. Reconstruct the map {#parameter-map}
+
+~~~{mermaid}
+flowchart TB
+  ids["Token IDs<br/>T integers"] --> lookup["Lookup: select rows"]
+  E["Learned parameter E<br/>|V| × d_model"] --> lookup
+  lookup --> emb["Token embeddings<br/>T × d_model"]
+  pos["Positional information<br/>architecture-dependent"] --> h0["Initial states H⁽⁰⁾<br/>T × d_model"]
+  emb --> h0
+  h0 --> hin["Block ℓ input<br/>H⁽ℓ⁾"]
+  subgraph learned["Parameters of one Q head and its associated K/V head"]
+    WQ["W_Q<br/>d_model × d_k"]
+    WK["W_K<br/>d_model × d_k"]
+    WV["W_V<br/>d_model × d_v"]
+  end
+  hin --> qproj["Q projection"]
+  hin --> kproj["K projection"]
+  hin --> vproj["V projection"]
+  WQ --> qproj
+  WK --> kproj
+  WV --> vproj
+  qproj --> Q["Q: T × d_k"]
+  kproj --> K["K: T × d_k"]
+  vproj --> V["V: T × d_v"]
+  Q --> attn["Scores QKᵀ<br/>then mask and softmax"]
+  K --> attn
+  attn --> weights["Attention weights<br/>T × T"]
+  weights --> agg["Weighted aggregation"]
+  V --> agg
+  agg --> hout["Block update<br/>residual, normalization, MLP"]
+  hin --> hout
+  hout --> next["Contextualized states<br/>H⁽ℓ⁺¹⁾"]
+  next -.->|"next block"| hin
+  classDef parameter fill:#dcecff,stroke:#2563eb,color:#102a43
+  classDef activation fill:#dcfce7,stroke:#15803d,color:#123524
+  class E,WQ,WK,WV parameter
+  class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
+~~~
+
+The diagram isolates one query head and its associated key/value head. In standard MHA, $H_q=H_{kv}$. In GQA/MQA, there are fewer K/V heads than query heads: one K/V head is shared by multiple query heads ($H_{kv}<H_q$). Implementations may group projections into fused tensors.
+
+**How to read the map:**
+
+- $E$ is a table indexed by token IDs: each ID selects one row.
+- $W_Q,W_K,W_V$ are projection matrices: they transform the input state at each position.
+- Q, K, and V are **activations**, not stored parameters.
+- Q and K determine attention weights; V supplies the aggregated content.
+- The block output becomes the next block's input. Projections are recomputed in each block.
+
+## 2. Compare the matrices {#matrix-comparison}
+
+| Parameter | Operation input | Typical shape | Function |
+|---|---|---:|---|
+| $E$ | Integer ID $i$ | $|V|\times d_{model}$ | Select the token's initial vector |
+| $W_Q$ | Block state $H^{(\ell)}$ | $d_{model}\times d_k$ | Construct queries |
+| $W_K$ | Block state $H^{(\ell)}$ | $d_{model}\times d_k$ | Construct keys |
+| $W_V$ | Block state $H^{(\ell)}$ | $d_{model}\times d_v$ | Construct values |
+
+For a sequence of $T$ positions and one attention head:
+
+$$
+X = E[\mathrm{IDs},:] \in \mathbb{R}^{T\times d_{model}}
+$$
+
+$$
+Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
+$$
+
+The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$ for this head. In GQA/MQA, the same K/V head can serve multiple Q heads. This notation abstracts away any block-input normalization. The positional arrow into $H^{(0)}$ illustrates absolute positional embeddings; with RoPE, positional information instead transforms Q and K after their projections. These are architecture-dependent alternatives, not two operations that must always be combined.
+
+### What actually distinguishes them
+
+**E is a lookup table.** Its row axis corresponds to vocabulary entries. It is addressed by a discrete ID.
+
+**WQ, WK, and WV are linear transformations.** They do not directly depend on a token's identity: they are applied to the vector states at all sequence positions.
+
+Within a given block, the same matrices are shared across sequence positions. Successive blocks have their own learned projections. **Sharing across heads depends on the architecture:** in standard MHA, each query head has a corresponding K/V head ($H_q=H_{kv}$). In GQA, several query heads share one K/V head ($H_{kv}<H_q$); in MQA, all query heads share a single K/V head. Implementations may group projections into fused tensors.
+
+## 3. Parameters or activations? {#parameters-vs-activations}
+
+| Learned parameters — stored in the checkpoint | Activations — computed during the forward pass |
+|---|---|
+| $E,W_Q,W_K,W_V$ | Retrieved token embeddings |
+| Output projection $W_O$ | $H^{(0)},H^{(\ell)}$ |
+| MLP weights | $Q,K,V$ |
+| Vocabulary projection $W_U$ | Attention scores and weights, logits |
+
+Activations depend on the input and current parameters. They are recomputed on each forward pass. Parameters are adjusted during training and remain fixed during inference and scoring.
+
+### Where do the other matrices fit?
+
+- $W_O$ projects the concatenated head outputs back into the residual-stream dimension.
+- MLP matrices then transform each position's state.
+- $W_U$ (or the output head) projects final states to vocabulary logits.
+- Some models tie $W_U$ to $E$ (*weight tying*); this is an architectural choice, not a universal rule.
+- Positional information may be learned or constructed without learned parameters. RoPE, for example, rotates queries and keys after their linear projections; it is not a second token-embedding table.
+
+## 4. How are these parameters learned? {#parameter-learning}
+
+During training, the loss provides a signal whose backpropagation computes gradients with respect to the parameters used in the forward pass. Gradients can therefore update $E$, the Q/K/V projections, and the network's other weights.
+
+During inference, the computation reuses those parameters without updating them. For a given input, $Q,K,V$ are temporary projection results, not independent learned tables.
+
+## 5. Four confusions to avoid {#common-confusions}
+
+1. **ID ≠ embedding.** The ID is an index; the corresponding row of $E$ contains the vector.
+2. **Embedding ≠ contextualized state.** Lookup does not depend on context; subsequent layers do.
+3. **Q/K/V ≠ weight matrices.** Q, K, and V are outputs; $W_Q,W_K,W_V$ are parameters.
+4. **Shared parameter ≠ identical activation.** Applying the same projection to different states produces different activations.
+
+## 6. Quick recall {#revision-check}
+
+Without looking at the sheet, explain why two occurrences of the same ID retrieve the same lookup vector but may have different contextualized states. Then explain why $W_Q$ and $Q$ are not the same object.
+
+<details>
+<summary>Show one possible answer</summary>
+
+Lookup selects the same row of $E$ for the same ID, with fixed parameters. Contextualized states are then computed from the accessible context and position, which may differ. $W_Q$ is a learned parameter matrix; $Q=XW_Q$ is the activation computed by applying it to the input states $X$.
+
+</details>
+
+To place these shapes in the overall learning path, see the [map of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies). [Test these distinctions with the flashcards](flashcards-parameter-matrices.qmd).
+
+::: {.language-switch}
+**Language** · [Français](../fr/revision-parameter-matrices.qmd) · [English](../en/revision-parameter-matrices.qmd)
+:::

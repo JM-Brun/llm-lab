@@ -43,6 +43,20 @@ The final hidden state at each position is projected to vocabulary logits. Q/K/V
 
 The exact placement/order of normalization and residual operations depends on the architecture (e.g. Pre-LN vs Post-LN); the spine must not encode one implementation as universal.
 
+### 2.3 Learned parameter matrices and runtime activations
+
+The input and block computations must distinguish **learned parameters** from **activations produced by applying them**.
+
+- The embedding matrix $E\in\mathbb{R}^{|V|\times d_{model}}$ is a learned lookup table. A token ID $i$ selects row $E[i,:]$; the integer ID is an address, not a vector.
+- For a block input $X\in\mathbb{R}^{T\times d_{model}}$, the attention projections compute $Q=XW_Q$, $K=XW_K$, and $V=XW_V$. For one head, $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ and $W_V\in\mathbb{R}^{d_{model}\times d_v}$.
+- $E,W_Q,W_K,W_V$ are learned parameters. The retrieved embeddings and $Q,K,V$ are activations, dependent on the input and current parameter values.
+- The same projection matrices are applied across positions within a block. Successive blocks have their own learned projections. In standard MHA, the query-head and key/value-head counts are equal ($H_q=H_{kv}$); GQA/MQA use fewer K/V heads ($H_{kv}<H_q$), sharing K/V projections across query heads. Implementations may store projections in fused tensors without changing the parameter/activation distinction.
+- Training gradients can update these matrices; inference and scoring use them without parameter updates.
+
+Other learned matrices include the attention output projection, MLP weights and vocabulary output projection. Some architectures tie the vocabulary output weights to the token embedding matrix; this is optional, not universal. Positional information is also architecture-dependent: it may be learned, fixed, or applied through transformations such as RoPE.
+
+The registry makes the core distinction explicit through parameter nodes connected to the operations that consume them. The learner-facing projections are the [French synthesis sheet](../site/fr/revision-parameter-matrices.qmd), [English synthesis sheet](../site/en/revision-parameter-matrices.qmd), and the corresponding [French](../site/fr/flashcards-parameter-matrices.qmd) and [English](../site/en/flashcards-parameter-matrices.qmd) flashcards.
+
 ## 3. Canonical graph structure
 
 ### Shared input and prediction mechanism

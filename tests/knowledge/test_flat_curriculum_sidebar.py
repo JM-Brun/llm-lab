@@ -95,11 +95,17 @@ def test_understand_and_review_sidebars_are_flat_canonical_projections(
     review_page_ids = [contracts[page_id].synthesis.id for page_id in core_page_ids]
 
     expected_understand = [f"{page_id}.qmd" for page_id in core_page_ids]
-    expected_review = [
-        f"{language}/review-path.qmd",
-        *(f"{page_id}.qmd" for page_id in review_page_ids),
-        *extra_review_pages,
-    ]
+    expected_review = [f"{language}/review-path.qmd"]
+    for page_id in review_page_ids:
+        expected_review.append(f"{page_id}.qmd")
+        if page_id == f"{language}/revision-embedding-space":
+            expected_review.extend(
+                [
+                    f"{language}/revision-parameter-matrices.qmd",
+                    f"{language}/flashcards-parameter-matrices.qmd",
+                ]
+            )
+    expected_review.extend(extra_review_pages)
 
     assert _direct_page_paths(understand["contents"]) == expected_understand
     optional_title = (

@@ -1,0 +1,121 @@
+---
+title: "Flashcards — Learned matrices and activations"
+description-meta: "Active-recall questions on E, Q/K/V projections, dimensions, and the difference between parameters and activations."
+keywords: ["type:concept-bridge", "destination:practice", "topic:flashcards-parameter-matrices", "level:core", "language:en", "status:published"]
+lang: en
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/flashcards-parameter-matrices"
+scope: "Active-recall cards on the embedding matrix, Q/K/V projections, their dimensions, and activations."
+purpose: "Check whether learners can distinguish learned parameters from forward-pass results and reconstruct their dependencies."
+revision_role: flashcards
+revision_of:
+  - "en/language-representation"
+  - "en/embedding-space"
+  - "en/transformer"
+  - "en/queries-keys-values"
+  - "en/scaled-dot-product-attention"
+  - "en/contextualized-representations"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: []
+tags: ["type:concept-bridge", "destination:practice", "topic:flashcards-parameter-matrices", "level:core", "language:en", "status:published"]
+-->
+
+[Open the synthesis sheet and its conceptual map](revision-parameter-matrices.qmd) · [Review plan](review-path.qmd)
+
+Try to answer before opening each explanation. The questions focus on relationships between objects, not just symbol memorization.
+
+## Cards {#flashcards}
+
+<details>
+<summary>1. What does matrix E represent, and how does the ID fit in?</summary>
+
+$E\in\mathbb{R}^{|V|\times d_{model}}$ is a learned table. ID $i$ selects row $E[i,:]$, which contains the token's initial vector. The ID is not itself a learned vector.
+
+</details>
+
+<details>
+<summary>2. Why can't Q be computed directly from the token ID?</summary>
+
+The ID is an arbitrary discrete label. The model first converts it into a vector through $E$; Q/K/V projections then operate on the block's vector states.
+
+</details>
+
+<details>
+<summary>3. What do WQ, WK, and WV take as input?</summary>
+
+They take the Transformer block's input states (possibly after normalization, depending on the architecture), not raw IDs.
+
+</details>
+
+<details>
+<summary>4. What is the difference between WQ and Q?</summary>
+
+$W_Q$ is a learned parameter matrix stored in the model. $Q=XW_Q$ is an activation computed for a particular sequence.
+
+</details>
+
+<details>
+<summary>5. What are the respective roles of Q, K, and V?</summary>
+
+Q forms the query; K provides keys compared with queries to compute scores; V carries the content aggregated according to attention weights. Q/K determine the weighting, while V supplies what is combined.
+
+</details>
+
+<details>
+<summary>6. What are the typical dimensions for one head?</summary>
+
+If $X\in\mathbb{R}^{T\times d_{model}}$, then $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$, $W_V\in\mathbb{R}^{d_{model}\times d_v}$, $Q,K\in\mathbb{R}^{T\times d_k}$, and $V\in\mathbb{R}^{T\times d_v}$ for one head. In MHA, $H_q=H_{kv}$; in GQA/MQA, $H_{kv}<H_q$.
+
+</details>
+
+<details>
+<summary>7. Are the same Q/K/V matrices used at every position and in every layer?</summary>
+
+Within one block, the same projections are applied to all positions. Successive blocks have their own matrices. Across heads, standard MHA has $H_q=H_{kv}$; GQA/MQA share K/V heads across multiple Q heads ($H_{kv}<H_q$).
+
+</details>
+
+<details>
+<summary>8. Why can two occurrences of the same ID have different states?</summary>
+
+They retrieve the same initial vector from $E$, with fixed parameters. Subsequent layers use position and accessible context, so their contextualized states may differ.
+
+</details>
+
+<details>
+<summary>9. Are Q, K, and V values updated by the optimizer?</summary>
+
+No. They are activations recomputed on each forward pass. The optimizer updates parameters, including $W_Q,W_K,W_V$, using gradients.
+
+</details>
+
+<details>
+<summary>10. Is the vocabulary output matrix always independent of E?</summary>
+
+No. Some models tie the vocabulary output projection $W_U$ to $E$ (*weight tying*). This is architecture-dependent.
+
+</details>
+
+## Final reconstruction
+
+Without opening the answers, reconstruct the path:
+
+$$
+\text{IDs}\to E\text{-lookup}\to H^{(0)}
+\to (W_Q,W_K,W_V)\to(Q,K,V)
+\to\text{attention}\to H^{(\ell+1)}.
+$$
+
+Then classify each symbol as a **parameter** or an **activation**.
+
+::: {.language-switch}
+**Language** · [Français](../fr/flashcards-parameter-matrices.qmd) · [English](../en/flashcards-parameter-matrices.qmd)
+:::
