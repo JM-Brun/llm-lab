@@ -253,6 +253,10 @@ This changes the status from “no loading mechanism” to “loading mechanism 
 
 The tokenizer must be the GPT-2 tokenizer with the checkpoint's exact ID-to-token mapping, not merely any tokenizer with 50,257 entries. Record the repository/revision, file hash, tokenizer encoding/version, matrix shape and dtype. The existing `TiktokenTokenizer("gpt2")` is the natural candidate, but its ID mapping should be checked against the checkpoint's published tokenizer assets before claiming compatibility.
 
+**Concrete candidate identified:** Hugging Face's [openai-community/gpt2](https://huggingface.co/openai-community/gpt2) repository exposes a `model.safetensors` checkpoint (548 MB), `config.json`, `tokenizer.json`, `vocab.json` and `merges.txt`. The model card declares the MIT licence. The checkpoint file page exposes SHA-256 `248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707` (file revision `282e17ddc99feebb3443a5904dd65ac6d0b86055`). The published configuration reports V=50,257, d=768, T=1,024, 12 layers and 12 heads, matching the project's `GPT2_SMALL_CONFIG`; the MLP inner width is the usual 4d=3,072. This is a credible, explicitly versionable validation target, not yet a checkpoint validated by LLM Lab.
+
+ For a **table-only** inspector, the first implementation should use the Safetensors API to inspect the `transformer.wte.weight` tensor without materializing the full state dictionary. The complete model file is much larger than the input table, and the project's full loader converts all parameters to float64. A separate opt-in integration check can load all weights when validating full-model logits; it should not be part of the ordinary CI path or silently download 548 MB during a lesson.
+
 A random embedding table can demonstrate shape and lookup but cannot support claims about semantic neighbourhoods. A pretrained table can support exploratory analysis only after checkpoint loading, tokenizer compatibility and extraction have been validated.
 
 ### 4.4 Practice: separate deterministic mechanics from exploratory interpretation
@@ -402,6 +406,8 @@ Still needed before any visual change:
 - verify exact licences before reproducing any external asset;
 - validate the published GPT-2 small checkpoint against the existing `load_gpt2_state_dict` mapping and the reference model's expected logits before using its input table as empirical evidence;
 - verify the exact GPT-2 tokenizer ID-to-token mapping against the checkpoint's tokenizer assets (vocabulary size alone is insufficient);
+- pin the Hugging Face model revision and verify the checkpoint file hash before extraction; use Safetensors selective access for the table-only path rather than loading the full 124M-parameter state dict;
+- keep full-checkpoint parity as an explicit opt-in integration test, not a network-dependent default CI job;
 - extract only `wte.weight` for the first trained-weight inspector, recording checkpoint revision, file hash, tensor shape, dtype and extraction procedure;
 - validate any new toy matrix or projection with deterministic source data and documented parameters;
 - check the current calendar editorial plan before considering a story;
