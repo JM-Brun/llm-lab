@@ -508,22 +508,40 @@ async function runCase(testCase, caseIndex) {
             }
 
             await region.evaluate(node => { node.scrollLeft = 0; });
+            // Bring the whole scroll region into the mobile viewport before
+            // dispatching touch input. CDP scroll gestures can silently do nothing
+            // when their origin is outside the visual viewport.
+            await region.scrollIntoViewIfNeeded();
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
             const bounds = await region.boundingBox();
-            // A single synthetic swipe is not guaranteed to traverse a wide table:
-            // Chromium may stop a gesture after a short touch-like movement. Repeat
-            // bounded swipes until the region reaches its actual scroll limit.
+            if (!bounds || bounds.width < 2 || bounds.height < 2) {
+              throw new Error(`Skeleton table region ${index + 1} has no visible touch target.`);
+            }
+            const touchX = Math.min(bounds.x + bounds.width - 12, viewport.width - 2);
+            const touchY = Math.min(bounds.y + bounds.height / 2, viewport.height - 2);
+            if (touchX <= bounds.x || touchY < 0) {
+              throw new Error(`Skeleton table region ${index + 1} is outside the mobile viewport: ${JSON.stringify({ bounds, viewport })}`);
+            }
+            // Dispatch an actual touch sequence (start → move → end), rather
+            // than Chromium's abstract scroll-gesture shortcut. This exercises
+            // the browser's native overflow scrolling path used on touch screens.
             let touchScrollLeft = 0;
             for (let swipe = 0; swipe < 12; swipe++) {
               const before = await region.evaluate(node => node.scrollLeft);
-              if (dimensions.maxScrollLeft - before <= 2) break;
-              await cdp.send("Input.synthesizeScrollGesture", {
-                x: bounds.x + bounds.width / 2,
-                y: bounds.y + bounds.height / 2,
-                xDistance: -Math.min(260, dimensions.maxScrollLeft - before + 40),
-                yDistance: 0,
-                speed: 600,
-                gestureSourceType: "touch",
-                preventFling: true,
+              const remaining = dimensions.maxScrollLeft - before;
+              if (remaining <= 2) break;
+              const distance = Math.min(220, remaining + 12);
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: "touchStart",
+                touchPoints: [{ x: touchX, y: touchY, id: 1 }],
+              });
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: "touchMove",
+                touchPoints: [{ x: touchX - distance, y: touchY, id: 1 }],
+              });
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: "touchEnd",
+                touchPoints: [],
               });
               await page.waitForFunction(
                 ({ selector, regionIndex, previous }) => {
