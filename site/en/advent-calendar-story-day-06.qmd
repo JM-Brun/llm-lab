@@ -24,7 +24,7 @@ related: ["en/positional-encoding","en/sinusoidal-positional-encoding-exercises"
 tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-sine-wave", "level:overview", "language:en", "status:planned"]
 -->
 
-*Independent story · about 10 minutes · Pilot A — draft for review*
+*Independent story · about 10 minutes*
 
 ## A position is a number. Is that already a useful representation?
 
