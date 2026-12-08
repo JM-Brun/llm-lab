@@ -84,6 +84,16 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     ]
     assert " → " in branches and " ↔ " in branches
     assert ("pas un prérequis" if language == "fr" else "not a prerequisite") in branches
+    purpose_markers = (
+        ("réinjection", "cible observée", "ajuster les paramètres")
+        if language == "fr"
+        else ("feedback", "observed target", "update parameters")
+    )
+    assert all(marker in branches for marker in purpose_markers)
+    assert all(
+        f'href="{href}"' in branches
+        for href in ("generation.html", "vraisemblance.html", "cross-entropy.html")
+    )
 
     uses = projection.split('<details class="conceptual-route-uses">', 1)[1].split("</details>", 1)[
         0
