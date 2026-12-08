@@ -52,7 +52,7 @@ Les visites suivent un ordre de lecture utile, pas une liste complète de dépen
 4. **[L'assemblage du modèle](gpt-model-walkthrough.qmd)** ([`gpt.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt.py)) : embeddings, blocs empilés, projection vers les logits.
 5. **[La génération](gpt-generation-walkthrough.qmd)** ([`generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py)) : la boucle autorégressive — choisir un token, l'ajouter au contexte, recommencer.
 
-## Text to IDs : connecter un prompt au modèle
+## Du texte aux IDs : connecter un prompt au modèle
 
 Le modèle NumPy reçoit des IDs, pas du texte. L'adaptateur optionnel `TiktokenTokenizer` fournit cette frontière avec l'encodage GPT-2 de `tiktoken` :
 
