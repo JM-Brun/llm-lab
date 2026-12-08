@@ -483,6 +483,6 @@ No information should be deleted solely to shorten a page. Every proposed move m
 ## Immediate next work
 
 1. Reconcile the stale token-count example in the tokenization source-collection dossier.
-2. Agree with #2127 on the boundary of section 6 in `language-representation`; do not duplicate its browser checks.
-3. Continue with `embedding-space`, reusing #1493, `representations-pedagogical-audit.md` and `embedding-space-visual-research-2026-12-08.md`.
+2. Resolve the bounded editorial follow-ups already identified: `language-representation` section 6 with #2127; the French Practice link in `embedding-space`; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
+3. Continue in route order with `scaled-dot-product-attention`, reusing its existing source reviews and the attention-score-scaling Deepen page rather than duplicating its derivation.
 4. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence.
