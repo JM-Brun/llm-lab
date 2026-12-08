@@ -71,6 +71,8 @@ flowchart TB
   class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
 ~~~
 
+The diagram shows one attention head: Q, K, and V dimensions are per head. In multi-head implementations, projections may be stored in fused tensors and split into heads afterward.
+
 **How to read the map:**
 
 - $E$ is a table indexed by token IDs: each ID selects one row.
