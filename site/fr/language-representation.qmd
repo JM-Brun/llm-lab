@@ -88,13 +88,28 @@ Un vecteur est une liste ordonnée de nombres réels. Contrairement à un identi
 
 On peut se représenter chaque unité du vocabulaire comme un point dans un espace à plusieurs dimensions. Au départ, ces coordonnées ne constituent pas une définition du mot. Elles sont apprises : pendant l'entraînement, le modèle ajuste ses représentations et les autres paramètres pour améliorer ses prédictions.
 
-Si $E$ désigne la matrice d'embeddings, de taille $|V| \times d$ (taille du vocabulaire par dimension des vecteurs), l'ID $i$ sélectionne la ligne correspondante : $\mathbf{e}_i = E[i, :]$. L'ID sert donc à adresser une ligne ; ce sont les valeurs de cette ligne qui forment le vecteur utilisé par le réseau.
+Dans le modèle, ces vecteurs sont stockés dans une matrice d'embeddings : l'ID sert à retrouver la ligne associée à l'unité, tandis que les valeurs de cette ligne forment le vecteur utilisé par le réseau. La [leçon consacrée aux embeddings](embedding-space.qmd) détaillera cette opération.
 
-Pendant l'entraînement, les gradients peuvent ajuster les paramètres du réseau, notamment les valeurs de la matrice d'embeddings. **Les IDs entiers ne sont pas ajustés** : ils restent les indices discrets du vocabulaire. Le calcul du lookup est détaillé dans la [leçon consacrée aux embeddings](embedding-space.qmd) ; le rôle de la loss et des gradients sera étudié dans le parcours sur l'apprentissage.
+Pendant l'entraînement, les gradients peuvent ajuster les paramètres du réseau, notamment les valeurs de la matrice d'embeddings. **Les IDs entiers ne sont pas ajustés** : ils restent les indices discrets du vocabulaire. Le rôle de la loss et des gradients sera étudié dans les leçons sur la [fonction de perte](loss.qmd) et les [gradients](gradients.qmd).
 
 Le réseau applique ensuite aux vecteurs des transformations paramétrées pour combiner les informations et construire de nouvelles représentations. Les vecteurs ne sont donc pas de simples étiquettes : ils constituent le support numérique du calcul neuronal.
 
-Dans notre exemple, l'ID `3074` désigne l'entrée du vocabulaire associée au fragment `" situation"`. La leçon sur les embeddings montrera comment cet ID sélectionne le vecteur initial correspondant. Les valeurs de ce vecteur dépendent du checkpoint du modèle.
+Dans notre exemple, l'ID `3074` désigne l'entrée du vocabulaire associée au fragment `" situation"`. Les valeurs du vecteur associé dépendent du checkpoint du modèle.
+
+<figure>
+  <pre>
+Texte
+  ↓ tokenisation
+Tokens → IDs (identifiants)
+             ↓ lookup
+       Vecteurs appris
+             ↓ transformations du réseau
+      États contextualisés
+             ↓
+         Prédiction
+  </pre>
+  <figcaption>Vue d'ensemble : l'ID désigne une unité, le vecteur fournit un objet numérique appris et le réseau transforme ces représentations pour produire une prédiction. Le schéma ne détaille pas toutes les opérations d'un GPT.</figcaption>
+</figure>
 
 ## 4. En quoi cela aide-t-il à modéliser le sens ?
 
