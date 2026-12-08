@@ -150,6 +150,23 @@ class GPTConfig:
 | `mlp_hidden_dim` | largeur cachée du MLP | GPT-2 utilise `4 * d` ; ici la valeur est explicite, donc visible et modifiable |
 | `seed` | graine d'initialisation | l'inférence est déterministe ; la graine ne contrôle que les tirages initiaux |
 
+### Deux changements architecturaux, suivis jusqu'aux paramètres
+
+Les champs de configuration ne sont pas de simples réglages indépendants : certains modifient une dimension interne, d'autres le nombre de transformations empilées.
+
+**Cas 1 — élargir le MLP sans élargir le flux résiduel.** Prenons $d=64$ et $d_{ff}=256$, puis passons à $d_{ff}=384$.
+
+- Avant : chaque position suit $64 \rightarrow 256 \rightarrow 64$.
+- Après : chaque position suit $64 \rightarrow 384 \rightarrow 64$.
+- Les activations intermédiaires passent de $(B,T,256)$ à $(B,T,384)$ ; les deux matrices du MLP changent de dimensions, respectivement $(d,d_{ff})$ et $(d_{ff},d)$ dans la convention mathématique.
+- Le flux résiduel reste de largeur 64. Les embeddings, les projections d'attention et les interfaces d'entrée/sortie du bloc n'ont donc pas à changer pour cette seule modification.
+
+**Cas 2 — ajouter un bloc.** Passer de $L=6$ à $L=7$ ajoute un nouveau bloc Transformer, avec ses propres paramètres. Les interfaces restent $(B,T,d)$ : la sortie d'un bloc est toujours compatible avec l'entrée du suivant. Dans cette implémentation, le changement de profondeur intervient aussi dans l'initialisation des deux projections qui ajoutent leur résultat au flux résiduel : leur écart-type est $0.02/\sqrt{2L}$. Si l'on réinitialise entièrement le modèle avec $L=7$, cette échelle change pour ces projections dans les sept blocs. Si l'on conserve les six anciens blocs et que l'on ajoute seulement un bloc initialisé séparément, on ne doit pas prétendre que les anciens poids ont été automatiquement réinitialisés.
+
+::: {.callout-note}
+**À distinguer.** Modifier $d_{ff}$ change la largeur d'une transformation *à l'intérieur* de chaque bloc ; modifier $L$ change le nombre de blocs. Ni l'un ni l'autre n'impose de changer $d$, la largeur du flux résiduel.
+:::
+
 ::: {.callout-note}
 **Pourquoi `seed: int = 0` a une valeur par défaut ?** Les six autres dimensions décrivent l'architecture ; la graine décrit une expérience. Donner à la graine une valeur par défaut permet de construire le modèle sans y penser, puis de la changer pour observer que seuls les paramètres changent — pas les formes, pas les mécanismes.
 :::

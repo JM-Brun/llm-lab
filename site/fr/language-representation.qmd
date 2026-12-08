@@ -232,6 +232,25 @@ Une permutation cohérente de tous les paramètres indexés par token peut prés
 
 Pour les formes détaillées, les conventions de stockage et les exemples PyTorch, voir [la référence sur les tenseurs](tensors.qmd). Cette page donne la carte d'ensemble ; elle ne remplace ni les leçons dédiées ni la référence technique.
 
+### Deux changements à ne pas confondre : segmentation et renumérotation
+
+Prenons un mini-vocabulaire fictif. Il ne représente pas un tokenizer réel ; il permet d'isoler les contrats.
+
+**Cas A — changer la segmentation.** Un tokenizer A peut encoder « relire » par deux tokens `["re", "lire"]`, tandis qu'un tokenizer B peut produire `["relire"]`. Le nombre de positions passe ici de $T=2$ à $T=1$ pour ce fragment. Ce n'est pas une permutation d'IDs : les unités représentées ne sont plus les mêmes. Il faut définir le nouveau vocabulaire et le mapping des IDs, adapter les paramètres indexés par token à l'entrée et à la sortie, puis entraîner ou adapter le modèle pour apprendre les nouvelles associations. Les dimensions internes $d_{model}$ des blocs peuvent rester identiques ; en revanche, les activations portent une autre séquence et les positions ne correspondent plus terme à terme.
+
+**Cas B — renuméroter sans changer les tokens.** Supposons que le tokenizer conserve exactement les mêmes unités, mais échange les IDs 3 et 8. C'est une bijection $\pi$ sur les IDs. Pour conserver la même fonction, il faut appliquer cette permutation partout où l'ID désigne un token :
+
+- permuter les lignes de la table d'embeddings : $E'[\pi(i)] = E[i]$ ;
+- permuter de la même façon les colonnes de la projection de sortie (ou les lignes selon la convention de stockage), ainsi que le biais de sortie éventuel ;
+- remplacer chaque ID cible $i$ par $\pi(i)$ dans les données et les labels ;
+- permuter également les états de l'optimiseur associés à ces paramètres (par exemple les moments d'Adam), si l'entraînement reprend.
+
+Les paramètres internes des blocs Transformer et les positions ne changent pas. Les logits sont simplement réordonnés : $z'_{\pi(i)}=z_i$. Après la même permutation, la distribution et les prédictions correspondent donc token pour token. Si l'une de ces permutations manque, cette équivalence est rompue.
+
+::: {.callout-important}
+**Critère de lecture.** Une renumérotation bijective change les étiquettes, pas les unités ni le calcul ; une nouvelle segmentation change les unités et potentiellement le nombre de positions. La première peut préserver exactement la fonction si tous les objets indexés par token sont permutés de façon cohérente. La seconde demande généralement une adaptation apprise, pas un simple réindexage.
+:::
+
 ## 7. La suite du parcours
 
 Nous pouvons maintenant étudier chaque étape sans confondre sa fonction :

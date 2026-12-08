@@ -150,6 +150,23 @@ class GPTConfig:
 | `mlp_hidden_dim` | MLP hidden width | GPT-2 uses `4 * d`; here the value is explicit, hence visible and changeable |
 | `seed` | initialization seed | inference is deterministic; the seed controls only the initial draws |
 
+### Two architectural changes, traced to their parameters
+
+Configuration fields are not independent knobs: some change an internal width, while others change how many transformations are stacked.
+
+**Case 1 — widen the MLP without widening the residual stream.** Start with $d=64$ and $d_{ff}=256$, then change to $d_{ff}=384$.
+
+- Before: each position follows $64 \rightarrow 256 \rightarrow 64$.
+- After: each position follows $64 \rightarrow 384 \rightarrow 64$.
+- Intermediate activations change from $(B,T,256)$ to $(B,T,384)$; the two MLP matrices change dimensions, respectively $(d,d_{ff})$ and $(d_{ff},d)$ in the mathematical convention.
+- The residual stream remains width 64. Embeddings, attention projections, and the block's input/output interfaces therefore do not need to change for this modification alone.
+
+**Case 2 — add one block.** Moving from $L=6$ to $L=7$ adds a new Transformer block with its own parameters. Interfaces remain $(B,T,d)$: one block's output is still compatible with the next block's input. In this implementation, depth also affects the initialization of the two projections that add their outputs to the residual stream: their standard deviation is $0.02/\sqrt{2L}$. If the entire model is reinitialized with $L=7$, this scale changes for those projections in all seven blocks. If the six existing blocks are retained and only one separately initialized block is added, do not claim that the old weights were automatically reinitialized.
+
+::: {.callout-note}
+**Keep these changes distinct.** Changing $d_{ff}$ changes the width of a transformation *inside* each block; changing $L$ changes the number of blocks. Neither requires changing $d$, the residual-stream width.
+:::
+
 ::: {.callout-note}
 **Why does `seed: int = 0` have a default?** The other six dimensions describe the architecture; the seed describes an experiment. A default lets you build the model without thinking about it, then change it and observe that only the parameter values change — never the shapes, never the mechanics.
 :::
