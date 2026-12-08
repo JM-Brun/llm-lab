@@ -1,5 +1,6 @@
 """Tests for exact GPT-2 tokenizer mapping validation."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -63,6 +64,7 @@ def test_exact_tokenizer_mapping_is_accepted(tmp_path: Path, monkeypatch: pytest
         "special_token_count": 1,
         "vocabulary_size": 3,
         "end_of_text_id": 2,
+        "tokenizer_json_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "exact_match": True,
     }
 
