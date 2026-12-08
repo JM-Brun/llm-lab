@@ -1447,15 +1447,16 @@ def render_global_conceptual_skeleton(
         signature = overview.signature.strip()
         criterion = escape_markdown_text(getattr(overview.criterion, language))
         stage_concepts: list[str] = []
+        concept_marker = "](learning-map.html#mode=concepts&concept="
         for visit in visits:
             if visit.stage_id != stage.id:
                 continue
             for reference in (*visit.mobilizes, *visit.objects):
-                if "](learning-map.html#mode=concepts&concept=" in reference and reference not in stage_concepts:
+                if concept_marker in reference and reference not in stage_concepts:
                     stage_concepts.append(reference)
         concept_links = []
         for reference in stage_concepts:
-            match = re.fullmatch(r"\\[([^\\]]+)\\]\\(([^)]+)\\)", reference)
+            match = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", reference)
             if match:
                 concept_links.append(
                     f'<a href="{escape(match.group(2), quote=True)}">{escape(match.group(1))}</a>'
