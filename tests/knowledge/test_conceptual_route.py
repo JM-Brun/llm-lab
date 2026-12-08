@@ -27,13 +27,88 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     artifacts = prepare_build(language)
     projection = artifacts[path]
 
-    overview, uses, details = projection.split("<details>")
+    overview = projection.split('<section class="conceptual-route-spine"', 1)[0]
     assert sum(line.startswith("- **") for line in overview.splitlines()) == 3
     assert (
         "](#guided-stage-inference) ·" in overview
         and "](#guided-stage-context-use) ·" in overview
         and "](#guided-stage-scoring) ·" in overview
     )
+
+    spine = projection.split('<section class="conceptual-route-spine"', 1)[1].split(
+        "</section>", 1
+    )[0]
+    stage_ids = re.findall(r'data-stage-id="([a-z-]+)"', spine)
+    assert stage_ids == [
+        "orientation",
+        "text-input",
+        "representations",
+        "computation",
+        "prediction",
+        "inference",
+        "context-use",
+        "scoring",
+        "training",
+    ]
+    assert spine.count("**Question.**") == 9
+    result_label = "**Résultat.**" if language == "fr" else "**Result.**"
+    assert spine.count(result_label) == 9
+    concepts_label = (
+        "**Repères mobilisés → objets étudiés.**"
+        if language == "fr"
+        else "**Ideas mobilized → objects studied.**"
+    )
+    assert spine.count(concepts_label) == 9
+    assert spine.count("**Signature.**") == 9
+    assert "learning-map.html#mode=concepts&concept=token" in spine
+    assert "learning-map.html#mode=concepts&concept=token-embedding" in spine
+    criterion_label = "**Critère de lecture.**" if language == "fr" else "**Reading criterion.**"
+    assert spine.count(criterion_label) == 9
+
+    input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
+        "</aside>", 1
+    )[0]
+    input_label = (
+        "Entrée applicative en amont" if language == "fr" else "Upstream application input"
+    )
+    assert input_label in input_note
+    causal_note = (
+        "ordre de lecture est pédagogique"
+        if language == "fr"
+        else "position after generation in the reading order is pedagogical"
+    )
+    assert causal_note in input_note
+
+    branches = projection.split('<section class="conceptual-route-branches"', 1)[1].split(
+        "</section>", 1
+    )[0]
+    transition_ids = re.findall(r'data-transition-id="([^"]+)"', branches)
+    assert transition_ids == [
+        "predictive-distribution-to-generation",
+        "predictive-distribution-to-observed-scoring",
+        "observed-target-to-training-objective",
+    ]
+    assert " → " in branches and " ↔ " in branches
+    assert ("pas un prérequis" if language == "fr" else "not a prerequisite") in branches
+    purpose_markers = (
+        ("réinjection", "cible observée", "ajuster les paramètres")
+        if language == "fr"
+        else ("feedback", "observed target", "update parameters")
+    )
+    assert all(marker in branches for marker in purpose_markers)
+    branch_hrefs = (
+        ("generation.html", "vraisemblance.html", "cross-entropy.html")
+        if language == "fr"
+        else ("generation.html", "likelihood.html", "cross-entropy.html")
+    )
+    assert all(f'href="{href}"' in branches for href in branch_hrefs)
+
+    uses = projection.split('<details class="conceptual-route-uses">', 1)[1].split("</details>", 1)[
+        0
+    ]
+    details = projection.split('<details class="conceptual-route-lessons">', 1)[1].split(
+        "</details>", 1
+    )[0]
     rows = re.findall(
         r"^\| \[[^\n]+\]\(#guided-stage-([a-z-]+)\) \| .+? \| (.+?) \| \*\*(.+?)\*\*",
         uses,
