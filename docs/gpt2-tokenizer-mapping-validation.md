@@ -10,6 +10,7 @@ Download `tokenizer.json` from the same immutable revision used by the
 checkpoint:
 
 ```bash
+mkdir -p ./artifacts/gpt2-small
 curl --fail --location --retry 3 \
   https://huggingface.co/openai-community/gpt2/resolve/282e17ddc99feebb3443a5904dd65ac6d0b86055/tokenizer.json \
   --output ./artifacts/gpt2-small/tokenizer.json
@@ -19,7 +20,7 @@ Install the project's pinned optional tokenizer dependency and run the
 full-vocabulary comparison:
 
 ```bash
-python -m pip install -r docs/requirements-tokenizer-example.txt
+python -m pip install -r docs/requirements-tokenizer-validation.txt
 PYTHONPATH=src python scripts/validate_gpt2_tokenizer_mapping.py \
   --tokenizer-json ./artifacts/gpt2-small/tokenizer.json
 ```
