@@ -58,7 +58,6 @@ La distinction principale est celle entre information **absolue** et information
 |---|---|---|---|
 | Encodage absolu | À l’entrée, ajouté à l’embedding du token | Encodage sinusoïdal, embeddings positionnels appris | Fournit une représentation de la position absolue. |
 | RoPE (relatif) | Sur Q et K après projection, avant le produit QKᵀ | RoPE | Rend les scores d’attention sensibles au décalage relatif par rotation. |
-| Représentations relatives | Dans la compatibilité et l’agrégation de l’attention | Shaw et al. | Ajoutent des représentations apprises du décalage aux clés et aux valeurs. |
 | Biais relatif | Sur les scores d’attention, avant softmax | T5, ALiBi | Ajoute un terme dépendant du décalage aux scores d’attention. |
 
 <figure id="fig-positional-entry-points">
