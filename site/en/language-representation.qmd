@@ -158,10 +158,10 @@ The path from text to logits can be summarized as a chain of interfaces. Each st
 flowchart TD
     A["Raw text"] --> B["Tokenizer and vocabulary"]
     B --> C["Token IDs: (B, T)"]
-    C --> D["Lookup in E: (V, d_model)"]
-    D --> E["Initial vectors: (B, T, d_model)"]
-    P["Positional mechanism"] --> F["Initial states: (B, T, d_model)"]
-    E --> F
+    D["Embedding table E: (V, d_model)"] --> E["Lookup E[IDs]: (B, T, d_model)"]
+    C --> E
+    E --> F["Initial states: (B, T, d_model)"]
+    P["Positional information"] --> F
     F --> G["N_layers Transformer blocks"]
     G --> H["Final states: (B, T, d_model)"]
     H --> I["Output projection: d_model to V"]
@@ -178,13 +178,25 @@ flowchart TD
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
 
-In standard multi-head attention with equal-width heads, $H \times d_{head}=d_{model}$. Do not apply this equality unchanged to every variant: GQA and MQA use fewer K/V heads than query heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention.
+The usual shapes of the main objects are:
+
+| Stage | Typical shape | What the shape represents |
+|---|---:|---|
+| Token IDs | $(B,T)$ | One discrete identifier per position |
+| Embedding table $E$ | $(V,d_{model})$ | One learned row per ID |
+| Lookup $E[IDs]$ | $(B,T,d_{model})$ | One vector of width $d_{model}$ per position |
+| Queries, keys and values (MHA) | $(B,H,T,d_{head})$ | Projected representations in each head |
+| MLP intermediate activations | $(B,T,d_{ff})$ | Internal width of the nonlinear transformation |
+| Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
+| Logits | $(B,T,V)$ | One score for every candidate token at every position |
+
+The Q/K/V shapes above describe standard multi-head attention; GQA/MQA variants use fewer K/V heads than query heads. In standard equal-width multi-head attention, $H \times d_{head}=d_{model}$. Do not apply this equality unchanged to every variant. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
 ### Why does the vocabulary axis disappear and then return?
 
 The embedding matrix has shape $E \in \mathbb{R}^{V \times d_{model}}$. Lookup uses each ID as a row index and produces a $(B,T,d_{model})$ tensor. The vocabulary is therefore not an activation axis carried through the Transformer blocks. After the final block, the output projection maps each hidden state of width $d_{model}$ to $V$ scores: the logits have shape $(B,T,V)$.
 
-The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters.
+The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters. Storage conventions may transpose the output matrix, so always state the orientation being used.
 
 ### If one component changes, what must be adapted?
 
@@ -192,7 +204,7 @@ The two ends must use the same ID dictionary: ID $i$ selects the embedding for t
 flowchart TD
     T["Tokenizer rules"] --> V["Vocabulary and ID mapping"]
     V --> E["Embedding-table rows"]
-    V --> O["Output-projection columns"]
+    V --> O["Token-indexed output parameters"]
     D["d_model"] --> E
     D --> A["Attention projections and residual stream"]
     D --> M["MLP interfaces"]
@@ -209,9 +221,9 @@ flowchart TD
 
 | Change | What must be adapted or checked | What can often remain unchanged |
 |---|---|---|
-| New tokenizer or segmentation | ID sequences, vocabulary, token-indexed parameters, and input/output correspondence | Internal block dimensions |
+| New tokenizer or segmentation | ID sequences, vocabulary, token-indexed parameters, and input/output correspondence; $T$ may also change for the same text | Internal block dimensions |
 | New vocabulary size $V$ | Number of rows in $E$, vocabulary dimension of the output head, possible biases, and metadata | $d_{model}$ and Transformer blocks |
-| ID permutation | Same permutation on embedding rows, output columns, biases, and optimizer state | Internal Transformer computation |
+| ID permutation | Same permutation on embedding rows, token-indexed output parameters, and optimizer state | Internal Transformer computation |
 | New width $d_{model}$ | Embeddings, residual stream, attention projections, MLP, normalization, and output head | Vocabulary and tokenizer |
 | New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $V$ and usually block weight shapes |
 | New $H$ or $d_{ff}$ configuration | Attention projections or MLP intermediate dimensions | Tokenizer and vocabulary |
