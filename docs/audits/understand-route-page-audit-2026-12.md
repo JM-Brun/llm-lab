@@ -887,6 +887,67 @@ There are **12 source records** whose related.pages metadata includes the biling
 
 ---
 
+## 15. In-context learning — fr/in-context-learning
+
+**Contract:** first page in the context-use stage. Explain how instructions and demonstrations can change a model's response at fixed parameters; distinguish zero-shot, one-shot and few-shot settings; then separate the model-side phenomenon (ICL) from the application-side selection and organization of context (context engineering).
+
+### Fit against the route and page skeleton
+
+The lesson matches the route contract: compare two contexts \(c\) and \(c'\) at fixed \(\theta\), and explain how examples supplied in the prompt can change the prediction without updating the model parameters.
+
+- The opening defines ICL as adaptation conditioned on instructions, examples or patterns in the prompt, explicitly during inference and at fixed weights.
+- The page acknowledges that the literature uses a narrower demonstrations-focused definition and a broader instruction-conditioned definition. It states the operational choice made by this learning path rather than silently presenting one definition as universal.
+- Zero-shot, one-shot and few-shot are distinguished by the number of solved demonstrations. The classification example is a simple, relevant illustration.
+- The section on what the model does with examples correctly places them in the active input sequence: attention and other network operations condition later representations and predictions on the examples; the weights do not thereby change.
+- The comparison table separates pretraining, fine-tuning, ICL and RAG by where the adaptation information is supplied and whether parameters change. Its RAG qualification (“not through retrieval itself”) is appropriately narrow.
+- The Mermaid diagram makes the context path (prompt + retrieved documents + fixed model parameters) visibly distinct from the fine-tuning path (training examples → loss/optimization → updated parameters).
+- The page does not claim that ICL is an explicit optimizer, a gradient update or a durable change to model weights. It also distinguishes ICL from context engineering, which is the application/system work of selecting and arranging what reaches the model.
+- The limits section names example quality, number/order, instruction wording, context length/position, similarity and generalization. It avoids presenting few-shot success as proof of robust rule learning or human-like understanding.
+
+### Evidence comparison — six canonical sources, no new ingestion
+
+The [2026-11-27 ICL bibliography reconciliation](../source-reviews/icl-bibliography-reconciliation-2026-11-27.md) already verifies six canonical notices and preserves the distinction between bibliographic presence, source inspection and pedagogical integration. Four atomic extractions and the claim-level review of Min/Yoo, Olsson and Xie are already in the repository. No new ingestion is warranted.
+
+| Source | Distinct contribution | Evidence boundary and use |
+|---|---|---|
+| Brown et al. (2020), *Language Models are Few-Shot Learners* | Original GPT-3 few-shot framing and demonstration of task adaptation without gradient updates | Bibliographic identity and publication record are verified. The source remains deferred beyond its reference role; do not imply that this page's specific mechanistic claims are established by Brown et al. |
+| Min et al. (2022), *Rethinking the Role of Demonstrations* | Decomposes demonstrations into input distribution, label space, input-label mapping and pair format; tests ablations on classification and multiple-choice tasks | The focused paper/figure review and extraction support the four-part table. The random-label result is an aggregate tendency under evaluated settings, not a universal rule; the paper does not test open-ended generation. |
+| Yoo et al. (2022), *Ground-Truth Labels Matter* | Re-examines label correctness with different inference methods, metrics and task subsets; defines label-correctness sensitivity and GLER | The focused review shows that correct mappings matter in some configurations and that the measured effect depends on protocol, model, task and prompt. The page correctly avoids treating Yoo as a controlled replication of Min under identical conditions. |
+| Olsson et al. (2022), *In-context Learning and Induction Heads* | Mechanistic hypothesis for a copy/induction circuit in some Transformers | The page correctly distinguishes stronger causal evidence in small attention-only models from indirect/correlational evidence for large models with MLPs. Induction heads are not presented as a universal explanation of ICL. |
+| Xie et al. (2022), *An Explanation of In-context Learning as Implicit Bayesian Inference* | Formal latent-concept / mixture-of-HMM account in which prompt examples inform a posterior predictive distribution | The collapsed callout states the mixture-of-HMM, delimiter and distinguishability assumptions and bounds the result to the formal framework and synthetic GINC experiments. It does not claim universal Bayesian inference in natural-corpus LLMs. |
+| Xiang et al. (2024), *Addressing Order Sensitivity…* | Additional study of demonstration-order sensitivity | Correctly placed under Further reading. The bibliography review says its full protocol must be studied before generalizing its reported differences between causal and prefix-LM models. |
+
+The catalogue associates six source records with both language pages. Their integration statuses are not identical: Brown remains a bibliographic reference; Xiang is optional further reading; Min, Yoo, Olsson and Xie are partially integrated after targeted review. The page's main claims are directly supported by the latter four, with the appropriate task and mechanism boundaries.
+
+### Pedagogy and placement
+
+**Strengths**
+
+- The page moves from observable prompting behavior to the no-weight-update distinction, then to the components of a demonstration and the limits of generalization.
+- The four-component demonstration table is the most distinctive teaching contribution: it prevents the simplistic assumption that a demonstration communicates only a correct input-output mapping.
+- The Min/Yoo juxtaposition is scientifically careful. It preserves the protocol differences and avoids the two misleading slogans “correct labels do not matter” and “correct labels are always essential”.
+- The induction-head and Bayesian explanations are collapsed, excluded from reading-time estimation and explicitly marked as hypotheses/frameworks. They deepen the page without being presented as prerequisites.
+- The experimental checklist gives a useful route from conceptual understanding to controlled tests: order, relevance, novel examples, length/position, phrasings and sampling seeds.
+- Practice owns transfer questions; the revision page summarizes the fixed-parameter invariant; context engineering is the next page and receives a clear handoff.
+
+**Boundaries**
+
+- Mechanistic circuits and causal ablations belong in the optional Deepen callout, not in the core definition of ICL.
+- The Bayesian account is a conditional theoretical explanation, not a canonical description of all LLM internals.
+- The details of retrieval pipelines, context assembly, ranking, truncation and memory belong in context engineering/RAG pages. Here RAG is used only to clarify that retrieved information enters the prompt without retrieval itself updating weights.
+- No new canonical concept, page, figure or exercise is required. The Mermaid comparison diagram is sufficient for the central context-versus-parameter distinction.
+
+### Decision and priority
+
+**Keep both bilingual lessons and their current structure.** The page is evidence-aware, conceptually bounded and well aligned with the route. No substantive rewrite is justified.
+
+- **P0:** none identified.
+- **P1:** none identified.
+- **P2:** fresh FR/EN rendering and responsive inspection of the Mermaid diagram and collapsed callouts; verify that the lengthy optional material remains visually secondary.
+- **Validation boundary:** current FR/EN page source, Practice and revision pages, route contract, six source records, bibliography reconciliation and Min/Yoo/Olsson/Xie extractions were inspected. No Quarto build, live browser rendering, accessibility test or learner pilot is claimed.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
@@ -910,5 +971,5 @@ No information should be deleted solely to shorten a page. Every proposed move m
 4. Resolve the two unregistered PyTorch references linked by probabilites (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
 5. Correct the candidate-token labels in all four entropy SVG variants and resolve the unregistered Cover & Thomas reference.
 6. Resolve the generation page's bilingual Brij-link parity and the unregistered Nishanthan K reference; keep the serving/latency material optional.
-7. Continue in route order with in-context-learning, reusing the existing ICL and prompt-learning source reviews.
+7. Continue in route order with context-engineering, reusing existing RAG/context-assembly source reviews and the application-boundary audit.
 8. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
