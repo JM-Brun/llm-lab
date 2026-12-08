@@ -142,7 +142,11 @@ def test_missing_optional_dependency_has_install_instruction(
         ({"model.embed_tokens.weight": np.zeros((2, 2), dtype=np.float32)}, "shape"),
         ({"model.embed_tokens.weight": np.zeros((3, 2), dtype=np.float64)}, "dtype"),
         (
-            {"model.embed_tokens.weight": np.array([[np.nan, 0], [0, 0], [0, 0]], dtype=np.float32)},
+            {
+                "model.embed_tokens.weight": np.array(
+                    [[np.nan, 0], [0, 0], [0, 0]], dtype=np.float32
+                )
+            },
             "non-finite",
         ),
     ],
