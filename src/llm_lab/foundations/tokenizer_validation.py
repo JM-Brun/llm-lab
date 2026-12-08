@@ -80,9 +80,7 @@ def _tokenizer_vocab(document: Mapping[str, object]) -> dict[str, int]:
     if not isinstance(vocabulary, dict) or not vocabulary:
         raise ValueError("tokenizer.json is missing model.vocab")
     if not all(
-        isinstance(token, str)
-        and isinstance(token_id, int)
-        and not isinstance(token_id, bool)
+        isinstance(token, str) and isinstance(token_id, int) and not isinstance(token_id, bool)
         for token, token_id in vocabulary.items()
     ):
         raise ValueError("model.vocab must map token strings to integer IDs")
@@ -142,8 +140,7 @@ def compare_gpt2_tokenizer_mapping(
     expected_special = {"<|endoftext|>": int(encoding.eot_token)}
     if encoding.special_tokens_set != set(expected_special):
         raise ValueError(
-            "the selected tiktoken encoding does not have the expected GPT-2 "
-            "special-token set"
+            "the selected tiktoken encoding does not have the expected GPT-2 special-token set"
         )
 
     for token, token_id in expected_special.items():
@@ -155,8 +152,7 @@ def compare_gpt2_tokenizer_mapping(
             raise ValueError(f"special token {token!r} has ID {added_id}, expected {token_id}")
     if special_tokens != expected_special:
         raise ValueError(
-            "special-token mapping differs: "
-            f"expected {expected_special!r}, got {special_tokens!r}"
+            f"special-token mapping differs: expected {expected_special!r}, got {special_tokens!r}"
         )
 
     decoder = gpt2_byte_decoder()
