@@ -509,25 +509,36 @@ async function runCase(testCase, caseIndex) {
 
             await region.evaluate(node => { node.scrollLeft = 0; });
             const bounds = await region.boundingBox();
-            await cdp.send("Input.synthesizeScrollGesture", {
-              x: bounds.x + bounds.width / 2,
-              y: bounds.y + bounds.height / 2,
-              xDistance: -Math.min(320, dimensions.maxScrollLeft + 80),
-              yDistance: 0,
-              speed: 800,
-            });
-            await page.waitForFunction(
-              ({ selector, regionIndex }) => {
-                const node = document.querySelectorAll(selector)[regionIndex];
-                return node && node.scrollLeft > 0;
-              },
-              { selector: ".skeleton-review .skeleton-table-scroll", regionIndex: index },
-              { timeout: 2000 }
-            );
-            const touchScrollLeft = await region.evaluate(node => node.scrollLeft);
+            // A single synthetic swipe is not guaranteed to traverse a wide table:
+            // Chromium may stop a gesture after a short touch-like movement. Repeat
+            // bounded swipes until the region reaches its actual scroll limit.
+            let touchScrollLeft = 0;
+            for (let swipe = 0; swipe < 12; swipe++) {
+              const before = await region.evaluate(node => node.scrollLeft);
+              if (dimensions.maxScrollLeft - before <= 2) break;
+              await cdp.send("Input.synthesizeScrollGesture", {
+                x: bounds.x + bounds.width / 2,
+                y: bounds.y + bounds.height / 2,
+                xDistance: -Math.min(260, dimensions.maxScrollLeft - before + 40),
+                yDistance: 0,
+                speed: 600,
+                gestureSourceType: "touch",
+                preventFling: true,
+              });
+              await page.waitForFunction(
+                ({ selector, regionIndex, previous }) => {
+                  const node = document.querySelectorAll(selector)[regionIndex];
+                  return node && node.scrollLeft > previous;
+                },
+                { selector: ".skeleton-review .skeleton-table-scroll", regionIndex: index, previous: before },
+                { timeout: 2000 }
+              );
+              touchScrollLeft = await region.evaluate(node => node.scrollLeft);
+            }
+            touchScrollLeft = await region.evaluate(node => node.scrollLeft);
             if (touchScrollLeft <= 0 ||
-                await region.evaluate(node => node.scrollWidth - node.clientWidth - node.scrollLeft) > 2) {
-              throw new Error(`Touch scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${touchScrollLeft}).`);
+                dimensions.maxScrollLeft - touchScrollLeft > 2) {
+              throw new Error(`Touch scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${touchScrollLeft}, maxScrollLeft=${dimensions.maxScrollLeft}).`);
             }
             scrollChecks.push({ region: index + 1, keyboardScrollLeft, touchScrollLeft, maxScrollLeft: dimensions.maxScrollLeft });
           }
