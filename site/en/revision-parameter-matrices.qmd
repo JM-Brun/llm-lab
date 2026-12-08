@@ -34,7 +34,7 @@ This sheet brings together one central idea: **learned matrices define the model
 
 ## 1. Reconstruct the map {#parameter-map}
 
-```{mermaid}
+~~~{mermaid}
 flowchart TB
   ids["Token IDs<br/>T integers"] --> lookup["Lookup: select rows"]
   E["Learned parameter E<br/>|V| × d_model"] --> lookup
@@ -69,12 +69,12 @@ flowchart TB
   classDef activation fill:#dcfce7,stroke:#15803d,color:#123524
   class E,WQ,WK,WV parameter
   class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
-```
+~~~
 
 **How to read the map:**
 
-- (E) is a table indexed by token IDs: each ID selects one row.
-- (W_Q,W_K,W_V) are projection matrices: they transform the input state at each position.
+- $E$ is a table indexed by token IDs: each ID selects one row.
+- $W_Q,W_K,W_V$ are projection matrices: they transform the input state at each position.
 - Q, K, and V are **activations**, not stored parameters.
 - Q and K determine attention weights; V supplies the aggregated content.
 - The block output becomes the next block's input. Projections are recomputed in each block.
@@ -83,22 +83,22 @@ flowchart TB
 
 | Parameter | Operation input | Typical shape | Function |
 |---|---|---:|---|
-| (E) | Integer ID (i) | (|V|\times d_{model}) | Select the token's initial vector |
-| (W_Q) | Block state (H^{(\ell)}) | (d_{model}\times d_k) | Construct queries |
-| (W_K) | Block state (H^{(\ell)}) | (d_{model}\times d_k) | Construct keys |
-| (W_V) | Block state (H^{(\ell)}) | (d_{model}\times d_v) | Construct values |
+| $E$ | Integer ID $i$ | $|V|\times d_{model}$ | Select the token's initial vector |
+| $W_Q$ | Block state $H^{(\ell)}$ | $d_{model}\times d_k$ | Construct queries |
+| $W_K$ | Block state $H^{(\ell)}$ | $d_{model}\times d_k$ | Construct keys |
+| $W_V$ | Block state $H^{(\ell)}$ | $d_{model}\times d_v$ | Construct values |
 
-For a sequence of (T) positions and one attention head:
+For a sequence of $T$ positions and one attention head:
 
-[
+$$
 X = E[\mathrm{IDs},:] \in \mathbb{R}^{T\times d_{model}}
-]
+$$
 
-[
+$$
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
-]
+$$
 
-The resulting shapes are (Q,K\in\mathbb{R}^{T\times d_k}) and (V\in\mathbb{R}^{T\times d_v}). This notation abstracts away positional processing and any block-input normalization.
+The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$. This notation abstracts away positional processing and any block-input normalization.
 
 ### What actually distinguishes them
 
@@ -112,42 +112,42 @@ Within a given block, the same matrices are shared across sequence positions. Su
 
 | Learned parameters — stored in the checkpoint | Activations — computed during the forward pass |
 |---|---|
-| (E,W_Q,W_K,W_V) | Retrieved token embeddings |
-| Output projection (W_O) | (H^{(0)},H^{(\ell)}) |
-| MLP weights | (Q,K,V) |
-| Vocabulary projection (W_U) | Attention scores and weights, logits |
+| $E,W_Q,W_K,W_V$ | Retrieved token embeddings |
+| Output projection $W_O$ | $H^{(0)},H^{(\ell)}$ |
+| MLP weights | $Q,K,V$ |
+| Vocabulary projection $W_U$ | Attention scores and weights, logits |
 
 Activations depend on the input and current parameters. They are recomputed on each forward pass. Parameters are adjusted during training and remain fixed during inference and scoring.
 
 ### Where do the other matrices fit?
 
-- (W_O) projects the concatenated head outputs back into the residual-stream dimension.
+- $W_O$ projects the concatenated head outputs back into the residual-stream dimension.
 - MLP matrices then transform each position's state.
-- (W_U) (or the output head) projects final states to vocabulary logits.
-- Some models tie (W_U) to (E) (*weight tying*); this is an architectural choice, not a universal rule.
+- $W_U$ (or the output head) projects final states to vocabulary logits.
+- Some models tie $W_U$ to $E$ (*weight tying*); this is an architectural choice, not a universal rule.
 - Positional information may be learned or constructed without learned parameters. RoPE, for example, rotates queries and keys after their linear projections; it is not a second token-embedding table.
 
 ## 4. How are these parameters learned? {#parameter-learning}
 
-During training, the loss provides a signal whose backpropagation computes gradients with respect to the parameters used in the forward pass. Gradients can therefore update (E), the Q/K/V projections, and the network's other weights.
+During training, the loss provides a signal whose backpropagation computes gradients with respect to the parameters used in the forward pass. Gradients can therefore update $E$, the Q/K/V projections, and the network's other weights.
 
-During inference, the computation reuses those parameters without updating them. For a given input, (Q,K,V) are temporary projection results, not independent learned tables.
+During inference, the computation reuses those parameters without updating them. For a given input, $Q,K,V$ are temporary projection results, not independent learned tables.
 
 ## 5. Four confusions to avoid {#common-confusions}
 
-1. **ID ≠ embedding.** The ID is an index; the corresponding row of (E) contains the vector.
+1. **ID ≠ embedding.** The ID is an index; the corresponding row of $E$ contains the vector.
 2. **Embedding ≠ contextualized state.** Lookup does not depend on context; subsequent layers do.
-3. **Q/K/V ≠ weight matrices.** Q, K, and V are outputs; (W_Q,W_K,W_V) are parameters.
+3. **Q/K/V ≠ weight matrices.** Q, K, and V are outputs; $W_Q,W_K,W_V$ are parameters.
 4. **Shared parameter ≠ identical activation.** Applying the same projection to different states produces different activations.
 
 ## 6. Quick recall {#revision-check}
 
-Without looking at the sheet, explain why two occurrences of the same ID retrieve the same lookup vector but may have different contextualized states. Then explain why (W_Q) and (Q) are not the same object.
+Without looking at the sheet, explain why two occurrences of the same ID retrieve the same lookup vector but may have different contextualized states. Then explain why $W_Q$ and $Q$ are not the same object.
 
 <details>
 <summary>Show one possible answer</summary>
 
-Lookup selects the same row of (E) for the same ID, with fixed parameters. Contextualized states are then computed from the accessible context and position, which may differ. (W_Q) is a learned parameter matrix; (Q=XW_Q) is the activation computed by applying it to the input states (X).
+Lookup selects the same row of $E$ for the same ID, with fixed parameters. Contextualized states are then computed from the accessible context and position, which may differ. $W_Q$ is a learned parameter matrix; $Q=XW_Q$ is the activation computed by applying it to the input states $X$.
 
 </details>
 
