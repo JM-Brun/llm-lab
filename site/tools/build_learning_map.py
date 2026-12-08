@@ -1399,7 +1399,8 @@ def render_global_conceptual_skeleton(
             "input": "Entrée applicative en amont",
             "input_note": (
                 "La conception du contexte agit avant chaque appel. Sa place après la génération "
-                "dans l\u2019ordre de lecture est pédagogique : ce n\u2019est ni une quatrième branche de "
+                "dans l\u2019ordre de lecture est pédagogique : "
+                "ce n\u2019est ni une quatrième branche de "
                 "la distribution ni une opération exécutée après la génération."
             ),
             "branches": "Trois usages de la même distribution",
