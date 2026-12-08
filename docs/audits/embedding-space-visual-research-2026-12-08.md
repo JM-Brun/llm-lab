@@ -353,7 +353,7 @@ For any newly authored LLM Lab SVG, follow the asset lifecycle in [visual-assets
 ## 8. Decisions and recommended order
 
 1. **Preserve** the current lookup figure and mobile composition. No duplicate flowchart.
-2. **Deepen first:** curate Jay Alammar, Stanford CS224N, TensorFlow Projector and Distill as optional resources with explicit object/limitation labels.
+2. **Deepen first:** curate external references in the existing dossier with explicit object/limitation labels. The Jay Alammar, Stanford CS224N and Distill references have now been added to the FR/EN deep-dive pages; TensorFlow Projector remains an alternative tool, not a second default integration.
 3. **Practice next:** create separate deterministic exercises for lookup, vector comparison and projection interpretation.
 4. **Review:** create a concise synthesis card after the concepts and their boundaries are stable.
 5. **Main-path heatmap:** decide only after comparing a proposed toy heatmap against the current vector example and matrix explanation. If it does not add a distinct learning outcome, do not add it.
@@ -373,7 +373,18 @@ For any newly authored LLM Lab SVG, follow the asset lifecycle in [visual-assets
 - Wattenberg, M., Viégas, F. & Johnson, I. (2016) — [How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/).
 - UMAP — [Documentation](https://umap-learn.readthedocs.io/en/latest/).
 
-## 10. Scope and remaining validation
+## 10. Work completed in this research branch
+
+The research has been translated into a small, targeted editorial change:
+
+- Added Jay Alammar's *The Illustrated Word2vec* and selected Stanford CS224N course material beside the existing explanation of static word vectors, in both FR and EN. The surrounding text states that these are static embeddings and training illustrations, not values from a modern GPT input table.
+- Added the Distill t-SNE article beside the existing projection figure, in both FR and EN. The wording explicitly limits the cited caveats to t-SNE rather than transferring them mechanically to PCA or UMAP.
+- Preserved the existing project-authored lookup and projection figures; no third-party image was copied and no new asset was introduced.
+- Corrected escaped newline sequences in this dossier that had broken a table row and section boundaries.
+
+The current proposal therefore enriches the existing Deepen destination rather than changing the core lookup lesson. The numerical heatmap remains a candidate, not an approved asset: it should be created only if a concrete comparison against the current vector/matrix explanation demonstrates a distinct learning outcome.
+
+## 11. Scope and remaining validation
 
 This record is a research synthesis and pedagogical allocation, not an implementation plan with its own duplicate task backlog. Operational work belongs in GitHub Issues/PRs.
 
