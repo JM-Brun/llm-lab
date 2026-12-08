@@ -34,7 +34,7 @@ Cette fiche rassemble une idée centrale : **les matrices apprises définissent 
 
 ## 1. La carte à reconstruire {#parameter-map}
 
-```{mermaid}
+~~~{mermaid}
 flowchart TB
   ids["Token IDs<br/>T entiers"] --> lookup["Lookup : sélectionner les lignes"]
   E["Paramètre appris E<br/>|V| × d_model"] --> lookup
@@ -69,12 +69,12 @@ flowchart TB
   classDef activation fill:#dcfce7,stroke:#15803d,color:#123524
   class E,WQ,WK,WV parameter
   class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
-```
+~~~
 
 **Lecture du schéma :**
 
-- (E) est une table indexée par les IDs : chaque ID sélectionne une ligne.
-- (W_Q,W_K,W_V) sont des matrices de projection : elles transforment l'état d'entrée de chaque position.
+- $E$ est une table indexée par les IDs : chaque ID sélectionne une ligne.
+- $W_Q,W_K,W_V$ sont des matrices de projection : elles transforment l'état d'entrée de chaque position.
 - Q, K et V sont des **activations**, pas des paramètres stockés.
 - Q et K déterminent les poids d'attention ; V fournit le contenu agrégé.
 - La sortie du bloc devient l'entrée du bloc suivant. Les projections sont recalculées dans chaque bloc.
@@ -83,22 +83,22 @@ flowchart TB
 
 | Paramètre | Entrée de l'opération | Forme typique | Fonction |
 |---|---|---:|---|
-| (E) | ID entier (i) | (|V|\times d_{model}) | Sélectionner le vecteur initial du token |
-| (W_Q) | État de bloc (H^{(\ell)}) | (d_{model}\times d_k) | Construire les requêtes |
-| (W_K) | État de bloc (H^{(\ell)}) | (d_{model}\times d_k) | Construire les clés |
-| (W_V) | État de bloc (H^{(\ell)}) | (d_{model}\times d_v) | Construire les valeurs |
+| $E$ | ID entier $i$ | $|V|\times d_{model}$ | Sélectionner le vecteur initial du token |
+| $W_Q$ | État de bloc $H^{(\ell)}$ | $d_{model}\times d_k$ | Construire les requêtes |
+| $W_K$ | État de bloc $H^{(\ell)}$ | $d_{model}\times d_k$ | Construire les clés |
+| $W_V$ | État de bloc $H^{(\ell)}$ | $d_{model}\times d_v$ | Construire les valeurs |
 
-Pour une séquence de (T) positions et une tête d'attention :
+Pour une séquence de $T$ positions et une tête d'attention :
 
-[
-X = E[mathrm{IDs},:] in mathbb{R}^{T\times d_{model}}
-]
+$$
+X = E[\mathrm{IDs},:] \in \mathbb{R}^{T\times d_{model}}
+$$
 
-[
+$$
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
-]
+$$
 
-Les formes obtenues sont (Q,K\in\mathbb{R}^{T\times d_k}) et (V\in\mathbb{R}^{T\times d_v}). L'écriture simplifie ici le traitement positionnel et les éventuelles normalisations d'entrée du bloc.
+Les formes obtenues sont $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$. L'écriture simplifie ici le traitement positionnel et les éventuelles normalisations d'entrée du bloc.
 
 ### Ce qui les distingue réellement
 
@@ -112,42 +112,42 @@ Dans un bloc donné, les mêmes matrices sont partagées entre les positions de 
 
 | Paramètres appris — stockés dans le checkpoint | Activations — calculées pendant le forward |
 |---|---|
-| (E,W_Q,W_K,W_V) | Embeddings sélectionnés |
-| Projection de sortie (W_O) | (H^{(0)},H^{(\ell)}) |
-| Poids du MLP | (Q,K,V) |
-| Projection vers le vocabulaire (W_U) | Scores et poids d'attention, logits |
+| $E,W_Q,W_K,W_V$ | Embeddings sélectionnés |
+| Projection de sortie $W_O$ | $H^{(0)},H^{(\ell)}$ |
+| Poids du MLP | $Q,K,V$ |
+| Projection vers le vocabulaire $W_U$ | Scores et poids d'attention, logits |
 
 Les activations dépendent de l'entrée et des paramètres courants. Elles sont recalculées à chaque passe avant. Les paramètres sont ajustés pendant l'entraînement, puis restent fixes pendant l'inférence et le scoring.
 
 ### Où se placent les autres matrices ?
 
-- (W_O) reprojette la sortie concaténée des têtes dans la dimension du flux résiduel.
+- $W_O$ reprojette la sortie concaténée des têtes dans la dimension du flux résiduel.
 - Les matrices du MLP transforment ensuite chaque état de position.
-- (W_U) (ou la tête de sortie) projette les états finaux vers les logits du vocabulaire.
-- Certains modèles lient les poids de (W_U) à ceux de (E) (*weight tying*) ; ce partage est un choix d'architecture, pas une règle universelle.
+- $W_U$ (ou la tête de sortie) projette les états finaux vers les logits du vocabulaire.
+- Certains modèles lient les poids de $W_U$ à ceux de $E$ (*weight tying*) ; ce partage est un choix d'architecture, pas une règle universelle.
 - L'information positionnelle peut être apprise ou déterminée par une construction fixe. RoPE, par exemple, transforme les requêtes et les clés après leur projection ; ce n'est pas une seconde table d'embeddings de tokens.
 
 ## 4. Comment ces paramètres sont-ils appris ? {#parameter-learning}
 
-Pendant l'entraînement, la loss fournit un signal dont la rétropropagation calcule des gradients par rapport aux paramètres utilisés dans le forward pass. Les gradients peuvent donc ajuster (E), les projections Q/K/V et les autres poids du réseau.
+Pendant l'entraînement, la loss fournit un signal dont la rétropropagation calcule des gradients par rapport aux paramètres utilisés dans le forward pass. Les gradients peuvent donc ajuster $E$, les projections Q/K/V et les autres poids du réseau.
 
-Pendant l'inférence, le calcul réutilise ces mêmes paramètres sans les mettre à jour. Pour une entrée donnée, (Q,K,V) sont des résultats temporaires des projections, pas des tables apprises indépendantes.
+Pendant l'inférence, le calcul réutilise ces mêmes paramètres sans les mettre à jour. Pour une entrée donnée, $Q,K,V$ sont des résultats temporaires des projections, pas des tables apprises indépendantes.
 
 ## 5. Les quatre erreurs à éviter {#common-confusions}
 
-1. **ID ≠ embedding.** L'ID est un indice ; la ligne de (E) contient le vecteur.
+1. **ID ≠ embedding.** L'ID est un indice ; la ligne de $E$ contient le vecteur.
 2. **Embedding ≠ état contextualisé.** Le lookup ne dépend pas du contexte ; les couches suivantes, oui.
-3. **Q/K/V ≠ matrices de poids.** Q, K et V sont les sorties ; (W_Q,W_K,W_V) sont les paramètres.
+3. **Q/K/V ≠ matrices de poids.** Q, K et V sont les sorties ; $W_Q,W_K,W_V$ sont les paramètres.
 4. **Paramètre partagé ≠ activation identique.** Une même projection appliquée à des états différents produit des activations différentes.
 
 ## 6. Vérification rapide {#revision-check}
 
-Sans regarder la fiche, expliquez pourquoi deux occurrences d'un même ID ont le même vecteur de lookup, mais peuvent avoir des états contextualisés différents. Puis expliquez pourquoi (W_Q) et (Q) ne sont pas le même objet.
+Sans regarder la fiche, expliquez pourquoi deux occurrences d'un même ID ont le même vecteur de lookup, mais peuvent avoir des états contextualisés différents. Puis expliquez pourquoi $W_Q$ et $Q$ ne sont pas le même objet.
 
 <details>
 <summary>Afficher une réponse possible</summary>
 
-Le lookup sélectionne la même ligne de (E) pour un même ID, à paramètres fixes. Les états contextualisés dépendent ensuite de la position et du contexte accessible, qui peuvent différer. (W_Q) est une matrice de paramètres apprise ; (Q=XW_Q) est l'activation calculée en appliquant cette matrice aux états d'entrée (X).
+Le lookup sélectionne la même ligne de $E$ pour un même ID, à paramètres fixes. Les états contextualisés dépendent ensuite de la position et du contexte accessible, qui peuvent différer. $W_Q$ est une matrice de paramètres apprise ; $Q=XW_Q$ est l'activation calculée en appliquant cette matrice aux états d'entrée $X$.
 
 </details>
 
