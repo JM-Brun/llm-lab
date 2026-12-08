@@ -69,7 +69,7 @@ assert logits.shape == (2, 3, 50)     # (B, T, V)
 <details>
 <summary>Show answers and reasoning for questions 4–6</summary>
 
-4. The token table changes from $(50,16)$ to $(60,16)$; the untied output head changes from $(16,50)$ to $(16,60)$ and its bias from $(50)$ to $(60)$. The blocks, position table $(16,16)$, and other parameters can keep their shapes. New rows/columns need initialization and learning; IDs and tokenizer must agree with the new vocabulary.
+4. The token table changes from $(50,16)$ to $(60,16)$; the untied output head, stored as $(V,d)$, also changes from $(50,16)$ to $(60,16)$, and its bias from $(50)$ to $(60)$. The blocks, position table $(16,16)$, and other parameters can keep their shapes. New rows need initialization; in a trainable model they would then need to be learned. This reference model has no training loop. IDs and tokenizer must agree with the new vocabulary.
 5. Residual width changes: token embeddings $(50,24)$, position embeddings $(16,24)$, attention projections, normalization parameters, MLP input/output projections, and output head must be adapted. Head width becomes $d_{head}=24/2=12$. The number of rows in the position table remains $T=16$.
 6. The position table changes from $(16,16)$ to $(32,16)$. Maximum activation length and causal mask change; block weight matrices, including attention and MLP projections, keep their shapes. Runtime cost increases with sequence length.
 </details>
