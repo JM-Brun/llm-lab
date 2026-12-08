@@ -271,3 +271,34 @@ def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> No
                 assert set(identifiers) <= node_ids, f"{path}: unknown node in {field}"
 
     assert checked_models > 0
+
+def test_embedding_and_qkv_parameter_matrices_are_distinct_from_activations() -> None:
+    """Keep learned matrix nodes separate from lookup/projection outputs."""
+    registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
+    data = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in data["nodes"]}
+    edges = {edge["id"]: edge for edge in data["edges"]}
+    views = {view["id"]: view for view in data["views"]}
+
+    parameter_to_operation = {
+        "token-embedding-matrix": ("e-embedding-weights-lookup", "embedding-lookup"),
+        "query-projection-weights": ("e-query-weights-projection", "query-projection"),
+        "key-projection-weights": ("e-key-weights-projection", "key-projection"),
+        "value-projection-weights": ("e-value-weights-projection", "value-projection"),
+    }
+    for parameter_id, (edge_id, operation_id) in parameter_to_operation.items():
+        assert nodes[parameter_id]["kind"] == "data"
+        assert nodes[parameter_id]["role"] == "parameters"
+        assert edges[edge_id]["from"] == parameter_id
+        assert edges[edge_id]["type"] == "consumes"
+        assert edges[edge_id]["to"] == operation_id
+
+    for activation_id in ("token-embeddings", "queries", "keys", "values"):
+        assert nodes[activation_id]["kind"] == "data"
+        assert nodes[activation_id]["role"] != "parameters"
+
+    assert "token-embedding-matrix" in views["representation-pipeline"]["nodes"]
+    assert "query-projection-weights" in views["transformer-block"]["nodes"]
+    assert "key-projection-weights" in views["transformer-block"]["nodes"]
+    assert "value-projection-weights" in views["transformer-block"]["nodes"]
+
