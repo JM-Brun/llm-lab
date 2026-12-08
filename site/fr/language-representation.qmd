@@ -10,8 +10,8 @@ lang: fr
 LLM-LAB-PAGE-MAP v1
 id: "fr/language-representation"
 summary: "Explique la motivation de la représentation numérique, distingue ID, vecteur initial et état contextualisé, puis relie les dimensions du modèle aux dépendances entre ses interfaces."
-scope: "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, ce que les vecteurs appris rendent calculable et pourquoi les représentations dépendent ensuite du contexte. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle et les mécanismes du Transformer restent dans leurs leçons dédiées."
-purpose: "Expliquer pourquoi le langage doit être représenté par des objets mathématiques manipulables, comment des vecteurs appris rendent certaines régularités linguistiques exploitables par le réseau, et pourquoi le contexte transforme ensuite ces représentations."
+scope: "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, distingue ID, embedding initial et état contextualisé, et donne une carte des dimensions et dépendances de la chaîne texte → logits. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle, les dérivations de tenseurs et les mécanismes du Transformer restent dans leurs leçons dédiées."
+purpose: "Expliquer pourquoi le langage doit être représenté par des objets mathématiques manipulables, distinguer les dimensions du vocabulaire, de la séquence et du flux caché, et montrer ce qui doit être adapté lorsqu'un contrat de représentation change."
 suggested_route:
   previous: "fr/llm-overview"
   next: "fr/text-data"
@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "La synthèse explique pourquoi le réseau a besoin de représentations numériques apprenables pour exploiter des régularités linguistiques, puis distingue l’ID, le vecteur initial et l’état contextualisé."
+      note: "La synthèse distingue l’ID, le vecteur initial et l’état contextualisé, puis relie V, T, d_model, les têtes, le MLP et la profondeur aux interfaces et aux changements architecturaux."
 tags:
   - "type:concept-bridge"
   - "destination:understand"
