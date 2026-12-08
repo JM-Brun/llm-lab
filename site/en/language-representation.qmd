@@ -150,7 +150,78 @@ Do not confuse these three objects:
 Language must be represented by mathematical objects the network can transform and adjust. **Learned vectors** make some linguistic regularities usable by the model's computations; Transformer layers then construct states that depend on context. A vector is not a definition of meaning: it is a computational representation learned from usage and the training objective.
 :::
 
-## 6. Where the learning path goes next
+## 6. The representation path: dimensions and dependencies
+
+The path from text to logits can be summarized as a chain of interfaces. Each stage receives an object with a particular shape and produces another object. For a dense causal Transformer, with batch size $B$ and sequence length $T$, the usual dimensions are:
+
+```{mermaid}
+flowchart TD
+    A["Raw text"] --> B["Tokenizer and vocabulary"]
+    B --> C["Token IDs: (B, T)"]
+    C --> D["Lookup in E: (V, d_model)"]
+    D --> E["Initial vectors: (B, T, d_model)"]
+    P["Positional mechanism"] --> F["Initial states: (B, T, d_model)"]
+    E --> F
+    F --> G["N_layers Transformer blocks"]
+    G --> H["Final states: (B, T, d_model)"]
+    H --> I["Output projection: d_model to V"]
+    I --> J["Logits: (B, T, V)"]
+```
+
+| Symbol | What it counts | Where it appears |
+|---|---|---|
+| $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
+| $T$ | Number of sequence positions | Activation axes, attention, causal mask |
+| $d_{model}$ | Residual-stream width | Embeddings, hidden states, block interfaces |
+| $H$ | Number of query heads | Attention decomposition |
+| $d_{head}$ | Width of one head | Q, K, and V projections |
+| $d_{ff}$ | MLP intermediate width | Internal MLP activations |
+| $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
+
+In standard multi-head attention with equal-width heads, $H \times d_{head}=d_{model}$. Do not apply this equality unchanged to every variant: GQA and MQA use fewer K/V heads than query heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention.
+
+### Why does the vocabulary axis disappear and then return?
+
+The embedding matrix has shape $E \in \mathbb{R}^{V \times d_{model}}$. Lookup uses each ID as a row index and produces a $(B,T,d_{model})$ tensor. The vocabulary is therefore not an activation axis carried through the Transformer blocks. After the final block, the output projection maps each hidden state of width $d_{model}$ to $V$ scores: the logits have shape $(B,T,V)$.
+
+The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters.
+
+### If one component changes, what must be adapted?
+
+```{mermaid}
+flowchart TD
+    T["Tokenizer rules"] --> V["Vocabulary and ID mapping"]
+    V --> E["Embedding-table rows"]
+    V --> O["Output-projection columns"]
+    D["d_model"] --> E
+    D --> A["Attention projections and residual stream"]
+    D --> M["MLP interfaces"]
+    D --> O
+    H["Head configuration"] --> A
+    F["d_ff"] --> M
+    L["T and context limit"] --> P["Mask, positions, cache, and memory"]
+    N["N_layers"] --> R["Block stack"]
+    E --> R
+    A --> R
+    M --> R
+    R --> O
+```
+
+| Change | What must be adapted or checked | What can often remain unchanged |
+|---|---|---|
+| New tokenizer or segmentation | ID sequences, vocabulary, token-indexed parameters, and input/output correspondence | Internal block dimensions |
+| New vocabulary size $V$ | Number of rows in $E$, vocabulary dimension of the output head, possible biases, and metadata | $d_{model}$ and Transformer blocks |
+| ID permutation | Same permutation on embedding rows, output columns, biases, and optimizer state | Internal Transformer computation |
+| New width $d_{model}$ | Embeddings, residual stream, attention projections, MLP, normalization, and output head | Vocabulary and tokenizer |
+| New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $V$ and usually block weight shapes |
+| New $H$ or $d_{ff}$ configuration | Attention projections or MLP intermediate dimensions | Tokenizer and vocabulary |
+| New number of blocks | Network depth and parameters of added blocks | External interface of existing blocks |
+
+A consistent permutation of all token-indexed parameters can preserve the model's function. Changing segmentation or adding tokens is not just a permutation: learned associations may no longer correspond, and new parameters need initialization followed by training or adaptation. Changing $d_{model}$ is much more extensive than increasing $T$: the former changes interfaces across many matrices, whereas the latter primarily affects position handling and runtime resources.
+
+For detailed shapes, storage conventions, and PyTorch examples, see [the tensor reference](tensors.qmd). This page provides the overview; it does not replace the dedicated lessons or technical reference.
+
+## 7. Where the learning path goes next
 
 We can now study each step without confusing its role:
 
