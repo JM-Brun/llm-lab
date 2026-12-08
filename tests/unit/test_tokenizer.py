@@ -122,7 +122,9 @@ def test_model_vocabulary_compatibility_is_checked() -> None:
         tokenizer.assert_compatible(_small_config(50))
 
 
-def test_missing_optional_dependency_has_install_instruction(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_missing_optional_dependency_has_install_instruction(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     def missing_package(_: str) -> NoReturn:
         raise ModuleNotFoundError("No module named 'tiktoken'", name="tiktoken")
 
