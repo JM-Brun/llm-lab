@@ -30,6 +30,8 @@ This page is the fourth stop (4 of 5) of the guided tour. The previous tour ende
 :::
 ::: {.callout-tip title="GPT assembly in one minute" #revision-summary}
 The model maps token IDs of shape $(B,T)$ to token embeddings, adds positional embeddings, passes them through the block stack, applies final normalization, and uses an untied output head to produce logits of shape $(B,T,V)$. Prefix-invariance tests check that past positions do not depend on future tokens.
+
+The [dimension and dependency map](../language-representation.qmd#representation-dimensions-dependencies) provides the general framework; this walkthrough shows one specific implementation: learned absolute position embeddings and an untied output head.
 :::
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Learning outcomes"}
