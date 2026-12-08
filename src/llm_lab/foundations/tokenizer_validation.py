@@ -1,4 +1,4 @@
-""""Exact GPT-2 byte-level BPE vocabulary comparison against tiktoken.
+"""Exact GPT-2 byte-level BPE vocabulary comparison against tiktoken.
 
 The validator compares token *bytes* and IDs, not vocabulary sizes or decoded
 Unicode strings. It consumes the tokenizer.json from the same immutable
