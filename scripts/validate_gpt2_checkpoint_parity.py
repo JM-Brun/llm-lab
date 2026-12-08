@@ -70,12 +70,30 @@ def main() -> None:
     numpy_model = GPT(GPT2_SMALL_CONFIG)
     load_gpt2_state_dict(numpy_model, state_dict)
 
+    torch.set_num_threads(1)
     reference = AutoModelForCausalLM.from_pretrained(
         str(args.model_dir),
         local_files_only=True,
         torch_dtype=torch.float32,
+        attn_implementation="eager",
     ).eval()
-    torch.set_num_threads(1)
+
+    expected_config = {
+        "vocab_size": 50257,
+        "n_positions": 1024,
+        "n_embd": 768,
+        "n_layer": 12,
+        "n_head": 12,
+        "activation_function": "gelu_new",
+        "layer_norm_epsilon": 1e-5,
+    }
+    config_mismatches = {
+        name: {"expected": expected, "actual": getattr(reference.config, name, None)}
+        for name, expected in expected_config.items()
+        if getattr(reference.config, name, None) != expected
+    }
+    if config_mismatches:
+        raise ValueError(f"pinned GPT-2 config does not match the reference contract: {config_mismatches}")
 
     # Fixed, in-vocabulary token-ID sequences make the comparison deterministic
     # and independent of tokenizer installation. Tokenizer IDs are validated
@@ -123,6 +141,7 @@ def main() -> None:
         "transformers_version": version("transformers"),
         "safetensors_version": version("safetensors"),
         "reference_dtype": str(reference_logits.dtype),
+        "attention_implementation": "eager",
         "numpy_model_dtype": str(numpy_logits.dtype),
         "token_ids": token_ids.tolist(),
         "logits_shape": list(numpy_logits.shape),
