@@ -745,6 +745,83 @@ The page is primarily text/table/flow based and does not embed a dedicated proba
 
 ---
 
+## 13. Predictive entropy — `fr/entropy`
+
+**Contract:** final page in the `prediction` stage. Given a fixed prefix and its conditional next-token distribution, interpret the entropy of the whole distribution before observing a target; distinguish it from the surprisal/NLL of one observed token. Do not turn this lesson into a general information-theory chapter, a derivation of entropy rate, a cross-entropy lesson, or a predictive-coding implementation lesson.
+
+### Fit against the route and page skeleton
+
+The page is strongly aligned with the route objective in `data/guided-route.yml`: “interpret its entropy before any token selection or observed target.” Its outcome is to distinguish distribution uncertainty from one token's surprisal.
+
+- It begins with the already established four-candidate next-token distribution and asks how to summarize all candidate probabilities.
+- It defines (H_t=-\sum_{v\in\mathcal V}p_\theta(v\mid x_{<t})\log p_\theta(v\mid x_{<t})), with natural logarithms and the convention (0\log0=0).
+- It gives the correct finite-vocabulary bounds (0\leq H(p)\leq\log V) nats, and states the assumptions: normalized discrete distribution and finite vocabulary.
+- It explains context/model/tokenizer/temperature dependence without presenting entropy as an intrinsic property of a text string independent of its predictive distribution.
+- The worked example is arithmetically correct: (p=(0.6,0.2,0.1,0.1)) gives (H(p)\approx1.0889) nats; the four-outcome maximum is (ln4\approx1.3863) nats; the ratio is about 78.6%, rounded to 79%.
+- The identity (H(p)=\mathbb E_{X\sim p}[-\ln p(X)]) makes the expected-surprisal interpretation explicit.
+- It contrasts entropy with the surprisal of an observed target. The (p=(0.99,0.01)) example is correct: entropy is about 0.056 nats, while observing the second outcome yields about 4.605 nats of surprisal and observing the first about 0.010 nats.
+- It correctly connects one-hot target cross-entropy at a position with token NLL, and delegates sequence factorization, likelihood and perplexity to the canonical likelihood page.
+- It introduces temperature only to show that the predictive distribution and its entropy change while logit ordering/argmax remain unchanged for (	au>0). Calibration is explicitly not inferred from entropy.
+- The final section correctly blocks common misreadings: low entropy does not guarantee correctness; high entropy does not imply falsehood; normalized probabilities do not guarantee calibration; perplexity and cross-entropy have separate canonical lessons.
+
+The page keeps the important distinction between **entropy at a fixed context** and an **entropy rate averaged over a stochastic source/process**. The latter is relevant to Shannon's source-coding theory but is not the quantity this route step needs. The current notation (H_t) and fixed-prefix framing are appropriate; do not expand the core page into entropy-rate theory.
+
+### Source comparison — existing material is sufficient
+
+The current source chain is already unusually well developed. No new source ingestion is warranted.
+
+| Source | Distinct contribution | Evidence boundary and use |
+|---|---|---|
+| Shannon (1948), *A Mathematical Theory of Communication* | Primary foundation for discrete-source entropy, conditional entropy and the noiseless-channel coding bound | The existing primary-source review inspects Part I §§6–9, including finite-state conditional entropy and Theorem 9. It supports the theory and coding limit, not a modern neural LM's exact finite-file byte count or all details of a fixed-prefix predictive distribution. |
+| Cover & Thomas, *Elements of Information Theory* | Standard textbook treatment of entropy and coding | It is linked in the learner-facing references but no corresponding canonical source record or focused project review was found in `data/sources.yml`. Either register this specific edition/reference with bibliographic metadata, or remove the link if it is not intended as a tracked source. Do not treat the bare link as a completed source audit. |
+| 3Blue1Brown, *Reinventing Entropy* (2026) | Alternative discovery sequence: prefix codes → ideal code length/surprisal → expected surprisal/entropy → conditional language prediction and compression | The existing synthesis and extraction map the transcript and its claims. The original video was not independently watched frame-by-frame; no video frames, animation or transcript are reused. The page uses it as complementary intuition, not as the sole evidence for the formula. |
+| Shannon / Rissanen–Langdon / Witten–Neal–Cleary primary coding chain | Distinguishes source entropy limits, arithmetic-coding constructions, model agreement, finite precision and termination | The existing `predictive-coding-primary-sources` review is a strong Deepen/compression reference. Rissanen–Langdon and Witten et al. are not needed as direct evidence for the core next-token entropy definition. |
+| Existing compression essays and syntheses (Karthik Shashidhar, Wayland Zhang, Sourav Mukherjee, David Chen and others) | Interpretations and applications of predictive compression, intelligence and inference efficiency | These are heterogeneous secondary perspectives with individually recorded limitations. They are not interchangeable with Shannon's theorem and should not be presented as a consensus or counted as corroborating primary sources for the definition. |
+
+There are **13 source records** whose `related.pages` metadata includes the bilingual entropy pages. This is a discovery/association set, not a 13-source evidence corpus: several records concern broad compression/intelligence narratives, and the learner-facing reference list is much narrower. Keep the existing source reviews and claim boundaries; do not ingest or cite all 13 merely to make the count look comprehensive.
+
+### Pedagogy and visual assessment
+
+**Strengths**
+
+- The progression is well ordered: distribution → entropy formula → numerical calculation → expected surprisal → observed-token surprisal → sequence NLL link → temperature → epistemic limits.
+- The diagram compares a point mass, the illustrative distribution and a uniform distribution over four outcomes. It supports both bounds and the monotonic intuition that greater spread means greater entropy in this controlled comparison.
+- The flow stepper differentiates entropy, observed surprisal and cross-entropy without expanding the latter into a second lesson.
+- The page's explicit statement that entropy is not the probability of the entire future response is an important correction to a common misreading.
+- The Practice hub and revision page are linked; the main page does not duplicate their calculations or memory checks.
+- The 3Blue1Brown source synthesis recommends its coding-first discovery sequence as a complementary approach, but does not justify replacing the current concise LLM-specific route lesson with a long coding-theory narrative.
+
+**Concrete figure/page inconsistency — desktop and mobile**
+
+The candidate-token labels in the entropy figure do not consistently match the worked example in the page:
+
+- FR page table: `Vous, Je, Moi, Oui`; FR desktop and mobile figure: `Être, Vous, Oui, Non`.
+- EN page table: `They, Aqueducts, Nothing, Well`; EN desktop figure matches these labels, but EN mobile figure uses `Be, You, Yes, No`.
+
+The probability values and entropy calculations are consistent; the defect is the identity of the candidate tokens represented by the bars. This makes the responsive visual tell a different example from the text, and it is not merely a translation preference.
+
+**Correction:** align all four desktop/mobile SVG variants with their respective language's table, including the SVG `title`/`desc` and accessible text. Do not change the probability values or recalculate the entropies. This is a bounded visual-content repair and does not require a new figure.
+
+### Placement and scope
+
+- Predictive entropy at a fixed prefix belongs in this core route step.
+- Entropy rate, source coding theorems, prefix-free codes, arithmetic coding and finite-precision coder construction belong in the existing compression revision/Deepen material.
+- Cross-entropy and KL divergence belong in `cross-entropy`; the current flow stepper and link are sufficient.
+- Sequence probability, summed NLL and perplexity belong in `vraisemblance`; the page's short connection is sufficient.
+- Temperature is a short bridge to decoding strategies, not an invitation to add top-k/top-p or a decoding-policy survey.
+- Calibration is a conceptual caveat here; detailed calibration metrics and evaluation procedures belong elsewhere.
+
+### Decision and priority
+
+**Keep the bilingual lesson, formula, examples and overall structure.** No new core section, new figure, new exercise or new ingestion is justified.
+
+- **P0:** none identified in the mathematical content.
+- **P1:** correct the mismatched candidate labels in all four desktop/mobile SVG variants; register the linked Cover & Thomas textbook reference or remove/reclassify it.
+- **P2:** fresh FR/EN Quarto/browser inspection at desktop and mobile widths, plus accessibility review of the responsive figure and flow stepper. SVG source inspection is not a rendering test.
+- **Validation boundary:** current FR/EN page source, route contract, Practice/revision pages, desktop/mobile SVG source, source registry, Shannon extraction, predictive-coding primary-source review and Reinventing Entropy synthesis were inspected. No Quarto build, live browser rendering, accessibility test or learner pilot is claimed.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
@@ -766,5 +843,6 @@ No information should be deleted solely to shorten a page. Every proposed move m
 2. Resolve the bounded editorial follow-ups already identified: `language-representation` section 6 with #2127; the French Practice link in `embedding-space`; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
 3. Apply the small structural cleanup to `causal-masking`: remove or populate the empty FR/EN Practice headings. Consider merging the repeated `(B,T,V)` explanation in `logits` at its next edit.
 4. Resolve the two unregistered PyTorch references linked by `probabilites` (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
-5. Continue in route order with `entropy`, reusing the existing entropy source reviews and synthesis. Keep the core lesson focused on the concept and its relation to uncertainty; move derivations, coding exercises and advanced information-theoretic treatment to their existing destinations.
-6. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
+5. Correct the candidate-token labels in all four entropy SVG variants and resolve the unregistered Cover & Thomas reference.
+6. Continue in route order with `vraisemblance`, reusing the existing likelihood audit and predictive-coding source review.
+7. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
