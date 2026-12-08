@@ -81,7 +81,9 @@ class TiktokenTokenizer:
 
         unknown = allowed.difference(self._encoding.special_tokens_set)
         if unknown:
-            raise ValueError(f"Unknown special token(s) for {self.encoding_name}: {sorted(unknown)}")
+            raise ValueError(
+                f"Unknown special token(s) for {self.encoding_name}: {sorted(unknown)}"
+            )
 
         token_ids = self._encoding.encode(
             text,
