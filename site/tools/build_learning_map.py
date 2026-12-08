@@ -1466,22 +1466,19 @@ def render_global_conceptual_skeleton(
             for reference in (*visit.mobilizes, *visit.objects):
                 if concept_marker in reference and reference not in stage_concepts:
                     stage_concepts.append(reference)
-        concept_links = []
+        concept_labels = []
         for reference in stage_concepts:
             match = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", reference)
             if match:
-                concept_links.append(
-                    f'<a href="{escape(match.group(2), quote=True)}">{escape(match.group(1))}</a>'
-                )
-        concept_summary = " · ".join(concept_links) or result
+                concept_labels.append(escape(match.group(1)))
+        concept_summary = " · ".join(concept_labels) or result
         lines.extend(
             [
                 "<li>",
                 f'<details class="conceptual-route-stage" '
                 f'data-stage-id="{escape(stage.id, quote=True)}">',
                 (
-                    f'<summary><a href="#guided-stage-{escape(stage.id, quote=True)}">'
-                    f"{title}</a> — {concept_summary}</summary>"
+                    f"<summary><strong>{title}</strong> — {concept_summary}</summary>"
                 ),
                 "",
                 f"**{labels['result']}.** {result}",
