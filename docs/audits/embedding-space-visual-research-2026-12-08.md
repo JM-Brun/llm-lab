@@ -41,6 +41,30 @@ This was previously reviewed in [Visual audit pilot — representations and Tran
 
 The current page uses a toy sequence and one illustrative two-dimensional vector. It does not claim that actual GPT-2 embeddings have two dimensions. New material must preserve this distinction between a didactic toy and actual model parameters.
 
+## 2.1 Existing material across the learning ecosystem
+
+A source-level inspection of the paired English lesson and the relevant French Deepen/Practice pages changes the allocation materially. Several ideas that might otherwise look like new proposals are already taught.
+
+| Existing destination | Existing content found | Consequence for this research |
+|---|---|---|
+| `site/fr/embedding-space.qmd` and EN counterpart | Bilingual lookup figure, desktop/mobile variants, ordered ID-to-row example, matrix shape and contextualization boundary | No new lookup flowchart. The current lesson's main visual job is already covered. |
+| `site/fr/deepen.qmd` | A geometry section already explains that 2D views are projections, distinguishes initial token embeddings, contextualized states and sentence/document embeddings, and links to the relevant advanced pages | Do not add a second generic projection warning or create another geometry hub. |
+| `site/fr/embeddings-deep-dive.qmd` | A standalone dossier already covers sparse/dense families, Word2Vec, contextualized and sentence/document embeddings, learning objectives, geometry and projection pitfalls | This is the natural home for deeper historical and comparative material. Enrich selectively rather than creating another deep-dive page. |
+| `site/fr/cosine-similarity.qmd` | A dedicated treatment of cosine, anisotropy, hubness, metric choice and the difference between geometric proximity and semantic equivalence | Do not duplicate cosine geometry or turn the core embedding lesson into a similarity tutorial. |
+| `site/fr/linearite-embeddings.qmd` | Advanced treatment of linear probes, representation geometry, superposition and multidimensional feature structure | Keep analogy/linearity research carefully scoped; a Word2Vec analogy is not evidence for a general linear feature hypothesis in LLM internals. |
+| `site/fr/exercises/embedding-space.qmd` | Existing questions on projection interpretation; revision cards; code exercise for lookup and cosine neighbours; an exploratory embedding-projector experiment with provenance, model/version, preprocessing and metric recording | Do not create a duplicate generic projector exercise. The existing activity is already the correct destination; assess whether it needs a specific curated dataset or a more explicit same-dataset projection comparison. |
+
+The EN lesson was inspected at source level and follows the same main lookup structure, while using a different running example. This dossier does not claim that every Deepen page, exercise rendering or responsive state was browser-inspected.
+
+### Consequence: the gap is curation and coherence, not lack of material
+
+The current ecosystem already covers much of the proposed teaching sequence. The most useful next work is therefore:
+
+1. curate and cross-link the best external references from the existing Deepen dossier, rather than adding a new page;
+2. inspect the existing Practice experiment and decide whether its instructions already make the distinction between original-space neighbours and projected positions sufficiently operational;
+3. ensure the existing projection figure and its caption are not interpreted as empirical evidence about the LLM Lab model;
+4. decide whether a small numerical heatmap adds a distinct learning outcome to the main lesson. This remains the only plausible new core visual candidate, and it may still be rejected.
+
 ## 3. Candidate source review
 
 ### 3.1 Jay Alammar — The Illustrated Word2vec
@@ -346,7 +370,7 @@ This record is a research synthesis and pedagogical allocation, not an implement
 
 Still needed before any visual change:
 - inspect the live FR/EN pages and the existing SVGs at desktop and mobile widths;
-- verify the current placement and source content of the related Deepen pages and exercises;
+- complete a rendered/browser inspection of the related Deepen pages and exercises (their source content has now been inspected);
 - check the current Embedding Projector interface and available demo datasets;
 - verify exact licences before reproducing any external asset;
 - validate any new toy matrix or projection with deterministic source data and documented parameters;
