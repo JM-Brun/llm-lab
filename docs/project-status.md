@@ -65,3 +65,92 @@ No external learner pilot, novice-review campaign, duplicate validation ledger o
 The former [learner-validation pilot protocol](learner-validation-pilot.md) is retained as historical design material only; it is not an active task or acceptance gate.
 
 The [PR #422 follow-up](pr-422-followup-2026-11-04.md) records the historical close-out and remaining review decisions.
+
+
+## Current handoff — 2026-12-08
+
+**Supersedes the 2026-12-04 “Remaining work by canonical owner” snapshot below for current state.** This is a routing and sequencing summary, not a second backlog: GitHub issues remain authoritative for scope, acceptance criteria, owners and task state. Historical dated notes are retained as an audit trail.
+
+**Snapshot:** `main` at `9c85ba77e8c13b1d1b6ac9f21c1a09afa324e73a`. At the time of this update, CI and Secret Scanning had succeeded; the Pages publication workflow was still running. Do not treat deployment as complete until that workflow succeeds.
+
+### Integrated since the previous handoff
+
+- **G1 text-to-ID inference boundary:** [PR #2120](https://github.com/JM-Brun/llm-lab/pull/2120) is merged. The optional pinned `tiktoken` adapter now connects ordinary text to the existing ID-based GPT generation API. It does not implement corpus preparation, tokenizer training or a general tokenizer pipeline; G1b remains a separate gap under [#78](https://github.com/JM-Brun/llm-lab/issues/78).
+- **CI dependency correction:** [PR #2126](https://github.com/JM-Brun/llm-lab/pull/2126) is merged; the optional tokenizer dependency is installed in test CI without becoming a mandatory runtime dependency.
+- **Representation lessons:** [PR #2122](https://github.com/JM-Brun/llm-lab/pull/2122) refocused the French embedding lesson on the learning path; [PR #2124](https://github.com/JM-Brun/llm-lab/pull/2124) clarified the boundary between the conceptual bridge, specialist lessons, review sheets and applied exercises. Both are merged.
+- **Parameter synthesis:** [PR #2125](https://github.com/JM-Brun/llm-lab/pull/2125) is merged. The bilingual revision sheets and flashcards connect the embedding matrix and Q/K/V projection parameters to runtime activations and their dimensions.
+- **Calendar:** [PR #2086](https://github.com/JM-Brun/llm-lab/pull/2086) is merged. The earlier #1513 note that it remained open is superseded.
+
+These changes improve the text → IDs → representations → Transformer explanation and its revision supports. They do **not** close the separate Build training gap or prove that every page has received owner editorial approval.
+
+### Remaining work, grouped by outcome
+
+#### 1. Complete the Build path without overstating model capability
+
+**Canonical owner: [#78 — concept-to-code roadmap](https://github.com/JM-Brun/llm-lab/issues/78).**
+
+- **G1:** the optional text-to-ID inference adapter is now integrated and tested.
+- **G1b:** a maintained corpus/tokenizer preparation pipeline (provenance, deduplication, splits and tokenizer handling) remains incomplete. Keep it as a data-preparation branch, not an artificial prerequisite for inference.
+- **G2:** shifted input/target windows exist and are tested; a complete corpus packing, padding, batching and masking pipeline is not established.
+- **G3–G7:** the reference GPT forward path and generation are implemented and tested. This demonstrates mechanics with random weights, not useful language generation.
+- **G8:** end-to-end parameter training remains unimplemented. [#656](https://github.com/JM-Brun/llm-lab/issues/656) is its sole owner and is explicitly gated by a private prerequisite review. Do not start backward/optimizer/training-loop implementation, bypass the gate or create a parallel training issue before the required review and authorization.
+- **G9:** reference mapping and parity checks with compatible random weights exist; loading and comparing a published pretrained checkpoint remains distinct work.
+- **E1:** task evaluation is distinct from G9 parity. Do not claim end-to-end evaluation of a trained model until a trained checkpoint and reproducible evaluation run exist.
+
+**Sequence:** maintain the G0–G9 evidence crosswalk in #78; resolve the #656 gate through its owner; only then implement the bounded G8 stages. Keep G1b, G8, G9 and E1 as distinct claims.
+
+#### 2. Finish source provenance and claim traceability
+
+**Canonical owner: [#1211 — provenance coverage and knowledge-graph reconciliation](https://github.com/JM-Brun/llm-lab/issues/1211) (P1).**
+
+The last verified inventory recorded on 2026-12-04 was 193 source records, 143 extraction files and 677 extraction items. The locator/destination inventory and source-revision coverage still need a full refresh against the current default branch. Recount before publishing updated totals; do not reuse the older 671-item / 571-section-locator distribution. Preserve unknown dates and licence states rather than inferring them.
+
+Use the existing source and concept registries and their validators. This work is about evidence coverage and traceability, not adding sources or relations for their own sake.
+
+#### 3. Improve the learning experience through bounded page and visual reviews
+
+- **Understand visuals — [#1729](https://github.com/JM-Brun/llm-lab/issues/1729):** continue the route-wide visual review using the existing visual design process and asset register. Prioritize visuals that explain scoring, loss/masking, gradients and context construction. A source inventory is not proof of rendered quality; verify the exact bilingual rendered pages and responsive behavior before claiming completion.
+- **Page archetypes — [#280](https://github.com/JM-Brun/llm-lab/issues/280):** continue incremental convergence using existing pilot evidence. Do not impose one template on every page, create a second page inventory, or repeat the completed five-page pilot.
+- **Representation sequence:** the recent #2122/#2124/#2125 changes establish the current content boundaries. Reopen them only for a reproducible scientific, pedagogical, bilingual or rendered defect; do not restart a broad rewrite or remove material without preserving its learning outcome elsewhere.
+
+#### 4. Keep navigation and accessibility evidence with its actual owner
+
+These are separate, mostly owner-led manual observations; automated checks do not substitute for them:
+
+- [#1901](https://github.com/JM-Brun/llm-lab/issues/1901): manual screen-reader review of Q/K/V and the computational spine, plus native breadcrumb semantics.
+- [#1928](https://github.com/JM-Brun/llm-lab/issues/1928): real keyboard, touch-device and screen-reader use of the global menu and resource map.
+- [#416](https://github.com/JM-Brun/llm-lab/issues/416): manual interaction review specific to the concept graph.
+- [#337](https://github.com/JM-Brun/llm-lab/issues/337): rendered crosswalk defects between panorama, resource map, navigation and published destinations.
+
+Reuse existing CI, DOM, Axe, screenshots and browser evidence. Do not create another automated suite or mark real-device/assistive-technology checks complete based on simulation.
+
+#### 5. Continue the calendar as a collection, not a competing curriculum
+
+**Canonical owner: [#1513](https://github.com/JM-Brun/llm-lab/issues/1513).**
+
+PR #2086 is merged; its former “open PR” status in the 2026-12-04 snapshot is stale. The Day 02 Skeleton View pilot remains governed by [#2072](https://github.com/JM-Brun/llm-lab/issues/2072): its outstanding evidence concerns actual horizontal table scrolling on touch/keyboard, print/PDF and JavaScript-disabled reading. Do not extend the component to other days until the pilot's own acceptance checks are satisfied. For each later story, reuse canonical lessons where they meet the learning objective; do not force a new page or publication status.
+
+#### 6. Keep curation and rights work proportional
+
+- [#86](https://github.com/JM-Brun/llm-lab/issues/86) owns the cross-concept source/resource map. Reuse project-specific audits and retain only resources with a defined contribution to a canonical concept or learning outcome.
+- [#156](https://github.com/JM-Brun/llm-lab/issues/156) owns the inventory and rights evidence for embedded visual assets. Its preservation rule remains in force: an uncertain rights status is documented and investigated, not silently “fixed” by removing or replacing an illustration.
+- [#163](https://github.com/JM-Brun/llm-lab/issues/163) owns the explicit licensing decision for project-authored material. Do not select or apply a new licence without owner approval.
+
+These are important maintenance and publication tasks, but they should not displace correctness work on the core learning path.
+
+### Recommended execution order
+
+1. Confirm the current Pages publication run for the 2026-12-08 main commit; inspect the published FR/EN representation and revision pages only after deployment succeeds.
+2. Keep #78 as the single Build crosswalk and clarify the status/evidence of G1b, G2, G8, G9 and E1. Respect the #656 gate.
+3. Advance the P1 provenance/locator refresh in #1211 from the current source files, recording fresh counts and uncertainty.
+4. Continue bounded Understand visual and content reviews through #1729 and #280, prioritizing high-impact transitions rather than broad mechanical refactors.
+5. Record manual accessibility and navigation observations in their existing owner issues when they occur; do not block unrelated source-level work on deferred manual sessions.
+6. Continue calendar, source curation and rights work through #1513, #86, #156 and #163 without creating parallel inventories or duplicate issues.
+
+### Architecture and scope constraints
+
+- The computational spine is already implemented. [#575](https://github.com/JM-Brun/llm-lab/issues/575) and [#584](https://github.com/JM-Brun/llm-lab/issues/584) are closed; do not reopen them or create a second computational graph, validator or route registry.
+- Keep the concept graph, computational graph, Understand guided route and Build implementation path distinct. They answer different questions and are not interchangeable.
+- Understand and Build remain independent learning paths; Practice supports both, Deepen is optional, and Stories remain independent.
+- [#447](https://github.com/JM-Brun/llm-lab/issues/447) is closed as not planned. No external learner pilot or novice-review campaign is currently scheduled; do not claim learner-outcome evidence.
+- Prefer reuse, targeted changes and existing validation workflows. Do not add per-concept automation, a parallel backlog or a new general-purpose visualization framework without a demonstrated need.
