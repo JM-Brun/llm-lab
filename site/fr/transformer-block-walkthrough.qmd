@@ -137,7 +137,7 @@ Le facteur $1/\sqrt{2L}$ tient compte des deux contributions résiduelles par bl
 
 Vient ensuite la création des paramètres : les normalisations démarrent à l'identité (`gamma` à uns, `beta` à zéros), puis quatre matrices `(d, d)` pour les projections Q, K, V et O, et deux matrices pour le MLP (`d → mlp_hidden_dim → d`).
 
-### Changer le nombre de têtes : ce que la configuration change réellement
+## Changer le nombre de têtes : ce que la configuration change réellement
 
 Fixons la largeur résiduelle à $d=64$.
 
