@@ -92,6 +92,12 @@ La tokenisation a donné le même ID aux deux occurrences de `chat`. Avec un enc
 
 [Retrouvez les deux vecteurs d’entrée à partir du même plongement et de deux vecteurs de position](exercises/text-data.qmd#ex-token-to-block-input).
 
+### Pour approfondir
+
+- [RoPE : rotations des requêtes et des clés](rope.qmd) — comprendre la construction d’un mécanisme relatif.
+- [Encodages sinusoïdaux](sinusoidal-positional-encoding.qmd) — retrouver la construction mathématique du mécanisme absolu original.
+- [Masque causal](causal-masking.qmd) — approfondir la contrainte de visibilité, distincte du signal positionnel.
+
 
 ::: {.language-switch}
 **Langue** · [Français](../fr/revision-positional-encoding.qmd) · [English](../en/revision-positional-encoding.qmd)
