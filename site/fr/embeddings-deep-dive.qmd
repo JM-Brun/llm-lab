@@ -105,6 +105,8 @@ L'hypothèse distributionnelle résume une intuition puissante : les unités qui
 
 Ces méthodes produisent typiquement un vecteur statique par entrée lexicale. Le mot *banc* garde ainsi le même vecteur dans « banc de poissons » et « banc public » : le vecteur peut refléter plusieurs usages agrégés, mais il ne se reconfigure pas à chaque phrase.
 
+**Pour voir ces vecteurs plutôt que seulement les définir :** [The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/) de Jay Alammar montre des composantes numériques et des comparaisons de vecteurs statiques sous forme de visualisations. Les [supports de Stanford CS224N](https://web.stanford.edu/class/cs224n/) complètent cette intuition par des exemples de vecteurs et un schéma de fenêtre de contexte pour Word2Vec ([cours 2018, diapositive sur les vecteurs](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture2.pdf) ; [cours 2024, apprentissage par contexte](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1246/slides/cs224n-spr2024-lecture18-nlp-linguistics-philosophy.pdf)). Ces ressources portent sur des représentations statiques et leur apprentissage : leurs valeurs ne sont pas celles de la table d'entrée d'un GPT moderne.
+
 ### 2.3 Représentations contextualisées : la position et la phrase comptent
 
 Les modèles comme ELMo, puis les encodeurs de type BERT et les Transformers, produisent des représentations qui dépendent de la séquence et de la position considérées. Une même entrée lexicale peut conduire à des états différents dans deux contextes.
@@ -172,6 +174,8 @@ La normalisation L2 rend les normes égales à 1 ; dans ce cas, maximiser le pro
 Une projection (PCA, t-SNE, UMAP ou autre) transforme des vecteurs de grande dimension en coordonnées plus faciles à visualiser. Elle sert à explorer, pas à prouver. Les méthodes n'optimisent pas les mêmes propriétés : certaines préservent principalement la variance, d'autres des voisinages locaux ou une structure choisie.
 
 ![Projection schématique d'un espace d'embeddings.](../images/embedding-space-fr.svg){fig-alt="Des vecteurs sont projetés dans un plan abstrait ; les regroupements sont illustratifs et ne garantissent pas une proximité sémantique." fig-cap="Une projection 2D facilite l'exploration, mais ne prouve pas que les distances et groupes visibles existent à l'identique dans l'espace d'origine." width=100%}
+
+Pour comprendre les pièges propres à une méthode de projection, lire [How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/) (Wattenberg, Viégas et Johnson, 2016). L'article montre notamment que certains aspects visuels — tailles de groupes, distances entre groupes ou séparation apparente — peuvent être trompeurs avec t-SNE. **Ces résultats concernent t-SNE** : ils ne doivent pas être transposés tels quels à PCA ou UMAP, qui répondent à d'autres objectifs.
 
 ### 4.3 Voisins proches, graphe et sens
 
