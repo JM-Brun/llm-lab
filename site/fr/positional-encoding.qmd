@@ -99,7 +99,7 @@ Pour comprendre la dépendance au décalage relatif et les conventions de rotati
 - **« L'attention sait naturellement quel token vient en premier. »** L'attention fondée sur le contenu ne porte pas cet ordre à elle seule ; un mécanisme positionnel ou une contrainte structurelle, comme le masque causal, doit le fournir.
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
-- **Pourquoi :** le lookup fournit un vecteur de contenu, pas le rang de l'occurrence. Sans signal positionnel ni contrainte d'ordre, l'auto-attention est équivariante par permutation.
+- **Pourquoi :** le lookup fournit un vecteur de contenu, pas le rang de l'occurrence. Sans signal positionnel ni contrainte d'ordre, l'auto-attention est équivariante par permutation : si l'on réordonne les tokens en entrée, les sorties sont réordonnées de la même façon, sans que le calcul identifie leur rang.
 - **Où :** l'encodage absolu additif intervient à l'entrée ; **RoPE** fait tourner Q et K après projection ; les biais relatifs de **Shaw**, **T5** et **ALiBi** agissent dans le calcul de l'attention, à des endroits différents.
 - **À ne pas confondre :** le masque causal règle la visibilité. Dans les approches NoPE, il peut fournir un ordre implicite, mais pas une coordonnée absolue ni une distance relative explicite.
 :::
