@@ -85,9 +85,7 @@ def load_safetensors_tensor(
     """
     actual_hash = hash_function(path)
     if actual_hash.lower() != spec.sha256.lower():
-        raise ValueError(
-            f"checkpoint SHA-256 mismatch: expected {spec.sha256}, got {actual_hash}"
-        )
+        raise ValueError(f"checkpoint SHA-256 mismatch: expected {spec.sha256}, got {actual_hash}")
 
     try:
         safetensors: Any = import_module("safetensors")
@@ -104,8 +102,7 @@ def load_safetensors_tensor(
         keys = set(checkpoint.keys())
         if spec.tensor_name not in keys:
             raise ValueError(
-                f"checkpoint is missing tensor {spec.tensor_name!r}; "
-                f"available keys: {sorted(keys)}"
+                f"checkpoint is missing tensor {spec.tensor_name!r}; available keys: {sorted(keys)}"
             )
         tensor = np.asarray(checkpoint.get_tensor(spec.tensor_name))
 
