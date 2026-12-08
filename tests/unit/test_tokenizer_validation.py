@@ -1,9 +1,9 @@
 """Tests for exact GPT-2 tokenizer mapping validation."""
 
 import hashlib
-from typing import ClassVar
 import json
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
