@@ -1,7 +1,8 @@
-"""Tests for exact GPT-2 tokenizer mapping validation."""
+""""Tests for exact GPT-2 tokenizer mapping validation."""
 
 import hashlib
 import json
+from importlib.metadata import PackageNotFoundError
 from pathlib import Path
 from typing import ClassVar
 
@@ -70,6 +71,24 @@ def test_exact_tokenizer_mapping_is_accepted(
         "tokenizer_json_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "exact_match": True,
     }
+
+
+def test_injected_encoding_does_not_require_tiktoken_package_metadata(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "tokenizer.json"
+    _write_tokenizer(path)
+
+    def missing_package(_: str) -> str:
+        raise PackageNotFoundError("tiktoken")
+
+    monkeypatch.setattr(
+        "llm_lab.foundations.tokenizer_validation.version", missing_package
+    )
+
+    report = compare_gpt2_tokenizer_mapping(path, encoding=FakeGPT2Encoding())
+
+    assert report.tiktoken_version == "not-installed (injected encoding)"
 
 
 def test_same_vocabulary_size_with_wrong_id_is_rejected(tmp_path: Path) -> None:
