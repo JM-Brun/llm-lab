@@ -105,6 +105,8 @@ The distributional hypothesis captures a powerful intuition: units appearing in 
 
 These methods typically produce a static vector per lexical vocabulary entry. The word *bank* therefore keeps the same vector in “river bank” and “bank account”: the vector may reflect several aggregated uses, but it does not reconfigure itself for each sentence.
 
+**To see these vectors rather than only define them:** Jay Alammar's [The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/) displays numerical components and comparisons of static vectors. [Stanford CS224N course materials](https://web.stanford.edu/class/cs224n/) complement this with vector examples and a context-window diagram for Word2Vec ([2018 lecture, word-vector slide](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture2.pdf); [2024 lecture, context-based learning](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1246/slides/cs224n-spr2024-lecture18-nlp-linguistics-philosophy.pdf)). These resources concern static representations and how they are learned; their values are not those of a modern GPT input embedding table.
+
 ### 2.3 Contextual representations: position and sentence matter
 
 Models such as ELMo, then BERT-like encoders and Transformers, produce representations that depend on the sequence and position being processed. The same lexical input can lead to different states in two contexts.
@@ -172,6 +174,8 @@ L2 normalization makes all norms equal to 1; in that case, maximizing the dot pr
 A projection (PCA, t-SNE, UMAP, or another method) transforms high-dimensional vectors into coordinates that are easier to visualize. It is useful for exploration, not proof. Methods optimize different properties: some mainly preserve variance, others local neighbourhoods or a selected structure.
 
 ![Schematic projection of an embedding space.](../images/embedding-space-en.svg){fig-alt="Vectors are projected into an abstract plane; the clusters are illustrative and do not guarantee semantic proximity." fig-cap="A 2D projection makes exploration easier, but does not prove that visible distances and clusters exist unchanged in the original space." width=100%}
+
+For a detailed account of projection pitfalls, read [How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/) (Wattenberg, Viégas, and Johnson, 2016). It shows how some visual properties — cluster sizes, distances between clusters, or apparent separation — can be misleading with t-SNE. **These findings concern t-SNE** and should not be transferred unchanged to PCA or UMAP, which optimize different objectives.
 
 ### 4.3 Nearest neighbours, graphs, and meaning
 

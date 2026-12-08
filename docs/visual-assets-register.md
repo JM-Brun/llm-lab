@@ -7,7 +7,7 @@
 
 **Pedagogical review contract:** [Pedagogical visual design and review process](pedagogical-visual-design-process.md). This document tracks assets and provenance; the companion process decides whether a visual earns its place, how it should be designed and placed, and how its caption, alternative text and rendered behavior are validated.
 
-## Preservation and decision rule
+**Concept-focused research dossier:** [Embedding-space visual research and pedagogical allocation (2026-12-08)](audits/embedding-space-visual-research-2026-12-08.md) records candidate sources and their proposed destinations across Understand, Deepen, Build, Practice, Review and Stories. Its external links are research references, not embedded assets or reuse permissions; update this register only when an asset is actually embedded, copied, authored, moved or retired.\n\n## Preservation and decision rule
 
 An unknown, unclear, or restrictive licence is an audit finding—not an automatic instruction to remove an illustration. Keep existing illustrations in place while the exact asset, provenance, licence/permission evidence, and intended use are investigated. Do not remove, replace, hide, or disable an existing external illustration solely because rights are uncertain. A later change requires a separate, explicit, documented decision.
 
