@@ -92,6 +92,12 @@ Tokenization assigned the same ID to both occurrences of `chat`. With additive a
 
 [Recover the two input vectors from the same embedding and two position vectors](exercises/text-data.qmd#ex-token-to-block-input).
 
+### Further exploration
+
+- [RoPE: rotating queries and keys](rope.qmd) — understand the construction of a relative mechanism.
+- [Sinusoidal encodings](sinusoidal-positional-encoding.qmd) — revisit the mathematics of the original absolute mechanism.
+- [Causal masking](causal-masking.qmd) — study the visibility constraint, which is distinct from positional information.
+
 
 ::: {.language-switch}
 **Language** · [Français](../fr/revision-positional-encoding.qmd) · [English](../en/revision-positional-encoding.qmd)
