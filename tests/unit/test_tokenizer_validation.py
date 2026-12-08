@@ -47,7 +47,9 @@ def test_gpt2_byte_decoder_is_a_bijection_over_all_bytes() -> None:
     assert set(decoder.values()) == set(range(256))
 
 
-def test_exact_tokenizer_mapping_is_accepted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_exact_tokenizer_mapping_is_accepted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     path = tmp_path / "tokenizer.json"
     _write_tokenizer(path)
     monkeypatch.setattr(
