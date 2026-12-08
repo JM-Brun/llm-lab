@@ -43,6 +43,10 @@ const cases = [
       ...testCase, page, kind: "advent-day",
     }))
   ),
+  // #2072: audit the canonical Skeleton View page in both languages and viewports.
+  ...visualCases.map(testCase => ({
+    ...testCase, page: "surprisal-information-content.html", kind: "skeleton-view",
+  })),
   ...visualCases.map(testCase => ({
     ...testCase, page: "learning-map.html", kind: "learning-map",
   })),
@@ -209,25 +213,29 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
-    const targetedReviewPages = new Set(["exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
+    const targetedReviewPages = new Set(["surprisal-information-content.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
     const sidebarPilotPages = new Set(["text-data.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "queries-keys-values.html"]);
     // A Quarto sidebar change must inspect the linked section entry and its children.
     // they share page-navigation, responsive, and rendered-math assertions.
     // When a sidebar change and this audit script change travel together,
     // keep the browser run focused on the affected section. A script-only
     // change still exercises the broader targeted review profile.
+    const day02SkeletonAuditOnly = changedFiles.length === 2
+      && changedFiles.includes("scripts/site-browser-review.mjs")
+      && changedFiles.includes("site/styles.scss");
     const reviewScriptOnly = changedFiles.includes("scripts/site-browser-review.mjs")
       && !changedFiles.includes("site/_quarto.yml");
     const selectedPages = new Set([
       ...smokePages,
-      ...(reviewScriptOnly || hasSharedChromeChange ? targetedReviewPages : []),
+      ...((reviewScriptOnly && !day02SkeletonAuditOnly) || hasSharedChromeChange ? targetedReviewPages : []),
+      ...(day02SkeletonAuditOnly ? ["surprisal-information-content.html"] : []),
       ...(changedFiles.includes("site/_quarto.yml") ? sidebarPilotPages : []),
       ...changedPages,
     ]);
     for (let i = cases.length - 1; i >= 0; i--) {
       if (!selectedPages.has(cases[i].page)) cases.splice(i, 1);
     }
-    if (reviewScriptOnly) {
+    if (reviewScriptOnly && !day02SkeletonAuditOnly) {
       // A script-only audit change must exercise the full responsive matrix
       // for the tokenizer pages whose coverage this script is responsible for.
       for (const page of [
@@ -481,9 +489,10 @@ async function runCase(testCase, caseIndex) {
   const startedAt = performance.now();
   const { lang, viewport, label, theme, page: pagePath, kind } = testCase;
   const mobileAttention = label === "mobile" && pagePath === "scaled-dot-product-attention.html";
+  const mobileSkeleton = label === "mobile" && pagePath === "surprisal-information-content.html";
   const mobileTraining = label === "mobile" && pagePath === "training-examples.html";
   const context = await browser.newContext({
-    viewport, deviceScaleFactor: 1, colorScheme: theme, hasTouch: mobileAttention,
+    viewport, deviceScaleFactor: 1, colorScheme: theme, hasTouch: mobileAttention || mobileSkeleton,
     reducedMotion: mobileTraining ? "reduce" : "no-preference",
   });
   const page = await context.newPage();
@@ -517,6 +526,150 @@ async function runCase(testCase, caseIndex) {
     await retryAfterNavigation(page, () =>
       page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     );
+
+    if (pagePath === "surprisal-information-content.html") {
+      const review = page.locator(".skeleton-review");
+      await review.waitFor({ state: "visible" });
+      const regions = review.locator(".skeleton-table-scroll[role=\"region\"][tabindex=\"0\"]");
+      const regionCount = await regions.count();
+      if (regionCount !== 2 || await review.locator("table").count() !== 2) {
+        throw new Error(`Skeleton View must expose two labelled scroll regions and two tables; found ${regionCount} regions and ${await review.locator("table").count()} tables.`);
+      }
+      item.skeletonView = { regions: regionCount, tables: 2 };
+
+      if (label === "mobile") {
+        const cdp = await context.newCDPSession(page);
+        try {
+          const scrollChecks = [];
+          for (let index = 0; index < regionCount; index++) {
+            const region = regions.nth(index);
+            await region.focus();
+            const dimensions = await region.evaluate(node => ({
+              clientWidth: node.clientWidth,
+              scrollWidth: node.scrollWidth,
+              maxScrollLeft: node.scrollWidth - node.clientWidth,
+            }));
+            if (dimensions.maxScrollLeft <= 1) {
+              throw new Error(`Skeleton table region ${index + 1} has no horizontal scroll range: ${JSON.stringify(dimensions)}`);
+            }
+
+            for (let step = 0; step < 30; step++) await page.keyboard.press("ArrowRight");
+            const keyboardScrollLeft = await region.evaluate(node => node.scrollLeft);
+            if (keyboardScrollLeft <= 0 ||
+                await region.evaluate(node => node.scrollWidth - node.clientWidth - node.scrollLeft) > 2) {
+              throw new Error(`Keyboard scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${keyboardScrollLeft}).`);
+            }
+
+            await region.evaluate(node => { node.scrollLeft = 0; });
+            // Bring the whole scroll region into the mobile viewport before
+            // dispatching touch input. CDP scroll gestures can silently do nothing
+            // when their origin is outside the visual viewport.
+            await region.scrollIntoViewIfNeeded();
+            await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+            const bounds = await region.boundingBox();
+            if (!bounds || bounds.width < 2 || bounds.height < 2) {
+              throw new Error(`Skeleton table region ${index + 1} has no visible touch target.`);
+            }
+            const touchX = Math.min(bounds.x + bounds.width - 12, viewport.width - 2);
+            const touchY = Math.min(bounds.y + bounds.height / 2, viewport.height - 2);
+            if (touchX <= bounds.x || touchY < 0) {
+              throw new Error(`Skeleton table region ${index + 1} is outside the mobile viewport: ${JSON.stringify({ bounds, viewport })}`);
+            }
+            // Dispatch an actual touch sequence (start → move → end), rather
+            // than Chromium's abstract scroll-gesture shortcut. This exercises
+            // the browser's native overflow scrolling path used on touch screens.
+            let touchScrollLeft = 0;
+            for (let swipe = 0; swipe < 12; swipe++) {
+              const before = await region.evaluate(node => node.scrollLeft);
+              const remaining = dimensions.maxScrollLeft - before;
+              if (remaining <= 2) break;
+              const distance = Math.min(220, remaining + 12);
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: "touchStart",
+                touchPoints: [{ x: touchX, y: touchY, id: 1 }],
+              });
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: "touchMove",
+                touchPoints: [{ x: touchX - distance, y: touchY, id: 1 }],
+              });
+              await cdp.send("Input.dispatchTouchEvent", {
+                type: "touchEnd",
+                touchPoints: [],
+              });
+              await page.waitForFunction(
+                ({ selector, regionIndex, previous }) => {
+                  const node = document.querySelectorAll(selector)[regionIndex];
+                  return node && node.scrollLeft > previous;
+                },
+                { selector: ".skeleton-review .skeleton-table-scroll", regionIndex: index, previous: before },
+                { timeout: 2000 }
+              );
+              touchScrollLeft = await region.evaluate(node => node.scrollLeft);
+            }
+            touchScrollLeft = await region.evaluate(node => node.scrollLeft);
+            if (touchScrollLeft <= 0 ||
+                dimensions.maxScrollLeft - touchScrollLeft > 2) {
+              throw new Error(`Touch scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${touchScrollLeft}, maxScrollLeft=${dimensions.maxScrollLeft}).`);
+            }
+            scrollChecks.push({ region: index + 1, keyboardScrollLeft, touchScrollLeft, maxScrollLeft: dimensions.maxScrollLeft });
+          }
+          item.skeletonView.mobileScrolling = scrollChecks;
+        } finally {
+          await cdp.detach();
+        }
+      }
+
+      if (label === "desktop") {
+        const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport });
+        try {
+          const staticPage = await staticContext.newPage();
+          const staticResponse = await staticPage.goto(url, { waitUntil: "load", timeout: 30000 });
+          if (!staticResponse?.ok()) throw new Error(`No-JavaScript Skeleton View returned HTTP ${staticResponse?.status()}.`);
+          const staticReview = staticPage.locator(".skeleton-review");
+          if (!await staticReview.isVisible() ||
+              await staticReview.locator(".skeleton-table-scroll").count() !== 2 ||
+              await staticReview.locator("table tbody tr").count() < 6) {
+            throw new Error("Skeleton View's core text and both comparison tables must remain readable without JavaScript.");
+          }
+          item.skeletonView.withoutJavaScript = true;
+        } finally {
+          await staticContext.close();
+        }
+
+        await page.emulateMedia({ media: "print" });
+        // A4 width in CSS pixels: measure the actual paper layout, not the desktop viewport.
+        await page.setViewportSize({ width: 794, height: 1123 });
+        const printLayout = await review.evaluate(node => {
+          const regions = [...node.querySelectorAll(".skeleton-table-scroll")];
+          const tables = [...node.querySelectorAll("table")];
+          return {
+            visible: getComputedStyle(node).display !== "none" && getComputedStyle(node).visibility !== "hidden",
+            breakInside: getComputedStyle(node).breakInside,
+            regions: regions.map(region => ({
+              clientWidth: region.clientWidth,
+              scrollWidth: region.scrollWidth,
+              overflowX: getComputedStyle(region).overflowX,
+            })),
+            tables: tables.map(table => ({
+              clientWidth: table.clientWidth,
+              scrollWidth: table.scrollWidth,
+              minWidth: getComputedStyle(table).minWidth,
+            })),
+          };
+        });
+        if (!printLayout.visible ||
+            printLayout.regions.some(region => region.scrollWidth > region.clientWidth + 1) ||
+            printLayout.tables.some(table => table.scrollWidth > table.clientWidth + 1)) {
+          throw new Error(`Skeleton View is clipped or horizontally overflowing in print layout: ${JSON.stringify(printLayout)}`);
+        }
+        const pdf = await page.pdf({ format: "A4", printBackground: true });
+        if (pdf.length < 1000) throw new Error("Skeleton View print export produced an unexpectedly small PDF.");
+        const pdfPath = path.join(OUT, `skeleton-view-${lang}.pdf`);
+        fs.writeFileSync(pdfPath, pdf);
+        item.skeletonView.print = { ...printLayout, pdfBytes: pdf.length, pdfPath };
+        await page.emulateMedia({ media: "screen" });
+      }
+    }
 
     item.title = await page.title();
 

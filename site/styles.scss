@@ -3229,5 +3229,15 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
   .skeleton-review table { min-width: 34rem; font-size: .84rem; }
 }
 @media print {
-  .skeleton-review { break-inside: avoid; box-shadow: none; background: white; }
+  .skeleton-review { break-inside: auto; box-shadow: none; background: white; }
+  /* Scroll containers and the 34rem screen table width must not clip paper output. */
+  .skeleton-review .skeleton-table-scroll { overflow: visible !important; }
+  .skeleton-review table {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+    font-size: .72rem;
+  }
+  .skeleton-review th,
+  .skeleton-review td { overflow-wrap: anywhere; }
 }
