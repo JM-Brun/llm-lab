@@ -78,7 +78,7 @@ project:
     - index.qmd
     - fr/scientific-calendar.qmd
     - fr/advent-calendar-story-day-01.qmd
-    # Keep this draft out of main until the owner approves public rendering.
+    # PR-only render gate: validate FR/EN output before merge; page status remains planned.
     - fr/advent-calendar-story-day-06.qmd
     - fr/advent-calendar-story-day-19.qmd
     - fr/advent-calendar-story-day-20.qmd
