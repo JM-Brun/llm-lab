@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le rappel distingue contenu, ordre, points d’injection et visibilité causale ; cinq cartes de rappel et un exercice de transfert sont disponibles dans la page Practice dédiée."
+      note: "Le rappel distingue contenu, ordre, points d’injection et visibilité causale ; la page Practice propose des expériences contrôlées sur l’ordre implicite et les limites du masque causal."
 tags: ["type:concept-lesson", "destination:understand", "topic:positional-encoding", "level:core", "language:fr", "status:published"]
 -->
 
