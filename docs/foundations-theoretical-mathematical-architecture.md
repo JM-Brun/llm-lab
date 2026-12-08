@@ -544,3 +544,38 @@ This matrix consolidates the audited pages and registry evidence. It is delibera
 - Obtain the manual published-page evidence for the 42-file sample (HTML version, formulas, figures, links, responsive behavior, keyboard and accessibility).
 - Review and accept this matrix with the project owner; explicitly mark each row as covered, partially covered, intentionally out of scope or approved gap.
 - Only after that acceptance, begin Phase 2 by defining the minimum reusable general concepts and relations. The current evidence does not authorize implementation.
+
+
+
+### 14.10 Exercise-layer and mathematical-prerequisite audit (2026-12-08)
+
+This tranche rechecks the boundary between the main Understand lessons, worked exercises, bilingual revision material and engineering notes. It corrects overly binary readings of the provisional matrix: a mathematical object may be explicitly taught in one derivation or exercise without having a reusable general definition, a canonical concept identity or a dedicated lesson.
+
+#### Evidence in the current bilingual sources
+
+| Area | Explicit evidence | Correct interpretation |
+|---|---|---|
+| Probability | \`probabilities\` / \`probabilites\` defines a categorical distribution over the vocabulary, conditional on the prefix, and distinguishes normalization, calibration and factual truth. Exercises compare conditional probabilities with marginal frequencies. | Strong LLM-specific probability treatment. The inspected material does not develop probability spaces, general random variables or a general distribution theory as a coherent sequence. |
+| Expectation and variance | \`attention-score-scaling\` / its FR counterpart derives the variance of a query–key dot product under zero-mean, unit-variance and independence assumptions. It explicitly identifies covariance terms that would appear if dimension-pairs were dependent. | These are genuinely used and derived, not merely named. The treatment remains local to the attention scaling argument; it is not a general statistics lesson. |
+| Dot product and norm | \`cosine-similarity\` / \`similarite-cosinus\` discusses dot product, vector norms, normalization, zero-vector edge cases and the equality of dot product and cosine rankings for normalized vectors. The embedding-space pages introduce vectors as objects in vector space. | Applied vector geometry is more explicit than the earlier matrix wording suggested. General vector spaces, bases, linear maps and inner-product-space structure are still not established as a reusable mathematical sequence. |
+| Derivatives and chain rule | \`gradients\` / \`gradients\` introduces the parameter gradient as partial derivatives, explains backpropagation through the chain rule, and discusses vector/tensor shapes of derivatives. The bilingual exercise collection introduces a concrete Jacobian \(J=\partial z/\partial\theta\) and computes \(J^\top g\). | Partial derivatives and the chain rule are central lesson content; a Jacobian is explicitly introduced in a worked exercise. This is stronger than “not covered”, but does not amount to a general multivariable-calculus treatment or a canonical Jacobian concept. |
+| Finite differences | The gradient lesson derives a numerical verification procedure and discusses the choice of \(\epsilon\), deterministic functions, precision and absolute/relative tolerances. The gradient exercises explain possible disagreement between analytical and numerical gradients. | Numerical differentiation is already taught as a verification technique. The Foundations exercise collection itself notes that a dedicated finite-difference exercise remains to be built; this is a practice gap, not an absence of the method from the lesson. |
+| Floating-point stability | The probability lesson mentions stable softmax/log-softmax. The bilingual Foundations exercise collection asks why direct exponentiation can overflow and works through stable log-sum-exp/log-softmax. | A concrete floating-point failure mode and stabilization technique are covered. General floating-point formats, rounding-error propagation, conditioning and backward/forward stability remain outside the inspected treatment. |
+| Linear algebra and tensors | \`embedding-space\`, \`tensors\`, Q/K/V lessons and exercises teach embedding-table shapes, batch/sequence/vocabulary axes, head reshaping, projections and matrix products. | Strong operational fluency for LLM tensor algebra. The sources do not constitute a general course on vector spaces, linear maps, rank, bases or matrix decompositions. |
+
+#### Corrections to the provisional coverage matrix
+
+1. **Expectation, variance and independence:** change the evidence description from “implicit mathematical use” to “explicit local derivation under stated assumptions”. Keep the general-statistics gap, but do not describe the concepts as absent from teaching.
+2. **Derivative, partial derivative, Jacobian and chain rule:** record partial derivatives and chain rule as explicitly taught in the core gradient lesson; record the Jacobian as explicitly introduced and applied in a worked Foundations exercise. The remaining gap is general formalization and breadth, not first exposure.
+3. **Floating-point arithmetic:** record stable softmax/log-softmax and log-sum-exp overflow as an existing applied numerical-stability treatment. Do not equate this with a general numerical-analysis curriculum.
+4. **Dot product and norm:** record the cosine-similarity lesson as an applied treatment of both. The generic gap concerns broader linear-algebra structure, not the absence of these operations.
+5. **Probability:** retain the distinction between the well-developed categorical/conditional next-token contract and general probability theory. A marginal-frequency exercise is not, by itself, a general random-variable curriculum.
+6. **Finite differences:** distinguish the existing method explanation from the still-missing dedicated practice exercise. Do not label the method itself missing.
+
+#### Pedagogical implication
+
+The current curriculum already follows a useful pattern: introduce a mathematical object where it becomes necessary to understand an LLM mechanism, then deepen it through a worked exercise. A future Foundations component should preserve that contextual motivation while adding reusable definitions only where they materially improve transfer between mechanisms.
+
+This does **not** imply a page per primitive. A compact, cross-linked treatment may be sufficient for several related objects. The appropriate unit of addition should be determined after the Phase 1 acceptance matrix, by identifying which general definitions or assumptions repeatedly have to be reconstructed by learners.
+
+No page, concept, relation, domain, route, destination, renderer, navigation entry or learner-facing source was changed. This is a source-level audit only. The 42-page published HTML review and explicit owner acceptance remain outstanding; Phase 1 remains open.
