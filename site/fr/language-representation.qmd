@@ -147,7 +147,7 @@ Il ne faut donc pas confondre trois objets :
 Le langage doit être représenté par des objets mathématiques que le réseau peut transformer et ajuster. Les **vecteurs appris** rendent certaines régularités linguistiques exploitables par les calculs du modèle ; les couches du Transformer construisent ensuite des états qui dépendent du contexte. Un vecteur n'est pas une définition du sens : c'est un support de calcul appris à partir des usages et de l'objectif d'entraînement.
 :::
 
-## 6. Le parcours des représentations : dimensions et dépendances
+## 6. Le parcours des représentations : dimensions et dépendances {#representation-dimensions-dependencies}
 
 Le passage du texte aux logits peut être résumé par une chaîne d'interfaces. Chaque étape reçoit un objet d'une forme précise et produit un autre objet. Pour un Transformer causal dense, avec un batch de taille $B$ et une séquence de longueur $T$, les dimensions usuelles sont les suivantes.
 
