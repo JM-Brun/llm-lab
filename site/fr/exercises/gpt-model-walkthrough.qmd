@@ -68,7 +68,7 @@ assert logits.shape == (2, 3, 50)     # (B, T, V)
 <details>
 <summary>Afficher les réponses et le raisonnement des questions 4 à 6</summary>
 
-4. La table de tokens passe de $(50,16)$ à $(60,16)$ ; la tête de sortie non liée passe de $(16,50)$ à $(16,60)$ et son biais de $(50)$ à $(60)$. Les blocs, la table de positions $(16,16)$ et les autres paramètres peuvent conserver leurs formes. Les nouvelles lignes/colonnes doivent être initialisées et apprises ; les IDs et le tokenizer doivent être cohérents avec ce nouveau vocabulaire.
+4. La table de tokens passe de $(50,16)$ à $(60,16)$ ; la tête de sortie non liée stockée en $(V,d)$ passe elle aussi de $(50,16)$ à $(60,16)$, et son biais de $(50)$ à $(60)$. Les blocs, la table de positions $(16,16)$ et les autres paramètres peuvent conserver leurs formes. Les nouvelles lignes doivent être initialisées ; dans un modèle entraînable, elles devraient ensuite être apprises. Ici, le modèle de référence ne comporte pas de boucle d'entraînement. Les IDs et le tokenizer doivent être cohérents avec ce nouveau vocabulaire.
 5. La largeur résiduelle change : embeddings de tokens $(50,24)$, embeddings de positions $(16,24)$, projections d'attention, normalisations, projections d'entrée/sortie du MLP et tête de sortie doivent être adaptées. La largeur de tête devient $d_{head}=24/2=12$. Le nombre de lignes de la table de positions reste $T=16$.
 6. La table de positions passe de $(16,16)$ à $(32,16)$. La longueur maximale des activations et le masque causal changent ; les matrices de poids des blocs, dont les projections d'attention et du MLP, gardent leurs formes. Le coût d'exécution augmente avec la longueur de séquence.
 </details>
