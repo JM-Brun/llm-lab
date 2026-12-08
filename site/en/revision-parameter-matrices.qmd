@@ -42,7 +42,7 @@ flowchart TB
   pos["Positional information<br/>architecture-dependent"] --> h0["Initial states H⁽⁰⁾<br/>T × d_model"]
   emb --> h0
   h0 --> hin["Block ℓ input<br/>H⁽ℓ⁾"]
-  subgraph learned["Learned parameters of one head in block ℓ"]
+  subgraph learned["Parameters of one Q head and its associated K/V head"]
     WQ["W_Q<br/>d_model × d_k"]
     WK["W_K<br/>d_model × d_k"]
     WV["W_V<br/>d_model × d_v"]
@@ -71,7 +71,7 @@ flowchart TB
   class ids,emb,pos,h0,hin,Q,K,V,weights,next activation
 ~~~
 
-The diagram shows one attention head: Q, K, and V dimensions are per head. In multi-head implementations, projections may be stored in fused tensors and split into heads afterward.
+The diagram isolates one query head and its associated key/value head. In standard MHA, $H_q=H_{kv}$. In GQA/MQA, there are fewer K/V heads than query heads: one K/V head is shared by multiple query heads ($H_{kv}<H_q$). Implementations may group projections into fused tensors.
 
 **How to read the map:**
 
@@ -100,7 +100,7 @@ $$
 Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
 $$
 
-The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$. This notation abstracts away any block-input normalization. The positional arrow into $H^{(0)}$ illustrates absolute positional embeddings; with RoPE, positional information instead transforms Q and K after their projections. These are architecture-dependent alternatives, not two operations that must always be combined.
+The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$ for this head. In GQA/MQA, the same K/V head can serve multiple Q heads. This notation abstracts away any block-input normalization. The positional arrow into $H^{(0)}$ illustrates absolute positional embeddings; with RoPE, positional information instead transforms Q and K after their projections. These are architecture-dependent alternatives, not two operations that must always be combined.
 
 ### What actually distinguishes them
 
@@ -108,7 +108,7 @@ The resulting shapes are $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T
 
 **WQ, WK, and WV are linear transformations.** They do not directly depend on a token's identity: they are applied to the vector states at all sequence positions.
 
-Within a given block, the same matrices are shared across sequence positions. Successive blocks have their own learned projections. In multi-head attention, each head has distinct projections in the mathematical formulation; implementations may combine them into fused tensors.
+Within a given block, the same matrices are shared across sequence positions. Successive blocks have their own learned projections. **Sharing across heads depends on the architecture:** in standard MHA, each query head has a corresponding K/V head ($H_q=H_{kv}$). In GQA, several query heads share one K/V head ($H_{kv}<H_q$); in MQA, all query heads share a single K/V head. Implementations may group projections into fused tensors.
 
 ## 3. Parameters or activations? {#parameters-vs-activations}
 
@@ -153,7 +153,7 @@ Lookup selects the same row of $E$ for the same ID, with fixed parameters. Conte
 
 </details>
 
-[Test these distinctions with the flashcards](flashcards-parameter-matrices.qmd).
+To place these shapes in the overall learning path, see the [map of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies). [Test these distinctions with the flashcards](flashcards-parameter-matrices.qmd).
 
 ::: {.language-switch}
 **Language** · [Français](../fr/revision-parameter-matrices.qmd) · [English](../en/revision-parameter-matrices.qmd)
