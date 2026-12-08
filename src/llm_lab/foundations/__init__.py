@@ -8,7 +8,8 @@ aligned input/target windows that pretraining consumes, and
 ``decoding_filters`` implements the optional top-k/top-p truncations of
 the decoding deep dive, applied by ``generate`` in sampling mode.
 ``embedding_inspection`` provides small NumPy-only helpers for inspecting
-input embedding rows and cosine neighbours without loading a checkpoint.
+input embedding rows and cosine neighbours. ``checkpoint_inspection`` verifies
+local checkpoint provenance and selectively extracts one Safetensors tensor.
 ``tokenizer`` provides an optional tiktoken adapter for text-to-ID conversion.
 ``gpt2_weights`` maps GPT-2 checkpoint parameters onto the reference model,
 for the reference-parity check and for inference with published weights.
@@ -26,6 +27,7 @@ from typing import Any
 _EXPORTS = {
     "GPT": "gpt",
     "GPT2_SMALL_CONFIG": "gpt2_weights",
+    "GPT2_SMALL_EMBEDDING_SPEC": "checkpoint_inspection",
     "GPTConfig": "gpt_config",
     "TiktokenTokenizer": "tokenizer",
     "TransformerBlock": "transformer_block",
@@ -39,6 +41,7 @@ _EXPORTS = {
     "layer_norm": "gpt_ops",
     "linear": "gpt_ops",
     "load_gpt2_state_dict": "gpt2_weights",
+    "load_gpt2_small_embedding_table": "checkpoint_inspection",
     "scaled_dot_product_attention": "attention",
     "sliding_input_target_pairs": "training_examples",
     "softmax_with_temperature": "attention",
