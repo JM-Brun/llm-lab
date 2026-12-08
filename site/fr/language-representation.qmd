@@ -182,12 +182,14 @@ Voici les formes usuelles des principaux objets. Pour Q, K et V, la forme indiqu
 | IDs de tokens | $(B,T)$ | Un identifiant discret par position |
 | Table d'embeddings $E$ | $(V,d_{model})$ | Une ligne apprise par ID |
 | Lookup $E[IDs]$ | $(B,T,d_{model})$ | Un vecteur de largeur $d_{model}$ par position |
-| Requêtes, clés et valeurs (MHA) | $(B,H,T,d_{head})$ | Les représentations projetées dans chaque tête |
+| Requêtes (MHA/GQA/MQA) | $(B,H_q,T,d_{head})$ | Une tête de requête par tête d'attention |
+| Clés et valeurs (MHA) | $(B,H_q,T,d_{head})$ | En MHA standard, autant de têtes K/V que de têtes de requête |
+| Clés et valeurs (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Moins de têtes K/V que de têtes de requête, avec $H_{kv} < H_q$ |
 | Activations intermédiaires du MLP | $(B,T,d_{ff})$ | La largeur interne de la transformation non linéaire |
 | Flux résiduel et états finaux | $(B,T,d_{model})$ | Une représentation de largeur constante par position |
 | Logits | $(B,T,V)$ | Un score pour chaque token candidat à chaque position |
 
-Dans l'attention multi-tête standard à têtes de même largeur, $H \times d_{head}=d_{model}$. Cette égalité ne doit pas être transposée telle quelle à toutes les variantes. De même, le mécanisme de position dépend de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention. Le lien du schéma entre position et états initiaux est donc conceptuel, pas l'affirmation d'une addition universelle.
+En MHA standard, $H_q=H_{kv}$ et $H_q \times d_{head}=d_{model}$. En GQA/MQA, le nombre de têtes de requête reste $H_q$, mais les clés et valeurs sont partagées entre moins de têtes : $H_{kv}<H_q$. La largeur du flux résiduel est généralement fixée par les projections de requête ; il faut donc distinguer le nombre de têtes Q de celui des têtes K/V. Le mécanisme de position dépend aussi de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention. Le lien du schéma entre position et états initiaux est donc conceptuel, pas l'affirmation d'une addition universelle.
 
 ### Pourquoi l'axe du vocabulaire disparaît-il puis réapparaît-il ?
 
