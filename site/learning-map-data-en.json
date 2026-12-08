@@ -1695,11 +1695,11 @@
       "covered_stages": [],
       "section_headings": [
         "What kind of linearity are we talking about?",
+        "What do activations measure?",
         "1. Three claims that should not be conflated",
         "2. A teaching counterexample: XOR",
         "3. Superposition: more features than dimensions",
-        "4. Features are not always one-dimensional",
-        "5. Why probes can create a misleading impression"
+        "4. Features are not always one-dimensional"
       ],
       "route": {
         "previous": "en/cosine-similarity",
