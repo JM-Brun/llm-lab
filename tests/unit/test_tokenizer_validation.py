@@ -1,4 +1,4 @@
-""""Tests for exact GPT-2 tokenizer mapping validation."""
+"""Tests for exact GPT-2 tokenizer mapping validation."""
 
 import hashlib
 import json
