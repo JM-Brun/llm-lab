@@ -18,12 +18,12 @@ suggested_route:
 hierarchy:
   parents: []
   children: ["fr/rope", "fr/sinusoidal-positional-encoding"]
-related: ["fr/embedding-space", "fr/contextualized-representations", "fr/transformer", "fr/positional-encoding-exercises"]
+related: ["fr/embedding-space", "fr/contextualized-representations", "fr/transformer", "fr/queries-keys-values", "fr/causal-masking", "fr/positional-encoding-exercises"]
 revision_support:
-  status: integrated_sufficient
+  status: companion_sufficient
   evidence:
-    - anchor: revision-summary
-      note: "Le rappel distingue contenu, ordre, points d’injection et visibilité causale ; la page Practice propose des expériences contrôlées sur l’ordre implicite et les limites du masque causal."
+    - aid: fr/revision-positional-encoding
+      note: "La fiche de synthèse récapitule les mécanismes absolus et relatifs, Shaw/T5/ALiBi/RoPE, l’effet des permutations et la distinction entre visibilité causale et ordre implicite dans NoPE."
 tags: ["type:concept-lesson", "destination:understand", "topic:positional-encoding", "level:core", "language:fr", "status:published"]
 -->
 
@@ -102,6 +102,8 @@ Pour comprendre la dépendance au décalage relatif et les conventions de rotati
 - **Où :** l'encodage absolu additif intervient à l'entrée ; **RoPE** fait tourner Q et K après projection ; les biais relatifs de **Shaw**, **T5** et **ALiBi** agissent dans le calcul de l'attention, à des endroits différents.
 - **À ne pas confondre :** le masque causal règle la visibilité. Dans les approches NoPE, il peut fournir un ordre implicite, mais pas une coordonnée absolue ni une distance relative explicite.
 :::
+
+Une [fiche de synthèse sur l’information positionnelle](revision-positional-encoding.qmd) permet de réviser les distinctions essentielles ; la [page d’exercices](exercises/positional-encoding.qmd) les met à l’épreuve avec des questions corrigées.
 
 ## Où se situe cette étape dans le parcours ?
 
