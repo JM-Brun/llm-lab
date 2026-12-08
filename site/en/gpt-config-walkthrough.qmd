@@ -32,7 +32,7 @@ This page is the first stop (1 of 5) of the guided tour of the reference code: t
 ::: {.callout-tip title="Configuration in one minute" #revision-summary}
 The configuration names the dimensions that determine model shapes and groups their constraints in an immutable object. Construction-time validation rejects inconsistent combinations early, with a message identifying the field, before a numerical operation produces a harder-to-diagnose shape error.
 
-The [conceptual map of dimensions and dependencies](../language-representation.qmd#representation-dimensions-dependencies) explains why these fields do not all have the same effect: $V$ sizes token-indexed parameters, $T$ controls position handling, and $d$ determines internal network interfaces.
+The [conceptual map of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies) explains why these fields do not all have the same effect: $V$ sizes token-indexed parameters, $T$ controls position handling, and $d$ determines internal network interfaces.
 :::
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Learning outcomes"}
