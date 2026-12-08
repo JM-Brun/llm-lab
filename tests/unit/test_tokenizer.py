@@ -130,7 +130,7 @@ def test_missing_optional_dependency_has_install_instruction(
 
     monkeypatch.setattr(tokenizer_module, "import_module", missing_package)
 
-    with pytest.raises(ImportError, match="pip install -r docs/requirements-tokenizer-example.txt"):
+    with pytest.raises(ImportError, match=r"pip install -r docs/requirements-tokenizer-example\.txt"):
         TiktokenTokenizer()
 
 
