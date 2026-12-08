@@ -1376,13 +1376,167 @@ def render_prediction_use_comparison(
     return "\n".join([*lines, "", upstream_note, ""])
 
 
+def render_global_conceptual_skeleton(
+    stages: list[ResolvedGuidedRouteStage],
+    transitions: list[ResolvedGuidedRouteTransition],
+    language: str,
+) -> str:
+    """Render the global stage spine and its explicitly authored branch relations."""
+    if language not in {"fr", "en"}:
+        raise ValueError(f"unsupported conceptual-route language: {language!r}")
+    fr = language == "fr"
+    labels = {
+        "fr": {
+            "title": "Fil conceptuel des neuf étapes",
+            "intro": (
+                "Les étapes suivent l’ordre pédagogique. Les détails de chaque étape "
+                "s’ouvrent sans masquer la progression globale."
+            ),
+            "question": "Question",
+            "signature": "Signature",
+            "criterion": "Critère de lecture",
+            "input": "Entrée applicative en amont",
+            "input_note": (
+                "La conception du contexte agit avant chaque appel. Sa place après la génération "
+                "dans l’ordre de lecture est pédagogique : ce n’est ni une quatrième branche de "
+                "la distribution ni une opération exécutée après la génération."
+            ),
+            "branches": "Trois usages de la même distribution",
+            "resources": "Ressources",
+            "symmetric": "Relation explicative, pas un prérequis",
+        },
+        "en": {
+            "title": "Conceptual spine across the nine stages",
+            "intro": (
+                "Stages follow the pedagogical reading order. Each stage can be expanded "
+                "without hiding the overall progression."
+            ),
+            "question": "Question",
+            "signature": "Signature",
+            "criterion": "Reading criterion",
+            "input": "Upstream application input",
+            "input_note": (
+                "Context design acts before each call. Its position after generation in the "
+                "reading order is pedagogical: it is neither a fourth branch of the distribution "
+                "nor an operation performed after generation."
+            ),
+            "branches": "Three uses of the same distribution",
+            "resources": "Resources",
+            "symmetric": "Explanatory relation, not a prerequisite",
+        },
+    }[language]
+    lines = [
+        '<section class="conceptual-route-spine" aria-label="'
+        + escape(labels["title"], quote=True)
+        + '">',
+        f'<h4>{escape(labels["title"])}</h4>',
+        f'<p>{escape(labels["intro"])}</p>',
+        "<ol>",
+    ]
+    for stage in stages:
+        overview = stage.overview
+        if overview is None:
+            raise ValueError(f"{stage.id}: conceptual route stage has no overview")
+        title = escape(stage.title)
+        result = escape(overview.result)
+        question = escape_markdown_text(overview.question)
+        signature = overview.signature.strip()
+        criterion = escape_markdown_text(overview.criterion)
+        lines.extend(
+            [
+                "<li>",
+                f'<details class="conceptual-route-stage" data-stage-id="{escape(stage.id, quote=True)}">',
+                (
+                    f'<summary><a href="#guided-stage-{escape(stage.id, quote=True)}">'
+                    f"{title}</a> — {result}</summary>"
+                ),
+                "",
+                f"**{labels['question']}.** {question}",
+                "",
+                f"**{labels['signature']}.**",
+                "",
+                "$",
+                signature,
+                "$",
+                "",
+                f"**{labels['criterion']}.** {criterion}",
+                "",
+                "</details>",
+                "</li>",
+            ]
+        )
+    lines.extend(["</ol>", "</section>", ""])
+
+    context_stage = next(
+        (stage for stage in stages if stage.prediction_use and stage.prediction_use.phase == "input"),
+        None,
+    )
+    if context_stage is not None:
+        context_title = escape(context_stage.title)
+        context_result = escape(context_stage.overview.result) if context_stage.overview else ""
+        lines.extend(
+            [
+                '<aside class="conceptual-route-input" aria-label="'
+                + escape(labels["input"], quote=True)
+                + '">',
+                f"<strong>{labels['input']} · {context_title}</strong>",
+                f"<p>{context_result}</p>",
+                f"<p>{labels['input_note']}</p>",
+                "</aside>",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            '<section class="conceptual-route-branches" aria-label="'
+            + escape(labels["branches"], quote=True)
+            + '">',
+            f"<h4>{labels['branches']}</h4>",
+            "<ul>",
+        ]
+    )
+    for transition in transitions:
+        arrow = "→" if transition.direction == "directed" else "↔"
+        source = escape(transition.from_stage_title)
+        target = escape(transition.to_stage_title)
+        source_id = escape(transition.from_stage_id, quote=True)
+        target_id = escape(transition.to_stage_id, quote=True)
+        purpose = escape(transition.purpose)
+        resources = " · ".join(
+            f'<a href="{escape(page.href, quote=True)}">{escape(page.title)}</a>'
+            for page in transition.pages
+        )
+        direction_note = (
+            f"<p><em>{labels['symmetric']}</em></p>"
+            if transition.direction == "symmetric"
+            else ""
+        )
+        lines.extend(
+            [
+                f'<li data-transition-id="{escape(transition.id, quote=True)}">',
+                (
+                    f'<strong><a href="#guided-stage-{source_id}">{source}</a> '
+                    f"{arrow} <a href=\"#guided-stage-{target_id}\">{target}</a></strong>"
+                ),
+                f"<p>{purpose}</p>",
+                direction_note,
+                f"<p><strong>{labels['resources']}.</strong> {resources}</p>",
+                "</li>",
+            ]
+        )
+    lines.extend(["</ul>", "</section>", ""])
+    return "\n".join(lines)
+
+
 def render_conceptual_route(
     stages: list[ResolvedGuidedRouteStage],
     visits: list[ConceptualVisit],
     language: str,
     lesson_contracts: dict[str, ResolvedLessonContract],
+    transitions: list[ResolvedGuidedRouteTransition] | None = None,
 ) -> str:
-    """Render three global moves, with the full visit skeleton on demand."""
+    """Render the global conceptual spine, then the existing comparison and lesson details."""
     validate_route_projection(stages)
     stage_order = [stage.id for stage in stages]
     starts = [stage_order.index(stage_id) for _, stage_id, _, _ in ROUTE_PARTS]
@@ -1402,11 +1556,13 @@ def render_conceptual_route(
         parts = separator.join(stage_links)
         lines.append(f"- **{french if fr else english}** · {parts}")
 
+    lines.extend(["", render_global_conceptual_skeleton(stages, transitions or [], language)])
+
     summary = "Comparer les usages" if fr else "Compare uses"
     lines.extend(
         [
             "",
-            "<details>",
+            "<details class=\"conceptual-route-uses\">",
             f"<summary>{summary}</summary>",
             "",
             render_prediction_use_comparison(stages, language, stage_anchor_prefix="guided-stage-"),
@@ -1416,7 +1572,7 @@ def render_conceptual_route(
 
     count = len({visit.page.id for visit in visits})
     label = f"Squelette des {count} leçons" if fr else f"Skeleton of the {count} lessons"
-    lines.extend(["", "<details>", f"<summary>{label}</summary>", ""])
+    lines.extend(["", "<details class=\"conceptual-route-lessons\">", f"<summary>{label}</summary>", ""])
     review_label = "Fiche de révision" if fr else "Review sheet"
     for stage in stages:
         lines.extend([f"**{escape_markdown_text(stage.title)}**", ""])
@@ -1939,7 +2095,9 @@ def prepare_build(language: str) -> dict[Path, str]:
             guided_route, pages, concept_graph["concepts"], computation["nodes"], language
         )
         artifacts[SITE / "includes" / f"generated-conceptual-route-{language}.qmd"] = (
-            render_conceptual_route(guided_route, visits, language, lesson_contracts)
+            render_conceptual_route(
+                guided_route, visits, language, lesson_contracts, guided_transitions
+            )
         )
     artifacts.update(
         prepare_guided_page_context_fragments(
