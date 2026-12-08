@@ -137,6 +137,25 @@ Le facteur $1/\sqrt{2L}$ tient compte des deux contributions résiduelles par bl
 
 Vient ensuite la création des paramètres : les normalisations démarrent à l'identité (`gamma` à uns, `beta` à zéros), puis quatre matrices `(d, d)` pour les projections Q, K, V et O, et deux matrices pour le MLP (`d → mlp_hidden_dim → d`).
 
+### Changer le nombre de têtes : ce que la configuration change réellement
+
+Fixons la largeur résiduelle à $d=64$.
+
+| Configuration MHA | $H_q=H_{kv}$ | $d_{head}=d/H_q$ | Forme des projections Q, K, V et O |
+|---|---:|---:|---:|
+| A | 8 | 8 | $(64,64)$ chacune |
+| B | 4 | 16 | $(64,64)$ chacune |
+
+Dans ce code, les quatre matrices gardent donc la même forme et le même nombre de paramètres. Ce qui change est le **découpage des colonnes** : huit tranches de 8 deviennent quatre tranches de 16. Les sous-problèmes d'attention n'ont plus la même dimension, donc le calcul n'est pas équivalent ; mais les tenseurs qui entrent et sortent du bloc gardent la forme $(B,T,64)$.
+
+**Ce changement ne crée pas du GQA.** Dans l'implémentation de référence, chaque tête de requête possède sa tête clé et sa tête valeur : $H_{kv}=H_q$. Le champ `num_heads` ne configure qu'un nombre commun de têtes Q/K/V.
+
+Pour obtenir du GQA, il faudrait distinguer $H_q$ et $H_{kv}$ dans la configuration et dans le calcul : Q conserve $H_q$ têtes, tandis que les projections K et V ne produisent que $H_{kv}$ têtes, avec une logique explicite de partage entre groupes de requêtes. À $d_{head}$ fixé, leur largeur de sortie devient $H_{kv}d_{head}$ au lieu de $H_qd_{head}$. Changer seulement `num_heads` ne suffit donc pas : ce serait une autre architecture et un autre contrat de paramètres.
+
+::: {.callout-note}
+**Diagnostic rapide.** Si l'on change $H$ à $d$ fixé dans ce code, les formes des matrices Q/K/V/O restent identiques, mais leur partition change. Si l'on veut réduire le nombre de têtes K/V sans réduire les têtes Q, il faut implémenter GQA ; ce n'est pas un réglage déjà disponible dans cette classe.
+:::
+
 ## L'attention : des boucles explicites, pas par accident {#attention-sublayer}
 
 ```python
