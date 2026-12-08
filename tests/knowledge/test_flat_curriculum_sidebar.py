@@ -65,13 +65,13 @@ def _direct_page_paths(items: list[Any]) -> list[str]:
             "fr",
             "Comprendre les LLM",
             "Réviser",
-            ["fr/synthese-entropie.qmd", "fr/revision-information-theory.qmd"],
+            ["fr/synthese-entropie.qmd", "fr/revision-information-theory.qmd", "fr/revision-parameter-matrices.qmd", "fr/flashcards-parameter-matrices.qmd"],
         ),
         (
             "en",
             "Understand LLMs",
             "Review",
-            ["en/entropy-synthesis.qmd", "en/revision-information-theory.qmd"],
+            ["en/entropy-synthesis.qmd", "en/revision-information-theory.qmd", "en/revision-parameter-matrices.qmd", "en/flashcards-parameter-matrices.qmd"],
         ),
     ],
 )
