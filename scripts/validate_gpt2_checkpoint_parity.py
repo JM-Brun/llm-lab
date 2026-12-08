@@ -49,10 +49,7 @@ def main() -> None:
 
     actual_sha256 = sha256_file(checkpoint_path)
     if actual_sha256 != GPT2_SMALL_SHA256:
-        raise ValueError(
-            "checkpoint SHA-256 mismatch: "
-            f"expected {GPT2_SMALL_SHA256}, got {actual_sha256}"
-        )
+        raise ValueError(f"checkpoint SHA-256 mismatch: expected {GPT2_SMALL_SHA256}, got {actual_sha256}")
 
     try:
         import torch
@@ -94,10 +91,7 @@ def main() -> None:
         if getattr(reference.config, name, None) != expected
     }
     if config_mismatches:
-        raise ValueError(
-            "pinned GPT-2 config does not match the reference contract: "
-            f"{config_mismatches}"
-        )
+        raise ValueError(f"pinned GPT-2 config does not match the reference contract: {config_mismatches}")
 
     # Fixed, in-vocabulary token-ID sequences make the comparison deterministic
     # and independent of tokenizer installation. Tokenizer IDs are validated
@@ -110,9 +104,7 @@ def main() -> None:
         dtype=np.int64,
     )
     with torch.no_grad():
-        reference_logits = (
-            reference(torch.from_numpy(token_ids)).logits.detach().cpu().numpy()
-        )
+        reference_logits = reference(torch.from_numpy(token_ids)).logits.detach().cpu().numpy()
     numpy_logits = numpy_model.forward(token_ids)
 
     if numpy_logits.shape != reference_logits.shape:
