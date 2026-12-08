@@ -2,7 +2,7 @@
 
 **Status:** instructional architecture specification for issue [#2118](https://github.com/JM-Brun/llm-lab/issues/2118)  
 **Scope:** text/tokenizer interface, vocabulary-indexed parameters, tensor dimensions, Transformer interfaces, and the consequences of changing a design choice.  
-**Canonical foundations:** [canonical computational spine](canonical-computational-spine.md), [computational graph schema](computational-graph-schema.md), and the existing [tensor lesson](../site/en/tensors.qmd).
+**Canonical foundations:** [canonical computational spine](canonical-computational-spine.md), [computational graph schema](computational-graph-schema.md), and the existing [tensor lesson](../../site/en/tensors.qmd).
 
 ## 1. Purpose
 
