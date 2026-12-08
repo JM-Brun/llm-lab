@@ -1384,7 +1384,6 @@ def render_global_conceptual_skeleton(
     """Render the global stage spine and its explicitly authored branch relations."""
     if language not in {"fr", "en"}:
         raise ValueError(f"unsupported conceptual-route language: {language!r}")
-    fr = language == "fr"
     labels = {
         "fr": {
             "title": "Fil conceptuel des neuf étapes",
@@ -1402,6 +1401,7 @@ def render_global_conceptual_skeleton(
                 "la distribution ni une opération exécutée après la génération."
             ),
             "branches": "Trois usages de la même distribution",
+            "branches_note": "Ces liens expliquent des relations entre opérations ; ils ne définissent pas une chaîne de prérequis.",
             "resources": "Ressources",
             "symmetric": "Relation explicative, pas un prérequis",
         },
@@ -1421,6 +1421,7 @@ def render_global_conceptual_skeleton(
                 "nor an operation performed after generation."
             ),
             "branches": "Three uses of the same distribution",
+            "branches_note": "These links explain relationships between operations; they do not define a prerequisite chain.",
             "resources": "Resources",
             "symmetric": "Explanatory relation, not a prerequisite",
         },
@@ -1493,6 +1494,7 @@ def render_global_conceptual_skeleton(
             + escape(labels["branches"], quote=True)
             + '">',
             f"<h4>{labels['branches']}</h4>",
+            f"<p>{labels['branches_note']}</p>",
             "<ul>",
         ]
     )
