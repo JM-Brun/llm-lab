@@ -1477,9 +1477,7 @@ def render_global_conceptual_skeleton(
                 "<li>",
                 f'<details class="conceptual-route-stage" '
                 f'data-stage-id="{escape(stage.id, quote=True)}">',
-                (
-                    f"<summary><strong>{title}</strong> — {concept_summary}</summary>"
-                ),
+                (f"<summary><strong>{title}</strong> — {concept_summary}</summary>"),
                 "",
                 f"**{labels['result']}.** {result}",
                 "",
