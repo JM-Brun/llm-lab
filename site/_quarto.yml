@@ -371,6 +371,10 @@ project:
     - en/revision-text-data.qmd
     - fr/revision-embedding-space.qmd
     - en/revision-embedding-space.qmd
+    - fr/revision-parameter-matrices.qmd
+    - en/revision-parameter-matrices.qmd
+    - fr/flashcards-parameter-matrices.qmd
+    - en/flashcards-parameter-matrices.qmd
     - fr/revision-positional-encoding.qmd
     - en/revision-positional-encoding.qmd
     - fr/revision-contextualized-representations.qmd
@@ -499,6 +503,8 @@ website:
             - fr/revision-language-representation.qmd
             - fr/revision-text-data.qmd
             - fr/revision-embedding-space.qmd
+            - fr/revision-parameter-matrices.qmd
+            - fr/flashcards-parameter-matrices.qmd
             - fr/revision-positional-encoding.qmd
             - fr/revision-contextualized-representations.qmd
             - fr/revision-transformer.qmd
@@ -779,6 +785,8 @@ website:
             - en/revision-language-representation.qmd
             - en/revision-text-data.qmd
             - en/revision-embedding-space.qmd
+            - en/revision-parameter-matrices.qmd
+            - en/flashcards-parameter-matrices.qmd
             - en/revision-positional-encoding.qmd
             - en/revision-contextualized-representations.qmd
             - en/revision-transformer.qmd
