@@ -23,7 +23,7 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 3 | `text-data` | Source-level audit | Keep; reconcile stale source-dossier example |
 | 4 | `embedding-space` | Source-level audit | Keep; expose the FR Practice link consistently; decide whether localized worked examples are intentional |
 | 5 | `positional-encoding` | Source-level audit | Keep; consider making the Shaw-style relative-vector mechanism visible in the comparison table/figure |
-| 6 | `contextualized-representations` | Not yet audited here | Reuse contextualized research and pedagogical audits |
+| 6 | `contextualized-representations` | Source-level audit | Keep; existing causal-boundary example and caveats are well placed |
 | 7 | `transformer` | Not yet audited here | Respect system-overview / mechanism boundary |
 | 8 | `queries-keys-values` | Not yet audited here | Reuse Q/K/V source reviews |
 | 9 | `scaled-dot-product-attention` | Not yet audited here | Keep score-scaling derivations in Deepen |
@@ -283,6 +283,54 @@ Source-level inspection only. Live layout, mobile rendering, figure scaling, key
 ### Decision
 
 **Keep; no refactor or new page justified.** Consider a small clarification for the Shaw-style relative-vector mechanism in the summary table or figure caption. Keep the technical derivations and architecture-specific variants in Deepen. No new source ingestion is needed.
+
+---
+
+## 6. Contextualized representations — `fr/contextualized-representations`
+
+**Contract:** third lesson in the `representations` stage. Explain why two occurrences of the same token can have different hidden states by separating the token ID, initial lookup, position, accessible prefix and network transformations.
+
+### Fit and scientific content
+
+The page is closely aligned with the route and has a particularly useful controlled argument:
+
+- It explicitly assumes a shared token ID for the two uses of *situation*, preventing tokenizer segmentation from being confused with contextualization.
+- It distinguishes the identical initial lookup from later hidden states.
+- It states that position and context are handled after lookup, with architecture-dependent positional mechanisms.
+- It fixes the target position, token ID and model parameters, then varies only the accessible prefix.
+- It gives the causal invariant: changing the accessible past may change the state; changing a strictly future token must not change that state in a correctly masked causal GPT.
+- It explicitly rejects the stronger claim that contextualization guarantees human-readable semantic clusters or a uniquely interpretable attention head.
+- It correctly places Q/K/V projections inside the attention sub-blocks of Transformer layers, not after contextualized representations.
+
+The controlled A/B/C table (reference, past changed, future changed) is a strong teaching device because it turns “context matters” into a testable dependency statement. The distinction between lookup, positional processing and contextual hidden states is consistent with the preceding two lessons.
+
+### Source comparison and evidence
+
+The existing [contextualized-representations research audit](contextualized-representations-research-audit-2026-11-26.md) and [Understand representations intellectual-contribution audit](../source-syntheses/understand-representations-intellectual-contributions-audit-2026-11.md) are the canonical syntheses. No new source ingestion is warranted.
+
+| Source | Contribution | Boundary |
+|---|---|---|
+| Peters et al. (2018), ELMo | Historical antecedent: learned contextualized word representations from a bidirectional language model | ELMo is a biLSTM, not a GPT/Transformer mechanism |
+| Ethayarajh (2019) | Empirical measures of contextuality and anisotropy in ELMo, BERT and GPT-2; layer-dependent contextual specificity in the studied models | Metrics and results are study-specific; not direct evidence of semantic correctness or a clean human sense partition |
+| Tenney, Das & Pavlick (2019) | Probing results on where linguistic information is decodable across BERT layers, with evidence of dynamic processing | Probing decodability is not proof of causal use; results are BERT-specific |
+| Rushang Chauhan, *Embeddings: The Bridge Between Tokens and Context* | Accessible visual bridge and inspiration for the page's initial-vector/context contrast | Secondary pedagogical source; no permission to reuse its illustration is implied |
+| 3Blue1Brown and related visual explainers | Intuitive visual treatment of Transformer computation and context | Useful for visual comparison, not a substitute for the causal dependency argument |
+
+The page's figure explicitly identifies itself as an illustration inspired by Ethayarajh, not measured vectors. The empirical measures, anisotropy, probing, sub-layer decomposition and SAE/interpretability material are correctly allocated to the existing Deepen page and optional Practice activity.
+
+### Placement and visual quality
+
+The core lesson does not expand into a full account of attention, MLP sublayers, probing or mechanistic interpretability. It gives the minimum conceptual mechanism and directs readers to the Transformer, Q/K/V and attention pages. The Practice page owns the controlled perturbation and optional SAE/Neuronpedia investigation; the latter is clearly optional rather than a core prerequisite.
+
+The original figure and mobile variant explain the shared lookup and divergent contextual states. The additional pipeline stepper locates the transformation relative to embeddings and Transformer blocks. These visuals have complementary functions and should be retained.
+
+### Validation status
+
+The source-level research audit records a historical full Quarto/browser review for PR #1728's final head, including bilingual browser review and screenshots. This is useful prior evidence, but it is not a fresh inspection of the current published page. It does not establish learner outcomes or a separate human review of every screenshot.
+
+### Decision
+
+**Keep; no substantive content change justified.** The causal boundary, shared-ID assumption and epistemic caveat are distinctive and appropriately placed. Reuse the existing research and intellectual-contribution audits; do not create another source synthesis or add research-level material to the core lesson.
 
 ---
 
