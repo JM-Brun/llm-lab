@@ -1,0 +1,168 @@
+---
+title: "Quantizing LLM weights: from real values to integer codes"
+subtitle: "Scale, saturation, and the precision trade-off"
+description-meta: "Build a symmetric 4-bit quantization example, calculate reconstruction error, and understand calibration and deployment limits."
+keywords: ["type:deep-dive", "destination:deepen", "topic:quantization", "level:advanced", "language:en", "status:planned"]
+lang: en
+toc: true
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/quantization"
+summary: "Symmetric weight quantization: scale calculation, rounding, clipping, reconstruction error, and inference implications."
+scope: "Derives and implements a scalar 4-bit symmetric quantization example; distinguishes numerical format, calibration, method family, and hardware execution."
+purpose: "Enable readers to reconstruct quantization and dequantization, interpret the introduced error, and avoid conflating storage reduction with acceleration."
+domain: "inference-efficiency"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["en/compression-revision", "en/llm-computational-complexity"]
+tags:
+  - "type:deep-dive"
+  - "destination:deepen"
+  - "topic:quantization"
+  - "level:advanced"
+  - "language:en"
+  - "status:planned"
+-->
+
+::: {.chapter-lead}
+A floating-point weight can be replaced by a small integer code and a reconstruction rule. The representation becomes more compact, but rounding, possible saturation, and execution-format constraints introduce trade-offs.
+:::
+
+## What does it mean to quantize a weight?
+
+A model learns real-valued parameters, usually stored in a floating-point format such as FP16, BF16, or FP32. Quantization replaces these values with codes from a finite set, while retaining the information needed to reconstruct an approximation.
+
+A common affine form is:
+
+$$
+q = \operatorname{clip}_{[q_{\min},q_{\max}]}
+\left(\operatorname{round}\left(\frac{x}{s}\right)+z\right),
+\qquad
+\hat{x}=s(q-z),
+$$
+
+where $x$ is the original weight, $q$ its integer code, $s>0$ the scale, $z$ the zero-point, and $\hat{x}$ the reconstructed value. Clipping bounds the code to the representable range. The integer code is therefore not enough to recover the floating-point value: reconstruction also requires the scale, zero-point, their granularity, and the rounding convention.
+
+In **symmetric** quantization, we set $z=0$ and use a symmetric code range. This page deliberately uses the narrow signed range $[-7,7]$ for a 4-bit example. A signed 4-bit two's-complement integer can represent $[-8,7]$; code $-8$ is left unused here to preserve symmetry around zero. This pedagogical choice is not a universal convention for all INT4 formats.
+
+## Reconstruct the calculation
+
+Consider five synthetic weights:
+
+$$
+x=(-1.08,\;-0.43,\;0.17,\;0.86,\;1.73).
+$$
+
+Suppose a separate calibration set led us to select amplitude $a=1.40$. The scale is then:
+
+$$
+s=\frac{a}{7}=0.20.
+$$
+
+We quantize by rounding to the nearest integer and then clipping:
+
+$$
+q=\operatorname{clip}_{[-7,7]}\left(\operatorname{round}(x/s)\right),
+\qquad \hat{x}=sq.
+$$
+
+| Weight $x$ | $x/s$ | Code $q$ | Reconstruction $\hat{x}$ | Error $\hat{x}-x$ |
+|---:|---:|---:|---:|---:|
+| -1.08 | -5.40 | -5 | -1.00 | +0.08 |
+| -0.43 | -2.15 | -2 | -0.40 | +0.03 |
+| 0.17 | 0.85 | 1 | 0.20 | +0.03 |
+| 0.86 | 4.30 | 4 | 0.80 | -0.06 |
+| 1.73 | 8.65 | 7 | 1.40 | -0.33 |
+
+Four values incur only rounding error. The last exceeds the selected amplitude, so its code is saturated at $7$. This is **clipping**. Its reconstruction error is much larger than the errors on the other four values.
+
+For these five values:
+
+$$
+\operatorname{MAE}=\frac{1}{5}\sum_i|\hat{x}_i-x_i|=0.106,
+$$
+
+$$
+\operatorname{MSE}=\frac{1}{5}\sum_i(\hat{x}_i-x_i)^2=0.02414,
+\qquad
+\max_i|\hat{x}_i-x_i|=0.33.
+$$
+
+These metrics describe reconstruction of this vector only. They measure neither perplexity change, generation quality, nor a model's inference speed.
+
+### The calibration threshold is a trade-off
+
+The value $a=1.40$ does not come from the evaluated vector: it represents a threshold selected using a separate calibration set. A later value may exceed that threshold and be saturated. Increasing the threshold reduces clipping risk, but also increases the step size $s$ and can reduce resolution around zero.
+
+As a counterfactual, choosing $s=1.73/7\approx0.24714$ from the maximum of the evaluated vector would avoid clipping here and yield an MAE of about $0.0703$. But this choice uses the maximum value of the very set being evaluated. It is not a general calibration procedure or a fair experimental comparison.
+
+## A minimal PyTorch implementation
+
+The following code reproduces the calculation. It uses an 8-bit integer tensor to store codes for convenience; **it does not pack two 4-bit codes into one byte** and is therefore not a complete INT4 checkpoint format.
+
+~~~python
+import torch
+
+weights = torch.tensor([-1.08, -0.43, 0.17, 0.86, 1.73])
+calibration_amplitude = 1.40
+qmin, qmax = -7, 7
+
+scale = calibration_amplitude / qmax
+codes = torch.clamp(
+    torch.round(weights / scale), min=qmin, max=qmax
+).to(torch.int8)
+reconstructed = codes.to(weights.dtype) * scale
+errors = reconstructed - weights
+
+print("codes:", codes.tolist())
+print("reconstructed:", reconstructed.tolist())
+print("MAE:", errors.abs().mean().item())
+print("MSE:", errors.square().mean().item())
+print("max error:", errors.abs().max().item())
+~~~
+
+Expected output:
+
+~~~text
+codes: [-5, -2, 1, 4, 7]
+reconstructed: [-1.0, -0.4, 0.2, 0.8, 1.4]
+MAE: 0.106
+MSE: 0.02414
+max error: 0.33
+~~~
+
+The calculation is deliberately scalar and readable. In a model, weights are tensors; the scale may be shared per tensor, per channel, or per group. Granularity changes the amount of metadata to store and the distribution of quantization errors. The code above does not implement INT4 packing, checkpoint formats, or compute kernels.
+
+## Do not conflate format, method, and execution
+
+Three independent questions matter:
+
+1. **Which operands are quantized?** *Weight-only* quantization changes weights, while W8A8 describes a setup in which both weights and activations use 8-bit representations. W4A16 means 4-bit weights and 16-bit activations. These notations describe operand precision, not algorithms.
+2. **When does quantization happen?** Post-training quantization (PTQ) is applied after training, sometimes with calibration. Quantization-aware training (QAT) accounts for quantization effects during training or adaptation.
+3. **How does the runtime execute the model?** Storage format, available kernels, hardware, batch size, and context length determine whether reduced-precision representations actually accelerate computation.
+
+GPTQ and AWQ are examples of post-training *weight-only* quantization. GPTQ uses approximate second-order information and error compensation across weights; AWQ uses activation statistics to identify salient channels and apply equivalent scaling to reduce quantization error. SmoothQuant targets a different setup: W8A8 PTQ that moves part of the difficulty caused by activation outliers into the weights. These methods are not interchangeable.
+
+KV-cache quantization concerns another budget: temporary memory used during generation, not directly the checkpoint's weight file. The [compression and LLMs revision sheet](compression-revision.qmd) distinguishes these budgets; [computational complexity and parallelism](llm-computational-complexity.qmd) examines memory and compute costs.
+
+## What bit width does not guarantee
+
+For the same number of parameters, moving from 16-bit floating-point storage to genuinely packed 4-bit codes divides the raw code volume by four. A real checkpoint also contains scales, possible zero-points, metadata, alignment, and packing choices. Inference working memory may additionally include activations, buffers, and the KV cache.
+
+Fewer bits can reduce checkpoint size and memory transfers. They do not guarantee a proportional speedup: a runtime may need to dequantize values, a suitable kernel may be unavailable, or another resource may be the bottleneck. Format and kernel compatibility depend on software versions and hardware; the [vLLM quantization documentation](https://docs.vllm.ai/en/stable/features/quantization/) is an evolving support matrix, not a timeless property of an algorithm.
+
+Finally, a low MAE on a handful of weights does not guarantee a small change in model outputs. Errors can propagate through matrix multiplications and nonlinear layers. Evaluate the full model under an explicit protocol: same model, tokenizer, data, metric, backend, hardware, and generation settings.
+
+## Technical references
+
+- Frantar et al., [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323) — post-training weight quantization and error compensation.
+- Lin et al., [AWQ: Activation-aware Weight Quantization](https://proceedings.mlsys.org/paper_files/paper/2024/hash/42a452cbafa9dd64e9ba4aa95cc1ef21-Abstract-Conference.html) — weight-only quantization guided by activation statistics.
+- Xiao et al., [SmoothQuant](https://proceedings.mlr.press/v202/xiao23c.html) — W8A8 PTQ and activation-outlier handling.
+- [PyTorch — Quantization support](https://docs.pytorch.org/docs/stable/quantization-support) and [per-channel quantization](https://docs.pytorch.org/docs/stable/generated/torch.quantize_per_channel.html) — scales, zero-points, and granularity.
+- [vLLM — Quantization](https://docs.vllm.ai/en/stable/features/quantization/) — runtime formats and hardware compatibility.
