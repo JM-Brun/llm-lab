@@ -44,28 +44,6 @@ No. The input text stays fixed. Token boundaries, the number of tokens, and thei
 
 </details>
 
-## A second question to check the mental model
-
-Why is ID `31373` not “larger” or “closer in meaning” than ID `995`?
-
-<details>
-<summary>Show the answer</summary>
-
-An ID is a label that indexes a vocabulary entry. Its numeric value expresses neither a distance nor a semantic quantity. The corresponding row of the matrix supplies the initial vector.
-
-</details>
-
-## Check the initial lookup
-
-Why do two occurrences of the same ID retrieve the same initial vector even though their later representations may differ?
-
-<details>
-<summary>Show the answer</summary>
-
-Lookup reads the same embedding-matrix row for a given ID. Position and context enter later model computations, so they can produce different contextualized states.
-
-</details>
-
 ## Distinguish encoding from tokenizer training
 
 Does submitting a prompt train or fit the tokenizer?
