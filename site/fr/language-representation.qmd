@@ -147,7 +147,78 @@ Il ne faut donc pas confondre trois objets :
 Le langage doit être représenté par des objets mathématiques que le réseau peut transformer et ajuster. Les **vecteurs appris** rendent certaines régularités linguistiques exploitables par les calculs du modèle ; les couches du Transformer construisent ensuite des états qui dépendent du contexte. Un vecteur n'est pas une définition du sens : c'est un support de calcul appris à partir des usages et de l'objectif d'entraînement.
 :::
 
-## 6. La suite du parcours
+## 6. Le parcours des représentations : dimensions et dépendances
+
+Le passage du texte aux logits peut être résumé par une chaîne d'interfaces. Chaque étape reçoit un objet d'une forme précise et produit un autre objet. Pour un Transformer causal dense, avec un batch de taille $B$ et une séquence de longueur $T$, les dimensions usuelles sont les suivantes.
+
+```{mermaid}
+flowchart TD
+    A["Texte brut"] --> B["Tokenizer et vocabulaire"]
+    B --> C["IDs : (B, T)"]
+    C --> D["Lookup dans E : (V, d_model)"]
+    D --> E["Vecteurs initiaux : (B, T, d_model)"]
+    P["Mécanisme de position"] --> F["États initiaux : (B, T, d_model)"]
+    E --> F
+    F --> G["N_layers blocs Transformer"]
+    G --> H["États finaux : (B, T, d_model)"]
+    H --> I["Projection de sortie : d_model vers V"]
+    I --> J["Logits : (B, T, V)"]
+```
+
+| Symbole | Ce qu'il compte | Où intervient-il ? |
+|---|---|---|
+| $V$ | Nombre de tokens du vocabulaire | IDs valides, lignes de $E$, classes de sortie |
+| $T$ | Nombre de positions dans la séquence | Axes des activations, attention, masque causal |
+| $d_{model}$ | Largeur du flux résiduel | Embeddings, états cachés, interfaces des blocs |
+| $H$ | Nombre de têtes de requête | Décomposition de l'attention |
+| $d_{head}$ | Largeur d'une tête | Projections Q, K et V |
+| $d_{ff}$ | Largeur intermédiaire du MLP | Activations internes du MLP |
+| $N_{layers}$ | Nombre de blocs empilés | Profondeur du réseau, pas un axe d'activation |
+
+Dans l'attention multi-tête standard à têtes de même largeur, $H \times d_{head}=d_{model}$. Cette égalité ne doit pas être transposée telle quelle à toutes les variantes : en GQA ou MQA, le nombre de têtes K/V est inférieur au nombre de têtes de requête. De même, le mécanisme de position dépend de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention.
+
+### Pourquoi l'axe du vocabulaire disparaît-il puis réapparaît-il ?
+
+La matrice d'embeddings a la forme $E \in \mathbb{R}^{V \times d_{model}}$. Le lookup utilise chaque ID comme indice de ligne et produit un tenseur $(B,T,d_{model})$. Le vocabulaire n'est donc pas un axe des activations qui traversent les blocs Transformer. Après le dernier bloc, la projection de sortie transforme chaque état de largeur $d_{model}$ en $V$ scores : les logits ont la forme $(B,T,V)$.
+
+Les deux extrémités doivent respecter le même dictionnaire d'IDs : l'ID $i$ sélectionne l'embedding du token $i$ à l'entrée et le logit $i$ évalue ce même token à la sortie. Si les poids sont liés (*weight tying*), la tête de sortie réutilise la matrice d'embeddings transposée ; sinon, elle possède ses propres paramètres indexés par le vocabulaire.
+
+### Si l'on change un élément, que faut-il adapter ?
+
+```{mermaid}
+flowchart TD
+    T["Règles du tokenizer"] --> V["Vocabulaire et mapping des IDs"]
+    V --> E["Lignes de la table E"]
+    V --> O["Colonnes de la projection de sortie"]
+    D["d_model"] --> E
+    D --> A["Projections d'attention et flux résiduel"]
+    D --> M["Interfaces du MLP"]
+    D --> O
+    H["Configuration des têtes"] --> A
+    F["d_ff"] --> M
+    L["T et limite de contexte"] --> P["Masque, positions, cache et mémoire"]
+    N["N_layers"] --> R["Empilement des blocs"]
+    E --> R
+    A --> R
+    M --> R
+    R --> O
+```
+
+| Changement | Ce qui doit être adapté ou vérifié | Ce qui peut souvent rester inchangé |
+|---|---|---|
+| Nouveau tokenizer ou nouvelle segmentation | Séquences d'IDs, vocabulaire, paramètres indexés par token et correspondance entrée/sortie | Dimensions internes des blocs |
+| Nouvelle taille $V$ | Nombre de lignes de $E$, dimension vocabulaire de la tête de sortie, biais éventuels et métadonnées | $d_{model}$ et blocs Transformer |
+| Permutation des IDs | Même permutation sur les lignes d'embeddings, colonnes de sortie, biais et états de l'optimiseur | Calcul interne du Transformer |
+| Nouvelle largeur $d_{model}$ | Embeddings, résiduel, projections d'attention, MLP, normalisations et tête de sortie | Vocabulaire et tokenizer |
+| Nouvelle longueur $T$ | Masque, positions, limites de contexte, cache KV et budget mémoire/calcul | $V$ et généralement les formes des poids des blocs |
+| Nouvelle configuration $H$ ou $d_{ff}$ | Projections d'attention ou dimensions intermédiaires du MLP | Tokenizer et vocabulaire |
+| Nouveau nombre de blocs | Profondeur et paramètres des blocs ajoutés | Interface externe des blocs existants |
+
+Une permutation cohérente de tous les paramètres indexés par token peut préserver la fonction du modèle. En revanche, changer la segmentation ou ajouter des tokens n'est pas une simple permutation : les associations apprises peuvent ne plus correspondre et les nouveaux paramètres doivent être initialisés puis entraînés ou adaptés. Modifier $d_{model}$ est beaucoup plus profond qu'augmenter $T$ : le premier change les interfaces de nombreuses matrices, tandis que le second concerne d'abord le traitement des positions et les ressources d'exécution.
+
+Pour les formes détaillées, les conventions de stockage et les exemples PyTorch, voir [la référence sur les tenseurs](tensors.qmd). Cette page donne la carte d'ensemble ; elle ne remplace ni les leçons dédiées ni la référence technique.
+
+## 7. La suite du parcours
 
 Nous pouvons maintenant étudier chaque étape sans confondre sa fonction :
 
