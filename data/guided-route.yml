@@ -63,6 +63,7 @@ stages:
     compact_title: {fr: "Encoder", en: "Encode"}
     conceptual_focus:
       language-representation:
+        # Preview the conceptual bridge; detailed mechanisms remain in the linked core lessons.
         visit: preview
         mobilizes: ["concept:token"]
         objects: ["concept:token-id", "concept:token-embedding", "concept:contextualized-representation"]
