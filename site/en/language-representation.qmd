@@ -236,6 +236,25 @@ A consistent permutation of all token-indexed parameters can preserve the model'
 
 For detailed shapes, storage conventions, and PyTorch examples, see [the tensor reference](tensors.qmd). This page provides the overview; it does not replace the dedicated lessons or technical reference.
 
+### Two changes that must not be confused: segmentation and renumbering
+
+Take a fictional miniature vocabulary. It is not a real tokenizer; it isolates the interface contracts.
+
+**Case A — changing segmentation.** Tokenizer A may encode “reread” as two tokens, `["re", "read"]`, while tokenizer B produces one token, `["reread"]`. For this fragment, the number of positions changes from $T=2$ to $T=1$. This is not an ID permutation: the represented units are different. The new vocabulary and ID mapping must be defined, token-indexed input and output parameters must be adapted, and the model must then be trained or adapted to learn the new associations. The internal block width $d_{model}$ can remain unchanged; however, activations now carry a different sequence, and positions no longer correspond one-to-one.
+
+**Case B — renumbering without changing tokens.** Suppose the tokenizer preserves exactly the same units but swaps IDs 3 and 8. This is a bijection $\pi$ over IDs. To preserve the same function, apply this permutation everywhere an ID denotes a token:
+
+- permute embedding-table rows: $E'[\pi(i)] = E[i]$;
+- permute the output-projection columns (or rows, depending on storage convention), and any output bias, in the same way;
+- replace every target ID $i$ by $\pi(i)$ in the data and labels;
+- also permute optimizer states associated with those parameters (for example Adam moments) if training resumes.
+
+The internal Transformer-block parameters and positional parameters remain unchanged. The logits are merely reordered: $z'_{\pi(i)}=z_i$. After applying the same permutation, the distribution and predictions therefore correspond token by token. If any one of these permutations is missing, the equivalence is broken.
+
+::: {.callout-important}
+**Reading criterion.** A bijective renumbering changes labels, not units or computation; a new segmentation changes the units and potentially the number of positions. The former can preserve the exact function if every token-indexed object is permuted consistently. The latter generally requires learned adaptation, not just reindexing.
+:::
+
 ## 7. Where the learning path goes next
 
 We can now study each step without confusing its role:
