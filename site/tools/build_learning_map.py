@@ -1394,6 +1394,7 @@ def render_global_conceptual_skeleton(
             ),
             "question": "Question",
             "result": "Résultat",
+            "concepts": "Notions et objets étudiés",
             "signature": "Signature",
             "criterion": "Critère de lecture",
             "input": "Entrée applicative en amont",
@@ -1419,6 +1420,7 @@ def render_global_conceptual_skeleton(
             ),
             "question": "Question",
             "result": "Result",
+            "concepts": "Concepts and objects studied",
             "signature": "Signature",
             "criterion": "Reading criterion",
             "input": "Upstream application input",
@@ -1453,11 +1455,14 @@ def render_global_conceptual_skeleton(
         question = escape_markdown_text(getattr(overview.question, language))
         signature = overview.signature.strip()
         criterion = escape_markdown_text(getattr(overview.criterion, language))
+        stage_visits = [visit for visit in visits if visit.stage_id == stage.id]
         stage_concepts: list[str] = []
+        concept_lines = []
         concept_marker = "](learning-map.html#mode=concepts&concept="
-        for visit in visits:
-            if visit.stage_id != stage.id:
-                continue
+        for visit in stage_visits:
+            mobilized = " + ".join(visit.mobilizes)
+            studied = " + ".join(visit.objects)
+            concept_lines.append(f"- {mobilized} → {studied}" if mobilized else f"- {studied}")
             for reference in (*visit.mobilizes, *visit.objects):
                 if concept_marker in reference and reference not in stage_concepts:
                     stage_concepts.append(reference)
@@ -1482,6 +1487,10 @@ def render_global_conceptual_skeleton(
                 f"**{labels['result']}.** {result}",
                 "",
                 f"**{labels['question']}.** {question}",
+                "",
+                f"**{labels['concepts']}.**",
+                "",
+                *concept_lines,
                 "",
                 f"**{labels['signature']}.**",
                 "",
