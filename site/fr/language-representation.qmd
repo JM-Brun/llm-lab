@@ -90,19 +90,11 @@ On peut se représenter chaque unité du vocabulaire comme un point dans un espa
 
 Si $E$ désigne la matrice d'embeddings, de taille $|V| \times d$ (taille du vocabulaire par dimension des vecteurs), l'ID $i$ sélectionne la ligne correspondante : $\mathbf{e}_i = E[i, :]$. L'ID sert donc à adresser une ligne ; ce sont les valeurs de cette ligne qui forment le vecteur utilisé par le réseau.
 
-La fonction de perte fournit ensuite un signal d'apprentissage : par rétropropagation, les gradients peuvent modifier cette ligne de la matrice d'embeddings ainsi que les autres paramètres du réseau. **Les IDs entiers ne sont pas ajustés** : ils restent les indices discrets du vocabulaire.
+Pendant l'entraînement, les gradients peuvent ajuster les paramètres du réseau, notamment les valeurs de la matrice d'embeddings. **Les IDs entiers ne sont pas ajustés** : ils restent les indices discrets du vocabulaire. Le calcul du lookup est détaillé dans la [leçon consacrée aux embeddings](embedding-space.qmd) ; le rôle de la loss et des gradients sera étudié dans le parcours sur l'apprentissage.
 
 Le réseau applique ensuite aux vecteurs des transformations paramétrées pour combiner les informations et construire de nouvelles représentations. Les vecteurs ne sont donc pas de simples étiquettes : ils constituent le support numérique du calcul neuronal.
 
-Dans notre exemple, le lookup de l'ID `3074` sélectionne la ligne $\mathbf{e}_{3074}=E[3074,:]$. Ce sont les valeurs apprises de cette ligne — et non l'entier `3074` — que le réseau transforme. Elles dépendent du checkpoint du modèle.
-
-<figure id="fig-embedding-lookup-bridge">
-  <picture>
-    <source media="(max-width: 600px)" srcset="../images/embedding-lookup-fr-mobile.svg">
-    <img src="../images/embedding-lookup-fr.svg" alt="Le tokenizer découpe le préfixe en tokens. L'ID i sélectionne la ligne i de la matrice E ; les d valeurs de cette ligne forment le vecteur initial, représentable comme un point dans l'espace vectoriel." style="width:100%;height:auto">
-  </picture>
-  <figcaption>L'ID est une adresse dans la table, pas une coordonnée géométrique. Le vecteur lu dans la ligne correspondante est l'objet numérique que le réseau peut transformer.</figcaption>
-</figure>
+Dans notre exemple, l'ID `3074` désigne l'entrée du vocabulaire associée au fragment `" situation"`. La leçon sur les embeddings montrera comment cet ID sélectionne le vecteur initial correspondant. Les valeurs de ce vecteur dépendent du checkpoint du modèle.
 
 ## 4. En quoi cela aide-t-il à modéliser le sens ?
 
@@ -126,14 +118,6 @@ Les informations utiles pour traiter une occurrence varient avec les mots qui l'
 Un mot visible peut toutefois être découpé en plusieurs tokens : c'est le tokenizer qui détermine cette segmentation. L'exemple suppose un ID commun afin d'isoler le mécanisme de contextualisation.
 
 Les couches du Transformer construisent des **représentations contextualisées** en faisant dépendre l'état de chaque position des représentations des positions auxquelles elle a accès. Dans un modèle causal, une position ne peut utiliser que le préfixe qui la précède et elle-même.
-
-<figure id="fig-contextualization-bridge">
-  <picture>
-    <source media="(max-width: 600px)" srcset="../images/contextualized-embeddings-fr-mobile.svg">
-    <img src="../images/contextualized-embeddings-fr.svg" alt="Deux occurrences de situation sont supposées partager le même ID et le même vecteur initial. Leurs contextes diffèrent ; les calculs du Transformer peuvent donc produire des états contextualisés distincts." style="width:100%;height:auto">
-  </picture>
-  <figcaption>À ID commun supposé, le lookup est identique. Les contextes accessibles peuvent conduire à des états cachés différents. Schéma conceptuel, pas des vecteurs mesurés.</figcaption>
-</figure>
 
 Il ne faut donc pas confondre trois objets :
 
