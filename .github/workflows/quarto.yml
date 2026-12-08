@@ -362,6 +362,10 @@ jobs:
             echo "Copied updated static asset $relative"
           done <<< "$RENDER_ASSETS"
 
+      - name: Render full site
+        if: ${{ (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode == 'full' || steps.verify_site_cache.outputs.cache_restored != 'true'))) }}
+        run: quarto render site
+
       - name: Render Day 06 unpublished bilingual preview
         if: >-
           github.event_name == 'pull_request' &&
