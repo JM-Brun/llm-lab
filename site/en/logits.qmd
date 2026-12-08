@@ -99,6 +99,8 @@ For a batch of sequences, the output head may produce a tensor of shape $(B,T,V)
 
 To connect the position axis to the vocabulary axis, [compare two observed targets under the same prefix](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identify the shared logit row, then the column used in each case.
 
+For a complete sequence and batch, the usual shape is $(B,T,V)$: the first two axes preserve positions, while the last indexes candidate tokens. This output $V$ must correspond to the vocabulary used at the input; the [representation-contract overview](language-representation.qmd#the-representation-path-dimensions-and-dependencies) explains this input-output loop.
+
 ## What logits tell us
 
 - **Local ranking:** within one vector, the largest logit identifies the maximum-score candidate (the argmax).
