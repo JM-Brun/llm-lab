@@ -20,7 +20,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     report = compare_gpt2_tokenizer_mapping(args.tokenizer_json)
-    print(json.dumps(report.as_dict(), indent=2, sort_keys=True))
+    print(json.dumps(report.as_dict(), indent=2, sort_keys=True))  # noqa: T201
 
 
 if __name__ == "__main__":
