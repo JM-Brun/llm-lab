@@ -43,6 +43,10 @@ const cases = [
       ...testCase, page, kind: "advent-day",
     }))
   ),
+  // #2072: audit the canonical Skeleton View page in both languages and viewports.
+  ...visualCases.map(testCase => ({
+    ...testCase, page: "surprisal-information-content.html", kind: "skeleton-view",
+  })),
   ...visualCases.map(testCase => ({
     ...testCase, page: "learning-map.html", kind: "learning-map",
   })),
@@ -209,7 +213,7 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
-    const targetedReviewPages = new Set(["exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
+    const targetedReviewPages = new Set(["surprisal-information-content.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
     const sidebarPilotPages = new Set(["text-data.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "queries-keys-values.html"]);
     // A Quarto sidebar change must inspect the linked section entry and its children.
     // they share page-navigation, responsive, and rendered-math assertions.
@@ -428,9 +432,10 @@ async function runCase(testCase, caseIndex) {
   const startedAt = performance.now();
   const { lang, viewport, label, theme, page: pagePath, kind } = testCase;
   const mobileAttention = label === "mobile" && pagePath === "scaled-dot-product-attention.html";
+  const mobileSkeleton = label === "mobile" && pagePath === "surprisal-information-content.html";
   const mobileTraining = label === "mobile" && pagePath === "training-examples.html";
   const context = await browser.newContext({
-    viewport, deviceScaleFactor: 1, colorScheme: theme, hasTouch: mobileAttention,
+    viewport, deviceScaleFactor: 1, colorScheme: theme, hasTouch: mobileAttention || mobileSkeleton,
     reducedMotion: mobileTraining ? "reduce" : "no-preference",
   });
   const page = await context.newPage();
@@ -464,6 +469,115 @@ async function runCase(testCase, caseIndex) {
     await retryAfterNavigation(page, () =>
       page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     );
+
+    if (pagePath === "surprisal-information-content.html") {
+      const review = page.locator(".skeleton-review");
+      await review.waitFor({ state: "visible" });
+      const regions = review.locator(".skeleton-table-scroll[role=\"region\"][tabindex=\"0\"]");
+      const regionCount = await regions.count();
+      if (regionCount !== 2 || await review.locator("table").count() !== 2) {
+        throw new Error(`Skeleton View must expose two labelled scroll regions and two tables; found ${regionCount} regions and ${await review.locator("table").count()} tables.`);
+      }
+      item.skeletonView = { regions: regionCount, tables: 2 };
+
+      if (label === "mobile") {
+        const cdp = await context.newCDPSession(page);
+        try {
+          const scrollChecks = [];
+          for (let index = 0; index < regionCount; index++) {
+            const region = regions.nth(index);
+            await region.focus();
+            const dimensions = await region.evaluate(node => ({
+              clientWidth: node.clientWidth,
+              scrollWidth: node.scrollWidth,
+              maxScrollLeft: node.scrollWidth - node.clientWidth,
+            }));
+            if (dimensions.maxScrollLeft <= 1) {
+              throw new Error(`Skeleton table region ${index + 1} has no horizontal scroll range: ${JSON.stringify(dimensions)}`);
+            }
+
+            for (let step = 0; step < 30; step++) await page.keyboard.press("ArrowRight");
+            const keyboardScrollLeft = await region.evaluate(node => node.scrollLeft);
+            if (keyboardScrollLeft <= 0 ||
+                await region.evaluate(node => node.scrollWidth - node.clientWidth - node.scrollLeft) > 2) {
+              throw new Error(`Keyboard scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${keyboardScrollLeft}).`);
+            }
+
+            await region.evaluate(node => { node.scrollLeft = 0; });
+            const bounds = await region.boundingBox();
+            await cdp.send("Input.synthesizeScrollGesture", {
+              x: bounds.x + bounds.width / 2,
+              y: bounds.y + bounds.height / 2,
+              xDistance: -Math.min(320, dimensions.maxScrollLeft + 80),
+              yDistance: 0,
+              speed: 800,
+            });
+            await page.waitForFunction(
+              selector => document.querySelectorAll(selector)[0]?.scrollLeft >= 0,
+              ".skeleton-review .skeleton-table-scroll",
+              { timeout: 1000 }
+            );
+            const touchScrollLeft = await region.evaluate(node => node.scrollLeft);
+            if (touchScrollLeft <= 0) {
+              throw new Error(`Touch scrolling did not move Skeleton table region ${index + 1} (scrollLeft=${touchScrollLeft}).`);
+            }
+            scrollChecks.push({ region: index + 1, keyboardScrollLeft, touchScrollLeft, maxScrollLeft: dimensions.maxScrollLeft });
+          }
+          item.skeletonView.mobileScrolling = scrollChecks;
+        } finally {
+          await cdp.detach();
+        }
+      }
+
+      if (label === "desktop") {
+        const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport });
+        try {
+          const staticPage = await staticContext.newPage();
+          const staticResponse = await staticPage.goto(url, { waitUntil: "load", timeout: 30000 });
+          if (!staticResponse?.ok()) throw new Error(`No-JavaScript Skeleton View returned HTTP ${staticResponse?.status()}.`);
+          const staticReview = staticPage.locator(".skeleton-review");
+          if (!await staticReview.isVisible() ||
+              await staticReview.locator(".skeleton-table-scroll").count() !== 2 ||
+              await staticReview.locator("table tbody tr").count() < 6) {
+            throw new Error("Skeleton View's core text and both comparison tables must remain readable without JavaScript.");
+          }
+          item.skeletonView.withoutJavaScript = true;
+        } finally {
+          await staticContext.close();
+        }
+
+        await page.emulateMedia({ media: "print" });
+        const printLayout = await review.evaluate(node => {
+          const regions = [...node.querySelectorAll(".skeleton-table-scroll")];
+          const tables = [...node.querySelectorAll("table")];
+          return {
+            visible: getComputedStyle(node).display !== "none" && getComputedStyle(node).visibility !== "hidden",
+            breakInside: getComputedStyle(node).breakInside,
+            regions: regions.map(region => ({
+              clientWidth: region.clientWidth,
+              scrollWidth: region.scrollWidth,
+              overflowX: getComputedStyle(region).overflowX,
+            })),
+            tables: tables.map(table => ({
+              clientWidth: table.clientWidth,
+              scrollWidth: table.scrollWidth,
+              minWidth: getComputedStyle(table).minWidth,
+            })),
+          };
+        });
+        if (!printLayout.visible ||
+            printLayout.regions.some(region => region.scrollWidth > region.clientWidth + 1) ||
+            printLayout.tables.some(table => table.scrollWidth > table.clientWidth + 1)) {
+          throw new Error(`Skeleton View is clipped or horizontally overflowing in print layout: ${JSON.stringify(printLayout)}`);
+        }
+        const pdf = await page.pdf({ format: "A4", printBackground: true });
+        if (pdf.length < 1000) throw new Error("Skeleton View print export produced an unexpectedly small PDF.");
+        const pdfPath = path.join(OUT, `skeleton-view-${lang}.pdf`);
+        fs.writeFileSync(pdfPath, pdf);
+        item.skeletonView.print = { ...printLayout, pdfBytes: pdf.length, pdfPath };
+        await page.emulateMedia({ media: "screen" });
+      }
+    }
 
     item.title = await page.title();
 
