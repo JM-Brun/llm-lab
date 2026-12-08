@@ -25,6 +25,28 @@ tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-model-e
 
 ## Vérifier sa compréhension
 
+L'expérience ci-dessous inspecte les formes du modèle de référence. Elle vérifie les interfaces numériques ; elle ne constitue pas un entraînement : cette implémentation est initialisée aléatoirement et fonctionne en inférence, sans rétropropagation ni optimiseur.
+
+```python
+import numpy as np
+from llm_lab.foundations.gpt import GPT
+from llm_lab.foundations.gpt_config import GPTConfig
+
+config = GPTConfig(
+    vocab_size=50, context_length=16, embedding_dim=16,
+    num_heads=2, num_layers=2, mlp_hidden_dim=32, seed=0,
+)
+model = GPT(config)
+ids = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+logits = model.forward(ids)
+
+assert model.token_embedding.shape == (50, 16)
+assert model.position_embedding.shape == (16, 16)
+assert model.w_head.shape == (50, 16)  # (V, d), stockage out_features × in_features
+assert model.b_head.shape == (50,)
+assert logits.shape == (2, 3, 50)     # (B, T, V)
+```
+
 1. Pourquoi `position_embedding[:seq_len]` et non `position_embedding` tout court ?
 2. Avec `V=50, T=16, d=16, H=2, L=2, hidden=32`, calculez le nombre total de paramètres sans exécuter le code.
 
