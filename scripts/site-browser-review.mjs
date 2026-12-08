@@ -513,13 +513,17 @@ async function runCase(testCase, caseIndex) {
               speed: 800,
             });
             await page.waitForFunction(
-              selector => document.querySelectorAll(selector)[0]?.scrollLeft >= 0,
-              ".skeleton-review .skeleton-table-scroll",
-              { timeout: 1000 }
+              ({ selector, regionIndex }) => {
+                const node = document.querySelectorAll(selector)[regionIndex];
+                return node && node.scrollLeft > 0;
+              },
+              { selector: ".skeleton-review .skeleton-table-scroll", regionIndex: index },
+              { timeout: 2000 }
             );
             const touchScrollLeft = await region.evaluate(node => node.scrollLeft);
-            if (touchScrollLeft <= 0) {
-              throw new Error(`Touch scrolling did not move Skeleton table region ${index + 1} (scrollLeft=${touchScrollLeft}).`);
+            if (touchScrollLeft <= 0 ||
+                await region.evaluate(node => node.scrollWidth - node.clientWidth - node.scrollLeft) > 2) {
+              throw new Error(`Touch scrolling did not reach the final columns in Skeleton table region ${index + 1} (scrollLeft=${touchScrollLeft}).`);
             }
             scrollChecks.push({ region: index + 1, keyboardScrollLeft, touchScrollLeft, maxScrollLeft: dimensions.maxScrollLeft });
           }
