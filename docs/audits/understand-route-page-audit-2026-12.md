@@ -676,6 +676,75 @@ The lesson does not need a broader tutorial bibliography. Its mathematical examp
 
 ---
 
+## 12. Output probabilities — `fr/probabilites`
+
+**Contract:** second lesson in the `prediction` stage. Transform vocabulary logits into a conditional next-token distribution; explain normalization and prefix dependence; distinguish normalization, calibration and factual truth; show how a distribution relates to token selection without teaching the full decoding policy.
+
+### Fit against the route and page skeleton
+
+The lesson meets this contract:
+
+- It starts from the same four-token running example as the logits lesson and applies softmax to ((\ln 6,\ln 2,0,0)), obtaining ((0.6,0.2,0.1,0.1)). The arithmetic is correct and the continuity between the two pages is strong.
+- It states the categorical softmax formula and the two mathematical guarantees for finite logits: positive components and a sum of one.
+- It explains that the distribution is conditional on the prefix, (p_\theta(x_t\mid x_{<t})), and that the same token can have different probabilities in different contexts.
+- It correctly states that sequence likelihood combines token-level conditional probabilities, and delegates products/log-likelihood to the likelihood page.
+- It makes the tokenizer boundary explicit: probabilities are assigned to tokenized units, not directly to words or semantic propositions.
+- It separates normalization (algebraic), calibration (empirical frequency agreement on a relevant population) and factual truth (relation to evidence/world).
+- The counterexample with logits ((10,2,1)) versus ((10,9.9,9.8)) demonstrates that the same maximum logit does not imply the same distribution or concentration. The reported values (>99% and about 36.7%) are correct.
+- It distinguishes the base predictive distribution from the subsequent selection policy. Temperature acts on logits before softmax; top-k/top-p filtering and renormalization are optional implementation/policy steps; argmax or sampling produces a selected token.
+- It distinguishes greedy per-position argmax from global best-sequence search and links generation, likelihood scoring and training loss as separate uses of the same distribution/logits.
+
+The lesson is scientifically sound at its intended level. It does not claim that a normalized distribution is calibrated, that the top token is true, or that a probability is a direct confidence score for a full natural-language answer.
+
+### Source comparison — evidence and traceability
+
+The preceding [Logits/Gradients source audit](../source-reviews/logits-gradients-pytorch-docs-2026-11-27.md) supplies the direct connection to the output logits and confirms the PyTorch cross-entropy input contract. The current page also links official PyTorch [Softmax](https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html) and [Numerical accuracy](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html) references.
+
+| Source | Distinct contribution | Comparison and boundary |
+|---|---|---|
+| The preceding LLM Lab Logits lesson | Supplies the exact four logits and the score-vs-probability distinction | The shared example creates a continuous path: projection → logits → categorical distribution. This is the strongest direct pedagogical dependency. |
+| PyTorch `torch.nn.Softmax` documentation | Defines the softmax transformation and the selected normalization dimension; points to LogSoftmax for better numerical properties with NLLLoss | Useful API corroboration for the formula and axis contract, not the primary mathematical origin of softmax. The current source link is stable but the documentation is a living API page. |
+| PyTorch Numerical Accuracy documentation | Explains finite-precision limitations, non-associativity, backend differences and overflow/non-finite risks | Supports the need for numerical care generally. It does not, by itself, specify a complete stable softmax algorithm; keep the claim modest and pair it with the Softmax/LogSoftmax API note. |
+| PyTorch CrossEntropyLoss documentation (registered and reviewed for the preceding Logits lesson) | Confirms that training loss can consume unnormalized logits without an explicit user-side softmax | This belongs to the training/loss boundary. The current page correctly links Cross-entropy rather than expanding into its derivation. |
+| LLM Lab's generation, likelihood, loss and decoding pages | Define downstream uses of the conditional distribution | These are internal canonical destinations, not independent external evidence. Their separation prevents the probabilities page from absorbing generation policy, sequence scoring or training objectives. |
+
+The five `related.pages` source associations found in `data/sources.yml` (Cameron Wolfe, 3Blue1Brown Chapter 5, Karthik Shashidhar, Deliriumm and David Chen) are broad discovery/context associations, not a vetted five-source evidence set for the softmax formula or calibration claims. Do not count them as sources used by this page without source-specific claim mapping.
+
+**Traceability gap:** the two official PyTorch references linked under “Références” — `torch.nn.Softmax` and “Numerical accuracy” — do not currently have corresponding canonical records in `data/sources.yml`. This does not invalidate the mathematical lesson, but it weakens source provenance. Either register the two bounded documentation sources with version/access metadata and the claims they support, or explicitly classify them as untracked convenience links and remove the “References” implication. No need to ingest additional general tutorials.
+
+### Pedagogy and visual assessment
+
+**Strengths**
+
+- The four-row numerical table is a direct continuation of the preceding logits example; it makes exponentiation and normalization transparent.
+- The sequence “conditional distribution → calibration/truth → token selection” is well ordered. It prevents the learner from confusing the mathematical distribution with a decoding decision or factual guarantee.
+- The calibration counterexample is stronger than a slogan: two models share the same top logit but produce markedly different probability concentration because the remaining logits differ.
+- The HTML flow list shows the boundary from logits through optional temperature/filtering to selection and reinjection. Its accompanying text clarifies that these operations are not all part of the base softmax.
+- The two-candidate supplementary example is mathematically correct and illustrates why a 3:1 probability ratio is not a 3:1 truth ratio.
+- The Practice hub owns the hand calculation and the distinction between conditional and marginal frequency; the revision page summarizes normalization, common-shift invariance, temperature and calibration without replacing the lesson.
+
+**Visual opportunity and restraint**
+
+The page is primarily text/table/flow based and does not embed a dedicated probability diagram. This is not a demonstrated defect: the four-token table carries the core numerical transformation, while the flow list explains the later selection boundary. The repository has other probability/decoding and softmax-axis visuals, but they serve different questions and should not be inserted merely to increase image count. A new diagram is justified only if rendered review shows that learners cannot distinguish the base distribution from optional decoding transformations.
+
+### Boundaries and minor observations
+
+- Temperature and top-k/top-p appear only as a short orientation; the detailed policies and trade-offs remain in `decoding-strategies`. This is the correct boundary.
+- Sequence products/log-likelihood remain in `vraisemblance` / `likelihood`; loss and cross-entropy remain in their own pages. This avoids turning a core probability lesson into a training chapter.
+- Calibration is introduced conceptually, not as a full evaluation protocol. Detailed calibration metrics, reliability diagrams, subgroup analysis and post-hoc calibration methods are not required by the route contract.
+- The phrase “positive probabilities” is mathematically correct for finite logits in exact arithmetic. In finite precision, very small values may underflow; the page's numerical-accuracy caveat is appropriate, but should not imply that every backend produces strictly positive representable values in all cases.
+
+### Decision and priority
+
+**Keep the page and its current numerical example/flow.** Its conceptual scope is appropriate, its continuity with Logits is strong, and no new visual or tutorial source is required.
+
+- **P0:** none identified.
+- **P1:** close the source-provenance gap for the two PyTorch references, either by registering them or by clarifying their status.
+- **P2:** rendered FR/EN and responsive inspection; no new visual is recommended before that review.
+- **Validation:** current FR/EN source, exercise/revision pages, visual assets, relevant source audit and official PyTorch references were inspected. No fresh Quarto render, live browser, accessibility test or learner pilot is claimed.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
