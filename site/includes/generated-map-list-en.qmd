@@ -29,6 +29,8 @@
   - [Review — Why represent language numerically?](revision-language-representation.html)
   - [Review — From text to tokens](revision-text-data.html)
   - [Review — Embeddings and table lookup](revision-embedding-space.html)
+  - [Synthesis sheet — Learned Transformer matrices](revision-parameter-matrices.html)
+  - [Flashcards — Learned matrices and activations](flashcards-parameter-matrices.html)
   - [Review — Positional information](revision-positional-encoding.html)
   - [Review — Contextualized representations](revision-contextualized-representations.html)
   - [Review — GPT Transformer computation](revision-transformer.html)

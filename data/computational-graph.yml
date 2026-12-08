@@ -93,6 +93,42 @@ nodes:
       en: "Ordered sequence of IDs conditioning the next prediction."
     branches: [shared-prediction, generation, observed-target-scoring, evaluation, training, inference-execution]
     resources: [fr/generation, en/generation, fr/vraisemblance, en/likelihood, fr/training-examples, en/training-examples]
+  - id: token-embedding-matrix
+    kind: data
+    role: parameters
+    labels: {fr: "Matrice d'embeddings E", en: "Token embedding matrix E"}
+    descriptions:
+      fr: "Table de paramètres apprise, indexée par les IDs du vocabulaire ; le lookup sélectionne une ligne par token."
+      en: "Learned parameter table indexed by vocabulary IDs; lookup selects one row per token."
+    branches: [shared-prediction, training]
+    resources: [fr/embedding-space, en/embedding-space]
+  - id: query-projection-weights
+    kind: data
+    role: parameters
+    labels: {fr: "Poids de projection W_Q", en: "Q projection weights W_Q"}
+    descriptions:
+      fr: "Matrice apprise appliquée aux états d'entrée du bloc pour calculer les requêtes Q ; partagée entre les positions d'un bloc."
+      en: "Learned matrix applied to block input states to compute queries Q; shared across positions within a block."
+    branches: [shared-prediction, transformer-block, training]
+    resources: [fr/queries-keys-values, en/queries-keys-values]
+  - id: key-projection-weights
+    kind: data
+    role: parameters
+    labels: {fr: "Poids de projection W_K", en: "K projection weights W_K"}
+    descriptions:
+      fr: "Matrice apprise appliquée aux états d'entrée du bloc pour calculer les clés K ; propre au bloc et partagée entre ses positions."
+      en: "Learned matrix applied to block input states to compute keys K; specific to the block and shared across its positions."
+    branches: [shared-prediction, transformer-block, training]
+    resources: [fr/queries-keys-values, en/queries-keys-values]
+  - id: value-projection-weights
+    kind: data
+    role: parameters
+    labels: {fr: "Poids de projection W_V", en: "V projection weights W_V"}
+    descriptions:
+      fr: "Matrice apprise appliquée aux états d'entrée du bloc pour calculer les valeurs V ; propre au bloc et partagée entre ses positions."
+      en: "Learned matrix applied to block input states to compute values V; specific to the block and shared across its positions."
+    branches: [shared-prediction, transformer-block, training]
+    resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: embedding-lookup
     kind: operation
     role: representation
@@ -648,6 +684,10 @@ edges:
   - {id: e-context-forward, from: token-context, type: consumes, to: forward-computation}
   - {id: e-parameters-forward, from: model-parameters, type: consumes, to: forward-computation}
   - {id: e-forward-logits, from: forward-computation, type: produces, to: logits}
+  - {id: e-embedding-weights-lookup, from: token-embedding-matrix, type: consumes, to: embedding-lookup}
+  - {id: e-query-weights-projection, from: query-projection-weights, type: consumes, to: query-projection}
+  - {id: e-key-weights-projection, from: key-projection-weights, type: consumes, to: key-projection}
+  - {id: e-value-weights-projection, from: value-projection-weights, type: consumes, to: value-projection}
   - {id: e-context-embedding, from: token-context, type: consumes, to: embedding-lookup}
   - {id: e-embedding-vectors, from: embedding-lookup, type: produces, to: token-embeddings}
   - {id: e-embeddings-initial, from: token-embeddings, type: combines, to: initial-hidden-states}
@@ -724,16 +764,16 @@ views:
     descriptions:
       fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits."
       en: "Details the path from IDs to initial states, then contextualized states and logits."
-    nodes: [token-context, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-hidden-states, vocabulary-projection, logits]
-    edges: [e-context-embedding, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final, e-final-vocab, e-vocab-logits]
+    nodes: [token-context, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-hidden-states, vocabulary-projection, logits]
+    edges: [e-context-embedding, e-embedding-weights-lookup, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final, e-final-vocab, e-vocab-logits]
   - id: transformer-block
     branch: transformer-block
     labels: {fr: "Intérieur d'un bloc Transformer", en: "Inside a Transformer block"}
     descriptions:
       fr: "Détail des projections Q/K/V, du masque causal, de l'attention et de la mise à jour des états."
       en: "Detail of Q/K/V projections, causal masking, attention, and state update."
-    nodes: [transformer-block-input, query-projection, queries, key-projection, keys, value-projection, values, attention-score-computation, attention-scores, causal-mask, masked-attention-scores, attention-softmax, attention-weights, value-aggregation, attention-output, attention-output-projection, projected-attention-output, block-update, contextualized-hidden-states]
-    edges: [e-block-q, e-q-projection, e-block-k, e-k-projection, e-block-v, e-v-projection, e-q-scores, e-k-scores, e-score-output, e-mask-scores, e-scores-masked, e-masked-softmax, e-softmax-weights, e-weights-aggregation, e-values-aggregation, e-aggregation-output, e-output-projection, e-projected-attention-output, e-attention-block, e-block-residual, e-block-contextualized, e-contextualized-next-block]
+    nodes: [transformer-block-input, query-projection-weights, key-projection-weights, value-projection-weights, query-projection, queries, key-projection, keys, value-projection, values, attention-score-computation, attention-scores, causal-mask, masked-attention-scores, attention-softmax, attention-weights, value-aggregation, attention-output, attention-output-projection, projected-attention-output, block-update, contextualized-hidden-states]
+    edges: [e-block-q, e-query-weights-projection, e-q-projection, e-block-k, e-key-weights-projection, e-k-projection, e-block-v, e-value-weights-projection, e-v-projection, e-q-scores, e-k-scores, e-score-output, e-mask-scores, e-scores-masked, e-masked-softmax, e-softmax-weights, e-weights-aggregation, e-values-aggregation, e-aggregation-output, e-output-projection, e-projected-attention-output, e-attention-block, e-block-residual, e-block-contextualized, e-contextualized-next-block]
   - id: generation
     branch: generation
     labels: {fr: "Branche génération", en: "Generation branch"}
