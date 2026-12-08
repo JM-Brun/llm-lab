@@ -428,3 +428,119 @@ These are source-level findings. Fixes are intentionally deferred until the audi
 No lesson page, source anomaly, concept, relation, domain, route, destination, renderer or navigation entry was changed by the Phase 1 audit. The documentation above records findings and work still to be done; it is not an implementation approval.
 
 **Immediate next action:** complete the rendered-page and scientific review in section 14.5.A, then obtain explicit owner acceptance of the coverage matrix before starting the concept delta in Phase 2.
+
+
+
+### 14.7 Complementary source-level review (2026-12-08)
+
+This tranche extends the targeted mathematical/theoretical sample review. It is a read-only scientific and ownership audit; it does not authorize page, concept, relation, domain, route, destination or navigation changes.
+
+#### Pages reviewed
+
+| FR / EN page pair | Canonical pedagogical role | Findings | Foundations decision |
+|---|---|---|---|
+| `synthese-entropie` / `entropy-synthesis` | Practice-facing synthesis sheet | Correctly distinguishes predictive entropy over the full next-token distribution from the surprisal of the observed token; connects likelihood, one-hot cross-entropy, loss, perplexity and ideal coding lengths. It preserves the caveat that ideal code lengths do not by themselves establish practical compression. | Keep as a revision/synthesis projection; no separate concept or duplicate Foundations lesson. |
+| `experience-information-theory` (FR/EN) | Practice / reproducible experiment | Covers Shannon entropy, cross-entropy, KL, predictive \(\\mathcal V\\)-information, entropy rate and the distinction between attention-row KL-to-uniform and context–key mutual information. The page explicitly bounds the experiments to synthetic distributions and finite predictor families, not trained-LLM evidence. | Keep as an experiment; do not move its extensions into Understand or create a parallel theory page. |
+| `queries-keys-values-advanced` (FR/EN) | Deepen / Transformer formalization | Matrix and per-position Q/K/V projections have compatible shapes. The displayed gradients through \(O=AV\), row-wise softmax, scaled scores and projection matrices are dimensionally consistent for the standard attention case. MQA/GQA sharing is distinguished from parameter tying. | Keep as an applied Transformer deep dive; it is not a general linear-algebra or differential-calculus course. |
+
+#### Scientific checks
+
+- **Entropy synthesis:** \(H(p)=\\mathbb E_{X\\sim p}[-\\log p(X)]\) is used consistently. The sheet does not equate low entropy with truth or the presence of a predictive distribution with an implemented entropy coder.
+- **Predictive \(\\mathcal V\\)-information:** the definitions \(H_{\\mathcal V}(Y\\mid X)=\\inf_{f\\in\\mathcal V}\\mathbb E[-\\log f_X(Y)]\) and \(I_{\\mathcal V}(X\\to Y)=H_{\\mathcal V}(Y\\mid\\varnothing)-H_{\\mathcal V}(Y\\mid X)\) are coherent. The optional-ignorance explanation matches Xu et al. (ICLR 2020): the family must permit a predictor to ignore its side information, which ensures non-negativity at population level. The finite-family implementation validates constant versions of every output distribution; its tests cover correlated, independent, constant-only and invalid-family cases. Scripts/tests were inspected statically, not executed.
+- **XOR example:** two independent uniform bits determine their XOR, so the Shannon mutual information is one bit. A constant-only predictive family cannot exploit the dependency, whereas a family containing the XOR rule can. This illustrates the difference between statistical dependency and predictability under a restricted model family.
+- **Entropy rate:** for the specified symmetric four-state Markov chain, the stationary marginal is uniform and has entropy two bits per symbol; every transition row has the same entropy, so the entropy rate is the conditional transition entropy and is lower. The page correctly distinguishes this asymptotic source benchmark from finite zlib output, including container overhead.
+- **Attention-row KL:** the repeated-row example has positive KL to uniform but zero context–key mutual information. The identity for mutual information correctly uses the marginal key distribution as the KL reference. The page appropriately warns that attention weights are not automatically calibrated conditional probabilities.
+- **Q/K/V:** with \(Q=XW_Q\), \(K=XW_K\), \(V=XW_V\), \(S=QK^\\top/\\sqrt{d_k}+M\), \(A=\\operatorname{softmax}(S)\), and \(O=AV\), the stated matrix gradient chain is consistent. The page explains that a dot product depends on both vector norms and angle, and is not generally cosine similarity.
+
+#### Boundaries and unresolved items
+
+- The FR/EN versions preserve the same mathematical claims and limitations; differences in examples and wording are localization, not a substantive divergence.
+- The information-theory scripts and unit tests were inspected as source. No runtime execution, Quarto build, deployed HTML inspection, keyboard test, responsive test or accessibility-tree inspection is claimed by this tranche.
+- The Q/K/V advanced page describes MQA/GQA sharing qualitatively; it does not settle the explicit \(H_q/H_{kv}\) notation and head-dimension convention tracked in #2127.
+- The separate audit of the canonical output-probability pages is already recorded in #2145; this tranche does not count it as a new page review.
+- No new mathematical concept, relation, domain, page, destination or route is justified by these three page groups.
+
+**Phase 1 remains open.** Published-page inspection of the 42-page sample and explicit owner acceptance of the coverage matrix remain mandatory. The source-level review above is additional evidence, not a substitute for either gate.
+
+
+
+### 14.8 Numerical representation and scaling-law pages — supplementary source review (2026-12-08)
+
+This supplementary review checks two additional bilingual source groups. It does not expand the original 42-file published-page sample: the quantization lesson is explicitly marked `status:planned` and is absent from `site/_quarto.yml`'s render list. It is therefore a source/draft audit, not a published-page inspection.
+
+#### Quantization — `quantization` FR/EN (planned deep dive)
+
+**Scientific checks**
+
+- The affine quantization/dequantization pair is coherent: integer code by rounding, zero-point offset and clipping; reconstruction uses the scale and zero-point. The symmetric example fixes the zero-point to zero and deliberately uses the code range `[-7, 7]`, leaving `-8` in the two's-complement representation unused. The page explicitly states that this is a pedagogical convention, not a universal INT4 format.
+- The worked values produce codes `[-5, -2, 1, 4, 7]`, reconstructions `[-1.0, -0.4, 0.2, 0.8, 1.4]`, MAE `0.106`, MSE `0.02414`, and maximum absolute error `0.33`. These values were independently recalculated from the source vector and scale.
+- The counterfactual scale `1.73 / 7` gives MAE approximately `0.0703`; the page correctly warns that selecting the threshold from the evaluation vector is not an independent calibration protocol.
+- The PyTorch snippet is consistent with the displayed calculation. Its use of int8 storage for 4-bit codes is explicitly disclosed; it does not claim to implement packed INT4, a checkpoint format or an optimized kernel.
+- The distinctions between weight-only and weight/activation precision, PTQ and QAT, weight checkpoint and KV-cache budgets, and representation format versus runtime kernel are important and correctly separated. The claims about GPTQ, AWQ and SmoothQuant are scoped as distinct methods/configurations.
+- The text correctly avoids equating a small local reconstruction error with a small end-to-end model-output change, and does not promise a speedup proportional to bit-width reduction.
+
+**Registry and lifecycle finding**
+
+- A canonical concept `quantization` already exists in `data/concepts.yml`, with bilingual definitions and membership in `inference-efficiency`; it is related to `model-compression`. It must not be proposed as a new concept.
+- Its current concept resources are the computational-complexity and compression-revision pages, not this quantization deep dive. This is a potential future page-to-concept association decision, not an approved registry edit.
+- The lesson's FR/EN page metadata consistently says `status:planned`, and the page is absent from the Quarto render list. Preserve this distinction: it is not part of the published 42-file review and should not be described as a published page.
+- The page covers one important application of reduced numerical precision; it does not provide a general treatment of floating-point representation, rounding error, conditioning or numerical stability.
+
+**Decision:** retain the existing `quantization` concept identity. Keep this page as a planned applied deep dive; do not create a second concept or claim it closes the general numerical-analysis gap.
+
+#### Scaling laws — `scaling-laws` FR/EN
+
+- The bilingual pages share the same central scope and power-law illustration `L(N) ≈ L∞ + aN^(-α)`. Both explicitly state that the expression is illustrative, that (N) is one possible scale variable, and that actual studies consider several variables, correction terms and restricted validity domains.
+- The pages distinguish parameter count, data and compute; they avoid treating parameter count as a sufficient measure of model quality or a universal definition of an LLM. They also distinguish a scaling law from an empirical correlation between predictive compression and benchmark performance.
+- The claims about compute-optimal allocation are appropriately qualified as protocol-dependent. The linked internal review of Porian et al. (NeurIPS 2024) records a bounded inspection of equations 1–4, model grid, corpora, held-out evaluation, IsoFLOP fitting, bootstrap uncertainty and the main methodological comparisons. It explicitly notes that the authors' code was not run and that fitted confidence intervals do not capture all model-specification or transfer uncertainty.
+- The Huang et al. compression result is correctly labelled a complementary empirical signal, not a scaling law or causal result. The existing source review records the 31-model/12-benchmark setup and preserves the distinction between predictive/statistical compression and model compression.
+- The FR and EN lesson bodies are substantively aligned. No mathematical contradiction was identified in the displayed power-law expression or in the stated limits.
+
+**Registry finding and decision**
+
+- No canonical `scaling-laws` concept identity or equivalent scale-law concept was found in `data/concepts.yml`; the page is a bilingual `concept-lesson` with a distinct objective and the source catalogue already links the Porian record to both language pages.
+- This strengthens the earlier finding that `scaling-laws` is the strongest candidate for a concept identity. It is still a Phase 2 candidate, not an approved addition: scope should distinguish empirical scaling relations, compute-optimal allocation and broader scale research, without turning a single power-law equation into the concept.
+- The current lesson is an advanced overview, not a derivation of all compute-optimal laws. The detailed Porian fit belongs to its existing research story/source review rather than being duplicated wholesale here.
+
+#### Updated coverage interpretation
+
+| Candidate area | What this tranche establishes | Remaining gap |
+|---|---|---|
+| Quantization | Applied quantization is covered by an existing canonical concept and a planned bilingual deep dive; the worked example is numerically consistent. | General numerical analysis (floating-point representation, rounding, conditioning, stability) remains distinct and is not closed by quantization. |
+| Scaling laws | A bilingual advanced lesson and linked, bounded research evidence exist; the lesson carefully qualifies empirical scope. | A stable concept identity remains a Phase 2 decision; the concept must not collapse into one empirical formula or one compute-allocation recipe. |
+
+No learner-facing source, concept registry, relation, domain, route, destination or navigation file was changed. No browser rendering, Quarto build or runtime execution is claimed.
+
+
+
+### 14.9 Provisional coverage matrix — synthesis of reviewed source evidence (2026-12-08)
+
+This matrix consolidates the audited pages and registry evidence. It is deliberately a **source-level provisional matrix**, not the Phase 1 acceptance matrix: the deployed HTML review and owner acceptance are still missing. “Covered” below always names the scope in which coverage holds; it must not be read as proof of a complete general-mathematics course.
+
+| Mathematical area / object | Evidence in current lessons and references | General mathematical treatment | LLM-specific treatment | Canonical ownership / registry state | Provisional status | Confidence |
+|---|---|---|---|---|---|---|
+| Vectors, matrices, vector spaces, linear maps | `embedding-space`, `language-representation`, `tensors`, `queries-keys-values-advanced` | No reusable general definition or concept identity was found for vector, matrix, vector space or linear transformation. | Embedding tables, lookup outputs, residual states and learned projections are explained with shapes and operations. | Applied owners are the relevant embedding and attention lessons; no generic concept IDs. | Partially covered — application strong, general formalization missing. | High for the inspected pages; medium for corpus-wide completeness. |
+| Dot product, norm, cosine geometry | `scaled-dot-product-attention`, `attention-score-scaling`, `cosine-similarity`, `embedding-linearity` | Generic dot product and norm are not represented as reusable concepts. | Attention score geometry, cosine normalization, embedding similarity and limits of geometric interpretation are covered. | `cosine-similarity` remains an applied page; no generic dot-product/norm identity found. | Partially covered — do not create a generic concept solely from an applied formula. | High for the inspected pages. |
+| Tensor shapes and axes | `tensors`, `embedding-space`, `language-representation`, Build references | General tensor algebra is not the page's declared purpose. | Rank, axes, broadcasting, shapes and model-specific tensors are treated as an implementation reference. | `tensors` is a technical reference; no generic tensor concept identity was confirmed. | Covered for implementation orientation; general theory intentionally outside current scope. | High. |
+| Categorical and conditional probability | `probabilities`, `language-modeling-math`, `mathematical-foundations`, `likelihood` | Generic random variables and probability theory are not developed as a full standalone course. | Categorical next-token distributions, conditional probabilities, autoregressive factorization, likelihood and scoring are explicitly explained. | Existing LLM-specific probability concepts/pages remain canonical; generic random-variable identity not found. | Covered for the LLM predictive/scoring contract; partially covered in general probability. | High. |
+| Expectation, variance, covariance, independence | `attention-score-scaling`, `experience-information-theory` | No reusable general identities for expectation, variance or covariance were found in the concept registry. | Moments and independence assumptions are used explicitly in the attention-score variance derivation; entropy-rate and synthetic-distribution experiments apply conditional expectation/entropy. | No generic moment concepts; the attention deep dive owns its local derivation. | Partially covered — mathematical use is present, general foundations are implicit. | High for the inspected derivations. |
+| Entropy, cross-entropy, KL, surprisal, perplexity | `entropy`, `cross-entropy`, `likelihood`, `loss`, `entropy-synthesis`, `experience-information-theory` | The information-theory objects have reusable concept identities and substantial formal definitions. | Predictive entropy, observed surprisal, one-hot NLL, cross-entropy, KL, sequence likelihood and perplexity are connected without collapsing their meanings. | Existing concepts and canonical lesson owners; synthesis and experiment remain projections/practice. | Covered in the LLM-relevant scope; avoid duplicate general pages. | High. |
+| Derivative, partial derivative, Jacobian, chain rule, gradient | `gradients`, `cross-entropy`, `queries-keys-values-advanced`, `training-loop` | Generic function/composition, derivative and Jacobian identities were not found as reusable concepts. | Logit derivatives, masking, chain-rule backpropagation, parameter gradients and attention-matrix gradients are applied and dimensionally checked. | `gradient` exists but does not substitute for generic derivative/Jacobian identities. | Partially covered — application strong, general differential calculus missing. | High for the inspected pages. |
+| Optimization and optimizer dynamics | `training-loop`, `scaling-laws`, the quadratic-stability exercise and advanced references | A general optimization treatment (conditioning, convergence, stochasticity and optimizer dynamics) is not established by the current Understand material. | The loop separates loss, gradient and parameter update; optimizer comparisons and compute-allocation research are available as optional depth. | Existing `optimizer` and `parameter-update` concepts; no separate Foundations course/route. | Partially covered — enough to understand the training loop, not a general optimization curriculum. | Medium–high. |
+| Floating-point arithmetic, rounding, conditioning, numerical stability | `quantization` (planned), `attention-score-scaling`, implementation references | No general floating-point or numerical-analysis lesson/concept set was identified in the inspected registry. | Quantization is explained as reduced-precision representation; the attention example uses explicit moment assumptions, not a numerical-stability theorem. | `quantization` concept already exists; its planned deep dive is not rendered and is not associated with that concept yet. | General numerical analysis remains a candidate gap; quantization itself is not a missing concept. | Medium — broader source inventory required before declaring exhaustive absence. |
+| Quantization and model compression | `compression-revision`, `llm-computational-complexity`, planned `quantization` deep dive | Not a substitute for floating-point arithmetic or numerical analysis. | PTQ/QAT, weight-only and weight/activation precision, calibration, clipping, granularity and runtime caveats are covered in the planned page. | Existing `quantization` and `model-compression` concepts in `inference-efficiency`. | Concept covered; page is planned, not a published learner destination. | High for concept identity and draft content. |
+| Scaling laws and compute-optimal allocation | `scaling-laws`, Day 22 research story, Porian source review | Empirical power-law fitting is explained with scope and transfer caveats; not a general mathematical theory of scaling. | Parameters/data/compute trade-offs, empirical loss trends and limits of universal extrapolation are covered. | No `scaling-laws` concept identity found; Porian source record is linked to both language pages. | Lesson covered; canonical concept identity is a Phase 2 candidate, not approved. | High for page scope; medium for concept boundary. |
+
+#### What this matrix does and does not establish
+
+1. **The main distinction is not “present versus absent”.** Most foundational objects are used and explained in an LLM-specific setting. The recurring gap is a reusable general definition and concept identity, not a complete lack of teaching.
+2. **Existing concepts must be reused.** In particular, `quantization`, `entropy`, `cross-entropy`, `kl-divergence`, `gradient`, `optimizer` and `parameter-update` already exist. The remaining generic mathematical identities must not be added by duplicating these applied concepts.
+3. **No domain expansion is supported.** The current six domains still suffice for the reviewed content. A future Foundations component can be a pedagogical projection across existing concepts/pages rather than a seventh subject taxonomy.
+4. **No page-per-concept rule follows.** The matrix identifies ownership gaps and candidate boundaries; it does not prescribe one new page per row.
+5. **Confidence is scoped.** High confidence means the cited sources were inspected and the stated claim is supported. It does not mean every site page or deployed rendering was exhaustively reviewed.
+
+#### Phase 1 decisions still required
+
+- Obtain the manual published-page evidence for the 42-file sample (HTML version, formulas, figures, links, responsive behavior, keyboard and accessibility).
+- Review and accept this matrix with the project owner; explicitly mark each row as covered, partially covered, intentionally out of scope or approved gap.
+- Only after that acceptance, begin Phase 2 by defining the minimum reusable general concepts and relations. The current evidence does not authorize implementation.
