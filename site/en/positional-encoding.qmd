@@ -65,7 +65,7 @@ The main distinction is between **absolute** and **relative** information; RoPE 
     <source media="(max-width: 600px)" srcset="../images/positional-entry-points-en-mobile.svg">
     <img src="../images/positional-entry-points-en.svg" alt="Three insertion points: add an absolute vector to the embedding before Transformer blocks; rotate queries and keys with RoPE after projection without rotating V; or add a relative bias to QK scores before softmax." style="width:100%;height:auto">
   </picture>
-  <figcaption>These mechanisms inject positional information at different points in the computation. RoPE belongs to the relative family and acts on Q and K; causal masking remains a separate visibility constraint.</figcaption>
+  <figcaption>These mechanisms inject positional information at different points in the computation. RoPE belongs to the relative family and acts on Q and K. Shaw's relative representations, which modify both compatibility and aggregation, are described in the table. Causal masking remains a separate visibility constraint.</figcaption>
 </figure>
 
 ### A permutation reveals the problem
