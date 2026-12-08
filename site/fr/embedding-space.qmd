@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le rappel distingue l’ID comme adresse, la position dans la séquence et le vecteur initial sélectionné. La fiche fait prédire l’ordre des lignes et la répétition du vecteur ; l’exercice associé étend le raisonnement à la renumérotation coordonnée des IDs et de la table."
+      note: "Le rappel distingue l’ID comme adresse, la position dans la séquence et le vecteur initial sélectionné. La leçon établit l’ordre des lignes lues et l’identité des vecteurs obtenus pour un même ID dans une table fixe."
 tags: ["type:concept-lesson", "destination:understand", "topic:embedding-space", "level:core", "language:fr", "status:published"]
 -->
 
@@ -60,15 +60,15 @@ La continuation commence par « Vous savez, moi je ne crois pas qu'il y ait de b
 
 La matrice de plongements, notée $E$, est une table apprise. Elle contient une ligne par ID du vocabulaire ; chaque ligne contient un vecteur de nombres réels.
 
-Pour calculer les lignes et les vecteurs à la main, distinguons maintenant la sortie GPT-2 du préfixe de la séquence jouet `[17, 42, 8, 17]` utilisée dans l’[exercice sur le lookup](exercises/text-data.qmd#ex-text-to-embedding-lookup). Le tokenizer jouet découpe « chat suit le chat » en quatre tokens. Avec une indexation des positions à partir de zéro, la position $t$ indique le rang dans la séquence, tandis que $i_t$ désigne l’ID présent à cette position. Le lookup lit donc, dans l’ordre, les lignes $E_{17,:}$, $E_{42,:}$, $E_{8,:}$ et $E_{17,:}$.
+Pour suivre concrètement le lookup, distinguons la sortie GPT-2 du préfixe et une courte séquence illustrative liée au fil rouge : « le scribe décrit le scribe ». On suppose ici un tokenizer jouet qui associe ces cinq tokens aux IDs `[5, 17, 42, 5, 17]`. Avec une indexation des positions à partir de zéro, la position $t$ indique le rang dans la séquence, tandis que $i_t$ désigne l’ID présent à cette position. Le lookup lit donc, dans l’ordre, les lignes $E_{5,:}$, $E_{17,:}$, $E_{42,:}$, $E_{5,:}$ et $E_{17,:}$.
 
-| Position $t$ | 0 | 1 | 2 | 3 |
-|---|---:|---:|---:|---:|
-| ID $i_t$ | 17 | 42 | 8 | 17 |
-| Ligne sélectionnée | $E_{17,:}$ | $E_{42,:}$ | $E_{8,:}$ | $E_{17,:}$ |
-| Vecteur obtenu | $(2,-1)$ | $E_{42,:}$ | $E_{8,:}$ | $(2,-1)$ |
+| Position $t$ | 0 | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|---:|
+| ID $i_t$ | 5 | 17 | 42 | 5 | 17 |
+| Ligne sélectionnée | $E_{5,:}$ | $E_{17,:}$ | $E_{42,:}$ | $E_{5,:}$ | $E_{17,:}$ |
+| Vecteur obtenu | $E_{5,:}$ | $(2,-1)$ | $E_{42,:}$ | $E_{5,:}$ | $(2,-1)$ |
 
-Dans l’exercice suivant sur l’[entrée du premier bloc](exercises/text-data.qmd#ex-token-to-block-input), le vecteur jouet de la ligne 17 est fixé à $(2,-1)$ pour suivre les deux occurrences de `chat` jusqu’à l’étape positionnelle. Cette valeur est illustrative : elle ne correspond pas à une ligne extraite des poids réels de GPT-2. Les deux occurrences lisent exactement le même vecteur parce qu’elles utilisent le même ID et la même table. Les vecteurs des lignes 42 et 8 restent symboliques ici ; l’exercice permet de raisonner sur leur ordre sans inventer leurs valeurs.
+Pour rendre visible la répétition, on fixe le vecteur jouet de la ligne 17 à $(2,-1)$. Cette valeur est illustrative : elle ne correspond pas à une ligne extraite des poids réels de GPT-2. Les deux occurrences de « scribe » lisent exactement le même vecteur parce qu’elles utilisent le même ID et la même table. Les vecteurs des lignes 5 et 42 restent symboliques : leurs valeurs ne sont pas nécessaires pour comprendre l’ordre du lookup.
 
 <figure id="fig-embedding-lookup">
   <picture>
@@ -119,11 +119,11 @@ E_{i_{T-1},:}
 \in \mathbb{R}^{T \times d}
 $$
 
-$T$ est le nombre de positions de la séquence et $d$ la dimension de chaque vecteur. Pour l’exemple $[17,42,8,17]$, $T=4$ et la sortie a donc la forme $(4,d)$. Si un ID apparaît deux fois, les lignes correspondantes de $X$ sont identiques avant tout traitement positionnel. La position $t$, l’ID $i_t$ et le vecteur $E_{i_t,:}$ désignent trois objets distincts.
+$T$ est le nombre de positions de la séquence et $d$ la dimension de chaque vecteur. Pour l’exemple $[5,17,42,5,17]$, $T=5$ et la sortie a donc la forme $(5,d)$. Si un ID apparaît deux fois, les lignes correspondantes de $X$ sont identiques avant tout traitement positionnel. La position $t$, l’ID $i_t$ et le vecteur $E_{i_t,:}$ désignent trois objets distincts.
 
 La matrice contient donc $V \times d$ paramètres. L'entier $i$ n'est ni une coordonnée de l'espace vectoriel, ni une mesure de proximité : deux IDs consécutifs peuvent sélectionner deux vecteurs très éloignés.
 
-Les numéros d'ID sont des étiquettes, pas des propriétés des vecteurs : renuméroter le vocabulaire en déplaçant les lignes correspondantes de la matrice préserve le lookup. La [leçon sur le passage du texte aux tokens](text-data.qmd#experience-texte-ids) explique cette invariance à l'échelle du contrat entre tokenizer et modèle ; l'exercice associé permet de la vérifier sur une séquence concrète.
+Les numéros d'ID sont des étiquettes, pas des propriétés des vecteurs : renuméroter le vocabulaire en déplaçant les lignes correspondantes de la matrice préserve le lookup. Cette invariance découle du contrat entre tokenizer et modèle : si l’on renumérote les tokens, il faut déplacer les lignes correspondantes de la matrice de la même façon.
 
 Le tokenizer fixe le vocabulaire et l'association entre tokens et IDs ; il ne fournit pas les valeurs de $E$. Ces valeurs sont des **paramètres appris du réseau** : elles sont initialisées, puis ajustées pendant l'entraînement. Lorsqu'un exemple utilise l'ID $i$, le gradient de la perte peut contribuer à l'ajustement de la ligne $E_{i,:}$. Le lookup sélectionne cette ligne ; il ne calcule pas lui-même son contenu.
 
@@ -143,10 +143,6 @@ Un **Token ID est une adresse de ligne**, pas un vecteur ni une coordonnée dans
 
 Ces deux occurrences lisent le même vecteur. L’[encodage positionnel](positional-encoding.qmd) explique comment leur rang intervient dans le calcul. Les blocs Transformer intègrent les informations du préfixe accessible pour produire des [représentations contextualisées](contextualized-representations.qmd).
 
-## Exercices
-
-Les questions et exercices de cette leçon sont regroupés sur sa [page d’exercices dédiée](exercises/embedding-space.qmd).
-
 {{< include ../includes/generated-suggested-route-fr-embedding-space.qmd >}}
 
 ::: {.language-switch}
@@ -163,6 +159,7 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 
 ### Pour continuer selon votre objectif
 
+- **Pratiquer (facultatif) :** [exercices sur les embeddings](exercises/embedding-space.qmd) — pour manipuler les notions après avoir suivi la leçon.
 - **Construire :** [visite guidée du modèle GPT](gpt-model-walkthrough.qmd) — tables d'embeddings, dimensions et passe avant.
 - **Approfondir :** [outils mathématiques et géométrie des représentations](deepen.qmd#outils-mathematiques-et-geometrie), notamment l'histoire des vecteurs de mots statiques, la similarité cosinus et les limites des interprétations géométriques.
 
