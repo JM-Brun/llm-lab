@@ -56,7 +56,7 @@ const cases = [
   ),
   // #1208: keep the moved module Practice companions in the bilingual browser baseline.
   ...exerciseHubCases.flatMap(testCase =>
-    ["exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"].map(page => ({
+    ["exercises/sinusoidal-positional-encoding.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"].map(page => ({
       ...testCase, page, kind: "practice-companion",
     }))
   ),
@@ -80,6 +80,12 @@ const cases = [
       ...testCase, page, kind: "route-context",
     }))
   ),
+  // #1671: retain the Day 06 Practice companion in the bilingual MathJax keyboard baseline.
+  // Its MathJax 4 explorer previously threw during Tab traversal; keep this diagnostic
+  // separate from the unpublished Day 06 story pages.
+  ...visualCases.map(testCase => ({
+    ...testCase, page: "exercises/sinusoidal-positional-encoding.html", kind: "mathjax-keyboard-diagnostic",
+  })),
   // #1667: explicitly cover the two tokenizer pages whose earlier audit
   // artifacts contained desktop captures only. Keep the check mobile-focused;
   // their desktop keyboard/Axe coverage remains in the route-context matrix.
