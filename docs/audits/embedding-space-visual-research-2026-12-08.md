@@ -382,6 +382,8 @@ For any newly authored LLM Lab SVG, follow the asset lifecycle in [visual-assets
 - TensorFlow — [Word embeddings](https://www.tensorflow.org/text/guide/word_embeddings).
 - Wattenberg, M., Viégas, F. & Johnson, I. (2016) — [How to Use t-SNE Effectively](https://distill.pub/2016/misread-tsne/).
 - UMAP — [Documentation](https://umap-learn.readthedocs.io/en/latest/).
+- Hugging Face — [openai-community/gpt2 model card and files](https://huggingface.co/openai-community/gpt2); [pinned `model.safetensors` revision and SHA-256](https://huggingface.co/openai-community/gpt2/blob/282e17ddc99feebb3443a5904dd65ac6d0b86055/model.safetensors).
+- Hugging Face — [Safetensors documentation](https://huggingface.co/docs/safetensors/en/index); [NumPy loader implementation](https://github.com/huggingface/safetensors/blob/main/bindings/python/py_src/safetensors/numpy.py).
 
 ## 10. Work completed in this research branch
 
