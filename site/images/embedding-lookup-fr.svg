@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="title desc">
 <title id="title">Du préfixe au vecteur de plongement</title>
-<desc id="desc">Un token ID est utilisé comme adresse de ligne pour sélectionner un vecteur dans la matrice E. Le vecteur, et non l'adresse, est représenté comme un point dans l'espace de plongement.</desc>
+<desc id="desc">Le préfixe est découpé en tokens. L’ID i d’un token sélectionné sert d’adresse de ligne pour sélectionner un vecteur dans la matrice E. Le vecteur, et non l'adresse, est représenté comme un point dans l'espace de plongement.</desc>
 <rect width="1120" height="470" rx="22" fill="#f7f9fc"/>
 <text x="42" y="42" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#526b9c">DU TEXTE AU VECTEUR</text>
 <rect x="40" y="76" width="230" height="118" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
@@ -9,9 +9,9 @@
 <text x="58" y="162" font-family="Arial,sans-serif" font-size="17" fill="#172b4d">situation, ça, scribe ? »</text>
 <path d="M270 135H315" stroke="#64748b" stroke-width="2.5"/><path d="M306 127L316 135L306 143" fill="none" stroke="#64748b" stroke-width="2.5"/>
 <rect x="320" y="76" width="165" height="118" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
-<text x="338" y="105" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">2 · Token ID</text>
+<text x="338" y="105" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#334155">2 · Un token</text>
 <text x="402" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#315b9a">i</text>
-<text x="402" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#64748b">entier du vocabulaire</text>
+<text x="402" y="177" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#64748b">ID i · vocabulaire</text>
 <path d="M485 135H530" stroke="#64748b" stroke-width="2.5"/><path d="M521 127L531 135L521 143" fill="none" stroke="#64748b" stroke-width="2.5"/>
 <rect x="535" y="64" width="280" height="245" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
 <text x="555" y="94" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#334155">3 · Matrice E</text>
