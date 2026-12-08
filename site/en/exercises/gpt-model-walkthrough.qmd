@@ -48,31 +48,23 @@ assert model.b_head.shape == (50,)
 assert logits.shape == (2, 3, 50)     # (B, T, V)
 ```
 
-1. Why `position_embedding[:seq_len]` and not the whole `position_embedding`?
-2. With `V=50, T=16, d=16, H=2, L=2, hidden=32`, compute the total parameter count without running the code.
-
-
+1. Why use position_embedding[:seq_len] rather than the whole position_embedding table?
+2. With V=50, T=16, d=16, H=2, L=2, and hidden=32, compute the total parameter count without running the code.
 3. A prefix-invariance test compares the logits for a prefix alone with the logits at those same positions after future tokens are appended. What result is expected, and what can this test not establish on its own?
-<details>
-<summary>Show answers and reasoning</summary>
-
-1. The table always has `context_length` rows; a shorter sequence uses only the first `seq_len`. Without the slice, adding `(B, T, d) + (T_max, d)` would fail as soon as `T < T_max`.
-2. Per block: `4×16×16 + 4×16 + 2×32×16 + 32 + 16 + 4×16 = 1024+64+1024+48+64 = 2224`. Two blocks: `4448`. Embeddings: `2×50×16 = 1600` (table + untied head); positions `16×16 = 256`; final norm `32`; head bias `50`. Total: `4448 + 1600 + 256 + 32 + 50 = 6386`.
-
-
-3. The prefix-position logits should remain identical up to numerical tolerance: future tokens must not influence earlier predictions. This is targeted evidence for the tested inputs and configurations; by itself it does not prove causality for every possible input.
-
 4. In this implementation, change $V=50$ to $V=60$ without changing $d$, $T$, or the blocks. Which parameter shapes change? Which remain the same?
 5. Change $d=16$ to $d=24$ with $H=2$. Which parts of the model must be resized? Does the position table change its number of rows?
 6. Change $T=16$ to $T=32$ while keeping $V$, $d$, $H$, and the number of blocks fixed. Which parameters grow in this implementation? Must the attention and MLP weight matrices change shape?
 
 <details>
-<summary>Show answers and reasoning for questions 4–6</summary>
+<summary>Show answers and reasoning</summary>
 
+1. The table always has context_length rows; a shorter sequence uses only the first seq_len. Without the slice, adding (B, T, d) + (T_max, d) would fail as soon as T < T_max.
+2. Per block: 4×16×16 + 4×16 + 2×32×16 + 32 + 16 + 4×16 = 2224. Two blocks: 4448. Embeddings: 2×50×16 = 1600 (table + untied head); positions 16×16 = 256; final norm 32; head bias 50. Total: 4448 + 1600 + 256 + 32 + 50 = 6386.
+3. The prefix-position logits should remain identical up to numerical tolerance: future tokens must not influence earlier predictions. This is targeted evidence for the tested inputs and configurations; by itself it does not prove causality for every possible input.
 4. The token table changes from $(50,16)$ to $(60,16)$; the untied output head, stored as $(V,d)$, also changes from $(50,16)$ to $(60,16)$, and its bias from $(50)$ to $(60)$. The blocks, position table $(16,16)$, and other parameters can keep their shapes. New rows need initialization; in a trainable model they would then need to be learned. This reference model has no training loop. IDs and tokenizer must agree with the new vocabulary.
 5. Residual width changes: token embeddings $(50,24)$, position embeddings $(16,24)$, attention projections, normalization parameters, MLP input/output projections, and output head must be adapted. Head width becomes $d_{head}=24/2=12$. The number of rows in the position table remains $T=16$.
 6. The position table changes from $(16,16)$ to $(32,16)$. Maximum activation length and causal mask change; block weight matrices, including attention and MLP projections, keep their shapes. Runtime cost increases with sequence length.
-</details>
+
 </details>
 
 ::: {.language-switch}
