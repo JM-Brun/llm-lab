@@ -135,7 +135,7 @@ Attention is part of a block; the block is the repeated unit; the Transformer al
 
 <span id="transformer-to-logits"></span>
 
-Residual-stream width, head configuration, MLP width, and block count play different roles. The [dimension and dependency map](language-representation.qmd#the-representation-path-dimensions-and-dependencies) places them in the complete path without conflating width, sequence length, and vocabulary size.
+Residual-stream width, head configuration, MLP width, and block count play different roles. The [dimension and dependency map](language-representation.qmd#representation-dimensions-dependencies) places them in the complete path without conflating width, sequence length, and vocabulary size.
 
 ## 3. From representations to logits
 
