@@ -55,7 +55,7 @@ The input and block computations must distinguish **learned parameters** from **
 
 Other learned matrices include the attention output projection, MLP weights and vocabulary output projection. Some architectures tie the vocabulary output weights to the token embedding matrix; this is optional, not universal. Positional information is also architecture-dependent: it may be learned, fixed, or applied through transformations such as RoPE.
 
-The registry makes the core distinction explicit through parameter nodes connected to the operations that consume them. See the [bilingual revision sheet](../site/fr/revision-parameter-matrices.qmd) for the learner-facing map, dimensions and retrieval questions.
+The registry makes the core distinction explicit through parameter nodes connected to the operations that consume them. The learner-facing projections are the [French synthesis sheet](../site/fr/revision-parameter-matrices.qmd), [English synthesis sheet](../site/en/revision-parameter-matrices.qmd), and the corresponding [French](../site/fr/flashcards-parameter-matrices.qmd) and [English](../site/en/flashcards-parameter-matrices.qmd) flashcards.
 
 ## 3. Canonical graph structure
 
