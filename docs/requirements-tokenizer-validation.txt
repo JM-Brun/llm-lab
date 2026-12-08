@@ -1,3 +1,0 @@
-# Optional dependency for the local GPT-2 tokenizer mapping validation.
-# The default project environment and CI do not require or install it.
-tiktoken==0.14.0
