@@ -578,8 +578,6 @@ def test_real_repository_index_has_referential_integrity() -> None:
         "en/entropy",
         "fr/cross-entropy",
         "en/cross-entropy",
-        "fr/positional-encoding",
-        "en/positional-encoding",
         "fr/contextualized-representations",
         "en/contextualized-representations",
         "fr/embedding-space",
@@ -614,6 +612,11 @@ def test_real_repository_index_has_referential_integrity() -> None:
         for page_id, assessment in index.revision_support_by_page.items()
         if assessment["status"] == "integrated_sufficient"
     } == integrated_pages
+    assert {
+        page_id
+        for page_id, assessment in index.revision_support_by_page.items()
+        if assessment["status"] == "companion_sufficient"
+    } == {"fr/positional-encoding", "en/positional-encoding"}
     assert (
         sum(item["status"] == "not_assessed" for item in index.revision_support_by_page.values())
         == len(index.revision_support_by_page) - 64
