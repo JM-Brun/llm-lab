@@ -230,7 +230,7 @@ jobs:
         run: uv pip install --python .venv/bin/python -r docs/requirements-gpt2-reference.txt
 
       - name: Install tokenizer adapter dependency
-        if: steps.reference_scope.outputs.reference_parity == 'true'
+        # The unit and Build-example tests exercise this optional adapter on every CI run.
         run: uv pip install --python .venv/bin/python -r docs/requirements-tokenizer-example.txt
 
       - name: Install parallel test runner
