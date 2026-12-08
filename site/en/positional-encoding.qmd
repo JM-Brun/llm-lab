@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap distinguishes content, order, insertion points and causal visibility; five recall cards and a transfer exercise are available on the dedicated Practice page."
+      note: "The recap distinguishes content, order, insertion points and causal visibility; the Practice page offers controlled experiments on implicit order and the limits of causal masking."
 tags: ["type:concept-lesson", "destination:understand", "topic:positional-encoding", "level:core", "language:en", "status:published"]
 -->
 
