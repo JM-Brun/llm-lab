@@ -41,7 +41,7 @@ Dans un modèle causal, le masque indique quelles positions une position donnée
 
 Certaines architectures dites **NoPE** (*No Positional Embeddings*) n'ajoutent aucun mécanisme positionnel explicite. Dans un Transformer causal, les préfixes accessibles sont emboîtés : la position 4 peut consulter les positions 0 à 4, tandis que la position 5 peut consulter les positions 0 à 5. Comme chaque position dispose ainsi d'un préfixe de longueur différente, la structure du masque peut fournir un signal d'ordre implicite. Elle ne donne toutefois ni coordonnée absolue ni représentation explicite de la distance entre deux tokens, et ne garantit pas une bonne généralisation à des contextes plus longs.
 
-À mesure que le contexte s'allonge pendant la génération, chaque nouveau token reçoit un rang dans la séquence. Le modèle doit donc traiter à la fois le contenu du token et sa relation aux positions déjà présentes.
+À mesure que le contexte s'allonge pendant la génération, chaque nouveau token reçoit un rang dans la séquence. Le modèle doit donc traiter à la fois le contenu du token et sa relation aux positions déjà présentes. Dans le fil conducteur du parcours, la question « C'est une bonne situation, ça, scribe ? » ouvre une réponse dont la suite — « Vous savez, moi… » — se construit elle aussi dans un ordre précis.
 
 ## Deux familles et plusieurs mécanismes
 
