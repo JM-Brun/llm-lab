@@ -9,9 +9,9 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/language-representation"
-summary: "Introduces the motivation for numerical language representations and distinguishes identifiers from learned vectors and contextualized states."
-scope: "Explains why neural networks use numerical objects to process language, what learned vectors make computable, and why representations are subsequently context-dependent. Concrete tokenization, detailed lookup, vector geometry, and Transformer mechanisms remain in their dedicated lessons."
-purpose: "Explain why language must be represented by mathematical objects a network can manipulate, how learned vectors make linguistic regularities usable by the network, and why context subsequently transforms these representations."
+summary: "Explains the motivation for numerical representations, distinguishes IDs, initial vectors and contextualized states, then connects model dimensions to dependencies between interfaces."
+scope: "Explains why neural networks use numerical objects to process language, distinguishes IDs, initial embeddings and contextualized states, and provides a map of dimensions and dependencies across the text-to-logits path. Concrete tokenization, detailed lookup, vector geometry, tensor derivations and Transformer mechanisms remain in their dedicated lessons."
+purpose: "Explain why language must be represented by mathematical objects a network can manipulate, distinguish vocabulary, sequence and hidden-stream dimensions, and show what must be adapted when a representation contract changes."
 suggested_route:
   previous: "en/llm-overview"
   next: "en/text-data"
@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap explains why the network needs learnable numerical representations to exploit linguistic regularities, then distinguishes the ID, initial vector, and contextualized state."
+      note: "The recap distinguishes the ID, initial vector and contextualized state, then connects V, T, d_model, heads, MLP width and depth to interfaces and architectural changes."
 tags:
   - "type:concept-bridge"
   - "destination:understand"
