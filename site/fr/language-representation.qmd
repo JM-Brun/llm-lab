@@ -66,11 +66,13 @@ Un réseau neuronal comme un Transformer suit toutefois une autre stratégie. Il
 
 Pour simplifier, imaginons qu'un vocabulaire associe un ID à trois mots entiers du dialogue :
 
-| Mot | Numéro |
+| Mot | ID fictif |
 |---|---:|
 | situation | 17 |
 | scribe | 42 |
 | bonne | 8 |
+
+Ces trois IDs sont inventés pour l'exemple : ils ne correspondent pas aux identifiants GPT-2 cités plus loin.
 
 Dans un vrai tokenizer, les unités ne sont pas nécessairement des mots entiers : elles peuvent être des fragments de mots, des signes de ponctuation ou d'autres tokens. Les IDs servent à retrouver les entrées du vocabulaire, mais leur valeur numérique ne décrit aucune propriété linguistique : on pourrait permuter les numéros sans modifier le langage ni la tâche à apprendre.
 
@@ -94,28 +96,19 @@ Le réseau applique ensuite aux vecteurs des transformations paramétrées pour 
 
 Dans notre exemple, le lookup de l'ID `3074` sélectionne la ligne $\mathbf{e}_{3074}=E[3074,:]$. Ce sont les valeurs apprises de cette ligne — et non l'entier `3074` — que le réseau transforme. Elles dépendent du checkpoint du modèle.
 
-<figure>
-  <pre>
-Texte
-  ↓ découpage en unités
-Unités → identifiants (les désigner)
-              ↓ représentation
-        Vecteurs appris
-              ↓ opérations du réseau
-      Représentations transformées
-              ↓
-           Prédiction
-  </pre>
-  <figcaption>Vue conceptuelle : l'identifiant désigne une unité ; le vecteur fournit un objet numérique appris ; les opérations du réseau transforment ces représentations pour effectuer une prédiction. Ce schéma ne détaille pas toutes les étapes d'un GPT.</figcaption>
+<figure id="fig-embedding-lookup-bridge">
+  <picture>
+    <source media="(max-width: 600px)" srcset="../images/embedding-lookup-fr-mobile.svg">
+    <img src="../images/embedding-lookup-fr.svg" alt="Le tokenizer découpe le préfixe en tokens. L'ID i sélectionne la ligne i de la matrice E ; les d valeurs de cette ligne forment le vecteur initial, représentable comme un point dans l'espace vectoriel." style="width:100%;height:auto">
+  </picture>
+  <figcaption>L'ID est une adresse dans la table, pas une coordonnée géométrique. Le vecteur lu dans la ligne correspondante est l'objet numérique que le réseau peut transformer.</figcaption>
 </figure>
 
 ## 4. En quoi cela aide-t-il à modéliser le sens ?
 
-Dans « C'est une bonne situation, ça, scribe ? », *situation* désigne un poste ou une profession ; dans « de bonne ou de mauvaise situation », il renvoie aux circonstances ou aux conditions. Le même mot prend donc deux valeurs selon son contexte. Le modèle ne reçoit pas nécessairement ces définitions sous forme de règles : il rencontre de nombreux usages et apprend à exploiter les régularités statistiques qu'ils font apparaître.
+Dans « C'est une bonne situation, ça, scribe ? », *situation* désigne un poste ou une profession ; dans « de bonne ou de mauvaise situation », il renvoie aux circonstances ou aux conditions. Le modèle ne reçoit pas nécessairement ces définitions sous forme de règles : il apprend à exploiter les régularités qui apparaissent dans une grande diversité d'usages.
 
-Cet extrait illustre le problème ; l'apprentissage de ces régularités repose sur une grande diversité d'usages, pas sur une étiquette numérique isolée.
-
-C'est une intuition centrale de la **modélisation distributionnelle** : les contextes d'emploi renseignent sur les relations entre les unités linguistiques. Dans un modèle de langage, ces régularités sont notamment exploitées par l'objectif de prédiction du prochain token. Pour faire de bonnes prédictions, le réseau doit construire des représentations qui conservent et combinent les informations utiles du contexte.
+C'est l'intuition de la **modélisation distributionnelle** : les contextes d'emploi renseignent sur les relations entre les unités linguistiques. L'objectif de prédiction du prochain token incite le réseau à construire des représentations qui conservent et combinent les informations contextuelles utiles.
 
 Il faut néanmoins éviter une interprétation trop forte :
 
@@ -128,13 +121,19 @@ Il faut néanmoins éviter une interprétation trop forte :
 
 ## 5. Pourquoi le contexte doit-il encore transformer ces vecteurs ?
 
-Le lookup initial dépend de l'ID, pas de la phrase dans laquelle le token apparaît. Deux occurrences d'un même ID sélectionnent donc le même vecteur initial à paramètres fixés.
+Les informations utiles pour traiter une occurrence varient avec les mots qui l'entourent. **Supposons que le tokenizer attribue le même ID aux deux occurrences de « situation »** : le lookup sélectionne alors le même vecteur initial. La différence d'emploi n'est pas inscrite dans la ligne de la matrice ; elle peut être prise en compte par les calculs du Transformer.
 
-Pourtant, une occurrence doit être interprétée à partir des mots qui l'entourent. **Si le tokenizer attribue le même ID aux deux occurrences de « situation »**, le lookup sélectionne le même vecteur initial. La différence d'emploi n'est pas inscrite dans la ligne de la matrice : elle peut être prise en compte par les calculs du Transformer.
-
-Cette hypothèse isole le principe de contextualisation : un mot visible peut être découpé en plusieurs tokens, et les IDs de la continuation ne se déduisent pas du seul préfixe.
+Un mot visible peut toutefois être découpé en plusieurs tokens : c'est le tokenizer qui détermine cette segmentation. L'exemple suppose un ID commun afin d'isoler le mécanisme de contextualisation.
 
 Les couches du Transformer construisent des **représentations contextualisées** en faisant dépendre l'état de chaque position des représentations des positions auxquelles elle a accès. Dans un modèle causal, une position ne peut utiliser que le préfixe qui la précède et elle-même.
+
+<figure id="fig-contextualization-bridge">
+  <picture>
+    <source media="(max-width: 600px)" srcset="../images/contextualized-embeddings-fr-mobile.svg">
+    <img src="../images/contextualized-embeddings-fr.svg" alt="Deux occurrences de situation sont supposées partager le même ID et le même vecteur initial. Leurs contextes diffèrent ; les calculs du Transformer peuvent donc produire des états contextualisés distincts." style="width:100%;height:auto">
+  </picture>
+  <figcaption>À ID commun supposé, le lookup est identique. Les contextes accessibles peuvent conduire à des états cachés différents. Schéma conceptuel, pas des vecteurs mesurés.</figcaption>
+</figure>
 
 Il ne faut donc pas confondre trois objets :
 
@@ -159,6 +158,4 @@ Nous pouvons maintenant étudier chaque étape sans confondre sa fonction :
 
 ## Exercices
 
-Les vérifications sur les identifiants, les vecteurs initiaux et la contextualisation sont regroupées avec la leçon **Texte et données** sur sa [page d’exercices commune](exercises/text-data.qmd). Les deux pages appartiennent à l’étape « Du langage aux tokens » et partagent ces distinctions ; les exercices étendus sur les tokenizers, le lookup et les fenêtres restent dans leurs collections dédiées.
-
-La page suivante entre dans le détail du premier passage : du texte aux tokens et à leurs identifiants.
+Les vérifications sur les identifiants, les vecteurs initiaux et la contextualisation sont regroupées avec la leçon **Texte et données** sur sa [page d’exercices commune](exercises/text-data.qmd). Les deux pages appartiennent à l'étape « Du langage aux tokens » et partagent ces distinctions ; les exercices étendus sur les tokenizers, le lookup et les fenêtres restent dans leurs collections dédiées.
