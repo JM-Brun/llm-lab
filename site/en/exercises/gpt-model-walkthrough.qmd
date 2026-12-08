@@ -26,6 +26,28 @@ tags: ["type:exercise-hub", "destination:practice", "topic:reference-gpt-model-e
 
 ## Check your understanding
 
+The experiment below inspects the reference model's shapes. It checks numerical interfaces; it is not a training run: this implementation is randomly initialized and inference-only, with no backpropagation or optimizer.
+
+```python
+import numpy as np
+from llm_lab.foundations.gpt import GPT
+from llm_lab.foundations.gpt_config import GPTConfig
+
+config = GPTConfig(
+    vocab_size=50, context_length=16, embedding_dim=16,
+    num_heads=2, num_layers=2, mlp_hidden_dim=32, seed=0,
+)
+model = GPT(config)
+ids = np.array([[1, 2, 3], [4, 5, 6]], dtype=np.int64)
+logits = model.forward(ids)
+
+assert model.token_embedding.shape == (50, 16)
+assert model.position_embedding.shape == (16, 16)
+assert model.w_head.shape == (50, 16)  # (V, d), stored as out_features × in_features
+assert model.b_head.shape == (50,)
+assert logits.shape == (2, 3, 50)     # (B, T, V)
+```
+
 1. Why `position_embedding[:seq_len]` and not the whole `position_embedding`?
 2. With `V=50, T=16, d=16, H=2, L=2, hidden=32`, compute the total parameter count without running the code.
 
