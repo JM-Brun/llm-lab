@@ -97,7 +97,7 @@ def load_safetensors_tensor(
             "pip install -r docs/requirements-embedding-checkpoint.txt"
         ) from exc
 
-    safe_open = cast(Any, getattr(safetensors, "safe_open"))
+    safe_open = safetensors.safe_open
     with safe_open(str(path), framework="np") as checkpoint:
         keys = set(checkpoint.keys())
         if spec.tensor_name not in keys:
