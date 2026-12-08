@@ -38,7 +38,7 @@ tags:
 ::: {.chapter-lead}
 Comment un réseau de neurones peut-il apprendre quelque chose du sens des mots et des phrases s'il ne manipule que des nombres ?
 
-Un mot n'est pas naturellement un nombre. Lui attribuer un numéro permet de le désigner, mais ce numéro ne dit rien de ce qu'il signifie ni de ses relations avec les autres mots. Pour apprendre à exploiter les régularités du langage, le modèle doit donc disposer de **représentations mathématiques qu'il puisse transformer et combiner**.
+Un identifiant permet de désigner une unité, mais pas de représenter les régularités que le modèle doit exploiter. Pour apprendre à partir du langage, le modèle a besoin de **représentations mathématiques qu'il puisse transformer et combiner**.
 
 L'idée est d'associer aux unités du texte des vecteurs dont les valeurs sont apprises à partir des usages du langage et d'un objectif d'entraînement. Les opérations du réseau peuvent alors exploiter certaines régularités statistiques — et ainsi modéliser des aspects de la sémantique — sans qu'on lui fournisse une définition explicite de chaque mot.
 
@@ -64,21 +64,21 @@ Un réseau neuronal comme un Transformer suit toutefois une autre stratégie. Il
 
 ## 2. Pourquoi un numéro ne suffit-il pas ?
 
-Pour simplifier, imaginons qu'un vocabulaire associe un ID à trois unités — ici, des mots entiers :
+Pour simplifier, imaginons qu'un vocabulaire associe un ID à trois mots entiers du dialogue :
 
 | Mot | Numéro |
 |---|---:|
-| chat | 17 |
-| chien | 42 |
-| voiture | 8 |
+| situation | 17 |
+| scribe | 42 |
+| bonne | 8 |
 
-Dans un vrai tokenizer, les unités ne sont pas nécessairement des mots entiers : elles peuvent être des fragments de mots, des signes de ponctuation ou d'autres tokens. Ces IDs permettent de retrouver les entrées du vocabulaire, mais ils ne décrivent aucune propriété linguistique. Le fait que 17 et 42 soient plus proches que 17 et 8 n'a aucune signification : on aurait pu permuter les numéros sans modifier le langage ni la tâche à apprendre.
+Dans un vrai tokenizer, les unités ne sont pas nécessairement des mots entiers : elles peuvent être des fragments de mots, des signes de ponctuation ou d'autres tokens. Les IDs servent à retrouver les entrées du vocabulaire, mais leur valeur numérique ne décrit aucune propriété linguistique : on pourrait permuter les numéros sans modifier le langage ni la tâche à apprendre.
 
 Un calcul direct sur ces identifiants — par exemple une distance entre 17 et 42 — exploiterait donc une propriété accidentelle de la numérotation. Le réseau apprendrait à partir d'une convention arbitraire, pas d'une relation entre les mots.
 
 Un identifiant reste utile : il sert d'étiquette stable pour désigner une unité du vocabulaire. Mais il faut lui associer une représentation numérique plus riche si l'on veut que les calculs du réseau puissent apprendre des régularités.
 
-Dans le préfixe d'Otis, le tokenizer GPT-2 étudié dans la page suivante produit notamment le token `" situation"` (avec son espace initial), auquel il attribue l'ID `3074`. Cet entier permet de retrouver une entrée du vocabulaire ; il ne dit pas que la situation est un poste, une profession ou un ensemble de circonstances. C'est une adresse dans une table, pas une propriété linguistique. Cet ID est propre au tokenizer GPT-2 et à ce fragment exact : il ne doit pas être généralisé à un autre tokenizer ni à une autre segmentation.
+Dans le préfixe d'Otis, le tokenizer GPT-2 étudié dans la page suivante produit notamment le token `" situation"` (avec son espace initial), auquel il attribue l'ID `3074`. Cet entier permet de retrouver une entrée du vocabulaire ; il ne dit pas que la situation est un poste, une profession ou un ensemble de circonstances. C'est un indice permettant de retrouver une entrée du vocabulaire, pas une propriété linguistique. Cet ID est propre au tokenizer GPT-2 et à ce fragment exact : il ne doit pas être généralisé à un autre tokenizer ni à une autre segmentation.
 
 ## 3. Pourquoi représenter les unités par des vecteurs ?
 
@@ -111,8 +111,6 @@ Unités → identifiants (les désigner)
 
 ## 4. En quoi cela aide-t-il à modéliser le sens ?
 
-Les exemples qui suivent utilisent des mots entiers pour faciliter la lecture. En pratique, les unités manipulées par le modèle sont celles produites par le tokenizer : elles peuvent correspondre à un mot, à un fragment de mot, à un caractère ou à un signe de ponctuation.
-
 Revenons à la tirade d'Otis : dans « C'est une bonne situation, ça, scribe ? », *situation* désigne un poste ou une profession ; dans « de bonne ou de mauvaise situation », le mot renvoie aux circonstances ou aux conditions. Le même mot visible intervient donc dans deux contextes et deux emplois différents. Le modèle ne reçoit pas une règle écrite lui donnant ces deux définitions : pendant l'entraînement, il rencontre de très nombreux usages des mots et de leurs combinaisons. Ces contextes fournissent des indices statistiques que ses représentations apprises peuvent rendre exploitables.
 
 Cette courte tirade ne suffit évidemment pas à apprendre le sens du mot. Elle rend visible le problème : les régularités linguistiques viennent des usages rencontrés à grande échelle, et non d'une étiquette numérique isolée.
@@ -132,7 +130,7 @@ Il faut néanmoins éviter une interprétation trop forte :
 
 Le lookup initial dépend de l'ID, pas de la phrase dans laquelle le token apparaît. Deux occurrences d'un même ID sélectionnent donc le même vecteur initial à paramètres fixés.
 
-Pourtant, une occurrence ne joue pas toujours le même rôle selon les mots qui l'entourent. Reprenons les deux emplois d'Otis : dans « une bonne situation », le mot désigne un poste ; dans « de bonne ou de mauvaise situation », il désigne les circonstances. **Si le tokenizer attribue le même ID à ces deux occurrences**, le lookup sélectionne le même vecteur initial. Le fait que le premier emploi renvoie à une profession et le second aux circonstances n'est pas inscrit dans la ligne de la matrice : cette différence peut être prise en compte par les calculs du Transformer.
+Pourtant, une occurrence doit être interprétée à partir des mots qui l'entourent. **Si le tokenizer attribue le même ID aux deux occurrences de « situation »**, le lookup sélectionne le même vecteur initial. La différence d'emploi n'est pas inscrite dans la ligne de la matrice : elle peut être prise en compte par les calculs du Transformer.
 
 La condition sur l'ID est importante : un mot visible n'est pas nécessairement un token unique, et le découpage dépend du tokenizer. Nous isolons ici le principe de contextualisation, comme dans la page dédiée, sans prétendre déduire les IDs de la continuation à partir du seul préfixe.
 
@@ -163,4 +161,4 @@ Nous pouvons maintenant étudier chaque étape sans confondre sa fonction :
 
 Les vérifications sur les identifiants, les vecteurs initiaux et la contextualisation sont regroupées avec la leçon **Texte et données** sur sa [page d’exercices commune](exercises/text-data.qmd). Les deux pages appartiennent à l’étape « Du langage aux tokens » et partagent ces distinctions ; les exercices étendus sur les tokenizers, le lookup et les fenêtres restent dans leurs collections dédiées.
 
-**L'idée à retenir :** les IDs rendent les unités du vocabulaire adressables ; les embeddings fournissent des vecteurs appris ; les couches du réseau transforment ces vecteurs pour construire des états adaptés au contexte et à la prédiction. La page suivante commence par le premier passage concret : du texte aux tokens et à leurs identifiants.
+La page suivante entre dans le détail du premier passage : du texte aux tokens et à leurs identifiants.
