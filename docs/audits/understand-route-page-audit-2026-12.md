@@ -31,7 +31,7 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 11 | `logits` | Source-level audit | Keep; optional cleanup of repeated `(B,T,V)` explanation |
 | 12 | `probabilites` | Source-level audit | Keep; register or clarify two untracked PyTorch references |
 | 13 | `entropy` | Source-level audit | Keep; align FR/EN desktop/mobile figure labels and track Cover & Thomas |
-| 14 | `generation` | Not yet audited here | Reuse once for its inference branch |
+| 14 | `generation` | Source-level audit | Keep the core loop; retain serving optimizations as optional depth; reconcile FR/EN source-link parity |
 | 15 | `in-context-learning` | Not yet audited here | Keep context use distinct from weight updates |
 | 16 | `context-engineering` | Not yet audited here | Keep system/context design distinct from model computation |
 | 17 | `vraisemblance` | Not yet audited here | Reuse once for observed-target scoring |
@@ -822,6 +822,71 @@ The probability values and entropy calculations are consistent; the defect is th
 
 ---
 
+## 14. Autoregressive generation — fr/generation
+
+**Contract:** the inference stage revisits the conditional next-token distribution and turns it into a continuation. The learner must distinguish prompt prefill from incremental decode, separate the model's forward computation from the decoding policy, feed the selected token back into context, and identify stopping criteria while keeping parameters fixed.
+
+### Fit against the route and page skeleton
+
+The lesson aligns closely with data/guided-route.yml: “select a token with a decoding policy, feed it back into the context, and stop generation without updating parameters.” It explicitly makes the distinction between forward pass (context → distribution), decoding (selection) and generation (the full loop, including stopping).
+
+- The three-turn worked trace is consistent with the earlier prediction example and clearly labels its probabilities as fictitious. It demonstrates that a different first choice changes the next context and therefore can change later distributions.
+- The four actions — predict, select, feed back, continue/stop — form a compact and reconstructible loop.
+- The stop condition is correctly treated as an explicit EOS token, maximum length or application rule, not as evidence that the model has “finished thinking”.
+- The notation \(c_t=(x_1,\ldots,x_{t-1})\), \(p_\theta(\cdot\mid c_t)=\operatorname{softmax}(z_t)\), \(x_t=\operatorname{Dec}(p_\theta)\), \(c_{t+1}=c_t\Vert x_t\) is coherent with the route contract. The page explicitly says \(x_i\) denotes a token, not its integer ID, which avoids a common notational ambiguity.
+- Greedy selection and sampling are correctly distinguished. The page does not claim that greedy decoding maximizes the probability of the entire generated sequence.
+- The temperature table is consistent with the illustrative distribution \((0.6,0.2,0.1,0.1)\): approximately \((0.86,0.10,0.02,0.02)\) at \(\tau=0.5\), and \((0.42,0.24,0.17,0.17)\) at \(\tau=2\). For positive temperature, ordering and argmax remain unchanged.
+- The prefill explanation correctly states that the known prompt positions can be processed together under a causal mask and that the last prompt position supplies the first generated-token distribution. Incremental decode then processes newly selected tokens one at a time.
+- The KV cache is correctly presented as optional reuse of previously computed keys and values, not a correctness requirement or parameter update. The reference project program is explicitly identified as not using a KV cache.
+- The page distinguishes prefill from teacher forcing, and generation from observed-target scoring. These distinctions are essential because all three can process known tokens but use them for different purposes.
+- It repeatedly reinforces that parameters stay fixed during inference, while context grows. It does not conflate generation with training or persistent memory.
+
+### Source comparison — reuse existing reviews
+
+The existing generation/scoring/training contribution audit already contains the page-specific comparison and should remain the canonical synthesis. No new ingestion is required.
+
+| Source | Distinct contribution | Evidence boundary and use |
+|---|---|---|
+| Cameron R. Wolfe, *Language Model Training and Inference: From Concept to Code* | Full teaching route from tokenization and decoder-only model to pretraining, autoregressive inference, sampling and NanoGPT implementation | Full article body inspected. It supports the core prediction → append → repeat mechanism and the shared next-token objective across training/inference. It does not develop prefill, KV cache or explicit teacher-forcing terminology; do not cite it as evidence for those details. |
+| Jay Alammar, *The Illustrated GPT-2* | Visual GPT-2 architecture and generation context | Architecture-specific visual comparator. It is useful for locating the output head and autoregressive loop, not a universal specification for all LLMs. |
+| Brij Pandey, inference-path diagram (2026) | Compact view of tokenization, prefill, decoder computation, incremental decode, KV cache, token selection, speculative decoding, TTFT and ITL | Existing review inspected the visible post and supplied diagram. It is a secondary orientation aid, not a benchmark or serving specification. The lesson links it in English but not in French; decide whether to add the corresponding FR link or explicitly record the language-specific omission. |
+| Hugging Face LLM Course | Pipeline-to-components and optimized deployment tutorials | The lesson links these as implementation resources, correctly outside the core conceptual argument. The course is already catalogued; do not re-ingest it. |
+| Nishanthan K, DEV Community introduction | Introductory overview of temperature and sampling | The lesson links it directly in both languages, but no matching canonical source record was found in data/sources.yml. It is supplementary and not needed to support the core mechanism; either catalogue it with bounded review metadata or remove the link. |
+| Existing LLM Lab causal-mask, Q/K/V, probability, decoding-strategy and generation-code pages | Canonical internal dependencies for masking, attention state, predictive distribution, selection policy and implementation | These are internal handoffs, not independent sources. The generation lesson should not duplicate their derivations or code. |
+
+There are **12 source records** whose related.pages metadata includes the bilingual generation pages. This is a mixed discovery set: some support architecture or inference efficiency rather than the core loop. Do not treat all 12 as sources directly used by the lesson. The current visible source links and their provenance should be distinguished from these broader associations.
+
+### Pedagogy and visual assessment
+
+**Strengths**
+
+- The worked three-turn trace is the central teaching asset: it makes the feedback loop tangible and shows how an early choice changes later context.
+- The mathematical notation compresses the loop without introducing unnecessary internals.
+- The selection section distinguishes greedy and sampling, then temperature, before briefly naming top-k/top-p, beam search and contrastive decoding. The detailed policy comparison is correctly delegated to decoding-strategies.
+- The prefill/decode diagram has desktop and mobile variants in both languages. Its textual labels cover prompt processing, causal masking, first distribution, incremental token selection, stopping, KV reuse and fixed parameters.
+- The optional inference-optimization callout is collapsed and excluded from reading-time estimation. It contains TTFT/ITL/TPOT, continuous batching, prefix caching, chunked prefill and speculative decoding; these are not prerequisites for the route objective and should remain optional.
+- The section “What generation does not do” reinforces four important boundaries: no parameter update, no autonomous memory beyond supplied context, no guarantee of answer quality, and no validation of the result.
+- Practice owns the loop and selection exercises; the implementation tour owns code details. The main page does not need another interactive simulation or a new diagram.
+
+**Scope and editorial observations**
+
+- The optional latency/serving material is extensive, but it is collapsed and explicitly marked as optional. It should not be moved into the core reading path. If it grows further, move the detailed serving material to an existing Deepen/Build destination rather than adding more collapsed subsections.
+- The final “generation does not validate its result” section includes a business-SQL example. It is a concrete reminder that fluent or executable output is not necessarily correct, but it is more domain-specific than the rest of the lesson. Keep only if the intended audience hook is deliberate; otherwise replace with a domain-neutral verification example rather than expanding it.
+- FR and EN use different localized running examples (scribe prompt vs Roman question); this is consistent with the earlier pages and does not change the underlying probabilities or concepts.
+- The Brij Pandey external diagram is linked only in EN although its source record relates to both FR and EN pages. Add a French-language link label in the FR supplementary section if bilingual source-link parity is desired.
+- The Nishanthan K DEV.to reference is present in both languages but is not registered in the source catalogue. Since it is supplementary rather than foundational, do not create an elaborate source review unless the link is retained as a meaningful learning resource.
+
+### Decision and priority
+
+**Keep the core bilingual lesson and its existing figure.** The generation loop, notation, prefill/decode distinction, fixed-parameter invariant and handoffs to scoring/training are coherent. No new concept, route step, exercise or core visual is justified.
+
+- **P0:** none identified in the core computation.
+- **P1:** decide the bilingual Brij link parity and catalogue/remove the unregistered Nishanthan K reference.
+- **P2:** consider whether the business-SQL verification example is too domain-specific; keep the serving/latency material collapsed and optional.
+- **Validation boundary:** current FR/EN source, route contract, relevant source reviews/synthesis, source-catalogue associations and four SVG source variants were inspected. No Quarto build, live browser rendering, performance benchmark, accessibility test or learner pilot is claimed.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
@@ -840,9 +905,10 @@ No information should be deleted solely to shorten a page. Every proposed move m
 ## Immediate next work
 
 1. Reconcile the stale token-count example in the tokenization source-collection dossier.
-2. Resolve the bounded editorial follow-ups already identified: `language-representation` section 6 with #2127; the French Practice link in `embedding-space`; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
-3. Apply the small structural cleanup to `causal-masking`: remove or populate the empty FR/EN Practice headings. Consider merging the repeated `(B,T,V)` explanation in `logits` at its next edit.
-4. Resolve the two unregistered PyTorch references linked by `probabilites` (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
+2. Resolve the bounded editorial follow-ups already identified: language-representation section 6 with #2127; the French Practice link in embedding-space; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
+3. Apply the small structural cleanup to causal-masking: remove or populate the empty FR/EN Practice headings. Consider merging the repeated (B,T,V) explanation in logits at its next edit.
+4. Resolve the two unregistered PyTorch references linked by probabilites (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
 5. Correct the candidate-token labels in all four entropy SVG variants and resolve the unregistered Cover & Thomas reference.
-6. Continue in route order with `generation`, reusing the existing generation/inference source reviews; audit `vraisemblance` later in its scoring branch.
-7. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
+6. Resolve the generation page's bilingual Brij-link parity and the unregistered Nishanthan K reference; keep the serving/latency material optional.
+7. Continue in route order with in-context-learning, reusing the existing ICL and prompt-learning source reviews.
+8. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
