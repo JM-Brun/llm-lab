@@ -13,7 +13,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, cast
 
 
 class GPT2Encoding(Protocol):
@@ -139,7 +139,9 @@ def compare_gpt2_tokenizer_mapping(
                 "Install the optional tokenizer dependency with "
                 "pip install -r docs/requirements-tokenizer-validation.txt"
             ) from exc
-        encoding = tiktoken.get_encoding(encoding_name)
+        selected_encoding = cast(GPT2Encoding, tiktoken.get_encoding(encoding_name))
+    else:
+        selected_encoding = encoding
 
     path = Path(tokenizer_json_path)
     raw_bytes = path.read_bytes()
@@ -149,8 +151,8 @@ def compare_gpt2_tokenizer_mapping(
 
     vocabulary = _tokenizer_vocab(document)
     special_tokens = _special_tokens(document)
-    expected_special = {"<|endoftext|>": int(encoding.eot_token)}
-    if encoding.special_tokens_set != set(expected_special):
+    expected_special = {"<|endoftext|>": int(selected_encoding.eot_token)}
+    if selected_encoding.special_tokens_set != set(expected_special):
         raise ValueError(
             "the selected tiktoken encoding does not have the expected GPT-2 special-token set"
         )
@@ -183,8 +185,8 @@ def compare_gpt2_tokenizer_mapping(
         actual_regular[token_bytes] = token_id
 
     expected_regular = {
-        encoding.decode_single_token_bytes(token_id): token_id
-        for token_id in range(int(encoding.eot_token))
+        selected_encoding.decode_single_token_bytes(token_id): token_id
+        for token_id in range(int(selected_encoding.eot_token))
     }
     missing = expected_regular.keys() - actual_regular.keys()
     unexpected = actual_regular.keys() - expected_regular.keys()
@@ -200,7 +202,7 @@ def compare_gpt2_tokenizer_mapping(
             f"{len(mismatched_ids)} IDs differ"
         )
 
-    expected_vocab_size = int(encoding.n_vocab)
+    expected_vocab_size = int(selected_encoding.n_vocab)
     if expected_vocab_size != len(expected_regular) + len(expected_special):
         raise ValueError("tiktoken vocabulary is not the expected GPT-2 vocabulary")
     return TokenizerMappingReport(
@@ -209,6 +211,6 @@ def compare_gpt2_tokenizer_mapping(
         regular_token_count=len(expected_regular),
         special_token_count=len(expected_special),
         vocabulary_size=expected_vocab_size,
-        end_of_text_id=int(encoding.eot_token),
+        end_of_text_id=int(selected_encoding.eot_token),
         tokenizer_json_sha256=hashlib.sha256(raw_bytes).hexdigest(),
     )
