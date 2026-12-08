@@ -24,7 +24,7 @@ related: ["fr/positional-encoding","fr/sinusoidal-positional-encoding-exercises"
 tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-sine-wave", "level:overview", "language:fr", "status:planned"]
 -->
 
-*Histoire indépendante · environ 10 minutes · Pilote A — brouillon pour relecture*
+*Histoire indépendante · environ 10 minutes*
 
 ## Une position est un nombre. Est-ce déjà une représentation ?
 
