@@ -52,6 +52,37 @@ The tours follow a useful reading order, not a complete dependency list. For exa
 4. **[Model assembly](gpt-model-walkthrough.qmd)** ([`gpt.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt.py)): embeddings, stacked blocks, projection to logits.
 5. **[Generation](gpt-generation-walkthrough.qmd)** ([`generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py)): the autoregressive loop — pick a token, append it to the context, repeat.
 
+## Text to IDs: connect a prompt to the model
+
+The NumPy model accepts token IDs, not text. The optional `TiktokenTokenizer` adapter supplies this boundary with the GPT-2 encoding from `tiktoken`:
+
+```bash
+uv pip install --python .venv/bin/python -r docs/requirements-tokenizer-example.txt
+```
+
+```python
+from llm_lab.foundations import GPT, GPTConfig, TiktokenTokenizer, generate
+
+tokenizer = TiktokenTokenizer("gpt2")
+config = GPTConfig(
+    vocab_size=tokenizer.vocab_size,
+    context_length=32,
+    embedding_dim=16,
+    num_heads=2,
+    num_layers=2,
+    mlp_hidden_dim=32,
+    seed=0,
+)
+model = GPT(config)
+tokenizer.assert_compatible(model.config)
+
+prompt_ids = tokenizer.encode("Hello, world!")
+generated_ids = generate(model, prompt_ids, max_new_tokens=8)
+print(tokenizer.decode(generated_ids))
+```
+
+The encoding, package version and vocabulary size are inspectable. By default, special-token spellings in input text are rejected; a special token must be explicitly allowed with `allowed_special`. Checking vocabulary size is necessary, but does not by itself prove that IDs match a checkpoint's tokenizer. With this example's random weights, the decoded text is not expected to have linguistic quality.
+
 ## The model, assembled
 
 After the setup below[^exec], run this complete example with `uv run --locked python example.py`. It uses a synthetic vocabulary and returns token IDs, not decoded text (see "Generate first, train later"):
@@ -117,7 +148,7 @@ Before moving to the next step, produce or verify the indicated result; concept 
 | Step | What you build | Result to verify | To understand | Code status |
 |---|---|---|---|---|
 | 0 · G0. Define the model | The scope: a decoder-only GPT predicting the next token | Place this model among LLM families and Transformer architectures | [LLM panorama](llm-overview.qmd), [GPT and Transformer](transformer.qmd), [history](transformer-history.qmd) as context | Conceptual |
-| 1 · G1. Prepare text input | Encoding and decoding a prompt with the tokenizer | Encode then decode a short text; identify the effect of special tokens and tokenizer version | [Text and data](text-data.qmd), [Unicode](unicode-text.qmd), [tokenization](tokenization-strategies.qmd) | Conceptual — no validated tokenizer pipeline |
+| 1 · G1. Prepare text input | Encoding and decoding a prompt with the tokenizer | Encode then decode a short text; identify the effect of special tokens and tokenizer version | [Text and data](text-data.qmd), [Unicode](unicode-text.qmd), [tokenization](tokenization-strategies.qmd) | Reference — optional `TiktokenTokenizer` adapter (`gpt2`), vocabulary-size check; no pretrained checkpoint loaded |
 | 2 · G3. Represent tokens | Embedding lookup and positional information | Trace shapes from `[B, L]` to `[B, L, D]` and name each axis | [Embedding space](embedding-space.qmd), [position](positional-encoding.qmd); optional deep dives: [RoPE](rope.qmd), [sinusoidal encoding](sinusoidal-positional-encoding.qmd) | Reference — inside `gpt.py`; [tour: model](gpt-model-walkthrough.qmd) |
 | 3 · G4. Build and verify attention | Q/K/V projections, score computation, softmax, causal mask and value aggregation | Verify attention weights, normalization over permitted keys and weighted value aggregation; test that future positions are excluded | [Q/K/V](queries-keys-values.qmd), [attention](scaled-dot-product-attention.qmd), [causal masking](causal-masking.qmd); optional deep dive: [attention score scaling](attention-score-scaling.qmd) | Reference — `attention.py` for the mask and single-head primitive; the attention sublayer in `transformer_block.py` for Q/K/V projections and heads; [tour: attention section](transformer-block-walkthrough.qmd#attention-sublayer) |
 | 4 · G5. Build the block and assemble GPT | Complete the pre-LN block: attention, position-wise MLP, residual paths and normalization; stack blocks in GPT, then add final normalization and the output head | Verify the block preserves `(B, T, d)`, then trace `(B, T, d) → (B, T, V)` and the model parameter count | [Transformer](transformer.qmd), [tensors](tensors.qmd) as reference | Reference — `TransformerBlock.forward` and `GPT.forward`; [tour: block recipe](transformer-block-walkthrough.qmd#block-recipe) and [model assembly](gpt-model-walkthrough.qmd) |
