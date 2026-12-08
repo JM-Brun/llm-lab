@@ -79,17 +79,17 @@ mind when running on constrained hardware.
 
 ## What this does—and does not—validate
 
-The file hash, tensor name, shape, dtype and finite values are validated.
-This establishes that the expected tensor was extracted from the pinned file;
-it does **not** by itself establish tokenizer compatibility or validate the
-full checkpoint-to-model parameter mapping.
+The file hash, tensor name, shape, dtype and finite values are checked by the
+loader. This establishes that the expected tensor was extracted from the
+pinned file; it does **not** by itself establish tokenizer compatibility or
+validate the full checkpoint-to-model parameter mapping.
 
-The repository's `TiktokenTokenizer("gpt2")` checks vocabulary size, but the
-project documentation correctly warns that equal vocabulary sizes do not
-prove identical token-to-ID mappings. Before interpreting token labels or
-neighbour lists, validate the exact mapping against the checkpoint's
-`tokenizer.json`, `vocab.json` and `merges.txt`. Do not infer this from
-the value 50,257 alone.
+The repository's `TiktokenTokenizer("gpt2")` checks vocabulary size, but equal
+vocabulary sizes do not prove identical token-to-ID mappings. Use the
+[exact tokenizer mapping validation](gpt2-tokenizer-mapping-validation.md)
+to compare every regular token byte sequence and ID against the pinned
+`tokenizer.json`, including the end-of-text special token. Do not infer this
+from the value 50,257 alone.
 
 Likewise, semantic neighbours are an empirical observation about this
 specific checkpoint's **input embedding table**. They are not contextualized
