@@ -156,6 +156,11 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
   const changedPages = new Set(changedFiles
     .filter(file => /^site\/(en|fr)\/.+\.qmd$/.test(file))
     .map(file => file.replace(/^site\/(en|fr)\//, "").replace(/\.qmd$/, ".html")));
+  // #1671: changing this audit script must actually select the Day 06 Practice
+  // page in targeted PR runs; otherwise its fixed matrix cases are filtered out.
+  if (changedFiles.includes("scripts/site-browser-review.mjs")) {
+    changedPages.add("exercises/sinusoidal-positional-encoding.html");
+  }
   // New Quarto pages are not necessarily represented in the fixed site-review
   // matrix yet. Add a bilingual desktop/mobile case for each changed page so
   // new content receives the same math, layout, keyboard and Axe checks.
