@@ -135,7 +135,7 @@ L'attention est une partie du bloc ; le bloc est l'unité répétée ; le Transf
 
 <span id="transformer-to-logits"></span>
 
-La largeur du flux résiduel, la configuration des têtes, la largeur du MLP et le nombre de blocs ne jouent pas le même rôle. La [carte des dimensions et dépendances](language-representation.qmd#le-parcours-des-representations--dimensions-et-dependances) les replace dans le chemin complet, sans confondre largeur, longueur de séquence et taille du vocabulaire.
+La largeur du flux résiduel, la configuration des têtes, la largeur du MLP et le nombre de blocs ne jouent pas le même rôle. La [carte des dimensions et dépendances](language-representation.qmd#representation-dimensions-dependencies) les replace dans le chemin complet, sans confondre largeur, longueur de séquence et taille du vocabulaire.
 
 ## 3. Des représentations aux logits
 
