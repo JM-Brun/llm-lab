@@ -150,7 +150,7 @@ Do not confuse these three objects:
 Language must be represented by mathematical objects the network can transform and adjust. **Learned vectors** make some linguistic regularities usable by the model's computations; Transformer layers then construct states that depend on context. A vector is not a definition of meaning: it is a computational representation learned from usage and the training objective.
 :::
 
-## 6. The representation path: dimensions and dependencies
+## 6. The representation path: dimensions and dependencies {#representation-dimensions-dependencies}
 
 The path from text to logits can be summarized as a chain of interfaces. Each stage receives an object with a particular shape and produces another object. For a dense causal Transformer, with batch size $B$ and sequence length $T$, the usual dimensions are:
 
