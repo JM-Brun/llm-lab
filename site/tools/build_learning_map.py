@@ -1389,8 +1389,8 @@ def render_global_conceptual_skeleton(
         "fr": {
             "title": "Fil conceptuel des neuf étapes",
             "intro": (
-                "Les étapes suivent l’ordre pédagogique. Les détails de chaque étape "
-                "s’ouvrent sans masquer la progression globale."
+                "Les étapes suivent l\u2019ordre pédagogique. Les détails de chaque étape "
+                "s\u2019ouvrent sans masquer la progression globale."
             ),
             "question": "Question",
             "result": "Résultat",
@@ -1399,11 +1399,14 @@ def render_global_conceptual_skeleton(
             "input": "Entrée applicative en amont",
             "input_note": (
                 "La conception du contexte agit avant chaque appel. Sa place après la génération "
-                "dans l’ordre de lecture est pédagogique : ce n’est ni une quatrième branche de "
+                "dans l\u2019ordre de lecture est pédagogique : ce n\u2019est ni une quatrième branche de "
                 "la distribution ni une opération exécutée après la génération."
             ),
             "branches": "Trois usages de la même distribution",
-            "branches_note": "Ces liens expliquent des relations entre opérations ; ils ne définissent pas une chaîne de prérequis.",
+            "branches_note": (
+                "Ces liens expliquent des relations entre opérations ; "
+                "ils ne définissent pas une chaîne de prérequis."
+            ),
             "resources": "Ressources",
             "symmetric": "Relation explicative, pas un prérequis",
         },
@@ -1424,7 +1427,10 @@ def render_global_conceptual_skeleton(
                 "nor an operation performed after generation."
             ),
             "branches": "Three uses of the same distribution",
-            "branches_note": "These links explain relationships between operations; they do not define a prerequisite chain.",
+            "branches_note": (
+                "These links explain relationships between operations; "
+                "they do not define a prerequisite chain."
+            ),
             "resources": "Resources",
             "symmetric": "Explanatory relation, not a prerequisite",
         },
@@ -1465,7 +1471,8 @@ def render_global_conceptual_skeleton(
         lines.extend(
             [
                 "<li>",
-                f'<details class="conceptual-route-stage" data-stage-id="{escape(stage.id, quote=True)}">',
+                f'<details class="conceptual-route-stage" '
+                f'data-stage-id="{escape(stage.id, quote=True)}">',
                 (
                     f'<summary><a href="#guided-stage-{escape(stage.id, quote=True)}">'
                     f"{title}</a> — {concept_summary}</summary>"
