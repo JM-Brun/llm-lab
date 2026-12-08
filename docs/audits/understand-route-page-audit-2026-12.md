@@ -844,5 +844,5 @@ No information should be deleted solely to shorten a page. Every proposed move m
 3. Apply the small structural cleanup to `causal-masking`: remove or populate the empty FR/EN Practice headings. Consider merging the repeated `(B,T,V)` explanation in `logits` at its next edit.
 4. Resolve the two unregistered PyTorch references linked by `probabilites` (Softmax and Numerical accuracy): add bounded canonical records with version/scope metadata, or explicitly reclassify/remove the links.
 5. Correct the candidate-token labels in all four entropy SVG variants and resolve the unregistered Cover & Thomas reference.
-6. Continue in route order with `vraisemblance`, reusing the existing likelihood audit and predictive-coding source review.
+6. Continue in route order with `generation`, reusing the existing generation/inference source reviews; audit `vraisemblance` later in its scoring branch.
 7. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
