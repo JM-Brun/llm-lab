@@ -53,6 +53,12 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     assert spine.count("**Question.**") == 9
     result_label = "**Résultat.**" if language == "fr" else "**Result.**"
     assert spine.count(result_label) == 9
+    concepts_label = (
+        "**Notions et objets étudiés.**"
+        if language == "fr"
+        else "**Concepts and objects studied.**"
+    )
+    assert spine.count(concepts_label) == 9
     assert spine.count("**Signature.**") == 9
     assert "learning-map.html#mode=concepts&concept=token" in spine
     assert "learning-map.html#mode=concepts&concept=token-embedding" in spine
