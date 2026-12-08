@@ -78,7 +78,7 @@ Un calcul direct sur ces identifiants — par exemple une distance entre 17 et 4
 
 Un identifiant reste utile : il sert d'étiquette stable pour désigner une unité du vocabulaire. Mais il faut lui associer une représentation numérique plus riche si l'on veut que les calculs du réseau puissent apprendre des régularités.
 
-Dans le préfixe d'Otis, le tokenizer GPT-2 étudié dans la page suivante produit notamment le token `" situation"` (avec son espace initial), auquel il attribue l'ID `3074`. Cet entier permet de retrouver une entrée du vocabulaire ; il ne dit pas que la situation est un poste, une profession ou un ensemble de circonstances. C'est un indice permettant de retrouver une entrée du vocabulaire, pas une propriété linguistique. Cet ID est propre au tokenizer GPT-2 et à ce fragment exact : il ne doit pas être généralisé à un autre tokenizer ni à une autre segmentation.
+Dans le préfixe d'Otis, le tokenizer GPT-2 étudié dans la page suivante produit notamment le token `" situation"` (avec son espace initial), auquel il attribue l'ID `3074`. Cet entier permet de retrouver cette entrée du vocabulaire ; il ne renseigne ni sur le sens du mot ni sur son emploi dans la phrase. Cet ID est propre au tokenizer GPT-2 et à ce fragment exact : il ne doit pas être généralisé à un autre tokenizer ni à une autre segmentation.
 
 ## 3. Pourquoi représenter les unités par des vecteurs ?
 
@@ -90,9 +90,9 @@ Si $E$ désigne la matrice d'embeddings, de taille $|V| \times d$ (taille du voc
 
 La fonction de perte fournit ensuite un signal d'apprentissage : par rétropropagation, les gradients peuvent modifier cette ligne de la matrice d'embeddings ainsi que les autres paramètres du réseau. **Les IDs entiers ne sont pas ajustés** : ils restent les indices discrets du vocabulaire.
 
-C'est cette possibilité d'apprentissage qui est décisive. Le réseau peut appliquer aux vecteurs des transformations paramétrées, comparer des informations, les mélanger et construire de nouvelles représentations. Les vecteurs ne sont donc pas de simples étiquettes numériques : ils constituent le support sur lequel le calcul neuronal opère.
+Le réseau applique ensuite aux vecteurs des transformations paramétrées pour combiner les informations et construire de nouvelles représentations. Les vecteurs ne sont donc pas de simples étiquettes : ils constituent le support numérique du calcul neuronal.
 
-Pour le token GPT-2 `" situation"`, le lookup sélectionne la ligne 3074 de la matrice : $\mathbf{e}_{3074}=E[3074,:]$. Le vecteur obtenu n'est pas une définition de « situation » ; ses composantes sont des paramètres appris. C'est ce vecteur, et non l'entier 3074, que les opérations du réseau vont transformer. Les valeurs réelles de cette ligne dépendent du checkpoint : nous n'en inventons pas les coordonnées ici.
+Dans notre exemple, le lookup de l'ID `3074` sélectionne la ligne $\mathbf{e}_{3074}=E[3074,:]$. Ce sont les valeurs apprises de cette ligne — et non l'entier `3074` — que le réseau transforme. Elles dépendent du checkpoint du modèle.
 
 <figure>
   <pre>
@@ -111,11 +111,11 @@ Unités → identifiants (les désigner)
 
 ## 4. En quoi cela aide-t-il à modéliser le sens ?
 
-Revenons à la tirade d'Otis : dans « C'est une bonne situation, ça, scribe ? », *situation* désigne un poste ou une profession ; dans « de bonne ou de mauvaise situation », le mot renvoie aux circonstances ou aux conditions. Le même mot visible intervient donc dans deux contextes et deux emplois différents. Le modèle ne reçoit pas une règle écrite lui donnant ces deux définitions : pendant l'entraînement, il rencontre de très nombreux usages des mots et de leurs combinaisons. Ces contextes fournissent des indices statistiques que ses représentations apprises peuvent rendre exploitables.
+Dans « C'est une bonne situation, ça, scribe ? », *situation* désigne un poste ou une profession ; dans « de bonne ou de mauvaise situation », il renvoie aux circonstances ou aux conditions. Le même mot prend donc deux valeurs selon son contexte. Le modèle ne reçoit pas nécessairement ces définitions sous forme de règles : il rencontre de nombreux usages et apprend à exploiter les régularités statistiques qu'ils font apparaître.
 
-Cette courte tirade ne suffit évidemment pas à apprendre le sens du mot. Elle rend visible le problème : les régularités linguistiques viennent des usages rencontrés à grande échelle, et non d'une étiquette numérique isolée.
+Cet extrait illustre le problème ; l'apprentissage de ces régularités repose sur une grande diversité d'usages, pas sur une étiquette numérique isolée.
 
-C'est une intuition centrale de la **modélisation distributionnelle** : les usages et les contextes fournissent des indices sur les relations entre les unités linguistiques. Dans un modèle de langage, ces indices sont notamment exploités au travers de l'objectif de prédiction du prochain token. Pour prédire correctement, le réseau a intérêt à construire des représentations qui conservent et combinent les informations utiles présentes dans le contexte.
+C'est une intuition centrale de la **modélisation distributionnelle** : les contextes d'emploi renseignent sur les relations entre les unités linguistiques. Dans un modèle de langage, ces régularités sont notamment exploitées par l'objectif de prédiction du prochain token. Pour faire de bonnes prédictions, le réseau doit construire des représentations qui conservent et combinent les informations utiles du contexte.
 
 Il faut néanmoins éviter une interprétation trop forte :
 
@@ -132,9 +132,9 @@ Le lookup initial dépend de l'ID, pas de la phrase dans laquelle le token appar
 
 Pourtant, une occurrence doit être interprétée à partir des mots qui l'entourent. **Si le tokenizer attribue le même ID aux deux occurrences de « situation »**, le lookup sélectionne le même vecteur initial. La différence d'emploi n'est pas inscrite dans la ligne de la matrice : elle peut être prise en compte par les calculs du Transformer.
 
-La condition sur l'ID est importante : un mot visible n'est pas nécessairement un token unique, et le découpage dépend du tokenizer. Nous isolons ici le principe de contextualisation, comme dans la page dédiée, sans prétendre déduire les IDs de la continuation à partir du seul préfixe.
+Cette hypothèse isole le principe de contextualisation : un mot visible peut être découpé en plusieurs tokens, et les IDs de la continuation ne se déduisent pas du seul préfixe.
 
-Les couches du Transformer construisent des **représentations contextualisées** en transformant les vecteurs initiaux à partir des autres positions accessibles. Dans un modèle causal, une position ne peut utiliser que le préfixe qui la précède et elle-même. C'est cette transformation qui permet à l'état associé à une occurrence de dépendre de son contexte.
+Les couches du Transformer construisent des **représentations contextualisées** en faisant dépendre l'état de chaque position des représentations des positions auxquelles elle a accès. Dans un modèle causal, une position ne peut utiliser que le préfixe qui la précède et elle-même.
 
 Il ne faut donc pas confondre trois objets :
 
