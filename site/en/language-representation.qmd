@@ -173,12 +173,13 @@ flowchart TD
 | $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
 | $T$ | Number of sequence positions | Activation axes, attention, causal mask |
 | $d_{model}$ | Residual-stream width | Embeddings, hidden states, block interfaces |
-| $H_q$ | Number of query heads | Attention decomposition |
+| $H_q$ | Number of query heads | Attention decomposition; Q dimension |
+| $H_{kv}$ | Number of key/value heads | K/V dimension; equal to $H_q$ in MHA and smaller in GQA/MQA |
 | $d_{head}$ | Width of one head | Q, K, and V projections |
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
 
-The usual shapes of the main objects are:
+The following shapes distinguish query heads from key/value heads explicitly. Standard MHA uses the same number of each; GQA/MQA share keys and values across fewer heads.
 
 | Stage | Typical shape | What the shape represents |
 |---|---:|---|
@@ -192,7 +193,7 @@ The usual shapes of the main objects are:
 | Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
 | Logits | $(B,T,V)$ | One score for every candidate token at every position |
 
-The Q/K/V shapes above describe standard multi-head attention; GQA/MQA variants use fewer K/V heads than query heads. In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
+In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
 ### Why does the vocabulary axis disappear and then return?
 
@@ -228,7 +229,7 @@ flowchart TD
 | ID permutation | Same permutation on embedding rows, token-indexed output parameters, and optimizer state | Internal Transformer computation |
 | New width $d_{model}$ | Embeddings, residual stream, attention projections, MLP, normalization, and output head | Vocabulary and tokenizer |
 | New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $V$ and usually block weight shapes |
-| New $H$ or $d_{ff}$ configuration | Attention projections or MLP intermediate dimensions | Tokenizer and vocabulary |
+| New $H_q$, $H_{kv}$, or $d_{ff}$ configuration | Attention projections, K/V sharing, or MLP intermediate dimensions | Tokenizer and vocabulary |
 | New number of blocks | Network depth and parameters of added blocks | External interface of existing blocks |
 
 A consistent permutation of all token-indexed parameters can preserve the model's function. Changing segmentation or adding tokens is not just a permutation: learned associations may no longer correspond, and new parameters need initialization followed by training or adaptation. Changing $d_{model}$ is much more extensive than increasing $T$: the former changes interfaces across many matrices, whereas the latter primarily affects position handling and runtime resources.
