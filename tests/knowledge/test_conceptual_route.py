@@ -86,7 +86,7 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         "</details>", 1
     )[0]
     rows = re.findall(
-        r"^\\| \\[[^\\n]+\\]\\(#guided-stage-([a-z-]+)\\) \\| .+? \\| (.+?) \\| \\*\\*(.+?)\\*\\*",
+        r"^\| \[[^\n]+\]\(#guided-stage-([a-z-]+)\) \| .+? \| (.+?) \| \*\*(.+?)\*\*",
         uses,
         re.M,
     )
