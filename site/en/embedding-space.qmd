@@ -129,7 +129,7 @@ ID numbers are labels, not properties of the vectors: renumbering the vocabulary
 
 The tokenizer fixes the vocabulary and the token-to-ID mapping; it does not provide the values of $E$. Those values are **learned network parameters**: they are initialized and then adjusted during training. When an example uses ID $i$, the loss gradient can contribute to updating row $E_{i,:}$. Lookup selects that row; it does not compute its contents.
 
-This matrix connects two independent dimensions: $V$ rows, one per ID, and $d$ components per vector. The [overview of model dimensions](language-representation.qmd#the-representation-path-dimensions-and-dependencies) shows where the vocabulary axis disappears after lookup and reappears in the logits.
+This matrix connects two independent dimensions: $V$ rows, one per ID, and $d$ components per vector. The [overview of model dimensions](language-representation.qmd#representation-dimensions-dependencies) shows where the vocabulary axis disappears after lookup and reappears in the logits.
 
 ## From the initial vector to a contextualized representation {#from-lookup-to-contextualized-representation}
 
