@@ -24,7 +24,7 @@ The order follows `data/guided-route.yml`. Pages repeated in the later predictiv
 | 4 | `embedding-space` | Source-level audit | Keep; expose the FR Practice link consistently; decide whether localized worked examples are intentional |
 | 5 | `positional-encoding` | Source-level audit | Keep; consider making the Shaw-style relative-vector mechanism visible in the comparison table/figure |
 | 6 | `contextualized-representations` | Source-level audit | Keep; existing causal-boundary example and caveats are well placed |
-| 7 | `transformer` | Not yet audited here | Respect system-overview / mechanism boundary |
+| 7 | `transformer` | Source-level audit | Keep architecture overview; reassess duplicate generation-flow figure and unregistered optional Dev.to link |
 | 8 | `queries-keys-values` | Not yet audited here | Reuse Q/K/V source reviews |
 | 9 | `scaled-dot-product-attention` | Not yet audited here | Keep score-scaling derivations in Deepen |
 | 10 | `causal-masking` | Not yet audited here | Check allowed/blocked convention and causal invariant |
@@ -331,6 +331,78 @@ The source-level research audit records a historical full Quarto/browser review 
 ### Decision
 
 **Keep; no substantive content change justified.** The causal boundary, shared-ID assumption and epistemic caveat are distinctive and appropriately placed. Reuse the existing research and intellectual-contribution audits; do not create another source synthesis or add research-level material to the core lesson.
+
+---
+
+## 7. The Transformer in a GPT — `fr/transformer`
+
+**Contract:** first lesson in the `computation` stage. Trace the transformation of initial/contextualized representations through repeated blocks; introduce the roles of attention and the MLP; stop at logits and distinguish the network's forward pass from autoregressive decoding.
+
+### Fit and scientific content
+
+The page is correctly framed as a **system overview**, not a detailed attention lesson. It makes the main architecture explicit:
+
+- A GPT is built around a decoder-only Transformer; the Transformer is an architecture, not a processing step between independent components.
+- The network is a stack of repeated blocks. Each block preserves sequence length and residual-stream width while attention mixes information across permitted positions and the MLP transforms each position independently.
+- Residual connections and normalization organize the sublayer transformations; Pre-LN is presented as a common arrangement, not a universal rule.
+- The page distinguishes depth (number of blocks) from width (`d_model`) and delegates head/MLP/tensor dimensions to the tensor reference.
+- It separates parallel position computation during training from autoregressive token-by-token generation. KV caching reduces recomputation of past keys/values but does not remove the dependency on previously generated tokens.
+- The final block output passes through final normalization and an output projection to logits. Softmax, token selection and reinjection are explicitly downstream of the network.
+
+This matches the stage-level result: attention combines information from accessible positions; the MLP transforms each position separately. The Q/K/V projections, scaled scores/softmax/aggregation and causal access rule are handed off to the next three lessons rather than fully taught here.
+
+### Comparable explanations and sources
+
+The existing [comparative pedagogical audit of attention and Transformer explanations](../source-reviews/transformer-attention-pedagogical-comparison-2026-11.md) is the relevant source comparison. It has already inspected the main teaching approaches and records what was not inspected.
+
+| Source | Distinct pedagogical contribution | Boundary |
+|---|---|---|
+| Jay Alammar, *The Illustrated Transformer* | Progressive visual zoom from architecture to token representations, attention and matrix operations | Primarily the original encoder–decoder translation architecture; do not treat it as a generic decoder-only GPT diagram |
+| Jay Alammar, *The Illustrated GPT-2* | More direct decoder-only/autoregressive walkthrough, including causal masking, heads, residuals, logits and KV reuse | GPT-2-era details; its cache explanation is an intuition, not a complete prefill/decode specification; figure reuse requires separate rights review |
+| 3Blue1Brown, *Attention in Transformers, step by step* | Contextual ambiguity as motivation; progressive retrieval of Q/K, scores, softmax, masking, V aggregation and multi-head attention | The audit used a full text adaptation and scene-source inspection, not independent audiovisual review; its column-vector convention differs from the row-wise convention common in implementations |
+| Polo Club, *Transformer Explainer* (CHI 2026) | Token-centric, interactive flow visualization and progressive expansion of model operations | The paper/source metadata and cached-example controls were inspected; a custom-prompt browser run and assistive-technology/device review were not completed |
+| Vaswani et al. (2017), *Attention Is All You Need* | Original Transformer architecture and encoder–decoder block reference | Historical diagram belongs in `transformer-history`; it should not be presented as the architecture of every GPT |
+
+The sources provide complementary pedagogical patterns, not one template to copy. The page appropriately synthesizes an original decoder-only overview rather than reproducing a third-party diagram.
+
+### Visual assessment and possible redundancy
+
+The page has two original figures with different immediate purposes:
+
+1. `transformer-stack`: the complete decoder-only network plus a zoom into a typical pre-LN block.
+2. `gpt-data-flow`: the full autoregressive path from text through logits, softmax, selection and context reinjection.
+
+The first figure is essential: it shows the network's internal architecture and distinguishes attention from the position-wise MLP. The second figure makes the network/decoding boundary explicit, but it overlaps substantially with the panorama's `llm-generation-process` figure, which already traces text → tokenization → embeddings → Transformer → logits → softmax → selection/reinjection.
+
+**Candidate refinement:** retain the first figure. Before retaining the second at full size, test whether it adds enough beyond the panorama to justify another full generation-flow diagram. If retained, its distinctive job should be the boundary “Transformer output = logits; decoding starts afterwards”, not a second general generation overview. A compact boundary schematic or a cross-link to the panorama may be sufficient. This is an editorial assessment, not an instruction to delete it without a rendered comparison.
+
+The responsive SVG variants exist for both figures. Their source labels and alt text are informative; actual rendered scaling, mobile readability and keyboard/screen-reader behavior were not validated in this pass.
+
+### Source-traceability gap
+
+The supplementary resources section links to a DEV Community article, *Understanding Transformer: The Architecture Behind Modern AI*. It is not present in `data/sources.yml` under that title or URL, and the URL was not accessible for inspection in this pass. It must not be presented as a vetted or integrated source.
+
+**Candidate action:** either add a canonical source record with an explicit `discovered` / `deferred` or reviewed status after inspection, or remove the link if it adds no distinctive value. Do not silently treat it as part of the compiled evidence. The existing Alammar, 3Blue1Brown and Polo Club reviews are stronger comparators.
+
+### Placement decision
+
+The current boundaries are sound:
+
+- Q/K/V, score calculation, softmax, weighted-value aggregation and causal masking are separate core lessons.
+- Detailed sublayers, normalization and tensor shapes belong in Deepen/reference pages.
+- The Python block walkthrough is Build and remains independent.
+- The GPT-2 interactive explorer is optional Practice, not a prerequisite.
+- The original 2017 encoder–decoder diagram is in Transformer history, not repeated as the current GPT architecture.
+
+The short KV-cache mention is acceptable as a generation/inference distinction; detailed cache mechanics remain elsewhere.
+
+### Validation status
+
+The earlier #574 and #1805 audits provide historical route/browser evidence, but the current page source changed after those runs (including the 2026-12-08 dimensions-map update). They do not certify the current published rendering. The source-level review here does not claim a fresh browser pass.
+
+### Decision
+
+**Keep the page and its main architecture figure.** Its level is appropriate for the first computation-stage lesson. Reassess the second full generation-flow figure for redundancy with the panorama, and register or remove the unreviewed DEV Community link. Do not pull Q/K/V derivations, attention mathematics or Build implementation into this overview.
 
 ---
 
