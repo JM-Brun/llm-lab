@@ -1336,7 +1336,7 @@ sources:
           - "This is a bounded API review for the logits and cross-entropy lessons, not an exhaustive review of all loss options or numerical kernels."
           - "No PyTorch implementation or runtime behavior was independently executed."
     related:
-      pages: [en/logits, fr/logits, en/cross-entropy, fr/cross-entropy]
+      pages: [en/logits, fr/logits, en/cross-entropy, fr/cross-entropy, en/loss, fr/loss]
       concepts: [logits, cross-entropy]
       audit_records: [docs/source-reviews/logits-gradients-pytorch-docs-2026-11-27.md, data/extractions/pytorch-cross-entropy-loss-api.yml]
 
