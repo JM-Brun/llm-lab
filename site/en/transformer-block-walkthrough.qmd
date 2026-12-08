@@ -137,6 +137,25 @@ The factor $1/\sqrt{2L}$ accounts for the two residual contributions per block a
 
 Parameter creation follows: normalizations start at identity (`gamma` ones, `beta` zeros), then four `(d, d)` matrices for the Q, K, V and O projections, and two matrices for the MLP (`d -> mlp_hidden_dim -> d`).
 
+### Changing the number of heads: what the configuration actually changes
+
+Keep the residual width fixed at $d=64$.
+
+| MHA configuration | $H_q=H_{kv}$ | $d_{head}=d/H_q$ | Shape of each Q, K, V, and O projection |
+|---|---:|---:|---:|
+| A | 8 | 8 | $(64,64)$ |
+| B | 4 | 16 | $(64,64)$ |
+
+In this code, all four matrices therefore keep the same shape and parameter count. What changes is the **column partition**: eight slices of width 8 become four slices of width 16. The attention subproblems have different dimensions, so the computation is not equivalent; however, tensors entering and leaving the block retain shape $(B,T,64)$.
+
+**This change does not create GQA.** In the reference implementation, every query head has its own key and value head: $H_{kv}=H_q$. The `num_heads` field configures one common number of Q/K/V heads.
+
+Supporting GQA would require separating $H_q$ and $H_{kv}$ in both configuration and computation: Q keeps $H_q$ heads, while K and V projections produce only $H_{kv}$ heads, with explicit sharing logic across query-head groups. At fixed $d_{head}$, their output width becomes $H_{kv}d_{head}$ instead of $H_qd_{head}$. Merely changing `num_heads` is therefore insufficient: this is a different architecture and parameter contract.
+
+::: {.callout-note}
+**Quick diagnostic.** If $H$ changes at fixed $d$ in this code, Q/K/V/O matrix shapes remain identical, but their partition changes. If K/V heads should be fewer than Q heads, GQA must be implemented; it is not an existing switch in this class.
+:::
+
 ## Attention: explicit loops, not by accident {#attention-sublayer}
 
 ```python
