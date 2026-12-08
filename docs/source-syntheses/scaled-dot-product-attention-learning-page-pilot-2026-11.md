@@ -82,7 +82,7 @@ This second pilot tests a mathematical/computational page archetype. It does not
 | Internal project artefacts linked by the page | FlashAttention source review; FlashAttention benchmark protocol | Repository documentation and a measurement plan, not independent external sources |
 | Construction sources named in this pilot's source contribution map | Vaswani; Jay Joshi; 3Blue1Brown; Jay Alammar, *The Illustrated GPT-2* | A bounded editorial corpus: primary mathematical anchor plus complementary sequencing, geometry and architecture explanations |
 | FlashAttention implementation bridge | Dao et al.; The AI Edge excerpt; PyTorch SDPA documentation | A distinct subtopic: algorithmic IO efficiency, secondary teaching explanation and framework API contract |
-| Catalogue associations through `related.pages` | 16 source records currently point to the bilingual scaled-attention pages | Candidate discovery set only; do not count these 16 as sources used or cited by the page |
+| Catalogue associations through `related.pages` | 17 source records point to the bilingual scaled-attention pages (verified in the 2026-11-30 reconciliation below) | Candidate discovery set only; do not count these 17 as sources used or cited by the page |
 
 The three external references are not interchangeable:
 - **Vaswani et al.** is primary evidence for the mathematical attention operator and its original formulation.
@@ -93,7 +93,7 @@ The two internal links are useful traceability artefacts, but must not inflate t
 
 ### 7.2 Diversity profile — visible bibliography versus discovery set
 
-| Dimension | Visible external references (n=3) | `related.pages` candidate set (n=16) |
+| Dimension | Visible external references (n=3) | `related.pages` candidate set (n=17) |
 |---|---|---|
 | Source type | 2 papers, 1 official documentation page | 9 blogs, 2 courses, 2 tutorials, 1 video, 2 papers |
 | Language | 3 English | 15 English, 1 French |
@@ -104,7 +104,7 @@ The two internal links are useful traceability artefacts, but must not inflate t
 
 The visible bibliography is concentrated in English and in formal/technical references. For this mathematical/computational page, that is defensible: the primary paper anchors the operator, the second paper anchors an implementation algorithm, and the official API anchors framework behavior. The bilingual LLM Lab lesson is the learner-facing explanation. A French source should be added only if it contributes a distinct mathematical derivation, counterexample or implementation perspective; language quotas would be artificial.
 
-The 16 associated records are not a coherent 16-source corpus. They include resources whose primary scope is Q/K/V or general Transformer architecture, plus an apparent outlier association to the Karatsuba multiplication article. The outlier and the broader associations should be reviewed individually before changing `related.pages`; no automatic cleanup is justified from association counts alone.
+The 17 associated records are not a coherent 17-source corpus. They include resources whose primary scope is Q/K/V or general Transformer architecture. The later 2026-11-30 source-by-source reconciliation below verifies all 17 associations and establishes that the apparent Karatsuba outlier was a false positive: its source record has no `related.pages` association to this lesson. No automatic cleanup is justified from association counts alone.
 
 ### 7.3 Provenance gap found and repaired: PyTorch SDPA
 
@@ -145,7 +145,7 @@ The review records a strict boundary: the API reference documents the function c
 1. **The cited bibliography is appropriately specialized, not generically diverse.** Two papers and one official API reference serve three different evidence functions. Adding another generic attention tutorial would not improve the technical evidence.
 2. **The construction corpus is pedagogically more diverse than the visible bibliography.** Jay Joshi, 3Blue1Brown and Jay Alammar contribute alternative teaching sequences, geometric intuition and an architecture bridge; their inspection boundaries remain explicit.
 3. **The PyTorch source-register omission was a real provenance defect.** It is repaired in this branch with a source record, extraction and review.
-4. **The `related.pages` set is not a valid denominator for source diversity.** It includes 16 records with mixed scope and at least one association requiring scrutiny. Keep it as discovery metadata until each association is justified.
+4. **The `related.pages` set is not a valid denominator for source diversity.** It includes 17 records with mixed scope, each assigned a role in the later 2026-11-30 reconciliation. Keep it as discovery metadata, not as evidence that all records were used or cited.
 5. **No additional language, video or blog source is required at this stage.** The relevant question is whether each mathematical/API claim has the correct evidence class, not whether every source type is represented.
 6. **No change to the public lesson is justified by this audit.** Keep the core page mathematical; route API-specific dropout, boolean-mask polarity and backend constraints to Build/Deepen material.
 
@@ -158,7 +158,7 @@ The review records a strict boundary: the API reference documents the function c
 - [x] Create a source extraction for the PyTorch API's operator, boolean and causal mask contracts, dropout, dispatch and GQA contract.
 - [x] Create a focused PyTorch API review and distinguish API evidence from mathematical and algorithmic primary sources.
 - [x] Add a claim-to-evidence map for the page's mathematical, masking, FlashAttention and API claims.
-- [ ] Review the 16 `related.pages` associations individually; correct only demonstrably stale or over-broad links.
+- [x] Review the 17 `related.pages` associations individually; the 2026-11-30 reconciliation found no relation that should be removed.
 - [ ] Run source-catalogue and extraction schema validators on the final branch head.
 - [ ] Run Quarto render and relevant CI for both language versions.
 - [ ] Inspect the rendered equations, links, code/API callouts and mobile layout.
