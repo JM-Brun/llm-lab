@@ -272,7 +272,7 @@ jobs:
           fi
 
       - name: Cache Quarto Linux tarball
-        if: (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true')))
+        if: (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true'))) || (github.event_name == 'pull_request' && (contains(steps.site_changes.outputs.files, 'scripts/site-browser-review.mjs') || contains(steps.site_changes.outputs.files, 'site/fr/advent-calendar-story-day-06.qmd') || contains(steps.site_changes.outputs.files, 'site/en/advent-calendar-story-day-06.qmd')))
         id: quarto_cache
         uses: actions/cache@v4
         with:
@@ -280,7 +280,7 @@ jobs:
           key: quarto-tarball-${{ runner.os }}-1.11.9
 
       - name: Set up Quarto
-        if: (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true')))
+        if: (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true'))) || (github.event_name == 'pull_request' && (contains(steps.site_changes.outputs.files, 'scripts/site-browser-review.mjs') || contains(steps.site_changes.outputs.files, 'site/fr/advent-calendar-story-day-06.qmd') || contains(steps.site_changes.outputs.files, 'site/en/advent-calendar-story-day-06.qmd')))
         env:
           QUARTO_VERSION: "1.11.9"
           QUARTO_SHA256: "9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530"
@@ -302,7 +302,7 @@ jobs:
       # nor Python: they copy the changed image and still run output/link checks.
       # Keep the environment for cache misses and all changes needing a render.
       - name: Set up uv and Python
-        if: github.event_name != 'pull_request' || ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true'))
+        if: github.event_name != 'pull_request' || ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true')) || (github.event_name == 'pull_request' && (contains(steps.site_changes.outputs.files, 'scripts/site-browser-review.mjs') || contains(steps.site_changes.outputs.files, 'site/fr/advent-calendar-story-day-06.qmd') || contains(steps.site_changes.outputs.files, 'site/en/advent-calendar-story-day-06.qmd')))
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           version: "0.13.7"
@@ -314,7 +314,7 @@ jobs:
             docs/requirements-*.txt
 
       - name: Create shared validation environment
-        if: github.event_name != 'pull_request' || ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true'))
+        if: github.event_name != 'pull_request' || ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_targets != '' || steps.site_changes.outputs.render_assets == '' || steps.verify_site_cache.outputs.cache_restored != 'true')) || (github.event_name == 'pull_request' && (contains(steps.site_changes.outputs.files, 'scripts/site-browser-review.mjs') || contains(steps.site_changes.outputs.files, 'site/fr/advent-calendar-story-day-06.qmd') || contains(steps.site_changes.outputs.files, 'site/en/advent-calendar-story-day-06.qmd')))
         run: |
           uv venv --python 3.12 .venv
           uv pip install --python .venv/bin/python -r docs/requirements-history-validation.txt
@@ -365,6 +365,19 @@ jobs:
       - name: Render full site
         if: ${{ (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode == 'full' || steps.verify_site_cache.outputs.cache_restored != 'true'))) }}
         run: quarto render site
+
+      - name: Render Day 06 unpublished bilingual preview
+        if: >-
+          github.event_name == 'pull_request' &&
+          steps.site_changes.outputs.browser_relevant == 'true' &&
+          (contains(steps.site_changes.outputs.files, 'site/fr/advent-calendar-story-day-06.qmd') ||
+           contains(steps.site_changes.outputs.files, 'site/en/advent-calendar-story-day-06.qmd') ||
+           contains(steps.site_changes.outputs.files, 'scripts/site-browser-review.mjs'))
+        env:
+          RENDER_TARGETS: |
+            site/fr/advent-calendar-story-day-06.qmd
+            site/en/advent-calendar-story-day-06.qmd
+        run: .venv/bin/python scripts/quarto_render_batch.py
 
       # Exercise renderer changes against the restored or freshly rendered site.
       # This validates the actual CLI path without forcing an unnecessary full build.
