@@ -472,9 +472,9 @@ This supplementary review checks two additional bilingual source groups. It does
 
 **Scientific checks**
 
-- The affine quantization/dequantization pair is coherent: integer code by rounding, zero-point offset and clipping; reconstruction uses the scale and zero-point. The symmetric example fixes the zero-point to zero and deliberately uses ([-7,7]), leaving the (-8) two's-complement code unused. The page explicitly states that this is a pedagogical convention, not a universal INT4 format.
-- The worked values produce codes ([-5,-2,1,4,7]), reconstructions ([-1.0,-0.4,0.2,0.8,1.4]), MAE (0.106), MSE (0.02414), and maximum absolute error (0.33). These values were independently recalculated from the source vector and scale.
-- The counterfactual scale (1.73/7) gives MAE approximately (0.0703); the page correctly warns that selecting the threshold from the evaluation vector is not an independent calibration protocol.
+- The affine quantization/dequantization pair is coherent: integer code by rounding, zero-point offset and clipping; reconstruction uses the scale and zero-point. The symmetric example fixes the zero-point to zero and deliberately uses the code range `[-7, 7]`, leaving `-8` in the two's-complement representation unused. The page explicitly states that this is a pedagogical convention, not a universal INT4 format.
+- The worked values produce codes `[-5, -2, 1, 4, 7]`, reconstructions `[-1.0, -0.4, 0.2, 0.8, 1.4]`, MAE `0.106`, MSE `0.02414`, and maximum absolute error `0.33`. These values were independently recalculated from the source vector and scale.
+- The counterfactual scale `1.73 / 7` gives MAE approximately `0.0703`; the page correctly warns that selecting the threshold from the evaluation vector is not an independent calibration protocol.
 - The PyTorch snippet is consistent with the displayed calculation. Its use of int8 storage for 4-bit codes is explicitly disclosed; it does not claim to implement packed INT4, a checkpoint format or an optimized kernel.
 - The distinctions between weight-only and weight/activation precision, PTQ and QAT, weight checkpoint and KV-cache budgets, and representation format versus runtime kernel are important and correctly separated. The claims about GPTQ, AWQ and SmoothQuant are scoped as distinct methods/configurations.
 - The text correctly avoids equating a small local reconstruction error with a small end-to-end model-output change, and does not promise a speedup proportional to bit-width reduction.
@@ -490,7 +490,7 @@ This supplementary review checks two additional bilingual source groups. It does
 
 #### Scaling laws — `scaling-laws` FR/EN
 
-- The bilingual pages share the same central scope and power-law illustration (L(N)\approx L_\infty+aN^{-\alpha}). Both explicitly state that the expression is illustrative, that (N) is one possible scale variable, and that actual studies consider several variables, correction terms and restricted validity domains.
+- The bilingual pages share the same central scope and power-law illustration `L(N) ≈ L∞ + aN^(-α)`. Both explicitly state that the expression is illustrative, that (N) is one possible scale variable, and that actual studies consider several variables, correction terms and restricted validity domains.
 - The pages distinguish parameter count, data and compute; they avoid treating parameter count as a sufficient measure of model quality or a universal definition of an LLM. They also distinguish a scaling law from an empirical correlation between predictive compression and benchmark performance.
 - The claims about compute-optimal allocation are appropriately qualified as protocol-dependent. The linked internal review of Porian et al. (NeurIPS 2024) records a bounded inspection of equations 1–4, model grid, corpora, held-out evaluation, IsoFLOP fitting, bootstrap uncertainty and the main methodological comparisons. It explicitly notes that the authors' code was not run and that fitted confidence intervals do not capture all model-specification or transfer uncertainty.
 - The Huang et al. compression result is correctly labelled a complementary empirical signal, not a scaling law or causal result. The existing source review records the 31-model/12-benchmark setup and preserves the distinction between predictive/statistical compression and model compression.
