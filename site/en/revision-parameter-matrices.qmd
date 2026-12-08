@@ -42,7 +42,7 @@ flowchart TB
   pos["Positional information<br/>architecture-dependent"] --> h0["Initial states H⁽⁰⁾<br/>T × d_model"]
   emb --> h0
   h0 --> hin["Block ℓ input<br/>H⁽ℓ⁾"]
-  subgraph learned["Learned parameters of block ℓ"]
+  subgraph learned["Learned parameters of one head in block ℓ"]
     WQ["W_Q<br/>d_model × d_k"]
     WK["W_K<br/>d_model × d_k"]
     WV["W_V<br/>d_model × d_v"]
