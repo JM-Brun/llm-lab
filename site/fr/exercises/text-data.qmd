@@ -1,7 +1,7 @@
 ---
 title: "Exercices — Texte et données"
-subtitle: "Questions de vérification, exercices et corrigés"
-description-meta: "Questions de vérification et exercices partagés par le pont langage-représentations et la leçon Texte et données."
+subtitle: "Exercices d'application et corrigés"
+description-meta: "Exercices d'application sur la tokenisation, le budget de contexte et le lookup des embeddings."
 keywords: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises", "level:applied", "language:fr", "status:published"]
 lang: fr
 ---
@@ -9,9 +9,9 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/text-data-exercises"
-summary: "Questions de vérification et exercices partagés par le pont langage-représentations et la leçon Texte et données."
-scope: "Regroupe les vérifications communes au pont conceptuel Pourquoi représenter le langage numériquement ? et à la leçon Texte et données : identifiants, vecteurs initiaux et contextualisation. Les exercices étendus de tokenisation, lookup et fenêtres restent dans les collections dédiées."
-purpose: "Vérifier les distinctions partagées entre représentation symbolique, identifiant, vecteur initial et état contextualisé, puis appliquer les notions propres au passage du texte aux données."
+summary: "Exercices d'application sur la tokenisation, le budget de contexte et le lookup des embeddings."
+scope: "Regroupe les exercices d'application du passage du texte aux données : comparaison du coût en tokens, encodage d'un préfixe et de sa continuation, lookup et invariance des IDs. Les rappels conceptuels sont centralisés dans les fiches de révision."
+purpose: "Appliquer les notions de tokenisation, d'encodage, de lookup et de budget de contexte sans dupliquer les fiches de révision."
 suggested_route:
   previous: null
   next: null
@@ -26,29 +26,31 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 ## Vérifier sa compréhension
 
-Ces vérifications courtes sont communes au pont conceptuel **Pourquoi représenter le langage numériquement ?** et à la leçon **Texte et données** : elles suivent le passage des symboles aux identifiants, puis aux vecteurs initiaux et aux représentations contextualisées. Les exercices étendus ci-dessous prolongent cette base sans répéter les explications des leçons.
+Ces vérifications courtes portent sur les notions communes au pont langage-représentations et à la leçon **Texte et données**. Les sections suivantes passent du rappel conceptuel aux exercices d'application.
 
-Pour une pratique transversale au-delà de ces vérifications courtes, consultez la [collection d’exercices sur les données textuelles](../exercises-text-data.qmd#donnees-textuelles).
-
-1. Un tokenizer attribue l’ID `17` au token `chat`. Dans une séquence, cet ID apparaît deux fois. Les deux occurrences sélectionnent-elles le même vecteur initial ? Peut-on conclure que le nombre 17 encode une quantité de sens ?
+1. Pourquoi deux occurrences d'un même ID de token sélectionnent-elles le même vecteur initial, alors que leurs représentations ultérieures peuvent différer ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
 
-Oui : un même ID sélectionne la même ligne de la table d’embeddings, donc le même vecteur initial (à paramètres identiques). Non : 17 est un identifiant arbitraire dans le vocabulaire, pas une mesure de sens, de fréquence ou de similarité. Les représentations peuvent ensuite devenir différentes selon le contexte traité par le Transformer.
+L'ID indexe une ligne de la table d'embeddings : les deux occurrences récupèrent donc le même vecteur initial (à paramètres identiques). Leurs positions et leurs contextes accessibles peuvent différer ; l'information positionnelle et l'auto-attention causale permettent ensuite au Transformer de produire des états contextualisés différents.
 
 </details>
 
-2. Deux tokenizers découpent la même phrase en séquences de longueurs différentes. Peut-on comparer directement leurs IDs token par token ?
+2. La valeur numérique d'un ID de token exprime-t-elle son sens, sa fréquence ou sa similarité avec un autre token ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
 
-Non. Les IDs ne sont définis qu’à l’intérieur du vocabulaire de leur tokenizer ; l’ID 17 dans un vocabulaire n’a aucune raison de désigner le même token dans un autre. Il faut comparer les tokens décodés, les conventions et les propriétés mesurées (longueur, couverture, coût), en documentant la version de chaque tokenizer.
+Non. Un ID est un indice dans un vocabulaire donné. Sa valeur numérique est une étiquette arbitraire ; l'information sémantique est portée par les paramètres appris et les calculs ultérieurs, pas par la grandeur ou la proximité des nombres associés aux IDs.
 
 </details>
 
-3. Deux traductions fidèles d'un même passage produisent des séquences de longueurs différentes avec le même tokenizer. Si le modèle a une fenêtre de contexte fixe, quelle conséquence pratique cela peut-il avoir ? Peut-on en déduire que le modèle maîtrise mieux la langue qui utilise le moins de tokens ?
+Pour les exercices étendus sur les tokenizers, les fenêtres et les données textuelles, consultez la [collection d’exercices sur les données textuelles](../exercises-text-data.qmd#donnees-textuelles).
+
+## Comparer le coût en tokens d'une traduction
+
+Deux traductions fidèles d'un même passage produisent des séquences de longueurs différentes avec le même tokenizer. Si le modèle a une fenêtre de contexte fixe, quelle conséquence pratique cela peut-il avoir ? Peut-on en déduire que le modèle maîtrise mieux la langue qui utilise le moins de tokens ?
 
 <details>
 <summary>Afficher le raisonnement</summary>

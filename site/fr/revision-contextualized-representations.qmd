@@ -27,7 +27,7 @@ tags: ["type:concept-bridge", "destination:practice", "topic:revision-contextual
 ## À retenir {#revision-essentials}
 
 - Le lookup donne un vecteur par ID du vocabulaire. Une couche du Transformer manipule ensuite un état caché par position de la séquence.
-- L’attention mélange de l’information issue des positions accessibles. En GPT causal, la position courante dispose de son préfixe et de sa propre entrée.
+- Les blocs Transformer transforment les états en utilisant les informations des positions accessibles. En GPT causal, une position ne peut exploiter que son préfixe et sa propre entrée. Le mécanisme d’attention sera détaillé dans les leçons suivantes.
 - La tête de sortie utilise l’état final d’une position pour produire des scores sur le vocabulaire du prochain token.
 
 ## Vérifier de mémoire {#revision-check}
