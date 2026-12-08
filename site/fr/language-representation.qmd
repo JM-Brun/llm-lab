@@ -121,8 +121,6 @@ Il faut néanmoins éviter une interprétation trop forte :
 
 ## 5. Pourquoi le contexte doit-il encore transformer ces vecteurs ?
 
-Le lookup initial dépend de l'ID, pas de la phrase dans laquelle le token apparaît. Deux occurrences d'un même ID sélectionnent donc le même vecteur initial à paramètres fixés.
-
 Les informations utiles pour traiter une occurrence varient avec les mots qui l'entourent. **Supposons que le tokenizer attribue le même ID aux deux occurrences de « situation »** : le lookup sélectionne alors le même vecteur initial. La différence d'emploi n'est pas inscrite dans la ligne de la matrice ; elle peut être prise en compte par les calculs du Transformer.
 
 Un mot visible peut toutefois être découpé en plusieurs tokens : c'est le tokenizer qui détermine cette segmentation. L'exemple suppose un ID commun afin d'isoler le mécanisme de contextualisation.
