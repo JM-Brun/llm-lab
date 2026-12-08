@@ -117,8 +117,8 @@ days:
       fr: "Que vient faire une sinusoïde dans l’ordre des mots ?"
       en: "What does a sine wave have to do with word order?"
     question:
-      fr: "Comment des fréquences et des phases peuvent-elles coder une position ?"
-      en: "How can frequencies and phases encode a position?"
+      fr: "Comment plusieurs échelles fréquentielles permettent-elles de représenter une position ?"
+      en: "How can multiple frequency scales represent a position?"
     deepen_domain: "Attention, position et architectures"
     lesson_page:
       fr: "fr/advent-calendar-story-day-06"
