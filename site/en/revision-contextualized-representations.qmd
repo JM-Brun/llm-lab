@@ -27,7 +27,7 @@ tags: ["type:concept-bridge", "destination:practice", "topic:revision-contextual
 ## What to remember {#revision-essentials}
 
 - Embedding lookup yields a vector for each vocabulary ID. A Transformer layer then maintains a hidden state for each sequence position.
-- Attention mixes information from accessible positions. In a causal GPT, the current position can use its prefix and its own input.
+- Transformer blocks transform states using information from accessible positions. In a causal GPT, a position can use only its prefix and its own input. The attention mechanism is explained in the following lessons.
 - The output head uses the final state at a position to score the vocabulary for the next token.
 
 ## Recall from memory {#revision-check}

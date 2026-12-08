@@ -86,13 +86,13 @@ A vector is an ordered list of real numbers. Unlike a single identifier, it has 
 
 We can think of each vocabulary unit as a point in a multidimensional space. Initially, these coordinates are not a definition of the word. They are learned: during training, the model adjusts its representations and other parameters to improve its predictions.
 
-Let $E$ denote the embedding matrix, with shape $|V| \times d$ (vocabulary size by vector dimension). Token ID $i$ selects the corresponding row: $\mathbf{e}_i = E[i, :]$. The ID therefore addresses a row; the values in that row form the vector used by the network.
+The model stores these vectors in an embedding matrix: the ID retrieves the row associated with a unit, while the values in that row form the vector used by the network. The [embedding lesson](embedding-space.qmd) explains this operation in detail.
 
-The loss function then provides a learning signal: through backpropagation, gradients can update that row of the embedding matrix as well as other network parameters. **Integer IDs are not updated**; they remain the discrete indices of the vocabulary.
+During training, gradients can update the network's parameters, including the values in the embedding matrix. **Integer IDs are not updated**; they remain the discrete vocabulary indices. The role of loss and gradients is developed in the lessons on [loss](loss.qmd) and [gradients](gradients.qmd).
 
 This ability to learn is what matters. The network can apply parameterized transformations to vectors, compare information, combine it, and construct new representations. Vectors are therefore not merely numerical labels: they provide the substrate on which neural computation operates.
 
-For the GPT-2 token `" situation"`, lookup selects row 3074 of the matrix: $\mathbf{e}_{3074}=E[3074,:]$. The resulting vector is not a definition of “situation”; its components are learned parameters. This vector, rather than the integer 3074, is what the network's operations transform. The actual values in this row depend on the checkpoint; we do not invent its coordinates here.
+For the GPT-2 token `" situation"`, ID `3074` identifies the vocabulary entry. The associated vector's values depend on the model checkpoint; we do not invent its coordinates here.
 
 <figure>
   <pre>
@@ -130,7 +130,7 @@ However, this should not be interpreted too strongly:
 
 ## 5. Why must context still transform these vectors?
 
-The initial lookup depends on the ID, not on the sentence in which the token appears. Two occurrences of the same ID therefore select the same initial vector when the parameters are fixed.
+The initial lookup depends on the ID, not on the sentence in which the token appears. Two occurrences of the same ID therefore select the same initial vector when the parameters are fixed. The following lessons separate this table lookup from positional processing and the transformations that build contextualized states.
 
 Yet an occurrence does not always play the same role depending on the words around it. Return to Otis's two uses: in “une bonne situation”, the word refers to a job; in “de bonne ou de mauvaise situation”, it refers to circumstances. **If the tokenizer assigns the same ID to both occurrences**, lookup selects the same initial vector. The distinction between a profession and a set of circumstances is not stored in that matrix row; it can be taken into account by the Transformer's computations.
 
@@ -247,6 +247,4 @@ We can now study each step without confusing its role:
 
 ## Practice
 
-The self-check questions on token IDs, initial vectors, and contextualization are grouped with the **Text and data** lesson on its [shared practice page](exercises/text-data.qmd). Both pages belong to the “From language to tokens” stage and share these distinctions; the extended tokenizer, lookup, and windowing tasks remain in their dedicated exercise collections.
-
-**The key idea:** IDs make vocabulary units addressable; embeddings provide learned vectors; network layers transform those vectors into states suited to context and prediction. The next page begins with the first concrete transition: from text to tokens and their identifiers.
+To practise the transition from text to IDs and the lookup operation, use the [practice page shared with Text and data](exercises/text-data.qmd). To test context dependence and causality specifically, use the [Contextualized representations exercise page](exercises/contextualized-representations.qmd).
