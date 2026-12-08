@@ -174,6 +174,23 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
     .filter(Boolean)
     .filter(([, language, slug]) => renderConfig.includes(`${language}/${slug}.qmd`))
     .map(([, language, slug]) => ({ language, page: `${slug}.html` }));
+  // Day 06 is intentionally unpublished and therefore absent from project.render.
+  // Its preview is rendered in isolation by the Quarto workflow when this audit
+  // script or either bilingual source changes; include both language variants.
+  const day06StorySources = new Set([
+    "site/fr/advent-calendar-story-day-06.qmd",
+    "site/en/advent-calendar-story-day-06.qmd",
+  ]);
+  if (changedFiles.some(file => day06StorySources.has(file)) ||
+      changedFiles.includes("scripts/site-browser-review.mjs")) {
+    for (const language of ["fr", "en"]) {
+      const page = "advent-calendar-story-day-06.html";
+      changedPages.add(page);
+      cases.push(...visualCases.filter(testCase => testCase.lang === language).map(testCase => ({
+        ...testCase, page, kind: "day-06-unpublished-preview",
+      })));
+    }
+  }
   for (const { language, page } of changedPageTargets) {
     // A page may already have one baseline case (usually desktop). Add every
     // missing viewport/theme combination instead of treating any existing
