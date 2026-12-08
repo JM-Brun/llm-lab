@@ -272,6 +272,7 @@ def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> No
 
     assert checked_models > 0
 
+
 def test_embedding_and_qkv_parameter_matrices_are_distinct_from_activations() -> None:
     """Keep learned matrix nodes separate from lookup/projection outputs."""
     registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
