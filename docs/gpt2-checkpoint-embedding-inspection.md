@@ -8,6 +8,8 @@ ordinary NumPy model examples.
 ## Pinned source
 
 - Repository: [openai-community/gpt2](https://huggingface.co/openai-community/gpt2)
+- Checkpoint file: [pinned model.safetensors revision](https://huggingface.co/openai-community/gpt2/blob/282e17ddc99feebb3443a5904dd65ac6d0b86055/model.safetensors)
+- Architecture metadata: [pinned config.json](https://huggingface.co/openai-community/gpt2/blob/282e17ddc99feebb3443a5904dd65ac6d0b86055/config.json)
 - Revision: `282e17ddc99feebb3443a5904dd65ac6d0b86055`
 - File: `model.safetensors` (548 MB)
 - SHA-256: `248dfc3911869ec493c76e65bf2fcf7f615828b0254c12b473182f0f81d3a707`
@@ -27,13 +29,13 @@ Install the optional reader:
 python -m pip install -r docs/requirements-embedding-checkpoint.txt
 ```
 
-Download the file from the pinned revision (using either the Hugging Face CLI
-or a browser):
+Download the file from the pinned revision:
 
 ```bash
-hf download openai-community/gpt2 model.safetensors \
-  --revision 282e17ddc99feebb3443a5904dd65ac6d0b86055 \
-  --local-dir ./artifacts/gpt2-small
+mkdir -p ./artifacts/gpt2-small
+curl --fail --location --retry 3 \
+  https://huggingface.co/openai-community/gpt2/resolve/282e17ddc99feebb3443a5904dd65ac6d0b86055/model.safetensors \
+  --output ./artifacts/gpt2-small/model.safetensors
 ```
 
 Verify the full file before opening it:
@@ -68,7 +70,7 @@ vectors = lookup_embedding_rows(embedding_table, ids)
 neighbour_ids, similarities = cosine_top_k(embedding_table, token_id=15496, k=8)
 ```
 
-The function uses Safetensors' selective tensor access. It does not construct
+The function uses [Safetensors' selective tensor access](https://huggingface.co/docs/safetensors/en/index). It does not construct
 a dictionary containing all 124M model parameters and does not instantiate
 the full NumPy GPT. The extracted matrix occupies about 147 MiB in float32.
 The existing inspection helpers convert their input to float64 for numerical
