@@ -1,2 +1,3 @@
-# Pinned dependency used only to execute the documentation's GPT-2 tokenizer trace in CI.
+# Pinned optional dependency for GPT-2 tokenizer examples and local mapping validation.
+# CI uses it only for the lightweight tokenizer trace; full asset validation stays opt-in.
 tiktoken==0.14.0
