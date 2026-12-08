@@ -48,49 +48,49 @@ Revenir enfin au Transformer original comme application particulière, sans refa
 - `fr/sinusoidal-positional-encoding-exercises` et `en/sinusoidal-positional-encoding-exercises` — exercice de transfert sur la composition de fréquences et la lecture linéaire.
 
 **Relations explicatives à préserver :**
-- une coordonnée scalaire (x) est transformée en plusieurs caractéristiques (sin(2pi b_jx)) et (cos(2pi b_jx)) ;
-- chaque fréquence (b_j), exprimée en cycles par unité de (x), expose une échelle de variation ; la paire sinus/cosinus correspond à une phase nulle ;
-- avec (m) fréquences, cette construction fournit (2m) caractéristiques scalaires ;
+- une coordonnée scalaire \(x\) est transformée en plusieurs caractéristiques \(\sin(2\pi b_jx)\) et \(\cos(2\pi b_jx)\) ;
+- chaque fréquence \(b_j\), exprimée en cycles par unité de \(x\), expose une échelle de variation ; la paire sinus/cosinus correspond à une phase nulle ;
+- avec \(m\) fréquences, cette construction fournit \(2m\) caractéristiques scalaires ;
 - une composante explicitement présente dans la banque peut être récupérée par une lecture linéaire adaptée ; cela ne prouve pas qu’un réseau non linéaire ne pourrait pas représenter ou apprendre cette composante depuis la coordonnée brute ;
 - expressivité et dynamique d’apprentissage sont deux propriétés distinctes ;
 - le biais spectral décrit une préférence de vitesse d’apprentissage observée dans les familles de réseaux et conditions étudiées ; il ne signifie pas une impossibilité de représenter les hautes fréquences ;
 - les Fourier features de Tancik et al. modifient la représentation de coordonnées pour des MLP et utilisent des fréquences tirées d’une distribution ; elles ne sont pas l’algorithme d’encodage positionnel du Transformer original ;
 - le Transformer original ajoute aux embeddings des paires sinus/cosinus selon une banque déterministe dont les fréquences suivent une progression géométrique ;
-- dans la convention (sin(2pi b_i p)), la fréquence en cycles par position est (b_i=omega_i/(2pi)), avec (omega_i=10000^{-2i/d_{model}}) en radians par position ;
+- dans la convention \(\sin(2\pi b_i p)\), la fréquence en cycles par position est \(b_i=\omega_i/(2\pi)\), avec \(\omega_i=10000^{-2i/d_{model}}\) en radians par position ;
 - l’encodage positionnel fournit un signal de position ; il ne remplace ni le contenu lexical ni le calcul de l’attention ;
 - les fréquences déterminent les échelles directement exposées, mais ne garantissent ni l’apprentissage d’une règle, ni une extrapolation universelle à des séquences arbitrairement longues.
 
 ### 1.5 Exemple mathématique à reconstruire
 
-Sur (x\in[0,1]), comparer :
-[
+Sur \(x\in[0,1]\), comparer :
+\[
 s_1(x)=\sin(2\pi x),\qquad s_8(x)=\sin(16\pi x).
-]
+\]
 
 La première composante effectue un cycle et la seconde huit cycles sur le même intervalle. Les valeurs de contrôle sont :
 
-| (x) | (s_1(x)) | (s_8(x)) |
+| \(x\) | \(s_1(x)\) | \(s_8(x)\) |
 |---:|---:|---:|
-| (0) | (0) | (0) |
-| (1/32) | (\sin(\pi/16)\approx0.195) | (1) |
-| (1/16) | (\sin(\pi/8)\approx0.383) | (0) |
-| (3/32) | (\sin(3\pi/16)\approx0.556) | (-1) |
-| (1/8) | (\sin(\pi/4)\approx0.707) | (0) |
+| \(0\) | \(0\) | \(0\) |
+| \(1/32\) | \(\sin(\pi/16)\approx0.195\) | \(1\) |
+| \(1/16\) | \(\sin(\pi/8)\approx0.383\) | \(0\) |
+| \(3/32\) | \(\sin(3\pi/16)\approx0.556\) | \(-1\) |
+| \(1/8\) | \(\sin(\pi/4)\approx0.707\) | \(0\) |
 
-Une lecture linéaire de (x) seul ne reproduit pas exactement ces oscillations. Si la caractéristique (s_8(x)) est déjà fournie, une lecture linéaire peut récupérer cette composante avec un poids égal à 1. La conclusion porte sur cette banque de caractéristiques et cette lecture, pas sur l’impossibilité générale d’un MLP non linéaire.
+Une lecture linéaire de \(x\) seul ne reproduit pas exactement ces oscillations. Si la caractéristique \(s_8(x)\) est déjà fournie, une lecture linéaire peut récupérer cette composante avec un poids égal à 1. La conclusion porte sur cette banque de caractéristiques et cette lecture, pas sur l’impossibilité générale d’un MLP non linéaire.
 
-Pour une banque de (m) fréquences :
-[
+Pour une banque de \(m\) fréquences :
+\[
 \gamma(x)=
 [\sin(2\pi b_1x),\cos(2\pi b_1x),\ldots,
 \sin(2\pi b_mx),\cos(2\pi b_mx)].
-]
-Elle contient (2m) caractéristiques scalaires. La fréquence doit toujours être accompagnée de son unité : cycles par unité de (x), ou radians par position pour la fréquence angulaire du Transformer original.
+\]
+Elle contient \(2m\) caractéristiques scalaires. La fréquence doit toujours être accompagnée de son unité : cycles par unité de \(x\), ou radians par position pour la fréquence angulaire du Transformer original.
 
 Le défi de transfert de Practice utilise :
-[
+\[
 g(x)=\sin(2\pi x)+0.2\sin(16\pi x).
-]
+\]
 Une lecture ne disposant que de la paire de fréquence 1 ne récupère pas directement la composante à huit cycles ; l’ajout de la caractéristique correspondante la rend accessible. Ce résultat ne constitue pas un théorème d’impossibilité pour les réseaux non linéaires.
 
 La figure `advent-frequency-scales.svg` est une création originale à deux panneaux ; elle compare une et huit oscillations sur le même intervalle.
@@ -159,7 +159,7 @@ model:
 - `model.status: in-progress` décrit la validation de ce modèle ; il ne remplace ni `status: planned` des pages FR/EN, ni `page_status: in-progress` du manifeste.
 - Le récit est une histoire Deepen autonome sur les représentations fréquentielles ; la leçon canonique sur l’encodage positionnel reste une ressource de contexte et de formalisation, pas un contenu à recopier.
 - Conserver la distinction entre Fourier features pour MLP et encodage positionnel sinusoïdal déterministe du Transformer.
-- Conserver les unités des fréquences (cycles par position ou radians par position) et la conversion (b_i=\omega_i/(2\pi)).
+- Conserver les unités des fréquences (cycles par position ou radians par position) et la conversion \(b_i=\omega_i/(2\pi)\).
 - Le biais spectral doit rester borné aux réseaux, tâches et conditions décrits par Rahaman et al. ; ne pas le présenter comme une loi universelle.
 - Une caractéristique disponible dans la banque rend une composante accessible à la lecture spécifiée ; cela ne prouve pas une impossibilité de représentation depuis l’entrée brute par un réseau non linéaire.
 - L’extrapolation en longueur de séquence reste une motivation attribuée aux auteurs du Transformer, pas une garantie.
