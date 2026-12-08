@@ -1430,8 +1430,8 @@ def render_global_conceptual_skeleton(
         '<section class="conceptual-route-spine" aria-label="'
         + escape(labels["title"], quote=True)
         + '">',
-        f'<h4>{escape(labels["title"])}</h4>',
-        f'<p>{escape(labels["intro"])}</p>',
+        f"<h4>{escape(labels['title'])}</h4>",
+        f"<p>{escape(labels['intro'])}</p>",
         "<ol>",
     ]
     for stage in stages:
@@ -1469,7 +1469,11 @@ def render_global_conceptual_skeleton(
     lines.extend(["</ol>", "</section>", ""])
 
     context_stage = next(
-        (stage for stage in stages if stage.prediction_use and stage.prediction_use.phase == "input"),
+        (
+            stage
+            for stage in stages
+            if stage.prediction_use and stage.prediction_use.phase == "input"
+        ),
         None,
     )
     if context_stage is not None:
@@ -1514,16 +1518,14 @@ def render_global_conceptual_skeleton(
             for page in transition.pages
         )
         direction_note = (
-            f"<p><em>{labels['symmetric']}</em></p>"
-            if transition.direction == "symmetric"
-            else ""
+            f"<p><em>{labels['symmetric']}</em></p>" if transition.direction == "symmetric" else ""
         )
         lines.extend(
             [
                 f'<li data-transition-id="{escape(transition.id, quote=True)}">',
                 (
                     f'<strong><a href="#guided-stage-{source_id}">{source}</a> '
-                    f"{arrow} <a href=\"#guided-stage-{target_id}\">{target}</a></strong>"
+                    f'{arrow} <a href="#guided-stage-{target_id}">{target}</a></strong>'
                 ),
                 f"<p>{purpose}</p>",
                 direction_note,
