@@ -193,7 +193,7 @@ Use one canonical explanation per concept. The overview should orient; specialis
 | Understand — Transformer (transformer.qmd) | Reuse the dimensioned interfaces at the block boundary; identify d_model, H, d_head, d_ff and N_layers without turning the overview into a shape reference. | Full Q/K/V and tensor-shape derivations. |
 | Understand — logits (logits.qmd) | Close the loop: logits have a vocabulary axis, and logit index i refers to the same token ID as embedding row i. Mention tied versus untied output weights. | Softmax, likelihood and loss derivations owned by their specialist lessons. |
 | Deepen — tensors (tensors.qmd) | Remain the authoritative reference for exact shapes, axes, projections, attention layouts and parameter counts; link back to the conceptual map. | A second narrative overview of the entire learning route. |
-| Build | Trace the actual implementation's embedding, positional mechanism, block dimensions, output head and configuration; assert tensor shapes in code/tests. | Treating a generic diagram as proof of the implementation's exact architecture. |
+| Build — configuration/model walkthroughs and paired exercise pages | Connect the conceptual map to the actual `GPTConfig` and `GPT` implementation. The exercise asserts `(V,d)`, `(T,d)`, `(V,d)` output-head storage, `(V,)` bias and `(B,T,V)` logits, then reasons through changes to `V`, `d` and `T`. | Treating a generic diagram as proof of the implementation's exact architecture, or implying that the inference-only reference model trains its random parameters. |
 
 The French and English lessons must have equivalent conceptual coverage and reciprocal links. Existing local examples should be preserved unless an explicit review demonstrates a factual or pedagogical defect.
 
@@ -211,12 +211,12 @@ The French and English lessons must have equivalent conceptual coverage and reci
 
 ## 8. Implementation and validation sequence
 
-The implementation should be tracked in issue [#2118](https://github.com/JM-Brun/llm-lab/issues/2118). Recommended order:
+The implementation is tracked in issue [#2118](https://github.com/JM-Brun/llm-lab/issues/2118). Current status:
 
-1. Review this contract against the existing bilingual lessons and actual reference implementation.
-2. Produce original, bilingual, accessible diagrams from the approved semantics; use one figure for dataflow/shapes and another for dependency/change impact.
-3. Integrate the compact overview into the existing Understand pages, preserving specialist content and avoiding a new duplicate lesson.
-4. Add a small Build exercise that inspects the actual model configuration and asserts the principal tensor interfaces.
-5. Validate FR/EN parity, internal links, rendered diagrams at mobile/desktop widths, alt text and text alternatives, and implementation shape assertions.
+1. The contract has been reviewed against the actual reference implementation (`src/llm_lab/foundations/gpt_config.py`, `gpt.py`, and `gpt_ops.py`).
+2. The bilingual Understand overview now contains the dataflow and dependency/change-impact Mermaid diagrams.
+3. The existing text-data, embedding-space, Transformer, logits and tensor lessons link to the overview at the point where each interface is introduced.
+4. The Build configuration/model walkthroughs link the conceptual map to the concrete implementation. Paired exercise pages inspect actual parameter and activation shapes and reason through changes to `V`, `d` and `T`.
+5. Remaining validation: Quarto render, internal-link checks, Mermaid rendering, mobile/desktop layout, accessibility/text alternatives, and execution of the shape assertions against the current implementation.
 
 The computational graph remains canonical for computational operations and dataflow. This document supplies a teaching contract for dimensions and change-impact reasoning; it must not become a second graph registry or a manually maintained copy of graph nodes and edges.
