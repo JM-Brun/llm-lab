@@ -62,7 +62,8 @@ def test_real_repository_inventory_projects_revision_links_and_assessments() -> 
     assert understand["revision_aid_links"] == 76
     assert understand["pages_with_revision_aids"] == 42
     assert understand["revision_support_by_status"].get("partial", 0) == 0
-    assert understand["revision_support_by_status"]["integrated_sufficient"] == 48
+    assert understand["revision_support_by_status"]["integrated_sufficient"] == 46
+    assert understand["revision_support_by_status"]["companion_sufficient"] == 2
     assert understand["revision_support_by_status"].get("not_assessed", 0) == 0
     assert build["revision_support_by_status"] == {
         "integrated_sufficient": 16,
