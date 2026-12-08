@@ -1439,10 +1439,10 @@ def render_global_conceptual_skeleton(
         if overview is None:
             raise ValueError(f"{stage.id}: conceptual route stage has no overview")
         title = escape(stage.title)
-        result = escape(overview.result)
-        question = escape_markdown_text(overview.question)
+        result = escape(getattr(overview.result, language))
+        question = escape_markdown_text(getattr(overview.question, language))
         signature = overview.signature.strip()
-        criterion = escape_markdown_text(overview.criterion)
+        criterion = escape_markdown_text(getattr(overview.criterion, language))
         lines.extend(
             [
                 "<li>",
@@ -1474,7 +1474,11 @@ def render_global_conceptual_skeleton(
     )
     if context_stage is not None:
         context_title = escape(context_stage.title)
-        context_result = escape(context_stage.overview.result) if context_stage.overview else ""
+        context_result = (
+            escape(getattr(context_stage.overview.result, language))
+            if context_stage.overview
+            else ""
+        )
         lines.extend(
             [
                 '<aside class="conceptual-route-input" aria-label="'
