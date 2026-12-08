@@ -99,6 +99,8 @@ Pour un lot de séquences, la tête de sortie peut produire un tenseur de forme 
 
 Pour relier l’axe des positions à l’axe du vocabulaire, [comparez deux cibles observées sous un même préfixe](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identifiez la ligne de logits commune, puis la colonne utilisée dans chaque cas.
 
+Pour une séquence entière et un batch, la forme usuelle est $(B,T,V)$ : les deux premiers axes conservent les positions, tandis que le dernier indexe les tokens candidats. Le $V$ de cette sortie doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#le-parcours-des-representations--dimensions-et-dependances) explique cette boucle entrée-sortie.
+
 ## Ce que les logits permettent de lire
 
 - **Le classement local :** dans un même vecteur, le plus grand logit désigne le candidat de score maximal (l'argmax).
