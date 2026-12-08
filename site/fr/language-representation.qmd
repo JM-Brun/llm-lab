@@ -170,7 +170,7 @@ flowchart TD
 | $V$ | Nombre de tokens du vocabulaire | IDs valides, lignes de $E$, classes de sortie |
 | $T$ | Nombre de positions dans la séquence | Axes des activations, attention, masque causal |
 | $d_{model}$ | Largeur du flux résiduel | Embeddings, états cachés, interfaces des blocs |
-| $H$ | Nombre de têtes de requête | Décomposition de l'attention |
+| $H_q$ | Nombre de têtes de requête | Décomposition de l'attention |
 | $d_{head}$ | Largeur d'une tête | Projections Q, K et V |
 | $d_{ff}$ | Largeur intermédiaire du MLP | Activations internes du MLP |
 | $N_{layers}$ | Nombre de blocs empilés | Profondeur du réseau, pas un axe d'activation |
