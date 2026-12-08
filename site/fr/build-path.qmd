@@ -52,6 +52,37 @@ Les visites suivent un ordre de lecture utile, pas une liste complète de dépen
 4. **[L'assemblage du modèle](gpt-model-walkthrough.qmd)** ([`gpt.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt.py)) : embeddings, blocs empilés, projection vers les logits.
 5. **[La génération](gpt-generation-walkthrough.qmd)** ([`generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py)) : la boucle autorégressive — choisir un token, l'ajouter au contexte, recommencer.
 
+## Text to IDs : connecter un prompt au modèle
+
+Le modèle NumPy reçoit des IDs, pas du texte. L'adaptateur optionnel `TiktokenTokenizer` fournit cette frontière avec l'encodage GPT-2 de `tiktoken` :
+
+```bash
+uv pip install --python .venv/bin/python -r docs/requirements-tokenizer-example.txt
+```
+
+```python
+from llm_lab.foundations import GPT, GPTConfig, TiktokenTokenizer, generate
+
+tokenizer = TiktokenTokenizer("gpt2")
+config = GPTConfig(
+    vocab_size=tokenizer.vocab_size,
+    context_length=32,
+    embedding_dim=16,
+    num_heads=2,
+    num_layers=2,
+    mlp_hidden_dim=32,
+    seed=0,
+)
+model = GPT(config)
+tokenizer.assert_compatible(model.config)
+
+prompt_ids = tokenizer.encode("Bonjour, monde !")
+generated_ids = generate(model, prompt_ids, max_new_tokens=8)
+print(tokenizer.decode(generated_ids))
+```
+
+L'encodage, sa version et la taille de son vocabulaire sont inspectables. Par défaut, les graphies de tokens spéciaux présentes dans le texte sont refusées ; un token spécial doit être autorisé explicitement avec `allowed_special`. Le contrôle de taille du vocabulaire est nécessaire mais ne prouve pas à lui seul que les IDs correspondent au tokenizer d'un checkpoint. Avec les poids aléatoires de cet exemple, le texte décodé n'a aucune qualité linguistique attendue.
+
 ## Le modèle, assemblé
 
 Après l'installation ci-dessous[^exec], exécutez cet exemple complet avec `uv run --locked python example.py`. Il utilise un vocabulaire synthétique et renvoie des IDs de tokens, pas du texte décodé (voir « Générer d'abord, entraîner ensuite ») :
@@ -117,7 +148,7 @@ Avant de passer à l'étape suivante, produisez ou vérifiez le résultat indiqu
 | Étape | Ce que l'on construit | Résultat à vérifier | Pour comprendre | État du code |
 |---|---|---|---|---|
 | 0 · G0. Définir le modèle | Le périmètre : un GPT décodeur seul qui prédit le prochain token | Situer ce modèle parmi les familles de LLM et les architectures Transformer | [Panorama des LLM](llm-overview.qmd), [GPT et Transformer](transformer.qmd), [historique](transformer-history.qmd) en contexte | Conceptuel |
-| 1 · G1. Préparer l'entrée texte | L'encodage et le décodage d'un prompt par le tokenizer | Encoder puis décoder un court texte ; identifier l'effet des tokens spéciaux et de la version du tokenizer | [Texte et données](text-data.qmd), [Unicode](unicode-text.qmd), [tokenisation](tokenization-strategies.qmd) | Conceptuel — pas de pipeline tokenizer validé |
+| 1 · G1. Préparer l'entrée texte | L'encodage et le décodage d'un prompt par le tokenizer | Encoder puis décoder un court texte ; identifier l'effet des tokens spéciaux et de la version du tokenizer | [Texte et données](text-data.qmd), [Unicode](unicode-text.qmd), [tokenisation](tokenization-strategies.qmd) | Référence — adaptateur optionnel `TiktokenTokenizer` (`gpt2`), contrôle de taille du vocabulaire ; aucun checkpoint pré-entraîné chargé |
 | 2 · G3. Représenter les tokens | Le lookup d'embeddings et l'information de position | Tracer les formes de `[B, L]` à `[B, L, D]` et nommer chaque axe | [Espace des embeddings](embedding-space.qmd), [position](positional-encoding.qmd) ; approfondissements facultatifs : [RoPE](rope.qmd), [encodage sinusoïdal](sinusoidal-positional-encoding.qmd) | Référence — dans `gpt.py` ; [visite : modèle](gpt-model-walkthrough.qmd) |
 | 3 · G4. Construire et vérifier l'attention | Projections Q/K/V, calcul des scores, softmax, masque causal et agrégation des valeurs | Vérifier les poids, leur normalisation sur les clés autorisées et la somme pondérée des valeurs ; tester l'exclusion des positions futures | [Q/K/V](queries-keys-values.qmd), [attention](scaled-dot-product-attention.qmd), [masquage causal](causal-masking.qmd) ; approfondissement facultatif : [mise à l'échelle des scores](attention-score-scaling.qmd) | Référence — `attention.py` pour le masque et la primitive mono-tête ; sous-couche d'attention de `transformer_block.py` pour les projections Q/K/V et les têtes ; [visite : section attention](transformer-block-walkthrough.qmd#attention-sublayer) |
 | 4 · G5. Construire le bloc et assembler GPT | Compléter le bloc pré-LN : attention, MLP positionnel, résidus et normalisations ; empiler les blocs dans GPT, puis ajouter la normalisation finale et la tête de sortie | Vérifier la forme préservée `(B, T, d)` à la sortie du bloc, puis tracer `(B, T, d) → (B, T, V)` et le nombre de paramètres du modèle | [Transformer](transformer.qmd), [tenseurs](tensors.qmd) en référence | Référence — `TransformerBlock.forward` et `GPT.forward` ; [visite : recette du bloc](transformer-block-walkthrough.qmd#block-recipe) et [assemblage du modèle](gpt-model-walkthrough.qmd) |
