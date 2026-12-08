@@ -540,6 +540,82 @@ This is a contradiction inside the audit dossier, not a problem in the learner-f
 
 ---
 
+## 10. Causal masking — `fr/causal-masking`
+
+**Contract:** final lesson in the `computation` stage. Read a causal-mask row, infer the accessible prefix, explain why the diagonal is allowed under shifted next-token targets, and distinguish causal attention masking from padding, document-boundary and loss masks. The route criterion also requires the learner to understand prefix invariance: changing future tokens must not change earlier states/logits at fixed parameters and positions.
+
+### Fit against the route and page skeleton
+
+The lesson meets the conceptual contract:
+
+- It motivates the mask as an information constraint, not a decorative triangular matrix.
+- It defines the exact rule (j\leq i), with complementary `allowed` and `blocked` boolean relations and an additive hard-mask representation.
+- It places (-\infty) on forbidden scores **before** softmax, consistent with the preceding scaled-attention lesson.
+- It explains why the diagonal is allowed: the input at position (i) contains (x_i), while the target is (x_{i+1}) under the common one-token shift.
+- It distinguishes parallel teacher-forced training from autoregressive generation. All training positions can be computed in parallel while the mask preserves each position's prefix-only dependency.
+- It separates causal attention masks, padding masks, document-boundary masks and loss/target masks. This prevents a common category error: hiding information from the network is not the same operation as excluding a target from the loss.
+- It states the autoregressive factorization (P(x_1,\ldots,x_T)=\prod_t P(x_t\mid x_{<t})) and links the constraint to next-token prediction.
+- It treats prefix invariance as a property of the complete computation to test, not something established merely by inspecting a triangular mask.
+
+The scientific core is correct. The page also properly qualifies that the reference implementation's fully masked-row convention (zero weights and zero output) is not universal and that such a row is not a probability distribution. The causal triangular mask avoids this edge case by retaining the diagonal.
+
+### Source comparison — existing evidence is sufficient
+
+There is no standalone causal-masking synthesis file, but the relevant source contributions are already covered in the existing reviews and extraction records: [Vaswani's focused primary review](../source-reviews/vaswani-attention-formulation-2026-11.md), [Raschka's implementation review](../source-reviews/raschka-understanding-coding-self-attention-2024.md), and the [Transformer attention pedagogical comparison](../source-reviews/transformer-attention-pedagogical-comparison-2026-11.md). The corresponding source records are already associated with the bilingual causal-masking pages. No new ingestion is warranted.
+
+| Source | Distinct contribution | Evidence boundary and use |
+|---|---|---|
+| Vaswani et al. (2017), *Attention Is All You Need*, decoder attention and Fig. 2 | Primary source for masking decoder attention to prevent access to future positions; optional mask shown in the attention operation | The focused review confirms the relevant sections/figure, not a full-paper re-audit. The equation for base attention omits an explicit mask term; do not attribute every implementation convention to it. |
+| Sebastian Raschka (2024), *Understanding and Coding Self-Attention…* | Concrete comparison of post-softmax zeroing followed by renormalization versus replacing future scores by (-\infty) before softmax; explicitly distinguishes causal dependency from serial execution | Article body through causal attention inspected; code read statically, not executed; cross-attention bonus is gated. Its contribution is implementation pedagogy, not a new causal-mask definition. |
+| 3Blue1Brown, *Attention in Transformers, step by step* | Visual sequence connecting parallel next-token predictions, causal masking and attention computation | Text adaptation and public scene source inspected; full audiovisual video not independently watched, so animation pacing and legibility are not verified. It does not formally define teacher forcing, target shifting or loss masking. |
+| Jay Alammar, *The Illustrated GPT-2* | Decoder-only GPT context, causal masking, multi-head aggregation and training/inference distinction | Full article text inspected in the existing comparison; GPT-2-era details are contextual, not universal architecture rules. No figure reuse or asset rights are implied. |
+| PyTorch 2.15 SDPA and MultiheadAttention documentation | API-specific polarity of boolean masks; distinction between SDPA `attn_mask` and `MultiheadAttention` masks | Correctly isolated in collapsed Further exploration. `True` means allowed for SDPA `attn_mask`, but blocked for MultiheadAttention `attn_mask`; `key_padding_mask` also uses `True` for ignored keys. This is version/API-specific, not the mathematical definition of causality. |
+| LLM Lab reference implementation and tests | Executable project-specific convention: additive ((T_q,T_k)) mask; fully masked rows return zero weights/output; prefix logits are invariant under appending future tokens in the tested GPT | Source code and test definitions inspected, not executed in this audit. Tests are targeted regression evidence, not formal proof for all architectures. |
+
+The lesson compiles the sources into a clear conceptual progression rather than reproducing their code examples. The primary paper anchors the architecture rule; Raschka contributes the most useful implementation counterexample; 3Blue1Brown and Alammar provide complementary visual/system context; PyTorch details and project tests remain explicitly versioned and implementation-specific.
+
+### Pedagogy and visual assessment
+
+**Strengths**
+
+- The four-by-four lower-triangular matrix makes the (j\leq i) relation immediately inspectable, with rows labelled as queries and columns as keys.
+- The mobile SVG uses a vertical composition and repeats the rule in text; the diagram is therefore not the sole carrier of the invariant.
+- The running example shows a prefix and continuation together during training, then explains why the prefix's final query cannot inspect the future continuation.
+- The distinction between the input token (x_i) and target (x_{i+1}) is the essential explanation for the diagonal; this is more pedagogically useful than simply asking readers to memorize a triangular matrix.
+- The counterexamples address common mistakes: order alone does not enforce causality; softmax alone does not mask; zeroing after softmax without renormalization changes the distribution; causal attention is not restricted to the immediately previous token.
+- The prefix-invariance statement gives a falsifiable computational criterion and links the concept to the existing contextualized-representations exercise.
+
+**Placement and scope**
+
+- The main lesson owns the causal information constraint, mask matrix, shifted-target explanation and distinction between mask types. These are necessary to understand the role of the mask.
+- The exact boolean polarity of framework APIs, reference implementation limits and test links are collapsed under Further exploration. This is correctly outside the core conceptual path.
+- Loss/target alignment and padding/loss construction are linked to the data/objective lessons rather than copied here.
+- The implementation tests are described as regression checks, not formal proofs. This qualification is important and should remain.
+- The page does not expand into KV caching, sliding-window attention, speculative decoding or detailed kernel dispatch; none is required by the route contract.
+
+### Concrete editorial defect
+
+Both language versions have a visible but empty terminal section:
+
+- FR: `## Exercices` is followed by blank lines before `## Approfondir`.
+- EN: `## Practice` is likewise empty before `## Further exploration`.
+
+The dedicated exercise link already appears near the top of each page, so the learner can reach Practice, but the empty heading creates a dead section in the page hierarchy and weakens the finish of the lesson.
+
+**Candidate correction:** either remove the empty terminal Practice heading in both languages (smallest change, preserving the existing early link), or move the existing link into the terminal section and remove its early duplicate. Choose one consistent bilingual pattern; do not create another exercise or duplicate content.
+
+### Decision and priority
+
+**Keep the lesson's conceptual and mathematical content.** The page is strongly aligned with the route, source coverage is sufficient, and its diagram/counterexamples explain a precise dependency invariant.
+
+- **P0:** none identified at source level.
+- **P1:** remove or populate the empty FR/EN Practice headings; this is a real navigation/structure defect, not a scientific gap.
+- **P2:** fresh Quarto/browser inspection at desktop and mobile widths; manual keyboard, touch and screen-reader checks. Source inspection of SVGs and historical browser checks do not certify the current published rendering.
+
+**Validation boundary:** route contract, FR/EN page source, Practice and revision pages, source reviews/extractions, desktop/mobile SVG source, project implementation and test definitions were inspected. Tests were not run; no fresh Quarto build, live browser rendering, accessibility test or learner pilot is claimed.
+
+---
+
 ## Cross-page ownership rules reaffirmed
 
 - Panorama: system-level mental model.
