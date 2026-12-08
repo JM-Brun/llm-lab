@@ -29,7 +29,7 @@ tags: ["type:concept-bridge", "destination:practice", "topic:revision-positional
 - Deux occurrences d’un même token peuvent commencer avec le même plongement. Leur rang dans la séquence apporte une information distincte de leur identité.
 - Sans signal positionnel ni contrainte structurelle dépendant de l’ordre, l’auto-attention fondée sur le contenu est équivariante par permutation : permuter les entrées permute les sorties, elle ne distingue donc pas deux ordres des mêmes tokens.
 - Les représentations relatives de type Shaw associent des vecteurs appris aux relations entre positions et peuvent agir sur la compatibilité comme sur l’agrégation des valeurs ; contrairement aux biais T5/ALiBi, elles ne se réduisent pas à un biais scalaire sur les scores.
-- Un encodage absolu additif peut combiner en entrée le plongement du token et un vecteur attaché à son rang.
+- Un encodage absolu additif peut combiner en entrée le plongement du token et un vecteur attaché à son rang. Dans le GPT de référence du parcours Build, ce vecteur positionnel est appris.
 - Avec RoPE, on utilise la position pour faire tourner Q et K après projection ; leur produit scalaire fait intervenir le décalage relatif.
 - Les biais relatifs de type T5 et ALiBi ajoutent un terme dépendant de la distance aux scores avant softmax : appris par buckets pour T5, fixe et linéaire par tête pour ALiBi.
 
@@ -91,6 +91,12 @@ La tokenisation a donné le même ID aux deux occurrences de `chat`. Avec un enc
 
 
 [Retrouvez les deux vecteurs d’entrée à partir du même plongement et de deux vecteurs de position](exercises/text-data.qmd#ex-token-to-block-input).
+
+### Pour approfondir
+
+- [RoPE : rotations des requêtes et des clés](rope.qmd) — comprendre la construction d’un mécanisme relatif.
+- [Encodages sinusoïdaux](sinusoidal-positional-encoding.qmd) — retrouver la construction mathématique du mécanisme absolu original.
+- [Masque causal](causal-masking.qmd) — approfondir la contrainte de visibilité, distincte du signal positionnel.
 
 
 ::: {.language-switch}

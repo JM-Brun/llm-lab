@@ -18,38 +18,41 @@ suggested_route:
 hierarchy:
   parents: []
   children: ["fr/rope", "fr/sinusoidal-positional-encoding"]
-related: ["fr/embedding-space", "fr/contextualized-representations", "fr/transformer", "fr/positional-encoding-exercises"]
+related: ["fr/embedding-space", "fr/contextualized-representations", "fr/transformer", "fr/queries-keys-values", "fr/causal-masking", "fr/positional-encoding-exercises"]
 revision_support:
-  status: integrated_sufficient
+  status: companion_sufficient
   evidence:
-    - anchor: revision-summary
-      note: "Le rappel distingue contenu, ordre, points d’injection et visibilité causale ; la page Practice propose des expériences contrôlées sur l’ordre implicite et les limites du masque causal."
+    - aid: fr/revision-positional-encoding
+      note: "La fiche de synthèse récapitule les mécanismes absolus et relatifs, Shaw/T5/ALiBi/RoPE, l’effet des permutations et la distinction entre visibilité causale et ordre implicite dans NoPE."
 tags: ["type:concept-lesson", "destination:understand", "topic:positional-encoding", "level:core", "language:fr", "status:published"]
 -->
 
 
 {{< include ../includes/generated-guided-context-fr-positional-encoding.qmd >}}
 ::: {.chapter-lead}
-Un Transformer doit disposer d'un signal d'ordre pour distinguer, par exemple, « le chat poursuit le chien » de « le chien poursuit le chat ». Cette page présente les mécanismes positionnels et les distingue du masque causal ; la dérivation détaillée de RoPE est réservée à un [approfondissement avancé](rope.qmd). Pour les encodages sinusoïdaux du Transformer original, consultez l'[approfondissement dédié](sinusoidal-positional-encoding.qmd).
+Un Transformer doit pouvoir exploiter l'ordre dans lequel les tokens apparaissent. Dans une consigne simple — « dater le registre, puis le signer » — inverser l'ordre des deux actions change la procédure. Le modèle ne reçoit pas un sac de mots, mais une séquence. Cette page présente les mécanismes qui rendent cet ordre exploitable et les distingue du masque causal. La dérivation détaillée de RoPE est réservée à un [approfondissement avancé](rope.qmd) ; les encodages sinusoïdaux du Transformer original sont étudiés dans l'[approfondissement dédié](sinusoidal-positional-encoding.qmd).
 :::
 
 ## Pourquoi ajouter une information de position ?
 
-Les deux occurrences de `chat` aux positions 0 et 3 lisent le même vecteur dans la [table de plongements](embedding-space.qmd). Pour tenir compte de leur rang, le modèle a besoin d’un signal d’ordre. Permuter « le chat poursuit le chien » peut changer qui poursuit qui.
+Deux occurrences d'un même token peuvent lire le même vecteur dans la [table de plongements](embedding-space.qmd), même si elles apparaissent à des endroits différents. Le lookup fournit le contenu initial ; il ne fournit pas, à lui seul, le rang de l'occurrence. Or l'ordre peut changer la procédure : « dater le registre, puis le signer » n'est pas équivalent à « signer le registre, puis le dater ». Les mêmes éléments lexicaux ne suffisent donc pas ; leur organisation compte.
 
-Le masque causal, lorsqu'il est utilisé, indique quelles positions peuvent être consultées (`j ≤ i`). Les mécanismes positionnels peuvent en plus représenter une position absolue ou un décalage relatif. Ces signaux sont complémentaires, pas interchangeables. Dans certaines architectures dites **NoPE**, aucun mécanisme positionnel explicite n'est appliqué : les préfixes visibles emboîtés du masque causal peuvent alors fournir un signal d'ordre implicite. Ce signal structurel ne donne toutefois ni coordonnée absolue ni distance relative explicite, et ne garantit pas une bonne généralisation à des contextes plus longs.
+Dans un modèle causal, le masque indique quelles positions une position donnée peut consulter : pour une requête à la position $i$, seules les clés aux positions $j \leq i$ sont visibles. Les mécanismes positionnels répondent à une autre question : quelle position occupe un token, ou quel décalage le sépare d'un autre ? Ces signaux sont complémentaires, pas interchangeables.
 
-Dans le préfixe « C'est une bonne situation, ça, scribe ? », l'ordre des tokens fait partie de l'entrée. Lorsque la génération ajoute « Vous savez, moi… », les nouveaux tokens occupent à leur tour de nouvelles positions dans la séquence.
+Certaines architectures dites **NoPE** (*No Positional Embeddings*) n'ajoutent aucun mécanisme positionnel explicite. Dans un Transformer causal, les préfixes accessibles sont emboîtés : la position 4 peut consulter les positions 0 à 4, tandis que la position 5 peut consulter les positions 0 à 5. Comme chaque position dispose ainsi d'un préfixe de longueur différente, la structure du masque peut fournir un signal d'ordre implicite. Elle ne donne toutefois ni coordonnée absolue ni représentation explicite de la distance entre deux tokens, et ne garantit pas une bonne généralisation à des contextes plus longs.
+
+À mesure que le contexte s'allonge pendant la génération, chaque nouveau token reçoit un rang dans la séquence. Le modèle doit donc traiter à la fois le contenu du token et sa relation aux positions déjà présentes. Dans le fil conducteur du parcours, la question « C'est une bonne situation, ça, scribe ? » ouvre une réponse dont la suite — « Vous savez, moi… » — se construit elle aussi dans un ordre précis.
 
 ## Deux familles et plusieurs mécanismes
 
-- **Encodages absolus :** on ajoute à la représentation du token (son vecteur de plongement) un vecteur associé à sa position. Le Transformer original utilisait des encodages sinusoïdaux ; d'autres modèles apprennent leurs embeddings positionnels.
-- **Mécanismes relatifs :** ils introduisent le décalage entre positions dans le calcul de l'attention. On distingue notamment :
-  - les **représentations relatives** de type Shaw, qui associent des représentations apprises aux relations entre positions et peuvent intervenir dans la compatibilité et l’agrégation ;
-  - les **biais relatifs** de type T5 ou ALiBi, qui ajoutent un terme dépendant du décalage aux scores d’attention avant softmax : T5 apprend des valeurs par buckets, tandis qu’ALiBi utilise une pénalité linéaire fixe propre à chaque tête ;
-  - **RoPE**, qui applique des rotations dépendant de la position aux requêtes et aux clés après leurs projections, avant le produit $QK^\top$. Le score obtenu dépend du décalage relatif. RoPE appartient donc à la famille relative ; son mode d'injection rotatif justifie de le présenter séparément dans les schémas.
+- **Encodages absolus :** on ajoute à la représentation du token (son vecteur de plongement) un vecteur associé à sa position. Le Transformer original utilisait des encodages sinusoïdaux ; d'autres modèles apprennent directement leurs embeddings positionnels. Dans le GPT de référence construit dans le parcours Build, le choix est celui d'embeddings positionnels appris, ajoutés aux embeddings de tokens avant le premier bloc.
+- **Mécanismes relatifs :** ils introduisent le décalage entre deux positions dans le calcul de l'attention. Pour comprendre les exemples, rappelons le calcul d'une tête d'attention (un calcul d'attention parallèle parmi plusieurs) : le modèle transforme les états des tokens en **requêtes** (*queries*, Q), **clés** (*keys*, K) et **valeurs** (V), au moyen de projections apprises. Les requêtes sont comparées aux clés pour calculer des scores de compatibilité ; la fonction **softmax** transforme ces scores en poids positifs dont la somme vaut 1, puis ces poids servent à combiner les valeurs. La [leçon sur Q, K et V](queries-keys-values.qmd) détaille ces opérations. Les variantes relatives n'injectent pas toutes l'information au même endroit :
+  - **Représentations relatives de Shaw** (Shaw, Uszkoreit et Vaswani, 2018) : le modèle apprend des vecteurs associés aux décalages entre positions. Ces vecteurs enrichissent à la fois la comparaison entre une requête et une clé (le score de compatibilité) et l'information agrégée à partir des valeurs. Le décalage ne sert donc pas seulement à ajouter un nombre au score : il peut aussi modifier le contenu transmis.
+  - **Biais relatif de T5** : T5 (*Text-to-Text Transfer Transformer*) regroupe les décalages en catégories, appelées *buckets*. Le modèle apprend un biais pour chaque catégorie et chaque tête d'attention. Les petits décalages sont distingués plus finement ; les grandes distances sont regroupées plus largement. Ce biais est ajouté au score d'attention avant softmax.
+  - **Biais linéaire d'ALiBi** (*Attention with Linear Biases*) : au lieu d'apprendre des vecteurs de position, on ajoute au score une pénalité qui augmente avec la distance entre les positions. La pente dépend de la tête d'attention. Ce choix simple fournit un biais vers les positions proches et a été proposé notamment pour faciliter l'évaluation à des longueurs supérieures à celles de l'entraînement ; ce n'est pas une garantie universelle d'extrapolation.
+  - **RoPE** (*Rotary Position Embedding*) : cette méthode applique des rotations dépendant de la position aux requêtes et aux clés après leurs projections, avant le produit $QK^\top$. La combinaison des deux rotations fait dépendre le score du décalage relatif. RoPE appartient donc à la famille relative ; son point d'injection particulier justifie de le distinguer visuellement des biais ajoutés directement aux scores.
 
-La distinction principale est celle entre information **absolue** et information **relative** ; RoPE est un mécanisme particulier de la seconde famille, pas une troisième famille disjointe. Le schéma compare trois points d'injection : ajout absolu à l'entrée, rotation de Q/K et biais relatif ajouté aux scores avant softmax. Le masque causal reste une contrainte de visibilité distincte.
+La distinction principale est celle entre information **absolue** et information **relative** ; RoPE est un mécanisme particulier de la seconde famille, pas une troisième famille disjointe. Shaw, T5 et ALiBi appartiennent aussi à la famille relative, mais ne modifient pas le calcul au même endroit. Le schéma et le tableau comparent trois points d'injection représentatifs : ajout absolu à l'entrée, rotation de Q/K et biais relatif ajouté aux scores avant softmax. La représentation de Shaw, expliquée dans le texte, intervient dans la compatibilité et dans l'agrégation ; elle ne se réduit pas à un biais scalaire unique. Le masque causal reste une contrainte de visibilité distincte.
 
 | Mécanisme | Point d’injection | Exemple | Effet principal |
 |---|---|---|---|
@@ -62,19 +65,14 @@ La distinction principale est celle entre information **absolue** et information
     <source media="(max-width: 600px)" srcset="../images/positional-entry-points-fr-mobile.svg">
     <img src="../images/positional-entry-points-fr.svg" alt="Trois points d’injection : ajout d’un vecteur absolu à l’embedding avant les blocs ; rotation RoPE des requêtes et des clés après projection, sans tourner V ; ajout d’un biais relatif aux scores QK avant softmax." style="width:100%;height:auto">
   </picture>
-  <figcaption>Les mécanismes injectent l’information positionnelle à des endroits différents du calcul. RoPE appartient à la famille relative et agit sur Q et K ; le masque causal reste une contrainte de visibilité distincte.</figcaption>
+  <figcaption>Les mécanismes injectent l’information positionnelle à des endroits différents du calcul. RoPE appartient à la famille relative et agit sur Q et K. Les représentations de Shaw, qui modifient à la fois la compatibilité et l’agrégation, sont expliquées dans le texte. Le masque causal reste une contrainte de visibilité distincte.</figcaption>
 </figure>
 
 ### Une permutation suffit à révéler le problème
 
-Considérons les deux séquences :
+Comparons deux séquences qui contiennent les mêmes actions et les mêmes objets, mais dans un ordre différent : « dater le registre, puis le signer » et « signer le registre, puis le dater ». La permutation change la procédure décrite. Ce n'est pas une question de vocabulaire : c'est une question de structure séquentielle.
 
-- « Le chat poursuit le chien. »
-- « Le chien poursuit le chat. »
-
-Elles contiennent les mêmes tokens, mais pas dans le même ordre. Si l'on ne fournit que leurs embeddings de contenu à une auto-attention sans information positionnelle ni masque dépendant de l'ordre, permuter les entrées permute simplement les sorties : le calcul ne dispose d'aucun repère lui permettant d'attribuer un rôle à la première ou à la dernière position.
-
-Un mécanisme positionnel rend l'ordre exploitable. Il ne « comprend » pas à lui seul la phrase : il donne au réseau une information supplémentaire qu'il pourra combiner avec le contenu.
+Si l'on ne fournit que les embeddings de contenu à une auto-attention sans information positionnelle ni masque dépendant de l'ordre, permuter les entrées permute simplement les sorties. Le calcul ne dispose d'aucun repère lui permettant de distinguer les positions dans la séquence. Un mécanisme positionnel rend cet ordre exploitable ; il ne « comprend » pas à lui seul la phrase, mais fournit au réseau une information supplémentaire à combiner avec le contenu.
 
 Cette expérience sépare deux questions souvent confondues :
 
@@ -85,7 +83,7 @@ Le masque causal ne remplace donc pas l'encodage positionnel. Il impose une règ
 
 
 
-Dans le cas additif de l’exercice, la table jouet donne le même plongement $(2,-1)$ aux deux occurrences de `chat`. Le vecteur ajouté dépend de leur position. [Calculez les deux entrées du premier bloc](exercises/text-data.qmd#ex-token-to-block-input).
+Dans le cas additif de l’exercice, la table jouet donne le même plongement $(2,-1)$ aux deux occurrences d'un même token. Le vecteur positionnel ajouté dépend de leur rang. [Calculez les deux entrées du premier bloc](exercises/text-data.qmd#ex-token-to-block-input).
 
 
 
@@ -100,10 +98,12 @@ Pour comprendre la dépendance au décalage relatif et les conventions de rotati
 - **« L'attention sait naturellement quel token vient en premier. »** L'attention fondée sur le contenu ne porte pas cet ordre à elle seule ; un mécanisme positionnel ou une contrainte structurelle, comme le masque causal, doit le fournir.
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
-- **Pourquoi :** les embeddings de contenu seuls ne disent pas où se trouve un token. Sans signal positionnel ni contrainte d'ordre, l'auto-attention est équivariante par permutation.
-- **Où :** l'encodage absolu additif entre à l'entrée ; **RoPE** fait tourner Q et K après projection ; les biais T5/ALiBi modifient les scores avant softmax.
-- **À ne pas confondre :** le masque causal règle la visibilité. Dans NoPE, il peut fournir un ordre implicite, mais pas une coordonnée absolue ou une distance explicite.
+- **Pourquoi :** le lookup fournit un vecteur de contenu, pas le rang de l'occurrence. Sans signal positionnel ni contrainte d'ordre, l'auto-attention est équivariante par permutation : si l'on réordonne les tokens en entrée, les sorties sont réordonnées de la même façon, sans que le calcul identifie leur rang.
+- **Où :** l'encodage absolu additif intervient à l'entrée ; **RoPE** fait tourner Q et K après projection ; les biais relatifs de **Shaw**, **T5** et **ALiBi** agissent dans le calcul de l'attention, à des endroits différents.
+- **À ne pas confondre :** le masque causal règle la visibilité. Dans les approches NoPE, il peut fournir un ordre implicite, mais pas une coordonnée absolue ni une distance relative explicite.
 :::
+
+Une [fiche de synthèse sur l’information positionnelle](revision-positional-encoding.qmd) permet de réviser les distinctions essentielles ; la [page d’exercices](exercises/positional-encoding.qmd) les met à l’épreuve avec des questions corrigées.
 
 ## Où se situe cette étape dans le parcours ?
 
@@ -142,7 +142,7 @@ $$
 \operatorname{Attention}(PX)=P\,\operatorname{Attention}(X).
 $$
 
-On peut le vérifier en posant $S=QK^\top/\sqrt{d_k}$ et $A=\operatorname{softmax}(S)$, avec un softmax appliqué ligne par ligne. Pour l’entrée permutée, $Q'=PQ$, $K'=PK$ et $V'=PV$. Ainsi, $A'=\operatorname{softmax}(PSP^\top)=PAP^\top$, puis $A'V'=PAP^\top PV=PAV$.
+On peut le vérifier en posant $S=QK^\top/\sqrt{d_k}$, où $d_k$ est la dimension des clés, et $A=\operatorname{softmax}(S)$, avec un softmax appliqué ligne par ligne. Pour l’entrée permutée, $Q'=PQ$, $K'=PK$ et $V'=PV$. Ainsi, $A'=\operatorname{softmax}(PSP^\top)=PAP^\top$, puis $A'V'=PAP^\top PV=PAV$.
 
 Le calcul est **équivariant par permutation** : il réordonne ses sorties avec ses entrées. Il ne fournit donc pas, à lui seul, un repère permettant de distinguer les positions dans la séquence.
 

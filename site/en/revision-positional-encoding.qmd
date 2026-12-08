@@ -29,7 +29,7 @@ tags: ["type:concept-bridge", "destination:practice", "topic:revision-positional
 - Two occurrences of the same token can start with the same embedding. Their ranks in the sequence provide information distinct from token identity.
 - Without a positional signal or an order-dependent structural constraint, content-based self-attention is permutation-equivariant: permuting the inputs permutes the outputs, so it cannot distinguish different orders of the same tokens.
 - Shaw-style relative representations attach learned vectors to position relations and can affect both compatibility and value aggregation; unlike T5/ALiBi, they are not merely scalar biases on attention scores.
-- An additive absolute encoding can combine the token embedding with a vector for its position at the input.
+- An additive absolute encoding can combine the token embedding with a vector for its position at the input. In the reference GPT used in the Build path, this positional vector is learned.
 - RoPE uses position to rotate Q and K after projection; their dot product involves the relative offset.
 - T5- and ALiBi-style relative biases add a distance-dependent term to scores before softmax: learned buckets for T5, fixed head-specific linear slopes for ALiBi.
 
@@ -91,6 +91,12 @@ Tokenization assigned the same ID to both occurrences of `chat`. With additive a
 
 
 [Recover the two input vectors from the same embedding and two position vectors](exercises/text-data.qmd#ex-token-to-block-input).
+
+### Further exploration
+
+- [RoPE: rotating queries and keys](rope.qmd) — understand the construction of a relative mechanism.
+- [Sinusoidal encodings](sinusoidal-positional-encoding.qmd) — revisit the mathematics of the original absolute mechanism.
+- [Causal masking](causal-masking.qmd) — study the visibility constraint, which is distinct from positional information.
 
 
 ::: {.language-switch}

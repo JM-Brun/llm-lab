@@ -18,38 +18,41 @@ suggested_route:
 hierarchy:
   parents: []
   children: ["en/rope", "en/sinusoidal-positional-encoding"]
-related: ["en/embedding-space", "en/contextualized-representations", "en/transformer", "en/positional-encoding-exercises"]
+related: ["en/embedding-space", "en/contextualized-representations", "en/transformer", "en/queries-keys-values", "en/causal-masking", "en/positional-encoding-exercises"]
 revision_support:
-  status: integrated_sufficient
+  status: companion_sufficient
   evidence:
-    - anchor: revision-summary
-      note: "The recap distinguishes content, order, insertion points and causal visibility; the Practice page offers controlled experiments on implicit order and the limits of causal masking."
+    - aid: en/revision-positional-encoding
+      note: "The synthesis sheet consolidates absolute and relative mechanisms, Shaw/T5/ALiBi/RoPE, permutation behaviour, and the distinction between causal visibility and implicit order in NoPE."
 tags: ["type:concept-lesson", "destination:understand", "topic:positional-encoding", "level:core", "language:en", "status:published"]
 -->
 
 
 {{< include ../includes/generated-guided-context-en-positional-encoding.qmd >}}
 ::: {.chapter-lead}
-A Transformer needs an ordering signal to distinguish, for example, “the cat chases the dog” from “the dog chases the cat”. This page introduces positional mechanisms and distinguishes them from causal masking; the detailed RoPE derivation belongs in an [advanced deep dive](rope.qmd). For the original Transformer's sinusoidal encodings, see the [dedicated deep dive](sinusoidal-positional-encoding.qmd).
+A Transformer must be able to use the order in which tokens occur. In a simple instruction—“date the register, then sign it”—reversing the two actions changes the procedure. The model receives a sequence, not a bag of words. This page introduces the mechanisms that make order available to the network and distinguishes them from causal masking. The detailed RoPE derivation belongs in an [advanced deep dive](rope.qmd); the original Transformer's sinusoidal encodings are examined in the [dedicated deep dive](sinusoidal-positional-encoding.qmd).
 :::
 
 ## Why add positional information?
 
-The two occurrences of `cat` at positions 0 and 3 retrieve the same vector from the [embedding table](embedding-space.qmd). The model needs an ordering signal to account for where each token occurs. Changing the order in “the cat chases the dog” can change who is chasing whom.
+Two occurrences of the same token can retrieve the same vector from the [embedding table](embedding-space.qmd), even when they appear at different positions. The lookup provides initial content; by itself, it does not provide the occurrence's rank. Yet order can change a procedure: “date the register, then sign it” is not equivalent to “sign the register, then date it”. The same lexical items are not enough; their arrangement matters.
 
-When used, the causal mask indicates which positions may be attended to (`j ≤ i`). Positional mechanisms can additionally represent an absolute position or a relative offset. These signals are complementary, not interchangeable. Some architectures described as **NoPE** omit an explicit positional mechanism: the nested visible prefixes induced by causal masking can then provide an implicit ordering signal. This structural signal does not provide an explicit absolute coordinate or relative distance, and it does not guarantee reliable generalization to longer contexts.
+In a causal model, the mask specifies which positions a query may access: for a query at position $i$, only keys at positions $j \leq i$ are visible. Positional mechanisms answer a different question: which position does a token occupy, or what offset separates it from another token? These signals are complementary, not interchangeable.
 
-In “What have the Romans ever done for us?”, token order is part of the input. As generation adds “They built roads between distant towns.”, each new token takes its own position in the growing sequence.
+Some architectures described as **NoPE** (*No Positional Embeddings*) add no explicit positional mechanism. In a causal Transformer, the accessible prefixes are nested: position 4 can access positions 0 through 4, while position 5 can access positions 0 through 5. Because each position therefore has a prefix of a different length, the mask structure can provide an implicit ordering signal. It does not provide an absolute coordinate or an explicit representation of the distance between two tokens, and it does not guarantee reliable generalization to longer contexts.
+
+As the context grows during generation, each new token receives a rank in the sequence. The model must therefore process both the token's content and its relation to the positions already present. In the course's running example, the reply eventually continues: “They built roads between distant towns.” Each newly generated token takes its place in that growing sequence.
 
 ## Two families, with several mechanisms
 
-- **Absolute encoding added to the vector:** add a position-specific vector to the token representation. The original Transformer used sinusoidal encodings; other models learn positional embeddings.
-- **Relative mechanisms:** introduce the offset between positions into the attention computation. Important examples include:
-  - **Relative representations**, as in Shaw et al., attach learned representations to relations between positions and can affect both compatibility and aggregation.
-  - **Relative biases**, as in T5 or ALiBi, add an offset-dependent term to attention scores before softmax: T5 learns bucketed values, whereas ALiBi uses a fixed linear penalty for each head.
-  - **RoPE:** this rotary method applies position-dependent rotations to queries and keys after their projections and before the $QK^\top$ product. The resulting score depends on the relative offset. RoPE is therefore a relative-position mechanism; it is separated here to make its particular insertion point clear.
+- **Absolute encodings:** add a position-specific vector to the token representation (its embedding). The original Transformer used sinusoidal encodings; other models learn positional embeddings directly. The reference GPT built in the Build path uses learned positional embeddings, added to token embeddings before the first block.
+- **Relative mechanisms:** introduce the offset between two positions into the attention computation. To understand the examples, recall how an attention head works (one of several parallel attention computations): the model transforms token states into **queries** (Q), **keys** (K), and **values** (V) through learned projections. Queries are compared with keys to produce compatibility scores; **softmax** turns these scores into positive weights that sum to one, and those weights combine the values. The [Q, K, and V lesson](queries-keys-values.qmd) explains these operations in detail. Relative variants inject positional information at different points:
+  - **Shaw's relative representations** (Shaw, Uszkoreit, and Vaswani, 2018): the model learns vectors associated with offsets between positions. These vectors enrich both the comparison between a query and a key (the compatibility score) and the information aggregated from values. The offset therefore does more than add a number to the score: it can also modify the content being transmitted.
+  - **T5 relative bias:** T5 (*Text-to-Text Transfer Transformer*) groups offsets into categories called *buckets*. The model learns a bias for each bucket and each attention head. Small offsets are distinguished more finely, while larger distances are grouped more coarsely. This bias is added to attention scores before softmax.
+  - **ALiBi** (*Attention with Linear Biases*): instead of learning positional vectors, it adds a penalty to the score that increases with the distance between positions. The slope depends on the attention head. This simple choice biases attention toward nearby positions and was proposed in part to facilitate evaluation at lengths beyond those used for training; it is not a universal guarantee of extrapolation.
+  - **RoPE** (*Rotary Position Embedding*): this method applies position-dependent rotations to queries and keys after their projections, before the $QK^\top$ product. Combining the two rotations makes the score depend on the relative offset. RoPE belongs to the relative family; its particular insertion point distinguishes it visually from biases added directly to scores.
 
-The first distinction is between **absolute** and **relative** positional information. RoPE is not a third disjoint family: it is a relative-position mechanism with a distinctive implementation point. These mechanisms inject positional information at different points and do not have exactly the same properties. The diagram compares three insertion points: absolute addition at the input, Q/K rotation, and a relative bias added to attention scores before softmax. The causal mask remains a separate visibility constraint.
+The main distinction is between **absolute** and **relative** information; RoPE is one relative mechanism, not a third disjoint family. Shaw, T5, and ALiBi also belong to the relative family, but they do not modify the computation at the same point. The diagram and table compare three representative insertion points: absolute addition at the input, Q/K rotation, and a relative bias added to attention scores before softmax. Shaw's representation, explained in the text, affects both compatibility and aggregation and cannot be reduced to a single scalar bias. The causal mask remains a separate visibility constraint.
 
 | Mechanism | Insertion point | Example | Main effect |
 |---|---|---|---|
@@ -62,14 +65,14 @@ The first distinction is between **absolute** and **relative** positional inform
     <source media="(max-width: 600px)" srcset="../images/positional-entry-points-en-mobile.svg">
     <img src="../images/positional-entry-points-en.svg" alt="Three insertion points: add an absolute vector to the embedding before Transformer blocks; rotate queries and keys with RoPE after projection without rotating V; or add a relative bias to QK scores before softmax." style="width:100%;height:auto">
   </picture>
-  <figcaption>These mechanisms inject positional information at different points in the computation. RoPE belongs to the relative family and acts on Q and K; causal masking remains a separate visibility constraint.</figcaption>
+  <figcaption>These mechanisms inject positional information at different points in the computation. RoPE belongs to the relative family and acts on Q and K. Shaw's relative representations, which modify both compatibility and aggregation, are explained in the text. Causal masking remains a separate visibility constraint.</figcaption>
 </figure>
 
 ### A permutation reveals the problem
 
-Compare “the cat chases the dog” with “the dog chases the cat”. The same token embeddings occur in a different order. Without a positional signal or an order-dependent structural constraint, self-attention based only on content is permutation equivariant: permuting the inputs permutes the outputs, but does not tell the model which role belongs to the first or last position.
+Compare two sequences containing the same actions and objects in a different order: “date the register, then sign it” and “sign the register, then date it”. The permutation changes the procedure being described. This is not a vocabulary issue; it is a question of sequential structure.
 
-A positional mechanism makes order available to the network. A causal mask answers a different question: which positions may a query access? The two mechanisms are complementary, not interchangeable.
+If we provide only content embeddings to self-attention, without positional information or an order-dependent mask, permuting the inputs simply permutes the outputs. The computation has no reference that lets it distinguish positions in the sequence. A positional mechanism makes this order available to the network; it does not “understand” the sentence by itself, but supplies additional information that the network can combine with content.
 
 
 
@@ -88,10 +91,12 @@ At this stage, it is enough to understand the mechanisms' role and approximate l
 - **“Attention naturally knows which token comes first.”** Content-based attention does not carry that order on its own; a positional mechanism or structural constraint such as causal masking must supply it.
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
-- **Why:** content embeddings alone do not say where a token occurs. Without positional information or an order-dependent constraint, self-attention is permutation equivariant.
-- **Where:** additive absolute encodings enter at the input; **RoPE** rotates Q and K after projection; T5/ALiBi biases modify scores before softmax.
-- **Do not conflate:** the causal mask controls visibility. In NoPE it can provide implicit order, but not an explicit absolute coordinate or distance.
+- **Why:** the lookup provides a content vector, not the occurrence's rank. Without positional information or an order-dependent constraint, self-attention is permutation equivariant: reordering the input tokens reorders the outputs in the same way, without the computation identifying their ranks.
+- **Where:** additive absolute encodings enter at the input; **RoPE** rotates Q and K after projection; relative mechanisms from **Shaw**, **T5**, and **ALiBi** act within attention, at different points.
+- **Do not conflate:** the causal mask controls visibility. In NoPE approaches it can provide implicit order, but not an explicit absolute coordinate or relative distance.
 :::
+
+A compact [positional-information synthesis sheet](revision-positional-encoding.qmd) is available for review; the [exercise page](exercises/positional-encoding.qmd) tests the distinctions with worked questions.
 
 ## Where does this step sit in the route?
 
