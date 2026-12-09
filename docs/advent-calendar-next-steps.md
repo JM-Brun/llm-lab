@@ -1,7 +1,7 @@
 # Advent calendar — operational entry point
 
 **Status snapshot:** 2026-12-09  
-**Current focus:** preserve and enforce the collection contract of 24 independent, substantive Deepen stories. Reconcile the destination-field semantics and the four doors that currently route directly to Understand (07, 13, 17, 18); do not weaken the promise or create duplicate explanations by default.  
+**Current focus:** preserve and enforce the collection contract of 24 independent, substantive Deepen stories. Reconcile the destination-field semantics and four doors without a valid Deepen destination (07, 13, 17, 18); do not weaken the promise or create duplicate explanations by default.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
 
 ## Current handoff — 2026-12-09
@@ -18,9 +18,11 @@ The effective door destination must always be Deepen:
 | Door | Current exception | Required reconciliation |
 |---:|---|---|
 | 07 | `queries-keys-values` is Understand; no distinct `story_page` is declared. | Identify a substantive Deepen story/destination or another valid Deepen destination; do not treat direct Understand reuse as completion. |
-| 13 | `vraisemblance/likelihood` is Understand; no distinct `story_page` is declared. | Same invariant. A new story must add a controlled comparative result, not repeat the PPL definition. |
+| 13 | The manifest still declares a planned, absent `perplexity` page (`page_status: create`); the audit recommends reusing `vraisemblance/likelihood` (Understand), but no `story_page` is declared. | The planned target is not a valid destination. Reuse of Understand alone would still violate the Deepen invariant; decide on a distinct Deepen story/protocol or another valid Deepen destination. Do not repeat the PPL definition. |
 | 17 | `cross-entropy` is Understand; #1682 was closed after integrating coding interpretation into Understand and Practice. | Revisit the closure against the collection invariant; any Deepen story must add a real argument beyond the integrated coding calculation. |
 | 18 | `vraisemblance/likelihood` is Understand; #1683 was closed after integrating underflow work into Practice. | Revisit the closure against the collection invariant; any Deepen story must add a real argument beyond the existing likelihood and Practice material. |
+
+**Separate manifest drift — Days 14–16:** the manifest still declares `temperature-sampling`, `top-k-top-p-truncation` and `greedy-and-beam-search` as `page_status: create`, but these proposed QMD destinations are absent. The audits in #1679–#1681 recommend reusing the existing Deepen `decoding-strategies` lesson (and GE-F/GE-G Practice where relevant), with no duplicate story established. These doors can satisfy the Deepen invariant by pointing to that existing Deepen destination, but the manifest must not be changed until the owner confirms the reuse decision.
 
 Doors 19–20 demonstrate the intended separation: each has a distinct Deepen `story_page` and an Understand `lesson_page`. Doors 21–22 point to Deepen pages; door 23 reuses the existing Deepen RAG page. Door 24 has a drafted Deepen page but remains planned and unpublished. None of these technical states implies editorial approval.
 
