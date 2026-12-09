@@ -28,7 +28,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-e
 
 Des exercices formatifs mobilisent cette page dans la [collection Transformer](../exercises.qmd#transformer).
 
-2. RoPE ajoute-t-il un vecteur de position aux plongements des tokens ?
+1. RoPE ajoute-t-il un vecteur de position aux plongements des tokens ?
 
 <details>
 <summary>Afficher la réponse</summary>
@@ -37,7 +37,7 @@ Non. RoPE applique des rotations dépendant de la position aux vecteurs requête
 
 </details>
 
-4. La formule sinusoïdale permet de calculer un vecteur pour une position jamais rencontrée pendant l'entraînement. Peut-on en conclure que le modèle généralisera correctement à cette longueur ?
+2. La formule sinusoïdale permet de calculer un vecteur pour une position jamais rencontrée pendant l'entraînement. Peut-on en conclure que le modèle généralisera correctement à cette longueur ?
 
 <details>
 <summary>Afficher la réponse</summary>
