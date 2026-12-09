@@ -109,7 +109,9 @@ def test_synthesis_requires_a_typed_revision_link(route_inputs) -> None:
 
 
 @pytest.mark.parametrize("language", ["fr", "en"])
-def test_cross_stage_transfer_exercises_render_under_mapped_stages(route_inputs, language: str) -> None:
+def test_cross_stage_transfer_exercises_render_under_mapped_stages(
+    route_inputs, language: str
+) -> None:
     """Every declared transfer resolves to a bilingual Practice anchor and its mapped stages."""
     document, inputs = route_inputs
     stages, pages = inputs[language]
@@ -134,4 +136,6 @@ def test_cross_stage_transfer_exercises_render_under_mapped_stages(route_inputs,
         expected_link = f"]({resolved['href']}#{anchor})"
         for stage_id in boundary.explanations:
             section = plan.split(f"{{#{stage_id}}}", 1)[1].split("\n## ", 1)[0]
-            assert expected_link in section, f"{boundary_id}: transfer missing from stage {stage_id}"
+            assert expected_link in section, (
+                f"{boundary_id}: transfer missing from stage {stage_id}"
+            )
