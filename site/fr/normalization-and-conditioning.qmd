@@ -43,17 +43,17 @@ Considérons l'état caché d'une position, représenté par un vecteur $x\in\ma
 
 On utilise ici la variance de population :
 
-$
+$$
 \mu(x)=\frac1d\sum_{i=1}^{d}x_i,
 \qquad
 v(x)=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
-$
+$$
 
 Le second moment moyen, qui n'est pas centré, est :
 
-$
+$$
 m(x)=\frac1d\sum_{i=1}^{d}x_i^2.
-$
+$$
 
 Ces deux quantités ne sont pas interchangeables : $v(x)$ mesure la dispersion autour de la moyenne, tandis que $m(x)$ dépend aussi du décalage du vecteur par rapport à zéro.
 
@@ -61,10 +61,10 @@ Ces deux quantités ne sont pas interchangeables : $v(x)$ mesure la dispersion a
 
 Avant l'affine apprise, LayerNorm applique :
 
-$
+$$
 \operatorname{LN}_{\epsilon}(x)
 =\frac{x-\mu(x)\mathbf 1}{\sqrt{v(x)+\epsilon}}.
-$
+$$
 
 Le calcul comporte deux opérations :
 
@@ -73,9 +73,9 @@ Le calcul comporte deux opérations :
 
 Une transformation affine apprise peut ensuite être appliquée composante par composante :
 
-$
+$$
 y=\gamma\odot\operatorname{LN}_{\epsilon}(x)+\beta.
-$
+$$
 
 Les vecteurs $\gamma$ et $eta$ ont une composante par caractéristique ; $\odot$ désigne le produit composante par composante. Ils permettent au modèle d'apprendre le gain et le décalage à réintroduire après la normalisation.
 
@@ -83,16 +83,16 @@ Les vecteurs $\gamma$ et $eta$ ont une composante par caractéristique ; $\odot
 
 RMSNorm ne soustrait pas la moyenne. Elle divise directement le vecteur par la racine du second moment moyen, régularisée par $\epsilon$ :
 
-$
+$$
 \operatorname{RMS}_{\epsilon}(x)
 =\frac{x}{\sqrt{m(x)+\epsilon}}.
-$
+$$
 
 Dans la formulation originale, un gain appris est appliqué :
 
-$
+$$
 y=\gamma\odot\operatorname{RMS}_{\epsilon}(x).
-$
+$$
 
 Les interfaces varient selon les bibliothèques et les variantes : il faut vérifier si un biais ou d'autres options sont présents plutôt que de supposer que toutes les implémentations exposent exactement les mêmes paramètres.
 
@@ -102,42 +102,42 @@ La différence essentielle est déjà visible dans les formules : LayerNorm reti
 
 Prenons :
 
-$
+$$
 x=(1,2,3,4),
-$
+$$
 
 avec normalisation sur les quatre composantes, variance de population, gain $\gamma=1$, biais $eta=0$ et $\epsilon=0$. Ce dernier choix isole les propriétés algébriques idéales ; il ne décrit pas le réglage numérique d'une implémentation réelle.
 
 La moyenne et la variance sont :
 
-$
+$$
 \mu(x)=2.5,
 \qquad
 v(x)=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
-$
+$$
 
 LayerNorm donne :
 
-$
+$$
 \operatorname{LN}_{0}(x)
 =\frac{x-2.5}{\sqrt{1.25}}
 \approx(-1.3416,-0.4472,0.4472,1.3416).
-$
+$$
 
 Pour RMSNorm, le second moment moyen vaut :
 
-$
+$$
 m(x)=\frac{1^2+2^2+3^2+4^2}{4}=7.5,
 \qquad
 \sqrt{m(x)}\approx2.7386.
-$
+$$
 
 Donc :
 
-$
+$$
 \operatorname{RMS}_{0}(x)
 \approx(0.3651,0.7303,1.0954,1.4606).
-$
+$$
 
 Les deux sorties ont un RMS égal à 1 dans cet exemple idéal. Mais seule la sortie LayerNorm a une moyenne nulle. Celle de RMSNorm conserve ici une moyenne d'environ $0.9129$.
 
@@ -155,16 +155,16 @@ Une invariance décrit une transformation de l'entrée qui ne change pas la sort
 
 Ajoutons la même constante $c$ à chaque composante :
 
-$
+$$
 x'=x+c\mathbf1.
-$
+$$
 
 La nouvelle moyenne est $\mu(x')=\mu(x)+c$, tandis que les écarts à la moyenne restent identiques. La variance centrée ne change donc pas. Ainsi :
 
-$
+$$
 \boxed{\operatorname{LN}_{\epsilon}(x+c\mathbf1)
 =\operatorname{LN}_{\epsilon}(x)}
-$
+$$
 
 Cette égalité est exacte, même lorsque $\epsilon>0$, avant l'affine apprise. Elle reste vraie après application du même $\gamma$ et du même $eta$.
 
@@ -172,49 +172,49 @@ RMSNorm ne possède pas cette invariance générale : ajouter $c$ change le seco
 
 Pour le vecteur témoin, avec $c=2$ :
 
-$
+$$
 x+2\mathbf1=(3,4,5,6).
-$
+$$
 
 LayerNorm produit exactement la même sortie que pour $x$. RMSNorm donne au contraire :
 
-$
+$$
 \operatorname{RMS}_{0}(x+2\mathbf1)
 \approx(0.6470,0.8627,1.0783,1.2940).
-$
+$$
 
 ### Échelle positive : invariance idéale, pas garantie avec epsilon
 
 Multiplions le vecteur par un facteur positif $a$ :
 
-$
+$$
 x'=ax,\qquad a>0.
-$
+$$
 
 Lorsque $\epsilon=0$, le numérateur et le dénominateur sont multipliés par le même facteur positif, pour LayerNorm comme pour RMSNorm. Les deux sorties restent donc inchangées :
 
-$
+$$
 \operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
 \qquad
 \operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
-$
+$$
 
 Pour $a<0$, le signe de la sortie est inversé dans ce cas idéal : l'invariance concerne bien une échelle positive.
 
 Avec $\epsilon>0$, l'égalité d'échelle n'est plus exacte. Par exemple :
 
-$
+$$
 \operatorname{LN}_{\epsilon}(ax)
 =\frac{x-\mu(x)\mathbf1}
 {\sqrt{v(x)+\epsilon/a^2}},
-$
+$$
 
 et, pour RMSNorm :
 
-$
+$$
 \operatorname{RMS}_{\epsilon}(ax)
 =\frac{x}{\sqrt{m(x)+\epsilon/a^2}}.
-$
+$$
 
 L'effet de $\epsilon$ devient faible lorsque celui-ci est négligeable devant $a^2v(x)$ ou $a^2m(x)$, mais il ne disparaît pas mathématiquement.
 
@@ -222,17 +222,17 @@ L'effet de $\epsilon$ devient faible lorsque celui-ci est négligeable devant $a
 
 Pour LayerNorm, la sortie avant affine conserve une moyenne nulle, mais sa variance vaut :
 
-$
+$$
 \operatorname{Var}(\operatorname{LN}_{\epsilon}(x))
 =\frac{v(x)}{v(x)+\epsilon}.
-$
+$$
 
 Pour RMSNorm, le RMS de la sortie vaut :
 
-$
+$$
 \operatorname{RMS}(\operatorname{RMS}_{\epsilon}(x))
 =\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
-$
+$$
 
 Ces quantités sont inférieures ou égales à 1. Pour une variance ou un second moment non nul, elles sont strictement inférieures à 1 dès que $\epsilon>0$ ; elles valent 1 dans le cas idéal $\epsilon=0$. Le terme $\epsilon$ évite notamment une division par zéro lorsque l'échelle calculée est nulle. Il modifie donc légèrement la normalisation, au lieu de constituer un détail sans effet.
 
