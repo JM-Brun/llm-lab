@@ -196,7 +196,7 @@ The page-based revision relation is **implemented and exercised through ProjectI
 - `check_page_metadata.py` does not validate these fields; the CI-invoked ProjectIndex revision audit is the semantic validation boundary, avoiding duplicate validators;
 - the non-page resource registry does not support revision-aid resources;
 - the revision inventory projects page-based aids and assessments but not non-page aids; the current all-integrated-sufficient statuses are recorded editorial judgements, not learner-validation evidence;
-- the reader-facing peer Review route remains a separate projection owned by [#1541](https://github.com/JM-Brun/llm-lab/issues/1541).
+- the peer Review route projection and structural contract are implemented under [#1541](https://github.com/JM-Brun/llm-lab/issues/1541); its remaining published FR/EN rendering and Review-specific keyboard checks are tracked separately under [#2188](https://github.com/JM-Brun/llm-lab/issues/2188).
 
 Do not create a second revision registry. Reconcile the existing adapter, validator and contract before expanding the model.
 
@@ -210,7 +210,7 @@ Do not create a second revision registry. Reconcile the existing adapter, valida
 6. **Only if justified, extend `check_resource_registry.py`.** Define the minimal non-page aid fields, target semantics, language and lifecycle behavior; preserve the implementation-resource contract.
 7. **Keep sufficiency independent from link integrity.** A typed aid link is not proof that the aid is pedagogically sufficient.
 8. **Migrate in reviewed batches.** Preserve all existing content and rationale; do not rewrite the historical inventory snapshot wholesale.
-9. **Complete the peer Review route separately under #1541.** Derive it from `guided-route.yml`, `lesson_contracts` and typed revision-aid relations; keep Practice exercises outside the Review route.
+9. **Keep the peer Review route as a generated projection.** Its structural implementation under #1541 derives from `guided-route.yml`, `lesson_contracts` and typed revision-aid relations. The remaining published rendering and Review-specific keyboard checks are under #2188; keep Practice exercises outside the Review route.
 
 ## 8. Remaining scope and deferred decisions
 
@@ -220,4 +220,4 @@ Do not create a second revision registry. Reconcile the existing adapter, valida
 - Keep `shared`/multilingual exceptions explicit and evidence-based; do not broaden them by default.
 - No further page-based migration is authorized until the current inventory and learner-facing Review gaps are reconciled.
 
-The page-based aid→lesson and lesson-assessment contract is implemented and exercised through ProjectIndex in CI; it is not merely a proposal. The remaining limitation is explicit: non-page revision aids are unsupported and deferred, and the reader-facing Review route still has its own optional-coverage and learner-validation gates. Do not add a non-page resource kind or launch a further page-based migration without a concrete learner-facing need and a reviewed compatibility plan.
+The page-based aid→lesson and lesson-assessment contract is implemented and exercised through ProjectIndex in CI; it is not merely a proposal. The remaining limitations are explicit: non-page revision aids are unsupported and deferred; optional revision formats remain partial by design; and the published Review route still needs its FR/EN rendering and keyboard checks under #2188. The visual-recall inventory is complete (three cards, no dedicated deck), and the 62 integrated-sufficiency assessments are editorial records rather than learner-validation evidence. External learner studies #447 and #1902 are not planned. Do not add a non-page resource kind or launch a further page-based migration without a concrete learner-facing need and a reviewed compatibility plan.
