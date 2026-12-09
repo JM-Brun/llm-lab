@@ -26,13 +26,25 @@ The validation script checks this digest before opening the checkpoint. Do not s
 
 ## 2. Install optional dependencies
 
-Install the pinned Safetensors dependency and the pinned Transformers/PyTorch reference dependencies. For CPU-only PyTorch, follow the index command documented in `docs/requirements-gpt2-reference.txt` before installing the remaining requirements:
+Install the optional dependencies in an isolated environment. The PyTorch CPU wheel index used by CI is intended for its Linux runner; do not assume that index provides the appropriate wheel for macOS.
+
+On Linux, use the CPU-only index to avoid downloading CUDA packages:
 
 ```bash
 python -m pip install -r docs/requirements-embedding-checkpoint.txt
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
 python -m pip install transformers==5.22.2
 ```
+
+On macOS (including Apple Silicon), install the same pinned PyTorch version from the default Python package index, then install the pinned reference requirements:
+
+```bash
+python -m pip install -r docs/requirements-embedding-checkpoint.txt
+python -m pip install torch==2.15.0
+python -m pip install -r docs/requirements-gpt2-reference.txt
+```
+
+The last command installs transformers==5.22.2 and confirms the already-installed PyTorch pin. The reference model is loaded on CPU by this script; no CUDA or MPS configuration is required.
 
 ## 3. Run the full parameter and logits comparison
 
