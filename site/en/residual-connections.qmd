@@ -41,25 +41,25 @@ This page assumes familiarity with the general anatomy of a [Transformer block](
 
 Consider a residual block that transforms a state $x_l$:
 
-$
+$$
 x_{l+1}=x_l+F_l(x_l).
-$
+$$
 
 The state $x_l$ may be an activation vector. The function $F_l$ groups the block's transformed branch; its architectural details are not needed to differentiate the expression.
 
 The Jacobian describes how the output changes locally with respect to the input. Differentiating each term in the sum gives:
 
-$
+$$
 \frac{\partial x_{l+1}}{\partial x_l}
 =\frac{\partial x_l}{\partial x_l}
  +\frac{\partial F_l(x_l)}{\partial x_l}.
-$
+$$
 
 The derivative of the identity is the identity matrix $I$. Writing $J_{F_l}(x_l)$ for the branch Jacobian, we obtain:
 
-$
+$$
 \boxed{J_l=I+J_{F_l}(x_l).}
-$
+$$
 
 The $I$ term is the differential expression of the identity path. It adds a direct contribution from the block's input to its output alongside the transformed branch.
 
@@ -69,17 +69,17 @@ This does not mean that the Jacobian is always “close to identity”. Everythi
 
 For $L$ successive blocks, the chain rule gives:
 
-$
+$$
 J_{\mathrm{total}}
 =\frac{\partial x_L}{\partial x_0}
 =J_{L-1}J_{L-2}\cdots J_1J_0.
-$
+$$
 
 Each local Jacobian is evaluated at the state actually reached by the network:
 
-$
+$$
 J_l=I+J_{F_l}(x_l).
-$
+$$
 
 The order of the product matters. Matrices do not generally commute, and Jacobians may differ from one block to the next because the states $x_l$ change. We therefore cannot replace the product with $(I+J_F)^L$ without additional assumptions — for example, the same linear transformation at every layer.
 
@@ -87,15 +87,15 @@ The order of the product matters. Matrices do not generally commute, and Jacobia
 
 Using the column-gradient convention, let $g_l=\nabla_{x_l}\mathcal L$, where $\mathcal L$ is the loss. Backpropagation applies the transpose of the local Jacobian:
 
-$
+$$
 g_l=J_l^{\mathsf T}g_{l+1}.
-$
+$$
 
 Across all blocks:
 
-$
+$$
 \boxed{g_0=J_{\mathrm{total}}^{\mathsf T}g_L.}
-$
+$$
 
 Two objects must be kept distinct:
 
@@ -110,19 +110,19 @@ Deliberately reduce the problem to one dimension and assume every block applies 
 
 Without a shortcut, a block multiplies the state by $a$, and its derivative is $a$. With a shortcut:
 
-$
+$$
 y=x+F(x)=(1+a)x,
 \qquad
 \frac{dy}{dx}=1+a.
-$
+$$
 
 After $L$ identical blocks, the derivative factors are therefore:
 
-$
+$$
 \text{without shortcut: }a^L,
 \qquad
 \text{with shortcut: }(1+a)^L.
-$
+$$
 
 This is an intentionally simplified case: it tests the argument; it does not simulate a trained Transformer.
 
