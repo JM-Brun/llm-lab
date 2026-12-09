@@ -77,11 +77,11 @@ A learned affine transformation may then be applied component-wise:
 y=\gamma\odot\operatorname{LN}_{\epsilon}(x)+\beta.
 \]
 
-The vectors \(gamma\) and \(eta\) have one component per feature; \(odot\) denotes component-wise multiplication. They let the model learn the gain and offset to reintroduce after normalization.
+The vectors \(\gamma\) and \(eta\) have one component per feature; \(\odot\) denotes component-wise multiplication. They let the model learn the gain and offset to reintroduce after normalization.
 
 ## 3. RMSNorm: rescale the mean square without centering {#rmsnorm}
 
-RMSNorm does not subtract the mean. It divides the vector directly by the square root of the mean square, regularized by \(epsilon\):
+RMSNorm does not subtract the mean. It divides the vector directly by the square root of the mean square, regularized by \(\epsilon\):
 
 \[
 \operatorname{RMS}_{\epsilon}(x)
@@ -106,7 +106,7 @@ Take:
 x=(1,2,3,4),
 \]
 
-with normalization over the four components, population variance, gain \(gamma=1\), bias \(eta=0\), and \(epsilon=0\). This last choice isolates ideal algebraic properties; it is not the numerical setting of a real implementation.
+with normalization over the four components, population variance, gain \(\gamma=1\), bias \(eta=0\), and \(\epsilon=0\). This last choice isolates ideal algebraic properties; it is not the numerical setting of a real implementation.
 
 The mean and variance are:
 
@@ -159,14 +159,14 @@ Add the same constant \(c\) to every component:
 x'=x+c\mathbf1.
 \]
 
-The new mean is \(mu(x')=\mu(x)+c\), while deviations from the mean remain unchanged. The centered variance therefore does not change. Thus:
+The new mean is \(\mu(x')=\mu(x)+c\), while deviations from the mean remain unchanged. The centered variance therefore does not change. Thus:
 
 \[
 \boxed{\operatorname{LN}_{\epsilon}(x+c\mathbf1)
 =\operatorname{LN}_{\epsilon}(x)}
 \]
 
-This equality is exact, even when \(epsilon>0\), before the learned affine transform. It remains true after applying the same \(gamma\) and \(eta\).
+This equality is exact, even when \(\epsilon>0\), before the learned affine transform. It remains true after applying the same \(\gamma\) and \(eta\).
 
 RMSNorm does not have this general invariance: adding \(c\) changes the mean square and therefore does not leave the denominator and numerator unchanged.
 
@@ -191,7 +191,7 @@ Multiply the vector by a positive factor \(a\):
 x'=ax,\qquad a>0.
 \]
 
-When \(epsilon=0\), both numerator and denominator are multiplied by the same positive factor, for LayerNorm and RMSNorm. Both outputs are therefore unchanged:
+When \(\epsilon=0\), both numerator and denominator are multiplied by the same positive factor, for LayerNorm and RMSNorm. Both outputs are therefore unchanged:
 
 \[
 \operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
@@ -201,7 +201,7 @@ When \(epsilon=0\), both numerator and denominator are multiplied by the same po
 
 For \(a<0\), the output sign is reversed in this ideal case: the invariance applies to positive rescaling.
 
-With \(epsilon>0\), exact scale invariance is lost. For example:
+With \(\epsilon>0\), exact scale invariance is lost. For example:
 
 \[
 \operatorname{LN}_{\epsilon}(ax)
@@ -209,7 +209,7 @@ With \(epsilon>0\), exact scale invariance is lost. For example:
 {\sqrt{v(x)+\epsilon/a^2}},
 \]
 
-and an analogous expression holds for RMSNorm with \(m(x)\). The effect of \(epsilon\) becomes small when it is negligible relative to \(a^2v(x)\) or \(a^2m(x)\), but it does not disappear mathematically.
+and an analogous expression holds for RMSNorm with \(m(x)\). The effect of \(\epsilon\) becomes small when it is negligible relative to \(a^2v(x)\) or \(a^2m(x)\), but it does not disappear mathematically.
 
 ### What epsilon changes in the output magnitudes
 
@@ -244,8 +244,8 @@ Finally, the algebraic invariances derived above do not by themselves prove a un
 
 1. The normalized axis here is the feature dimension \(d_{\mathrm{model}}\), separately for each position.
 2. LayerNorm centers the vector; RMSNorm does not and instead uses the mean square.
-3. LayerNorm is invariant to a common translation, even when \(epsilon>0\).
-4. Positive-scale invariance for both operators is exact when \(epsilon=0\), but not generally when \(epsilon>0\).
+3. LayerNorm is invariant to a common translation, even when \(\epsilon>0\).
+4. Positive-scale invariance for both operators is exact when \(\epsilon=0\), but not generally when \(\epsilon>0\).
 5. These properties describe the operators; they do not guarantee better training.
 
 ## Sources and further reading
