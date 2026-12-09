@@ -209,7 +209,14 @@ Avec \(\epsilon>0\), l'égalité d'échelle n'est plus exacte. Par exemple :
 {\sqrt{v(x)+\epsilon/a^2}},
 \]
 
-et une expression analogue vaut pour RMSNorm avec \(m(x)\). L'effet de \(\epsilon\) devient faible lorsque celui-ci est négligeable devant \(a^2v(x)\) ou \(a^2m(x)\), mais il ne disparaît pas mathématiquement.
+et, pour RMSNorm :
+
+\[
+\operatorname{RMS}_{\epsilon}(ax)
+=\frac{x}{\sqrt{m(x)+\epsilon/a^2}}.
+\]
+
+L'effet de \(\epsilon\) devient faible lorsque celui-ci est négligeable devant \(a^2v(x)\) ou \(a^2m(x)\), mais il ne disparaît pas mathématiquement.
 
 ### Ce que epsilon change dans les amplitudes
 
