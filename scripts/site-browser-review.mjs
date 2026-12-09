@@ -1497,17 +1497,37 @@ async function runCase(testCase, caseIndex) {
       if (await staticList.count() !== 1) {
         throw new Error("learning-map static resource list is missing or not attached to its heading");
       }
-      const reviewRouteLink = staticList.getByRole("link", {
-        name: lang === "fr" ? "Parcours de révision et fiches" : "Review route and revision sheets",
-        exact: true,
-      });
-      if (await reviewRouteLink.count() !== 1 ||
-          await reviewRouteLink.getAttribute("href") !== "review-path.html") {
-        throw new Error("static resource list must expose exactly one localized link to the Review route");
+      // Resolve the generated link by destination first: Quarto may normalize
+      // relative hrefs while preserving the same destination in the rendered page.
+      const reviewRouteLinks = staticList.locator('a[href*="review-path.html"]');
+      const observedStaticLinks = await staticList.locator("a").evaluateAll(links =>
+        links.map(link => ({
+          label: link.textContent.trim().replace(/\\s+/g, " "),
+          href: link.getAttribute("href"),
+        }))
+      );
+      if (await reviewRouteLinks.count() !== 1) {
+        throw new Error(
+          `static resource list must expose exactly one Review-route destination; observed: ${JSON.stringify(observedStaticLinks)}`
+        );
+      }
+      const reviewRouteLink = reviewRouteLinks.first();
+      const reviewRouteLabel = (await reviewRouteLink.innerText()).trim().replace(/\\s+/g, " ");
+      const expectedReviewRouteLabel = lang === "fr"
+        ? "Parcours de révision et fiches"
+        : "Review route and revision sheets";
+      const reviewRouteHref = await reviewRouteLink.getAttribute("href");
+      const resolvedReviewRoute = new URL(reviewRouteHref, page.url());
+      if (reviewRouteLabel !== expectedReviewRouteLabel ||
+          !resolvedReviewRoute.pathname.endsWith("/review-path.html")) {
+        throw new Error(
+          `static Review-route link is mislabelled or misdirected: ${JSON.stringify({ reviewRouteLabel, reviewRouteHref, expectedReviewRouteLabel })}`
+        );
       }
       item.staticResourceList = {
         visible: await staticList.isVisible(),
-        reviewRouteHref: await reviewRouteLink.getAttribute("href"),
+        reviewRouteHref,
+        reviewRouteLabel,
       };
 
       const mapSearch = page.locator("[data-map-search]");
