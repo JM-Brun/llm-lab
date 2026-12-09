@@ -195,7 +195,7 @@ model:
 |---|---|---|
 | 01–03 | `day-01-model.md` à `day-03-model.md` dans `docs/advent-calendar-pilots/` ; modèles extraits du dossier historique consolidé. | Présents ; conserver séparément la traçabilité des sources et les comparaisons page–sources. |
 | 04 | `day-04-model.md`. | Présent ; les concepts associés restent à réconcilier avec le registre, sans créer d'identifiant pour remplir le crosswalk. |
-| 05 | Aucun modèle localisé dans le chemin conventionnel `docs/advent-calendar-pilots/day-05-model.md` lors de l'audit. | Arbitrage et vérification de l'éventuelle autre localisation avant toute création ; ne pas déduire de l'absence au chemin conventionnel qu'aucun modèle n'existe. |
+| 05 | Réutilisation de `contextualized-representations-advanced` FR/EN ; les deux pages contiennent déjà le contraste contrôlé `bank`, à position fixe, avec continuation future masquée. Aucun modèle individuel distinct n'est nécessaire pour l'audit actuel. | Seule la décision explicite du propriétaire sur la réutilisation autonome et le périmètre reste ouverte dans #1669 ; ne pas créer de doublon. |
 | 06 | `day-06-model.md`, intégré par [PR #2165](https://github.com/JM-Brun/llm-lab/pull/2165). | Présent sur `main`. |
 | 07 | Réutilisation de `queries-keys-values` recommandée ; destination actuelle du manifeste dans Understand. | Exception à arbitrer par rapport au contrat de collection qui oriente normalement vers une histoire Deepen ; ne pas modifier le manifeste sans décision propriétaire. |
 | 08 | Réutilisation de la page canonique sur les distributions / histogrammes recommandée. | Pas de modèle distinct à créer par défaut ; décision de réutilisation à confirmer. |
