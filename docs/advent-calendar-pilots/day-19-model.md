@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de l'histoire du jour 19.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1684 — rétropropagation](https://github.com/JM-Brun/llm-lab/issues/1684).  
-**Récit FR/EN :** \`site/{fr,en}/advent-calendar-story-day-19.qmd\`.  
-**Leçon et Practice canoniques :** \`gradients\` et \`exercises/gradients\`.
+**Récit FR/EN :** `site/{fr,en}/advent-calendar-story-day-19.qmd`.  
+**Leçon et Practice canoniques :** `gradients` et `exercises/gradients`.
 
 ## 1. Content — représentation de l'histoire
 
@@ -38,12 +38,12 @@ La narration doit faire comprendre trois distinctions :
 ### 1.4 Noyau conceptuel et relations
 
 **Concept canonique associé :**
-- \`gradient\` — dérivée de l'objectif par rapport aux paramètres. Dans l'histoire, la même règle de différentiation s'applique aussi aux variables intermédiaires du graphe ; le modèle ne doit pas réduire le calcul aux seuls paramètres.
+- `gradient` — dérivée de l'objectif par rapport aux paramètres. Dans l'histoire, la même règle de différentiation s'applique aussi aux variables intermédiaires du graphe ; le modèle ne doit pas réduire le calcul aux seuls paramètres.
 
 **Concepts canoniques mobilisés comme contexte :**
-- \`optimizer\` — consomme les gradients pour calculer une mise à jour ;
-- \`parameter-update\` — modification des paramètres produite par l'optimiseur ;
-- \`training-loop\` — place passe avant, perte, gradient et mise à jour dans le cycle d'entraînement.
+- `optimizer` — consomme les gradients pour calculer une mise à jour ;
+- `parameter-update` — modification des paramètres produite par l'optimiseur ;
+- `training-loop` — place passe avant, perte, gradient et mise à jour dans le cycle d'entraînement.
 
 Aucun concept dédié à l'accumulation au nœud partagé ou à la différentiation en mode inverse n'est créé par cette histoire. Ne pas ajouter de concept au registre pour refléter simplement un mécanisme mathématique local.
 
@@ -93,9 +93,9 @@ Le contrôle de transfert remplace \(v=-h\) par \(v=2h\), sans changer \(h=2\), 
 | Destination | Contenu |
 |---|---|
 | Cette histoire | Addition des contributions dans un graphe ramifié ; calcul scalaire inspectable ; propagation jusqu'à un paramètre amont ; distinction gradient / mise à jour |
-| \`gradients\` FR/EN | Leçon canonique reliant logits, perte, paramètres, règle de chaîne et optimiseur |
-| \`exercises/gradients\` FR/EN | Calcul complet, contributions de branches et vérifications numériques |
-| \`training-loop\` | Place du gradient et de l'optimiseur dans la boucle d'entraînement |
+| `gradients` FR/EN | Leçon canonique reliant logits, perte, paramètres, règle de chaîne et optimiseur |
+| `exercises/gradients` FR/EN | Calcul complet, contributions de branches et vérifications numériques |
+| `training-loop` | Place du gradient et de l'optimiseur dans la boucle d'entraînement |
 
 Ne pas redériver la cross-entropy par rapport aux logits, ne pas refaire l'anatomie complète d'un Transformer et ne pas présenter le graphe jouet comme un modèle d'interprétabilité. Ne pas affirmer qu'un gradient correct garantit une baisse de perte après la mise à jour.
 
@@ -149,12 +149,12 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit ce document, pas le statut de publication des récits ni l'approbation éditoriale.
+- `model.status: in-progress` décrit ce document, pas le statut de publication des récits ni l'approbation éditoriale.
 - Garder l'exemple scalaire et ses valeurs identiques en FR/EN.
 - Conserver les signes des contributions ; ne pas présenter l'addition comme une somme de valeurs absolues.
 - Distinguer accumulation des dérivées, produit vecteur-Jacobien et construction explicite du Jacobien.
 - Distinguer calcul du gradient et mise à jour par l'optimiseur.
-- Le récit est autonome, mais ne remplace ni la leçon canonique \`gradients\` ni Practice.
+- Le récit est autonome, mais ne remplace ni la leçon canonique `gradients` ni Practice.
 - Aucun concept ni lien du registre n'est créé par ce modèle.
 - Les contrôles techniques déjà passés sur les pages ne valent pas approbation éditoriale du propriétaire.
 - Toute modification substantielle du récit relève de #1684 ; la cohérence de la collection relève de #1513.
