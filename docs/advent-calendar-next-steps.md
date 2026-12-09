@@ -74,7 +74,23 @@ The effective door destination must always be Deepen and must be unique across t
 
 **Separate manifest drift — Days 14–16:** the manifest still declares `temperature-sampling`, `top-k-top-p-truncation` and `greedy-and-beam-search` as `page_status: create`, but these proposed QMD destinations are absent. The audits in #1679–#1681 confirm that `decoding-strategies` and GE-F/GE-G already cover the basic concepts and examples. However, routing all three doors to the same Deepen page would not produce three independent stories. Day 14 might support a distinct controlled study of empirical sampling frequencies; no distinct result has yet been established for Days 15 or 16 beyond the existing lesson/Practice examples. All three remain unresolved; the owner must decide whether genuinely distinct stories can be justified or whether the approved slate needs an editorial adjustment. Do not count shared-page reuse as three stories.
 
-Doors 19–20 demonstrate the intended separation: each has a distinct Deepen `story_page` and an Understand `lesson_page`. Doors 21–22 point to Deepen pages; door 23 reuses the existing Deepen RAG page. Door 24 has a drafted Deepen page but remains planned and unpublished. The uniqueness of all effective destinations must still be checked across the complete manifest; none of these technical states implies editorial approval.
+### Doors that can progress without further technical audit
+
+The following doors have a concrete next action. These actions are independent: none requires waiting for the unresolved destination choices in 07 or 13–18.
+
+| Doors | Verified state | Next action | What must not happen by default |
+|---|---|---|---|
+| 19–20 | FR/EN stories, distinct Deepen destinations and individual Content / Meta models are integrated. The technical/render checks are documented in #1684–#1685. | Owner's final editorial read. In that same decision, resolve the visible “preview in progress” label, which conflicts with status: published in both languages. | Do not rerun the full technical audit or silently remove the preview label. |
+| 21 | double-descent is the effective Deepen destination; its Content / Meta model is integrated. The page metadata says published; the visible FR/EN subtitle still says “preview in progress”. | Owner's editorial read and explicit decision on that label; reconcile the manifest's in-progress state only as part of the publication decision. | Do not create a second story page or infer editorial acceptance from the page metadata. |
+| 22 | Distinct FR/EN story_page, canonical scaling-laws reference and Content / Meta model are integrated. The page metadata says published; the visible FR/EN subtitle still says “preview in progress”. | Owner's final editorial read and explicit decision on the label. | Do not duplicate the scaling-laws lesson or remove the label without approval. |
+| 06 | Story FR/EN and model are integrated; scientific, Practice-link and preview/browser checks are documented. Pages remain planned; manifest in-progress. | Owner's editorial read, then decide whether to admit the pages to the published render/navigation set. | Do not repeat the scientific or destination audit; do not publish implicitly. |
+| 24 | FR/EN quantization draft and Content / Meta model are integrated. Numerical review is documented; pages remain planned, outside the published render set; manifest create. | Owner's read of the draft. If accepted, prepare a separate publication PR covering status, render set, navigation and generated projections, followed by rendered checks. | Do not add a figure by default, publish, or change the manifest before approval. |
+| 23 | Existing FR/EN rag-memory-boundaries page and controlled experiment already cover the proposed contribution. | Owner's explicit acceptance of direct reuse; then reconcile the manifest/issue status. | Do not create another story, model or Practice catalogue unless a distinct learning result is identified. |
+
+**Shared editorial discrepancy (19–22):** the phrase “preview in progress” is present in the visible bilingual page content while the page metadata is published. It may be an intentional marker of pending owner review, but its meaning is not documented. Treat this as one grouped owner decision, not four technical defects. A single decision can authorize consistent, bounded corrections across the affected FR/EN pages; until then, preserve the current text and metadata.
+
+Doors 19–22 can therefore proceed directly to owner review. The calendar's unresolved destination decisions for 07 and 13–18 do not block these reviews, nor do these reviews block work on the unresolved doors.
+
 
 ### Individual Content / Meta model coverage
 
