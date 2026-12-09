@@ -1,5 +1,9 @@
 # Advent calendar — operational entry point
 
+**Status snapshot:** 2026-12-09  
+**Current focus:** preserve and enforce 24 independent, substantive Deepen stories with 24 distinct effective destinations. Reconcile the destination-field semantics and the unresolved doors 07, 13–18; do not count one shared Deepen page as several stories or create duplicate explanations by default.  
+**Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
+
 ## Mode de pilotage — règle de priorité
 
 Ce document est le **point d'entrée opérationnel unique**. Il indique l'ordre du travail et les dépendances ; il ne remplace ni le manifeste, ni les issues propriétaires, ni les modèles individuels.
@@ -49,11 +53,7 @@ Une porte est techniquement intégrée lorsque ses fichiers, métadonnées, lien
 5. **Clôturer par preuves** : chaque issue indique ce qui a été fait, ce qui reste, les validations réellement exécutées et la décision propriétaire.
 
 
-**Status snapshot:** 2026-12-09  
-**Current focus:** preserve and enforce 24 independent, substantive Deepen stories with 24 distinct effective destinations. Reconcile the destination-field semantics and the unresolved doors 07, 13–18; do not count one shared Deepen page as several stories or create duplicate explanations by default.  
-**Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
-
-## Current handoff — 2026-12-09
+## État détaillé de la collection — 2026-12-09
 
 ### Collection invariant requiring reconciliation
 
