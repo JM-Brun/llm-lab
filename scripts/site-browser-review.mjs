@@ -1480,12 +1480,20 @@ async function runCase(testCase, caseIndex) {
     if (kind === "learning-map") {
       // #337: the generated static list is a separate navigation fallback,
       // not merely a textual duplicate of the interactive map.
-      const staticListHeading = page.getByRole("heading", {
-        name: lang === "fr" ? "Toutes les ressources, en liste" : "All resources, as a list",
-        exact: true,
-      });
-      const staticList = staticListHeading.locator("xpath=following-sibling::ul[1]");
+      const expectedStaticListHeading = lang === "fr"
+        ? "Toutes les ressources, en liste"
+        : "All resources, as a list";
+      // Quarto may add an accessible anchor label to generated headings.
+      // Match the rendered heading text itself, then assert its exact text.
+      const staticListHeading = page.locator("h3").filter({ hasText: expectedStaticListHeading });
+      if (await staticListHeading.count() !== 1) {
+        throw new Error("learning-map static resource list heading is missing or ambiguous");
+      }
       await staticListHeading.waitFor({ state: "visible" });
+      if ((await staticListHeading.innerText()).trim() !== expectedStaticListHeading) {
+        throw new Error("learning-map static resource list heading text is not exact");
+      }
+      const staticList = staticListHeading.locator("xpath=following-sibling::ul[1]");
       if (await staticList.count() !== 1) {
         throw new Error("learning-map static resource list is missing or not attached to its heading");
       }
