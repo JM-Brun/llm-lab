@@ -2,7 +2,7 @@
 title: "LayerNorm and RMSNorm: what exactly gets normalized?"
 description: "Compare LayerNorm and RMSNorm on the same vector, derive their invariances, and identify what epsilon changes."
 lang: en
-keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:in-progress"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:planned"]
 ---
 
 <!--
@@ -28,7 +28,7 @@ revision_support:
       note: "Compares LayerNorm and RMSNorm on x=(1,2,3,4), with parameters and epsilon stated."
     - anchor: "invariances-epsilon"
       note: "Distinguishes exact invariances at epsilon=0 from the effect of positive epsilon."
-tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:in-progress"]
+tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:planned"]
 -->
 
 ::: {.chapter-lead}
