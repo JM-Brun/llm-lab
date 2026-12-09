@@ -227,7 +227,7 @@ For RMSNorm, the RMS of the output is:
 =\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
 \]
 
-These quantities are at most 1; they equal 1 exactly only in the ideal limit \(epsilon=0\) \(or in the degenerate zero-numerator case). The (epsilon\) term also prevents division by zero when the computed scale is zero. It therefore slightly changes the normalization; it is not a detail with no effect.
+These quantities are at most 1. For a nonzero variance or mean square, they are strictly below 1 whenever \\(\\epsilon>0\\); they equal 1 in the ideal case \\(\\epsilon=0\\). The \\(\\epsilon\\) term also prevents division by zero when the computed scale is zero. It therefore slightly changes the normalization; it is not a detail with no effect.
 
 ## 6. Operator and placement in a Transformer are separate decisions {#operator-and-placement}
 
