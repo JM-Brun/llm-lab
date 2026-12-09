@@ -2,7 +2,7 @@
 title: "Residual connections: what the identity path changes about gradients"
 description: "Derive a residual block's Jacobian, compose Jacobians across layers, and understand why the shortcut does not guarantee stable gradients."
 lang: en
-keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:in-progress"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:planned"]
 ---
 
 <!--
@@ -28,7 +28,7 @@ revision_support:
       note: "Ordered product of Jacobians at successive states and transpose in column-gradient propagation."
     - anchor: "scalar-counterexamples"
       note: "Three witnesses a = 0.1, a = -0.9, and a = -1 refute a universal guarantee."
-tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:in-progress"]
+tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:planned"]
 -->
 
 ::: {.chapter-lead}
