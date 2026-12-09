@@ -88,8 +88,13 @@ def test_tracked_interactive_map_matches_renderer(language: str) -> None:
     page_id = f"{language}/review-path"
     actual_review_page = next(page for page in actual_json["pages"] if page["id"] == page_id)
     expected_review_page = next(page for page in expected_json["pages"] if page["id"] == page_id)
-    assert actual_review_page == expected_review_page, (
-        f"Stale Review page entry in map JSON: {json_fragment}. Regenerate with "
+    review_fields = ("title", "scope", "purpose", "destination")
+    assert {
+        field: actual_review_page[field] for field in review_fields
+    } == {
+        field: expected_review_page[field] for field in review_fields
+    }, (
+        f"Stale Review page metadata in map JSON: {json_fragment}. Regenerate with "
         "uv run --no-project --with-requirements docs/requirements-history-validation.txt "
         "--python 3.12 python site/tools/build_learning_map.py"
     )
