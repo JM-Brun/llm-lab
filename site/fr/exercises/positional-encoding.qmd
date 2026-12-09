@@ -28,7 +28,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-e
 
 Des exercices formatifs mobilisent cette page dans la [collection Transformer](../exercises.qmd#transformer).
 
-2. La formule sinusoïdale permet de calculer un vecteur pour une position jamais rencontrée pendant l'entraînement. Peut-on en conclure que le modèle généralisera correctement à cette longueur ?
+1. La formule sinusoïdale permet de calculer un vecteur pour une position jamais rencontrée pendant l'entraînement. Peut-on en conclure que le modèle généralisera correctement à cette longueur ?
 
 <details>
 <summary>Afficher la réponse</summary>
