@@ -39,7 +39,7 @@ Cette page porte sur les opérateurs eux-mêmes. Le placement de la normalisatio
 
 ## 1. Quel axe normalise-t-on ? {#normalization-axis}
 
-Considérons l'état caché d'une position, représenté par un vecteur (x\in\mathbb R^d\), où (d=d_{\mathrm{model}}\). Dans le cas usuel d'un Transformer, la normalisation est calculée séparément pour chaque position, sur ses (d\) caractéristiques — pas sur l'axe de la séquence.
+Considérons l'état caché d'une position, représenté par un vecteur \(x\in\mathbb R^d\), où \(d=d_{\mathrm{model}}\). Dans le cas usuel d'un Transformer, la normalisation est calculée séparément pour chaque position, sur ses \(d\) caractéristiques — pas sur l'axe de la séquence.
 
 On utilise ici la variance de population :
 
@@ -55,7 +55,7 @@ Le second moment moyen, qui n'est pas centré, est :
 m(x)=\frac1d\sum_{i=1}^{d}x_i^2.
 \]
 
-Ces deux quantités ne sont pas interchangeables : (v(x)\) mesure la dispersion autour de la moyenne, tandis que (m(x)\) dépend aussi du décalage du vecteur par rapport à zéro.
+Ces deux quantités ne sont pas interchangeables : \(v(x)\) mesure la dispersion autour de la moyenne, tandis que \(m(x)\) dépend aussi du décalage du vecteur par rapport à zéro.
 
 ## 2. LayerNorm : centrer, puis réduire l'échelle {#layernorm}
 
@@ -77,11 +77,11 @@ Une transformation affine apprise peut ensuite être appliquée composante par c
 y=\gamma\odot\operatorname{LN}_{\epsilon}(x)+\beta.
 \]
 
-Les vecteurs (gamma\) et (eta\) ont une composante par caractéristique ; (odot\) désigne le produit composante par composante. Ils permettent au modèle d'apprendre le gain et le décalage à réintroduire après la normalisation.
+Les vecteurs \(gamma\) et \(eta\) ont une composante par caractéristique ; \(odot\) désigne le produit composante par composante. Ils permettent au modèle d'apprendre le gain et le décalage à réintroduire après la normalisation.
 
 ## 3. RMSNorm : réduire le second moment sans centrer {#rmsnorm}
 
-RMSNorm ne soustrait pas la moyenne. Elle divise directement le vecteur par la racine du second moment moyen, régularisée par (epsilon\) :
+RMSNorm ne soustrait pas la moyenne. Elle divise directement le vecteur par la racine du second moment moyen, régularisée par \(epsilon\) :
 
 \[
 \operatorname{RMS}_{\epsilon}(x)
@@ -106,7 +106,7 @@ Prenons :
 x=(1,2,3,4),
 \]
 
-avec normalisation sur les quatre composantes, variance de population, gain (gamma=1\), biais (eta=0\) et (epsilon=0\). Ce dernier choix isole les propriétés algébriques idéales ; il ne décrit pas le réglage numérique d'une implémentation réelle.
+avec normalisation sur les quatre composantes, variance de population, gain \(gamma=1\), biais \(eta=0\) et \(epsilon=0\). Ce dernier choix isole les propriétés algébriques idéales ; il ne décrit pas le réglage numérique d'une implémentation réelle.
 
 La moyenne et la variance sont :
 
@@ -139,7 +139,7 @@ Donc :
 \approx(0.3651,0.7303,1.0954,1.4606).
 \]
 
-Les deux sorties ont un RMS égal à 1 dans cet exemple idéal. Mais seule la sortie LayerNorm a une moyenne nulle. Celle de RMSNorm conserve ici une moyenne d'environ (0.9129\).
+Les deux sorties ont un RMS égal à 1 dans cet exemple idéal. Mais seule la sortie LayerNorm a une moyenne nulle. Celle de RMSNorm conserve ici une moyenne d'environ \(0.9129\).
 
 | Propriété avant affine apprise | LayerNorm, (epsilon=0) | RMSNorm, (epsilon=0) |
 |---|---:|---:|
@@ -153,30 +153,30 @@ Une invariance décrit une transformation de l'entrée qui ne change pas la sort
 
 ### Translation : LayerNorm retire le décalage commun
 
-Ajoutons la même constante (c\) à chaque composante :
+Ajoutons la même constante \(c\) à chaque composante :
 
 \[
 x'=x+c\mathbf1.
 \]
 
-La nouvelle moyenne est (mu(x')=\mu(x)+c\), tandis que les écarts à la moyenne restent identiques. La variance centrée ne change donc pas. Ainsi :
+La nouvelle moyenne est \(mu(x')=\mu(x)+c\), tandis que les écarts à la moyenne restent identiques. La variance centrée ne change donc pas. Ainsi :
 
 \[
 \boxed{\operatorname{LN}_{\epsilon}(x+c\mathbf1)
 =\operatorname{LN}_{\epsilon}(x)}
 \]
 
-Cette égalité est exacte, même lorsque (epsilon>0\), avant l'affine apprise. Elle reste vraie après application du même (gamma\) et du même (eta\).
+Cette égalité est exacte, même lorsque \(epsilon>0\), avant l'affine apprise. Elle reste vraie après application du même \(gamma\) et du même \(eta\).
 
-RMSNorm ne possède pas cette invariance générale : ajouter (c\) change le second moment moyen et ne laisse donc pas le dénominateur ni le numérateur inchangés.
+RMSNorm ne possède pas cette invariance générale : ajouter \(c\) change le second moment moyen et ne laisse donc pas le dénominateur ni le numérateur inchangés.
 
-Pour le vecteur témoin, avec (c=2\) :
+Pour le vecteur témoin, avec \(c=2\) :
 
 \[
 x+2\mathbf1=(3,4,5,6).
 \]
 
-LayerNorm produit exactement la même sortie que pour (x\). RMSNorm donne au contraire :
+LayerNorm produit exactement la même sortie que pour \(x\). RMSNorm donne au contraire :
 
 \[
 \operatorname{RMS}_{0}(x+2\mathbf1)
@@ -185,13 +185,13 @@ LayerNorm produit exactement la même sortie que pour (x\). RMSNorm donne au con
 
 ### Échelle positive : invariance idéale, pas garantie avec epsilon
 
-Multiplions le vecteur par un facteur positif (a\) :
+Multiplions le vecteur par un facteur positif \(a\) :
 
 \[
 x'=ax,\qquad a>0.
 \]
 
-Lorsque (epsilon=0\), le numérateur et le dénominateur sont multipliés par le même facteur positif, pour LayerNorm comme pour RMSNorm. Les deux sorties restent donc inchangées :
+Lorsque \(epsilon=0\), le numérateur et le dénominateur sont multipliés par le même facteur positif, pour LayerNorm comme pour RMSNorm. Les deux sorties restent donc inchangées :
 
 \[
 \operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
@@ -199,9 +199,9 @@ Lorsque (epsilon=0\), le numérateur et le dénominateur sont multipliés par le
 \operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
 \]
 
-Pour (a<0\), le signe de la sortie est inversé dans ce cas idéal : l'invariance concerne bien une échelle positive.
+Pour \(a<0\), le signe de la sortie est inversé dans ce cas idéal : l'invariance concerne bien une échelle positive.
 
-Avec (epsilon>0\), l'égalité d'échelle n'est plus exacte. Par exemple :
+Avec \(epsilon>0\), l'égalité d'échelle n'est plus exacte. Par exemple :
 
 \[
 \operatorname{LN}_{\epsilon}(ax)
@@ -209,7 +209,7 @@ Avec (epsilon>0\), l'égalité d'échelle n'est plus exacte. Par exemple :
 {\sqrt{v(x)+\epsilon/a^2}},
 \]
 
-et une expression analogue vaut pour RMSNorm avec (m(x)\). L'effet de (epsilon\) devient faible lorsque celui-ci est négligeable devant (a^2v(x)\) ou (a^2m(x)\), mais il ne disparaît pas mathématiquement.
+et une expression analogue vaut pour RMSNorm avec \(m(x)\). L'effet de \(epsilon\) devient faible lorsque celui-ci est négligeable devant \(a^2v(x)\) ou \(a^2m(x)\), mais il ne disparaît pas mathématiquement.
 
 ### Ce que epsilon change dans les amplitudes
 
@@ -227,7 +227,7 @@ Pour RMSNorm, le RMS de la sortie vaut :
 =\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
 \]
 
-Ces quantités sont inférieures ou égales à 1 ; elles ne valent exactement 1 que dans la limite idéale (epsilon=0\) (ou dans le cas dégénéré où le numérateur est nul). Le terme (epsilon\) évite notamment une division par zéro lorsque l'échelle calculée est nulle. Il modifie donc légèrement la normalisation, au lieu de constituer un détail sans effet.
+Ces quantités sont inférieures ou égales à 1 ; elles ne valent exactement 1 que dans la limite idéale \(epsilon=0\) \(ou dans le cas dégénéré où le numérateur est nul). Le terme (epsilon\) évite notamment une division par zéro lorsque l'échelle calculée est nulle. Il modifie donc légèrement la normalisation, au lieu de constituer un détail sans effet.
 
 ## 6. Opérateur et placement dans le Transformer : deux décisions {#operator-and-placement}
 
@@ -242,10 +242,10 @@ Enfin, les invariances algébriques que nous venons de démontrer ne prouvent pa
 
 ## À retenir
 
-1. L'axe normalisé est ici celui des caractéristiques (d_{\mathrm{model}}\), séparément pour chaque position.
+1. L'axe normalisé est ici celui des caractéristiques \(d_{\mathrm{model}}\), séparément pour chaque position.
 2. LayerNorm centre le vecteur ; RMSNorm ne le centre pas et utilise le second moment moyen.
-3. LayerNorm est invariante à une translation commune, même avec (epsilon>0\).
-4. L'invariance à une échelle positive des deux opérateurs est exacte pour (epsilon=0\), mais pas en général avec (epsilon>0\).
+3. LayerNorm est invariante à une translation commune, même avec \(epsilon>0\).
+4. L'invariance à une échelle positive des deux opérateurs est exacte pour \(epsilon=0\), mais pas en général avec \(epsilon>0\).
 5. Ces propriétés décrivent les opérateurs ; elles ne garantissent pas un meilleur entraînement.
 
 ## Sources et prolongements
