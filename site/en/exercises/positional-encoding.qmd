@@ -28,30 +28,12 @@ tags: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-e
 
 Formative exercises use this page in the [Transformer collection](../exercises.qmd#transformer).
 
-1. Two sentences contain the same words in a different order. Why are initial embeddings alone not enough to distinguish them?
-
-<details>
-<summary>Show the answer</summary>
-
-The lookup assigns the same initial vector to every occurrence of a token, whatever its position. Without explicit positional information or a structural constraint, content-based attention does not carry the order on its own.
-
-</details>
-
 2. Does RoPE add a position vector to token embeddings?
 
 <details>
 <summary>Show the answer</summary>
 
 No. RoPE applies position-dependent rotations to the query and key vectors, after projection and before the score dot product. It is a relative mechanism, distinct from absolute encodings added to the input representations.
-
-</details>
-
-3. Does the causal mask replace a positional encoding?
-
-<details>
-<summary>Show the answer</summary>
-
-No. The causal mask is a visibility constraint: it restricts each position to its prefix, imposing an order on the computation, but it encodes neither absolute positions nor relative offsets. The two mechanisms are distinct and often combined.
 
 </details>
 
@@ -64,7 +46,7 @@ No. The formula defines a signal for that position, but the model still has to l
 
 </details>
 
-You have understood this step if you can explain why order must be taken into account, distinguish absolute encodings from relative mechanisms (of which RoPE is one example), separate positional signals from the causal visibility constraint, and explain why a computable signal does not guarantee extrapolation.
+You have understood this step if you can explain RoPE's role after projection, distinguish a computable sinusoidal signal from learned extrapolation, and analyze what causal masking can or cannot distinguish in the two transfer exercises below.
 
 ## Track a token at a fixed rank {#ex-causal-prefix-order}
 
