@@ -1,7 +1,7 @@
 ---
 title: "Exercices — Position et encodage positionnel"
-subtitle: "Questions de vérification, exercices et corrigés"
-description-meta: "Questions de vérification et exercices associés à la leçon Position et encodage positionnel."
+subtitle: "Exercices de transfert et corrigés"
+description-meta: "Exercices de transfert sur la position, l'extrapolation et le masque causal."
 keywords: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-exercises", "level:applied", "language:fr", "status:published"]
 lang: fr
 ---
