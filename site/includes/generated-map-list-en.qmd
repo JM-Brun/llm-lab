@@ -24,7 +24,7 @@
   - [Gradients: connecting loss to parameters](gradients.html)
   - [The training loop: from gradients to a trained model](training-loop.html)
 - **Review**
-  - [Learning path plan and review sheets](review-path.html)
+  - [Review route and revision sheets](review-path.html)
   - [Review — How an LLM works](revision-llm-overview.html)
   - [Review — Why represent language numerically?](revision-language-representation.html)
   - [Review — From text to tokens](revision-text-data.html)
