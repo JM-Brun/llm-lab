@@ -85,7 +85,7 @@ L'ordre du produit compte. Les matrices ne commutent pas en général, et les Ja
 
 ### Du Jacobien du passage avant au gradient
 
-Avec la convention des gradients colonnes, posons \(g_l=\nabla_{x_l}\mathcal L\), où \(mathcal L\) est la perte. La rétropropagation applique la transposée du Jacobien local :
+Avec la convention des gradients colonnes, posons \(g_l=\nabla_{x_l}\mathcal L\), où \(\mathcal L\) est la perte. La rétropropagation applique la transposée du Jacobien local :
 
 \[
 g_l=J_l^{\mathsf T}g_{l+1}.
