@@ -9,9 +9,9 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/positional-encoding-exercises"
-summary: "Questions de vérification et exercices associés à la leçon Position et encodage positionnel."
-scope: "Regroupe les questions et exercices corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle ni la fiche de révision dédiée."
-purpose: "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon."
+summary: "Exercices de transfert corrigés sur la position et l'encodage positionnel."
+scope: "Regroupe les exercices de transfert de la leçon correspondante, sans dupliquer les rappels conceptuels de la fiche de révision dédiée."
+purpose: "Appliquer les distinctions entre position, extrapolation et visibilité causale à des cas contrôlés."
 suggested_route:
   previous: null
   next: null
