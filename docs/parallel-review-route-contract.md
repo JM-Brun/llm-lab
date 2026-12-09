@@ -1,6 +1,6 @@
 # Parallel learning and review routes
 
-**Status:** core bilingual Review route implemented; optional revision formats and complete visual-recall coverage remain partial.  
+**Status:** core bilingual Review route implemented; the visual-recall inventory is complete (three cards, no dedicated flashcard deck), while optional revision formats remain partial by design. Published FR/EN rendering and Review-specific keyboard checks remain.  
 **Date:** 2026-11-23  
 **Canonical route source:** `data/guided-route.yml`  
 **Current reader-facing projections:** `site/<lang>/learning-map.qmd` and `site/<lang>/review-path.qmd`
@@ -127,10 +127,10 @@ The core route therefore no longer needs a second curriculum registry or a manua
 ### 6.2 Remaining gaps
 
 1. **Optional revision support:** optional learning pages remain optional and discoverable in Deepen. They are not currently projected as optional stops in the Review sidebar. Add an optional revision link only where a genuine aid is explicitly registered; do not create aids merely to mirror page counts.
-2. **Visual recall and flashcards:** the review index currently links three manually curated visual-recall sections. This is not a complete flashcard/deck inventory and must not be presented as one.
+2. **Visual recall and flashcards:** the inventory is complete in §12. It identifies three bilingual visual-recall cards and no dedicated flashcard deck. This is an evidence-backed description of existing support, not a coverage target; do not repeat the inventory or create cards merely to increase the count.
 3. **Learner-facing wording:** the review index still uses the title “Plan du parcours et fiches de révision” / “Learning path plan and review sheets”. Consider a concise title that makes the peer-route role clearer, but preserve its current function and avoid adding another navigation level.
-4. **Rendered validation:** structural tests and successful rendering do not replace a visual and keyboard review of the Review sidebar, route switch, stage disclosures and synthesis pages at desktop and mobile widths.
-5. **Pedagogical sufficiency:** the existence of a synthesis page or typed revision edge does not establish that the aid is sufficiently complete, accurate or effective. Keep editorial quality review separate from link integrity.
+4. **Rendered validation:** structural tests and successful rendering do not replace a visual and keyboard review of the Review entry route, route switch, stage disclosures and synthesis destinations at desktop and mobile widths. This remaining published check is tracked in #2188; manual global menu/map accessibility remains with #1928.
+5. **Pedagogical sufficiency:** lesson-level support sufficiency is already recorded separately from link integrity in the revision-resource inventory (62 authored `integrated_sufficient` assessments). These are editorial judgements, not learner-outcome evidence; reassess only when content changes or a concrete defect is found.
 
 The core route is implemented; these remaining points concern optional coverage, presentation and learner validation, not missing core curriculum identities.
 
@@ -184,7 +184,7 @@ These responsibilities must coordinate through existing canonical registries; no
 - [x] FR/EN core route structure and destinations are validated.
 - [x] Automated tests protect core order, exact review destinations, optional-page placement and Practice separation.
 - [x] No parallel curriculum registry or mass-generated low-value revision content is introduced.
-- [ ] Desktop/mobile rendered review, keyboard navigation and learner-level validation are recorded.
+- [ ] Desktop/mobile rendered review and Review-specific keyboard navigation are recorded under #2188. External learner-level validation is not planned (#447 and #1902 are closed as not planned); no mastery claim is made.
 
 ## 11. Lesson size and editorial rhythm
 
