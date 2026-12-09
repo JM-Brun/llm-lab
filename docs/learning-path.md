@@ -408,7 +408,7 @@ A learner may enter Build directly and use concise local explanations, notation 
 
 Foundations is a **first-class learning destination**, distinct from Understand, Build and Deepen. Its purpose is to teach reusable mathematical ideas, then make explicit where and how an LLM uses them. It is not a prerequisite gate: a learner may enter Understand or Build directly, and Foundations modules remain independently accessible.
 
-The curriculum has two parallel mathematical pilot modules, two cross-cutting LLM application tracks, and an optional advanced branch. It is not one linear sequence. The curriculum is maintained here in Markdown; `data/guided-route.yml` remains exclusively the Understand route. No second route registry or graph is introduced.
+The curriculum has two parallel mathematical pilot modules, two cross-cutting LLM application tracks, and an optional advanced branch. The two pilot modules are independent: neither is a strict prerequisite for the other. It is not one linear sequence. The curriculum is maintained here in Markdown; `data/guided-route.yml` remains exclusively the Understand route. No second route registry or graph is introduced.
 
 ### C1. Pilot module — Linear algebra and geometry
 
@@ -427,7 +427,7 @@ The curriculum has two parallel mathematical pilot modules, two cross-cutting LL
 - explain what normalization changes and why a zero vector cannot be normalized;
 - distinguish the number of axes of a software array from the algebraic rank of a matrix.
 
-**LLM transfer.** The module supplies the general mathematical language used by the existing [embedding-space lesson](../site/en/embedding-space.qmd) ([FR](../site/fr/embedding-space.qmd)), [tensor-shape reference](../site/en/tensors.qmd) ([FR](../site/fr/tensors.qmd)), [cosine-similarity lesson](../site/en/cosine-similarity.qmd) ([FR](../site/fr/cosine-similarity.qmd)), [scaled-dot-product attention](../site/en/scaled-dot-product-attention.qmd) ([FR](../site/fr/scaled-dot-product-attention.qmd)) and [attention-score scaling derivation](../site/en/attention-score-scaling.qmd) ([FR](../site/fr/attention-score-scaling.qmd)). These remain the canonical owners of their LLM-specific mechanisms; Foundations adds transferable mathematics rather than copying their explanations.
+**LLM transfer.** The module supplies the general mathematical language used by the existing [embedding-space lesson](../site/en/embedding-space.qmd) ([FR](../site/fr/embedding-space.qmd)), [tensor-shape reference](../site/en/tensors.qmd) ([FR](../site/fr/tensors.qmd)), [cosine-similarity lesson](../site/en/cosine-similarity.qmd) ([FR](../site/fr/cosine-similarity.qmd)), [embedding-linearity lesson](../site/en/embedding-linearity.qmd) ([FR](../site/fr/linearite-embeddings.qmd)), [scaled-dot-product attention](../site/en/scaled-dot-product-attention.qmd) ([FR](../site/fr/scaled-dot-product-attention.qmd)) and [attention-score scaling derivation](../site/en/attention-score-scaling.qmd) ([FR](../site/fr/attention-score-scaling.qmd)). These remain the canonical owners of their LLM-specific mechanisms; Foundations adds transferable mathematics rather than copying their explanations.
 
 **Resource status.** General module: to create. LLM application pages: existing and to be linked. No new concept identity is authorized merely by listing a topic in this curriculum.
 
@@ -437,7 +437,7 @@ The curriculum has two parallel mathematical pilot modules, two cross-cutting LL
 
 **Strict prerequisites.** Fractions, finite sums and products, and elementary algebra. No calculus or measure theory is required for the pilot.
 
-**Sequence.** Random experiment → random variable and realization → probability law → expectation → variance → independence and covariance → joint, marginal and conditional distributions.
+**Sequence.** Random experiment → random variable and realization → probability law → expectation and variance → pairs of random variables and their joint, marginal and conditional distributions → independence → covariance and variance of sums.
 
 **Observable outcomes.** A learner can:
 - distinguish an experiment, a random variable, one realization and the variable's probability law;
@@ -471,7 +471,7 @@ This track connects probability/statistics and the existing differential-calculu
 - entropy, cross-entropy, NLL and loss aggregation;
 - gradients, backpropagation, optimizer updates and validation.
 
-Canonical pages remain [probabilities](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)), [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)), [entropy](../site/en/entropy.qmd) ([FR](../site/fr/entropy.qmd)), [gradients](../site/en/gradients.qmd) ([FR](../site/fr/gradients.qmd)) and the existing scoring/training lessons. This track exposes their mathematical dependencies and distinctions; it does not duplicate their derivations.
+Canonical pages remain [probabilities](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)), [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)), [likelihood](../site/en/likelihood.qmd) ([FR](../site/fr/vraisemblance.qmd)), [cross-entropy](../site/en/cross-entropy.qmd) ([FR](../site/fr/cross-entropy.qmd)), [entropy](../site/en/entropy.qmd) ([FR](../site/fr/entropy.qmd)), [loss](../site/en/loss.qmd) ([FR](../site/fr/loss.qmd)), [gradients](../site/en/gradients.qmd) ([FR](../site/fr/gradients.qmd)) and the [training loop](../site/en/training-loop.qmd) ([FR](../site/fr/training-loop.qmd)). This track exposes their mathematical dependencies and distinctions; it does not duplicate their derivations.
 
 ### C5. Conditional and deferred branches
 
