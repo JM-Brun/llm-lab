@@ -210,7 +210,9 @@ Never label a concept as a mandatory prerequisite merely because it is mathemati
 - [Editorial boundary audit](editorial-boundary-audit.md) owns the separate public-LLM-course versus general-mathematics-wiki boundary.
 - [Page audit evidence log](audits/page-audit-evidence-log.md) records what has actually been reviewed and what remains to validate.
 
-Do not create a new issue for every row. Route changes to existing owners: #130 (high-level architecture), #87 (curriculum relationships, closed — crosswalk maintained in this document), #61 (page-level progressive disclosure, closed), #78 (concept-to-code), #320 (deferred canonical-page browser review), and #108 (broad LLM panorama, closed via PR #343 — rendered review in #337). #82 and #114 source audits are closed.
+Do not create a new issue for every row. The older coordination references below are historical, not current owners: #130 (high-level architecture, closed), #87 (curriculum relationships, closed — crosswalk maintained in this document), #61 (page-level progressive disclosure, closed), and #108 (broad LLM panorama, closed via PR #343 — its rendered review was handed to #337). #82 and #114 source audits are closed.
+
+For current Understand-route follow-through, use the specialist owners rather than reopening the former coordination issue: #2145 owns the page-by-page source-audit follow-through; #2127 owns the text-to-representations continuity check; #1729 owns route-wide published visual review; #2188 owns completion of the reader-facing Review experience; #1905 owns the deferred editorial sign-off; #1901 and #1914 own the separate deferred manual-accessibility and reading-time evidence. #78 remains the independent Build owner, #320 remains the separate deferred canonical-page browser-review reference, and #280 owns the broader P2 page-archetype convergence. The three-candidate synthesis-sheet pilot remains under #1109. Reuse these owners and their evidence; do not create duplicate issue checklists.
 
 
 ## 8. Chapter 5 pretraining source audit — 2026-11-03
