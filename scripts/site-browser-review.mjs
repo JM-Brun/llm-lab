@@ -237,10 +237,14 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
   const hasSharedChromeChange = changedFiles.some(file =>
     /^site\/(includes|filters)\//.test(file)
   );
+  // A browser-audit script change alongside explicit page edits should
+  // validate those changed pages, not expand to the entire global review matrix.
+  // Script-only changes still trigger the broader targeted regression profile.
   const hasGlobalSiteChange = changedFiles.some(file =>
     /^site\/(\.quarto|_quarto\.yml|.*\.(css|scss|js))$/.test(file) ||
-    /^site\/_extensions\//.test(file) || /^scripts\//.test(file)
-  ) || hasSharedChromeChange;
+    /^site\/_extensions\//.test(file)
+  ) || (changedFiles.includes("scripts/site-browser-review.mjs") && changedPages.size === 0)
+    || hasSharedChromeChange;
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
@@ -254,8 +258,8 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
     const day02SkeletonAuditOnly = changedFiles.length === 2
       && changedFiles.includes("scripts/site-browser-review.mjs")
       && changedFiles.includes("site/styles.scss");
-    const reviewScriptOnly = changedFiles.includes("scripts/site-browser-review.mjs")
-      && !changedFiles.includes("site/_quarto.yml");
+    const reviewScriptOnly = changedFiles.length === 1
+      && changedFiles[0] === "scripts/site-browser-review.mjs";
     const selectedPages = new Set([
       ...smokePages,
       ...((reviewScriptOnly && !day02SkeletonAuditOnly) || hasSharedChromeChange ? targetedReviewPages : []),
@@ -1376,6 +1380,24 @@ async function runCase(testCase, caseIndex) {
       }),
       languageSwitchLinks: [...document.querySelectorAll("a[href]")].filter(a => { const href = a.getAttribute("href") || ""; return href.includes("/en/") || href.includes("/fr/"); }).length,
     }));
+
+    // These newly added lessons contain essential mathematical notation.
+    // A successful HTTP load is not enough: fail the browser audit if Quarto
+    // silently drops every math expression from the rendered page.
+    const mathRequiredPages = new Set([
+      "residual-connections.html",
+      "normalization-and-conditioning.html",
+    ]);
+    if (mathRequiredPages.has(pagePath)) {
+      const math = item.layout.math || {};
+      const renderedMath = (math.katex || 0) + (math.mathjax || 0) + (math.mathSpansRendered || 0);
+      if (renderedMath === 0 || (math.unrenderedMathDelimiters || 0) > 0) {
+        throw new Error(
+          "expected rendered mathematical expressions on " + pagePath +
+          "; math audit: " + JSON.stringify(math)
+        );
+      }
+    }
 
     const brokenLocalImages = (item.layout.images || []).filter(image => image.localAsset && !image.loaded);
     if (brokenLocalImages.length) {
