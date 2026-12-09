@@ -28,30 +28,12 @@ tags: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-e
 
 Des exercices formatifs mobilisent cette page dans la [collection Transformer](../exercises.qmd#transformer).
 
-1. Deux phrases contiennent les mêmes mots dans un ordre différent. Pourquoi des plongements initiaux seuls ne suffisent-ils pas à les distinguer ?
-
-<details>
-<summary>Afficher la réponse</summary>
-
-Le lookup associe le même vecteur initial à chaque occurrence d'un token, quelle que soit sa position. Sans information positionnelle explicite ni contrainte structurelle, l'attention fondée sur le contenu ne porte pas l'ordre à elle seule.
-
-</details>
-
 2. RoPE ajoute-t-il un vecteur de position aux plongements des tokens ?
 
 <details>
 <summary>Afficher la réponse</summary>
 
 Non. RoPE applique des rotations dépendant de la position aux vecteurs requête et clé, après projection et avant le produit scalaire des scores. C'est un mécanisme relatif, distinct des encodages absolus ajoutés aux représentations d'entrée.
-
-</details>
-
-3. Le masque causal remplace-t-il un encodage positionnel ?
-
-<details>
-<summary>Afficher la réponse</summary>
-
-Non. Le masque causal est une contrainte de visibilité : il limite chaque position à son préfixe et impose ainsi un ordre au calcul, mais il n'encode ni positions absolues ni décalages relatifs. Les deux mécanismes sont distincts et souvent combinés.
 
 </details>
 
@@ -64,7 +46,7 @@ Non. La formule définit un signal pour cette position, mais le modèle doit enc
 
 </details>
 
-Vous avez compris cette étape si vous pouvez expliquer pourquoi l'ordre doit être pris en compte, distinguer les encodages absolus des mécanismes relatifs (dont RoPE est un exemple), séparer le signal positionnel de la contrainte de visibilité causale et expliquer pourquoi un signal calculable ne garantit pas l'extrapolation.
+Vous avez compris cette étape si vous pouvez expliquer le rôle de RoPE après projection, distinguer un signal sinusoïdal calculable d'une extrapolation effectivement apprise, et analyser ce que le masque causal permet ou non de distinguer dans les deux exercices de transfert ci-dessous.
 
 ## Suivre un token à rang fixe {#ex-causal-prefix-order}
 
