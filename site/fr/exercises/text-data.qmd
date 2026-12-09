@@ -24,6 +24,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 [← Retour aux leçons : Pourquoi représenter le langage numériquement ?](../language-representation.qmd) · [Texte et données](../text-data.qmd)
 
+Pour les exercices étendus sur les tokenizers, les fenêtres et les données textuelles, consultez la [collection d’exercices sur les données textuelles](../exercises-text-data.qmd#donnees-textuelles).
+
 ## Comparer le coût en tokens d'une traduction
 
 Deux traductions fidèles d'un même passage produisent des séquences de longueurs différentes avec le même tokenizer. Si le modèle a une fenêtre de contexte fixe, quelle conséquence pratique cela peut-il avoir ? Peut-on en déduire que le modèle maîtrise mieux la langue qui utilise le moins de tokens ?
