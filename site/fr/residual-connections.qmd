@@ -1,0 +1,175 @@
+---
+title: "Connexions résiduelles : ce que le chemin identité change aux gradients"
+description: "Dériver le Jacobien d’un bloc résiduel, composer plusieurs Jacobiennes et comprendre pourquoi le raccourci ne garantit pas des gradients stables."
+lang: fr
+keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:planned"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/residual-connections"
+summary: "Dérive le Jacobien d'un bloc résiduel, sa composition à travers plusieurs blocs et les limites du chemin identité pour la propagation des gradients."
+scope: "Formalise x_{l+1}=x_l+F_l(x_l), J_l=I+J_{F_l}, le produit de Jacobiennes évaluées aux états successifs et la transposée appliquée aux gradients colonnes ; utilise trois témoins scalaires pour montrer amplification, disparition accélérée et annulation. Ne refait pas l'anatomie du bloc Transformer ni le placement Pre-LN."
+purpose: "Le lecteur doit pouvoir dériver le Jacobien local, ordonner le produit par la règle de chaîne, relier le passage avant à la rétropropagation et expliquer pourquoi une connexion résiduelle ajoute un chemin sans garantir la stabilité."
+domain: "architectures-mechanisms"
+suggested_route:
+  previous: "fr/transformer-block-walkthrough"
+  next: "fr/normalization-and-conditioning"
+hierarchy:
+  parents: ["fr/deepen"]
+  children: []
+related: ["fr/transformer", "fr/transformer-block-walkthrough", "fr/contextualized-representations-advanced", "fr/gradients", "fr/normalization-and-conditioning"]
+revision_support:
+  status: in-progress
+  evidence:
+    - anchor: "jacobian-local"
+      note: "Dérivation de J_l = I + J_{F_l}(x_l) à partir de la règle de dérivation d'une somme."
+    - anchor: "composition-jacobians"
+      note: "Produit ordonné des Jacobiennes aux états successifs et transposée dans la propagation du gradient."
+    - anchor: "scalar-counterexamples"
+      note: "Trois témoins a = 0.1, a = -0.9 et a = -1 réfutent une garantie universelle."
+tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:planned"]
+-->
+
+::: {.chapter-lead}
+Une connexion résiduelle ajoute un chemin identité à une transformation. Mais que signifie exactement « ajouter un chemin » pour la dérivée du réseau — et donc pour les gradients ? La réponse tient dans une formule courte, puis dans un produit de matrices dont le comportement est moins simple qu'une intuition de raccourci pourrait le laisser croire.
+:::
+
+Cette page suppose connue l'anatomie générale d'un [bloc Transformer](transformer-block-walkthrough.qmd) et son [flux résiduel](contextualized-representations-advanced.qmd). Elle se concentre sur le résultat mathématique que ces présentations ne dérivent pas : le Jacobien du bloc, sa composition et les limites de l'argument.
+
+## 1. D'un raccourci à un Jacobien local {#jacobian-local}
+
+Considérons un bloc résiduel qui transforme un état \(x_l\) :
+
+\[
+x_{l+1}=x_l+F_l(x_l).
+\]
+
+L'état \(x_l\) peut être un vecteur d'activations. La fonction \(F_l\) regroupe ici la branche transformée du bloc ; son détail architectural n'est pas nécessaire pour calculer la dérivée.
+
+Le Jacobien décrit la variation locale de la sortie par rapport à l'entrée. En dérivant chaque terme de la somme :
+
+\[
+\frac{\partial x_{l+1}}{\partial x_l}
+=\frac{\partial x_l}{\partial x_l}
+ +\frac{\partial F_l(x_l)}{\partial x_l}.
+\]
+
+Or la dérivée de l'identité est la matrice identité \(I\). En notant \(J_{F_l}(x_l)\) le Jacobien de la branche transformée, on obtient :
+
+\[
+\boxed{J_l=I+J_{F_l}(x_l).}
+\]
+
+Le terme \(I\) est la traduction différentielle du chemin identité. Il ajoute à la dérivée de la branche transformée une contribution directe entre l'entrée et la sortie du bloc.
+
+Cela ne signifie pas que le Jacobien est « proche de l'identité » dans tous les cas. Tout dépend de \(J_{F_l}(x_l)\) : ses valeurs propres, ses valeurs singulières, ses directions et son amplitude peuvent renforcer, réduire ou annuler la contribution identité.
+
+## 2. Plusieurs blocs : un produit ordonné {#composition-jacobians}
+
+Pour \(L\) blocs successifs, la règle de chaîne donne :
+
+\[
+J_{\mathrm{total}}
+=\frac{\partial x_L}{\partial x_0}
+=J_{L-1}J_{L-2}\cdots J_1J_0.
+\]
+
+Chaque Jacobien local est évalué à l'état effectivement atteint par le réseau :
+
+\[
+J_l=I+J_{F_l}(x_l).
+\]
+
+L'ordre du produit compte. Les matrices ne commutent pas en général, et les Jacobiennes peuvent varier d'un bloc à l'autre parce que les états \(x_l\) changent. On ne peut donc pas remplacer ce produit par \((I+J_F)^L\) sans hypothèses supplémentaires — par exemple, une même transformation linéaire à chaque couche.
+
+### Du Jacobien du passage avant au gradient
+
+Avec la convention des gradients colonnes, posons \(g_l=\nabla_{x_l}\mathcal L\), où \(\mathcal L\) est la perte. La rétropropagation applique la transposée du Jacobien local :
+
+\[
+g_l=J_l^{\mathsf T}g_{l+1}.
+\]
+
+À travers tous les blocs :
+
+\[
+\boxed{g_0=J_{\mathrm{total}}^{\mathsf T}g_L.}
+\]
+
+Il faut distinguer deux objets :
+
+- \(J_{\mathrm{total}}=\partial x_L/\partial x_0\) décrit la dérivée du passage avant ;
+- \(J_{\mathrm{total}}^{\mathsf T}\) est l'opérateur qui propage le gradient colonne pendant le passage arrière.
+
+Le raccourci intervient donc dans le produit de Jacobiennes du réseau. Il ne constitue pas une opération supplémentaire de l'inférence : son effet sur les gradients apparaît lorsque l'on différentie la perte.
+
+## 3. Un témoin scalaire qui empêche les conclusions trop rapides {#scalar-counterexamples}
+
+Réduisons volontairement le problème à une dimension et supposons que chaque bloc applique la même transformation linéaire \(F(x)=ax\).
+
+Sans raccourci, un bloc multiplie l'état par \(a\), et sa dérivée vaut \(a\). Avec raccourci :
+
+\[
+y=x+F(x)=(1+a)x,
+\qquad
+\frac{dy}{dx}=1+a.
+\]
+
+Après \(L\) blocs identiques, les facteurs de dérivation sont donc :
+
+\[
+\text{sans raccourci : }a^L,
+\qquad
+\text{avec raccourci : }(1+a)^L.
+\]
+
+Ce cas est volontairement simplifié : il permet de tester l'argument, pas de simuler un Transformer entraîné.
+
+| Valeur de \(a\) | Sans raccourci | Avec raccourci | Ce que montre le cas |
+|---:|---:|---:|---|
+| \(0.1\) | \(0.1^L\to0\) | \(1.1^L\to\infty\) | La disparition devient une amplification non bornée. |
+| \(-0.9\) | \(0.9^L\to0\) en magnitude | \(0.1^L\to0\) | Le gradient disparaît plus vite avec le raccourci. |
+| \(-1\) | \((-1)^L\) | \(0\) dès le premier bloc | Le Jacobien résiduel d'un bloc est nul. |
+
+Le premier cas est parfois présenté comme l'illustration du bénéfice résiduel. Il faut préciser le critère : le raccourci évite ici une décroissance vers zéro, mais au prix d'une amplification exponentielle. Le deuxième cas est un contre-exemple direct à l'idée que le chemin identité protège toujours le gradient. Le troisième montre qu'une branche dont le Jacobien vaut \(-I\) peut annuler exactement le terme identité.
+
+Ces résultats ne sont pas des anomalies de calcul : ils découlent directement de \(I+J_F\). Le raccourci ajoute une contribution ; il ne contraint pas à lui seul le spectre du Jacobien résultant.
+
+## 4. Pourquoi le cas vectoriel est plus riche
+
+Dans un réseau réel, les activations sont des vecteurs et les Jacobiennes des matrices. La magnitude d'un gradient dépend alors de plusieurs éléments :
+
+- les valeurs singulières des Jacobiennes et leur produit ;
+- les directions dans lesquelles les transformations amplifient ou contractent ;
+- l'orientation relative des sous-espaces d'une couche à l'autre ;
+- les non-linéarités, les normalisations et les états successifs.
+
+Une valeur propre isolée ne suffit pas toujours à caractériser l'amplification d'un produit de matrices non normales. De même, un chemin identité présent dans chaque bloc ne garantit pas que le produit complet conserve toutes les directions ni que sa norme reste bornée.
+
+Les connexions résiduelles peuvent faciliter l'optimisation en fournissant une voie directe supplémentaire. Mais l'identité \(J_l=I+J_{F_l}(x_l)\) ne démontre ni l'absence de *vanishing gradients*, ni l'absence d'*exploding gradients*, ni la convergence de l'entraînement.
+
+## 5. Ne pas confondre trois niveaux d'explication
+
+| Niveau | Question | Où l'étudier |
+|---|---|---|
+| Architecture | Où passent la branche transformée et le raccourci dans le bloc ? | [Visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) |
+| Dérivation | Quel Jacobien résulte de leur addition, et comment les Jacobiennes se composent-elles ? | Cette page |
+| Entraînement | Comment les gradients calculés contribuent-ils aux mises à jour des paramètres ? | [Les gradients](gradients.qmd) et [la boucle d'entraînement](training-loop.qmd) |
+
+Le choix de normalisation et son placement sont encore une autre question. [LayerNorm et RMSNorm](normalization-and-conditioning.qmd) compare les opérateurs ; la distinction Pre-LN/Post-LN concerne leur position dans le bloc. Elle ne remplace pas l'analyse du Jacobien résiduel.
+
+## À retenir
+
+1. Pour \(x_{l+1}=x_l+F_l(x_l)\), le Jacobien local est \(J_l=I+J_{F_l}(x_l)\).
+2. Sur plusieurs blocs, les Jacobiennes se multiplient dans l'ordre de la règle de chaîne et sont évaluées aux états successifs.
+3. Avec des gradients colonnes, la rétropropagation utilise la transposée du Jacobien total.
+4. Le témoin scalaire montre amplification, disparition accélérée et annulation : le raccourci n'offre aucune garantie universelle de stabilité.
+5. Pour comprendre un réseau réel, il faut étudier le produit matriciel, ses directions et les transformations effectivement rencontrées.
+
+## Sources et prolongements
+
+- He et al. (2016), [*Deep Residual Learning for Image Recognition*](https://arxiv.org/abs/1512.03385) — formulation et motivation des réseaux résiduels.
+- Xiong et al. (2020), [*On Layer Normalization in the Transformer Architecture*](https://proceedings.mlr.press/v119/xiong20b.html) — résultats sur le placement de la normalisation Pre-LN/Post-LN ; ce travail ne constitue pas une comparaison générale entre LayerNorm et RMSNorm.
+- [Visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) — anatomie du bloc et flux Pre-LN.
+- [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.qmd) — contexte architectural du flux résiduel.

@@ -1,0 +1,264 @@
+---
+title: "LayerNorm et RMSNorm : que normalise-t-on exactement ?"
+description: "Comparer LayerNorm et RMSNorm sur un même vecteur, démontrer leurs invariances et préciser ce que le terme epsilon change."
+lang: fr
+keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:planned"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/normalization-and-conditioning"
+summary: "Reconstruit LayerNorm et RMSNorm sur un même vecteur, puis démontre leurs invariances et les limites introduites par epsilon."
+scope: "Précise l'axe normalisé, la variance de population, les paramètres affines et epsilon ; compare les deux opérateurs sur x=(1,2,3,4), démontre l'invariance de translation de LayerNorm et les invariances d'échelle dans le cas idéal epsilon=0. Sépare ces propriétés de tout bénéfice empirique supposé sur le conditionnement ou la convergence."
+purpose: "Le lecteur doit pouvoir calculer les deux opérateurs, expliquer la différence entre centrage et normalisation RMS, démontrer les invariances avec leurs hypothèses et distinguer le choix de l'opérateur de son placement dans un bloc Transformer."
+domain: "architectures-mechanisms"
+suggested_route:
+  previous: "fr/residual-connections"
+  next: "fr/contextualized-representations-advanced"
+hierarchy:
+  parents: ["fr/deepen"]
+  children: []
+related: ["fr/contextualized-representations-advanced", "fr/transformer-block-walkthrough", "fr/residual-connections", "fr/gradients"]
+revision_support:
+  status: in-progress
+  evidence:
+    - anchor: "normalization-axis"
+      note: "Fixe la normalisation sur l'axe des caractéristiques d'une position et la variance de population."
+    - anchor: "same-vector-example"
+      note: "Compare LayerNorm et RMSNorm sur x=(1,2,3,4), avec paramètres et epsilon annoncés."
+    - anchor: "invariances-epsilon"
+      note: "Distingue les invariances exactes avec epsilon=0 et l'effet de epsilon positif."
+tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:planned"]
+-->
+
+::: {.chapter-lead}
+LayerNorm et RMSNorm portent des noms proches et poursuivent un objectif apparent commun : contrôler l'échelle des activations. Pourtant, elles ne retirent pas la même information du vecteur. Pour le voir, il suffit de calculer les deux opérateurs sur la même entrée, puis de tester ce qui se passe lorsqu'on translate ou multiplie cette entrée.
+:::
+
+Cette page porte sur les opérateurs eux-mêmes. Le placement de la normalisation dans un bloc Transformer — Pre-LN ou Post-LN — est une question architecturale distincte, déjà présentée dans [la page sur les représentations contextualisées](contextualized-representations-advanced.qmd).
+
+## 1. Quel axe normalise-t-on ? {#normalization-axis}
+
+Considérons l'état caché d'une position, représenté par un vecteur \(x\in\mathbb R^d\), où \(d=d_{\mathrm{model}}\). Dans le cas usuel d'un Transformer, la normalisation est calculée séparément pour chaque position, sur ses \(d\) caractéristiques — pas sur l'axe de la séquence.
+
+On utilise ici la variance de population :
+
+\[
+\mu(x)=\frac1d\sum_{i=1}^{d}x_i,
+\qquad
+v(x)=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
+\]
+
+Le second moment moyen, qui n'est pas centré, est :
+
+\[
+m(x)=\frac1d\sum_{i=1}^{d}x_i^2.
+\]
+
+Ces deux quantités ne sont pas interchangeables : \(v(x)\) mesure la dispersion autour de la moyenne, tandis que \(m(x)\) dépend aussi du décalage du vecteur par rapport à zéro.
+
+## 2. LayerNorm : centrer, puis réduire l'échelle {#layernorm}
+
+Avant l'affine apprise, LayerNorm applique :
+
+\[
+\operatorname{LN}_{\epsilon}(x)
+=\frac{x-\mu(x)\mathbf 1}{\sqrt{v(x)+\epsilon}}.
+\]
+
+Le calcul comporte deux opérations :
+
+1. soustraire la moyenne, ce qui centre les composantes ;
+2. diviser par l'écart-type régularisé, calculé à partir de la variance de population.
+
+Une transformation affine apprise peut ensuite être appliquée composante par composante :
+
+\[
+y=\gamma\odot\operatorname{LN}_{\epsilon}(x)+\beta.
+\]
+
+Les vecteurs \(\gamma\) et \(eta\) ont une composante par caractéristique ; \(\odot\) désigne le produit composante par composante. Ils permettent au modèle d'apprendre le gain et le décalage à réintroduire après la normalisation.
+
+## 3. RMSNorm : réduire le second moment sans centrer {#rmsnorm}
+
+RMSNorm ne soustrait pas la moyenne. Elle divise directement le vecteur par la racine du second moment moyen, régularisée par \(\epsilon\) :
+
+\[
+\operatorname{RMS}_{\epsilon}(x)
+=\frac{x}{\sqrt{m(x)+\epsilon}}.
+\]
+
+Dans la formulation originale, un gain appris est appliqué :
+
+\[
+y=\gamma\odot\operatorname{RMS}_{\epsilon}(x).
+\]
+
+Les interfaces varient selon les bibliothèques et les variantes : il faut vérifier si un biais ou d'autres options sont présents plutôt que de supposer que toutes les implémentations exposent exactement les mêmes paramètres.
+
+La différence essentielle est déjà visible dans les formules : LayerNorm retire la moyenne avant de réduire l'échelle ; RMSNorm conserve le décalage du vecteur et normalise son second moment.
+
+## 4. Même vecteur, deux résultats {#same-vector-example}
+
+Prenons :
+
+\[
+x=(1,2,3,4),
+\]
+
+avec normalisation sur les quatre composantes, variance de population, gain \(\gamma=1\), biais \(eta=0\) et \(\epsilon=0\). Ce dernier choix isole les propriétés algébriques idéales ; il ne décrit pas le réglage numérique d'une implémentation réelle.
+
+La moyenne et la variance sont :
+
+\[
+\mu(x)=2.5,
+\qquad
+v(x)=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
+\]
+
+LayerNorm donne :
+
+\[
+\operatorname{LN}_{0}(x)
+=\frac{x-2.5}{\sqrt{1.25}}
+\approx(-1.3416,-0.4472,0.4472,1.3416).
+\]
+
+Pour RMSNorm, le second moment moyen vaut :
+
+\[
+m(x)=\frac{1^2+2^2+3^2+4^2}{4}=7.5,
+\qquad
+\sqrt{m(x)}\approx2.7386.
+\]
+
+Donc :
+
+\[
+\operatorname{RMS}_{0}(x)
+\approx(0.3651,0.7303,1.0954,1.4606).
+\]
+
+Les deux sorties ont un RMS égal à 1 dans cet exemple idéal. Mais seule la sortie LayerNorm a une moyenne nulle. Celle de RMSNorm conserve ici une moyenne d'environ \(0.9129\).
+
+| Propriété avant affine apprise | LayerNorm, (epsilon=0) | RMSNorm, (epsilon=0) |
+|---|---:|---:|
+| Moyenne des composantes | 0 | En général non nulle |
+| RMS des composantes | 1 | 1 |
+| Soustraction de la moyenne | Oui | Non |
+
+## 5. Quelles transformations laissent la sortie inchangée ? {#invariances-epsilon}
+
+Une invariance décrit une transformation de l'entrée qui ne change pas la sortie de l'opérateur considéré, à paramètres appris fixés. Elle ne décrit pas, à elle seule, une propriété de l'entraînement.
+
+### Translation : LayerNorm retire le décalage commun
+
+Ajoutons la même constante \(c\) à chaque composante :
+
+\[
+x'=x+c\mathbf1.
+\]
+
+La nouvelle moyenne est \(\mu(x')=\mu(x)+c\), tandis que les écarts à la moyenne restent identiques. La variance centrée ne change donc pas. Ainsi :
+
+\[
+\boxed{\operatorname{LN}_{\epsilon}(x+c\mathbf1)
+=\operatorname{LN}_{\epsilon}(x)}
+\]
+
+Cette égalité est exacte, même lorsque \(\epsilon>0\), avant l'affine apprise. Elle reste vraie après application du même \(\gamma\) et du même \(eta\).
+
+RMSNorm ne possède pas cette invariance générale : ajouter \(c\) change le second moment moyen et ne laisse donc pas le dénominateur ni le numérateur inchangés.
+
+Pour le vecteur témoin, avec \(c=2\) :
+
+\[
+x+2\mathbf1=(3,4,5,6).
+\]
+
+LayerNorm produit exactement la même sortie que pour \(x\). RMSNorm donne au contraire :
+
+\[
+\operatorname{RMS}_{0}(x+2\mathbf1)
+\approx(0.6470,0.8627,1.0783,1.2940).
+\]
+
+### Échelle positive : invariance idéale, pas garantie avec epsilon
+
+Multiplions le vecteur par un facteur positif \(a\) :
+
+\[
+x'=ax,\qquad a>0.
+\]
+
+Lorsque \(\epsilon=0\), le numérateur et le dénominateur sont multipliés par le même facteur positif, pour LayerNorm comme pour RMSNorm. Les deux sorties restent donc inchangées :
+
+\[
+\operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
+\qquad
+\operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
+\]
+
+Pour \(a<0\), le signe de la sortie est inversé dans ce cas idéal : l'invariance concerne bien une échelle positive.
+
+Avec \(\epsilon>0\), l'égalité d'échelle n'est plus exacte. Par exemple :
+
+\[
+\operatorname{LN}_{\epsilon}(ax)
+=\frac{x-\mu(x)\mathbf1}
+{\sqrt{v(x)+\epsilon/a^2}},
+\]
+
+et, pour RMSNorm :
+
+\[
+\operatorname{RMS}_{\epsilon}(ax)
+=\frac{x}{\sqrt{m(x)+\epsilon/a^2}}.
+\]
+
+L'effet de \(\epsilon\) devient faible lorsque celui-ci est négligeable devant \(a^2v(x)\) ou \(a^2m(x)\), mais il ne disparaît pas mathématiquement.
+
+### Ce que epsilon change dans les amplitudes
+
+Pour LayerNorm, la sortie avant affine conserve une moyenne nulle, mais sa variance vaut :
+
+\[
+\operatorname{Var}(\operatorname{LN}_{\epsilon}(x))
+=\frac{v(x)}{v(x)+\epsilon}.
+\]
+
+Pour RMSNorm, le RMS de la sortie vaut :
+
+\[
+\operatorname{RMS}(\operatorname{RMS}_{\epsilon}(x))
+=\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
+\]
+
+Ces quantités sont inférieures ou égales à 1. Pour une variance ou un second moment non nul, elles sont strictement inférieures à 1 dès que \(\epsilon>0\) ; elles valent 1 dans le cas idéal \(\epsilon=0\). Le terme \(\epsilon\) évite notamment une division par zéro lorsque l'échelle calculée est nulle. Il modifie donc légèrement la normalisation, au lieu de constituer un détail sans effet.
+
+## 6. Opérateur et placement dans le Transformer : deux décisions {#operator-and-placement}
+
+Il faut séparer deux questions souvent rapprochées :
+
+- **Quel opérateur ?** LayerNorm centre puis normalise ; RMSNorm normalise le second moment sans centrage.
+- **Où le placer ?** Pre-LN applique la normalisation avant la sous-couche ; Post-LN la place après l'addition résiduelle.
+
+Le choix de l'opérateur ne détermine pas à lui seul le placement. Les résultats de Xiong et al. (2020) portent sur le comportement de l'optimisation selon le placement Pre-LN/Post-LN dans les architectures étudiées ; ils ne démontrent pas une supériorité générale de LayerNorm sur RMSNorm.
+
+Enfin, les invariances algébriques que nous venons de démontrer ne prouvent pas à elles seules une amélioration universelle du conditionnement, des gradients ou de la convergence. Ces effets dépendent de l'architecture complète, de l'initialisation, du placement, des paramètres et du protocole d'entraînement.
+
+## À retenir
+
+1. L'axe normalisé est ici celui des caractéristiques \(d_{\mathrm{model}}\), séparément pour chaque position.
+2. LayerNorm centre le vecteur ; RMSNorm ne le centre pas et utilise le second moment moyen.
+3. LayerNorm est invariante à une translation commune, même avec \(\epsilon>0\).
+4. L'invariance à une échelle positive des deux opérateurs est exacte pour \(\epsilon=0\), mais pas en général avec \(\epsilon>0\).
+5. Ces propriétés décrivent les opérateurs ; elles ne garantissent pas un meilleur entraînement.
+
+## Sources et prolongements
+
+- Ba, Kiros et Hinton (2016), [*Layer Normalization*](https://arxiv.org/abs/1607.06450) — définition et paramètres affines de LayerNorm.
+- Zhang et Sennrich (2019), [*Root Mean Square Layer Normalization*](https://proceedings.neurips.cc/paper_files/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html) — motivation et formulation de RMSNorm.
+- Xiong et al. (2020), [*On Layer Normalization in the Transformer Architecture*](https://proceedings.mlr.press/v119/xiong20b.html) — effets étudiés du placement Pre-LN/Post-LN.
+- [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.qmd) — architecture du bloc et emplacement de la normalisation.
+- [Connexions résiduelles : ce que le chemin identité change aux gradients](residual-connections.qmd) — Jacobien du chemin résiduel et propagation du gradient.

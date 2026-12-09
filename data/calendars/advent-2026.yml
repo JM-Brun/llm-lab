@@ -202,30 +202,30 @@ days:
       fr: "Pourquoi les réseaux profonds gardent-ils des connexions résiduelles ?"
       en: "Why do deep networks keep residual connections?"
     question:
-      fr: "Comment un chemin identité modifie-t-il la propagation du signal et des gradients ?"
-      en: "How does an identity path change signal and gradient propagation?"
+      fr: "Comment le chemin identité modifie-t-il le Jacobien d’un bloc, et pourquoi ne garantit-il pas des gradients stables ?"
+      en: "How does the identity path change a block’s Jacobian, and why does it not guarantee stable gradients?"
     deepen_domain: "Architectures et optimisation"
     lesson_page:
       fr: "fr/residual-connections"
       en: "en/residual-connections"
-    page_status: create
-    lesson_scope: "Transformations résiduelles x + F(x), chemin identité, Jacobien et intuition de l’optimisation."
+    page_status: in-progress
+    lesson_scope: "Dériver le Jacobien local J_l = I + J_{F_l}(x_l), composer les Jacobiennes évaluées aux états successifs, distinguer la dérivée du forward de la transposée appliquée aux gradients colonnes, puis confronter le chemin identité à trois témoins scalaires (a = 0.1, -0.9, -1). Ne pas promettre une stabilité ou une convergence universelle."
     experiment: "Comparer les gradients d’un petit réseau avec et sans chemin identité."
   - day: 12
     id: normalization-and-conditioning
     tracking_issue: "https://github.com/JM-Brun/llm-lab/issues/1677"
     door:
-      fr: "Normalisation : changer de coordonnées pour mieux apprendre"
-      en: "Normalization: changing coordinates to make learning easier"
+      fr: "LayerNorm et RMSNorm : que normalise-t-on exactement ?"
+      en: "LayerNorm and RMSNorm: what exactly gets normalized?"
     question:
-      fr: "Que stabilisent LayerNorm et RMSNorm, et que ne garantissent-elles pas ?"
-      en: "What do LayerNorm and RMSNorm stabilize, and what do they not guarantee?"
+      fr: "Quelles transformations LayerNorm et RMSNorm éliminent-elles, et que change exactement le terme epsilon ?"
+      en: "Which transformations do LayerNorm and RMSNorm remove, and exactly what does epsilon change?"
     deepen_domain: "Architectures et optimisation"
     lesson_page:
       fr: "fr/normalization-and-conditioning"
       en: "en/normalization-and-conditioning"
-    page_status: create
-    lesson_scope: "Moments, normalisation, invariances d’échelle, conditionnement et comparaison LayerNorm/RMSNorm."
+    page_status: in-progress
+    lesson_scope: "Fixer l’axe des caractéristiques et la variance de population ; reconstruire LayerNorm et RMSNorm sur x = (1,2,3,4) ; démontrer l’invariance de translation de LayerNorm et les invariances d’échelle positive dans le cas idéal epsilon = 0 ; préciser les effets exacts de epsilon positif ; distinguer propriétés algébriques et bénéfices empiriques supposés sur le conditionnement."
     experiment: "Calculer les sorties de LayerNorm et RMSNorm sur un petit vecteur."
   - day: 13
     id: perplexity

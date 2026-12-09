@@ -1,0 +1,175 @@
+---
+title: "Residual connections: what the identity path changes about gradients"
+description: "Derive a residual block's Jacobian, compose Jacobians across layers, and understand why the shortcut does not guarantee stable gradients."
+lang: en
+keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:planned"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/residual-connections"
+summary: "Derives a residual block's Jacobian, its composition across layers, and the limits of the identity path for gradient propagation."
+scope: "Formalizes x_{l+1}=x_l+F_l(x_l), J_l=I+J_{F_l}, the product of Jacobians evaluated at successive states, and the transpose applied to column gradients; uses three scalar witnesses to show amplification, faster decay, and cancellation. Does not repeat Transformer-block anatomy or Pre-LN placement."
+purpose: "Readers should derive the local Jacobian, order the product by the chain rule, connect the forward derivative to backpropagation, and explain why a residual connection adds a path without guaranteeing stability."
+domain: "architectures-mechanisms"
+suggested_route:
+  previous: "en/transformer-block-walkthrough"
+  next: "en/normalization-and-conditioning"
+hierarchy:
+  parents: ["en/deepen"]
+  children: []
+related: ["en/transformer", "en/transformer-block-walkthrough", "en/contextualized-representations-advanced", "en/gradients", "en/normalization-and-conditioning"]
+revision_support:
+  status: in-progress
+  evidence:
+    - anchor: "jacobian-local"
+      note: "Derives J_l = I + J_{F_l}(x_l) from the derivative of a sum."
+    - anchor: "composition-jacobians"
+      note: "Ordered product of Jacobians at successive states and transpose in column-gradient propagation."
+    - anchor: "scalar-counterexamples"
+      note: "Three witnesses a = 0.1, a = -0.9, and a = -1 refute a universal guarantee."
+tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:planned"]
+-->
+
+::: {.chapter-lead}
+A residual connection adds an identity path to a transformation. But what does “adding a path” mean for the network's derivative — and therefore for its gradients? The answer starts with a short formula, then leads to a matrix product whose behaviour is less straightforward than the shortcut metaphor may suggest.
+:::
+
+This page assumes familiarity with the general anatomy of a [Transformer block](transformer-block-walkthrough.qmd) and its [residual stream](contextualized-representations-advanced.qmd). It focuses on the mathematical result those introductions do not derive: the block Jacobian, its composition, and the limits of the argument.
+
+## 1. From a shortcut to a local Jacobian {#jacobian-local}
+
+Consider a residual block that transforms a state \(x_l\):
+
+\[
+x_{l+1}=x_l+F_l(x_l).
+\]
+
+The state \(x_l\) may be an activation vector. The function \(F_l\) groups the block's transformed branch; its architectural details are not needed to differentiate the expression.
+
+The Jacobian describes how the output changes locally with respect to the input. Differentiating each term in the sum gives:
+
+\[
+\frac{\partial x_{l+1}}{\partial x_l}
+=\frac{\partial x_l}{\partial x_l}
+ +\frac{\partial F_l(x_l)}{\partial x_l}.
+\]
+
+The derivative of the identity is the identity matrix \(I\). Writing \(J_{F_l}(x_l)\) for the branch Jacobian, we obtain:
+
+\[
+\boxed{J_l=I+J_{F_l}(x_l).}
+\]
+
+The \(I\) term is the differential expression of the identity path. It adds a direct contribution from the block's input to its output alongside the transformed branch.
+
+This does not mean that the Jacobian is always “close to identity”. Everything depends on \(J_{F_l}(x_l)\): its eigenvalues, singular values, directions, and magnitude can reinforce, reduce, or cancel the identity contribution.
+
+## 2. Several blocks: an ordered product {#composition-jacobians}
+
+For \(L\) successive blocks, the chain rule gives:
+
+\[
+J_{\mathrm{total}}
+=\frac{\partial x_L}{\partial x_0}
+=J_{L-1}J_{L-2}\cdots J_1J_0.
+\]
+
+Each local Jacobian is evaluated at the state actually reached by the network:
+
+\[
+J_l=I+J_{F_l}(x_l).
+\]
+
+The order of the product matters. Matrices do not generally commute, and Jacobians may differ from one block to the next because the states \(x_l\) change. We therefore cannot replace the product with \((I+J_F)^L\) without additional assumptions — for example, the same linear transformation at every layer.
+
+### From the forward Jacobian to the gradient
+
+Using the column-gradient convention, let \(g_l=\nabla_{x_l}\mathcal L\), where \(\mathcal L\) is the loss. Backpropagation applies the transpose of the local Jacobian:
+
+\[
+g_l=J_l^{\mathsf T}g_{l+1}.
+\]
+
+Across all blocks:
+
+\[
+\boxed{g_0=J_{\mathrm{total}}^{\mathsf T}g_L.}
+\]
+
+Two objects must be kept distinct:
+
+- \(J_{\mathrm{total}}=\partial x_L/\partial x_0\) describes the forward-pass derivative;
+- \(J_{\mathrm{total}}^{\mathsf T}\) is the operator that propagates the column gradient during the backward pass.
+
+The shortcut therefore enters the network's product of Jacobians. It is not an extra inference operation: its effect on gradients appears when differentiating the loss.
+
+## 3. A scalar witness that prevents quick conclusions {#scalar-counterexamples}
+
+Deliberately reduce the problem to one dimension and assume every block applies the same linear transformation \(F(x)=ax\).
+
+Without a shortcut, a block multiplies the state by \(a\), and its derivative is \(a\). With a shortcut:
+
+\[
+y=x+F(x)=(1+a)x,
+\qquad
+\frac{dy}{dx}=1+a.
+\]
+
+After \(L\) identical blocks, the derivative factors are therefore:
+
+\[
+\text{without shortcut: }a^L,
+\qquad
+\text{with shortcut: }(1+a)^L.
+\]
+
+This is an intentionally simplified case: it tests the argument; it does not simulate a trained Transformer.
+
+| Value of \(a\) | Without shortcut | With shortcut | What the case shows |
+|---:|---:|---:|---|
+| \(0.1\) | \(0.1^L\to0\) | \(1.1^L\to\infty\) | Decay is replaced by unbounded amplification. |
+| \(-0.9\) | \(0.9^L\to0\) in magnitude | \(0.1^L\to0\) | The gradient decays faster with the shortcut. |
+| \(-1\) | \((-1)^L\) | \(0\) from the first block | One residual block has a zero Jacobian. |
+
+The first case is sometimes presented as the illustration of a residual benefit. The criterion must be stated: the shortcut avoids decay towards zero here, but at the cost of exponential amplification. The second case directly contradicts the idea that the identity path always protects the gradient. The third shows that a branch whose Jacobian is \(-I\) can exactly cancel the identity contribution.
+
+These are not computational anomalies: they follow directly from \(I+J_F\). The shortcut adds a contribution; by itself, it does not constrain the spectrum of the resulting Jacobian.
+
+## 4. Why the vector case is richer
+
+In a real network, activations are vectors and Jacobians are matrices. Gradient magnitude then depends on several factors:
+
+- the singular values of the Jacobians and their product;
+- the directions in which transformations amplify or contract;
+- the relative orientation of subspaces from one layer to the next;
+- nonlinearities, normalization, and successive states.
+
+An isolated eigenvalue is not always enough to characterize the amplification of a product of non-normal matrices. Likewise, an identity path in every block does not guarantee that the full product preserves every direction or that its norm remains bounded.
+
+Residual connections can facilitate optimization by providing an additional direct route. But the identity \(J_l=I+J_{F_l}(x_l)\) proves neither the absence of *vanishing gradients*, nor the absence of *exploding gradients*, nor convergence of training.
+
+## 5. Do not conflate three levels of explanation
+
+| Level | Question | Where to study it |
+|---|---|---|
+| Architecture | Where do the transformed branch and shortcut run in the block? | [Guided tour of the Transformer block](transformer-block-walkthrough.qmd) |
+| Derivation | Which Jacobian results from their addition, and how do Jacobians compose? | This page |
+| Training | How do computed gradients contribute to parameter updates? | [Gradients](gradients.qmd) and the [training loop](training-loop.qmd) |
+
+The normalization choice and its placement are another question. [LayerNorm and RMSNorm](normalization-and-conditioning.qmd) compares the operators; Pre-LN/Post-LN concerns where normalization sits in the block. It does not replace the residual-Jacobian analysis.
+
+## Key takeaways
+
+1. For \(x_{l+1}=x_l+F_l(x_l)\), the local Jacobian is \(J_l=I+J_{F_l}(x_l)\).
+2. Across several blocks, Jacobians multiply in chain-rule order and are evaluated at successive states.
+3. With column gradients, backpropagation uses the transpose of the total Jacobian.
+4. The scalar witness shows amplification, faster decay, and cancellation: the shortcut provides no universal stability guarantee.
+5. Understanding a real network requires studying the matrix product, its directions, and the transformations actually encountered.
+
+## Sources and further reading
+
+- He et al. (2016), [*Deep Residual Learning for Image Recognition*](https://arxiv.org/abs/1512.03385) — formulation and motivation for residual networks.
+- Xiong et al. (2020), [*On Layer Normalization in the Transformer Architecture*](https://proceedings.mlr.press/v119/xiong20b.html) — results about Pre-LN/Post-LN placement; this work is not a general comparison of LayerNorm and RMSNorm.
+- [Guided tour of the Transformer block](transformer-block-walkthrough.qmd) — block anatomy and Pre-LN flow.
+- [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.qmd) — architectural context for the residual stream.
