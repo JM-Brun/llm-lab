@@ -245,6 +245,7 @@ def test_page_originating_query_follows_only_explicit_concept_resources(
         "attention-score",
         "attention-weight",
         "scaled-dot-product-attention",
+        "dot-product",
         "causal-mask",
         "softmax",
         "mutual-information",
