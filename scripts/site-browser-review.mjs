@@ -610,7 +610,9 @@ async function runCase(testCase, caseIndex) {
               const before = await region.evaluate(node => node.scrollLeft);
               const remaining = dimensions.maxScrollLeft - before;
               if (remaining <= 2) break;
-              const distance = Math.min(220, remaining + 12);
+              // Keep the final drag above the browser's touch slop even when only a few
+              // pixels remain; the scroll container clamps the resulting movement.
+              const distance = Math.min(220, Math.max(80, remaining + 12));
               await cdp.send("Input.dispatchTouchEvent", {
                 type: "touchStart",
                 touchPoints: [{ x: touchX, y: touchY, id: 1 }],
