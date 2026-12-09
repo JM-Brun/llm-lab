@@ -2,7 +2,7 @@
 title: "Connexions résiduelles : ce que le chemin identité change aux gradients"
 description: "Dériver le Jacobien d’un bloc résiduel, composer plusieurs Jacobiennes et comprendre pourquoi le raccourci ne garantit pas des gradients stables."
 lang: fr
-keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:in-progress"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:planned"]
 ---
 
 <!--
@@ -28,7 +28,7 @@ revision_support:
       note: "Produit ordonné des Jacobiennes aux états successifs et transposée dans la propagation du gradient."
     - anchor: "scalar-counterexamples"
       note: "Trois témoins a = 0.1, a = -0.9 et a = -1 réfutent une garantie universelle."
-tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:in-progress"]
+tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:planned"]
 -->
 
 ::: {.chapter-lead}
