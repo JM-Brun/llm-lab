@@ -41,25 +41,25 @@ Cette page suppose connue l'anatomie générale d'un [bloc Transformer](transfor
 
 Considérons un bloc résiduel qui transforme un état $x_l$ :
 
-$
+$$
 x_{l+1}=x_l+F_l(x_l).
-$
+$$
 
 L'état $x_l$ peut être un vecteur d'activations. La fonction $F_l$ regroupe ici la branche transformée du bloc ; son détail architectural n'est pas nécessaire pour calculer la dérivée.
 
 Le Jacobien décrit la variation locale de la sortie par rapport à l'entrée. En dérivant chaque terme de la somme :
 
-$
+$$
 \frac{\partial x_{l+1}}{\partial x_l}
 =\frac{\partial x_l}{\partial x_l}
  +\frac{\partial F_l(x_l)}{\partial x_l}.
-$
+$$
 
 Or la dérivée de l'identité est la matrice identité $I$. En notant $J_{F_l}(x_l)$ le Jacobien de la branche transformée, on obtient :
 
-$
+$$
 \boxed{J_l=I+J_{F_l}(x_l).}
-$
+$$
 
 Le terme $I$ est la traduction différentielle du chemin identité. Il ajoute à la dérivée de la branche transformée une contribution directe entre l'entrée et la sortie du bloc.
 
@@ -69,17 +69,17 @@ Cela ne signifie pas que le Jacobien est « proche de l'identité » dans tous l
 
 Pour $L$ blocs successifs, la règle de chaîne donne :
 
-$
+$$
 J_{\mathrm{total}}
 =\frac{\partial x_L}{\partial x_0}
 =J_{L-1}J_{L-2}\cdots J_1J_0.
-$
+$$
 
 Chaque Jacobien local est évalué à l'état effectivement atteint par le réseau :
 
-$
+$$
 J_l=I+J_{F_l}(x_l).
-$
+$$
 
 L'ordre du produit compte. Les matrices ne commutent pas en général, et les Jacobiennes peuvent varier d'un bloc à l'autre parce que les états $x_l$ changent. On ne peut donc pas remplacer ce produit par $(I+J_F)^L$ sans hypothèses supplémentaires — par exemple, une même transformation linéaire à chaque couche.
 
@@ -87,15 +87,15 @@ L'ordre du produit compte. Les matrices ne commutent pas en général, et les Ja
 
 Avec la convention des gradients colonnes, posons $g_l=\nabla_{x_l}\mathcal L$, où $\mathcal L$ est la perte. La rétropropagation applique la transposée du Jacobien local :
 
-$
+$$
 g_l=J_l^{\mathsf T}g_{l+1}.
-$
+$$
 
 À travers tous les blocs :
 
-$
+$$
 \boxed{g_0=J_{\mathrm{total}}^{\mathsf T}g_L.}
-$
+$$
 
 Il faut distinguer deux objets :
 
@@ -110,19 +110,19 @@ Réduisons volontairement le problème à une dimension et supposons que chaque 
 
 Sans raccourci, un bloc multiplie l'état par $a$, et sa dérivée vaut $a$. Avec raccourci :
 
-$
+$$
 y=x+F(x)=(1+a)x,
 \qquad
 \frac{dy}{dx}=1+a.
-$
+$$
 
 Après $L$ blocs identiques, les facteurs de dérivation sont donc :
 
-$
+$$
 \text{sans raccourci : }a^L,
 \qquad
 \text{avec raccourci : }(1+a)^L.
-$
+$$
 
 Ce cas est volontairement simplifié : il permet de tester l'argument, pas de simuler un Transformer entraîné.
 
