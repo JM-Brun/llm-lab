@@ -24,6 +24,8 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 [← Back to the lessons: Why represent language numerically?](../language-representation.qmd) · [Text and data](../text-data.qmd)
 
+For extended tokenizer, windowing, and token-data practice, see the [Text data exercise collection](../exercises-text-data.qmd#text-data).
+
 ## Compare the token cost of a translation
 
 Two faithful translations of the same passage produce sequences of different lengths with the same tokenizer. If the model has a fixed context window, what practical consequence can this have? Can we infer that the model handles the language using fewer tokens better?
