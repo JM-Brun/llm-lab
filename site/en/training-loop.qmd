@@ -141,11 +141,11 @@ To compare two checkpoints, try [aggregating validation loss over batches with d
 
 [Reproduce the validation experiment](#implementation).
 
-## Pretraining is the same loop at scale
+## Causal GPT pretraining uses this loop at scale {#pretraining-is-the-same-loop-at-scale}
 
 *Pretraining* names this loop applied to a very large and diverse text corpus: the targets are the corpus's own next tokens, so no annotation is needed. What changes with scale is not the mathematics of one step, but the surrounding engineering: data volume and curation, batch size, learning-rate schedules, numerical precision, and spreading the computation over many devices. How loss varies with model size, data and compute is an empirical question treated in [Scaling laws](scaling-laws.qmd).
 
-The from-scratch implementation of this loop, with checkpointing and a validation runner, is a milestone of the [Build path](build-path.qmd); its status is tracked there. This lesson does not require it. Training a pretrained model further on a narrower objective (supervised fine-tuning and related methods) reuses the same loop with different data and targets; it is introduced in the [LLM panorama](llm-overview.qmd), not here.
+The from-scratch implementation of this loop, with checkpointing and a validation runner, is a milestone of the [Build path](build-path.qmd); its status is tracked there. This lesson does not require it. Supervised fine-tuning (SFT) of a causal GPT can reuse the same next-token loop with instruction/response examples, usually applying the loss to response tokens. This shared optimization pattern does not make every post-training method identical: preference-based and reinforcement-learning methods can change the objective and add comparison, reward-model or policy-optimization steps. These methods are introduced in the [LLM panorama](llm-overview.qmd) and the [post-training lesson](post-training.qmd).
 
 [Training-loop questions and exercises](exercises/training-loop.qmd).
 

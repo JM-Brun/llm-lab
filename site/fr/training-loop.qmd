@@ -141,11 +141,11 @@ Pour comparer deux checkpoints, entraînez-vous à [agréger la loss de validati
 
 [Reproduire l’expérience de validation](#implémentation).
 
-## Le pré-entraînement est la même boucle à grande échelle
+## Le pré-entraînement causal d'un GPT reprend cette boucle à grande échelle {#le-pré-entraînement-est-la-même-boucle-à-grande-échelle}
 
 Le *pré-entraînement* désigne cette boucle appliquée à un corpus de texte très vaste et varié : les cibles sont les tokens suivants du corpus lui-même, aucune annotation n'est donc nécessaire. Ce que l'échelle change n'est pas la mathématique d'un pas, mais l'ingénierie autour : volume et curation des données, taille du batch, plannings de taux d'apprentissage, précision numérique et répartition du calcul sur de nombreux dispositifs. La façon dont la loss varie avec la taille du modèle, les données et le calcul est une question empirique traitée dans [Lois d'échelle](scaling-laws.qmd).
 
-L'implémentation de cette boucle depuis zéro, avec points de sauvegarde et exécuteur de validation, est un jalon du [parcours Construire](build-path.qmd) ; son état y est suivi. Cette leçon ne l'exige pas. Poursuivre l'entraînement d'un modèle pré-entraîné sur un objectif plus étroit (fine-tuning supervisé et méthodes voisines) réutilise la même boucle avec d'autres données et d'autres cibles ; il est présenté dans le [panorama des LLM](llm-overview.qmd), pas ici.
+L'implémentation de cette boucle depuis zéro, avec points de sauvegarde et exécuteur de validation, est un jalon du [parcours Construire](build-path.qmd) ; son état y est suivi. Cette leçon ne l'exige pas. Le fine-tuning supervisé (SFT) d'un GPT causal peut réutiliser la même boucle de prédiction du prochain token avec des exemples instruction/réponse, en calculant généralement la loss sur les tokens de réponse. Ce motif d'optimisation partagé ne signifie pas que toutes les méthodes de post-entraînement sont identiques : les méthodes fondées sur les préférences et l'apprentissage par renforcement peuvent modifier l'objectif et ajouter des étapes de comparaison, de modèle de récompense ou d'optimisation de politique. Ces méthodes sont introduites dans le [panorama des LLM](llm-overview.qmd) et la [leçon sur le post-entraînement](post-training.qmd).
 
 [Questions et exercices sur la boucle d'entraînement](exercises/training-loop.qmd).
 
