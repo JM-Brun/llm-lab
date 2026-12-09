@@ -44,9 +44,10 @@ Consider the hidden state at one position, represented by a vector $x\in\mathbb 
 We use population variance:
 
 $$
-\mu(x)=\frac1d\sum_{i=1}^{d}x_i,
-\qquad
-v(x)=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
+\begin{aligned}
+\mu(x)&=\frac1d\sum_{i=1}^{d}x_i,\\
+v(x)&=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
+\end{aligned}
 $$
 
 The mean square, which is not centered, is:
@@ -111,9 +112,10 @@ with normalization over the four components, population variance, gain $\gamma=1
 The mean and variance are:
 
 $$
-\mu(x)=2.5,
-\qquad
-v(x)=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
+\begin{aligned}
+\mu(x)&=2.5,\\
+v(x)&=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
+\end{aligned}
 $$
 
 LayerNorm gives:
@@ -127,9 +129,10 @@ $$
 For RMSNorm, the mean square is:
 
 $$
-m(x)=\frac{1^2+2^2+3^2+4^2}{4}=7.5,
-\qquad
-\sqrt{m(x)}\approx2.7386.
+\begin{aligned}
+m(x)&=\frac{1^2+2^2+3^2+4^2}{4}=7.5,\\
+\sqrt{m(x)}&\approx2.7386.
+\end{aligned}
 $$
 
 Therefore:
@@ -194,9 +197,10 @@ $$
 When $\epsilon=0$, both numerator and denominator are multiplied by the same positive factor, for LayerNorm and RMSNorm. Both outputs are therefore unchanged:
 
 $$
-\operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
-\qquad
-\operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
+\begin{aligned}
+\operatorname{LN}_{0}(ax)&=\operatorname{LN}_{0}(x),\\
+\operatorname{RMS}_{0}(ax)&=\operatorname{RMS}_{0}(x).
+\end{aligned}
 $$
 
 For $a<0$, the output sign is reversed in this ideal case: the invariance applies to positive rescaling.
