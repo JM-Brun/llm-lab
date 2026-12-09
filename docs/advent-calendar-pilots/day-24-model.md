@@ -45,7 +45,7 @@ Le parcours distingue ensuite :
 - `model-compression` — famille plus large dans laquelle la quantification constitue une méthode parmi d'autres.
 
 **Relations explicatives à préserver :**
-- pour une quantification affine, \(q=\operatorname{clip}(\operatorname{round}(x/s)+z)\) et \(\hat{x}=s(q-z)\) ;
+- pour une quantification affine, \(q=\operatorname{clip}_{[q_{\min},q_{\max}]}(\operatorname{round}(x/s)+z)\) et \(\hat{x}=s(q-z)\) ;
 - l'échelle \(s\), le zéro-point \(z\), leur granularité, la plage de codes et la convention d'arrondi sont nécessaires à la reconstruction ;
 - dans l'exemple symétrique, \(z=0\) et la plage étroite signée est \([-7,7]\) ; le code \(-8\) disponible en complément à deux 4 bits est volontairement inutilisé pour conserver la symétrie ;
 - le seuil de calibration réduit ou augmente le risque de clipping en échange d'un pas de quantification plus ou moins fin ;
