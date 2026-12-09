@@ -24,7 +24,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-e
 
 [← Back to the lesson: Positional encoding](../positional-encoding.qmd)
 
-## Extrapolate a sinusoidal signal
+## Check your understanding
 
 Formative exercises use this page in the [Transformer collection](../exercises.qmd#transformer).
 
