@@ -1,5 +1,6 @@
 """Protect the published core route and its revision navigation."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -11,8 +12,10 @@ from build_learning_map import (
     load_pages,
     prepare_guided_page_context_fragments,
     render_lesson_contracts,
+    resolve_boundary_exercises,
     resolve_lesson_contracts,
 )
+from page_index import load_published_pages
 from strict_yaml import load_yaml
 
 
@@ -104,3 +107,29 @@ def test_synthesis_requires_a_typed_revision_link(route_inputs) -> None:
     ]
     with pytest.raises(ValueError, match=r"fr/text-data.*typed revision link"):
         resolve_lesson_contracts(document, stages, broken)
+
+
+@pytest.mark.parametrize("language", ["fr", "en"])
+def test_cross_stage_transfer_exercises_render_under_mapped_stages(route_inputs, language: str) -> None:
+    """Every declared transfer resolves to a bilingual Practice anchor and its mapped stages."""
+    document, inputs = route_inputs
+    stages, pages = inputs[language]
+    contracts = resolve_lesson_contracts(document, stages, pages)
+    transfers = resolve_boundary_exercises(document, stages, pages, language)
+    plan = render_lesson_contracts(stages, contracts, language, transfers)
+    published = {page.page_id: page for page in load_published_pages(SITE)}
+
+    for boundary_id, boundary in document.boundaries.items():
+        exercise_id = getattr(boundary.transfer.pages, language)
+        exercise = published[exercise_id]
+        anchor = boundary.transfer.anchor
+        assert exercise.language == language, boundary_id
+        assert exercise.tags.get("destination") == "practice", boundary_id
+        anchor_pattern = re.compile(rf"(?:\\{{#{re.escape(anchor)}\\}}|id=[\\\"']{re.escape(anchor)}[\\\"'])")
+        assert anchor_pattern.search(exercise.source), f"{boundary_id}: missing #{anchor} in {exercise.path}"
+
+        resolved = next(page for page in pages if page["id"] == exercise_id)
+        expected_link = f"]({resolved['href']}#{anchor})"
+        for stage_id in boundary.explanations:
+            section = plan.split(f"{{#{stage_id}}}", 1)[1].split("\\n## ", 1)[0]
+            assert expected_link in section, f"{boundary_id}: transfer missing from stage {stage_id}"
