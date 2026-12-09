@@ -94,23 +94,23 @@ Ces trois notions sont souvent confondues.
 
 
 ::: {.callout-note collapse="true" data-reading-time="exclude" title="Approfondissement : stabilité du taux d’apprentissage sur une fonction quadratique"}
-Une fonction quadratique permet d'isoler le rôle de la courbure. Pour $\\mathcal L(\\theta)=\\frac12\\lambda\\theta^2$, avec $\\lambda>0$, le gradient vaut $\\lambda\\theta$. Une étape de descente de gradient à taux constant donne :
+Une fonction quadratique permet d'isoler le rôle de la courbure. Pour $\mathcal L(\theta)=\frac12\lambda\theta^2$, avec $\lambda>0$, le gradient vaut $\lambda\theta$. Une étape de descente de gradient à taux constant donne :
 
 $$
-\\theta_{k+1}=(1-\\eta\\lambda)\\theta_k.
+\theta_{k+1}=(1-\eta\lambda)\theta_k.
 $$
 
-L'erreur est multipliée à chaque pas par $1-\\eta\\lambda$. La convergence vers le minimum exige donc :
+L'erreur est multipliée à chaque pas par $1-\eta\lambda$. La convergence vers le minimum exige donc :
 
 $$
-|1-\\eta\\lambda|<1
-\\quad\\Longleftrightarrow\\quad
-0<\\eta<\\frac{2}{\\lambda}.
+|1-\eta\lambda|<1
+\quad\Longleftrightarrow\quad
+0<\eta<\frac{2}{\lambda}.
 $$
 
 À la borne supérieure, le facteur vaut $-1$ : les itérations oscillent sans se rapprocher du minimum. Au-delà, son module dépasse 1 et les itérations divergent en alternant de signe. Un taux très inférieur à la borne reste stable, mais le facteur proche de 1 rend la convergence lente.
 
-En plusieurs dimensions, pour une quadratique strictement convexe de Hessienne $H$, la condition correspondante pour la descente de gradient par batch complet à taux constant est $0<\\eta<2/\\lambda_{\\max}(H)$. Les directions de forte courbure contraignent donc le pas global, tandis que les directions de faible courbure peuvent progresser lentement : c'est un effet du **conditionnement**. Pour une Hessienne définie positive, son nombre de conditionnement spectral est $\kappa=\lambda_{\max}(H)/\lambda_{\min}(H)$ ; plus il est grand, plus les courbures des directions sont disparates.
+En plusieurs dimensions, pour une quadratique strictement convexe de Hessienne $H$, la condition correspondante pour la descente de gradient par batch complet à taux constant est $0<\eta<2/\lambda_{\max}(H)$. Les directions de forte courbure contraignent donc le pas global, tandis que les directions de faible courbure peuvent progresser lentement : c'est un effet du **conditionnement**. Pour une Hessienne définie positive, son nombre de conditionnement spectral est $\kappa=\lambda_{\max}(H)/\lambda_{\min}(H)$ ; plus il est grand, plus les courbures des directions sont disparates.
 
 Cette borne est exacte pour la quadratique convexe considérée, pas une règle universelle pour l'objectif non convexe d'un réseau neuronal. Le taux d'apprentissage règle l'échelle du pas ; il ne se confond ni avec la norme du gradient, ni avec la précondition du pas par un optimiseur, ni avec une stratégie de momentum ou un calendrier de taux. Un [exercice chiffré](exercises/training-loop.qmd#ex-learning-rate-quadratic-stability) compare ces régimes.
 :::
