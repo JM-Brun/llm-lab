@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de l'histoire du jour 20.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1685 — taux d'apprentissage](https://github.com/JM-Brun/llm-lab/issues/1685).  
-**Récit FR/EN :** \`site/{fr,en}/advent-calendar-story-day-20.qmd\`.  
-**Leçon et Practice canoniques :** \`training-loop\` et \`exercises/training-loop\`.
+**Récit FR/EN :** `site/{fr,en}/advent-calendar-story-day-20.qmd`.  
+**Leçon et Practice canoniques :** `training-loop` et `exercises/training-loop`.
 
 ## 1. Content — représentation de l'histoire
 
@@ -36,10 +36,10 @@ Le passage à une courbure \(\lambda\), puis à une Hessienne définie positive 
 **Concept canonique associé :** aucun concept du registre ne définit actuellement le taux d'apprentissage ou la stabilité de la descente de gradient sur une quadratique. Ne pas créer un concept uniquement pour compléter les métadonnées.
 
 **Concepts canoniques mobilisés comme contexte :**
-- \`training-loop\` — cycle passe avant, perte, gradient et mise à jour ;
-- \`gradient\` — dérivée locale de l'objectif ;
-- \`optimizer\` — règle qui utilise les gradients et éventuellement un état interne ;
-- \`parameter-update\` — modification des paramètres produite par l'optimiseur.
+- `training-loop` — cycle passe avant, perte, gradient et mise à jour ;
+- `gradient` — dérivée locale de l'objectif ;
+- `optimizer` — règle qui utilise les gradients et éventuellement un état interne ;
+- `parameter-update` — modification des paramètres produite par l'optimiseur.
 
 **Relations explicatives à préserver :**
 - pour \(\mathcal L(\theta)=\frac12\theta^2\), le gradient vaut \(\theta\) et la mise à jour SGD donne \(\theta_{k+1}=(1-\eta)\theta_k\) ;
@@ -86,8 +86,8 @@ H(\theta-\theta^\star),\qquad
 | Destination | Contenu |
 |---|---|
 | Cette histoire | Récurrence exacte sur quadratique ; régimes selon le facteur ; rôle de la courbure ; extension Hessienne SPD ; limites de la borne |
-| \`training-loop\` FR/EN | Place du taux d'apprentissage dans la boucle, relation gradient/optimiseur/mise à jour et vue d'ensemble de l'entraînement |
-| \`exercises/training-loop\` FR/EN | Calculs des régimes sous-critiques, à la frontière, divergents et des cas de courbure |
+| `training-loop` FR/EN | Place du taux d'apprentissage dans la boucle, relation gradient/optimiseur/mise à jour et vue d'ensemble de l'entraînement |
+| `exercises/training-loop` FR/EN | Calculs des régimes sous-critiques, à la frontière, divergents et des cas de courbure |
 | Ressources d'optimisation | Momentum, optimiseurs adaptatifs, clipping et schedules, sans les confondre avec la dérivation quadratique |
 
 Ne pas présenter la borne quadratique comme un seuil de sécurité directement calculable pour un LLM. Ne pas assimiler le second moment d'Adam au Hessien. Ne pas confondre stabilité par itération et vitesse pratique d'entraînement. Ne pas prétendre qu'un taux plus faible est toujours préférable.
@@ -141,13 +141,13 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit ce document, pas le statut de publication des récits ni l'approbation éditoriale.
+- `model.status: in-progress` décrit ce document, pas le statut de publication des récits ni l'approbation éditoriale.
 - Garder les mêmes valeurs, récurrences, bornes et interprétations en FR/EN.
 - Toujours préciser les hypothèses : quadratique strictement convexe, gradient exact, plein-batch, taux constant.
 - Distinguer convergence monotone, convergence oscillante, oscillation non convergente à la frontière et divergence.
 - La borne multidimensionnelle utilise la plus grande valeur propre de la Hessienne SPD.
 - Ne pas généraliser ces bornes à l'objectif non convexe d'un Transformer ou aux optimiseurs adaptatifs et stochastiques.
 - Aucun concept ni lien du registre n'est créé par ce modèle ; l'absence de concept canonique dédié au taux d'apprentissage reste explicite.
-- La leçon \`training-loop\` et sa Practice restent les ressources canoniques ; le récit ne doit pas les dupliquer.
+- La leçon `training-loop` et sa Practice restent les ressources canoniques ; le récit ne doit pas les dupliquer.
 - Les contrôles techniques déjà passés sur les pages ne valent pas approbation éditoriale du propriétaire.
 - Toute modification substantielle du récit relève de #1685 ; la cohérence de la collection relève de #1513.
