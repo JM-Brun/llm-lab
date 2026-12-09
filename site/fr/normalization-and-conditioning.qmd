@@ -44,9 +44,10 @@ Considérons l'état caché d'une position, représenté par un vecteur $x\in\ma
 On utilise ici la variance de population :
 
 $$
-\mu(x)=\frac1d\sum_{i=1}^{d}x_i,
-\qquad
-v(x)=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
+\begin{aligned}
+\mu(x)&=\frac1d\sum_{i=1}^{d}x_i,\\
+v(x)&=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
+\end{aligned}
 $$
 
 Le second moment moyen, qui n'est pas centré, est :
@@ -111,9 +112,10 @@ avec normalisation sur les quatre composantes, variance de population, gain $\ga
 La moyenne et la variance sont :
 
 $$
-\mu(x)=2.5,
-\qquad
-v(x)=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
+\begin{aligned}
+\mu(x)&=2.5,\\
+v(x)&=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
+\end{aligned}
 $$
 
 LayerNorm donne :
@@ -127,9 +129,10 @@ $$
 Pour RMSNorm, le second moment moyen vaut :
 
 $$
-m(x)=\frac{1^2+2^2+3^2+4^2}{4}=7.5,
-\qquad
-\sqrt{m(x)}\approx2.7386.
+\begin{aligned}
+m(x)&=\frac{1^2+2^2+3^2+4^2}{4}=7.5,\\
+\sqrt{m(x)}&\approx2.7386.
+\end{aligned}
 $$
 
 Donc :
@@ -194,9 +197,10 @@ $$
 Lorsque $\epsilon=0$, le numérateur et le dénominateur sont multipliés par le même facteur positif, pour LayerNorm comme pour RMSNorm. Les deux sorties restent donc inchangées :
 
 $$
-\operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
-\qquad
-\operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
+\begin{aligned}
+\operatorname{LN}_{0}(ax)&=\operatorname{LN}_{0}(x),\\
+\operatorname{RMS}_{0}(ax)&=\operatorname{RMS}_{0}(x).
+\end{aligned}
 $$
 
 Pour $a<0$, le signe de la sortie est inversé dans ce cas idéal : l'invariance concerne bien une échelle positive.
