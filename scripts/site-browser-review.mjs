@@ -50,6 +50,11 @@ const cases = [
   ...visualCases.map(testCase => ({
     ...testCase, page: "learning-map.html", kind: "learning-map",
   })),
+  // #2188: inspect the parallel Review route at the same bilingual desktop/mobile widths.
+  // This route is not an extra Understand stage; it is a revision entry point.
+  ...visualCases.map(testCase => ({
+    ...testCase, page: "review-path.html", kind: "review-route",
+  })),
   ...exerciseHubCases.map(testCase => ({
     ...testCase, page: "exercises.html", kind: "exercise-hub",
   })),
@@ -239,7 +244,7 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
-    const targetedReviewPages = new Set(["surprisal-information-content.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
+    const targetedReviewPages = new Set(["surprisal-information-content.html", "review-path.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
     const sidebarPilotPages = new Set(["text-data.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "queries-keys-values.html"]);
     // A Quarto sidebar change must inspect the linked section entry and its children.
     // they share page-navigation, responsive, and rendered-math assertions.
@@ -1506,6 +1511,58 @@ async function runCase(testCase, caseIndex) {
     } // end runInteractiveAudit keyboard checks
 
     if (kind === "learning-map") {
+      // #337: the generated static list is a separate navigation fallback,
+      // not merely a textual duplicate of the interactive map.
+      const expectedStaticListHeading = lang === "fr"
+        ? "Toutes les ressources, en liste"
+        : "All resources, as a list";
+      // Quarto may add an accessible anchor label to generated headings.
+      // Match the rendered heading text itself, then assert its exact text.
+      const staticListHeading = page.locator("h3").filter({ hasText: expectedStaticListHeading });
+      if (await staticListHeading.count() !== 1) {
+        throw new Error("learning-map static resource list heading is missing or ambiguous");
+      }
+      await staticListHeading.waitFor({ state: "visible" });
+      if ((await staticListHeading.innerText()).trim() !== expectedStaticListHeading) {
+        throw new Error("learning-map static resource list heading text is not exact");
+      }
+      const staticList = staticListHeading.locator("xpath=following-sibling::ul[1]");
+      if (await staticList.count() !== 1) {
+        throw new Error("learning-map static resource list is missing or not attached to its heading");
+      }
+      // Resolve the generated link by destination first: Quarto may normalize
+      // relative hrefs while preserving the same destination in the rendered page.
+      const reviewRouteLinks = staticList.locator('a[href*="review-path.html"]');
+      const observedStaticLinks = await staticList.locator("a").evaluateAll(links =>
+        links.map(link => ({
+          label: link.textContent.trim().replace(/\\s+/g, " "),
+          href: link.getAttribute("href"),
+        }))
+      );
+      if (await reviewRouteLinks.count() !== 1) {
+        throw new Error(
+          `static resource list must expose exactly one Review-route destination; observed: ${JSON.stringify(observedStaticLinks)}`
+        );
+      }
+      const reviewRouteLink = reviewRouteLinks.first();
+      const reviewRouteLabel = (await reviewRouteLink.innerText()).trim().replace(/\\s+/g, " ");
+      const expectedReviewRouteLabel = lang === "fr"
+        ? "Parcours de révision et fiches"
+        : "Review route and revision sheets";
+      const reviewRouteHref = await reviewRouteLink.getAttribute("href");
+      const resolvedReviewRoute = new URL(reviewRouteHref, page.url());
+      if (reviewRouteLabel !== expectedReviewRouteLabel ||
+          !resolvedReviewRoute.pathname.endsWith("/review-path.html")) {
+        throw new Error(
+          `static Review-route link is mislabelled or misdirected: ${JSON.stringify({ reviewRouteLabel, reviewRouteHref, expectedReviewRouteLabel })}`
+        );
+      }
+      item.staticResourceList = {
+        visible: await staticList.isVisible(),
+        reviewRouteHref,
+        reviewRouteLabel,
+      };
+
       const mapSearch = page.locator("[data-map-search]");
       const expectedNoResults = lang === "fr"
         ? "Aucun résultat pour cette recherche."
