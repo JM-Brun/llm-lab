@@ -1,6 +1,6 @@
 ---
 title: "Review route and revision sheets"
-description-meta: "Lists the prior learning, scope, expected outcome and review sheet contents for each core Understand lesson."
+description-meta: "Presents the peer Review route through the same nine stages and 20 core Understand lessons, with prior learning, scope, outcomes and revision sheets."
 keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
@@ -10,8 +10,8 @@ toc-depth: 2
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/review-path"
-scope: "Lists the prior learning, scope, expected outcome and review sheet contents for each core Understand lesson."
-purpose: "Locate each learning outcome in the progression and find its review sheet."
+scope: "Presents the 20 core lessons in the same order as the Understand route, with prior learning, scope, intended outcome and revision sheet."
+purpose: "Let readers revise the 20 core lessons in the same progression as Understand and locate each revision sheet."
 suggested_route:
   previous: null
   next: null
