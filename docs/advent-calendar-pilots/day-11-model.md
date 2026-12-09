@@ -41,7 +41,8 @@ Un témoin scalaire linéaire répété permet de comparer un réseau sans racco
 
 **Relations explicatives à préserver :**
 - pour \(x_{l+1}=x_l+F_l(x_l)\), le Jacobien local est \(J_l=I+J_{F_l}(x_l)\) ;
-- pour \(L\) blocs, \(J_{\mathrm{total}}=J_{L-1}\cdots J_1J_0\), les Jacobiennes étant évaluées aux états successifs ;
+- pour \(L\) blocs, \(J_{\mathrm{total}}=J_{L-1}\cdots J_1J_0=\partial x_L/\partial x_0\), les Jacobiennes étant évaluées aux états successifs ;
+- avec la convention de gradients colonnes, la rétropropagation applique la transposée : si \(g_L=\nabla_{x_L}\mathcal L\), alors \(g_0=J_{\mathrm{total}}^{\mathsf T}g_L\) (et localement \(g_l=J_l^{\mathsf T}g_{l+1}\)). Le produit \(J_{\mathrm{total}}\) décrit la dérivée du passage avant ; sa transposée agit sur le gradient pendant le passage arrière ;
 - en général, ces matrices dépendent de l'état et ne commutent pas ; il est incorrect de remplacer le produit par \((I+J_F)^L\) sans hypothèses supplémentaires ;
 - le témoin scalaire linéaire \(F(x)=ax\), identique à chaque bloc, donne \(a^L\) sans raccourci et \((1+a)^L\) avec raccourci ;
 - \(a=0.1\) donne \(0.1^L\to0\) sans raccourci et \(1.1^L\to\infty\) avec raccourci : disparition remplacée ici par amplification ;
