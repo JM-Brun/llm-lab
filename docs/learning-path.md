@@ -443,7 +443,7 @@ The curriculum has two parallel mathematical pilot modules, two cross-cutting LL
 - distinguish an experiment, a random variable, one realization and the variable's probability law;
 - calculate probabilities, expectation and variance in a finite discrete example;
 - explain the difference between a marginal and a conditional distribution;
-- explain that independence is a property of the joint law whereas zero covariance constrains only a second-moment relationship; demonstrate that zero covariance need not imply independence with a finite discrete counterexample (for example, \(X\) uniform on \(\{-1,0,1\}\) and \(Y=X^2\));
+- explain that independence is a property of the joint law whereas zero covariance constrains only a second-moment relationship; demonstrate that zero covariance need not imply independence with a finite discrete counterexample: let \(X\) be uniform on \(\{-1,0,1\}\) and \(Y=X^2\). Then \(E[X]=0\), \(E[Y]=2/3\), and \(E[XY]=0\), so \(\operatorname{Cov}(X,Y)=0\), although \(Y\) is determined by \(X\);
 - expand the variance of a sum and identify the covariance terms;
 - state which assumptions are needed in a derivation and distinguish an illustrative model from an empirical claim about trained activations.
 
