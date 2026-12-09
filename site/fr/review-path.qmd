@@ -1,6 +1,6 @@
 ---
 title: "Parcours de révision et fiches"
-description-meta: "Présente pour chaque leçon centrale du parcours Understand ses acquis mobilisés, son périmètre, l’acquis visé et le contenu de sa fiche."
+description-meta: "Présente le parcours de révision parallèle à Understand, avec les mêmes neuf étapes et vingt leçons centrales, leurs acquis mobilisés, leur périmètre et leurs fiches."
 keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
@@ -10,8 +10,8 @@ toc-depth: 2
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/review-path"
-scope: "Présente pour chaque leçon centrale du parcours Understand ses acquis mobilisés, son périmètre, l’acquis visé et le contenu de sa fiche."
-purpose: "Situer les acquis dans la progression et retrouver la fiche de chaque leçon pour réviser."
+scope: "Présente les vingt leçons centrales dans le même ordre que le parcours Understand, avec leurs acquis mobilisés, leur périmètre, leur acquis visé et leur fiche de révision."
+purpose: "Permettre de réviser les vingt leçons centrales dans la même progression que le parcours Understand et de retrouver chaque fiche."
 suggested_route:
   previous: null
   next: null
