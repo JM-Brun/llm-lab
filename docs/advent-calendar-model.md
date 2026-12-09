@@ -99,8 +99,8 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 
 | Porte | Identifiant | Page FR / EN (identifiants canoniques) | Issue de page | Concepts explicitement reliés dans le registre |
 |---:|---|---|---|---|
-| 01 | `zipf-law` | `fr/advent-calendar-story-day-01` / `en/advent-calendar-story-day-01` | [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) | `word-frequency-distribution`, `zipf-law` |
-| 02 | `information-and-surprisal` | `fr/surprisal-information-content` / `en/surprisal-information-content` | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | `conditional-distribution`, `surprisal`, `teacher-forcing` |
+| 01 | `zipf-law` | `fr/advent-calendar-story-day-01` / `en/advent-calendar-story-day-01` | [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) | `word-frequency-distribution`, `zipf-law`, `heaps-law`, `lexical-richness` |
+| 02 | `information-and-surprisal` | `fr/surprisal-information-content` / `en/surprisal-information-content` | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | `conditional-distribution`, `observed-target`, `sequence-likelihood`, `log-likelihood`, `negative-log-likelihood`, `teacher-forcing`, `surprisal`, `entropy` |
 | 03 | `tokenizer-as-compression-engineer` | `fr/tokenizer-design-evaluation` / `en/tokenizer-design-evaluation` | [#1667](https://github.com/JM-Brun/llm-lab/issues/1667) | `tokenizer-evaluation`, `token-fertility`, `multilingual-tokenization` |
 | 04 | `geometry-of-meaning` | `fr/linearite-embeddings` / `en/embedding-linearity` | [#1668](https://github.com/JM-Brun/llm-lab/issues/1668) | À réconcilier |
 | 05 | `contextual-meaning` | `fr/contextualized-representations-advanced` / `en/contextualized-representations-advanced` | [#1669](https://github.com/JM-Brun/llm-lab/issues/1669) | `contextualized-representation` |
@@ -116,9 +116,9 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 | 15 | `top-k-and-top-p` | `fr/top-k-top-p-truncation` / `en/top-k-top-p-truncation` | [#1680](https://github.com/JM-Brun/llm-lab/issues/1680) | À réconcilier |
 | 16 | `local-choice-global-sequence` | `fr/greedy-and-beam-search` / `en/greedy-and-beam-search` | [#1681](https://github.com/JM-Brun/llm-lab/issues/1681) | À réconcilier |
 | 17 | `cross-entropy-as-code-length` | `fr/cross-entropy` / `en/cross-entropy` | [#1682](https://github.com/JM-Brun/llm-lab/issues/1682) | `cross-entropy`, `negation`, `negative-log-likelihood`, `predictive-compression`, `entropy`, `kl-divergence` |
-| 18 | `log-likelihood-and-sequence-products` | `fr/vraisemblance` / `en/likelihood` | [#1683](https://github.com/JM-Brun/llm-lab/issues/1683) | À réconcilier |
+| 18 | `log-likelihood-and-sequence-products` | `fr/vraisemblance` / `en/likelihood` | [#1683](https://github.com/JM-Brun/llm-lab/issues/1683) | `observed-target`, `sequence-likelihood`, `log-likelihood`, `logarithm`, `surprisal` |
 | 19 | `backpropagation-chain-rule` | `fr/gradients` / `en/gradients` | [#1684](https://github.com/JM-Brun/llm-lab/issues/1684) | `gradient`, `optimizer`, `parameter-update` |
-| 20 | `learning-rate-and-optimization` | `fr/training-loop` / `en/training-loop` | [#1685](https://github.com/JM-Brun/llm-lab/issues/1685) | À réconcilier |
+| 20 | `learning-rate-and-optimization` | `fr/training-loop` / `en/training-loop` | [#1685](https://github.com/JM-Brun/llm-lab/issues/1685) | `optimizer`, `parameter-update`, `training-loop`, `overfitting`, `held-out-evaluation` |
 | 21 | `double-descent` | `fr/double-descent` / `en/double-descent` | [#1686](https://github.com/JM-Brun/llm-lab/issues/1686) | À réconcilier |
 | 22 | `scaling-laws` | `fr/scaling-laws` / `en/scaling-laws` | [#1687](https://github.com/JM-Brun/llm-lab/issues/1687) | À réconcilier |
 | 23 | `retrieval-augmented-generation` | `fr/rag-memory-boundaries` / `en/rag-memory-boundaries` | [#1688](https://github.com/JM-Brun/llm-lab/issues/1688) | `document-retrieval`, `retrieval-augmented-generation`, `persistent-memory`, `context-injection` |
@@ -126,7 +126,7 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 
 **Lecture de cet index :** les références de pages et d’issues sont reprises du manifeste. Les concepts listés sont uniquement ceux dont les ressources référencent explicitement les pages correspondantes dans le registre au moment de cette révision. Le crosswalk complet est une tâche de #1513 : il faut examiner les concepts réellement mobilisés par chaque histoire, pas simplement recopier tous les concepts associés à une page plus large ou créer un concept par mot-clé.
 
-**Note de réconciliation — porte 02 :** les trois identifiants indiqués dans le tableau sont exactement ceux dont les ressources FR/EN référencent actuellement les deux pages du jour 2. Le modèle individuel identifie cinq autres concepts centraux mobilisés (`observed-target`, `entropy`, `sequence-likelihood`, `log-likelihood`, `negative-log-likelihood`) qui ne sont pas encore associés à ces pages dans `data/concepts.yml`. Le crosswalk de la porte 02 est donc factuellement renseigné, mais sa couverture sémantique reste à examiner dans #1666 ; ne pas interpréter la liste actuelle comme une validation exhaustive.
+**Correction du crosswalk — portes 01, 02, 07, 18 et 20 (2026-12-09) :** les lignes ci-dessus recensent les concepts dont les champs `resources` référencent explicitement les pages indiquées. La note antérieure sur la porte 02, qui affirmait que cinq concepts n'étaient pas associés à ces pages, était erronée : ces ressources existent bien dans `data/concepts.yml`. Cette liste décrit les liens explicites concept–page ; elle ne prétend pas que chaque concept lié est central dans l'histoire. Pour le rôle pédagogique dans une histoire, se reporter au modèle individuel (`associated_concepts` / `contextual_concepts`) et à l'issue propriétaire.
 
 ### 1.6 Modèle de relations entre les objets
 
