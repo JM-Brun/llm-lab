@@ -105,7 +105,7 @@ A randomly initialized GPT can demonstrate the mechanics of inference before it 
 
 ## Reader-facing map: understand → guided build → deepen → practice
 
-This crosswalk connects the public conceptual course to the guided build and optional deep dives. It is a **status-aware map**, not a claim that every lifecycle stage already has a complete lesson or implementation. The sidebar separates the conceptual course, the guided build entry point, optional deep dives, and practice. The mathematical-foundations page remains an optional LLM-specific orientation map in Deepen (Approfondir), linked from the Understand learning sequence rather than placed before the Transformer overview. It exposes existing canonical content; planned stages remain visible here as gaps rather than as empty or misleading links. The high-level navigation coordination [#130](https://github.com/JM-Brun/llm-lab/issues/130) is closed; current Understand page-audit follow-through is coordinated by [#2145](https://github.com/JM-Brun/llm-lab/issues/2145), with the targeted text-to-representations continuity review under [#2127](https://github.com/JM-Brun/llm-lab/issues/2127). The published curriculum ↔ map/menu destination crosswalk is tracked in reopened [#337](https://github.com/JM-Brun/llm-lab/issues/337); published Review-route checks are tracked separately in [#2188](https://github.com/JM-Brun/llm-lab/issues/2188). Manual menu/map accessibility remains with [#1928](https://github.com/JM-Brun/llm-lab/issues/1928). The three-depth curriculum map was consolidated by [#87](https://github.com/JM-Brun/llm-lab/issues/87) (closed, PR #336) and is maintained here and in [content-section-mapping.md](content-section-mapping.md).
+This crosswalk connects the public conceptual course to the guided build and optional deep dives. It is a **status-aware map**, not a claim that every lifecycle stage already has a complete lesson or implementation. The sidebar separates the conceptual course, the guided build entry point, optional deep dives, and practice. The existing `mathematical-foundations` page remains an optional **LLM-specific synthesis** in Deepen (Approfondir): it connects logits, probabilities, likelihood, loss and gradients, but it is not the general mathematical Foundations curriculum. The new Foundations destination is a separate first-class learning space for reusable mathematical foundations and their transfer to LLM mechanisms. Neither destination is a prerequisite for Understand or Build. The high-level navigation coordination [#130](https://github.com/JM-Brun/llm-lab/issues/130) is closed; current Understand page-audit follow-through is coordinated by [#2145](https://github.com/JM-Brun/llm-lab/issues/2145), with the targeted text-to-representations continuity review under [#2127](https://github.com/JM-Brun/llm-lab/issues/2127). The published curriculum ↔ map/menu destination crosswalk is tracked in reopened [#337](https://github.com/JM-Brun/llm-lab/issues/337); published Review-route checks are tracked separately in [#2188](https://github.com/JM-Brun/llm-lab/issues/2188). Manual menu/map accessibility remains with [#1928](https://github.com/JM-Brun/llm-lab/issues/1928). The three-depth curriculum map was consolidated by [#87](https://github.com/JM-Brun/llm-lab/issues/87) (closed, PR #336) and is maintained here and in [content-section-mapping.md](content-section-mapping.md).
 
 | Lifecycle question | Panorama / current navigation | Guided-build milestone | Existing canonical pages (FR / EN) | Status and owner |
 |---|---|---|---|---|
@@ -404,3 +404,123 @@ A learner may enter Build directly and use concise local explanations, notation 
 - Deepen pages are optional and may serve either path; each must state which question it deepens and whether it is useful to Theory, Build or both.
 - Practice activities identify their target path(s), prerequisites and evidence. They are not automatically prerequisites for either route.
 - The concept graph and computational graph describe knowledge and computation respectively; neither determines the order of both paths.
+
+## Path C — Foundations: general mathematics for understanding LLMs
+
+Foundations is a **first-class learning destination**, distinct from Understand, Build and Deepen. Its purpose is to teach reusable mathematical ideas, then make explicit where and how an LLM uses them. It is not a prerequisite gate: a learner may enter Understand or Build directly, and Foundations modules remain independently accessible.
+
+The curriculum has two parallel mathematical pilot modules, two cross-cutting LLM application tracks, and an optional advanced branch. The two pilot modules are independent: neither is a strict prerequisite for the other. It is not one linear sequence. The curriculum is maintained here in Markdown; `data/guided-route.yml` remains exclusively the Understand route. No second route registry or graph is introduced.
+
+### C1. Pilot module — Linear algebra and geometry
+
+**Purpose.** Give learners a reusable language for vectors, matrices and transformations, sufficient to reason about representations and Transformer computation without turning the module into a complete university linear-algebra course.
+
+**Strict prerequisites.** Arithmetic with real numbers, fractions and elementary algebraic expressions. Coordinate systems and the geometric interpretation of vectors are introduced in the module; no prior calculus is required.
+
+**Sequence.** Vectors and operations → linear combinations, span and subspaces → linear independence, bases and dimension → linear maps and their properties → matrix representations in chosen bases and matrix products as compositions → affine maps → Euclidean dot product, norms, angles, orthogonality and projections.
+
+**Observable outcomes.** A learner can:
+- distinguish a vector from its coordinate representation and check whether two vectors can be combined;
+- calculate linear combinations and matrix–vector products, and identify span or linear independence in small finite-dimensional examples, checking dimensions at each step;
+- explain that a matrix represents a linear map in chosen bases, rather than being the map independently of those bases, and interpret matrix multiplication as composition of represented maps;
+- distinguish a linear transformation from an affine transformation, including a layer \(xW+b\) when \(b\ne0\);
+- interpret the Euclidean dot product geometrically and distinguish it from the more general notion of an inner product;
+- explain what normalization changes and why a zero vector cannot be normalized;
+- distinguish the number of axes of a software array from the algebraic rank of a matrix.
+
+**LLM transfer.** The module supplies the general mathematical language used by the existing [embedding-space lesson](../site/en/embedding-space.qmd) ([FR](../site/fr/embedding-space.qmd)), [tensor-shape reference](../site/en/tensors.qmd) ([FR](../site/fr/tensors.qmd)), [cosine-similarity lesson](../site/en/cosine-similarity.qmd) ([FR](../site/fr/cosine-similarity.qmd)), [embedding-linearity lesson](../site/en/embedding-linearity.qmd) ([FR](../site/fr/linearite-embeddings.qmd)), [scaled-dot-product attention](../site/en/scaled-dot-product-attention.qmd) ([FR](../site/fr/scaled-dot-product-attention.qmd)) and [attention-score scaling derivation](../site/en/attention-score-scaling.qmd) ([FR](../site/fr/attention-score-scaling.qmd)). These remain the canonical owners of their LLM-specific mechanisms; Foundations adds transferable mathematics rather than copying their explanations.
+
+**Resource status.** General module: to create. LLM application pages: existing and to be linked. No new concept identity is authorized merely by listing a topic in this curriculum.
+
+### C2. Pilot module — Probability and statistics
+
+**Purpose.** Establish the general probabilistic language needed to reason about distributions, uncertainty and the assumptions used in Transformer derivations.
+
+**Strict prerequisites.** Fractions, finite sums and products, and elementary algebra. No calculus or measure theory is required for the pilot.
+
+**Sequence.** Random experiment → random variable and realization → probability law → expectation and variance → pairs of random variables and their joint, marginal and conditional distributions → covariance → independence and its relation to covariance → variance of sums.
+
+**Observable outcomes.** A learner can:
+- distinguish an experiment, a random variable, one realization and the variable's probability law;
+- calculate probabilities, expectation and variance in a finite discrete example;
+- explain the difference between a marginal and a conditional distribution;
+- explain that independence is a property of the joint law whereas zero covariance constrains only a second-moment relationship; demonstrate that zero covariance need not imply independence with a finite discrete counterexample: let \(X\) be uniform on \(\{-1,0,1\}\) and \(Y=X^2\). Then \(E[X]=0\), \(E[Y]=2/3\), and \(E[XY]=0\), so \(\operatorname{Cov}(X,Y)=0\), although \(Y\) is a nonconstant deterministic function of \(X\), so the variables are dependent;
+- expand the variance of a sum and identify the covariance terms;
+- state which assumptions are needed in a derivation and distinguish an illustrative model from an empirical claim about trained activations.
+
+**LLM transfer.** The module connects to the existing [next-token probability lesson](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)), [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)) and [attention-score scaling derivation](../site/en/attention-score-scaling.qmd) ([FR](../site/fr/attention-score-scaling.qmd)). In particular, the latter derives a score-variance result under explicit centering, unit-variance and independence assumptions. The curriculum must not imply that these assumptions are automatically satisfied by activations in a trained Transformer.
+
+**Resource status.** General module: to create. LLM application pages: existing and to be linked. The existing categorical next-token distribution remains the canonical LLM-specific explanation; it is not replaced by a generic probability page.
+
+### C3. LLM application track — Mathematics of the Transformer
+
+This is a **many-to-many transfer map**, not a third general-mathematics course. It links the linear-algebra module to:
+- token IDs and embedding-table lookup;
+- vector representations and contextualized hidden states;
+- tensor shapes, axes and matrix products;
+- Q/K/V projections and affine transformations;
+- dot-product scores, scaling, softmax and value aggregation;
+- residual paths and MLP projections.
+
+The canonical explanations remain in the existing Understand, Deepen and Build resources. The application track should state which mathematical object enters each operation, its shape, the transformation applied, and the output passed to the next operation. It must not reproduce full page explanations.
+
+**End-to-end dataflow and shape contract.** This is the dependency chain to reconstruct, not a second explanation of each component:
+
+1. **Text → token sequence → IDs.** The tokenizer segments the text and maps tokens to integer IDs using its vocabulary. The vocabulary and tokenizer determine the ID space; changing that mapping is not independent of the model's learned tables. See [text to tokens](../site/en/text-data.qmd) ([FR](../site/fr/text-data.qmd)).
+2. **IDs → initial vectors.** An embedding matrix \(E\in\mathbb{R}^{V\times d}\) maps each ID to a row. A batch of \(B\) sequences of length \(T\) therefore yields initial representations of shape \((B,T,d)\). Repeated IDs select the same row in a fixed table; sequence positions remain distinct. See [embedding lookup](../site/en/embedding-space.qmd) ([FR](../site/fr/embedding-space.qmd)).
+3. **Initial vectors + positional information → contextual input.** The architecture injects or represents position, then passes the ordered sequence through the decoder. The exact positional mechanism is architecture-dependent; positional information is not another token ID. See [positional encoding](../site/en/positional-encoding.qmd) ([FR](../site/fr/positional-encoding.qmd)) and [contextualized representations](../site/en/contextualized-representations.qmd) ([FR](../site/fr/contextualized-representations.qmd)).
+4. **Repeated Transformer blocks → final hidden states.** In the reference GPT convention, the residual stream has shape \((B,T,D)\), with \(D=d=d_{model}\). A block transforms the sequence while preserving the residual-stream shape. Within multi-head attention, Q, K and V are commonly arranged as \((B,H,T,d_h)\); the score matrix has shape \((B,H,T,T)\). Scaling, causal visibility and row-wise softmax turn scores into weights over accessible key positions; weighted aggregation of V is then recombined and projected back to the residual-stream width. The MLP and residual paths complete the block. These are common reference shapes, not universal constraints on every Transformer. See the [Transformer computation](../site/en/transformer.qmd) ([FR](../site/fr/transformer.qmd)) and [attention derivation](../site/en/scaled-dot-product-attention.qmd) ([FR](../site/fr/scaled-dot-product-attention.qmd)).
+5. **Final hidden states → vocabulary logits.** The final normalization and output projection map each \(D\)-dimensional state to \(V\) unnormalized scores, giving logits of shape \((B,T,V)\). The vocabulary dimension is inherited from the tokenizer/model vocabulary contract. See [logits](../site/en/logits.qmd) ([FR](../site/fr/logits.qmd)).
+6. **Logits → conditional distribution → selection.** Softmax must normalize over the vocabulary axis \(V\), producing a categorical distribution for each batch-position pair. During generation, the model uses the distribution at the last available position, selects a token, appends it to the context and repeats. Selection and repetition are downstream of the Transformer forward pass. See [output probabilities](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)) and [generation](../site/en/generation.qmd) ([FR](../site/fr/generation.qmd)).
+
+The shape checks are necessary but not sufficient: an operation may be dimensionally valid while acting on the wrong axis or representing the wrong quantity. In particular, softmax over \(T\) is not a distribution over vocabulary tokens, and a shape-compatible projection does not prove that the intended mathematical map was applied. The existing [tensor reference](../site/en/tensors.qmd) ([FR](../site/fr/tensors.qmd)) owns these implementation-level invariants.
+
+### C4. LLM application track — Mathematics of prediction and learning
+
+This track connects probability/statistics and the existing differential-calculus treatment to:
+- conditional next-token distributions and autoregressive factorization;
+- target probabilities, sequence likelihood and log-likelihood;
+- entropy, cross-entropy, NLL and loss aggregation;
+- gradients, backpropagation, optimizer updates and validation.
+
+Canonical pages remain [probabilities](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)), [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)), [likelihood](../site/en/likelihood.qmd) ([FR](../site/fr/vraisemblance.qmd)), [cross-entropy](../site/en/cross-entropy.qmd) ([FR](../site/fr/cross-entropy.qmd)), [entropy](../site/en/entropy.qmd) ([FR](../site/fr/entropy.qmd)), [loss](../site/en/loss.qmd) ([FR](../site/fr/loss.qmd)), [gradients](../site/en/gradients.qmd) ([FR](../site/fr/gradients.qmd)) and the [training loop](../site/en/training-loop.qmd) ([FR](../site/fr/training-loop.qmd)). This track exposes their mathematical dependencies and distinctions; it does not duplicate their derivations.
+
+**Training dataflow and objective contract.** The Transformer forward computation is shared with inference, but the context differs: in teacher-forced training, observed reference tokens provide the prefixes at all scored positions and the corresponding next tokens are targets; generation instead feeds each selected token back into the context. Training adds aligned targets, a scalar objective and a parameter update:
+
+1. **Observed sequence → prefixes and targets.** From a training sequence, construct each context prefix and its next-token target. State the indexing convention explicitly: in target-position indexing, logits associated with \(x_{<t}\) are compared with \(x_t\); input-position implementations may instead compare position \(t\) with \(x_{t+1}\). The two conventions are equivalent only when the shift is aligned correctly.
+2. **Logits → target-token penalty.** For each valid target position, use the probability assigned to the observed token. With a one-hot target, the local negative log-likelihood is \(-\log p_\theta(x_t\mid x_{<t})\), the corresponding cross-entropy term.
+3. **Token penalties → batch loss.** Aggregate over valid targets according to a documented sum or mean convention. Padding/ignored targets must be excluded consistently from the numerator and denominator. Do not confuse the **causal attention mask**, which controls what a position can see, with the **loss mask**, which controls which target penalties count.
+4. **Scalar loss → parameter gradients.** Backpropagation applies the differential chain rule through the output head and the Transformer computation to obtain \(\nabla_\theta\mathcal{L}\). The gradient is sensitivity information; it is not itself a parameter update.
+5. **Gradients → updated parameters.** The optimizer maps the gradient (and possibly its internal state) to new parameters \(\theta_{k+1}\). Only this step changes the model. Validation evaluates a held-out batch without producing an update.
+
+The probability chain rule used to factorize a sequence likelihood and the differential chain rule used to backpropagate through composed functions are distinct mathematical results. The first explains why a sequence distribution can be written as a product of next-token conditionals; the second explains how a loss derivative propagates to parameters. The canonical owners are [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)), [likelihood](../site/en/likelihood.qmd) ([FR](../site/fr/vraisemblance.qmd)), [cross-entropy](../site/en/cross-entropy.qmd) ([FR](../site/fr/cross-entropy.qmd)), [loss](../site/en/loss.qmd) ([FR](../site/fr/loss.qmd)), [gradients](../site/en/gradients.qmd) ([FR](../site/fr/gradients.qmd)) and the [training loop](../site/en/training-loop.qmd) ([FR](../site/fr/training-loop.qmd)).
+
+### C5. Conditional and deferred branches
+
+**Differential calculus and optimization are conditional, not part of the initial pilot.** The existing gradient lesson and its exercises already introduce partial derivatives, the chain rule, backpropagation and a Jacobian application. A separate general module should be proposed only if learner evidence identifies a specific transfer gap that these resources do not address. Keep the distinction between the probability chain rule (factorization of a joint distribution) and the differential chain rule (derivative of a composition) explicit.
+
+The following remain outside the pilot:
+- general mathematical tensor theory (the existing tensor page is a software-array and shape reference);
+- numerical analysis beyond the applied stability examples already taught;
+- a comprehensive optimization course;
+- advanced theory of approximation, expressivity, generalization, overparameterization, learning dynamics, representation geometry, information/compression and scaling laws.
+
+These subjects may become optional advanced resources when a concrete learner or research need is demonstrated. They are not prerequisites for Understand, Build or a small from-scratch GPT.
+
+### C6. Curriculum maintenance and acceptance
+
+For every new general Foundations resource, the implementation issue must specify:
+1. the learner question and observable outcomes;
+2. strict prerequisites separately from recommended prior knowledge;
+3. definitions, notation, hypotheses and scope limits;
+4. a derivation with dimension/shape checks where relevant;
+5. a hand-computable example and a numerical/code check where useful;
+6. at least one explicit transfer to an LLM mechanism, with links to the canonical owner pages;
+7. counterexamples or failure cases for common overgeneralizations;
+8. references and licensing/provenance;
+9. mathematical and pedagogical equivalence between FR and EN versions;
+10. rendered-equation and responsive/accessibility checks.
+
+Exercises belong in Practice and should be linked from the module; they do not become hidden prerequisites. The pilot should be reviewed before adding the conditional or advanced branches.
+
+**Current status (2026-12-09).** The architecture and coverage audit are accepted in [#1732](https://github.com/JM-Brun/llm-lab/issues/1732). The minimal concept-registry delta is being delivered separately in [#2182](https://github.com/JM-Brun/llm-lab/pull/2182). This section specifies the curriculum; it does not claim that the Foundations destination, its navigation, or the two general pilot modules have been implemented or published. Their implementation remains gated by the completion of the concept delta and the 3A design review in [#2183](https://github.com/JM-Brun/llm-lab/issues/2183).

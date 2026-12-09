@@ -515,7 +515,7 @@ No learner-facing source, concept registry, relation, domain, route, destination
 
 ### 14.9 Provisional coverage matrix — synthesis of reviewed source evidence (2026-12-08)
 
-This matrix consolidates the audited pages and registry evidence. It is deliberately a **source-level provisional matrix**, not the Phase 1 acceptance matrix: the deployed HTML review and owner acceptance are still missing. “Covered” below always names the scope in which coverage holds; it must not be read as proof of a complete general-mathematics course.
+This matrix consolidates the audited pages and registry evidence. It is deliberately a **source-level provisional matrix**, not the Phase 1 acceptance matrix. At the time of this 2026-12-08 audit, the deployed HTML review and owner acceptance were still missing; the subsequent closure is recorded in §14.11. “Covered” below always names the scope in which coverage holds; it must not be read as proof of a complete general-mathematics course.
 
 | Mathematical area / object | Evidence in current lessons and references | General mathematical treatment | LLM-specific treatment | Canonical ownership / registry state | Provisional status | Confidence |
 |---|---|---|---|---|---|---|
@@ -540,11 +540,11 @@ This matrix consolidates the audited pages and registry evidence. It is delibera
 4. **No page-per-concept rule follows.** The matrix identifies ownership gaps and candidate boundaries; it does not prescribe one new page per row.
 5. **Confidence is scoped.** High confidence means the cited sources were inspected and the stated claim is supported. It does not mean every site page or deployed rendering was exhaustively reviewed.
 
-#### Phase 1 decisions still required
+#### Phase 1 decisions at the time of this audit (historical snapshot; superseded by §14.11)
 
-- Obtain the manual published-page evidence for the 42-file sample (HTML version, formulas, figures, links, responsive behavior, keyboard and accessibility).
-- Review and accept this matrix with the project owner; explicitly mark each row as covered, partially covered, intentionally out of scope or approved gap.
-- Only after that acceptance, begin Phase 2 by defining the minimum reusable general concepts and relations. The current evidence does not authorize implementation.
+- At the time of this audit, obtain manual published-page evidence for the 42-file sample (HTML version, formulas, figures, links, responsive behavior, keyboard and accessibility).
+- At the time of this audit, review and accept this matrix with the project owner, explicitly marking each row as covered, partially covered, intentionally out of scope or approved gap. The later acceptance is recorded in #1732 and summarized in §14.11.
+- The intended gate was to begin Phase 2 only after that acceptance, by defining the minimum reusable general concepts and relations. The accepted delta and its delivery status are recorded in §14.11.
 
 
 
@@ -579,4 +579,19 @@ The current curriculum already follows a useful pattern: introduce a mathematica
 
 This does **not** imply a page per primitive. A compact, cross-linked treatment may be sufficient for several related objects. The appropriate unit of addition should be determined after the Phase 1 acceptance matrix, by identifying which general definitions or assumptions repeatedly have to be reconstructed by learners.
 
-No page, concept, relation, domain, route, destination, renderer, navigation entry or learner-facing source was changed. This is a source-level audit only. The 42-page published HTML review and explicit owner acceptance remain outstanding; Phase 1 remains open.
+No page, concept, relation, domain, route, destination, renderer, navigation entry or learner-facing source was changed in this audit tranche. At that time, the 42-page published HTML review and explicit owner acceptance remained outstanding; Phase 1 was then open. The subsequent Phase 1 closure and its precise scope are recorded in §14.11.
+
+### 14.11 Phase 1 closure and current decision status (2026-12-09)
+
+This update supersedes the provisional status statements in §14.9 ("Phase 1 decisions still required") and the final paragraph of §14.10. Those passages are retained as historical audit snapshots, but they no longer describe the current project state.
+
+**Phase 1 — coverage audit: accepted and closed.** Issue [#1732](https://github.com/JM-Brun/llm-lab/issues/1732) records owner acceptance on 2026-12-09 after the coverage inventory and static inspection of 50 published HTML pages. This acceptance does not claim that every page has passed a visual MathJax review or a complete manual mobile, keyboard and screen-reader audit. Those residual checks remain with their relevant page/accessibility work; they are not a reason to reopen Phase 1.
+
+**Phase 2 — minimal concept delta: approved, implementation pending delivery.** The accepted delta is implemented on [PR #2182](https://github.com/JM-Brun/llm-lab/pull/2182), adding `dot-product`, `cosine-similarity` and `scaling-laws`, plus the two approved `part-of` relations. The PR is still open and unmerged. Its Python/domain checks and Quarto render passed, but the test suite reported 903 passed and two failures: the French and English tracked interactive-map fragments are stale and must be regenerated with the canonical `site/tools/build_learning_map.py` generator. The generated fragments must not be edited by hand. Until that regeneration is committed and CI is green, Phase 2 is not delivered and issue #2178 remains open.
+
+**Phase 3A — curriculum and navigation design: in review.** Issue [#2183](https://github.com/JM-Brun/llm-lab/issues/2183) owns the design. The curriculum proposal is recorded in [PR #2189](https://github.com/JM-Brun/llm-lab/pull/2189), currently a draft. It specifies two independent pilot modules (linear algebra/geometry and probability/statistics), two LLM application tracks, a conditional calculus branch and deferred advanced topics. It does not implement the Foundations destination, navigation or lesson pages.
+
+**Phase 3B and Phase 4 remain gated.** Do not implement the new destination/navigation before Phase 2 is delivered and 3A is accepted. Do not create the pilot lessons before the 3B destination contract and implementation are validated. The existing `mathematical-foundations` page remains an LLM-specific synthesis in Deepen; it is not the general Foundations curriculum.
+
+The architecture decision remains unchanged: Foundations is a first-class destination, distinct from Deepen, and is not a prerequisite for Understand or Build. `docs/learning-path.md` is the canonical narrative curriculum; `data/guided-route.yml` remains exclusively the Understand route. No additional route registry, graph or domain is authorized by this status update.
+
