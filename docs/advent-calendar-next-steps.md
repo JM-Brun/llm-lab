@@ -301,3 +301,12 @@ Pour toute figure retenue : données/construction traçables ; distinction expli
 ### Correction de cohérence — porte 20
 
 L'inspection des SVG FR/EN du jour 20 a révélé deux défauts de représentation : plusieurs marqueurs ne coïncidaient pas avec les sommets des polylignes ; de plus, le panneau divergent utilisait une échelle verticale de 60 px par unité, contre 120 px par unité dans les deux autres panneaux, sans l'indiquer. [PR #2140](https://github.com/JM-Brun/llm-lab/pull/2140) regroupe les corrections : alignement des marqueurs, mention explicite de l'échelle ×0,5 dans les SVG et les textes alternatifs FR/EN. La récurrence et le récit restent inchangés. Les contrôles CI, Quarto site/browser et Secret Scanning de la PR sont maintenant tous en succès. La PR #2139, qui ne portait que l'alignement des marqueurs, a été fermée car son contenu est inclus dans #2140.
+
+
+## Portes 11–12 — contrôle du rendu des brouillons Deepen — 2026-12-09
+
+Les quatre pages FR/EN ont été créées et intégrées à main par la PR #2207. Elles restent volontairement hors de project.render et de la navigation publique : leur création ne vaut pas autorisation de publication.
+
+L'audit navigateur de la PR #2207 a couvert les quatre pages en desktop et mobile. Il n'a relevé ni erreur console ni débordement horizontal du viewport. L'inspection manuelle des captures a néanmoins détecté un défaut que les contrôles automatiques ne couvraient pas : les délimiteurs \\( ... \\) et \\[ ... \\] n'étaient pas interprétés par le pipeline Quarto du site ; les formules étaient absentes du rendu. Les tableaux à plusieurs colonnes de la page sur les connexions résiduelles étaient en outre trop comprimés sur mobile.
+
+La PR #2208 corrige les quatre pages : délimiteurs inline et display alignés sur la syntaxe $...$ / $$...$$ utilisée par les leçons existantes, et tableaux étroits remplacés par des listes structurées. Les contrôles Quarto et le nouvel audit navigateur doivent être verts avant de considérer le rendu comme validé. La revue scientifique et pédagogique par le propriétaire reste distincte de ces contrôles techniques.
