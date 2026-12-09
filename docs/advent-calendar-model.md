@@ -189,13 +189,27 @@ model:
 
 ### 2.1 État des modélisations individuelles
 
-- Porte 01 : modèle individuel dans `docs/advent-calendar-pilots/day-01-model.md`.
-- Porte 02 : modèle individuel dans `docs/advent-calendar-pilots/day-02-model.md`.
-- Porte 03 : modèle individuel dans `docs/advent-calendar-pilots/day-03-model.md`.
-- Porte 04 : modèle individuel dans `docs/advent-calendar-pilots/day-04-model.md` (concepts canoniques à réconcilier).
-- Les reconstructions de sources et comparaisons page–sources des trois portes restent dans le dossier historique consolidé ; les modèles conceptuels n’y sont plus propriétaires.
-- Portes 04 à 24 : vérifier l’existence d’une modélisation individuelle avant d’en créer une ; ne pas créer de doublon si une page de modélisation dédiée existe déjà.
-- Chaque nouvelle page de modélisation doit suivre le contrat **Content / Meta** et être liée à l’issue de la porte et à la présente modélisation commune.
+État vérifié sur `main` le 9 décembre 2026. La présence d'un modèle individuel ne vaut ni validation de la leçon associée ni approbation éditoriale de son propriétaire.
+
+| Porte(s) | Modèle individuel ou décision de réutilisation | État et réserve |
+|---|---|---|
+| 01–03 | `day-01-model.md` à `day-03-model.md` dans `docs/advent-calendar-pilots/` ; modèles extraits du dossier historique consolidé. | Présents ; conserver séparément la traçabilité des sources et les comparaisons page–sources. |
+| 04 | `day-04-model.md`. | Présent ; les concepts associés restent à réconcilier avec le registre, sans créer d'identifiant pour remplir le crosswalk. |
+| 05 | Aucun modèle localisé dans le chemin conventionnel `docs/advent-calendar-pilots/day-05-model.md` lors de l'audit. | Arbitrage et vérification de l'éventuelle autre localisation avant toute création ; ne pas déduire de l'absence au chemin conventionnel qu'aucun modèle n'existe. |
+| 06 | `day-06-model.md`, intégré par [PR #2165](https://github.com/JM-Brun/llm-lab/pull/2165). | Présent sur `main`. |
+| 07 | Réutilisation de `queries-keys-values` recommandée ; destination actuelle du manifeste dans Understand. | Exception à arbitrer par rapport au contrat de collection qui oriente normalement vers une histoire Deepen ; ne pas modifier le manifeste sans décision propriétaire. |
+| 08 | Réutilisation de la page canonique sur les distributions / histogrammes recommandée. | Pas de modèle distinct à créer par défaut ; décision de réutilisation à confirmer. |
+| 09 | Réutilisation de `decoding-strategies` sauf si l'objectif distinct exige la reconstruction explicite de Gibbs/Boltzmann, de la fonction de partition et de l'identité entropie-énergie libre. | Arbitrage de périmètre propriétaire requis avant de créer une page ou un modèle séparé. |
+| 10 | Réutilisation de `causal-masking` ; l'expérience de dépendance par retrait d'une entrée de masque relève plutôt de Practice. | Pas de modèle Deepen autonome recommandé en l'état. |
+| 11–12 | `day-11-model.md` et `day-12-model.md`, intégrés par [PR #2168](https://github.com/JM-Brun/llm-lab/pull/2168). | Modèles présents. Les pages Deepen proposées (Jacobien résiduel ; invariances LayerNorm/RMSNorm) restent soumises à arbitrage et ne sont pas créées. |
+| 13–16 | Réutilisation de `likelihood` / `vraisemblance` et `decoding-strategies` recommandée selon les sujets. | Audits des pages FR/EN effectués ; arbitrage propriétaire encore nécessaire avant de déclarer définitivement la réutilisation ou de créer un récit empirique distinct. |
+| 17–18 | Réutilisation des leçons canoniques de vraisemblance / log-vraisemblance. | Décision de réutilisation documentée dans les issues ; pas de modèle ou de leçon dupliquée. |
+| 19–20 | `day-19-model.md` et `day-20-model.md`, intégrés par [PR #2166](https://github.com/JM-Brun/llm-lab/pull/2166). | Modèles présents ; récits FR/EN déjà publiés. |
+| 21–22 | `day-21-model.md` et `day-22-model.md`, intégrés par [PR #2167](https://github.com/JM-Brun/llm-lab/pull/2167). | Modèles présents ; récits FR/EN déjà publiés. |
+| 23 | Réutilisation de `rag-memory-boundaries` recommandée. | L'audit ne justifie pas de récit ou de modèle Deepen supplémentaire. |
+| 24 | `day-24-model.md`, intégré par [PR #2167](https://github.com/JM-Brun/llm-lab/pull/2167). | Modèle présent ; pages FR/EN toujours planifiées et hors du rendu publié. Leur création reste une décision distincte. |
+
+Les modèles 06, 11–12, 19–22 et 24 suivent le contrat **Content / Meta** et renvoient à leur issue propriétaire. Les portes sans modèle dédié ne doivent pas en recevoir un automatiquement : une décision explicite de réutilisation ou un apport conceptuel distinct est nécessaire.
 
 ## 3. Contrôles de cohérence à maintenir
 
@@ -210,9 +224,11 @@ model:
 
 ## 4. Travail restant
 
-- Compléter le crosswalk conceptuel des 24 histoires dans #1513 à partir des modèles de page et des registres canoniques.
-- Extraire les modèles des portes 02 et 03 du dossier consolidé sans perdre les modèles de sources et la traçabilité.
-- Auditer les portes 04 à 24 pour identifier les modèles individuels déjà présents avant d’en créer.
-- Mettre à jour chaque modèle de page en même temps que les décisions éditoriales significatives de son issue.
-- Consommer les résultats des issues de page dans #1664 et #1513, sans recopier leurs checklists.
-- Terminer les contrôles de rendu, d’accessibilité et de compréhension apprenant avant toute déclaration de validation de collection.
+- Compléter et maintenir dans #1513 le crosswalk des 24 portes vers les concepts canoniques, les pages FR/EN et les décisions de réutilisation ; ne pas recopier les checklists des issues propriétaires.
+- Vérifier l'arbitrage de la porte 05 et l'éventuelle localisation alternative de son modèle avant toute création.
+- Faire trancher l'exception de destination de la porte 07, ainsi que les décisions de réutilisation encore ouvertes pour 08–09 et 13–16.
+- Conserver les décisions de réutilisation déjà documentées pour 10, 17–18 et 23 ; ne rouvrir ces sujets qu'en présence d'un apport distinct démontré.
+- Maintenir les modèles 06, 11–12, 19–22 et 24 synchronisés avec leurs issues propriétaires. Une fusion documentaire n'est pas une validation éditoriale des récits ou des pages planifiées.
+- Préserver les modèles individuels 02–03 et leur filiation avec les reconstructions de sources et comparaisons page–sources du dossier historique consolidé.
+- Terminer les contrôles de rendu et d'accessibilité qui relèvent des portes concernées ; la revue manuelle par le propriétaire et les tests de compréhension ne doivent jamais être déclarés accomplis sur la seule base de CI ou d'Axe.
+- Ne modifier les statuts du manifeste, `project.render`, les pages publiées ou la navigation qu'à la suite des décisions éditoriales et validations propres à ces objets.
