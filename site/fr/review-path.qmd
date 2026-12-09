@@ -1,5 +1,5 @@
 ---
-title: "Plan du parcours et fiches de révision"
+title: "Parcours de révision et fiches"
 description-meta: "Présente pour chaque leçon centrale du parcours Understand ses acquis mobilisés, son périmètre, l’acquis visé et le contenu de sa fiche."
 keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
 lang: fr
@@ -22,9 +22,9 @@ related: []
 tags: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
 -->
 
-Choisissez une étape pour retrouver les idées à maîtriser et les réviser avec une question corrigée. Les liens sous **Acquis mobilisés** renvoient aux leçons qui fournissent les connaissances utilisées à l’étape indiquée.
+Ce parcours de révision reprend les neuf étapes et les vingt leçons centrales du parcours Understand, dans le même ordre. Choisissez une étape pour retrouver les idées à maîtriser et les réviser avec une question corrigée. Les liens sous **Acquis mobilisés** renvoient aux leçons qui fournissent les connaissances utilisées à l’étape indiquée. Pour l’explication complète, revenez à la leçon canonique ; les exercices détaillés, calculs, activités de code et expériences restent dans Practice & experiment.
 
-[Parcours guidé et ressources facultatives](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
+[Parcours Understand et ressources facultatives](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
 
 **Cartes de rappel visuel pour s’auto-tester**
 
