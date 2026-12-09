@@ -31,6 +31,8 @@ tags: ["type:concept-lesson", "destination:understand", "topic:embedding-space",
 
 ::: {.chapter-lead}
 After tokenization, the model receives an ordered sequence of **integer token IDs**. Each ID selects a row of the **embedding matrix** and the learned vector stored there: this is **lookup**. The matrix values are model parameters adjusted during training; the tokenizer supplies IDs but does not compute these vectors.
+
+In this lesson, $d$ denotes the width of a vector returned by lookup. In the project's reference GPT, this width coincides with the residual-stream width: $d=d_{model}$. Shape $(T,d)$ describes one sequence; with a batch, it becomes $(B,T,d)$.
 :::
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Learning outcomes"}

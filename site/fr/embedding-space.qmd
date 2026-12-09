@@ -31,6 +31,8 @@ tags: ["type:concept-lesson", "destination:understand", "topic:embedding-space",
 
 ::: {.chapter-lead}
 Après la tokenisation, le modèle reçoit une séquence ordonnée d’**IDs entiers**. Chaque ID sélectionne une ligne de la **matrice de plongements** (*embedding matrix*) et le vecteur appris qui y est stocké : c’est le **lookup**. Les valeurs de cette matrice sont des paramètres du modèle, ajustés pendant l’entraînement ; le tokenizer fournit les IDs, mais ne calcule pas ces vecteurs.
+
+Dans cette leçon, $d$ désigne la largeur d’un vecteur obtenu par lookup. Pour le GPT de référence du projet, cette largeur coïncide avec celle du flux résiduel : $d=d_{model}$. La forme $(T,d)$ décrit une séquence seule ; avec un batch, elle devient $(B,T,d)$.
 :::
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Objectifs d’apprentissage"}

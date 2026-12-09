@@ -52,6 +52,8 @@ These conventions are common:
 - $H$: number of attention heads;
 - $d_h$: dimension per head, often with $D=H d_h$.
 
+Here, $D$ generically denotes the hidden dimension and $d$ the embedding-vector width. In the project's reference GPT, these widths coincide with the residual-stream width: $D=d=d_{model}$. This equality describes that configuration, not a universal constraint. Shape $(T,d)$ describes a sequence without a batch axis; $(B,T,d)$ adds that axis.
+
 Hidden activations often have shape $(B,T,D)$, logits $(B,T,V)$, and multi-head attention representations may have shape $(B,H,T,d_h)$. These conventions are common but not universal: read function contracts and verify actual shapes.
 
 | Model object | Typical shape | Interpretation |

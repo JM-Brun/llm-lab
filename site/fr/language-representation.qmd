@@ -169,9 +169,9 @@ flowchart TD
 | $V$ | Nombre de tokens du vocabulaire | IDs valides, lignes de $E$, classes de sortie |
 | $T$ | Nombre de positions dans la séquence | Axes des activations, attention, masque causal |
 | $d_{model}$ | Largeur du flux résiduel | Embeddings, états cachés, interfaces des blocs |
-| $H_q$ | Nombre de têtes de requête | Décomposition de l'attention ; dimension de Q |
-| $H_{kv}$ | Nombre de têtes clés/valeurs | Dimension de K et V ; égale à $H_q$ en MHA, plus petite en GQA/MQA |
-| $d_{head}$ | Largeur d'une tête | Projections Q, K et V |
+| $H_q$ | Nombre de têtes de requête | Décomposition de l'attention ; dimension de Q ([projections Q/K/V](queries-keys-values.qmd)) |
+| $H_{kv}$ | Nombre de têtes clés/valeurs | Dimension de K et V ; égale à $H_q$ en MHA, plus petite en GQA/MQA ([projections Q/K/V](queries-keys-values.qmd), [variantes GQA/MQA](queries-keys-values-advanced.qmd)) |
+| $d_{head}$ | Largeur d'une tête | Projections Q, K et V ([dérivation et variantes](queries-keys-values-advanced.qmd)) |
 | $d_{ff}$ | Largeur intermédiaire du MLP | Activations internes du MLP |
 | $N_{layers}$ | Nombre de blocs empilés | Profondeur du réseau, pas un axe d'activation |
 
