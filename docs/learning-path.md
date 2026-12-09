@@ -103,7 +103,7 @@ A randomly initialized GPT can demonstrate the mechanics of inference before it 
 
 ## Reader-facing map: understand → guided build → deepen → practice
 
-This crosswalk connects the public conceptual course to the guided build and optional deep dives. It is a **status-aware map**, not a claim that every lifecycle stage already has a complete lesson or implementation. The sidebar separates the conceptual course, the guided build entry point, optional deep dives, and practice. The mathematical-foundations page remains an optional LLM-specific orientation map in Deepen (Approfondir), linked from the Understand learning sequence rather than placed before the Transformer overview. It exposes existing canonical content; planned stages remain visible here as gaps rather than as empty or misleading links. The navigation coordination is tracked in [issue #130](https://github.com/JM-Brun/llm-lab/issues/130); the three-depth curriculum map was consolidated by [#87](https://github.com/JM-Brun/llm-lab/issues/87) (closed, PR #336) and is maintained here and in [content-section-mapping.md](content-section-mapping.md).
+This crosswalk connects the public conceptual course to the guided build and optional deep dives. It is a **status-aware map**, not a claim that every lifecycle stage already has a complete lesson or implementation. The sidebar separates the conceptual course, the guided build entry point, optional deep dives, and practice. The existing `mathematical-foundations` page remains an optional **LLM-specific synthesis** in Deepen (Approfondir): it connects logits, probabilities, likelihood, loss and gradients, but it is not the general mathematical Foundations curriculum. The new Foundations destination is a separate first-class learning space for reusable mathematical foundations and their transfer to LLM mechanisms. Neither destination is a prerequisite for Understand or Build. The navigation coordination for the existing three-depth map is tracked in [issue #130](https://github.com/JM-Brun/llm-lab/issues/130); the three-depth curriculum map was consolidated by [#87](https://github.com/JM-Brun/llm-lab/issues/87) (closed, PR #336) and is maintained here and in [content-section-mapping.md](content-section-mapping.md).
 
 | Lifecycle question | Panorama / current navigation | Guided-build milestone | Existing canonical pages (FR / EN) | Status and owner |
 |---|---|---|---|---|
@@ -402,3 +402,103 @@ A learner may enter Build directly and use concise local explanations, notation 
 - Deepen pages are optional and may serve either path; each must state which question it deepens and whether it is useful to Theory, Build or both.
 - Practice activities identify their target path(s), prerequisites and evidence. They are not automatically prerequisites for either route.
 - The concept graph and computational graph describe knowledge and computation respectively; neither determines the order of both paths.
+
+
+## Path C — Foundations: general mathematics for understanding LLMs
+
+Foundations is a **first-class learning destination**, distinct from Understand, Build and Deepen. Its purpose is to teach reusable mathematical ideas, then make explicit where and how an LLM uses them. It is not a prerequisite gate: a learner may enter Understand or Build directly, and Foundations modules remain independently accessible.
+
+The curriculum has two parallel mathematical pilot modules, two cross-cutting LLM application tracks, and an optional advanced branch. It is not one linear sequence. The curriculum is maintained here in Markdown; `data/guided-route.yml` remains exclusively the Understand route. No second route registry or graph is introduced.
+
+### C1. Pilot module — Linear algebra and geometry
+
+**Purpose.** Give learners a reusable language for vectors, matrices and transformations, sufficient to reason about representations and Transformer computation without turning the module into a complete university linear-algebra course.
+
+**Strict prerequisites.** Arithmetic with real numbers, fractions and elementary algebraic expressions. Coordinate systems and the geometric interpretation of vectors are introduced in the module; no prior calculus is required.
+
+**Sequence.** Vectors and component-wise operations → linear combinations → matrices and matrix products → bases and dimension → linear maps and their matrix representations → affine maps → Euclidean dot product, norms, angles and projections.
+
+**Observable outcomes.** A learner can:
+- distinguish a vector from its coordinate representation and check whether two vectors can be combined;
+- calculate a linear combination and a matrix–vector product, checking dimensions at each step;
+- explain that a matrix represents a linear map in chosen bases, rather than being the map independently of those bases;
+- distinguish a linear transformation from an affine transformation, including a layer (xW+b) when (b\ne0);
+- interpret the Euclidean dot product geometrically and distinguish it from the more general notion of an inner product;
+- explain what normalization changes and why a zero vector cannot be normalized;
+- distinguish the number of axes of a software array from the algebraic rank of a matrix.
+
+**LLM transfer.** The module supplies the general mathematical language used by the existing [embedding-space lesson](../site/en/embedding-space.qmd) ([FR](../site/fr/embedding-space.qmd)), [tensor-shape reference](../site/en/tensors.qmd) ([FR](../site/fr/tensors.qmd)), [cosine-similarity lesson](../site/en/cosine-similarity.qmd) ([FR](../site/fr/cosine-similarity.qmd)), [scaled-dot-product attention](../site/en/scaled-dot-product-attention.qmd) ([FR](../site/fr/scaled-dot-product-attention.qmd)) and [attention-score scaling derivation](../site/en/attention-score-scaling.qmd) ([FR](../site/fr/attention-score-scaling.qmd)). These remain the canonical owners of their LLM-specific mechanisms; Foundations adds transferable mathematics rather than copying their explanations.
+
+**Resource status.** General module: to create. LLM application pages: existing and to be linked. No new concept identity is authorized merely by listing a topic in this curriculum.
+
+### C2. Pilot module — Probability and statistics
+
+**Purpose.** Establish the general probabilistic language needed to reason about distributions, uncertainty and the assumptions used in Transformer derivations.
+
+**Strict prerequisites.** Fractions, finite sums and products, and elementary algebra. No calculus or measure theory is required for the pilot.
+
+**Sequence.** Random experiment → random variable and realization → probability law → expectation → variance → independence and covariance → joint, marginal and conditional distributions.
+
+**Observable outcomes.** A learner can:
+- distinguish an experiment, a random variable, one realization and the variable's probability law;
+- calculate probabilities, expectation and variance in a finite discrete example;
+- explain the difference between a marginal and a conditional distribution;
+- distinguish independence from zero covariance, and give the reason covariance zero does not generally imply independence;
+- expand the variance of a sum and identify the covariance terms;
+- state which assumptions are needed in a derivation and distinguish an illustrative model from an empirical claim about trained activations.
+
+**LLM transfer.** The module connects to the existing [next-token probability lesson](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)), [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)) and [attention-score scaling derivation](../site/en/attention-score-scaling.qmd) ([FR](../site/fr/attention-score-scaling.qmd)). In particular, the latter derives a score-variance result under explicit centering, unit-variance and independence assumptions. The curriculum must not imply that these assumptions are automatically satisfied by activations in a trained Transformer.
+
+**Resource status.** General module: to create. LLM application pages: existing and to be linked. The existing categorical next-token distribution remains the canonical LLM-specific explanation; it is not replaced by a generic probability page.
+
+### C3. LLM application track — Mathematics of the Transformer
+
+This is a **many-to-many transfer map**, not a third general-mathematics course. It links the linear-algebra module to:
+- token IDs and embedding-table lookup;
+- vector representations and contextualized hidden states;
+- tensor shapes, axes and matrix products;
+- Q/K/V projections and affine transformations;
+- dot-product scores, scaling, softmax and value aggregation;
+- residual paths and MLP projections.
+
+The canonical explanations remain in the existing Understand, Deepen and Build resources. The application track should state which mathematical object enters each operation, its shape, the transformation applied, and the output passed to the next operation. It must not reproduce full page explanations.
+
+### C4. LLM application track — Mathematics of prediction and learning
+
+This track connects probability/statistics and the existing differential-calculus treatment to:
+- conditional next-token distributions and autoregressive factorization;
+- target probabilities, sequence likelihood and log-likelihood;
+- entropy, cross-entropy, NLL and loss aggregation;
+- gradients, backpropagation, optimizer updates and validation.
+
+Canonical pages remain [probabilities](../site/en/probabilities.qmd) ([FR](../site/fr/probabilites.qmd)), [language-modeling mathematics](../site/en/language-modeling-math.qmd) ([FR](../site/fr/language-modeling-math.qmd)), [entropy](../site/en/entropy.qmd) ([FR](../site/fr/entropy.qmd)), [gradients](../site/en/gradients.qmd) ([FR](../site/fr/gradients.qmd)) and the existing scoring/training lessons. This track exposes their mathematical dependencies and distinctions; it does not duplicate their derivations.
+
+### C5. Conditional and deferred branches
+
+**Differential calculus and optimization are conditional, not part of the initial pilot.** The existing gradient lesson and its exercises already introduce partial derivatives, the chain rule, backpropagation and a Jacobian application. A separate general module should be proposed only if learner evidence identifies a specific transfer gap that these resources do not address. Keep the distinction between the probability chain rule (factorization of a joint distribution) and the differential chain rule (derivative of a composition) explicit.
+
+The following remain outside the pilot:
+- general mathematical tensor theory (the existing tensor page is a software-array and shape reference);
+- numerical analysis beyond the applied stability examples already taught;
+- a comprehensive optimization course;
+- advanced theory of approximation, expressivity, generalization, overparameterization, learning dynamics, representation geometry, information/compression and scaling laws.
+
+These subjects may become optional advanced resources when a concrete learner or research need is demonstrated. They are not prerequisites for Understand, Build or a small from-scratch GPT.
+
+### C6. Curriculum maintenance and acceptance
+
+For every new general Foundations resource, the implementation issue must specify:
+1. the learner question and observable outcomes;
+2. strict prerequisites separately from recommended prior knowledge;
+3. definitions, notation, hypotheses and scope limits;
+4. a derivation with dimension/shape checks where relevant;
+5. a hand-computable example and a numerical/code check where useful;
+6. at least one explicit transfer to an LLM mechanism, with links to the canonical owner pages;
+7. counterexamples or failure cases for common overgeneralizations;
+8. references and licensing/provenance;
+9. mathematical and pedagogical equivalence between FR and EN versions;
+10. rendered-equation and responsive/accessibility checks.
+
+Exercises belong in Practice and should be linked from the module; they do not become hidden prerequisites. The pilot should be reviewed before adding the conditional or advanced branches.
+
+**Current status (2026-12-09).** The architecture and coverage audit are accepted in [#1732](https://github.com/JM-Brun/llm-lab/issues/1732). The minimal concept-registry delta is being delivered separately in [#2182](https://github.com/JM-Brun/llm-lab/pull/2182). This section specifies the curriculum; it does not claim that the Foundations destination, its navigation, or the two general pilot modules have been implemented or published. Their implementation remains gated by the completion of the concept delta and the 3A design review in [#2183](https://github.com/JM-Brun/llm-lab/issues/2183).
