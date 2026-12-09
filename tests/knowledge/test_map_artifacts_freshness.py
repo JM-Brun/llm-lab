@@ -89,9 +89,7 @@ def test_tracked_interactive_map_matches_renderer(language: str) -> None:
     actual_review_page = next(page for page in actual_json["pages"] if page["id"] == page_id)
     expected_review_page = next(page for page in expected_json["pages"] if page["id"] == page_id)
     review_fields = ("title", "scope", "purpose", "destination")
-    assert {
-        field: actual_review_page[field] for field in review_fields
-    } == {
+    assert {field: actual_review_page[field] for field in review_fields} == {
         field: expected_review_page[field] for field in review_fields
     }, (
         f"Stale Review page metadata in map JSON: {json_fragment}. Regenerate with "
