@@ -1,11 +1,9 @@
 # Parcours « Comprendre les LLM » — synthèse et audit de navigation
 
-**Statut :** note d'audit éditorial et proposition d'évolution  
-**Date :** 2026-11-13  
-**Périmètre :** point d'entrée français, panorama LLM, navigation latérale, parcours guidé et carte des ressources.
+**Statut du document :** synthèse d'orientation issue d'un audit daté du 13–21 novembre 2026 ; ce n'est pas un registre de tâches ni un état courant des validations.  
+**Périmètre historique :** point d'entrée français, panorama LLM, navigation latérale, parcours guidé et carte des ressources.
 
-Cette note est fondée sur les sources du dépôt : `site/index.qmd`, `site/fr/learning-map.qmd`, `site/fr/llm-overview.qmd`, `site/fr/generation.qmd`, `data/guided-route.yml`, `docs/learning-path.md`, `docs/content-section-mapping.md` et `docs/information-architecture.md`. Il s'agit d'un audit éditorial des sources, pas encore d'une validation visuelle desktop/mobile ou d'un test utilisateur.
-
+**État courant à consulter :** [docs/learning-path.md](learning-path.md) définit le parcours ; [docs/curriculum-main-route-remaining-work.md](curriculum-main-route-remaining-work.md) route les travaux restants ; l'audit page par page et ses corrections sont coordonnés par [#2145](https://github.com/JM-Brun/llm-lab/issues/2145). Les propositions et checklists datées ci-dessous expliquent les constats d'origine et ne doivent pas être relancées sans revalidation.
 <a id="understand-route-follow-up"></a>
 
 ## État et travail restant au 21 novembre 2026
