@@ -39,13 +39,13 @@ Cette page suppose connue l'anatomie générale d'un [bloc Transformer](transfor
 
 ## 1. D'un raccourci à un Jacobien local {#jacobian-local}
 
-Considérons un bloc résiduel qui transforme un état (x_l\) :
+Considérons un bloc résiduel qui transforme un état \(x_l\) :
 
 \[
 x_{l+1}=x_l+F_l(x_l).
 \]
 
-L'état (x_l\) peut être un vecteur d'activations. La fonction (F_l\) regroupe ici la branche transformée du bloc ; son détail architectural n'est pas nécessaire pour calculer la dérivée.
+L'état \(x_l\) peut être un vecteur d'activations. La fonction \(F_l\) regroupe ici la branche transformée du bloc ; son détail architectural n'est pas nécessaire pour calculer la dérivée.
 
 Le Jacobien décrit la variation locale de la sortie par rapport à l'entrée. En dérivant chaque terme de la somme :
 
@@ -55,19 +55,19 @@ Le Jacobien décrit la variation locale de la sortie par rapport à l'entrée. E
  +\frac{\partial F_l(x_l)}{\partial x_l}.
 \]
 
-Or la dérivée de l'identité est la matrice identité (I\). En notant (J_{F_l}(x_l)\) le Jacobien de la branche transformée, on obtient :
+Or la dérivée de l'identité est la matrice identité \(I\). En notant \(J_{F_l}(x_l)\) le Jacobien de la branche transformée, on obtient :
 
 \[
 \boxed{J_l=I+J_{F_l}(x_l).}
 \]
 
-Le terme (I\) est la traduction différentielle du chemin identité. Il ajoute à la dérivée de la branche transformée une contribution directe entre l'entrée et la sortie du bloc.
+Le terme \(I\) est la traduction différentielle du chemin identité. Il ajoute à la dérivée de la branche transformée une contribution directe entre l'entrée et la sortie du bloc.
 
-Cela ne signifie pas que le Jacobien est « proche de l'identité » dans tous les cas. Tout dépend de (J_{F_l}(x_l)\) : ses valeurs propres, ses valeurs singulières, ses directions et son amplitude peuvent renforcer, réduire ou annuler la contribution identité.
+Cela ne signifie pas que le Jacobien est « proche de l'identité » dans tous les cas. Tout dépend de \(J_{F_l}(x_l)\) : ses valeurs propres, ses valeurs singulières, ses directions et son amplitude peuvent renforcer, réduire ou annuler la contribution identité.
 
 ## 2. Plusieurs blocs : un produit ordonné {#composition-jacobians}
 
-Pour (L\) blocs successifs, la règle de chaîne donne :
+Pour \(L\) blocs successifs, la règle de chaîne donne :
 
 \[
 J_{\mathrm{total}}
@@ -81,11 +81,11 @@ Chaque Jacobien local est évalué à l'état effectivement atteint par le rése
 J_l=I+J_{F_l}(x_l).
 \]
 
-L'ordre du produit compte. Les matrices ne commutent pas en général, et les Jacobiennes peuvent varier d'un bloc à l'autre parce que les états (x_l\) changent. On ne peut donc pas remplacer ce produit par ((I+J_F)^L\) sans hypothèses supplémentaires — par exemple, une même transformation linéaire à chaque couche.
+L'ordre du produit compte. Les matrices ne commutent pas en général, et les Jacobiennes peuvent varier d'un bloc à l'autre parce que les états \(x_l\) changent. On ne peut donc pas remplacer ce produit par \((I+J_F)^L\) sans hypothèses supplémentaires — par exemple, une même transformation linéaire à chaque couche.
 
 ### Du Jacobien du passage avant au gradient
 
-Avec la convention des gradients colonnes, posons (g_l=\nabla_{x_l}\mathcal L\), où (mathcal L\) est la perte. La rétropropagation applique la transposée du Jacobien local :
+Avec la convention des gradients colonnes, posons \(g_l=\nabla_{x_l}\mathcal L\), où \(mathcal L\) est la perte. La rétropropagation applique la transposée du Jacobien local :
 
 \[
 g_l=J_l^{\mathsf T}g_{l+1}.
@@ -99,16 +99,16 @@ g_l=J_l^{\mathsf T}g_{l+1}.
 
 Il faut distinguer deux objets :
 
-- (J_{\mathrm{total}}=\partial x_L/\partial x_0\) décrit la dérivée du passage avant ;
-- (J_{\mathrm{total}}^{\mathsf T}\) est l'opérateur qui propage le gradient colonne pendant le passage arrière.
+- \(J_{\mathrm{total}}=\partial x_L/\partial x_0\) décrit la dérivée du passage avant ;
+- \(J_{\mathrm{total}}^{\mathsf T}\) est l'opérateur qui propage le gradient colonne pendant le passage arrière.
 
 Le raccourci intervient donc dans le produit de Jacobiennes du réseau. Il ne constitue pas une opération supplémentaire de l'inférence : son effet sur les gradients apparaît lorsque l'on différentie la perte.
 
 ## 3. Un témoin scalaire qui empêche les conclusions trop rapides {#scalar-counterexamples}
 
-Réduisons volontairement le problème à une dimension et supposons que chaque bloc applique la même transformation linéaire (F(x)=ax\).
+Réduisons volontairement le problème à une dimension et supposons que chaque bloc applique la même transformation linéaire \(F(x)=ax\).
 
-Sans raccourci, un bloc multiplie l'état par (a\), et sa dérivée vaut (a\). Avec raccourci :
+Sans raccourci, un bloc multiplie l'état par \(a\), et sa dérivée vaut \(a\). Avec raccourci :
 
 \[
 y=x+F(x)=(1+a)x,
@@ -116,7 +116,7 @@ y=x+F(x)=(1+a)x,
 \frac{dy}{dx}=1+a.
 \]
 
-Après (L\) blocs identiques, les facteurs de dérivation sont donc :
+Après \(L\) blocs identiques, les facteurs de dérivation sont donc :
 
 \[
 \text{sans raccourci : }a^L,
@@ -126,15 +126,15 @@ Après (L\) blocs identiques, les facteurs de dérivation sont donc :
 
 Ce cas est volontairement simplifié : il permet de tester l'argument, pas de simuler un Transformer entraîné.
 
-| Valeur de (a\) | Sans raccourci | Avec raccourci | Ce que montre le cas |
+| Valeur de \(a\) | Sans raccourci | Avec raccourci | Ce que montre le cas |
 |---:|---:|---:|---|
-| (0.1\) | (0.1^L\to0\) | (1.1^L\to\infty\) | La disparition devient une amplification non bornée. |
-| (-0.9\) | (0.9^L\to0\) en magnitude | (0.1^L\to0\) | Le gradient disparaît plus vite avec le raccourci. |
-| (-1\) | ((-1)^L\) | (0\) dès le premier bloc | Le Jacobien résiduel d'un bloc est nul. |
+| \(0.1\) | \(0.1^L\to0\) | \(1.1^L\to\infty\) | La disparition devient une amplification non bornée. |
+| \(-0.9\) | \(0.9^L\to0\) en magnitude | \(0.1^L\to0\) | Le gradient disparaît plus vite avec le raccourci. |
+| \(-1\) | \((-1)^L\) | \(0\) dès le premier bloc | Le Jacobien résiduel d'un bloc est nul. |
 
-Le premier cas est parfois présenté comme l'illustration du bénéfice résiduel. Il faut préciser le critère : le raccourci évite ici une décroissance vers zéro, mais au prix d'une amplification exponentielle. Le deuxième cas est un contre-exemple direct à l'idée que le chemin identité protège toujours le gradient. Le troisième montre qu'une branche dont le Jacobien vaut (-I\) peut annuler exactement le terme identité.
+Le premier cas est parfois présenté comme l'illustration du bénéfice résiduel. Il faut préciser le critère : le raccourci évite ici une décroissance vers zéro, mais au prix d'une amplification exponentielle. Le deuxième cas est un contre-exemple direct à l'idée que le chemin identité protège toujours le gradient. Le troisième montre qu'une branche dont le Jacobien vaut \(-I\) peut annuler exactement le terme identité.
 
-Ces résultats ne sont pas des anomalies de calcul : ils découlent directement de (I+J_F\). Le raccourci ajoute une contribution ; il ne contraint pas à lui seul le spectre du Jacobien résultant.
+Ces résultats ne sont pas des anomalies de calcul : ils découlent directement de \(I+J_F\). Le raccourci ajoute une contribution ; il ne contraint pas à lui seul le spectre du Jacobien résultant.
 
 ## 4. Pourquoi le cas vectoriel est plus riche
 
@@ -147,7 +147,7 @@ Dans un réseau réel, les activations sont des vecteurs et les Jacobiennes des 
 
 Une valeur propre isolée ne suffit pas toujours à caractériser l'amplification d'un produit de matrices non normales. De même, un chemin identité présent dans chaque bloc ne garantit pas que le produit complet conserve toutes les directions ni que sa norme reste bornée.
 
-Les connexions résiduelles peuvent faciliter l'optimisation en fournissant une voie directe supplémentaire. Mais l'identité (J_l=I+J_{F_l}(x_l)\) ne démontre ni l'absence de *vanishing gradients*, ni l'absence d'*exploding gradients*, ni la convergence de l'entraînement.
+Les connexions résiduelles peuvent faciliter l'optimisation en fournissant une voie directe supplémentaire. Mais l'identité \(J_l=I+J_{F_l}(x_l)\) ne démontre ni l'absence de *vanishing gradients*, ni l'absence d'*exploding gradients*, ni la convergence de l'entraînement.
 
 ## 5. Ne pas confondre trois niveaux d'explication
 
@@ -161,7 +161,7 @@ Le choix de normalisation et son placement sont encore une autre question. [Laye
 
 ## À retenir
 
-1. Pour (x_{l+1}=x_l+F_l(x_l)\), le Jacobien local est (J_l=I+J_{F_l}(x_l)\).
+1. Pour \(x_{l+1}=x_l+F_l(x_l)\), le Jacobien local est \(J_l=I+J_{F_l}(x_l)\).
 2. Sur plusieurs blocs, les Jacobiennes se multiplient dans l'ordre de la règle de chaîne et sont évaluées aux états successifs.
 3. Avec des gradients colonnes, la rétropropagation utilise la transposée du Jacobien total.
 4. Le témoin scalaire montre amplification, disparition accélérée et annulation : le raccourci n'offre aucune garantie universelle de stabilité.
