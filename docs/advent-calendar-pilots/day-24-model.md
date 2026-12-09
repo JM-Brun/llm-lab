@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de la leçon Deepen planifiée du jour 24.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1689 — quantification](https://github.com/JM-Brun/llm-lab/issues/1689).  
-**Pages QMD FR/EN :** \`site/{fr,en}/quantization.qmd\` (actuellement \`status: planned\`).  
-**Statut du manifeste :** \`page_status: create\` — proposition, pas publication ni approbation éditoriale.
+**Pages QMD FR/EN :** `site/{fr,en}/quantization.qmd` (actuellement `status: planned`).  
+**Statut du manifeste :** `page_status: create` — proposition, pas publication ni approbation éditoriale.
 
 ## 1. Content — représentation de la leçon
 
@@ -39,10 +39,10 @@ Le parcours distingue ensuite :
 ### 1.4 Noyau conceptuel et relations
 
 **Concept canonique associé :**
-- \`quantization\` — réduction de la précision numérique utilisée pour représenter poids ou activations, afin de diminuer stockage ou coûts d'exécution.
+- `quantization` — réduction de la précision numérique utilisée pour représenter poids ou activations, afin de diminuer stockage ou coûts d'exécution.
 
 **Concept canonique mobilisé comme contexte :**
-- \`model-compression\` — famille plus large dans laquelle la quantification constitue une méthode parmi d'autres.
+- `model-compression` — famille plus large dans laquelle la quantification constitue une méthode parmi d'autres.
 
 **Relations explicatives à préserver :**
 - pour une quantification affine, \(q=\operatorname{clip}(\operatorname{round}(x/s)+z)\) et \(\hat{x}=s(q-z)\) ;
@@ -88,8 +88,8 @@ Le contre-factuel \(s=1.73/7\approx0.24714\) évite ici le clipping et donne une
 | Destination | Contenu |
 |---|---|
 | Cette leçon | Quantification symétrique, paramètres de reconstruction, exemple 4 bits, erreurs, calibration et limites de déploiement |
-| \`compression-revision\` | Vue d'ensemble des méthodes de compression et budgets mémoire |
-| \`llm-computational-complexity\` | Coûts mémoire/calcul et parallélisme |
+| `compression-revision` | Vue d'ensemble des méthodes de compression et budgets mémoire |
+| `llm-computational-complexity` | Coûts mémoire/calcul et parallélisme |
 | Documentation runtime | Compatibilité des formats, kernels, versions logicielles et matériels |
 
 Ne pas présenter le petit exemple comme un benchmark de quantification d'un LLM. Ne pas prétendre que MAE/MSE prédisent la perplexité ou la qualité de génération. Ne pas promettre une accélération proportionnelle au nombre de bits. Ne pas assimiler GPTQ, AWQ et SmoothQuant.
@@ -138,7 +138,7 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit le document de modélisation ; les pages FR/EN restent \`status: planned\` et le manifeste \`page_status: create\` jusqu'aux décisions et validations distinctes.
+- `model.status: in-progress` décrit le document de modélisation ; les pages FR/EN restent `status: planned` et le manifeste `page_status: create` jusqu'aux décisions et validations distinctes.
 - Conserver les cinq valeurs, codes, reconstructions et métriques exacts en FR/EN.
 - Garder explicites la plage étroite \([-7,7]\), le zéro-point nul, l'arrondi puis clipping et la déquantification.
 - Le stockage int8 du code de démonstration n'est pas un packing INT4.
