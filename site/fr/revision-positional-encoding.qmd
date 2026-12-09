@@ -55,7 +55,7 @@ Non. RoPE applique des rotations dépendant de la position aux vecteurs requête
 
 </details>
 
-### Une deuxième question pour vérifier la distinction
+### Distinguer visibilité causale et position explicite
 
 Le masque causal suffit-il à indiquer la position absolue de chaque token ?
 
