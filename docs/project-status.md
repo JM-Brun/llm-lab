@@ -2,6 +2,60 @@
 
 This is a high-level inventory; the [learning path](learning-path.md) owns curriculum order, module-level status, and evidence, while the [roadmap](roadmap.md) owns priorities. The [critical project evaluation (2026-12-03)](audits/critical-project-evaluation-2026-12-03.md) is a strategic diagnosis, not a status registry or parallel backlog. Update this summary when the underlying evidence or scope changes. A historical snapshot in either document is not a replacement for the current inventory.
 
+## Current handoff — 2026-12-09
+
+This handoff supersedes the 2026-12-08 snapshot below. It is a routing summary, not a second backlog: GitHub issues remain authoritative for scope, acceptance criteria, dependencies and task state. The operational entry points for Understand and the calendar were reconciled in merged PRs [#2187](https://github.com/JM-Brun/llm-lab/pull/2187) and [#2191](https://github.com/JM-Brun/llm-lab/pull/2191).
+
+### 1. Understand and Review
+
+- **Understand:** nine conceptual stages, 20 canonical lessons and the `language-representation` bridge. The source-level audit covers 21/21 bilingual page pairs. The current ownership map and completion criteria are documented in [`curriculum-main-route-remaining-work.md`](curriculum-main-route-remaining-work.md).
+- **Remaining owners:** [#2145](https://github.com/JM-Brun/llm-lab/issues/2145) for page-level audit follow-through; [#2127](https://github.com/JM-Brun/llm-lab/issues/2127) for the published text-to-representations continuity check; [#1729](https://github.com/JM-Brun/llm-lab/issues/1729) for route-wide visual review and the MathJax investigation; [#337](https://github.com/JM-Brun/llm-lab/issues/337) for the rendered curriculum/map/menu crosswalk.
+- **Review:** the structural projection is implemented under closed #1541. [PR #2190](https://github.com/JM-Brun/llm-lab/pull/2190) clarifies the reader-facing entry point; its current CI run must complete before merge. [#2188](https://github.com/JM-Brun/llm-lab/issues/2188) owns the published FR/EN rendering and Review-specific keyboard checks.
+- **Deferred owner-led evidence:** [#1905](https://github.com/JM-Brun/llm-lab/issues/1905) editorial sign-off; [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) manual Q/K/V and computational-spine accessibility; [#1928](https://github.com/JM-Brun/llm-lab/issues/1928) menu/resource-map accessibility; [#1914](https://github.com/JM-Brun/llm-lab/issues/1914) timed reading calibration. External learner studies #447 and #1902 are not planned. Do not claim learner mastery or measured learning effects.
+
+### 2. Build
+
+[#78](https://github.com/JM-Brun/llm-lab/issues/78) remains the sole G0–G9 crosswalk. The five reader-facing Build visits are not equivalent to completion of all implementation milestones.
+
+- G1 text-to-ID inference adapter is integrated; G1b corpus/tokenizer preparation remains incomplete.
+- G2 shifted input/target windows are implemented; full corpus packing, padding, batching and masking remain incomplete.
+- G3–G7 provide the tested NumPy forward/inference path with random weights; this is not trained language generation.
+- G8 remains unimplemented and exclusively owned by [#656](https://github.com/JM-Brun/llm-lab/issues/656), behind its private prerequisite-review gate. Do not start implementation or bypass that gate.
+- G9 validation tooling is integrated, but published GPT-2 checkpoint and tokenizer evidence remains outstanding under [#2143](https://github.com/JM-Brun/llm-lab/issues/2143); the previous attempt was blocked by network/DNS access to Hugging Face. E1 task evaluation remains distinct from checkpoint parity.
+
+### 3. Advent Calendar
+
+[#1513](https://github.com/JM-Brun/llm-lab/issues/1513) remains the collection owner. The operational sequence and destination invariant are in [`advent-calendar-next-steps.md`](advent-calendar-next-steps.md); PR #2191 is merged.
+
+The collection contract still requires 24 distinct, autonomous Deepen stories and effective destinations. Doors 07 and 13–18 remain unresolved at collection level; the new Days 14–16 arbitration explicitly rejects duplicate pages or automatic completion by shared-page reuse. The owner must decide whether to reframe a door around a distinct contribution or revise the collection slate/contract. Do not change the manifest merely to make the count appear complete.
+
+Days 19–22 are technically integrated but still require their owner editorial decisions. The Day 02 Skeleton View pilot remains limited to its current scope under [#2072](https://github.com/JM-Brun/llm-lab/issues/2072); technical checks do not authorize extension to other days.
+
+### 4. Foundations
+
+- **Phase 1:** coverage audit accepted and closed in [#1732](https://github.com/JM-Brun/llm-lab/issues/1732); this was a static inspection, not a full manual accessibility or rendered-MathJax certification.
+- **Phase 2:** [PR #2182](https://github.com/JM-Brun/llm-lab/pull/2182) contains the approved minimal concept delta but is not delivered. Its CI failure is limited to stale generated FR/EN map fragments; regenerate them with the canonical `site/tools/build_learning_map.py` generator, then rerun CI. Keep [#2178](https://github.com/JM-Brun/llm-lab/issues/2178) open until merge.
+- **Phase 3A:** [#2183](https://github.com/JM-Brun/llm-lab/issues/2183) owns curriculum/navigation design; [PR #2189](https://github.com/JM-Brun/llm-lab/pull/2189) is a draft proposal. Accept 3A and deliver Phase 2 before opening 3B implementation; pilot lessons belong to Phase 4. Foundations is not a prerequisite for Understand or Build.
+
+### 5. Sources and supporting work
+
+- [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) owns provenance and locator reconciliation. The last verified baseline is 193 sources, 143 extraction files and 677 extraction items; refresh the full locator inventory before quoting current locator distributions. Preserve unknown dates/licences where evidence is absent.
+- [#1109](https://github.com/JM-Brun/llm-lab/issues/1109) owns decisions on the three existing synthesis-sheet candidates; [#280](https://github.com/JM-Brun/llm-lab/issues/280) owns incremental page-archetype convergence. Neither warrants a parallel inventory or a blanket template.
+- [#86](https://github.com/JM-Brun/llm-lab/issues/86), [#156](https://github.com/JM-Brun/llm-lab/issues/156) and [#163](https://github.com/JM-Brun/llm-lab/issues/163) retain source/resource curation, visual-asset rights and project-content licensing respectively.
+
+### Recommended next execution order
+
+1. Let the updated #2190 CI run finish; merge only if all required checks pass.
+2. Regenerate the two canonical Foundations map fragments on the #2182 branch and deliver Phase 2; do not hand-edit generated fragments.
+3. Continue the owner issues for Understand's published visual/crosswalk checks and Review rendering, reusing already completed source and browser evidence.
+4. Resolve the calendar's collection-level destination decisions before creating or remapping stories; continue independent doors in parallel.
+5. Advance G9 only in an environment able to retrieve and hash-verify the pinned checkpoint; keep G8 blocked until its private gate is explicitly lifted.
+6. Refresh source locator evidence and continue the bounded synthesis/archetype decisions without creating duplicate tracking systems.
+
+### Architecture constraints
+
+Keep the concept graph, computational graph, Understand route, Build implementation path and calendar collection distinct. They may cross-reference shared concepts and evidence, but none substitutes for another. Reuse existing registries, validators and issue owners; do not create a parallel backlog, generic route registry or per-concept automation.
+
 | Area | Implemented and tested | Demonstrated | Still planned or incomplete |
 |---|---|---|---|
 | Learning site | Bilingual Quarto lessons, metadata and local-link checks | Site builds in CI; selected FR/EN pages receive rendered browser audits | Owner-led editorial reading is progressive; remaining visual/accessibility checks are scoped to active page issues. No external learner pilot or novice-review programme is planned; the former pilot protocol is retained as historical design material only |
