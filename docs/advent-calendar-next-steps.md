@@ -1,8 +1,49 @@
 # Advent calendar — operational entry point
 
-**Status snapshot:** 2026-12-09  
-**Current focus:** preserve and enforce 24 independent, substantive Deepen stories with 24 distinct effective destinations. Reconcile the destination-field semantics and the unresolved doors 07, 13–18; do not count one shared Deepen page as several stories or create duplicate explanations by default.  
+**Status snapshot:** 2026-12-09 (reconciled through the 01–18 issue audits)  
+**Current focus:** finish the bounded owner decisions for doors 01–18, resolve the 07 and 09–18 collection conflicts without duplicate lessons, and preserve the 24 independent Deepen-story invariant unless the owner explicitly revises it. Do not treat technical integration as editorial approval.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
+
+## Mise à jour opérationnelle — réconciliation des portes 01–18 (2026-12-09)
+
+Cette section est le snapshot courant des issues propriétaires #1653 et #1666–#1683. Elle complète les sections historiques plus bas sans les réécrire. Les commentaires de synthèse correspondants sont consignés dans [#1513](https://github.com/JM-Brun/llm-lab/issues/1513#issuecomment-7565526922), et les précisions de statut dans les issues individuelles.
+
+### Décisions et reliquats par lot
+
+| Portes | État technique confirmé | Prochaine action réelle |
+|---|---|---|
+| 01 | PR #1896 intégrée. Le propriétaire a explicitement demandé de préserver la densité et l'intégralité du contenu. Heaps et richesse lexicale restent des approfondissements séparés. | Lecture finale et décision de statut ; provenance des médias via #156 ; migration des exercices Heaps vers Practice suivie séparément. |
+| 02 | PR #1932 et #2010 intégrées ; distinction surprisal / entropie / NLL préservée. Aucun déplacement de contenu n'est justifié. | Inspection ciblée du rendu publié FR/EN, puis décision éditoriale. La porte reste intacte ; les calculs détaillés restent dans Practice. |
+| 03 | PR #2093, #2086 et #2184 intégrées ; clarification tokenizer/compression et libellé d'audit cohérents. | Décision explicite de réutilisation autonome de `tokenizer-design-evaluation`. |
+| 04 | Clarifications scientifiques, figures XOR responsives et définition du vecteur d'activation intégrées. | Décision explicite de réutilisation de la page avancée comme porte autonome ; ne pas réécrire la page. |
+| 05 | Contraste contrôlé `bank` et validations techniques intégrés. La page avancée est plus large que le résultat de la porte. | Décider si cette page est la destination Deepen autonome avec le contraste comme point d'entrée, ou seulement une référence ; ne pas créer de copie. |
+| 06 | Modèle #2165 et correction #2155 intégrés ; 180 cas navigateur sans échec, 51/51 MathJax par langue et aucune équation débordante. Destination Practice vérifiée via PAGE-MAP. | Lecture éditoriale et décision de publication. Les pages restent planned et le manifeste in-progress ; ne pas modifier le render set. |
+| 07 | La décision antérieure réutilise la leçon Understand Q/K/V et maintient l'approfondissement avancé facultatif. | Conflit réel avec l'invariant des 24 stories Deepen : le propriétaire doit réviser explicitement la question pour faire de l'approfondissement avancé la story, ou réviser le contrat/la sélection des portes. Pas de remappage silencieux. |
+| 08 | Dérivation et simulation cohérentes sous les hypothèses explicites ; le tableau et le micro-atelier suffisent, histogramme redondant écarté par défaut. | Inspection publiée FR/EN ciblée, puis décision de réutilisation de la leçon comme destination. |
+| 09 | La seule contribution distincte identifiée est Gibbs/Boltzmann, la fonction de partition \(Z\) et l'identité entropie–énergie ; la question actuelle sur la température chevauche la leçon de décodage. | Reformuler la question et faire approuver ce périmètre avant tout modèle ou page. Garder le témoin unique \(z=(\ln 6,\ln 2,0,0)\). |
+| 10 | Le masque causal et l'invariance de préfixe sont déjà traités par Understand et Practice. | Réutilisation de `causal-masking` recommandée ; décider si le témoin d'ouverture d'une arête future mérite une extension Practice. Aucune seconde leçon. |
+| 11 | Modèle Content / Meta intégré (#2168) ; correction de la propagation des gradients intégrée (#2185). | Décision du propriétaire pour créer la page Deepen FR/EN à partir du modèle validé. |
+| 12 | Modèle Content / Meta intégré (#2168) ; opérateurs, axes, invariances et rôle de \(\epsilon\) contrôlés. | Décider du titre corrigé « LayerNorm et RMSNorm : que normalise-t-on exactement ? », puis autoriser ou non la page Deepen FR/EN. |
+| 13 | PPL, tokenisation et comparabilité déjà couverts par `vraisemblance/likelihood`. Aucun récit autonome comparatif distinct n'est établi. | Ne pas créer de seconde définition ; décider si un protocole comparatif réellement distinct justifie une story ou si la porte/la collection doit être révisée. |
+| 14–16 | Température, top-k/top-p, greedy/beam et leurs exemples sont déjà couverts par `decoding-strategies` et Practice. | Ne pas créer trois pages redondantes ni compter la même page trois fois. Décider d'un nouvel objectif démontrable ou réviser la sélection/le contrat. |
+| 17 | Cross-entropy, codage, KL et regret sont déjà dans la leçon canonique et Practice. | Ne pas recopier ces contenus ; décider si un résultat Deepen autonome existe ou réviser la porte/la collection. |
+| 18 | Règle de chaîne et scoring déjà couverts ; sous-flux numérique déjà illustré dans Practice. | Ne créer une story que si la stabilité numérique devient un argument Deepen distinct ; sinon arbitrer la porte/la collection. |
+
+### Ordre d'exécution sans dépendances artificielles
+
+1. **Portes 01–08 :** les corrections techniques générales sont intégrées. Avancer sur les inspections publiées ciblées et les décisions de réutilisation, sans répéter les audits déjà réussis. Préserver impérativement le contenu accepté des jours 01 et 02.
+2. **Portes 09–12 :** faire les arbitrages de périmètre/titre avant toute rédaction. Les jours 11 et 12 ont des modèles validés mais attendent l'autorisation de création ; le jour 09 attend une reformulation ; le jour 10 relève d'une réutilisation/éventuelle extension Practice.
+3. **Portes 13–18 :** pas de rédaction par défaut. Les audits ont identifié des recouvrements substantiels ; le propriétaire doit décider entre un résultat autonome réellement distinct et une révision explicite de la sélection ou du contrat de collection.
+4. **Après arbitrage seulement :** réconcilier en une seule passe les destinations et `page_status` du manifeste, les pages, les liens de navigation et les issues. Ne jamais modifier le manifeste pour faire disparaître artificiellement une exception.
+
+### Frontières de validation
+
+- CI verte, PR fusionnée, modèle intégré, page disponible et validation mathématique sont des preuves techniques distinctes ; aucune ne vaut approbation éditoriale.
+- Les contrôles navigateur déjà réussis ne sont pas à répéter sans régression ou changement de rendu.
+- Aucun test novice externe ni campagne de lecteurs n'est planifié.
+- Ne pas créer de nouveaux registres, checklists ou modèles par symétrie. Les issues propriétaires restent responsables des preuves détaillées.
+
+---
 
 ## Mode de pilotage — règle de priorité
 
