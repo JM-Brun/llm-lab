@@ -1,8 +1,8 @@
 # Understand route — page-by-page audit
 
-**Date:** 2026-12-08  
+**Started:** 2026-12-08 · **Status reconciliation:** 2026-12-09  
 **Owning issue:** [#2145](https://github.com/JM-Brun/llm-lab/issues/2145)  
-**Scope:** source-level audit of the canonical Understand route, one page at a time. This record is not a certification of the rendered site or learner outcomes.
+**Scope:** source-level audit of the canonical Understand route, one page at a time. This record is not a certification of the rendered site or learner outcomes. The source-level pass now covers 21/21 bilingual page pairs; subsequent corrections and targeted published-artifact checks are recorded in the owning issues and PRs, not by repeating the source audit.
 
 ## Method and evidence boundary
 
@@ -10,7 +10,7 @@ For each page, compare its contract in `data/guided-route.yml`, page-map metadat
 
 Do not re-ingest sources already sufficiently audited. A source record is not proof of full inspection. Do not remove information without a canonical destination.
 
-**Rendering status:** source files and SVG assets were inspected where indicated. The live pages were not successfully retrieved through browser inspection in this pass. No claim is made about rendered layout, mobile behavior, keyboard interaction, accessibility or learner comprehension. The remaining bounded published-page checks are coordinated with #2127 and the visual-audit work in #1729.
+**Rendering status at the source-audit pass:** source files and SVG assets were inspected where indicated. The live pages were not successfully retrieved through browser inspection in that pass. Later, targeted published-artifact checks were recorded in #2127 and the visual-audit issue #1729 was closed on 2026-12-09. Those later records must be consulted for their exact scope; this source audit itself makes no claim about full-route rendered layout, mobile behavior, keyboard interaction, accessibility or learner comprehension. Manual accessibility observations remain separately deferred in #1901.
 
 ## Route order and progress
 
