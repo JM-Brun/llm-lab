@@ -150,11 +150,11 @@ Les deux méthodes utilisent des dérivées, mais pas les mêmes informations. *
 :::
 
 ::: {.callout-note collapse="true" data-reading-time="exclude" title="Vérification numérique des gradients (approfondissement)"}
-Pour une coordonnée $\theta_i$ :
+Pour la coordonnée $i$ du vecteur de paramètres $\theta$, on note $e_i$ le vecteur unitaire correspondant. En faisant varier uniquement cette coordonnée :
 
 $$
 g_i^{\mathrm{num}}=
-\frac{\mathcal{L}(\theta_i+\epsilon)-\mathcal{L}(\theta_i-\epsilon)}
+\frac{\mathcal{L}(\theta+\epsilon e_i)-\mathcal{L}(\theta-\epsilon e_i)}
 {2\epsilon}.
 $$
 
