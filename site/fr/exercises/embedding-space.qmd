@@ -86,40 +86,12 @@ Non. La ligne $E_{i,:}$ est un vecteur de paramètres appris : elle fournit une 
 
 </details>
 
-## Cartes de révision
+## Rappel ciblé — voisinage cosinus
 
-Essayez de répondre avant d'ouvrir chaque carte. Elles servent au rappel des distinctions essentielles ; les exercices et l'expérience qui suivent demandent ensuite de les appliquer.
-
-<details>
-<summary>Carte 1 — Que désigne l'ID $i$ ?</summary>
-
-L'indice de la ligne $i$ dans la matrice $E$, pas une coordonnée ni une mesure de proximité.
-
-</details>
+La fiche de [révision sur les embeddings](../revision-embedding-space.qmd) rassemble les rappels sur l'ID, la forme de la table et le lookup. Cette question conserve une limite d'interprétation utile avant l'expérience :
 
 <details>
-<summary>Carte 2 — Quelle est la forme de la matrice $E$ ?</summary>
-
-$V \times d$ : une ligne par ID du vocabulaire et $d$ composantes par vecteur.
-
-</details>
-
-<details>
-<summary>Carte 3 — Deux occurrences du même ID ont-elles le même vecteur initial ?</summary>
-
-Oui, avec une matrice fixe : elles consultent la même ligne avant le traitement positionnel et la contextualisation.
-
-</details>
-
-<details>
-<summary>Carte 4 — Où apparaît la contextualisation ?</summary>
-
-Dans les calculs ultérieurs du réseau, notamment les blocs Transformer, pas pendant le lookup initial.
-
-</details>
-
-<details>
-<summary>Carte 5 — Que prouve un voisin cosinus ?</summary>
+<summary>Que prouve un voisin cosinus ?</summary>
 
 Une proximité selon un modèle, des vecteurs, une normalisation et une métrique donnés ; pas une synonymie ni une équivalence sémantique.
 
