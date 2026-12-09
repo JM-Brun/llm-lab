@@ -37,7 +37,7 @@ Non. La formule définit un signal pour cette position, mais le modèle doit enc
 
 </details>
 
-Vous avez compris cette étape si vous pouvez expliquer le rôle de RoPE après projection, distinguer un signal sinusoïdal calculable d'une extrapolation effectivement apprise, et analyser ce que le masque causal permet ou non de distinguer dans les deux exercices de transfert ci-dessous.
+Vous avez compris cette étape si vous pouvez distinguer un signal sinusoïdal calculable d'une extrapolation effectivement apprise, et analyser ce que le masque causal permet ou non de distinguer dans les deux exercices de transfert ci-dessous.
 
 ## Suivre un token à rang fixe {#ex-causal-prefix-order}
 
