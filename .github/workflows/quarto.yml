@@ -379,6 +379,24 @@ jobs:
             site/en/advent-calendar-story-day-06.qmd
         run: .venv/bin/python scripts/quarto_render_batch.py
 
+      # Keep the new Deepen lessons unpublished while rendering all four
+      # bilingual sources into the isolated PR preview for real HTML review.
+      - name: Render Deepen days 11–12 unpublished bilingual preview
+        if: >-
+          github.event_name == 'pull_request' &&
+          (contains(steps.site_changes.outputs.files, 'site/fr/residual-connections.qmd') ||
+           contains(steps.site_changes.outputs.files, 'site/en/residual-connections.qmd') ||
+           contains(steps.site_changes.outputs.files, 'site/fr/normalization-and-conditioning.qmd') ||
+           contains(steps.site_changes.outputs.files, 'site/en/normalization-and-conditioning.qmd') ||
+           contains(steps.site_changes.outputs.files, 'scripts/site-browser-review.mjs'))
+        env:
+          RENDER_TARGETS: |
+            site/fr/residual-connections.qmd
+            site/en/residual-connections.qmd
+            site/fr/normalization-and-conditioning.qmd
+            site/en/normalization-and-conditioning.qmd
+        run: .venv/bin/python scripts/quarto_render_batch.py
+
       # Exercise renderer changes against the restored or freshly rendered site.
       # This validates the actual CLI path without forcing an unnecessary full build.
       - name: Smoke-test isolated batched incremental renderer
