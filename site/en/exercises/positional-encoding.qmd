@@ -37,7 +37,7 @@ No. The formula defines a signal for that position, but the model still has to l
 
 </details>
 
-You have understood this step if you can explain RoPE's role after projection, distinguish a computable sinusoidal signal from learned extrapolation, and analyze what causal masking can or cannot distinguish in the two transfer exercises below.
+You have understood this step if you can distinguish a computable sinusoidal signal from learned extrapolation, and analyze what causal masking can or cannot distinguish in the two transfer exercises below.
 
 ## Track a token at a fixed rank {#ex-causal-prefix-order}
 
