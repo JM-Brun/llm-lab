@@ -28,7 +28,7 @@ This review route follows the same nine stages and 20 core lessons as Understand
 
 **Visual recall cards for self-testing**
 
-Each card is a short retrieval prompt with a concise correction; try to reconstruct the diagram before opening its answer. Worked exercises remain on the dedicated practice pages. · [Same token, two positions](revision-positional-encoding.qmd#visual-recall) · [From scores to output](revision-queries-keys-values.qmd#visual-recall) · [One decode step with a KV cache](revision-inference-generation.qmd#visual-recall)
+Each card is a short retrieval prompt with a concise correction; try to reconstruct the diagram before opening its answer. · [Same token, two positions](revision-positional-encoding.qmd#visual-recall) · [From scores to output](revision-queries-keys-values.qmd#visual-recall) · [One decode step with a KV cache](revision-inference-generation.qmd#visual-recall)
 
 **Cross-lesson synthesis — learned parameters and activations** · [Conceptual map and cheat sheet](revision-parameter-matrices.qmd) · [E / QKV flashcards](flashcards-parameter-matrices.qmd)
 
