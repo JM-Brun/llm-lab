@@ -14,7 +14,7 @@
 
 ## État vérifié
 
-Le parcours Understand possède neuf étapes conceptuelles et vingt leçons canoniques, auxquelles s'ajoute la page-pont `language-representation`. Le parcours guidé est ordonné par `data/guided-route.yml`. La navigation, la carte des ressources, les fiches de révision et les pages Practice sont des projections ou des supports complémentaires ; ils ne constituent pas des parcours concurrents.
+Le parcours Understand possède neuf étapes conceptuelles et vingt leçons canoniques, auxquelles s'ajoute la page-pont `language-representation`. Le parcours guidé est ordonné par `data/guided-route.yml`. Le parcours Review reprend la même topologie et le même ordre pour proposer une traversée orientée révision ; il ne crée pas un second curriculum. La navigation et la carte des ressources sont des projections d'orientation, tandis que Practice fournit des activités complémentaires qui ne deviennent pas des étapes ou des prérequis du parcours Understand.
 
 Au 9 décembre :
 
