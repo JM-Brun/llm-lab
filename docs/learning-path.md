@@ -422,7 +422,7 @@ The curriculum has two parallel mathematical pilot modules, two cross-cutting LL
 - distinguish a vector from its coordinate representation and check whether two vectors can be combined;
 - calculate a linear combination and a matrix–vector product, checking dimensions at each step;
 - explain that a matrix represents a linear map in chosen bases, rather than being the map independently of those bases;
-- distinguish a linear transformation from an affine transformation, including a layer (xW+b) when (b\ne0);
+- distinguish a linear transformation from an affine transformation, including a layer \(xW+b\) when \(b\ne0\);
 - interpret the Euclidean dot product geometrically and distinguish it from the more general notion of an inner product;
 - explain what normalization changes and why a zero vector cannot be normalized;
 - distinguish the number of axes of a software array from the algebraic rank of a matrix.
