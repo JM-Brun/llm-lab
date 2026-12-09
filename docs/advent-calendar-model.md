@@ -105,7 +105,7 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 | 04 | `geometry-of-meaning` | `fr/linearite-embeddings` / `en/embedding-linearity` | [#1668](https://github.com/JM-Brun/llm-lab/issues/1668) | À réconcilier |
 | 05 | `contextual-meaning` | `fr/contextualized-representations-advanced` / `en/contextualized-representations-advanced` | [#1669](https://github.com/JM-Brun/llm-lab/issues/1669) | `contextualized-representation` |
 | 06 | `positional-encoding-as-signal` | `fr/advent-calendar-story-day-06` / `en/advent-calendar-story-day-06` | [#1671](https://github.com/JM-Brun/llm-lab/issues/1671) | À réconcilier |
-| 07 | `attention-as-retrieval` | `fr/queries-keys-values` / `en/queries-keys-values` | [#1672](https://github.com/JM-Brun/llm-lab/issues/1672) | À réconcilier |
+| 07 | `attention-as-retrieval` | `fr/queries-keys-values` / `en/queries-keys-values` | [#1672](https://github.com/JM-Brun/llm-lab/issues/1672) | `query`, `key`, `value`, `self-attention` |
 | 08 | `attention-score-scaling` | `fr/attention-score-scaling` / `en/attention-score-scaling` | [#1673](https://github.com/JM-Brun/llm-lab/issues/1673) | À réconcilier |
 | 09 | `softmax-and-statistical-physics` | `fr/softmax-temperature-statistical-mechanics` / `en/softmax-temperature-statistical-mechanics` | [#1674](https://github.com/JM-Brun/llm-lab/issues/1674) | À réconcilier |
 | 10 | `causal-information-barrier` | `fr/causal-information-flow` / `en/causal-information-flow` | [#1675](https://github.com/JM-Brun/llm-lab/issues/1675) | À réconcilier |
