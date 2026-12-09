@@ -95,7 +95,13 @@ Pour chaque histoire :
 
 Les validations techniques, scientifiques, visuelles, d’accessibilité et de compréhension apprenant sont des preuves distinctes. Un build vert ne vaut pas validation pédagogique.
 
-### 1.5 Index des 24 portes, pages et concepts
+#### Audits en cours de production : règle de proportionnalité
+
+Le cycle ci-dessus n'impose pas de terminer un audit transversal avant de poursuivre les autres portes. Les contrôles scientifiques, documentaires, bilingues, visuels et techniques peuvent être réalisés au fil de l'eau, à partir d'un risque identifié ou d'un jalon naturel.
+
+Un audit produit l'un de ces résultats : correction nécessaire pour la porte examinée ; amélioration locale facultative ; question transversale à suivre séparément ; ou absence de preuve suffisante pour conclure. Seul le premier cas suspend la clôture de la porte concernée. Les autres cas ne bloquent pas les portes indépendantes. Les résultats déjà établis sont réutilisés et les contrôles ne sont répétés qu'en cas de changement pertinent ou de défaut reproductible.
+
+## 1.5 Index des 24 portes, pages et concepts
 
 Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/calendars/advent-2026.yml`. Les identifiants de concepts sont ceux de `data/concepts.yml` lorsqu’un lien de ressource explicite vers la page du jour a été trouvé. **Une cellule « à réconcilier » ne signifie pas qu’aucun concept n’existe** : cela signifie que le manifeste ne porte pas de crosswalk explicite et que le rapprochement doit être vérifié dans l’issue individuelle et le registre, sans inventer d’identifiants.
 

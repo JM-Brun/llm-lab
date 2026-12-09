@@ -4,7 +4,56 @@
 **Current focus:** preserve and enforce 24 independent, substantive Deepen stories with 24 distinct effective destinations. Reconcile the destination-field semantics and the unresolved doors 07, 13–18; do not count one shared Deepen page as several stories or create duplicate explanations by default.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
 
-## Current handoff — 2026-12-09
+## Mode de pilotage — règle de priorité
+
+Ce document est le **point d'entrée opérationnel unique**. Il indique l'ordre du travail et les dépendances ; il ne remplace ni le manifeste, ni les issues propriétaires, ni les modèles individuels.
+
+### Track principal
+
+Le track principal est la livraison éditoriale des 24 portes, sans supposer que les portes forment une chaîne de prérequis. Une porte avance dès que ses propres conditions sont réunies ; elle n'attend pas la résolution d'un audit transversal sans dépendance directe.
+
+Ordre de traitement pour chaque porte :
+
+1. **Décider le périmètre** : question, apport distinct, relation aux ressources existantes et destination Deepen effective. Une réutilisation n'est validée que si elle respecte le contrat de collection et l'unicité des destinations.
+2. **Établir le modèle Content / Meta** : uniquement pour une histoire acceptée ou une création explicitement décidée. Ne pas produire de modèle par symétrie.
+3. **Constituer / compléter les preuves** : sources, calculs, hypothèses, limites, comparaison avec l'existant et provenance.
+4. **Rédiger ou adapter FR/EN**, puis vérifier la parité conceptuelle.
+5. **Valider le contenu** : raisonnement scientifique, exemples, calculs, citations, frontières avec Understand / Build / Practice.
+6. **Valider l'intégration** : identifiants de pages, métadonnées, manifeste, liens, rendu FR/EN, navigation et accessibilité pertinente.
+7. **Faire la lecture éditoriale propriétaire** et consigner une décision explicite : accepté, à corriger ou différé.
+8. **Publier / fermer** uniquement après satisfaction des critères concernés et mise à jour des preuves dans l'issue.
+
+Les portes déjà prêtes à avancer peuvent suivre ces étapes sans attendre les portes en arbitrage. Le calendrier est une collection indépendante, pas un pipeline global qui impose de bloquer tout le lot sur la porte la plus difficile.
+
+### Audits latéraux : utiles, bornés, non bloquants
+
+Les audits transversaux sont une **voie latérale de qualité**, pas un second track ni une condition préalable générale. Ils peuvent être déclenchés pendant le travail lorsqu'un contrôle ciblé révèle un risque concret : incohérence de destination, erreur scientifique, lien cassé, statut trompeur, défaut de rendu, divergence FR/EN, problème d'accessibilité, provenance incertaine ou contradiction entre issue et manifeste.
+
+Chaque constat est trié immédiatement :
+
+- **Bloquant pour la porte concernée** : défaut qui invalide son raisonnement, son contenu, sa destination ou son intégration. Corriger avant de déclarer cette porte terminée.
+- **Correction marginale et locale** : amélioration précise qui peut être faite sans déplacer le périmètre ni réécrire une page saine. La traiter dans une petite PR si le coût est faible ; sinon la consigner dans l'issue et poursuivre.
+- **Hors périmètre / transversal** : sujet utile mais sans dépendance sur la porte en cours. Ouvrir ou enrichir une issue existante, préciser le déclencheur et l'impact, puis reprendre le track principal.
+- **Audit non concluant** : noter ce qui manque et le niveau d'incertitude ; ne pas transformer une absence de preuve en défaut ni lancer une refonte exploratoire.
+
+Un audit ne suspend le track principal que si son résultat remet directement en cause une condition nécessaire de la porte en cours ou une règle de collection. Toute correction doit rester proportionnée : préserver le contenu validé, éviter les réécritures de confort et déplacer les éléments utiles plutôt que les supprimer.
+
+### Règle de non-répétition et de clôture
+
+Avant tout nouvel audit, lire l'issue propriétaire et les preuves des PR déjà fusionnées. Réutiliser les résultats existants ; ne refaire un contrôle que si le périmètre a changé, si le rendu final n'a pas été vérifié, ou si un défaut reproductible est signalé.
+
+Une porte est techniquement intégrée lorsque ses fichiers, métadonnées, liens et rendus requis sont cohérents. Elle n'est éditorialement acceptée qu'après décision explicite du propriétaire. La collection n'est close que lorsque les 24 portes ont une décision documentée, que le contrat des 24 destinations effectives est satisfait ou explicitement révisé, et que les statuts du manifeste, des pages, de la navigation et des issues concordent.
+
+### Séquence de travail à date
+
+1. **Consolider le pilotage** : ce document prime sur les anciens comptes rendus ci-dessous ; les sections historiques restent utiles pour la provenance mais ne constituent pas une liste de tâches actuelle.
+2. **Traiter les portes selon leurs dépendances réelles** : arbitrages de destination d'abord ; modèles et rédaction seulement après décision ; conserver les contenus déjà validés.
+3. **Faire les audits latéraux au fil de l'eau** : corriger les défauts bloquants ou marginaux à faible coût ; isoler le reste dans les issues sans immobiliser les portes indépendantes.
+4. **Réconcilier la collection à intervalles utiles** : contrôler le manifeste, les destinations Deepen distinctes, les modèles acceptés, les statuts de publication et les liens de navigation ; ne pas lancer de grand audit répétitif sans signal.
+5. **Clôturer par preuves** : chaque issue indique ce qui a été fait, ce qui reste, les validations réellement exécutées et la décision propriétaire.
+
+
+## État détaillé de la collection — 2026-12-09
 
 ### Collection invariant requiring reconciliation
 
@@ -18,14 +67,32 @@ The effective door destination must always be Deepen and must be unique across t
 
 | Door | Current exception | Required reconciliation |
 |---:|---|---|
-| 07 | `queries-keys-values` is Understand; no `story_page` is declared. A published FR/EN Deepen candidate exists: `queries-keys-values-advanced`. | Candidate mapping: keep the core lesson as `lesson_page` and use the advanced Q/K/V page as the distinct `story_page`. The advanced page is explicitly scoped as a deep dive and assumes the core mental model; owner must confirm that this level is appropriate for the door. No new QMD is needed if accepted. |
-| 13 | The manifest still declares absent `fr/en/perplexity` targets (`page_status: create`). The canonical PPL definition and comparison caveats already live in `vraisemblance/likelihood` (Understand); no PPL-specific Deepen page exists. | A distinct story requires a worked, controlled model-comparison protocol and result, not another PPL definition. The Day 03 tokenizer-count experiment is not reusable: it explicitly does not evaluate model quality or perplexity. |
-| 17 | `cross-entropy` is Understand; #1682 had been closed after integrating the coding interpretation into Understand/Practice. A relevant published Deepen candidate exists: `language-modeling-math`, including a worked coding-regret example (2.625 bits cross-entropy, 1.75 bits source entropy, 0.875 bit KL excess). | Candidate mapping: keep `cross-entropy` as canonical Understand reference and use `language-modeling-math` as the distinct Deepen story, subject to owner approval of its breadth and fit. No duplicate coding derivation is justified. |
-| 18 | `vraisemblance/likelihood` is Understand; #1683 had been closed after integrating the underflow experiment into Practice. `language-modeling-math` already derives the chain-rule product and sum of log-probabilities, so that generic derivation is not a distinct story. | A distinct story would need to develop finite-precision underflow and log-domain accumulation as its central argument, without copying Practice or re-deriving the chain rule. The existing Deepen page can be supporting context, not a second effective destination shared with Day 17. |
+| 07 | `queries-keys-values` is Understand; no `story_page` is declared. `queries-keys-values-advanced` is a published Deepen page, but the latest re-audit in #1672 confirms that the issue's explicit editorial decision was to keep it optional and reuse the core Q/K/V lesson. | **Not resolved by automatic remapping.** Promoting the advanced page to `story_page` would change the intended level and the existing decision. The owner must either explicitly revise the door's scope to make the advanced treatment its autonomous story, or arbitrate an exception/revision to the collection promise. Until then, the current Understand-only destination does not satisfy the 24-Deepen invariant. |
+| 13 | The manifest still declares absent `fr/en/perplexity` targets (`page_status: create`). The canonical PPL definition and comparison caveats already live in `vraisemblance/likelihood` (Understand); no PPL-specific Deepen page exists. #1678's latest audit finds no demonstrated distinct narrative. | **No page creation authorized.** A controlled comparison protocol is methodologically sound, but a worked comparison alone belongs in Practice unless it yields a new generalizable argument. The owner must identify such an argument or arbitrate a change to the slate/collection promise. The Day 03 tokenizer-count experiment is not reusable. |
+| 17 | `cross-entropy` is Understand. Its coding interpretation, KL identity and support conditions were integrated into that canonical lesson; the worked numerical exercise is in Practice. #1682's latest re-audit rejects `language-modeling-math` as an automatic destination: the coding example is only one section of a broader Deepen page. | **No automatic remapping.** The original no-duplicate decision remains sound, but the current Understand destination does not satisfy the Deepen invariant. The owner must either define a genuinely autonomous coding-regret story without duplicating the integrated lesson, or arbitrate a collection/slate revision. |
+| 18 | `vraisemblance/likelihood` is Understand; the chain-rule identity and generic product-to-log-sum derivation already exist in Deepen context, while the finite-precision underflow experiment is in Practice. #1683 explicitly says that `language-modeling-math` is not demonstrated to be an autonomous numerical-stability story. | **No automatic remapping.** Retain a distinct story only if finite-precision failure and log-domain accumulation can be developed as a substantive Deepen argument without copying Practice. Otherwise the owner must arbitrate a collection/slate revision; do not count the broad `language-modeling-math` page as this door's story by default. |
+
+**Collection-level arbitration required — Days 07 and 13, 17–18:** the latest owner-issue audits show a real structural conflict, not merely missing technical work. The existing no-duplicate decisions are valid for the lesson content, but the current Understand-only destinations do not meet the separate 24-distinct-Deepen-story promise. Existing Deepen pages must not be assigned to these doors just to make the count pass: the candidate pages have been checked and rejected as automatic mappings because their scope or intended level does not match the door's autonomous question. The owner must decide whether to create a genuinely distinct story, revise the affected door's question/scope, or explicitly revise the collection contract/slate. Until that decision, keep the current content and manifest unchanged; record these doors as unresolved rather than pretending that reuse has closed them. This arbitration is independent of the doors that can progress in parallel.
 
 **Separate manifest drift — Days 14–16:** the manifest still declares `temperature-sampling`, `top-k-top-p-truncation` and `greedy-and-beam-search` as `page_status: create`, but these proposed QMD destinations are absent. The audits in #1679–#1681 confirm that `decoding-strategies` and GE-F/GE-G already cover the basic concepts and examples. However, routing all three doors to the same Deepen page would not produce three independent stories. Day 14 might support a distinct controlled study of empirical sampling frequencies; no distinct result has yet been established for Days 15 or 16 beyond the existing lesson/Practice examples. All three remain unresolved; the owner must decide whether genuinely distinct stories can be justified or whether the approved slate needs an editorial adjustment. Do not count shared-page reuse as three stories.
 
-Doors 19–20 demonstrate the intended separation: each has a distinct Deepen `story_page` and an Understand `lesson_page`. Doors 21–22 point to Deepen pages; door 23 reuses the existing Deepen RAG page. Door 24 has a drafted Deepen page but remains planned and unpublished. The uniqueness of all effective destinations must still be checked across the complete manifest; none of these technical states implies editorial approval.
+### Doors that can progress without further technical audit
+
+The following doors have a concrete next action. These actions are independent: none requires waiting for the unresolved destination choices in 07 or 13–18.
+
+| Doors | Verified state | Next action | What must not happen by default |
+|---|---|---|---|
+| 19–20 | FR/EN stories, distinct Deepen destinations and individual Content / Meta models are integrated. The technical/render checks are documented in #1684–#1685. | Owner's final editorial read. In that same decision, resolve the visible “preview in progress” label, which conflicts with status: published in both languages. | Do not rerun the full technical audit or silently remove the preview label. |
+| 21 | double-descent is the effective Deepen destination; its Content / Meta model is integrated. The page metadata says published; the visible FR/EN subtitle still says “preview in progress”. | Owner's editorial read and explicit decision on that label; reconcile the manifest's in-progress state only as part of the publication decision. | Do not create a second story page or infer editorial acceptance from the page metadata. |
+| 22 | Distinct FR/EN story_page, canonical scaling-laws reference and Content / Meta model are integrated. The page metadata says published; the visible FR/EN subtitle still says “preview in progress”. | Owner's final editorial read and explicit decision on the label. | Do not duplicate the scaling-laws lesson or remove the label without approval. |
+| 06 | Story FR/EN and model are integrated; scientific, Practice-link and preview/browser checks are documented. Pages remain planned; manifest in-progress. | Owner's editorial read, then decide whether to admit the pages to the published render/navigation set. | Do not repeat the scientific or destination audit; do not publish implicitly. |
+| 24 | FR/EN quantization draft and Content / Meta model are integrated. Numerical review is documented; pages remain planned, outside the published render set; manifest create. | Owner's read of the draft. If accepted, prepare a separate publication PR covering status, render set, navigation and generated projections, followed by rendered checks. | Do not add a figure by default, publish, or change the manifest before approval. |
+| 23 | Existing FR/EN rag-memory-boundaries page and controlled experiment already cover the proposed contribution. | Owner's explicit acceptance of direct reuse; then reconcile the manifest/issue status. | Do not create another story, model or Practice catalogue unless a distinct learning result is identified. |
+
+**Shared editorial discrepancy (19–22):** the phrase “preview in progress” is present in the visible bilingual page content while the page metadata is published. It may be an intentional marker of pending owner review, but its meaning is not documented. Treat this as one grouped owner decision, not four technical defects. A single decision can authorize consistent, bounded corrections across the affected FR/EN pages; until then, preserve the current text and metadata.
+
+Doors 19–22 can therefore proceed directly to owner review. The calendar's unresolved destination decisions for 07 and 13–18 do not block these reviews, nor do these reviews block work on the unresolved doors.
+
 
 ### Individual Content / Meta model coverage
 
@@ -36,7 +103,7 @@ A repository-tree inventory finds individual model files for 12 of the 24 doors:
 
 The collection contract requires a separate Content / Meta model for each accepted story. Do not create the twelve missing files mechanically: first resolve whether each door has a distinct Deepen story and destination. For an accepted reuse, the model can remain concise but must record the story's own question/contribution, its canonical reference, destination, concepts and provenance without copying the reused lesson.
 
-## Current handoff — 2026-12-09
+## Journal de consolidation — 2026-12-09 (historique)
 
 The calendar remains a collection of 24 independent stories, not a second prerequisite sequence. Separate canonical lesson reuse, optional calendar story, Practice destination, technical availability and owner editorial approval.
 
@@ -80,7 +147,7 @@ The calendar remains a collection of 24 independent stories, not a second prereq
 
 The superseded curriculum-summary design and earlier execution notes remain in the documentation archive.
 
-## Current handoff — 2026-12-08
+## Journal de consolidation — 2026-12-08 (historique)
 
 The immediate objective is **not to produce as many doors as possible**. It is to finish the first ten with defensible intellectual value, clear ownership, no duplicate lessons, and explicit separation between source correctness, technical availability, rendered review and editorial approval.
 
