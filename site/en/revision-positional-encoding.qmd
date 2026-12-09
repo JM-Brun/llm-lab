@@ -55,7 +55,7 @@ No. RoPE applies position-dependent rotations to query and key vectors after the
 
 </details>
 
-### A second question to check the distinction
+### Distinguish causal visibility from explicit position
 
 Does the causal mask tell the model the absolute position of each token?
 
