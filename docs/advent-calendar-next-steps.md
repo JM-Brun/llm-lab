@@ -1,5 +1,54 @@
 # Advent calendar — operational entry point
 
+## Mode de pilotage — règle de priorité
+
+Ce document est le **point d'entrée opérationnel unique**. Il indique l'ordre du travail et les dépendances ; il ne remplace ni le manifeste, ni les issues propriétaires, ni les modèles individuels.
+
+### Track principal
+
+Le track principal est la livraison éditoriale des 24 portes, sans supposer que les portes forment une chaîne de prérequis. Une porte avance dès que ses propres conditions sont réunies ; elle n'attend pas la résolution d'un audit transversal sans dépendance directe.
+
+Ordre de traitement pour chaque porte :
+
+1. **Décider le périmètre** : question, apport distinct, relation aux ressources existantes et destination Deepen effective. Une réutilisation n'est validée que si elle respecte le contrat de collection et l'unicité des destinations.
+2. **Établir le modèle Content / Meta** : uniquement pour une histoire acceptée ou une création explicitement décidée. Ne pas produire de modèle par symétrie.
+3. **Constituer / compléter les preuves** : sources, calculs, hypothèses, limites, comparaison avec l'existant et provenance.
+4. **Rédiger ou adapter FR/EN**, puis vérifier la parité conceptuelle.
+5. **Valider le contenu** : raisonnement scientifique, exemples, calculs, citations, frontières avec Understand / Build / Practice.
+6. **Valider l'intégration** : identifiants de pages, métadonnées, manifeste, liens, rendu FR/EN, navigation et accessibilité pertinente.
+7. **Faire la lecture éditoriale propriétaire** et consigner une décision explicite : accepté, à corriger ou différé.
+8. **Publier / fermer** uniquement après satisfaction des critères concernés et mise à jour des preuves dans l'issue.
+
+Les portes déjà prêtes à avancer peuvent suivre ces étapes sans attendre les portes en arbitrage. Le calendrier est une collection indépendante, pas un pipeline global qui impose de bloquer tout le lot sur la porte la plus difficile.
+
+### Audits latéraux : utiles, bornés, non bloquants
+
+Les audits transversaux sont une **voie latérale de qualité**, pas un second track ni une condition préalable générale. Ils peuvent être déclenchés pendant le travail lorsqu'un contrôle ciblé révèle un risque concret : incohérence de destination, erreur scientifique, lien cassé, statut trompeur, défaut de rendu, divergence FR/EN, problème d'accessibilité, provenance incertaine ou contradiction entre issue et manifeste.
+
+Chaque constat est trié immédiatement :
+
+- **Bloquant pour la porte concernée** : défaut qui invalide son raisonnement, son contenu, sa destination ou son intégration. Corriger avant de déclarer cette porte terminée.
+- **Correction marginale et locale** : amélioration précise qui peut être faite sans déplacer le périmètre ni réécrire une page saine. La traiter dans une petite PR si le coût est faible ; sinon la consigner dans l'issue et poursuivre.
+- **Hors périmètre / transversal** : sujet utile mais sans dépendance sur la porte en cours. Ouvrir ou enrichir une issue existante, préciser le déclencheur et l'impact, puis reprendre le track principal.
+- **Audit non concluant** : noter ce qui manque et le niveau d'incertitude ; ne pas transformer une absence de preuve en défaut ni lancer une refonte exploratoire.
+
+Un audit ne suspend le track principal que si son résultat remet directement en cause une condition nécessaire de la porte en cours ou une règle de collection. Toute correction doit rester proportionnée : préserver le contenu validé, éviter les réécritures de confort et déplacer les éléments utiles plutôt que les supprimer.
+
+### Règle de non-répétition et de clôture
+
+Avant tout nouvel audit, lire l'issue propriétaire et les preuves des PR déjà fusionnées. Réutiliser les résultats existants ; ne refaire un contrôle que si le périmètre a changé, si le rendu final n'a pas été vérifié, ou si un défaut reproductible est signalé.
+
+Une porte est techniquement intégrée lorsque ses fichiers, métadonnées, liens et rendus requis sont cohérents. Elle n'est éditorialement acceptée qu'après décision explicite du propriétaire. La collection n'est close que lorsque les 24 portes ont une décision documentée, que le contrat des 24 destinations effectives est satisfait ou explicitement révisé, et que les statuts du manifeste, des pages, de la navigation et des issues concordent.
+
+### Séquence de travail à date
+
+1. **Consolider le pilotage** : ce document prime sur les anciens comptes rendus ci-dessous ; les sections historiques restent utiles pour la provenance mais ne constituent pas une liste de tâches actuelle.
+2. **Traiter les portes selon leurs dépendances réelles** : arbitrages de destination d'abord ; modèles et rédaction seulement après décision ; conserver les contenus déjà validés.
+3. **Faire les audits latéraux au fil de l'eau** : corriger les défauts bloquants ou marginaux à faible coût ; isoler le reste dans les issues sans immobiliser les portes indépendantes.
+4. **Réconcilier la collection à intervalles utiles** : contrôler le manifeste, les destinations Deepen distinctes, les modèles acceptés, les statuts de publication et les liens de navigation ; ne pas lancer de grand audit répétitif sans signal.
+5. **Clôturer par preuves** : chaque issue indique ce qui a été fait, ce qui reste, les validations réellement exécutées et la décision propriétaire.
+
+
 **Status snapshot:** 2026-12-09  
 **Current focus:** preserve and enforce 24 independent, substantive Deepen stories with 24 distinct effective destinations. Reconcile the destination-field semantics and the unresolved doors 07, 13–18; do not count one shared Deepen page as several stories or create duplicate explanations by default.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
@@ -36,7 +85,7 @@ A repository-tree inventory finds individual model files for 12 of the 24 doors:
 
 The collection contract requires a separate Content / Meta model for each accepted story. Do not create the twelve missing files mechanically: first resolve whether each door has a distinct Deepen story and destination. For an accepted reuse, the model can remain concise but must record the story's own question/contribution, its canonical reference, destination, concepts and provenance without copying the reused lesson.
 
-## Current handoff — 2026-12-09
+## Journal de consolidation — 2026-12-09 (historique)
 
 The calendar remains a collection of 24 independent stories, not a second prerequisite sequence. Separate canonical lesson reuse, optional calendar story, Practice destination, technical availability and owner editorial approval.
 
@@ -80,7 +129,7 @@ The calendar remains a collection of 24 independent stories, not a second prereq
 
 The superseded curriculum-summary design and earlier execution notes remain in the documentation archive.
 
-## Current handoff — 2026-12-08
+## Journal de consolidation — 2026-12-08 (historique)
 
 The immediate objective is **not to produce as many doors as possible**. It is to finish the first ten with defensible intellectual value, clear ownership, no duplicate lessons, and explicit separation between source correctness, technical availability, rendered review and editorial approval.
 
