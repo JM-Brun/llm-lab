@@ -28,7 +28,7 @@ Ce parcours de révision reprend les neuf étapes et les vingt leçons centrales
 
 **Cartes de rappel visuel pour s’auto-tester**
 
-Chaque carte propose un rappel actif et une correction concise ; essayez de reconstruire le schéma avant d’ouvrir sa correction. Les exercices détaillés restent sur les pages de pratique dédiées. · [Même token, deux positions](revision-positional-encoding.qmd#visual-recall) · [Des scores à la sortie](revision-queries-keys-values.qmd#visual-recall) · [Un pas de decode avec le cache KV](revision-inference-generation.qmd#visual-recall)
+Chaque carte propose un rappel actif et une correction concise ; essayez de reconstruire le schéma avant d’ouvrir sa correction. · [Même token, deux positions](revision-positional-encoding.qmd#visual-recall) · [Des scores à la sortie](revision-queries-keys-values.qmd#visual-recall) · [Un pas de decode avec le cache KV](revision-inference-generation.qmd#visual-recall)
 
 **Synthèse transversale — paramètres appris et activations** · [Carte conceptuelle et cheat sheet](revision-parameter-matrices.qmd) · [Cartes mémoire E / QKV](flashcards-parameter-matrices.qmd)
 
