@@ -1348,6 +1348,24 @@ async function runCase(testCase, caseIndex) {
       languageSwitchLinks: [...document.querySelectorAll("a[href]")].filter(a => { const href = a.getAttribute("href") || ""; return href.includes("/en/") || href.includes("/fr/"); }).length,
     }));
 
+    // These newly added lessons contain essential mathematical notation.
+    // A successful HTTP load is not enough: fail the browser audit if Quarto
+    // silently drops every math expression from the rendered page.
+    const mathRequiredPages = new Set([
+      "residual-connections.html",
+      "normalization-and-conditioning.html",
+    ]);
+    if (mathRequiredPages.has(pagePath)) {
+      const math = item.layout.math || {};
+      const renderedMath = (math.katex || 0) + (math.mathjax || 0) + (math.mathSpansRendered || 0);
+      if (renderedMath === 0 || (math.unrenderedMathDelimiters || 0) > 0) {
+        throw new Error(
+          "expected rendered mathematical expressions on " + pagePath +
+          "; math audit: " + JSON.stringify(math)
+        );
+      }
+    }
+
     const brokenLocalImages = (item.layout.images || []).filter(image => image.localAsset && !image.loaded);
     if (brokenLocalImages.length) {
       report.failures.push(
