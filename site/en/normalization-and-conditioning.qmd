@@ -121,9 +121,12 @@ $$
 LayerNorm gives:
 
 $$
+\begin{aligned}
 \operatorname{LN}_{0}(x)
-=\frac{x-2.5}{\sqrt{1.25}}
-\approx(-1.3416,-0.4472,0.4472,1.3416).
+&=\frac{x-2.5}{\sqrt{1.25}}\\
+&\approx(-1.3416,-0.4472,\\
+&\qquad 0.4472,1.3416).
+\end{aligned}
 $$
 
 For RMSNorm, the mean square is:
