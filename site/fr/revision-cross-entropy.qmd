@@ -1,7 +1,7 @@
 ---
 title: "Révision — Entropie croisée"
 description-meta: "La différence entre prédiction et cible, le calcul à une position et le cas one-hot."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-cross-entropy", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-cross-entropy", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-cross-entropy", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-cross-entropy", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](cross-entropy.qmd) · [Plan du parcours](review-path.qmd#scoring)

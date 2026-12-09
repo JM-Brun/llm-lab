@@ -1,7 +1,7 @@
 ---
 title: "Révision — Probabilités du prochain token"
 description-meta: "Softmax sur le vocabulaire, distribution conditionnelle, normalisation et calibration."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-probabilites", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-probabilites", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-probabilites", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-probabilites", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](probabilites.qmd) · [Plan du parcours](review-path.qmd#prediction)

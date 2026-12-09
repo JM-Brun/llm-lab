@@ -356,3 +356,23 @@ def test_bilingual_parity_detects_relation_divergence() -> None:
     MODULE["_validate_bilingual_parity"](pages, errors)
 
     assert any("FR/EN children relations differ" in error for error in errors)
+
+
+def test_review_is_a_supported_page_destination() -> None:
+    valid_tags = [
+        "type:concept-bridge",
+        "destination:review",
+        "topic:review-sheet",
+        "level:core",
+        "language:fr",
+        "status:published",
+    ]
+    errors: list[str] = []
+    dimensions = MODULE["_tag_map"](valid_tags, "review-page", errors)
+    assert dimensions["destination"] == "review"
+    assert not errors
+
+    invalid_tags = [tag.replace("destination:review", "destination:unknown") for tag in valid_tags]
+    invalid_errors: list[str] = []
+    MODULE["_tag_map"](invalid_tags, "invalid-page", invalid_errors)
+    assert any("unsupported destination 'unknown'" in error for error in invalid_errors)

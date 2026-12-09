@@ -1,7 +1,7 @@
 ---
 title: "Révision — Pourquoi représenter le langage numériquement ?"
 description-meta: "Les raisons de convertir les symboles en objets numériques et les distinctions entre IDs, vecteurs appris et états contextualisés."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-language-representation", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-language-representation", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: ["fr/revision-text-data", "fr/revision-embedding-space"]
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-language-representation", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-language-representation", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](language-representation.qmd) · [Leçon suivante : texte et tokens](text-data.qmd) · [Plan du parcours](review-path.qmd#text-input)

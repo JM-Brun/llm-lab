@@ -1,7 +1,7 @@
 ---
 title: "Review route and revision sheets"
 description-meta: "Presents the peer Review route through the same nine stages and 20 core Understand lessons, with prior learning, scope, outcomes and revision sheets."
-keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:en", "status:published"]
+keywords: ["type:entry-point", "destination:review", "topic:review-path", "level:overview", "language:en", "status:published"]
 lang: en
 toc: true
 toc-depth: 2
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:en", "status:published"]
+tags: ["type:entry-point", "destination:review", "topic:review-path", "level:overview", "language:en", "status:published"]
 -->
 
 This review route follows the same nine stages and 20 core lessons as Understand, in the same order. Choose a stage to find the ideas to master and review them with a question and answer. **Prior learning** links point to lessons that supply knowledge used at the stage shown. Return to the canonical lesson for the full explanation; worked exercises, calculations, coding tasks and experiments remain in Practice & experiment.

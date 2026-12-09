@@ -42,6 +42,40 @@
       "rank": 0
     },
     {
+      "id": "fr/scientific-calendar",
+      "title": "Le calendrier de l’Avent 2026 de LLM Lab",
+      "href": "scientific-calendar.html",
+      "language": "fr",
+      "destination": "orient",
+      "level": "overview",
+      "type": "entry-point",
+      "topic": "scientific-calendar",
+      "domain": null,
+      "scope": "Page d’accueil de l’édition 2026 du calendrier de l’Avent : 24 portes indépendantes mettant en avant des leçons permanentes de Deepen.",
+      "summary": "",
+      "purpose": "Présenter les 24 portes, leur promesse narrative et leur relation avec les leçons permanentes de Deepen, sans créer de dépendances pédagogiques entre les journées.",
+      "covered_stages": [],
+      "section_headings": [
+        "Ouvrir une case",
+        "Une collection, pas une progression",
+        "Où en est l’édition ?"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/index"
+      ],
+      "children": [],
+      "related": [
+        "fr/learning-map",
+        "fr/llm-overview",
+        "fr/exercises"
+      ],
+      "rank": 3
+    },
+    {
       "id": "fr/llm-overview",
       "title": "Panorama : qu’est-ce qu’un LLM ?",
       "href": "llm-overview.html",
@@ -107,40 +141,6 @@
       "rank": 1
     },
     {
-      "id": "fr/scientific-calendar",
-      "title": "Le calendrier de l’Avent 2026 de LLM Lab",
-      "href": "scientific-calendar.html",
-      "language": "fr",
-      "destination": "orient",
-      "level": "overview",
-      "type": "entry-point",
-      "topic": "scientific-calendar",
-      "domain": null,
-      "scope": "Page d’accueil de l’édition 2026 du calendrier de l’Avent : 24 portes indépendantes mettant en avant des leçons permanentes de Deepen.",
-      "summary": "",
-      "purpose": "Présenter les 24 portes, leur promesse narrative et leur relation avec les leçons permanentes de Deepen, sans créer de dépendances pédagogiques entre les journées.",
-      "covered_stages": [],
-      "section_headings": [
-        "Ouvrir une case",
-        "Une collection, pas une progression",
-        "Où en est l’édition ?"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/index"
-      ],
-      "children": [],
-      "related": [
-        "fr/learning-map",
-        "fr/llm-overview",
-        "fr/exercises"
-      ],
-      "rank": 3
-    },
-    {
       "id": "fr/transformer",
       "title": "Le Transformer dans un GPT : architecture et calcul",
       "href": "transformer.html",
@@ -201,9 +201,9 @@
       "type": "concept-bridge",
       "topic": "language-representation",
       "domain": null,
-      "scope": "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, ce que les vecteurs appris rendent calculable et pourquoi les représentations dépendent ensuite du contexte. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle et les mécanismes du Transformer restent dans leurs leçons dédiées.",
-      "summary": "Présente la motivation de la représentation numérique du langage et distingue les identifiants des vecteurs appris et des états contextualisés.",
-      "purpose": "Expliquer pourquoi le langage doit être représenté par des objets mathématiques manipulables, comment des vecteurs appris rendent certaines régularités linguistiques exploitables par le réseau, et pourquoi le contexte transforme ensuite ces représentations.",
+      "scope": "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, distingue ID, embedding initial et état contextualisé, et donne une carte des dimensions et dépendances de la chaîne texte → logits. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle, les dérivations de tenseurs et les mécanismes du Transformer restent dans leurs leçons dédiées.",
+      "summary": "Explique la motivation de la représentation numérique, distingue ID, vecteur initial et état contextualisé, puis relie les dimensions du modèle aux dépendances entre ses interfaces.",
+      "purpose": "Expliquer pourquoi le langage doit être représenté par des objets mathématiques manipulables, distinguer les dimensions du vocabulaire, de la séquence et du flux caché, et montrer ce qui doit être adapté lorsqu'un contrat de représentation change.",
       "covered_stages": [],
       "section_headings": [
         "1. Pourquoi rendre le langage calculable ?",
@@ -211,7 +211,7 @@
         "3. Pourquoi représenter les unités par des vecteurs ?",
         "4. En quoi cela aide-t-il à modéliser le sens ?",
         "5. Pourquoi le contexte doit-il encore transformer ces vecteurs ?",
-        "6. La suite du parcours"
+        "6. Le parcours des représentations : dimensions et dépendances"
       ],
       "route": {
         "previous": "fr/llm-overview",
@@ -642,8 +642,8 @@
         "Le lookup : sélectionner une ligne, pas une coordonnée",
         "La matrice en une formule",
         "Du vecteur initial à la représentation contextualisée",
-        "Exercices",
-        "Approfondir"
+        "Approfondir",
+        "Pour continuer selon votre objectif"
       ],
       "route": {
         "previous": "fr/text-data",
@@ -779,6 +779,8 @@
         "fr/embedding-space",
         "fr/contextualized-representations",
         "fr/transformer",
+        "fr/queries-keys-values",
+        "fr/causal-masking",
         "fr/positional-encoding-exercises"
       ],
       "rank": 45
@@ -1047,11 +1049,38 @@
       "rank": 55
     },
     {
+      "id": "fr/flashcards-parameter-matrices",
+      "title": "Cartes mémoire — Matrices apprises et activations",
+      "href": "flashcards-parameter-matrices.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "flashcards-parameter-matrices",
+      "domain": null,
+      "scope": "Cartes de rappel actif sur la matrice d'embeddings, les projections Q/K/V, leurs dimensions et les activations.",
+      "summary": "",
+      "purpose": "Vérifier la capacité à distinguer les paramètres appris des résultats du forward pass et à reconstruire leurs dépendances.",
+      "covered_stages": [],
+      "section_headings": [
+        "Cartes",
+        "Reconstruction finale"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 121
+    },
+    {
       "id": "fr/review-path",
       "title": "Parcours de révision et fiches",
       "href": "review-path.html",
       "language": "fr",
-      "destination": "orient",
+      "destination": "review",
       "level": "overview",
       "type": "entry-point",
       "topic": "review-path",
@@ -1068,7 +1097,736 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 130
+      "rank": 131
+    },
+    {
+      "id": "fr/revision-causal-masking",
+      "title": "Révision — Masque causal",
+      "href": "revision-causal-masking.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-causal-masking",
+      "domain": null,
+      "scope": "Les positions accessibles à une requête, le rôle de la diagonale et l’application du masque avant softmax.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/causal-masking"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 132
+    },
+    {
+      "id": "fr/revision-context-engineering",
+      "title": "Révision — Ingénierie du contexte",
+      "href": "revision-context-engineering.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-context-engineering",
+      "domain": null,
+      "scope": "La sélection, l’organisation et la vérification du contexte sous contrainte de budget et de fiabilité.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/context-engineering"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 133
+    },
+    {
+      "id": "fr/revision-contextualized-representations",
+      "title": "Révision — Représentations contextualisées",
+      "href": "revision-contextualized-representations.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-contextualized-representations",
+      "domain": null,
+      "scope": "Le passage du plongement initial à un état caché par occurrence, puis à une prédiction.",
+      "summary": "",
+      "purpose": "Prédire quelles modifications du préfixe peuvent affecter l’état d’une position donnée.",
+      "revision_of": [
+        "fr/contextualized-representations"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire",
+        "Une deuxième question pour vérifier la causalité"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 134
+    },
+    {
+      "id": "fr/revision-cross-entropy",
+      "title": "Révision — Entropie croisée",
+      "href": "revision-cross-entropy.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-cross-entropy",
+      "domain": null,
+      "scope": "La différence entre prédiction et cible, le calcul à une position et le cas one-hot.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/cross-entropy"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 135
+    },
+    {
+      "id": "fr/revision-embedding-space",
+      "title": "Révision — Embeddings et recherche dans la table",
+      "href": "revision-embedding-space.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-embedding-space",
+      "domain": null,
+      "scope": "L’ID comme adresse, le plongement initial comme vecteur appris et son lien avec les états contextualisés.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/embedding-space"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Prédire avant de vérifier"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 136
+    },
+    {
+      "id": "fr/revision-entropy",
+      "title": "Révision — Entropie prédictive",
+      "href": "revision-entropy.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-entropy",
+      "domain": null,
+      "scope": "L’incertitude d’une distribution à contexte fixé, le surprisal d’un token et la distinction entre les deux.",
+      "summary": "",
+      "purpose": "Comparer l’entropie de deux distributions et calculer le surprisal du token observé.",
+      "revision_of": [
+        "fr/entropy"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/synthese-entropie"
+      ],
+      "rank": 137
+    },
+    {
+      "id": "fr/revision-gradients",
+      "title": "Révision — Gradients et mise à jour des paramètres",
+      "href": "revision-gradients.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-gradients",
+      "domain": null,
+      "scope": "La sensibilité locale de la loss, la rétropropagation et une mise à jour de descente de gradient.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/gradients"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 138
+    },
+    {
+      "id": "fr/revision-in-context-learning",
+      "title": "Révision — Apprentissage en contexte",
+      "href": "revision-in-context-learning.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-in-context-learning",
+      "domain": null,
+      "scope": "Le rôle des exemples, des instructions et des documents dans le prompt avec un modèle à paramètres fixes.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/in-context-learning"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 139
+    },
+    {
+      "id": "fr/revision-inference-generation",
+      "title": "Révision — Génération autorégressive",
+      "href": "revision-inference-generation.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-inference-generation",
+      "domain": null,
+      "scope": "Du prefill du prompt à l’arrêt de la génération, en passant par la sélection et la réinjection.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/generation"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire",
+        "Carte visuelle — Un pas de decode avec le cache KV"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 140
+    },
+    {
+      "id": "fr/revision-information-theory",
+      "title": "Fiche de révision — Théorie de l'information et LLM",
+      "href": "revision-information-theory.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "applied",
+      "type": "exercise-collection",
+      "topic": "information-theory-revision",
+      "domain": null,
+      "scope": "Synthétise surprisal, entropie, cross-entropie, divergence KL et codage prédictif, sans remplacer les leçons détaillées.",
+      "summary": "Fiche de révision des notions d'information utilisées pour comprendre l'objectif prédictif des LLM.",
+      "purpose": "Permettre de revoir les identités, unités, hypothèses et pièges conceptuels essentiels avant de passer aux exercices.",
+      "covered_stages": [],
+      "section_headings": [
+        "L'idée centrale",
+        "Les cinq formules à connaître",
+        "L'identité fondamentale",
+        "Exemple à mémoriser",
+        "Connexion à la compression",
+        "Quatre pièges conceptuels"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/experience-information-theory"
+      ],
+      "rank": 141
+    },
+    {
+      "id": "fr/revision-language-representation",
+      "title": "Révision — Pourquoi représenter le langage numériquement ?",
+      "href": "revision-language-representation.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-language-representation",
+      "domain": null,
+      "scope": "Fiche de rappel sur la motivation de la représentation numérique du langage, le rôle des IDs, des embeddings initiaux et des états contextualisés.",
+      "summary": "",
+      "purpose": "Reconstruire pourquoi un réseau a besoin de représentations numériques apprenables pour exploiter des régularités linguistiques, puis distinguer les IDs, les embeddings initiaux et les états contextualisés.",
+      "revision_of": [
+        "fr/language-representation"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire",
+        "Relier les trois représentations"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/revision-text-data",
+        "fr/revision-embedding-space"
+      ],
+      "rank": 142
+    },
+    {
+      "id": "fr/revision-llm-overview",
+      "title": "Révision — Fonctionnement d’un LLM",
+      "href": "revision-llm-overview.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-llm-overview",
+      "domain": null,
+      "scope": "La prédiction du prochain token, la boucle de génération et la contribution respective des paramètres et du contexte.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/llm-overview"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 143
+    },
+    {
+      "id": "fr/revision-logits",
+      "title": "Révision — Logits de sortie",
+      "href": "revision-logits.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-logits",
+      "domain": null,
+      "scope": "La projection d’un état caché en un score brut par token candidat et la distinction avec les probabilités et les scores d’attention.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/logits"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 144
+    },
+    {
+      "id": "fr/revision-loss",
+      "title": "Révision — Fonction de perte d’un GPT",
+      "href": "revision-loss.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-loss",
+      "domain": null,
+      "scope": "La pénalité d’un token cible, l’agrégation sur les positions valides et le rôle du scalaire obtenu.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/loss"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 145
+    },
+    {
+      "id": "fr/revision-parameter-matrices",
+      "title": "Fiche de synthèse — Matrices apprises du Transformer",
+      "href": "revision-parameter-matrices.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-parameter-matrices",
+      "domain": null,
+      "scope": "Fiche de synthèse transversale sur la matrice d'embeddings, les projections Q/K/V et la distinction entre paramètres appris et activations calculées.",
+      "summary": "",
+      "purpose": "Reconstruire le passage des IDs aux états contextualisés en identifiant les matrices apprises, les opérations qu'elles paramètrent et les dimensions des tenseurs.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. La carte à reconstruire",
+        "2. Comparer les matrices",
+        "Ce qui les distingue réellement",
+        "3. Paramètres ou activations ?",
+        "Où se placent les autres matrices ?",
+        "4. Comment ces paramètres sont-ils appris ?"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 146
+    },
+    {
+      "id": "fr/revision-positional-encoding",
+      "title": "Révision — Information positionnelle",
+      "href": "revision-positional-encoding.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-positional-encoding",
+      "domain": null,
+      "scope": "Fiche de synthèse sur l’ordre, les points d’injection absolus et relatifs, les biais de score et la distinction entre visibilité causale et ordre implicite dans NoPE.",
+      "summary": "",
+      "purpose": "Distinguer ce qu’indiquent la position et le masque causal, puis prédire l’effet d’une permutation.",
+      "revision_of": [
+        "fr/positional-encoding"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire",
+        "Une deuxième question pour vérifier la distinction",
+        "Carte visuelle — Même token, deux positions",
+        "Pour approfondir"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 147
+    },
+    {
+      "id": "fr/revision-probabilites",
+      "title": "Révision — Probabilités du prochain token",
+      "href": "revision-probabilites.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-probabilites",
+      "domain": null,
+      "scope": "Le softmax sur le vocabulaire, la distribution conditionnelle et la distinction entre normalisation, calibration et vérité factuelle.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/probabilites"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 148
+    },
+    {
+      "id": "fr/revision-queries-keys-values",
+      "title": "Révision — Requêtes, clés et valeurs",
+      "href": "revision-queries-keys-values.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-queries-keys-values",
+      "domain": null,
+      "scope": "Les trois projections d’un état caché et la chaîne Q–K → poids → combinaison des V.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/queries-keys-values"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire",
+        "Carte visuelle — Des scores à la sortie"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 149
+    },
+    {
+      "id": "fr/revision-scaled-dot-product-attention",
+      "title": "Révision — Attention par produit scalaire",
+      "href": "revision-scaled-dot-product-attention.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-scaled-dot-product-attention",
+      "domain": null,
+      "scope": "Le calcul d’une ligne de scores, la division par la racine de la dimension de tête, le softmax et la somme pondérée.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/scaled-dot-product-attention"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 150
+    },
+    {
+      "id": "fr/revision-text-data",
+      "title": "Révision — Du texte aux tokens",
+      "href": "revision-text-data.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-text-data",
+      "domain": null,
+      "scope": "Fiche de rappel sur la chaîne texte → tokens → IDs → lookup initial, les dépendances au tokenizer et la distinction entre prompt et corpus.",
+      "summary": "",
+      "purpose": "Restituer la chaîne de représentation et expliquer ce que désigne un ID, sans le confondre avec un vecteur.",
+      "revision_of": [
+        "fr/text-data"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire",
+        "Distinguer encodage et apprentissage du tokenizer",
+        "Interpréter le nombre de tokens"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 151
+    },
+    {
+      "id": "fr/revision-training-loop",
+      "title": "Révision — Boucle d’entraînement",
+      "href": "revision-training-loop.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-training-loop",
+      "domain": null,
+      "scope": "Le déroulement d’une itération, le teacher forcing et l’interprétation de la perte de validation.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/training-loop"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 152
+    },
+    {
+      "id": "fr/revision-transformer",
+      "title": "Révision — Calcul d’un Transformer GPT",
+      "href": "revision-transformer.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-transformer",
+      "domain": null,
+      "scope": "La chaîne plongements, blocs, états finaux et logits, avec le rôle de l’attention, du MLP et des résidus.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/transformer"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 153
+    },
+    {
+      "id": "fr/revision-vraisemblance",
+      "title": "Révision — Vraisemblance d’une séquence",
+      "href": "revision-vraisemblance.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "revision-vraisemblance",
+      "domain": null,
+      "scope": "Le score d’une continuation observée comme produit de probabilités conditionnelles et sa somme en espace logarithmique.",
+      "summary": "",
+      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "revision_of": [
+        "fr/vraisemblance"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Vérifier de mémoire"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 154
+    },
+    {
+      "id": "fr/synthese-entropie",
+      "title": "Fiche de synthèse — L'entropie, du langage aux LLM",
+      "href": "synthese-entropie.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "entropy-synthesis",
+      "domain": null,
+      "scope": "Relier en une lecture unique l'entropie prédictive, la surprise en log, la vraisemblance, la cross-entropie, la perplexité et la compression, sans remplacer les leçons détaillées.",
+      "summary": "Fiche de synthèse montrant pourquoi l'entropie intervient dans le langage et les LLM, et quel rôle le logarithme joue dans la surprise, la loss et la perplexité.",
+      "purpose": "Montrer d'où vient l'entropie dans un LLM, pourquoi la mesure utilise un logarithme et rattacher chaque usage aux pages canoniques correspondantes.",
+      "revision_of": [
+        "fr/entropy",
+        "fr/cross-entropy",
+        "fr/loss"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "L'idée centrale",
+        "Pourquoi l'entropie intervient dans le langage",
+        "Le rôle du logarithme",
+        "Les mêmes quantités, plusieurs usages du calcul prédictif",
+        "Exemples à mémoriser",
+        "Ce que l'entropie ne permet pas de conclure"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "fr/entropy",
+        "fr/cross-entropy",
+        "fr/vraisemblance",
+        "fr/loss",
+        "fr/compression-revision"
+      ],
+      "rank": 158
     },
     {
       "id": "fr/build-path",
@@ -1086,11 +1844,11 @@
       "covered_stages": [],
       "section_headings": [
         "Le code, dans l'ordre de construction",
+        "Du texte aux IDs : connecter un prompt au modèle",
         "Le modèle, assemblé",
         "Construire et vérifier à chaque jalon",
         "Essayer une visite et vérifier ses preuves",
-        "Générer, scorer et entraîner : trois usages du même calcul",
-        "Jalons de construction"
+        "Générer, scorer et entraîner : trois usages du même calcul"
       ],
       "route": {
         "previous": null,
@@ -1129,9 +1887,9 @@
         "Le rôle du fichier dans la famille de modules",
         "La déclaration : une dataclass gelée",
         "Les sept champs, un par un",
+        "Deux changements architecturaux, suivis jusqu'aux paramètres",
         "La validation : échouer tôt, avec un nom",
-        "Ce que les tests vérifient",
-        "Exercices"
+        "Ce que les tests vérifient"
       ],
       "route": {
         "previous": "fr/build-path",
@@ -1201,10 +1959,10 @@
       "section_headings": [
         "La recette du bloc : pré-LN avec résidus",
         "Initialiser : pourquoi `rng` est un argument",
+        "Changer le nombre de têtes : ce que la configuration change réellement",
         "L'attention : des boucles explicites, pas par accident",
         "Contrat de la primitive mono-tête",
-        "Variantes d'attention : ce qui change vraiment",
-        "1. MHA, MQA et GQA : partager les têtes K/V"
+        "Variantes d'attention : ce qui change vraiment"
       ],
       "route": {
         "previous": "fr/gpt-ops-walkthrough",
@@ -2320,7 +3078,7 @@
         "fr/probabilites",
         "fr/surprisal-information-content"
       ],
-      "rank": 121
+      "rank": 122
     },
     {
       "id": "fr/heaps-law-deep-dive",
@@ -2353,7 +3111,7 @@
         "fr/zipf-law-deep-dive",
         "fr/lexical-richness-deep-dive"
       ],
-      "rank": 122
+      "rank": 123
     },
     {
       "id": "fr/hybrid-llm-architectures",
@@ -2390,7 +3148,7 @@
         "fr/scaling-laws",
         "fr/hybrid-llm-architectures-exercises"
       ],
-      "rank": 123
+      "rank": 124
     },
     {
       "id": "fr/jepa-platonic-representation",
@@ -2427,7 +3185,7 @@
         "fr/llm-limits",
         "fr/jepa-platonic-representation-exercises"
       ],
-      "rank": 124
+      "rank": 125
     },
     {
       "id": "fr/lexical-richness-deep-dive",
@@ -2462,7 +3220,7 @@
         "fr/zipf-law-deep-dive",
         "fr/heaps-law-deep-dive"
       ],
-      "rank": 125
+      "rank": 126
     },
     {
       "id": "fr/llm-evolution",
@@ -2507,7 +3265,7 @@
         "fr/evaluation-experimentale",
         "fr/llm-evolution-exercises"
       ],
-      "rank": 126
+      "rank": 127
     },
     {
       "id": "fr/multimodal-architectures",
@@ -2544,7 +3302,7 @@
         "fr/transformer-architectures",
         "fr/llm-evolution"
       ],
-      "rank": 127
+      "rank": 128
     },
     {
       "id": "fr/next-concept-modeling",
@@ -2582,7 +3340,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures"
       ],
-      "rank": 128
+      "rank": 129
     },
     {
       "id": "fr/rag-memory-boundaries",
@@ -2622,7 +3380,7 @@
         "fr/post-training",
         "fr/document-retrieval"
       ],
-      "rank": 129
+      "rank": 130
     },
     {
       "id": "fr/scaling-laws",
@@ -2653,7 +3411,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 155
     },
     {
       "id": "fr/score-centering",
@@ -2688,7 +3446,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 154
+      "rank": 156
     },
     {
       "id": "fr/surprisal-information-content",
@@ -2729,7 +3487,7 @@
         "fr/logits",
         "fr/probabilites"
       ],
-      "rank": 155
+      "rank": 157
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -2770,7 +3528,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 157
+      "rank": 159
     },
     {
       "id": "fr/tokenization-strategies",
@@ -2810,7 +3568,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 158
+      "rank": 160
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -2851,7 +3609,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 159
+      "rank": 161
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -2887,7 +3645,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 160
+      "rank": 162
     },
     {
       "id": "fr/unicode-text",
@@ -2921,7 +3679,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 161
+      "rank": 163
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -2959,7 +3717,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 162
+      "rank": 164
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -2996,7 +3754,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 163
+      "rank": 165
     },
     {
       "id": "fr/exercises",
@@ -3072,85 +3830,6 @@
       "children": [],
       "related": [],
       "rank": 6
-    },
-    {
-      "id": "fr/glossary",
-      "title": "Glossaire des LLM et des Transformers",
-      "href": "glossary.html",
-      "language": "fr",
-      "destination": "reference",
-      "level": "reference",
-      "type": "glossary",
-      "topic": "glossary",
-      "domain": null,
-      "scope": "Fait office d’index de référence concis pour le vocabulaire utilisé dans le site, organisé par thèmes et relié aux explications canoniques. Il fournit des définitions de premier niveau, pas des démonstrations complètes, un parcours d’apprentissage ni un substitut aux pages de notions liées.",
-      "summary": "",
-      "purpose": "Retrouver un terme, comprendre sa définition opérationnelle courte et rejoindre la page canonique pour les hypothèses, équations, exemples et limites qu’une entrée de glossaire ne peut pas développer.",
-      "covered_stages": [],
-      "section_headings": [
-        "Modèles de langage et génération",
-        "Texte et données",
-        "Représentations et géométrie",
-        "Probabilités et apprentissage",
-        "Architecture Transformer",
-        "Voir aussi"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/index"
-      ],
-      "children": [],
-      "related": [],
-      "rank": 7
-    },
-    {
-      "id": "fr/transformer-history",
-      "title": "Historique des Transformers",
-      "href": "transformer-history.html",
-      "language": "fr",
-      "destination": "reference",
-      "level": "reference",
-      "type": "historical-reference",
-      "topic": "transformer-history",
-      "domain": null,
-      "scope": "Présente une chronologie pédagogique sélective des précurseurs et jalons ayant conduit aux architectures Transformer et aux familles modernes de LLM, en distinguant dates de soumission, d’annonce et de mise à disposition. Elle évite explicitement de prétendre à l’exhaustivité, à une priorité absolue ou à une chaîne causale unique entre attention et modèles actuels.",
-      "summary": "",
-      "purpose": "Situer les principaux jalons historiques, distinguer familles d’architectures et objectifs d’entraînement, et interpréter avec recul ce qu’une chronologie sélective permet d’établir sans lui attribuer une couverture exhaustive ni une causalité simpliste.",
-      "covered_stages": [],
-      "section_headings": [
-        "Situer les LLM dans le paysage de l’IA",
-        "Chronologie",
-        "Les verrous qui ont changé — et ceux qui restent",
-        "1. La récurrence : un coût de dépendance dans le temps",
-        "2. 2017 : changer le chemin du calcul",
-        "3. Du modèle spécialisé au modèle réutilisable"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/index"
-      ],
-      "children": [],
-      "related": [
-        "fr/llm-overview",
-        "fr/transformer",
-        "fr/transformer-exercises",
-        "fr/transformer-architectures",
-        "fr/queries-keys-values",
-        "fr/causal-masking",
-        "fr/cross-attention",
-        "fr/llm-evolution",
-        "fr/scaling-laws",
-        "fr/emergence",
-        "fr/in-context-learning",
-        "fr/post-training"
-      ],
-      "rank": 8
     },
     {
       "id": "fr/exercises-foundations",
@@ -3544,7 +4223,6 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "Cartes de révision",
         "Quel changement peut atteindre l'état courant ?",
         "Enquête guidée — une feature SAE dans Neuronpedia"
       ],
@@ -3722,7 +4400,7 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "Cartes de révision",
+        "Rappel ciblé — voisinage cosinus",
         "Inspecter une petite matrice d'embeddings d'entrée",
         "Exploration guidée — Embedding Atlas"
       ],
@@ -4328,15 +5006,14 @@
       "type": "exercise-hub",
       "topic": "positional-encoding-exercises",
       "domain": null,
-      "scope": "Regroupe les questions, cinq cartes de rappel et exercices corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle.",
-      "summary": "Questions de vérification, cinq cartes de rappel et exercices associés à la leçon Position et encodage positionnel.",
-      "purpose": "Restituer les distinctions essentielles, vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
+      "scope": "Regroupe les questions et exercices corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle ni la fiche de révision dédiée.",
+      "summary": "Questions de vérification et exercices associés à la leçon Position et encodage positionnel.",
+      "purpose": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
         "Suivre un token à rang fixe",
-        "Transférer au token final",
-        "Cartes de rappel"
+        "Transférer au token final"
       ],
       "route": {
         "previous": null,
@@ -4606,12 +5283,13 @@
       "type": "exercise-hub",
       "topic": "text-data-exercises",
       "domain": null,
-      "scope": "Regroupe les vérifications communes au pont conceptuel Pourquoi représenter le langage numériquement ? et à la leçon Texte et données : identifiants, vecteurs initiaux et contextualisation. Les exercices étendus de tokenisation, lookup et fenêtres restent dans les collections dédiées.",
-      "summary": "Questions de vérification et exercices partagés par le pont langage-représentations et la leçon Texte et données.",
-      "purpose": "Vérifier les distinctions partagées entre représentation symbolique, identifiant, vecteur initial et état contextualisé, puis appliquer les notions propres au passage du texte aux données.",
+      "scope": "Regroupe les exercices d'application du passage du texte aux données : comparaison du coût en tokens, encodage d'un préfixe et de sa continuation, lookup et invariance des IDs. Les rappels conceptuels sont centralisés dans les fiches de révision.",
+      "summary": "Exercices d'application sur la tokenisation, le budget de contexte et le lookup des embeddings.",
+      "purpose": "Appliquer les notions de tokenisation, d'encodage, de lookup et de budget de contexte sans dupliquer les fiches de révision.",
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
+        "Comparer le coût en tokens d'une traduction",
         "Encoder le préfixe et la continuation",
         "Du texte aux lignes de la table de plongements",
         "Du plongement à l’entrée du premier bloc"
@@ -4970,703 +5648,83 @@
       "rank": 120
     },
     {
-      "id": "fr/revision-causal-masking",
-      "title": "Révision — Masque causal",
-      "href": "revision-causal-masking.html",
+      "id": "fr/glossary",
+      "title": "Glossaire des LLM et des Transformers",
+      "href": "glossary.html",
       "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-causal-masking",
+      "destination": "reference",
+      "level": "reference",
+      "type": "glossary",
+      "topic": "glossary",
       "domain": null,
-      "scope": "Les positions accessibles à une requête, le rôle de la diagonale et l’application du masque avant softmax.",
+      "scope": "Fait office d’index de référence concis pour le vocabulaire utilisé dans le site, organisé par thèmes et relié aux explications canoniques. Il fournit des définitions de premier niveau, pas des démonstrations complètes, un parcours d’apprentissage ni un substitut aux pages de notions liées.",
       "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/causal-masking"
-      ],
+      "purpose": "Retrouver un terme, comprendre sa définition opérationnelle courte et rejoindre la page canonique pour les hypothèses, équations, exemples et limites qu’une entrée de glossaire ne peut pas développer.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier de mémoire"
+        "Modèles de langage et génération",
+        "Texte et données",
+        "Représentations et géométrie",
+        "Probabilités et apprentissage",
+        "Architecture Transformer",
+        "Voir aussi"
       ],
       "route": {
         "previous": null,
         "next": null
       },
-      "parents": [],
+      "parents": [
+        "fr/index"
+      ],
       "children": [],
       "related": [],
-      "rank": 131
+      "rank": 7
     },
     {
-      "id": "fr/revision-context-engineering",
-      "title": "Révision — Ingénierie du contexte",
-      "href": "revision-context-engineering.html",
+      "id": "fr/transformer-history",
+      "title": "Historique des Transformers",
+      "href": "transformer-history.html",
       "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-context-engineering",
+      "destination": "reference",
+      "level": "reference",
+      "type": "historical-reference",
+      "topic": "transformer-history",
       "domain": null,
-      "scope": "La sélection, l’organisation et la vérification du contexte sous contrainte de budget et de fiabilité.",
+      "scope": "Présente une chronologie pédagogique sélective des précurseurs et jalons ayant conduit aux architectures Transformer et aux familles modernes de LLM, en distinguant dates de soumission, d’annonce et de mise à disposition. Elle évite explicitement de prétendre à l’exhaustivité, à une priorité absolue ou à une chaîne causale unique entre attention et modèles actuels.",
       "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/context-engineering"
-      ],
+      "purpose": "Situer les principaux jalons historiques, distinguer familles d’architectures et objectifs d’entraînement, et interpréter avec recul ce qu’une chronologie sélective permet d’établir sans lui attribuer une couverture exhaustive ni une causalité simpliste.",
       "covered_stages": [],
       "section_headings": [
-        "Vérifier de mémoire"
+        "Situer les LLM dans le paysage de l’IA",
+        "Chronologie",
+        "Les verrous qui ont changé — et ceux qui restent",
+        "1. La récurrence : un coût de dépendance dans le temps",
+        "2. 2017 : changer le chemin du calcul",
+        "3. Du modèle spécialisé au modèle réutilisable"
       ],
       "route": {
         "previous": null,
         "next": null
       },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 132
-    },
-    {
-      "id": "fr/revision-contextualized-representations",
-      "title": "Révision — Représentations contextualisées",
-      "href": "revision-contextualized-representations.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-contextualized-representations",
-      "domain": null,
-      "scope": "Le passage du plongement initial à un état caché par occurrence, puis à une prédiction.",
-      "summary": "",
-      "purpose": "Prédire quelles modifications du préfixe peuvent affecter l’état d’une position donnée.",
-      "revision_of": [
-        "fr/contextualized-representations"
+      "parents": [
+        "fr/index"
       ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire",
-        "Une deuxième question pour vérifier la causalité"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 133
-    },
-    {
-      "id": "fr/revision-cross-entropy",
-      "title": "Révision — Entropie croisée",
-      "href": "revision-cross-entropy.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-cross-entropy",
-      "domain": null,
-      "scope": "La différence entre prédiction et cible, le calcul à une position et le cas one-hot.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/cross-entropy"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 134
-    },
-    {
-      "id": "fr/revision-embedding-space",
-      "title": "Révision — Embeddings et recherche dans la table",
-      "href": "revision-embedding-space.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-embedding-space",
-      "domain": null,
-      "scope": "L’ID comme adresse, le plongement initial comme vecteur appris et son lien avec les états contextualisés.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/embedding-space"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Prédire avant de vérifier"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 135
-    },
-    {
-      "id": "fr/revision-entropy",
-      "title": "Révision — Entropie prédictive",
-      "href": "revision-entropy.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-entropy",
-      "domain": null,
-      "scope": "L’incertitude d’une distribution à contexte fixé, le surprisal d’un token et la distinction entre les deux.",
-      "summary": "",
-      "purpose": "Comparer l’entropie de deux distributions et calculer le surprisal du token observé.",
-      "revision_of": [
-        "fr/entropy"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
       "children": [],
       "related": [
-        "fr/synthese-entropie"
+        "fr/llm-overview",
+        "fr/transformer",
+        "fr/transformer-exercises",
+        "fr/transformer-architectures",
+        "fr/queries-keys-values",
+        "fr/causal-masking",
+        "fr/cross-attention",
+        "fr/llm-evolution",
+        "fr/scaling-laws",
+        "fr/emergence",
+        "fr/in-context-learning",
+        "fr/post-training"
       ],
-      "rank": 136
-    },
-    {
-      "id": "fr/revision-gradients",
-      "title": "Révision — Gradients et mise à jour des paramètres",
-      "href": "revision-gradients.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-gradients",
-      "domain": null,
-      "scope": "La sensibilité locale de la loss, la rétropropagation et une mise à jour de descente de gradient.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/gradients"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 137
-    },
-    {
-      "id": "fr/revision-in-context-learning",
-      "title": "Révision — Apprentissage en contexte",
-      "href": "revision-in-context-learning.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-in-context-learning",
-      "domain": null,
-      "scope": "Le rôle des exemples, des instructions et des documents dans le prompt avec un modèle à paramètres fixes.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/in-context-learning"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 138
-    },
-    {
-      "id": "fr/revision-inference-generation",
-      "title": "Révision — Génération autorégressive",
-      "href": "revision-inference-generation.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-inference-generation",
-      "domain": null,
-      "scope": "Du prefill du prompt à l’arrêt de la génération, en passant par la sélection et la réinjection.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/generation"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire",
-        "Carte visuelle — Un pas de decode avec le cache KV"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 139
-    },
-    {
-      "id": "fr/revision-information-theory",
-      "title": "Fiche de révision — Théorie de l'information et LLM",
-      "href": "revision-information-theory.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "applied",
-      "type": "exercise-collection",
-      "topic": "information-theory-revision",
-      "domain": null,
-      "scope": "Synthétise surprisal, entropie, cross-entropie, divergence KL et codage prédictif, sans remplacer les leçons détaillées.",
-      "summary": "Fiche de révision des notions d'information utilisées pour comprendre l'objectif prédictif des LLM.",
-      "purpose": "Permettre de revoir les identités, unités, hypothèses et pièges conceptuels essentiels avant de passer aux exercices.",
-      "covered_stages": [],
-      "section_headings": [
-        "L'idée centrale",
-        "Les cinq formules à connaître",
-        "L'identité fondamentale",
-        "Exemple à mémoriser",
-        "Connexion à la compression",
-        "Quatre pièges conceptuels"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [
-        "fr/experience-information-theory"
-      ],
-      "rank": 140
-    },
-    {
-      "id": "fr/revision-language-representation",
-      "title": "Révision — Pourquoi représenter le langage numériquement ?",
-      "href": "revision-language-representation.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-language-representation",
-      "domain": null,
-      "scope": "Fiche de rappel sur la motivation de la représentation numérique du langage, le rôle des IDs, des embeddings initiaux et des états contextualisés.",
-      "summary": "",
-      "purpose": "Reconstruire pourquoi un réseau a besoin de représentations numériques apprenables pour exploiter des régularités linguistiques, puis distinguer les IDs, les embeddings initiaux et les états contextualisés.",
-      "revision_of": [
-        "fr/language-representation"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire",
-        "Relier les trois représentations"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [
-        "fr/revision-text-data",
-        "fr/revision-embedding-space"
-      ],
-      "rank": 141
-    },
-    {
-      "id": "fr/revision-llm-overview",
-      "title": "Révision — Fonctionnement d’un LLM",
-      "href": "revision-llm-overview.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-llm-overview",
-      "domain": null,
-      "scope": "La prédiction du prochain token, la boucle de génération et la contribution respective des paramètres et du contexte.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/llm-overview"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 142
-    },
-    {
-      "id": "fr/revision-logits",
-      "title": "Révision — Logits de sortie",
-      "href": "revision-logits.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-logits",
-      "domain": null,
-      "scope": "La projection d’un état caché en un score brut par token candidat et la distinction avec les probabilités et les scores d’attention.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/logits"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 143
-    },
-    {
-      "id": "fr/revision-loss",
-      "title": "Révision — Fonction de perte d’un GPT",
-      "href": "revision-loss.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-loss",
-      "domain": null,
-      "scope": "La pénalité d’un token cible, l’agrégation sur les positions valides et le rôle du scalaire obtenu.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/loss"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 144
-    },
-    {
-      "id": "fr/revision-positional-encoding",
-      "title": "Révision — Information positionnelle",
-      "href": "revision-positional-encoding.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-positional-encoding",
-      "domain": null,
-      "scope": "Fiche de synthèse sur l’ordre, les points d’injection absolus et relatifs, les biais de score et la distinction entre visibilité causale et ordre implicite dans NoPE.",
-      "summary": "",
-      "purpose": "Distinguer ce qu’indiquent la position et le masque causal, puis prédire l’effet d’une permutation.",
-      "revision_of": [
-        "fr/positional-encoding"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire",
-        "Une deuxième question pour vérifier la distinction",
-        "Carte visuelle — Même token, deux positions"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 145
-    },
-    {
-      "id": "fr/revision-probabilites",
-      "title": "Révision — Probabilités du prochain token",
-      "href": "revision-probabilites.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-probabilites",
-      "domain": null,
-      "scope": "Le softmax sur le vocabulaire, la distribution conditionnelle et la distinction entre normalisation, calibration et vérité factuelle.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/probabilites"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 146
-    },
-    {
-      "id": "fr/revision-queries-keys-values",
-      "title": "Révision — Requêtes, clés et valeurs",
-      "href": "revision-queries-keys-values.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-queries-keys-values",
-      "domain": null,
-      "scope": "Les trois projections d’un état caché et la chaîne Q–K → poids → combinaison des V.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/queries-keys-values"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire",
-        "Carte visuelle — Des scores à la sortie"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 147
-    },
-    {
-      "id": "fr/revision-scaled-dot-product-attention",
-      "title": "Révision — Attention par produit scalaire",
-      "href": "revision-scaled-dot-product-attention.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-scaled-dot-product-attention",
-      "domain": null,
-      "scope": "Le calcul d’une ligne de scores, la division par la racine de la dimension de tête, le softmax et la somme pondérée.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/scaled-dot-product-attention"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 148
-    },
-    {
-      "id": "fr/revision-text-data",
-      "title": "Révision — Du texte aux tokens",
-      "href": "revision-text-data.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-text-data",
-      "domain": null,
-      "scope": "Fiche de rappel sur la chaîne texte → tokens → IDs → lookup initial, les dépendances au tokenizer et la distinction entre prompt et corpus.",
-      "summary": "",
-      "purpose": "Restituer la chaîne de représentation et expliquer ce que désigne un ID, sans le confondre avec un vecteur.",
-      "revision_of": [
-        "fr/text-data"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire",
-        "Une deuxième question pour vérifier le modèle mental",
-        "Vérifier le lookup initial",
-        "Distinguer encodage et apprentissage du tokenizer",
-        "Interpréter le nombre de tokens"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 149
-    },
-    {
-      "id": "fr/revision-training-loop",
-      "title": "Révision — Boucle d’entraînement",
-      "href": "revision-training-loop.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-training-loop",
-      "domain": null,
-      "scope": "Le déroulement d’une itération, le teacher forcing et l’interprétation de la perte de validation.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/training-loop"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 150
-    },
-    {
-      "id": "fr/revision-transformer",
-      "title": "Révision — Calcul d’un Transformer GPT",
-      "href": "revision-transformer.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-transformer",
-      "domain": null,
-      "scope": "La chaîne plongements, blocs, états finaux et logits, avec le rôle de l’attention, du MLP et des résidus.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/transformer"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 151
-    },
-    {
-      "id": "fr/revision-vraisemblance",
-      "title": "Révision — Vraisemblance d’une séquence",
-      "href": "revision-vraisemblance.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "revision-vraisemblance",
-      "domain": null,
-      "scope": "Le score d’une continuation observée comme produit de probabilités conditionnelles et sa somme en espace logarithmique.",
-      "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
-      "revision_of": [
-        "fr/vraisemblance"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "Vérifier de mémoire"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [],
-      "rank": 152
-    },
-    {
-      "id": "fr/synthese-entropie",
-      "title": "Fiche de synthèse — L'entropie, du langage aux LLM",
-      "href": "synthese-entropie.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "core",
-      "type": "concept-bridge",
-      "topic": "entropy-synthesis",
-      "domain": null,
-      "scope": "Relier en une lecture unique l'entropie prédictive, la surprise en log, la vraisemblance, la cross-entropie, la perplexité et la compression, sans remplacer les leçons détaillées.",
-      "summary": "Fiche de synthèse montrant pourquoi l'entropie intervient dans le langage et les LLM, et quel rôle le logarithme joue dans la surprise, la loss et la perplexité.",
-      "purpose": "Montrer d'où vient l'entropie dans un LLM, pourquoi la mesure utilise un logarithme et rattacher chaque usage aux pages canoniques correspondantes.",
-      "revision_of": [
-        "fr/entropy",
-        "fr/cross-entropy",
-        "fr/loss"
-      ],
-      "covered_stages": [],
-      "section_headings": [
-        "L'idée centrale",
-        "Pourquoi l'entropie intervient dans le langage",
-        "Le rôle du logarithme",
-        "Les mêmes quantités, plusieurs usages du calcul prédictif",
-        "Exemples à mémoriser",
-        "Ce que l'entropie ne permet pas de conclure"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [],
-      "children": [],
-      "related": [
-        "fr/entropy",
-        "fr/cross-entropy",
-        "fr/vraisemblance",
-        "fr/loss",
-        "fr/compression-revision"
-      ],
-      "rank": 156
+      "rank": 8
     },
     {
       "id": "reference/references",
@@ -5697,7 +5755,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 164
+      "rank": 166
     }
   ],
   "navigation": [
@@ -5745,6 +5803,8 @@
         "fr/revision-language-representation",
         "fr/revision-text-data",
         "fr/revision-embedding-space",
+        "fr/revision-parameter-matrices",
+        "fr/flashcards-parameter-matrices",
         "fr/revision-positional-encoding",
         "fr/revision-contextualized-representations",
         "fr/revision-transformer",

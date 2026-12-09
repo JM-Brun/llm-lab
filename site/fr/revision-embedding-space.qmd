@@ -1,7 +1,7 @@
 ---
 title: "Révision — Embeddings et recherche dans la table"
 description-meta: "L’ID comme adresse, le plongement initial comme vecteur appris et son lien avec les états contextualisés."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-embedding-space", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-embedding-space", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-embedding-space", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-embedding-space", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](embedding-space.qmd) · [Plan du parcours](review-path.qmd#representations)

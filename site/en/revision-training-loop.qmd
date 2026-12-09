@@ -1,7 +1,7 @@
 ---
 title: "Review — Training loop"
 description-meta: "The steps of one iteration, teacher forcing and interpreting validation loss."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-training-loop", "level:core", "language:en", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-training-loop", "level:core", "language:en", "status:published"]
 lang: en
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-training-loop", "level:core", "language:en", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-training-loop", "level:core", "language:en", "status:published"]
 -->
 
 [Back to the lesson](training-loop.qmd) · [Learning path plan](review-path.qmd#training)

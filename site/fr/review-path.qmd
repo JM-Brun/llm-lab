@@ -1,7 +1,7 @@
 ---
 title: "Parcours de révision et fiches"
 description-meta: "Présente le parcours de révision parallèle à Understand, avec les mêmes neuf étapes et vingt leçons centrales, leurs acquis mobilisés, leur périmètre et leurs fiches."
-keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
+keywords: ["type:entry-point", "destination:review", "topic:review-path", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
 toc-depth: 2
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
+tags: ["type:entry-point", "destination:review", "topic:review-path", "level:overview", "language:fr", "status:published"]
 -->
 
 Ce parcours de révision reprend les neuf étapes et les vingt leçons centrales du parcours Understand, dans le même ordre. Choisissez une étape pour retrouver les idées à maîtriser et les réviser avec une question corrigée. Les liens sous **Acquis mobilisés** renvoient aux leçons qui fournissent les connaissances utilisées à l’étape indiquée. Pour l’explication complète, revenez à la leçon canonique ; les exercices détaillés, calculs, activités de code et expériences restent dans Practice & experiment.

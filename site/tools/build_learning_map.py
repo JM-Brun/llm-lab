@@ -52,11 +52,12 @@ EXCLUDED_HEADINGS = {
 }
 COLUMN_ORDER = {
     "orient": 0,
-    "understand": 0,
-    "build": 1,
-    "deepen": 2,
-    "practice": 3,
-    "reference": 3,
+    "understand": 1,
+    "review": 2,
+    "build": 3,
+    "deepen": 4,
+    "practice": 5,
+    "reference": 6,
 }
 
 

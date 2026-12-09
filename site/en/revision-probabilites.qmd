@@ -1,7 +1,7 @@
 ---
 title: "Review — Next-token probabilities"
 description-meta: "Softmax over the vocabulary, conditional distributions, normalization and calibration."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-probabilites", "level:core", "language:en", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-probabilites", "level:core", "language:en", "status:published"]
 lang: en
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-probabilites", "level:core", "language:en", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-probabilites", "level:core", "language:en", "status:published"]
 -->
 
 [Back to the lesson](probabilities.qmd) · [Learning path plan](review-path.qmd#prediction)
