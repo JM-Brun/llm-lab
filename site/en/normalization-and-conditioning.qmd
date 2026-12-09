@@ -1,0 +1,257 @@
+---
+title: "LayerNorm and RMSNorm: what exactly gets normalized?"
+description: "Compare LayerNorm and RMSNorm on the same vector, derive their invariances, and identify what epsilon changes."
+lang: en
+keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:in-progress"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/normalization-and-conditioning"
+summary: "Reconstructs LayerNorm and RMSNorm on the same vector, then derives their invariances and the limits introduced by epsilon."
+scope: "Specifies the normalized axis, population variance, affine parameters, and epsilon; compares both operators on x=(1,2,3,4), derives LayerNorm translation invariance and scale invariance in the ideal epsilon=0 case. Separates these properties from any assumed empirical benefit for conditioning or convergence."
+purpose: "Readers should calculate both operators, explain the difference between centering and RMS normalization, derive the invariances with their assumptions, and distinguish operator choice from placement in a Transformer block."
+domain: "architectures-mechanisms"
+suggested_route:
+  previous: "en/residual-connections"
+  next: "en/contextualized-representations-advanced"
+hierarchy:
+  parents: ["en/deepen"]
+  children: []
+related: ["en/contextualized-representations-advanced", "en/transformer-block-walkthrough", "en/residual-connections", "en/gradients"]
+revision_support:
+  status: in-progress
+  evidence:
+    - anchor: "normalization-axis"
+      note: "Fixes normalization over the feature axis of one position and uses population variance."
+    - anchor: "same-vector-example"
+      note: "Compares LayerNorm and RMSNorm on x=(1,2,3,4), with parameters and epsilon stated."
+    - anchor: "invariances-epsilon"
+      note: "Distinguishes exact invariances at epsilon=0 from the effect of positive epsilon."
+tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:in-progress"]
+-->
+
+::: {.chapter-lead}
+LayerNorm and RMSNorm have similar names and an apparent shared goal: controlling activation scale. Yet they do not remove the same information from a vector. To see the difference, calculate both operators on the same input, then test what happens when that input is shifted or rescaled.
+:::
+
+This page focuses on the operators themselves. Where normalization sits in a Transformer block — Pre-LN or Post-LN — is a separate architectural question, already introduced in the [contextualized representations page](contextualized-representations-advanced.qmd).
+
+## 1. Which axis is normalized? {#normalization-axis}
+
+Consider the hidden state at one position, represented by a vector (x\in\mathbb R^d\), where (d=d_{\mathrm{model}}\). In a standard Transformer, normalization is computed separately for each position, across its (d\) features — not across the sequence axis.
+
+We use population variance:
+
+\[
+\mu(x)=\frac1d\sum_{i=1}^{d}x_i,
+\qquad
+v(x)=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
+\]
+
+The mean square, which is not centered, is:
+
+\[
+m(x)=\frac1d\sum_{i=1}^{d}x_i^2.
+\]
+
+These quantities are not interchangeable: (v(x)\) measures dispersion around the mean, whereas (m(x)\) also depends on the vector's offset from zero.
+
+## 2. LayerNorm: center, then rescale {#layernorm}
+
+Before the learned affine transformation, LayerNorm applies:
+
+\[
+\operatorname{LN}_{\epsilon}(x)
+=\frac{x-\mu(x)\mathbf 1}{\sqrt{v(x)+\epsilon}}.
+\]
+
+The calculation has two steps:
+
+1. subtract the mean, centering the components;
+2. divide by the regularized standard deviation computed from population variance.
+
+A learned affine transformation may then be applied component-wise:
+
+\[
+y=\gamma\odot\operatorname{LN}_{\epsilon}(x)+\beta.
+\]
+
+The vectors (gamma\) and (eta\) have one component per feature; (odot\) denotes component-wise multiplication. They let the model learn the gain and offset to reintroduce after normalization.
+
+## 3. RMSNorm: rescale the mean square without centering {#rmsnorm}
+
+RMSNorm does not subtract the mean. It divides the vector directly by the square root of the mean square, regularized by (epsilon\):
+
+\[
+\operatorname{RMS}_{\epsilon}(x)
+=\frac{x}{\sqrt{m(x)+\epsilon}}.
+\]
+
+In the original formulation, a learned gain is applied:
+
+\[
+y=\gamma\odot\operatorname{RMS}_{\epsilon}(x).
+\]
+
+Interfaces vary across libraries and variants: check whether a bias or other options are present rather than assuming that every RMSNorm implementation exposes exactly the same parameters.
+
+The essential difference is already visible in the formulas: LayerNorm removes the mean before rescaling; RMSNorm preserves the vector's offset and normalizes its mean square.
+
+## 4. Same vector, two outputs {#same-vector-example}
+
+Take:
+
+\[
+x=(1,2,3,4),
+\]
+
+with normalization over the four components, population variance, gain (gamma=1\), bias (eta=0\), and (epsilon=0\). This last choice isolates ideal algebraic properties; it is not the numerical setting of a real implementation.
+
+The mean and variance are:
+
+\[
+\mu(x)=2.5,
+\qquad
+v(x)=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
+\]
+
+LayerNorm gives:
+
+\[
+\operatorname{LN}_{0}(x)
+=\frac{x-2.5}{\sqrt{1.25}}
+\approx(-1.3416,-0.4472,0.4472,1.3416).
+\]
+
+For RMSNorm, the mean square is:
+
+\[
+m(x)=\frac{1^2+2^2+3^2+4^2}{4}=7.5,
+\qquad
+\sqrt{m(x)}\approx2.7386.
+\]
+
+Therefore:
+
+\[
+\operatorname{RMS}_{0}(x)
+\approx(0.3651,0.7303,1.0954,1.4606).
+\]
+
+Both outputs have RMS equal to 1 in this ideal example. But only the LayerNorm output has zero mean. The RMSNorm output retains a mean of about (0.9129\).
+
+| Property before the learned affine transform | LayerNorm, (epsilon=0) | RMSNorm, (epsilon=0) |
+|---|---:|---:|
+| Component mean | 0 | Generally nonzero |
+| Component RMS | 1 | 1 |
+| Subtracts the mean | Yes | No |
+
+## 5. Which transformations leave the output unchanged? {#invariances-epsilon}
+
+An invariance describes an input transformation that leaves the output of the operator unchanged, with learned parameters held fixed. It does not, by itself, describe a property of training.
+
+### Translation: LayerNorm removes a common offset
+
+Add the same constant (c\) to every component:
+
+\[
+x'=x+c\mathbf1.
+\]
+
+The new mean is (mu(x')=\mu(x)+c\), while deviations from the mean remain unchanged. The centered variance therefore does not change. Thus:
+
+\[
+\boxed{\operatorname{LN}_{\epsilon}(x+c\mathbf1)
+=\operatorname{LN}_{\epsilon}(x)}
+\]
+
+This equality is exact, even when (epsilon>0\), before the learned affine transform. It remains true after applying the same (gamma\) and (eta\).
+
+RMSNorm does not have this general invariance: adding (c\) changes the mean square and therefore does not leave the denominator and numerator unchanged.
+
+For the witness vector, let (c=2\):
+
+\[
+x+2\mathbf1=(3,4,5,6).
+\]
+
+LayerNorm produces exactly the same output as for (x\). RMSNorm instead gives:
+
+\[
+\operatorname{RMS}_{0}(x+2\mathbf1)
+\approx(0.6470,0.8627,1.0783,1.2940).
+\]
+
+### Positive scale: ideal invariance, not guaranteed with epsilon
+
+Multiply the vector by a positive factor (a\):
+
+\[
+x'=ax,\qquad a>0.
+\]
+
+When (epsilon=0\), both numerator and denominator are multiplied by the same positive factor, for LayerNorm and RMSNorm. Both outputs are therefore unchanged:
+
+\[
+\operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
+\qquad
+\operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
+\]
+
+For (a<0\), the output sign is reversed in this ideal case: the invariance applies to positive rescaling.
+
+With (epsilon>0\), exact scale invariance is lost. For example:
+
+\[
+\operatorname{LN}_{\epsilon}(ax)
+=\frac{x-\mu(x)\mathbf1}
+{\sqrt{v(x)+\epsilon/a^2}},
+\]
+
+and an analogous expression holds for RMSNorm with (m(x)\). The effect of (epsilon\) becomes small when it is negligible relative to (a^2v(x)\) or (a^2m(x)\), but it does not disappear mathematically.
+
+### What epsilon changes in the output magnitudes
+
+For LayerNorm, the output before the affine transform remains zero-mean, but its variance is:
+
+\[
+\operatorname{Var}(\operatorname{LN}_{\epsilon}(x))
+=\frac{v(x)}{v(x)+\epsilon}.
+\]
+
+For RMSNorm, the RMS of the output is:
+
+\[
+\operatorname{RMS}(\operatorname{RMS}_{\epsilon}(x))
+=\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
+\]
+
+These quantities are at most 1; they equal 1 exactly only in the ideal limit (epsilon=0\) (or in the degenerate zero-numerator case). The (epsilon\) term also prevents division by zero when the computed scale is zero. It therefore slightly changes the normalization; it is not a detail with no effect.
+
+## 6. Operator and placement in a Transformer are separate decisions {#operator-and-placement}
+
+Two questions are often discussed together but should be separated:
+
+- **Which operator?** LayerNorm centers and rescales; RMSNorm rescales the mean square without centering.
+- **Where is it placed?** Pre-LN applies normalization before the sublayer; Post-LN places it after the residual addition.
+
+The operator choice does not determine the placement. Xiong et al. (2020) study optimization behaviour associated with Pre-LN/Post-LN placement in the architectures they examine; they do not establish a general superiority of LayerNorm over RMSNorm.
+
+Finally, the algebraic invariances derived above do not by themselves prove a universal improvement in conditioning, gradients, or convergence. Those effects depend on the complete architecture, initialization, placement, parameters, and training protocol.
+
+## Key takeaways
+
+1. The normalized axis here is the feature dimension (d_{\mathrm{model}}\), separately for each position.
+2. LayerNorm centers the vector; RMSNorm does not and instead uses the mean square.
+3. LayerNorm is invariant to a common translation, even when (epsilon>0\).
+4. Positive-scale invariance for both operators is exact when (epsilon=0\), but not generally when (epsilon>0\).
+5. These properties describe the operators; they do not guarantee better training.
+
+## Sources and further reading
+
+- Ba, Kiros, and Hinton (2016), [*Layer Normalization*](https://arxiv.org/abs/1607.06450) — LayerNorm definition and affine parameters.
+- Zhang and Sennrich (2019), [*Root Mean Square Layer Normalization*](https://proceedings.neurips.cc/paper_files/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html) — RMSNorm formulation and motivation.
+- Xiong et al. (2020), [*On Layer Normalization in the Transformer Architecture*](https://proceedings.mlr.press/v119/xiong20b.html) — studied effects of Pre-LN/Post-LN placement.
+- [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.qmd) — block architecture and normalization placement.
+- [Residual connections: what the identity path changes about gradients](residual-connections.qmd) — residual Jacobian and gradient propagation.
