@@ -35,7 +35,7 @@ Days 19–22 are technically integrated but still require their owner editorial 
 
 - **Phase 1:** coverage audit accepted and closed in [#1732](https://github.com/JM-Brun/llm-lab/issues/1732); this was a static inspection, not a full manual accessibility or rendered-MathJax certification.
 - **Phase 2:** [PR #2182](https://github.com/JM-Brun/llm-lab/pull/2182) contains the approved minimal concept delta but is not delivered. Its CI failure is limited to stale generated FR/EN map fragments; regenerate them with the canonical `site/tools/build_learning_map.py` generator, then rerun CI. Keep [#2178](https://github.com/JM-Brun/llm-lab/issues/2178) open until merge.
-- **Phase 3A:** [#2183](https://github.com/JM-Brun/llm-lab/issues/2183) owns curriculum/navigation design; [PR #2189](https://github.com/JM-Brun/llm-lab/pull/2189) is a draft proposal. Accept 3A and deliver Phase 2 before opening 3B implementation; pilot lessons belong to Phase 4. Foundations is not a prerequisite for Understand or Build.
+- **Phase 3A:** the curriculum/navigation proposal is integrated by [PR #2189](https://github.com/JM-Brun/llm-lab/pull/2189), including Path C, two parallel mathematical foundations pilots and two LLM application tracks. However, the canonical owner issue [#2183](https://github.com/JM-Brun/llm-lab/issues/2183) remains open with explicit acceptance deliverables; merge of the proposal is not evidence that those deliverables or owner sign-off are complete. **Phase 3B remains blocked** until Phase 2 is delivered through #2182 and #2178 is closed, and 3A acceptance is explicit. Phase 4 pilot lessons follow 3B. Foundations is not a prerequisite for Understand or Build.
 
 ### 5. Sources and supporting work
 
