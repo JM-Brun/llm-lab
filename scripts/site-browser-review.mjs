@@ -619,7 +619,9 @@ async function runCase(testCase, caseIndex) {
               const before = await region.evaluate(node => node.scrollLeft);
               const remaining = dimensions.maxScrollLeft - before;
               if (remaining <= 2) break;
-              const distance = Math.min(220, remaining + 12);
+              // Keep the final drag above the browser's touch slop even when only a few
+              // pixels remain; the scroll container clamps the resulting movement.
+              const distance = Math.min(220, Math.max(80, remaining + 12));
               await cdp.send("Input.dispatchTouchEvent", {
                 type: "touchStart",
                 touchPoints: [{ x: touchX, y: touchY, id: 1 }],
@@ -632,14 +634,36 @@ async function runCase(testCase, caseIndex) {
                 type: "touchEnd",
                 touchPoints: [],
               });
-              await page.waitForFunction(
-                ({ selector, regionIndex, previous }) => {
-                  const node = document.querySelectorAll(selector)[regionIndex];
-                  return node && node.scrollLeft > previous;
-                },
-                { selector: ".skeleton-review .skeleton-table-scroll", regionIndex: index, previous: before },
-                { timeout: 2000 }
-              );
+              try {
+                await page.waitForFunction(
+                  ({ selector, regionIndex, previous }) => {
+                    const node = document.querySelectorAll(selector)[regionIndex];
+                    return node && node.scrollLeft > previous;
+                  },
+                  { selector: ".skeleton-review .skeleton-table-scroll", regionIndex: index, previous: before },
+                  { timeout: 2000 }
+                );
+              } catch (error) {
+                const state = await region.evaluate(node => ({
+                  scrollLeft: node.scrollLeft,
+                  scrollWidth: node.scrollWidth,
+                  clientWidth: node.clientWidth,
+                  scrollBehavior: getComputedStyle(node).scrollBehavior,
+                  touchAction: getComputedStyle(node).touchAction,
+                  overflowX: getComputedStyle(node).overflowX,
+                }));
+                const hitTarget = await page.evaluate(({ x, y }) => {
+                  const node = document.elementFromPoint(x, y);
+                  return node ? {
+                    tag: node.tagName.toLowerCase(),
+                    className: typeof node.className === "string" ? node.className : "",
+                    ariaLabel: node.getAttribute("aria-label"),
+                  } : null;
+                }, { x: touchX, y: touchY });
+                throw new Error(
+                  `Touch swipe made no horizontal progress in Skeleton table region ${index + 1}: ${JSON.stringify({ before, state, dimensions, bounds, touchX, touchY, hitTarget })}`
+                );
+              }
               touchScrollLeft = await region.evaluate(node => node.scrollLeft);
             }
             touchScrollLeft = await region.evaluate(node => node.scrollLeft);
