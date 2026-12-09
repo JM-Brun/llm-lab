@@ -227,7 +227,7 @@ Pour RMSNorm, le RMS de la sortie vaut :
 =\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
 \]
 
-Ces quantités sont inférieures ou égales à 1 ; elles ne valent exactement 1 que dans la limite idéale \(epsilon=0\) \(ou dans le cas dégénéré où le numérateur est nul). Le terme (epsilon\) évite notamment une division par zéro lorsque l'échelle calculée est nulle. Il modifie donc légèrement la normalisation, au lieu de constituer un détail sans effet.
+Ces quantités sont inférieures ou égales à 1. Pour une variance ou un second moment non nul, elles sont strictement inférieures à 1 dès que \\(\\epsilon>0\\) ; elles valent 1 dans le cas idéal \\(\\epsilon=0\\). Le terme \\(\\epsilon\\) évite notamment une division par zéro lorsque l'échelle calculée est nulle. Il modifie donc légèrement la normalisation, au lieu de constituer un détail sans effet.
 
 ## 6. Opérateur et placement dans le Transformer : deux décisions {#operator-and-placement}
 
