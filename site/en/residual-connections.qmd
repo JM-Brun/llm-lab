@@ -126,11 +126,9 @@ $$
 
 This is an intentionally simplified case: it tests the argument; it does not simulate a trained Transformer.
 
-| Value of $a$ | Without shortcut | With shortcut | What the case shows |
-|---:|---:|---:|---|
-| $0.1$ | $0.1^L\to0$ | $1.1^L\to\infty$ | Decay is replaced by unbounded amplification. |
-| $-0.9$ | $0.9^L\to0$ in magnitude | $0.1^L\to0$ | The gradient decays faster with the shortcut. |
-| $-1$ | $(-1)^L$ | $0$ from the first block | One residual block has a zero Jacobian. |
+- **$a=0.1$** — without shortcut: $0.1^L\to0$; with shortcut: $1.1^L\to\infty$. Decay is replaced by unbounded amplification.
+- **$a=-0.9$** — without shortcut: $0.9^L\to0$ in magnitude; with shortcut: $0.1^L\to0$. The gradient decays faster with the shortcut.
+- **$a=-1$** — without shortcut: $(-1)^L$; with shortcut: $0$ from the first block. One residual block has a zero Jacobian.
 
 The first case is sometimes presented as the illustration of a residual benefit. The criterion must be stated: the shortcut avoids decay towards zero here, but at the cost of exponential amplification. The second case directly contradicts the idea that the identity path always protects the gradient. The third shows that a branch whose Jacobian is $-I$ can exactly cancel the identity contribution.
 
@@ -151,11 +149,9 @@ Residual connections can facilitate optimization by providing an additional dire
 
 ## 5. Do not conflate three levels of explanation
 
-| Level | Question | Where to study it |
-|---|---|---|
-| Architecture | Where do the transformed branch and shortcut run in the block? | [Guided tour of the Transformer block](transformer-block-walkthrough.qmd) |
-| Derivation | Which Jacobian results from their addition, and how do Jacobians compose? | This page |
-| Training | How do computed gradients contribute to parameter updates? | [Gradients](gradients.qmd) and the [training loop](training-loop.qmd) |
+- **Architecture** — Where do the transformed branch and shortcut run in the block? See the [guided tour of the Transformer block](transformer-block-walkthrough.qmd).
+- **Derivation** — Which Jacobian results from their addition, and how do Jacobians compose? This is the subject of this page.
+- **Training** — How do computed gradients contribute to parameter updates? See [Gradients](gradients.qmd) and the [training loop](training-loop.qmd).
 
 The normalization choice and its placement are another question. [LayerNorm and RMSNorm](normalization-and-conditioning.qmd) compares the operators; Pre-LN/Post-LN concerns where normalization sits in the block. It does not replace the residual-Jacobian analysis.
 
