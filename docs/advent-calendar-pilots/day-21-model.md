@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de la porte 21, dont la destination est la leçon Deepen elle-même.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1686 — double descente](https://github.com/JM-Brun/llm-lab/issues/1686).  
-**Leçon FR/EN :** \`site/{fr,en}/double-descent.qmd\`.  
-**Ressources de contexte :** \`training-loop\`, \`scaling-laws\`, évaluation expérimentale.
+**Leçon FR/EN :** `site/{fr,en}/double-descent.qmd`.  
+**Ressources de contexte :** `training-loop`, `scaling-laws`, évaluation expérimentale.
 
 ## 1. Content — représentation de l'histoire
 
@@ -36,8 +36,8 @@ La discussion d'une expérience sur des Transformers de traduction sert de cas e
 **Concept canonique associé :** aucun concept du registre ne définit spécifiquement la double descente, le seuil d'interpolation ou l'effective model complexity. Ne pas créer un concept pour remplir le crosswalk.
 
 **Concepts mobilisés comme contexte :**
-- \`overfitting\` — intuition classique de surajustement, à ne pas confondre avec l'ensemble du phénomène ;
-- \`training-loop\` — la procédure d'apprentissage contribue à déterminer la capacité effective et la position du seuil.
+- `overfitting` — intuition classique de surajustement, à ne pas confondre avec l'ensemble du phénomène ;
+- `training-loop` — la procédure d'apprentissage contribue à déterminer la capacité effective et la position du seuil.
 
 **Relations explicatives à préserver :**
 - la double descente désigne une forme possible de l'erreur de test : baisse, remontée près du seuil d'interpolation, puis nouvelle baisse ;
@@ -68,8 +68,8 @@ Avant d'interpréter une courbe, identifier la variable balayée, la famille de 
 | Destination | Contenu |
 |---|---|
 | Cette leçon / porte | Double descente, seuil d'interpolation, EMC, cas empirique Nakkiran et limites de généralisation |
-| \`training-loop\` | Détails de la boucle d'entraînement, perte, gradient et mise à jour |
-| \`scaling-laws\` | Relations empiriques entre ressources d'entraînement et performance ; question distincte de la forme double-descente |
+| `training-loop` | Détails de la boucle d'entraînement, perte, gradient et mise à jour |
+| `scaling-laws` | Relations empiriques entre ressources d'entraînement et performance ; question distincte de la forme double-descente |
 | Évaluation expérimentale | Construction de protocoles comparatifs défendables |
 
 Ne pas créer une seconde page de double descente. Ne pas présenter le schéma comme une donnée expérimentale. Ne pas transformer la discussion du biais implicite de SGD en mécanisme établi pour l'expérience Adam. Ne pas extrapoler le résultat de traduction à tous les LLM.
@@ -113,12 +113,12 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit le modèle, pas le statut de publication de la leçon ni l'approbation éditoriale.
+- `model.status: in-progress` décrit le modèle, pas le statut de publication de la leçon ni l'approbation éditoriale.
 - Garder le statut de phénomène empirique conditionnel ; ne jamais en faire une loi universelle.
 - Distinguer nombre de paramètres, capacité effective, erreur d'entraînement et erreur de test.
 - Conserver les détails exacts du protocole Nakkiran et la distinction Adam / hypothèse sur le biais implicite de SGD.
 - Ne pas extrapoler l'expérience de traduction à l'ensemble des GPT ou LLM.
 - Aucun concept ni lien du registre n'est créé par ce modèle.
-- La destination reste la leçon canonique \`double-descent\` ; ne pas créer une seconde leçon.
+- La destination reste la leçon canonique `double-descent` ; ne pas créer une seconde leçon.
 - La lecture éditoriale du propriétaire reste nécessaire même si les contrôles techniques sont terminés.
 - Toute modification substantielle relève de #1686 ; la cohérence de la collection relève de #1513.
