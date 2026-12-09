@@ -1048,7 +1048,7 @@
     },
     {
       "id": "en/review-path",
-      "title": "Learning path plan and review sheets",
+      "title": "Review route and revision sheets",
       "href": "review-path.html",
       "language": "en",
       "destination": "orient",
@@ -1056,9 +1056,9 @@
       "type": "entry-point",
       "topic": "review-path",
       "domain": null,
-      "scope": "Lists the prior learning, scope, expected outcome and review sheet contents for each core Understand lesson.",
+      "scope": "Presents the 20 core lessons in the same order as the Understand route, with prior learning, scope, intended outcome and revision sheet.",
       "summary": "",
-      "purpose": "Locate each learning outcome in the progression and find its review sheet.",
+      "purpose": "Let readers revise the 20 core lessons in the same progression as Understand and locate each revision sheet.",
       "covered_stages": [],
       "section_headings": [],
       "route": {
