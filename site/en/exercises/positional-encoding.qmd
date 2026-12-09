@@ -9,9 +9,9 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/positional-encoding-exercises"
-summary: "Self-check questions and exercises associated with the Positional encoding lesson."
-scope: "Collects the questions and worked exercises for the corresponding lesson without duplicating its conceptual explanation or the dedicated review sheet."
-purpose: "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises."
+summary: "Worked transfer exercises on positional information and positional encoding."
+scope: "Collects transfer exercises for the corresponding lesson without duplicating conceptual recall from the dedicated review sheet."
+purpose: "Apply the distinctions between position, extrapolation, and causal visibility to controlled cases."
 suggested_route:
   previous: null
   next: null
