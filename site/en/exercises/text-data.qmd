@@ -24,30 +24,6 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 [← Back to the lessons: Why represent language numerically?](../language-representation.qmd) · [Text and data](../text-data.qmd)
 
-## Check your understanding
-
-These short checks cover the shared conceptual ground between the language-representation bridge and the **Text and data** lesson. The following sections then move from recall to applied exercises.
-
-1. Why do two occurrences of the same token ID select the same initial vector, even though their later representations may differ?
-
-<details>
-<summary>Show the reasoning</summary>
-
-The ID indexes one row of the embedding table, so both occurrences retrieve the same initial vector (for fixed parameters). Their positions and accessible contexts can differ; positional information and causal self-attention then allow the Transformer to produce different contextualized states.
-
-</details>
-
-2. Does the numerical value of a token ID express its meaning, frequency, or similarity to another token?
-
-<details>
-<summary>Show the reasoning</summary>
-
-No. An ID is an index in a particular vocabulary. Its numerical value is an arbitrary label; semantic information is represented by learned parameters and subsequent computations, not by the magnitude or proximity of ID numbers.
-
-</details>
-
-For extended tokenizer, windowing, and token-data practice, see the [Text data exercise collection](../exercises-text-data.qmd#text-data).
-
 ## Compare the token cost of a translation
 
 Two faithful translations of the same passage produce sequences of different lengths with the same tokenizer. If the model has a fixed context window, what practical consequence can this have? Can we infer that the model handles the language using fewer tokens better?
