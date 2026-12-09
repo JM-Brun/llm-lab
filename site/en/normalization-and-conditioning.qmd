@@ -209,7 +209,14 @@ With \(\epsilon>0\), exact scale invariance is lost. For example:
 {\sqrt{v(x)+\epsilon/a^2}},
 \]
 
-and an analogous expression holds for RMSNorm with \(m(x)\). The effect of \(\epsilon\) becomes small when it is negligible relative to \(a^2v(x)\) or \(a^2m(x)\), but it does not disappear mathematically.
+and, for RMSNorm:
+
+\[
+\operatorname{RMS}_{\epsilon}(ax)
+=\frac{x}{\sqrt{m(x)+\epsilon/a^2}}.
+\]
+
+The effect of \(\epsilon\) becomes small when it is negligible relative to \(a^2v(x)\) or \(a^2m(x)\), but it does not disappear mathematically.
 
 ### What epsilon changes in the output magnitudes
 
