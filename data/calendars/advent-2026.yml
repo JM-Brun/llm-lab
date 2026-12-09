@@ -15,9 +15,11 @@ calendar:
     fr: "24 portes indépendantes. Chaque porte met en scène une leçon permanente de Deepen."
     en: "24 independent doors. Each door presents a permanent Deepen lesson."
 
-# lesson_page is the canonical Deepen destination. story_page is optional when a calendar narrative
-# is intentionally distinct from an existing lesson. Keep practice_page separate for exercises.
-# page_status values: reuse-audit | create | in-progress | published
+# lesson_page is the canonical explanatory reference (Understand or Deepen).
+# story_page is the distinct permanent Deepen story when required by the collection contract.
+# Effective destination = story_page when present, otherwise lesson_page; it must be Deepen
+# and unique to that door. A shared canonical reference does not count as multiple stories.
+# Keep practice_page separate for exercises. page_status: reuse-audit | create | in-progress | published.
 # A page marked reuse-audit exists in the repository, but its Deepen placement and scope
 # must be checked before the door is considered complete.
 days:
