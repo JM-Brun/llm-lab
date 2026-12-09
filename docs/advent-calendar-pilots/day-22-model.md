@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de l'histoire du jour 22.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1687 — lois d'échelle](https://github.com/JM-Brun/llm-lab/issues/1687).  
-**Récit FR/EN :** \`site/{fr,en}/advent-calendar-story-day-22.qmd\`.  
-**Leçon canonique :** \`scaling-laws\` FR/EN.
+**Récit FR/EN :** `site/{fr,en}/advent-calendar-story-day-22.qmd`.  
+**Leçon canonique :** `scaling-laws` FR/EN.
 
 ## 1. Content — représentation de l'histoire
 
@@ -36,8 +36,8 @@ La lecture du tableau doit distinguer les corrections de la reproduction Kaplan 
 **Concept canonique associé :** aucun concept du registre ne formalise actuellement les lois d'échelle ou le choix compute-optimal. Ne pas créer de concept pour compléter artificiellement les métadonnées.
 
 **Concepts mobilisés comme contexte :**
-- \`training-loop\` — procédure d'entraînement dont les choix influencent les résultats ;
-- \`optimizer\` — les variantes de réglage de l'optimiseur font partie du protocole empirique.
+- `training-loop` — procédure d'entraînement dont les choix influencent les résultats ;
+- `optimizer` — les variantes de réglage de l'optimiseur font partie du protocole empirique.
 
 **Relations explicatives à préserver :**
 - l'étude utilise \(C\approx6ND\) pour relier budget de calcul, paramètres et tokens ;
@@ -72,7 +72,7 @@ Le résultat central n'est pas que l'exposant \(0.497\) serait la valeur univers
 | Destination | Contenu |
 |---|---|
 | Cette histoire | Étude de Porian et al., conventions de calcul, variantes de protocole, exposants, intervalles et extrapolation |
-| \`scaling-laws\` FR/EN | Synthèse générale des relations empiriques entre taille, données, calcul et loss |
+| `scaling-laws` FR/EN | Synthèse générale des relations empiriques entre taille, données, calcul et loss |
 | Sources primaires et données | Méthodes, tableaux, figures et scripts de l'étude |
 | Practice | Reproduction des ajustements et analyses étendues, si un protocole précis le justifie |
 
@@ -122,12 +122,12 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit ce document, pas la publication du récit ni l'approbation éditoriale.
+- `model.status: in-progress` décrit ce document, pas la publication du récit ni l'approbation éditoriale.
 - Garder les chiffres, unités, intervalles et conventions de comptage identiques en FR/EN.
 - Maintenir la distinction entre reproduction Kaplan, corrections méthodologiques et deux variantes parallèles issues du warmup corrigé.
 - Distinguer \(N^*(C)\) estimé, modèles effectivement entraînés et extrapolations au budget \(C_C\).
 - Les IC 95 % ne couvrent pas automatiquement l'erreur de spécification ni les régimes hors échantillon.
 - Aucun concept ni lien du registre n'est créé par ce modèle.
-- Le récit complète la leçon canonique \`scaling-laws\` ; il ne la remplace pas.
+- Le récit complète la leçon canonique `scaling-laws` ; il ne la remplace pas.
 - La lecture éditoriale du propriétaire reste nécessaire.
 - Toute modification substantielle relève de #1687 ; la cohérence de la collection relève de #1513.
