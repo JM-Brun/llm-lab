@@ -96,53 +96,53 @@ A toy GPT processes a tokenized prefix $c=(U,V)$. At its final position, it assi
 
 <h3 id="ex-learning-rate-quadratic-stability">Step size against curvature</h3>
 
-We minimize the quadratic objective $\\mathcal L(\\theta)=\\frac12\\lambda\\theta^2$, with $\\lambda=2$ and $\\theta_0=1$. Gradient descent uses a constant learning rate $\\eta$.
+We minimize the quadratic objective $\mathcal L(\theta)=\frac12\lambda\theta^2$, with $\lambda=2$ and $\theta_0=1$. Gradient descent uses a constant learning rate $\eta$.
 
-1. Derive the recurrence for $\\theta_k$ and the condition on $\\eta$ for convergence to the minimum.
-2. Complete the table by computing the multiplicative factor $1-\\eta\\lambda$ and describing the behaviour.
+1. Derive the recurrence for $\theta_k$ and the condition on $\eta$ for convergence to the minimum.
+2. Complete the table by computing the multiplicative factor $1-\eta\lambda$ and describing the behaviour.
 
-| Learning rate $\\eta$ | Factor $1-\\eta\\lambda$ | Expected behaviour |
+| Learning rate $\eta$ | Factor $1-\eta\lambda$ | Expected behaviour |
 |---:|---:|---|
 | $0.1$ | ? | ? |
 | $0.5$ | ? | ? |
 | $1$ | ? | ? |
 | $1.1$ | ? | ? |
 
-3. For $\\eta=0.1$, compute $\\theta_1,\\theta_2,\\theta_3$. Repeat for $\\eta=1.1$. What happens to the sign and magnitude?
-4. Now use $\\mathcal L(\\theta_1,\\theta_2)=\\frac12(\\theta_1^2+100\\theta_2^2)$. Give the Hessian, its largest eigenvalue, and the stability bound on $\\eta$. With $\\eta=0.01$, what are the contraction factors in each direction?
+3. For $\eta=0.1$, compute $\theta_1,\theta_2,\theta_3$. Repeat for $\eta=1.1$. What happens to the sign and magnitude?
+4. Now use $\mathcal L(\theta_1,\theta_2)=\frac12(\theta_1^2+100\theta_2^2)$. Give the Hessian, its largest eigenvalue, and the stability bound on $\eta$. With $\eta=0.01$, what are the contraction factors in each direction?
 5. Why should this bound not be presented as a general guarantee for training a Transformer?
 
 <details>
 <summary>Show the worked answer</summary>
 
-**1. Recurrence and stability.** The gradient is $\\nabla\\mathcal L(\\theta)=\\lambda\\theta$. Therefore:
+**1. Recurrence and stability.** The gradient is $\nabla\mathcal L(\theta)=\lambda\theta$. Therefore:
 
 $$
-\\theta_{k+1}=\\theta_k-\\eta\\lambda\\theta_k
-=(1-\\eta\\lambda)\\theta_k.
+\theta_{k+1}=\theta_k-\eta\lambda\theta_k
+=(1-\eta\lambda)\theta_k.
 $$
 
 The factor's magnitude must be strictly below 1:
 
 $$
-|1-\\eta\\lambda|<1
-\\Longleftrightarrow 0<\\eta<\\frac{2}{\\lambda}.
+|1-\eta\lambda|<1
+\Longleftrightarrow 0<\eta<\frac{2}{\lambda}.
 $$
 
-Here, $\\lambda=2$, so $0<\\eta<1$.
+Here, $\lambda=2$, so $0<\eta<1$.
 
 **2. Comparing learning rates.**
 
-| Learning rate $\\eta$ | Factor | Behaviour |
+| Learning rate $\eta$ | Factor | Behaviour |
 |---:|---:|---|
 | $0.1$ | $0.8$ | Monotone, relatively slow convergence |
 | $0.5$ | $0$ | Reaches the minimum in one step in this special case |
 | $1$ | $-1$ | Constant-amplitude oscillation; no convergence |
 | $1.1$ | $-1.2$ | Divergent oscillation |
 
-**3. Iterations.** With $\\eta=0.1$, the factor is $0.8$: $\\theta_1=0.8$, $\\theta_2=0.64$, $\\theta_3=0.512$. Values remain positive and their magnitude decreases. With $\\eta=1.1$, the factor is $-1.2$: $\\theta_1=-1.2$, $\\theta_2=1.44$, $\\theta_3=-1.728$. The sign alternates and the magnitude grows.
+**3. Iterations.** With $\eta=0.1$, the factor is $0.8$: $\theta_1=0.8$, $\theta_2=0.64$, $\theta_3=0.512$. Values remain positive and their magnitude decreases. With $\eta=1.1$, the factor is $-1.2$: $\theta_1=-1.2$, $\theta_2=1.44$, $\theta_3=-1.728$. The sign alternates and the magnitude grows.
 
-**4. Two curvature directions.** The Hessian is $H=\\operatorname{diag}(1,100)$, so $\\lambda_{\\max}(H)=100$. The stability condition is $0<\\eta<2/100=0.02$. For $\\eta=0.01$, the factors are $1-0.01=0.99$ and $1-100\\times0.01=0$. The spectral condition number is $\kappa=100/1=100$. The high-curvature direction is eliminated in one step, while the low-curvature direction shrinks by only 1%.
+**4. Two curvature directions.** The Hessian is $H=\operatorname{diag}(1,100)$, so $\lambda_{\max}(H)=100$. The stability condition is $0<\eta<2/100=0.02$. For $\eta=0.01$, the factors are $1-0.01=0.99$ and $1-100\times0.01=0$. The spectral condition number is $\kappa=100/1=100$. The high-curvature direction is eliminated in one step, while the low-curvature direction shrinks by only 1%.
 
 **5. Limitation.** The bound is exact for a strictly convex quadratic and constant-rate gradient descent. A Transformer's loss is non-convex, curvature varies with parameters and data, and optimizers can add momentum or preconditioning. The calculation explains a local mechanism; it does not provide a universal optimal learning rate for an LLM.
 
