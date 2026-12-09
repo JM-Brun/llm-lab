@@ -44,6 +44,17 @@ Non. Chaque ID sélectionne toujours la même ligne : on ne change ni le vocabul
 
 </details>
 
+### Distinguer RoPE d'un encodage absolu
+
+RoPE ajoute-t-il un vecteur de position aux embeddings ? À quel endroit intervient-il dans le calcul ?
+
+<details>
+<summary>Afficher la réponse</summary>
+
+Non. RoPE applique des rotations dépendant de la position aux vecteurs requête et clé, après leur projection et avant le produit scalaire des scores d'attention. Il n'ajoute donc pas un vecteur positionnel aux embeddings d'entrée ; le produit scalaire fait intervenir le décalage relatif entre positions.
+
+</details>
+
 ### Une deuxième question pour vérifier la distinction
 
 Le masque causal suffit-il à indiquer la position absolue de chaque token ?
