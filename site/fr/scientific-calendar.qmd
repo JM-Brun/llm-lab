@@ -72,7 +72,7 @@ Les portes 1, 2, 3 et 19 à 22 sont accessibles : une histoire publiée, cinq ap
   <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Jour 11, en préparation : Pourquoi les réseaux profonds gardent-ils des connexions résiduelles ?">
   <span class="advent-door__top"><span>11 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">11</span><span class="advent-door__title">Pourquoi les réseaux profonds gardent-ils des connexions résiduelles ?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>Résidus · Gradients</span></span>
   </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Jour 12, en préparation : Normalisation : changer de coordonnées pour mieux apprendre">
+  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Jour 12, en préparation : LayerNorm et RMSNorm : que normalise-t-on exactement ?">
   <span class="advent-door__top"><span>12 décembre</span><span class="advent-door__status">En préparation</span></span><span class="advent-door__number">12</span><span class="advent-door__title">Normalisation : changer de coordonnées pour mieux apprendre</span><span class="advent-door__bottom"><span class="advent-door__topic">Mécanismes & calcul</span><span>LayerNorm · RMSNorm</span></span>
   </div>
   <div class="advent-door advent-door--planned advent-door--language" aria-label="Jour 13, en préparation : Perplexité : à quel point le modèle est-il surpris ?">
