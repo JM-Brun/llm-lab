@@ -1048,7 +1048,7 @@
     },
     {
       "id": "fr/review-path",
-      "title": "Plan du parcours et fiches de révision",
+      "title": "Parcours de révision et fiches",
       "href": "review-path.html",
       "language": "fr",
       "destination": "orient",
@@ -1056,9 +1056,9 @@
       "type": "entry-point",
       "topic": "review-path",
       "domain": null,
-      "scope": "Présente pour chaque leçon centrale du parcours Understand ses acquis mobilisés, son périmètre, l’acquis visé et le contenu de sa fiche.",
+      "scope": "Présente les vingt leçons centrales dans le même ordre que le parcours Understand, avec leurs acquis mobilisés, leur périmètre, leur acquis visé et leur fiche de révision.",
       "summary": "",
-      "purpose": "Situer les acquis dans la progression et retrouver la fiche de chaque leçon pour réviser.",
+      "purpose": "Permettre de réviser les vingt leçons centrales dans la même progression que le parcours Understand et de retrouver chaque fiche.",
       "covered_stages": [],
       "section_headings": [],
       "route": {

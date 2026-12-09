@@ -1,6 +1,6 @@
 ---
-title: "Plan du parcours et fiches de révision"
-description-meta: "Présente pour chaque leçon centrale du parcours Understand ses acquis mobilisés, son périmètre, l’acquis visé et le contenu de sa fiche."
+title: "Parcours de révision et fiches"
+description-meta: "Présente le parcours de révision parallèle à Understand, avec les mêmes neuf étapes et vingt leçons centrales, leurs acquis mobilisés, leur périmètre et leurs fiches."
 keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
 lang: fr
 toc: true
@@ -10,8 +10,8 @@ toc-depth: 2
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/review-path"
-scope: "Présente pour chaque leçon centrale du parcours Understand ses acquis mobilisés, son périmètre, l’acquis visé et le contenu de sa fiche."
-purpose: "Situer les acquis dans la progression et retrouver la fiche de chaque leçon pour réviser."
+scope: "Présente les vingt leçons centrales dans le même ordre que le parcours Understand, avec leurs acquis mobilisés, leur périmètre, leur acquis visé et leur fiche de révision."
+purpose: "Permettre de réviser les vingt leçons centrales dans la même progression que le parcours Understand et de retrouver chaque fiche."
 suggested_route:
   previous: null
   next: null
@@ -22,13 +22,13 @@ related: []
 tags: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:fr", "status:published"]
 -->
 
-Choisissez une étape pour retrouver les idées à maîtriser et les réviser avec une question corrigée. Les liens sous **Acquis mobilisés** renvoient aux leçons qui fournissent les connaissances utilisées à l’étape indiquée.
+Ce parcours de révision reprend les neuf étapes et les vingt leçons centrales du parcours Understand, dans le même ordre. Choisissez une étape pour retrouver les idées à maîtriser et les réviser avec une question corrigée. Les liens sous **Acquis mobilisés** renvoient aux leçons qui fournissent les connaissances utilisées à l’étape indiquée. Pour l’explication complète, revenez à la leçon canonique ; les exercices détaillés, calculs, activités de code et expériences restent dans Practice & experiment.
 
-[Parcours guidé et ressources facultatives](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
+[Parcours Understand et ressources facultatives](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
 
 **Cartes de rappel visuel pour s’auto-tester**
 
-Chaque carte propose un rappel actif et une correction concise ; essayez de reconstruire le schéma avant d’ouvrir sa correction. Les exercices détaillés restent sur les pages de pratique dédiées. · [Même token, deux positions](revision-positional-encoding.qmd#visual-recall) · [Des scores à la sortie](revision-queries-keys-values.qmd#visual-recall) · [Un pas de decode avec le cache KV](revision-inference-generation.qmd#visual-recall)
+Chaque carte propose un rappel actif et une correction concise ; essayez de reconstruire le schéma avant d’ouvrir sa correction. · [Même token, deux positions](revision-positional-encoding.qmd#visual-recall) · [Des scores à la sortie](revision-queries-keys-values.qmd#visual-recall) · [Un pas de decode avec le cache KV](revision-inference-generation.qmd#visual-recall)
 
 **Synthèse transversale — paramètres appris et activations** · [Carte conceptuelle et cheat sheet](revision-parameter-matrices.qmd) · [Cartes mémoire E / QKV](flashcards-parameter-matrices.qmd)
 

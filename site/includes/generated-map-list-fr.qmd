@@ -24,7 +24,7 @@
   - [Gradients : relier la perte aux paramètres](gradients.html)
   - [La boucle d'entraînement : des gradients au modèle entraîné](training-loop.html)
 - **Réviser**
-  - [Plan du parcours et fiches de révision](review-path.html)
+  - [Parcours de révision et fiches](review-path.html)
   - [Révision — Fonctionnement d’un LLM](revision-llm-overview.html)
   - [Révision — Pourquoi représenter le langage numériquement ?](revision-language-representation.html)
   - [Révision — Du texte aux tokens](revision-text-data.html)

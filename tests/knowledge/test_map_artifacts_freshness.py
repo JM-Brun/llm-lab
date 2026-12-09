@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import runpy
 from pathlib import Path
 from typing import Any
@@ -79,3 +80,19 @@ def test_tracked_interactive_map_matches_renderer(language: str) -> None:
                 "uv run --no-project --with-requirements docs/requirements-history-validation.txt "
                 "--python 3.12 python site/tools/build_learning_map.py"
             )
+
+    json_fragment = ROOT / "site" / f"learning-map-data-{language}.json"
+    assert json_fragment.is_file(), f"Missing tracked map JSON: {json_fragment}"
+    actual_json = json.loads(json_fragment.read_text(encoding="utf-8"))
+    expected_json = json.loads(artifacts[json_fragment])
+    page_id = f"{language}/review-path"
+    actual_review_page = next(page for page in actual_json["pages"] if page["id"] == page_id)
+    expected_review_page = next(page for page in expected_json["pages"] if page["id"] == page_id)
+    review_fields = ("title", "scope", "purpose", "destination")
+    assert {field: actual_review_page[field] for field in review_fields} == {
+        field: expected_review_page[field] for field in review_fields
+    }, (
+        f"Stale Review page metadata in map JSON: {json_fragment}. Regenerate with "
+        "uv run --no-project --with-requirements docs/requirements-history-validation.txt "
+        "--python 3.12 python site/tools/build_learning_map.py"
+    )
