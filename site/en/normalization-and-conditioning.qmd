@@ -43,17 +43,17 @@ Consider the hidden state at one position, represented by a vector $x\in\mathbb 
 
 We use population variance:
 
-$
+$$
 \mu(x)=\frac1d\sum_{i=1}^{d}x_i,
 \qquad
 v(x)=\frac1d\sum_{i=1}^{d}(x_i-\mu(x))^2.
-$
+$$
 
 The mean square, which is not centered, is:
 
-$
+$$
 m(x)=\frac1d\sum_{i=1}^{d}x_i^2.
-$
+$$
 
 These quantities are not interchangeable: $v(x)$ measures dispersion around the mean, whereas $m(x)$ also depends on the vector's offset from zero.
 
@@ -61,10 +61,10 @@ These quantities are not interchangeable: $v(x)$ measures dispersion around the 
 
 Before the learned affine transformation, LayerNorm applies:
 
-$
+$$
 \operatorname{LN}_{\epsilon}(x)
 =\frac{x-\mu(x)\mathbf 1}{\sqrt{v(x)+\epsilon}}.
-$
+$$
 
 The calculation has two steps:
 
@@ -73,26 +73,26 @@ The calculation has two steps:
 
 A learned affine transformation may then be applied component-wise:
 
-$
+$$
 y=\gamma\odot\operatorname{LN}_{\epsilon}(x)+\beta.
-$
+$$
 
-The vectors $\gamma$ and $eta$ have one component per feature; $\odot$ denotes component-wise multiplication. They let the model learn the gain and offset to reintroduce after normalization.
+The vectors $\gamma$ and $\beta$ have one component per feature; $\odot$ denotes component-wise multiplication. They let the model learn the gain and offset to reintroduce after normalization.
 
 ## 3. RMSNorm: rescale the mean square without centering {#rmsnorm}
 
 RMSNorm does not subtract the mean. It divides the vector directly by the square root of the mean square, regularized by $\epsilon$:
 
-$
+$$
 \operatorname{RMS}_{\epsilon}(x)
 =\frac{x}{\sqrt{m(x)+\epsilon}}.
-$
+$$
 
 In the original formulation, a learned gain is applied:
 
-$
+$$
 y=\gamma\odot\operatorname{RMS}_{\epsilon}(x).
-$
+$$
 
 Interfaces vary across libraries and variants: check whether a bias or other options are present rather than assuming that every RMSNorm implementation exposes exactly the same parameters.
 
@@ -102,42 +102,42 @@ The essential difference is already visible in the formulas: LayerNorm removes t
 
 Take:
 
-$
+$$
 x=(1,2,3,4),
-$
+$$
 
-with normalization over the four components, population variance, gain $\gamma=1$, bias $eta=0$, and $\epsilon=0$. This last choice isolates ideal algebraic properties; it is not the numerical setting of a real implementation.
+with normalization over the four components, population variance, gain $\gamma=1$, bias $\beta=0$, and $\epsilon=0$. This last choice isolates ideal algebraic properties; it is not the numerical setting of a real implementation.
 
 The mean and variance are:
 
-$
+$$
 \mu(x)=2.5,
 \qquad
 v(x)=\frac{(-1.5)^2+(-0.5)^2+(0.5)^2+(1.5)^2}{4}=1.25.
-$
+$$
 
 LayerNorm gives:
 
-$
+$$
 \operatorname{LN}_{0}(x)
 =\frac{x-2.5}{\sqrt{1.25}}
 \approx(-1.3416,-0.4472,0.4472,1.3416).
-$
+$$
 
 For RMSNorm, the mean square is:
 
-$
+$$
 m(x)=\frac{1^2+2^2+3^2+4^2}{4}=7.5,
 \qquad
 \sqrt{m(x)}\approx2.7386.
-$
+$$
 
 Therefore:
 
-$
+$$
 \operatorname{RMS}_{0}(x)
 \approx(0.3651,0.7303,1.0954,1.4606).
-$
+$$
 
 Both outputs have RMS equal to 1 in this ideal example. But only the LayerNorm output has zero mean. The RMSNorm output retains a mean of about $0.9129$.
 
@@ -155,66 +155,66 @@ An invariance describes an input transformation that leaves the output of the op
 
 Add the same constant $c$ to every component:
 
-$
+$$
 x'=x+c\mathbf1.
-$
+$$
 
 The new mean is $\mu(x')=\mu(x)+c$, while deviations from the mean remain unchanged. The centered variance therefore does not change. Thus:
 
-$
+$$
 \boxed{\operatorname{LN}_{\epsilon}(x+c\mathbf1)
 =\operatorname{LN}_{\epsilon}(x)}
-$
+$$
 
-This equality is exact, even when $\epsilon>0$, before the learned affine transform. It remains true after applying the same $\gamma$ and $eta$.
+This equality is exact, even when $\epsilon>0$, before the learned affine transform. It remains true after applying the same $\gamma$ and $\beta$.
 
 RMSNorm does not have this general invariance: adding $c$ changes the mean square and therefore does not leave the denominator and numerator unchanged.
 
 For the witness vector, let $c=2$:
 
-$
+$$
 x+2\mathbf1=(3,4,5,6).
-$
+$$
 
 LayerNorm produces exactly the same output as for $x$. RMSNorm instead gives:
 
-$
+$$
 \operatorname{RMS}_{0}(x+2\mathbf1)
 \approx(0.6470,0.8627,1.0783,1.2940).
-$
+$$
 
 ### Positive scale: ideal invariance, not guaranteed with epsilon
 
 Multiply the vector by a positive factor $a$:
 
-$
+$$
 x'=ax,\qquad a>0.
-$
+$$
 
 When $\epsilon=0$, both numerator and denominator are multiplied by the same positive factor, for LayerNorm and RMSNorm. Both outputs are therefore unchanged:
 
-$
+$$
 \operatorname{LN}_{0}(ax)=\operatorname{LN}_{0}(x),
 \qquad
 \operatorname{RMS}_{0}(ax)=\operatorname{RMS}_{0}(x).
-$
+$$
 
 For $a<0$, the output sign is reversed in this ideal case: the invariance applies to positive rescaling.
 
 With $\epsilon>0$, exact scale invariance is lost. For example:
 
-$
+$$
 \operatorname{LN}_{\epsilon}(ax)
 =\frac{x-\mu(x)\mathbf1}
 {\sqrt{v(x)+\epsilon/a^2}},
-$
+$$
 
 and, for RMSNorm:
 
-$
+$$
 \operatorname{RMS}_{\epsilon}(ax)
 =\frac{x}{\sqrt{m(x)+\epsilon/a^2}}.
-$
+$$
 
 The effect of $\epsilon$ becomes small when it is negligible relative to $a^2v(x)$ or $a^2m(x)$, but it does not disappear mathematically.
 
@@ -222,17 +222,17 @@ The effect of $\epsilon$ becomes small when it is negligible relative to $a^2v(x
 
 For LayerNorm, the output before the affine transform remains zero-mean, but its variance is:
 
-$
+$$
 \operatorname{Var}(\operatorname{LN}_{\epsilon}(x))
 =\frac{v(x)}{v(x)+\epsilon}.
-$
+$$
 
 For RMSNorm, the RMS of the output is:
 
-$
+$$
 \operatorname{RMS}(\operatorname{RMS}_{\epsilon}(x))
 =\sqrt{\frac{m(x)}{m(x)+\epsilon}}.
-$
+$$
 
 These quantities are at most 1. For a nonzero variance or mean square, they are strictly below 1 whenever $\epsilon>0$; they equal 1 in the ideal case $\epsilon=0$. The $\epsilon$ term also prevents division by zero when the computed scale is zero. It therefore slightly changes the normalization; it is not a detail with no effect.
 
