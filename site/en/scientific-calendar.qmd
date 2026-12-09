@@ -72,7 +72,7 @@ Doors 1, 2, 3, and 19–22 are accessible: one published story, five previews, a
   <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 11, in preparation : Why do deep networks keep residual connections?">
   <span class="advent-door__top"><span>December 11</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">11</span><span class="advent-door__title">Why do deep networks keep residual connections?</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>Residual stream · Gradients</span></span>
   </div>
-  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 12, in preparation : Normalization: changing coordinates to make learning easier">
+  <div class="advent-door advent-door--planned advent-door--mechanisms" aria-label="Day 12, in preparation : LayerNorm and RMSNorm: what exactly gets normalized?">
   <span class="advent-door__top"><span>December 12</span><span class="advent-door__status">In preparation</span></span><span class="advent-door__number">12</span><span class="advent-door__title">Normalization: changing coordinates to make learning easier</span><span class="advent-door__bottom"><span class="advent-door__topic">Mechanisms & computation</span><span>LayerNorm · RMSNorm</span></span>
   </div>
   <div class="advent-door advent-door--planned advent-door--language" aria-label="Day 13, in preparation : Perplexity: how surprised was the model?">
