@@ -416,12 +416,12 @@ The curriculum has two parallel mathematical pilot modules, two cross-cutting LL
 
 **Strict prerequisites.** Arithmetic with real numbers, fractions and elementary algebraic expressions. Coordinate systems and the geometric interpretation of vectors are introduced in the module; no prior calculus is required.
 
-**Sequence.** Vectors and component-wise operations → linear combinations → matrices and matrix products → bases and dimension → linear maps and their matrix representations → affine maps → Euclidean dot product, norms, angles and projections.
+**Sequence.** Vectors and operations → linear combinations, span and subspaces → linear independence, bases and dimension → linear maps and their properties → matrix representations in chosen bases and matrix products as compositions → affine maps → Euclidean dot product, norms, angles, orthogonality and projections.
 
 **Observable outcomes.** A learner can:
 - distinguish a vector from its coordinate representation and check whether two vectors can be combined;
-- calculate a linear combination and a matrix–vector product, checking dimensions at each step;
-- explain that a matrix represents a linear map in chosen bases, rather than being the map independently of those bases;
+- calculate linear combinations and matrix–vector products, and identify span or linear independence in small finite-dimensional examples, checking dimensions at each step;
+- explain that a matrix represents a linear map in chosen bases, rather than being the map independently of those bases, and interpret matrix multiplication as composition of represented maps;
 - distinguish a linear transformation from an affine transformation, including a layer \(xW+b\) when \(b\ne0\);
 - interpret the Euclidean dot product geometrically and distinguish it from the more general notion of an inner product;
 - explain what normalization changes and why a zero vector cannot be normalized;
@@ -437,13 +437,13 @@ The curriculum has two parallel mathematical pilot modules, two cross-cutting LL
 
 **Strict prerequisites.** Fractions, finite sums and products, and elementary algebra. No calculus or measure theory is required for the pilot.
 
-**Sequence.** Random experiment → random variable and realization → probability law → expectation and variance → pairs of random variables and their joint, marginal and conditional distributions → independence → covariance and variance of sums.
+**Sequence.** Random experiment → random variable and realization → probability law → expectation and variance → pairs of random variables and their joint, marginal and conditional distributions → covariance → independence and its relation to covariance → variance of sums.
 
 **Observable outcomes.** A learner can:
 - distinguish an experiment, a random variable, one realization and the variable's probability law;
 - calculate probabilities, expectation and variance in a finite discrete example;
 - explain the difference between a marginal and a conditional distribution;
-- distinguish independence from zero covariance, and give the reason covariance zero does not generally imply independence;
+- explain that independence is a property of the joint law whereas zero covariance constrains only a second-moment relationship; demonstrate that zero covariance need not imply independence with a finite discrete counterexample (for example, (X\) uniform on \(\{-1,0,1\}\) and \(Y=X^2\));
 - expand the variance of a sum and identify the covariance terms;
 - state which assumptions are needed in a derivation and distinguish an illustrative model from an empirical claim about trained activations.
 
