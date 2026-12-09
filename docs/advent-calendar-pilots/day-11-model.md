@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de la proposition de leçon Deepen du jour 11.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1676 — connexions résiduelles](https://github.com/JM-Brun/llm-lab/issues/1676).  
-**Destination proposée FR/EN :** \`site/{fr,en}/residual-connections.qmd\` (absente de \`main\`).  
-**Pages de contexte :** \`transformer\`, \`transformer-block-walkthrough\`, \`contextualized-representations-advanced\`.
+**Destination proposée FR/EN :** `site/{fr,en}/residual-connections.qmd` (absente de `main`).  
+**Pages de contexte :** `transformer`, `transformer-block-walkthrough`, `contextualized-representations-advanced`.
 
 ## 1. Content — représentation de la leçon proposée
 
@@ -36,8 +36,8 @@ Un témoin scalaire linéaire répété permet de comparer un réseau sans racco
 **Concept canonique associé :** aucun concept du registre ne décrit actuellement les connexions résiduelles ou le Jacobien d'un bloc. Ne pas créer de concept pour compléter artificiellement les métadonnées.
 
 **Concepts mobilisés comme contexte :**
-- \`gradient\` — la quantité dont la propagation est étudiée ;
-- \`training-loop\` — contexte où les gradients sont calculés puis utilisés par l'optimiseur.
+- `gradient` — la quantité dont la propagation est étudiée ;
+- `training-loop` — contexte où les gradients sont calculés puis utilisés par l'optimiseur.
 
 **Relations explicatives à préserver :**
 - pour \(x_{l+1}=x_l+F_l(x_l)\), le Jacobien local est \(J_l=I+J_{F_l}(x_l)\) ;
@@ -76,9 +76,9 @@ Les courbes éventuelles doivent montrer la magnitude des facteurs sur une éche
 | Destination | Contenu |
 |---|---|
 | Cette leçon proposée | Dérivation du Jacobien résiduel, produit de Jacobiennes, témoin scalaire et contre-exemples |
-| \`transformer\` | Architecture générale et flux de calcul du GPT |
-| \`transformer-block-walkthrough\` | Anatomie du bloc et placement Pre-LN |
-| \`contextualized-representations-advanced\` | États contextualisés, flux résiduel et dépendances entre positions/couches |
+| `transformer` | Architecture générale et flux de calcul du GPT |
+| `transformer-block-walkthrough` | Anatomie du bloc et placement Pre-LN |
+| `contextualized-representations-advanced` | États contextualisés, flux résiduel et dépendances entre positions/couches |
 | Practice à définir si la porte est conservée | Balayages paramétriques et expériences multi-blocs |
 
 Ne pas redessiner le bloc Transformer ou le schéma Pre-LN déjà existants. Ne pas affirmer que les connexions résiduelles empêchent le vanishing gradient, garantissent la convergence ou rendent tout réseau profond entraînable.
@@ -128,7 +128,7 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit le modèle ; le manifeste \`page_status: create\` reste une proposition et ne vaut pas décision éditoriale.
+- `model.status: in-progress` décrit le modèle ; le manifeste `page_status: create` reste une proposition et ne vaut pas décision éditoriale.
 - Garder le produit de Jacobiennes évaluées aux états successifs ; ne pas le réduire à une puissance sans hypothèses.
 - Distinguer facteur signé et magnitude du gradient.
 - Conserver les trois témoins \(a=0.1\), \(a=-0.9\) et \(a=-1\).
