@@ -169,10 +169,19 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
   // matrix yet. Add a bilingual desktop/mobile case for each changed page so
   // new content receives the same math, layout, keyboard and Axe checks.
   const renderConfig = fs.readFileSync(path.resolve("site/_quarto.yml"), "utf8");
+  // These Deepen pages are intentionally rendered as PR-only previews:
+  // they must receive the same browser checks without entering project.render.
+  const unpublishedDeepenPreviewSlugs = new Set([
+    "residual-connections",
+    "normalization-and-conditioning",
+  ]);
   const changedPageTargets = changedFiles
     .map(file => file.match(/^site\/(en|fr)\/(?!exercises\/)(.+)\.qmd$/))
     .filter(Boolean)
-    .filter(([, language, slug]) => renderConfig.includes(`${language}/${slug}.qmd`))
+    .filter(([, language, slug]) =>
+      renderConfig.includes(`${language}/${slug}.qmd`) ||
+      unpublishedDeepenPreviewSlugs.has(slug)
+    )
     .map(([, language, slug]) => ({ language, page: `${slug}.html` }));
   // Day 06 is intentionally unpublished and therefore absent from project.render.
   // Its preview is rendered in isolation by the Quarto workflow when this audit
