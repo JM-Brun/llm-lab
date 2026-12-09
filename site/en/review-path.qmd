@@ -1,5 +1,5 @@
 ---
-title: "Learning path plan and review sheets"
+title: "Review route and revision sheets"
 description-meta: "Lists the prior learning, scope, expected outcome and review sheet contents for each core Understand lesson."
 keywords: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:en", "status:published"]
 lang: en
@@ -22,9 +22,9 @@ related: []
 tags: ["type:entry-point", "destination:orient", "topic:review-path", "level:overview", "language:en", "status:published"]
 -->
 
-Choose a stage to find the ideas to master and review them with a question and answer. **Prior learning** links point to lessons that supply knowledge used at the stage shown.
+This review route follows the same nine stages and 20 core lessons as Understand, in the same order. Choose a stage to find the ideas to master and review them with a question and answer. **Prior learning** links point to lessons that supply knowledge used at the stage shown. Return to the canonical lesson for the full explanation; worked exercises, calculations, coding tasks and experiments remain in Practice & experiment.
 
-[Guided route and optional resources](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
+[Understand route and optional resources](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
 
 **Visual recall cards for self-testing**
 
