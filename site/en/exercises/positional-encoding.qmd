@@ -1,7 +1,7 @@
 ---
 title: "Exercises — Positional encoding"
-subtitle: "Self-check questions, exercises, and worked answers"
-description-meta: "Self-check questions and exercises associated with the Positional encoding lesson."
+subtitle: "Transfer exercises and worked answers"
+description-meta: "Transfer exercises on positional information, extrapolation, and causal masking."
 keywords: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-exercises", "level:applied", "language:en", "status:published"]
 lang: en
 ---
