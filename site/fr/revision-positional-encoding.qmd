@@ -9,7 +9,7 @@ lang: fr
 LLM-LAB-PAGE-MAP v1
 id: "fr/revision-positional-encoding"
 scope: "Fiche de synthèse sur l’ordre, les points d’injection absolus et relatifs, les biais de score et la distinction entre visibilité causale et ordre implicite dans NoPE."
-purpose: "Distinguer ce qu’indiquent la position et le masque causal, puis prédire l’effet d’une permutation."
+purpose: "Distinguer les mécanismes positionnels absolus et relatifs du masque causal, puis prédire l’effet d’une permutation."
 revision_role: synthesis
 revision_of: ["fr/positional-encoding"]
 suggested_route:
