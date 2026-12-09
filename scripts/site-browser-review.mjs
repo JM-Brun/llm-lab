@@ -1478,6 +1478,30 @@ async function runCase(testCase, caseIndex) {
     } // end runInteractiveAudit keyboard checks
 
     if (kind === "learning-map") {
+      // #337: the generated static list is a separate navigation fallback,
+      // not merely a textual duplicate of the interactive map.
+      const staticListHeading = page.getByRole("heading", {
+        name: lang === "fr" ? "Toutes les ressources, en liste" : "All resources, as a list",
+        exact: true,
+      });
+      const staticList = staticListHeading.locator("xpath=following-sibling::ul[1]");
+      await staticListHeading.waitFor({ state: "visible" });
+      if (await staticList.count() !== 1) {
+        throw new Error("learning-map static resource list is missing or not attached to its heading");
+      }
+      const reviewRouteLink = staticList.getByRole("link", {
+        name: lang === "fr" ? "Parcours de révision et fiches" : "Review route and revision sheets",
+        exact: true,
+      });
+      if (await reviewRouteLink.count() !== 1 ||
+          await reviewRouteLink.getAttribute("href") !== "review-path.html") {
+        throw new Error("static resource list must expose exactly one localized link to the Review route");
+      }
+      item.staticResourceList = {
+        visible: await staticList.isVisible(),
+        reviewRouteHref: await reviewRouteLink.getAttribute("href"),
+      };
+
       const mapSearch = page.locator("[data-map-search]");
       const expectedNoResults = lang === "fr"
         ? "Aucun résultat pour cette recherche."
