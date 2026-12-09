@@ -44,6 +44,17 @@ No. Each ID still selects the same row: neither the vocabulary nor the table cha
 
 </details>
 
+### Distinguish RoPE from an absolute encoding
+
+Does RoPE add a position vector to the embeddings? At what point does it act in the computation?
+
+<details>
+<summary>Show the answer</summary>
+
+No. RoPE applies position-dependent rotations to query and key vectors after their projections and before the attention-score dot product. It therefore does not add a positional vector to the input embeddings; the dot product involves the relative offset between positions.
+
+</details>
+
 ### A second question to check the distinction
 
 Does the causal mask tell the model the absolute position of each token?
