@@ -24,6 +24,28 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 [← Retour aux leçons : Pourquoi représenter le langage numériquement ?](../language-representation.qmd) · [Texte et données](../text-data.qmd)
 
+## Vérifier sa compréhension
+
+Ces vérifications courtes portent sur les notions communes au pont langage-représentations et à la leçon **Texte et données**. Les sections suivantes passent du rappel conceptuel aux exercices d'application.
+
+1. Pourquoi deux occurrences d'un même ID de token sélectionnent-elles le même vecteur initial, alors que leurs représentations ultérieures peuvent différer ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+L'ID indexe une ligne de la table d'embeddings : les deux occurrences récupèrent donc le même vecteur initial (à paramètres identiques). Leurs positions et leurs contextes accessibles peuvent différer ; l'information positionnelle et l'auto-attention causale permettent ensuite au Transformer de produire des états contextualisés différents.
+
+</details>
+
+2. La valeur numérique d'un ID de token exprime-t-elle son sens, sa fréquence ou sa similarité avec un autre token ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Non. Un ID est un indice dans un vocabulaire donné. Sa valeur numérique est une étiquette arbitraire ; l'information sémantique est portée par les paramètres appris et les calculs ultérieurs, pas par la grandeur ou la proximité des nombres associés aux IDs.
+
+</details>
+
 Pour les exercices étendus sur les tokenizers, les fenêtres et les données textuelles, consultez la [collection d’exercices sur les données textuelles](../exercises-text-data.qmd#donnees-textuelles).
 
 ## Comparer le coût en tokens d'une traduction
