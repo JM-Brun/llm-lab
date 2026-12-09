@@ -52,6 +52,8 @@ On utilise souvent les conventions suivantes :
 - $H$ : nombre de têtes d'attention ;
 - $d_h$ : dimension par tête, souvent telle que $D=H d_h$.
 
+Ici, $D$ désigne génériquement la dimension cachée et $d$ la largeur des vecteurs d'embedding. Dans le GPT de référence du projet, ces largeurs coïncident avec celle du flux résiduel : $D=d=d_{model}$. Cette égalité décrit cette configuration, pas une contrainte universelle. Une forme $(T,d)$ décrit une séquence sans axe batch ; $(B,T,d)$ ajoute cet axe.
+
 Les activations cachées ont souvent la forme $(B,T,D)$, les logits $(B,T,N_{\mathrm{vocab}})$, et les représentations d'attention multi-tête peuvent prendre la forme $(B,H,T,d_h)$. Ces conventions sont fréquentes mais ne sont pas universelles : il faut lire les contrats des fonctions et vérifier les formes réelles.
 
 | Objet dans le modèle | Forme typique | Interprétation |
