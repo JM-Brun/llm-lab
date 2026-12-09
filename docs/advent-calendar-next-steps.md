@@ -27,6 +27,15 @@ The effective door destination must always be Deepen and must be unique across t
 
 Doors 19–20 demonstrate the intended separation: each has a distinct Deepen `story_page` and an Understand `lesson_page`. Doors 21–22 point to Deepen pages; door 23 reuses the existing Deepen RAG page. Door 24 has a drafted Deepen page but remains planned and unpublished. The uniqueness of all effective destinations must still be checked across the complete manifest; none of these technical states implies editorial approval.
 
+### Individual Content / Meta model coverage
+
+A repository-tree inventory finds individual model files for 12 of the 24 doors:
+
+- Present: 01, 02, 03, 04, 06, 11, 12, 19, 20, 21, 22, 24.
+- Absent under the conventional `docs/advent-calendar-pilots/day-NN-model.md` path: 05, 07, 08, 09, 10, 13, 14, 15, 16, 17, 18, 23.
+
+The collection contract requires a separate Content / Meta model for each accepted story. Do not create the twelve missing files mechanically: first resolve whether each door has a distinct Deepen story and destination. For an accepted reuse, the model can remain concise but must record the story's own question/contribution, its canonical reference, destination, concepts and provenance without copying the reused lesson.
+
 ## Current handoff — 2026-12-09
 
 The calendar remains a collection of 24 independent stories, not a second prerequisite sequence. Separate canonical lesson reuse, optional calendar story, Practice destination, technical availability and owner editorial approval.
