@@ -3,8 +3,8 @@
 **Rôle :** modèle individuel Content / Meta de la proposition de leçon Deepen du jour 12.  
 **Document commun :** [Modélisation du calendrier 2026](../advent-calendar-model.md).  
 **Issue propriétaire :** [#1677 — normalisation](https://github.com/JM-Brun/llm-lab/issues/1677).  
-**Destination proposée FR/EN :** \`site/{fr,en}/normalization-and-conditioning.qmd\` (absente de \`main\`).  
-**Page de contexte :** \`contextualized-representations-advanced\` FR/EN.
+**Destination proposée FR/EN :** `site/{fr,en}/normalization-and-conditioning.qmd` (absente de `main`).  
+**Page de contexte :** `contextualized-representations-advanced` FR/EN.
 
 ## 1. Content — représentation de la leçon proposée
 
@@ -91,7 +91,7 @@ Ces valeurs illustrent les invariances exactes dans la convention annoncée. Ell
 | Destination | Contenu |
 |---|---|
 | Cette leçon proposée | Formules LayerNorm/RMSNorm, axe, paramètres affines, \(\epsilon\), exemple commun et invariances |
-| \`contextualized-representations-advanced\` | Contexte du bloc Transformer et placement Pre-LN/Post-LN |
+| `contextualized-representations-advanced` | Contexte du bloc Transformer et placement Pre-LN/Post-LN |
 | Porte 11 / #1676 | Chemin résiduel, Jacobien \(I+J_F\) et propagation du gradient |
 | Practice à définir si la porte est conservée | Balayages de paramètres et expériences étendues, distincts des identités algébriques |
 
@@ -140,7 +140,7 @@ model:
 
 ### 2.1 Règles de maintenance
 
-- \`model.status: in-progress\` décrit le modèle ; le manifeste \`page_status: create\` reste une proposition et ne vaut pas décision éditoriale.
+- `model.status: in-progress` décrit le modèle ; le manifeste `page_status: create` reste une proposition et ne vaut pas décision éditoriale.
 - Garder le même vecteur, les mêmes conventions et les mêmes valeurs en FR/EN.
 - Expliciter l'axe normalisé, la variance de population, les paramètres affines et \(\epsilon\).
 - Maintenir l'invariance de translation de LayerNorm même pour \(\epsilon>0\).
