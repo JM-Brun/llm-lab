@@ -1,6 +1,5 @@
 """Protect the published core route and its revision navigation."""
 
-import re
 from pathlib import Path
 
 import pytest
@@ -76,7 +75,7 @@ def test_review_plan_opens_with_plain_language_and_keeps_math_in_details(
     for stage in document.stages:
         assert stage.overview is not None, stage.id
         overview = stage.overview
-        section = plan.split(f"{{#{stage.id}}}", 1)[1].split("\n## ", 1)[0]
+            section = plan.split(f"{{#{stage_id}}}", 1)[1].split("\n## ", 1)[0]
         introduction, disclosure = section.split("<details>", 1)
         formal, lessons = disclosure.split("</details>", 1)
         assert getattr(overview.question, language) in introduction
@@ -125,11 +124,14 @@ def test_cross_stage_transfer_exercises_render_under_mapped_stages(route_inputs,
         anchor = boundary.transfer.anchor
         assert exercise.language == language, boundary_id
         assert exercise.tags.get("destination") == "practice", boundary_id
-        anchor_pattern = re.compile(rf"(?:\\{{#{re.escape(anchor)}\\}}|id=[\\\"']{re.escape(anchor)}[\\\"'])")
-        assert anchor_pattern.search(exercise.source), f"{boundary_id}: missing #{anchor} in {exercise.path}"
+        assert (
+            f"{{#{anchor}}}" in exercise.source
+            or f'id="{anchor}"' in exercise.source
+            or f"id='{anchor}'" in exercise.source
+        ), f"{boundary_id}: missing #{anchor} in {exercise.path}"
 
         resolved = next(page for page in pages if page["id"] == exercise_id)
         expected_link = f"]({resolved['href']}#{anchor})"
         for stage_id in boundary.explanations:
-            section = plan.split(f"{{#{stage_id}}}", 1)[1].split("\\n## ", 1)[0]
+            section = plan.split(f"{{#{stage_id}}}", 1)[1].split("\n## ", 1)[0]
             assert expected_link in section, f"{boundary_id}: transfer missing from stage {stage_id}"
