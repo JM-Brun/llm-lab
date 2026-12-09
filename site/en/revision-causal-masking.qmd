@@ -1,7 +1,7 @@
 ---
 title: "Review — Causal masking"
 description-meta: "Accessible positions for a query, the diagonal and applying the mask before softmax."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-causal-masking", "level:core", "language:en", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-causal-masking", "level:core", "language:en", "status:published"]
 lang: en
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-causal-masking", "level:core", "language:en", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-causal-masking", "level:core", "language:en", "status:published"]
 -->
 
 [Back to the lesson](causal-masking.qmd) · [Learning path plan](review-path.qmd#computation)

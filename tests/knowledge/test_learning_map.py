@@ -1315,3 +1315,37 @@ def test_map_url_sync_replaces_an_anchor_when_state_is_selected() -> None:
     state = {**_EMPTY_MAP_STATE, "areaId": "understand"}
     calls = _run_sync_state_to_hash("#guided-stage-training", state)["calls"]
     assert calls == [["replace", "#area=understand"]]
+
+
+def test_review_destination_is_localized_and_separate_from_practice() -> None:
+    copy = RENDERERS["COPY"]
+    assert copy["fr"]["destinations"]["review"] == "Réviser"
+    assert copy["en"]["destinations"]["review"] == "Review"
+    script = RENDERERS["PROGRESSIVE_MAP_TEMPLATE"]
+    destination_order = (
+        'var DESTINATIONS = ["orient", "understand", "review", "build", '
+        '"deepen", "practice", "reference"];'
+    )
+    assert destination_order in script
+
+
+def test_published_revision_role_pages_are_review_resources_in_both_languages() -> None:
+    page_index = runpy.run_path(
+        str(MODULE_PATH.with_name("page_index.py")),
+        run_name="review_destination_page_index_test",
+    )
+    repository_root = MODULE_PATH.parents[2]
+    pages = page_index["load_published_pages"](repository_root / "site")
+    revision_pages = [page for page in pages if page.metadata.get("revision_role")]
+    assert revision_pages
+    assert all(page.tags.get("destination") == "review" for page in revision_pages)
+    by_language = {
+        language: {page.tags["topic"] for page in revision_pages if page.language == language}
+        for language in ("fr", "en")
+    }
+    assert by_language["fr"] == by_language["en"]
+    hubs = {
+        page.page_id: page for page in pages if page.page_id in {"fr/review-path", "en/review-path"}
+    }
+    assert set(hubs) == {"fr/review-path", "en/review-path"}
+    assert all(page.tags["destination"] == "review" for page in hubs.values())

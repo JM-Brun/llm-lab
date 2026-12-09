@@ -1,7 +1,7 @@
 ---
 title: "Révision — Génération autorégressive"
 description-meta: "Du prefill du prompt à l’arrêt de la génération, en passant par la sélection et la réinjection."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-inference-generation", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-inference-generation", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-inference-generation", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-inference-generation", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](generation.qmd) · [Plan du parcours](review-path.qmd#inference)

@@ -1,7 +1,7 @@
 ---
 title: "Révision — Requêtes, clés et valeurs"
 description-meta: "Les trois projections d’un état caché et la chaîne Q–K → poids → combinaison des V."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-queries-keys-values", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-queries-keys-values", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-queries-keys-values", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-queries-keys-values", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](queries-keys-values.qmd) · [Plan du parcours](review-path.qmd#computation)

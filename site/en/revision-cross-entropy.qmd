@@ -1,7 +1,7 @@
 ---
 title: "Review — Cross-entropy"
 description-meta: "Prediction versus target, the computation at one position, and the one-hot case."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-cross-entropy", "level:core", "language:en", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-cross-entropy", "level:core", "language:en", "status:published"]
 lang: en
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-cross-entropy", "level:core", "language:en", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-cross-entropy", "level:core", "language:en", "status:published"]
 -->
 
 [Back to the lesson](cross-entropy.qmd) · [Learning path plan](review-path.qmd#scoring)

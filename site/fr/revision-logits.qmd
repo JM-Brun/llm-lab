@@ -1,7 +1,7 @@
 ---
 title: "Révision — Logits de sortie"
 description-meta: "La projection d’un état caché en un score brut par token candidat et la distinction avec les probabilités et les scores d’attention."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-logits", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-logits", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-logits", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-logits", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](logits.qmd) · [Plan du parcours](review-path.qmd#prediction)

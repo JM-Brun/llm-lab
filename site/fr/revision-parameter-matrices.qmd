@@ -1,7 +1,7 @@
 ---
 title: "Fiche de synthèse — Matrices apprises du Transformer"
 description-meta: "Carte de synthèse des matrices apprises E et WQ/WK/WV, de leurs rôles, dimensions et liens avec les activations."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-parameter-matrices", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-parameter-matrices", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -25,7 +25,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-parameter-matrices", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-parameter-matrices", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir aux leçons sur les représentations](language-representation.qmd) · [Embeddings](embedding-space.qmd) · [Q, K, V](queries-keys-values.qmd) · [Plan des révisions](review-path.qmd)

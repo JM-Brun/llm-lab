@@ -70,7 +70,7 @@ Ces étapes suivent le curriculum canonique. Elles détaillent l’ordre de lect
 <summary>Comment lire cette carte</summary>
 
 - **Parcours et carte des ressources** — les points d'entrée et outils d'orientation : accueil, calendrier scientifique et parcours de révision.
-- **Territoires pédagogiques** — les espaces de contenu : Comprendre, Construire, S'exercer, Approfondir et Références.
+- **Territoires pédagogiques** — les espaces de contenu : Comprendre, Réviser, Construire, Approfondir, S'exercer et Références. Les pages d'orientation (accueil, calendrier et parcours de révision) sont distinguées de ces destinations.
 - **Rubriques** — un clic sur un territoire affiche ses sous-parties ; le fil d’Ariane ou la touche Échap permet de remonter d’un niveau à la fois.
 - **Pages** — un clic sur une page affiche ses détails (objectif, sections, liens) ; « Ouvrir la page » y conduit directement.
 - **Notions** — la vue « Notions canoniques » regroupe les concepts du registre bilingue versionné dans `data/concepts.yml` par domaine de découverte, avec leurs définitions, relations typées et pages ressources. La recherche et le filtre par type de relation réduisent la liste, une notion sélectionnée met en évidence ses voisines, et les notions liées restent cliquables depuis le panneau de détails.

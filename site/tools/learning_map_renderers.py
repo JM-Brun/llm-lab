@@ -84,6 +84,7 @@ COPY: dict[str, dict[str, Any]] = {
         "destinations": {
             "orient": "Parcours et carte des ressources",
             "understand": "Comprendre",
+            "review": "Réviser",
             "build": "Construire",
             "deepen": "Approfondir",
             "practice": "S'exercer",
@@ -154,6 +155,7 @@ COPY: dict[str, dict[str, Any]] = {
         "destinations": {
             "orient": "Learning paths and resource map",
             "understand": "Understand",
+            "review": "Review",
             "build": "Build",
             "deepen": "Go deeper",
             "practice": "Practice",
@@ -170,7 +172,7 @@ PROGRESSIVE_MAP_TEMPLATE = r"""<script>
 (function () {
   "use strict";
 
-  var DESTINATIONS = ["orient", "understand", "build", "deepen", "practice", "reference"];
+  var DESTINATIONS = ["orient", "understand", "review", "build", "deepen", "practice", "reference"];
 
   var COPY = __LEARNING_MAP_COPY__;
 

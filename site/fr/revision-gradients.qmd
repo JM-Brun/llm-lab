@@ -1,7 +1,7 @@
 ---
 title: "Révision — Gradients et mise à jour des paramètres"
 description-meta: "La sensibilité locale de la loss, la rétropropagation et une mise à jour de descente de gradient."
-keywords: ["type:concept-bridge", "destination:practice", "topic:revision-gradients", "level:core", "language:fr", "status:published"]
+keywords: ["type:concept-bridge", "destination:review", "topic:revision-gradients", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
 
@@ -19,7 +19,7 @@ hierarchy:
   parents: []
   children: []
 related: []
-tags: ["type:concept-bridge", "destination:practice", "topic:revision-gradients", "level:core", "language:fr", "status:published"]
+tags: ["type:concept-bridge", "destination:review", "topic:revision-gradients", "level:core", "language:fr", "status:published"]
 -->
 
 [Revenir à la leçon](gradients.qmd) · [Plan du parcours](review-path.qmd#training)
