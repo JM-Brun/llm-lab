@@ -85,7 +85,7 @@ The order of the product matters. Matrices do not generally commute, and Jacobia
 
 ### From the forward Jacobian to the gradient
 
-Using the column-gradient convention, let \(g_l=\nabla_{x_l}\mathcal L\), where \(mathcal L\) is the loss. Backpropagation applies the transpose of the local Jacobian:
+Using the column-gradient convention, let \(g_l=\nabla_{x_l}\mathcal L\), where \(\mathcal L\) is the loss. Backpropagation applies the transpose of the local Jacobian:
 
 \[
 g_l=J_l^{\mathsf T}g_{l+1}.
