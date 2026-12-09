@@ -1,8 +1,41 @@
 # Advent calendar — operational entry point
 
-**Status snapshot:** 2026-12-08 (updated after PR #2160)  
-**Current focus:** editorial completion of Days 01–10; preserve the already validated technical work and avoid duplicate pages.  
+**Status snapshot:** 2026-12-09  
+**Current focus:** resolve the remaining owner decisions for Days 09–16, preserve the integrated Days 11–12 conceptual models, and finish the editorial decisions for the later doors. Do not start duplicate lesson production.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
+
+## Current handoff — 2026-12-09
+
+The calendar remains a collection of 24 independent stories, not a second prerequisite sequence. Separate canonical lesson reuse, optional calendar story, Practice destination, technical availability and owner editorial approval.
+
+### Immediate decisions — Days 09–16
+
+| Day | Owner | Current evidence and next action |
+|---|---|---|
+| 09 — Softmax / statistical physics | [#1674](https://github.com/JM-Brun/llm-lab/issues/1674) | A fixed-logit numerical witness now calculates the Gibbs weights, partition function, probabilities and entropy at three temperatures. A distinct lesson is justified only if the partition function and entropy–energy identity are explicit learning outcomes; otherwise reuse `decoding-strategies`. Owner decision remains open. |
+| 10 — Causal information barrier | [#1675](https://github.com/JM-Brun/llm-lab/issues/1675) | The controlled one-entry mask intervention is reproducible, but extends the existing `causal-masking` lesson. Default destination: a compact Practice extension, not a second Deepen lesson. Owner decision remains open. |
+| 11 — Residual Jacobians | [#1676](https://github.com/JM-Brun/llm-lab/issues/1676) | The Content / Meta model is integrated on main via #2168. A distinct Deepen outcome is defensible: derive (J_l=I+J_{F_l}(x_l)), compose state-dependent Jacobians and examine scalar counterexamples. Owner must decide whether to create the FR/EN lesson. |
+| 12 — LayerNorm / RMSNorm | [#1677](https://github.com/JM-Brun/llm-lab/issues/1677) | The Content / Meta model is integrated on main via #2168. A distinct Deepen outcome is defensible: reconstruct both operators and prove their invariances, including the exact role of epsilon. Owner must decide whether to create the FR/EN lesson. |
+| 13 — Perplexity | [#1678](https://github.com/JM-Brun/llm-lab/issues/1678) | Reuse `vraisemblance/likelihood`; no duplicate definition. A separate story requires a new controlled comparison protocol not already covered. |
+| 14 — Temperature | [#1679](https://github.com/JM-Brun/llm-lab/issues/1679) | Reuse `decoding-strategies`; a separate story requires controlled empirical sampling frequencies, not another theoretical temperature explorer. |
+| 15 — Top-k / top-p | [#1680](https://github.com/JM-Brun/llm-lab/issues/1680) | Reuse `decoding-strategies`; the existing page already covers support, cumulative mass, renormalization and edge cases. No distinct story result established. |
+| 16 — Greedy / beam search | [#1681](https://github.com/JM-Brun/llm-lab/issues/1681) | Reuse `decoding-strategies`; the sequence tree, beam search and length bias are already covered. No duplicate Deepen lesson. |
+
+### Later doors — preserve completed work
+
+- **17–18:** coding interpretation and numerical underflow are integrated into canonical lessons / Practice; no separate calendar lesson.
+- **19–22:** bilingual stories and technical integration are reported complete in the owning issues; remaining work is owner editorial reading, not repeated technical audits.
+- **23:** FR/EN audit finds the existing `rag-memory-boundaries` lesson already covers the proposed outcome and controlled experiment. Reuse it; no second lesson or separate story by default. Owner acceptance remains open in #1688.
+- **24:** quantization lesson sources are integrated but remain planned and outside the published render/navigation. Publication requires a separate owner-approved change.
+
+### Operating constraints
+
+1. Read the owning issue before changing a door; this handoff is a router, not a parallel checklist.
+2. Do not modify manifest status, render membership or navigation based solely on a merged model/PR or green CI.
+3. Do not create a page for a `create` status until the owner has explicitly approved the distinct learning outcome.
+4. Keep Practice experiments separate from Deepen explanations.
+5. Preserve the independence of the 24 doors; calendar order is editorial, not a prerequisite chain.
+6. Reconcile collection crosswalks only from explicit canonical registry references; never infer concepts or relations from titles or prose mentions.
 
 ## Canonical documents and ownership
 
