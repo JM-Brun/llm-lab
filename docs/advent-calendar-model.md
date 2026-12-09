@@ -29,12 +29,14 @@ Le contrat de base est :
 
 La page derrière la porte est l’histoire elle-même. La page d’accueil du calendrier présente les portes, leurs titres et leurs accroches ; elle ne duplique pas leur contenu.
 
-Le manifeste distingue désormais trois destinations possibles, sans créer de nouveau registre :
-- `lesson_page` désigne la leçon Deepen canonique de la porte ;
-- `story_page` est facultative et désigne un récit de calendrier distinct lorsque la narration apporte un angle autonome sans recopier la leçon canonique ;
+Le manifeste distingue trois références, sans créer de nouveau registre :
+- `lesson_page` désigne la leçon canonique associée à la porte. Elle peut appartenir à Understand ou à Deepen ; elle conserve son rôle de référence explicative permanente.
+- `story_page` est facultative au niveau du manifeste, mais obligatoire lorsque `lesson_page` appartient à Understand. Elle désigne alors l’histoire Deepen autonome qui porte effectivement la promesse éditoriale de la porte. Lorsqu’elle n’existe pas, `lesson_page` doit elle-même être une histoire Deepen.
 - `practice_page` désigne la page séparée des exercices et expériences.
 
-Lorsqu’un `story_page` existe, la porte du calendrier y conduit ; sinon, elle conduit à `lesson_page`. La narration distincte renvoie vers la leçon canonique et vers Practice, sans remplacer ni dupliquer leurs responsabilités. C’est le cas des portes 19 et 20 : les récits expliquent respectivement l’accumulation des gradients sur des chemins partagés et les régimes d’itération sur une quadratique ; les leçons Understand restent les destinations canoniques pour les explications générales.
+**Invariant de destination :** chaque porte conduit à une histoire permanente Deepen, jamais à une simple référence Understand. La destination effective est `story_page` lorsqu’elle existe, sinon `lesson_page`. Si la leçon canonique est dans Understand, la porte doit donc disposer d’un `story_page` Deepen distinct, avec un apport argumentatif réel ; le lien vers la leçon Understand sert alors de référence canonique, pas de substitut à l’histoire. Une page Practice ne remplace pas cette histoire.
+
+C’est notamment le cas des portes 19 et 20 : leurs récits Deepen expliquent respectivement l’accumulation des gradients sur des chemins partagés et les régimes d’itération sur une quadratique ; les pages Understand restent leurs références canoniques générales. Cette distinction préserve la promesse « 24 portes → 24 histoires Deepen » sans imposer de dupliquer les leçons canoniques.
 
 #### Contrat des modèles individuels Content / Meta
 
@@ -97,7 +99,7 @@ Les validations techniques, scientifiques, visuelles, d’accessibilité et de c
 
 Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/calendars/advent-2026.yml`. Les identifiants de concepts sont ceux de `data/concepts.yml` lorsqu’un lien de ressource explicite vers la page du jour a été trouvé. **Une cellule « à réconcilier » ne signifie pas qu’aucun concept n’existe** : cela signifie que le manifeste ne porte pas de crosswalk explicite et que le rapprochement doit être vérifié dans l’issue individuelle et le registre, sans inventer d’identifiants.
 
-| Porte | Identifiant | Page FR / EN (identifiants canoniques) | Issue de page | Concepts explicitement reliés dans le registre |
+| Porte | Identifiant | Leçon canonique FR / EN (`lesson_page`) | Issue de page | Concepts explicitement reliés dans le registre |
 |---:|---|---|---|---|
 | 01 | `zipf-law` | `fr/advent-calendar-story-day-01` / `en/advent-calendar-story-day-01` | [#1653](https://github.com/JM-Brun/llm-lab/issues/1653) | `word-frequency-distribution`, `zipf-law`, `heaps-law`, `lexical-richness` |
 | 02 | `information-and-surprisal` | `fr/surprisal-information-content` / `en/surprisal-information-content` | [#1666](https://github.com/JM-Brun/llm-lab/issues/1666) | `conditional-distribution`, `observed-target`, `sequence-likelihood`, `log-likelihood`, `negative-log-likelihood`, `teacher-forcing`, `surprisal`, `entropy` |
@@ -124,7 +126,7 @@ Les identifiants de pages ci-dessous proviennent du manifeste canonique `data/ca
 | 23 | `retrieval-augmented-generation` | `fr/rag-memory-boundaries` / `en/rag-memory-boundaries` | [#1688](https://github.com/JM-Brun/llm-lab/issues/1688) | `document-retrieval`, `retrieval-augmented-generation`, `persistent-memory`, `context-injection` |
 | 24 | `quantization` | `fr/quantization` / `en/quantization` | [#1689](https://github.com/JM-Brun/llm-lab/issues/1689) | À réconcilier |
 
-**Lecture de cet index :** les références de pages et d’issues sont reprises du manifeste. Les concepts listés sont uniquement ceux dont les ressources référencent explicitement les pages correspondantes dans le registre au moment de cette révision. Le crosswalk complet est une tâche de #1513 : il faut examiner les concepts réellement mobilisés par chaque histoire, pas simplement recopier tous les concepts associés à une page plus large ou créer un concept par mot-clé.
+**Lecture de cet index :** la colonne des pages liste les références canoniques `lesson_page`, pas nécessairement la destination effective de la porte. Les éventuels `story_page` sont déclarés séparément dans le manifeste. La destination effective doit respecter l’invariant de la section 1.2 : `story_page` Deepen s’il existe, sinon `lesson_page` elle-même doit être Deepen. Les références de pages et d’issues sont reprises du manifeste. Les concepts listés sont uniquement ceux dont les ressources référencent explicitement les pages correspondantes dans le registre au moment de cette révision. Le crosswalk complet est une tâche de #1513 : il faut examiner les concepts réellement mobilisés par chaque histoire, pas simplement recopier tous les concepts associés à une page plus large ou créer un concept par mot-clé.
 
 **Correction du crosswalk — portes 01, 02, 07, 18 et 20 (2026-12-09) :** les lignes ci-dessus recensent les concepts dont les champs `resources` référencent explicitement les pages indiquées. La note antérieure sur la porte 02, qui affirmait que cinq concepts n'étaient pas associés à ces pages, était erronée : ces ressources existent bien dans `data/concepts.yml`. Cette liste décrit les liens explicites concept–page ; elle ne prétend pas que chaque concept lié est central dans l'histoire. Pour le rôle pédagogique dans une histoire, se reporter au modèle individuel (`associated_concepts` / `contextual_concepts`) et à l'issue propriétaire.
 
