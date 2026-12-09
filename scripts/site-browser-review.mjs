@@ -50,6 +50,11 @@ const cases = [
   ...visualCases.map(testCase => ({
     ...testCase, page: "learning-map.html", kind: "learning-map",
   })),
+  // #2188: inspect the parallel Review route at the same bilingual desktop/mobile widths.
+  // This route is not an extra Understand stage; it is a revision entry point.
+  ...visualCases.map(testCase => ({
+    ...testCase, page: "review-path.html", kind: "review-route",
+  })),
   ...exerciseHubCases.map(testCase => ({
     ...testCase, page: "exercises.html", kind: "exercise-hub",
   })),
@@ -230,7 +235,7 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
-    const targetedReviewPages = new Set(["surprisal-information-content.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
+    const targetedReviewPages = new Set(["surprisal-information-content.html", "review-path.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
     const sidebarPilotPages = new Set(["text-data.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "queries-keys-values.html"]);
     // A Quarto sidebar change must inspect the linked section entry and its children.
     // they share page-navigation, responsive, and rendered-math assertions.
