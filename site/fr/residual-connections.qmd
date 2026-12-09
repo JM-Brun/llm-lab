@@ -126,11 +126,9 @@ $$
 
 Ce cas est volontairement simplifié : il permet de tester l'argument, pas de simuler un Transformer entraîné.
 
-| Valeur de $a$ | Sans raccourci | Avec raccourci | Ce que montre le cas |
-|---:|---:|---:|---|
-| $0.1$ | $0.1^L\to0$ | $1.1^L\to\infty$ | La disparition devient une amplification non bornée. |
-| $-0.9$ | $0.9^L\to0$ en magnitude | $0.1^L\to0$ | Le gradient disparaît plus vite avec le raccourci. |
-| $-1$ | $(-1)^L$ | $0$ dès le premier bloc | Le Jacobien résiduel d'un bloc est nul. |
+- **$a=0.1$** — sans raccourci : $0.1^L\to0$ ; avec raccourci : $1.1^L\to\infty$. La disparition devient une amplification non bornée.
+- **$a=-0.9$** — sans raccourci : $0.9^L\to0$ en magnitude ; avec raccourci : $0.1^L\to0$. Le gradient disparaît plus vite avec le raccourci.
+- **$a=-1$** — sans raccourci : $(-1)^L$ ; avec raccourci : $0$ dès le premier bloc. Le Jacobien résiduel d'un bloc est nul.
 
 Le premier cas est parfois présenté comme l'illustration du bénéfice résiduel. Il faut préciser le critère : le raccourci évite ici une décroissance vers zéro, mais au prix d'une amplification exponentielle. Le deuxième cas est un contre-exemple direct à l'idée que le chemin identité protège toujours le gradient. Le troisième montre qu'une branche dont le Jacobien vaut $-I$ peut annuler exactement le terme identité.
 
@@ -151,11 +149,9 @@ Les connexions résiduelles peuvent faciliter l'optimisation en fournissant une 
 
 ## 5. Ne pas confondre trois niveaux d'explication
 
-| Niveau | Question | Où l'étudier |
-|---|---|---|
-| Architecture | Où passent la branche transformée et le raccourci dans le bloc ? | [Visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) |
-| Dérivation | Quel Jacobien résulte de leur addition, et comment les Jacobiennes se composent-elles ? | Cette page |
-| Entraînement | Comment les gradients calculés contribuent-ils aux mises à jour des paramètres ? | [Les gradients](gradients.qmd) et [la boucle d'entraînement](training-loop.qmd) |
+- **Architecture** — Où passent la branche transformée et le raccourci dans le bloc ? Voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd).
+- **Dérivation** — Quel Jacobien résulte de leur addition, et comment les Jacobiennes se composent-elles ? C’est l’objet de cette page.
+- **Entraînement** — Comment les gradients calculés contribuent-ils aux mises à jour des paramètres ? Voir [les gradients](gradients.qmd) et [la boucle d'entraînement](training-loop.qmd).
 
 Le choix de normalisation et son placement sont encore une autre question. [LayerNorm et RMSNorm](normalization-and-conditioning.qmd) compare les opérateurs ; la distinction Pre-LN/Post-LN concerne leur position dans le bloc. Elle ne remplace pas l'analyse du Jacobien résiduel.
 
