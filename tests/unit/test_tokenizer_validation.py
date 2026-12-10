@@ -62,6 +62,8 @@ def test_exact_tokenizer_mapping_is_accepted(
     report = compare_gpt2_tokenizer_mapping(path, encoding=FakeGPT2Encoding())
 
     assert report.as_dict() == {
+        "expected_model_repository": "openai-community/gpt2",
+        "expected_model_revision": "282e17ddc99feebb3443a5904dd65ac6d0b86055",
         "encoding": "gpt2",
         "tiktoken_version": "test-version",
         "regular_token_count": 2,
