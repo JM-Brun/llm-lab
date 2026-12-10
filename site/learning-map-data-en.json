@@ -1623,7 +1623,8 @@
       "section_headings": [
         "What to remember",
         "Recall from memory",
-        "A second question to check the distinction",
+        "Distinguish RoPE from an absolute encoding",
+        "Distinguish causal visibility from explicit position",
         "Visual card — Same token, two positions",
         "Further exploration"
       ],
