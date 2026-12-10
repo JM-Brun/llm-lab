@@ -3323,8 +3323,8 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 .meta-flow__result.attn-result--output strong { color: var(--llm-attn-output); }
 
 .pipeline-stepper .step-item.attn-step--scores { border-color: #B7A9D9; background: var(--llm-attn-score-tint); color: var(--llm-attn-score); }
-.pipeline-stepper .step-item.attn-step--weights { border-color: #D9B66B; background: var(--llm-attn-weight-tint); color: var(--llm-attn-weight); }
-.pipeline-stepper .step-item.attn-step--output { border-color: #83B99A; background: var(--llm-attn-output-tint); color: var(--llm-attn-output); }
+.pipeline-stepper .step-item.attn-step--weights { border-color: #83BDB2; background: var(--llm-attn-weight-tint); color: var(--llm-attn-weight); }
+.pipeline-stepper .step-item.attn-step--output { border-color: #DF8B67; background: var(--llm-attn-output-tint); color: var(--llm-attn-output); }
 
 @media (max-width: 600px) {
   .attention-color-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
