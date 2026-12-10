@@ -75,18 +75,15 @@ def _direct_page_paths(items: list[Any]) -> list[str]:
         ),
     ],
 )
-def test_foundations_entry_is_a_separate_direct_sidebar_destination() -> None:
+def test_foundations_is_a_separate_navigation_area_not_a_deep_dive() -> None:
     expected = {
         "fr": ("Fondements mathématiques", "fr/foundations.qmd", "Approfondir"),
         "en": ("Mathematical foundations", "en/foundations.qmd", "Deepen your understanding"),
     }
     for language, (label, path, deepen_title) in expected.items():
         sidebar = _sidebar(language)
-        direct = [
-            item for item in sidebar["contents"]
-            if isinstance(item, dict) and item.get("href") == path
-        ]
-        assert direct == [{"href": path, "text": label}]
+        foundations = _section(sidebar, label)
+        assert _page_paths(foundations["contents"]) == [path]
         deepen = _section(sidebar, deepen_title)
         assert path not in _page_paths(deepen["contents"])
 
