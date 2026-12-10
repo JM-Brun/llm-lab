@@ -297,7 +297,11 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     expected_edges = {
         "e-vocabulary-id-encoding": ("token-vocabulary", "consumes", "token-id-encoding"),
         "e-vocabulary-embedding-rows": ("token-vocabulary", "conditions", "token-embedding-matrix"),
-        "e-vocabulary-output-dimension": ("token-vocabulary", "conditions", "vocabulary-projection"),
+        "e-vocabulary-output-dimension": (
+            "token-vocabulary",
+            "conditions",
+            "vocabulary-projection",
+        ),
         "e-vocabulary-output-parameters": (
             "token-vocabulary",
             "conditions",
