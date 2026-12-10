@@ -19,8 +19,8 @@ flowchart LR
     n_vocabulary-projection["Projection vers le vocabulaire"]
     n_logits(["Logits"])
     n_token-context -->|est consommé par| n_embedding-lookup
-    n_token-vocabulary -->|conditionne| n_token-embedding-matrix
     n_token-embedding-matrix -->|est consommé par| n_embedding-lookup
+    n_token-vocabulary -->|conditionne| n_token-embedding-matrix
     n_embedding-lookup -->|produit| n_token-embeddings
     n_token-embeddings -->|est combiné par| n_initial-hidden-states
     n_positional-information -->|est combiné par| n_initial-hidden-states
