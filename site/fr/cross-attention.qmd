@@ -105,13 +105,13 @@ $
 \textcolor{#4f3d91}{S} &= \textcolor{#075d65}{Q}\textcolor{#29478e}{K}^{\top}
 && \text{(scores)} \\
 \textcolor{#4f3d91}{S'} &= \frac{\textcolor{#4f3d91}{S}}{\sqrt{d_k}}
-&& \text{(scaled scores)} \\
+&& \text{(scores mis à l'échelle)} \\
 \textcolor{#4f3d91}{S''} &= \textcolor{#4f3d91}{S'} + M
-&& \text{(masked scores)} \\
+&& \text{(scores masqués)} \\
 \textcolor{#00695c}{A} &= \operatorname{softmax}(\textcolor{#4f3d91}{S''})
-&& \text{(attention weights)} \\
+&& \text{(poids d'attention)} \\
 \textcolor{#8f3f0f}{O} &= \textcolor{#00695c}{A}\,\textcolor{#9b4e3c}{V}
-&& \text{(weighted output)} \\
+&& \text{(sortie pondérée)} \\
 \operatorname{CrossAttention}(Y,X) &= \textcolor{#8f3f0f}{O}.
 \end{aligned}
 $
