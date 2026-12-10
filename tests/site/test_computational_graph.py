@@ -289,8 +289,10 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     assert "cardinalité V" in vocabulary["descriptions"]["fr"]
     assert "V×d" in embedding["descriptions"]["fr"]
     assert "V×d" in embedding["descriptions"]["en"]
-    assert "d×V" in output_head["descriptions"]["fr"]
-    assert "d×V" in output_head["descriptions"]["en"]
+    assert "V×d" in output_head["descriptions"]["fr"]
+    assert "V×d" in output_head["descriptions"]["en"]
+    assert "transposée" in output_head["descriptions"]["fr"]
+    assert "transpose" in output_head["descriptions"]["en"]
     assert "untied" in output_head["descriptions"]["en"]
     assert "distincts de la matrice d'embeddings E" in output_head["descriptions"]["fr"]
 
