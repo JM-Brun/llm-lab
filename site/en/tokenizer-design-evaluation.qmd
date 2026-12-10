@@ -105,7 +105,7 @@ This calculation measures **segmentation density**: how many tokens are needed t
 
 To measure lossless compression, we must compare two binary representations of the same content: for example, the original UTF-8 text and the binary stream actually emitted by a compressor. Predictive compression uses a **probabilistic model** that assigns a probability to the next token.
 
-At position $i$, let $t_i$ be the observed token and $c_i$ the **context**: the sequence of tokens already known before that position (the prompt, followed by the previously observed continuation tokens). The model, whose parameters are denoted by $\theta$, assigns the token a **conditional probability** $P_\theta(t_i\mid c_i)$. For a fixed context, the probabilities of all possible next tokens form a distribution that sums to 1. The **surprisal** of the observed token is:
+At position $i$, let $t_i$ be the observed token and $c_i$ the **context**: the sequence of tokens already known before that position (the prompt, followed by the previously observed continuation tokens). The model, whose parameters are denoted by $\theta$, assigns the token a **conditional probability** $P_\theta(t_i\mid c_i)$. For a fixed context, the probabilities of the tokens in the tokenizer's vocabulary form a distribution that sums to 1. The **surprisal** of the observed token is:
 
 $
 I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
