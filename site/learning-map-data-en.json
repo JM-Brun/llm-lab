@@ -5060,8 +5060,8 @@
       "type": "exercise-hub",
       "topic": "positional-encoding-exercises",
       "domain": null,
-      "scope": "Collects the questions and worked exercises for the corresponding lesson without duplicating its conceptual explanation or the dedicated review sheet.",
-      "summary": "Self-check questions and exercises associated with the Positional encoding lesson.",
+      "scope": "Collects transfer exercises for the corresponding lesson without duplicating conceptual recall from the dedicated review sheet.",
+      "summary": "Worked transfer exercises on positional information and positional encoding.",
       "purpose": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
       "covered_stages": [],
       "section_headings": [
