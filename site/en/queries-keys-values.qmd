@@ -67,10 +67,10 @@ This example is adapted from [Neha KK](https://medium.com/@nkk18072004/understan
 :::
 :::
 ::: {.meta-flow__relation}
-Q and K determine the weights; V provides the content to mix
+<span class="qkv-q">Q</span> and <span class="qkv-k">K</span> determine the weights; <span class="qkv-v">V</span> provides the content to mix
 :::
 ::: {.meta-flow__result}
-<strong>QKᵀ → scores → <a href="scaled-dot-product-attention.qmd#five-computation-steps">weight computation</a></strong>
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → scores → <a href="scaled-dot-product-attention.qmd#five-computation-steps">weight computation</a></strong>
 :::
 ::: {.meta-flow__result}
 <strong>Weights × V → weighted sum → attention output</strong>
@@ -86,7 +86,7 @@ The three projections are easiest to distinguish by following the flow of inform
 - <span class="qkv-v"><strong>V — the value:</strong></span> the information carried by that position and available to be transmitted.
 
 
-Q and K therefore determine **how attention is distributed**. V supplies **the content that is aggregated** using that distribution. K and V can represent different features: compatibility supports routing, while the value carries the transmitted content. They are learned numerical vectors, not readable labels or ready-made answers.
+<span class="qkv-q">Q</span> and <span class="qkv-k">K</span> therefore determine **how attention is distributed**. <span class="qkv-v">V</span> supplies **the content that is aggregated** using that distribution. K and V can represent different features: compatibility supports routing, while the value carries the transmitted content. They are learned numerical vectors, not readable labels or ready-made answers.
 
 ::: {.callout-tip title="Another intuition: a recommendation system"}
 Imagine a system that compares a request with several candidate items, then combines information from those items according to the resulting weights:
