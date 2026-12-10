@@ -66,13 +66,22 @@ nodes:
       en: "Discrete units produced by tokenization."
     branches: [shared-prediction]
     resources: [fr/text-data, en/text-data]
+  - id: token-vocabulary
+    kind: data
+    role: vocabulary
+    labels: {fr: "Vocabulaire de tokens", en: "Token vocabulary"}
+    descriptions:
+      fr: "Ensemble fini des tokens et de leurs identifiants ; sa cardinalité V fixe le nombre de lignes de la matrice d'embeddings et le nombre de logits par position. La correspondance exacte token↔ID doit être celle associée aux poids du modèle : une taille égale ne suffit pas à garantir la compatibilité."
+      en: "Finite set of tokens and their IDs; its cardinality V fixes the number of rows in the embedding matrix and the number of logits per position. The exact token↔ID mapping must be the one paired with the model weights: matching sizes alone do not guarantee compatibility."
+    branches: [shared-prediction, generation, observed-target-scoring, evaluation, training, inference-execution]
+    resources: [fr/tokenization-strategies, en/tokenization-strategies, fr/tokenizer-design-evaluation, en/tokenizer-design-evaluation, fr/embedding-space, en/embedding-space, fr/logits, en/logits]
   - id: token-id-encoding
     kind: operation
     role: preprocessing
     labels: {fr: "Encodage en identifiants", en: "Token-ID encoding"}
     descriptions:
-      fr: "Associe chaque token à son identifiant dans le vocabulaire."
-      en: "Maps each token to its identifier in the vocabulary."
+      fr: "Associe chaque token à son identifiant entier au moyen de la correspondance fixe du vocabulaire du tokenizer."
+      en: "Maps each token to its integer ID using the tokenizer vocabulary's fixed mapping."
     branches: [shared-prediction]
     resources: [fr/tokenization-strategies, en/tokenization-strategies, fr/tokenizer-design-evaluation, en/tokenizer-design-evaluation, fr/tokenizer-multilingual-evaluation, en/tokenizer-multilingual-evaluation]
   - id: token-ids
@@ -98,8 +107,8 @@ nodes:
     role: parameters
     labels: {fr: "Matrice d'embeddings E", en: "Token embedding matrix E"}
     descriptions:
-      fr: "Table de paramètres apprise, indexée par les IDs du vocabulaire ; le lookup sélectionne une ligne par token."
-      en: "Learned parameter table indexed by vocabulary IDs; lookup selects one row per token."
+      fr: "Table apprise E de forme V×d : une ligne par entrée du vocabulaire et une colonne par dimension d'embedding ; l'ID sélectionne la ligne correspondante."
+      en: "Learned table E of shape V×d: one row per vocabulary entry and one column per embedding dimension; the ID selects the corresponding row."
     branches: [shared-prediction, training]
     resources: [fr/embedding-space, en/embedding-space]
   - id: query-projection-weights
@@ -354,13 +363,22 @@ nodes:
       en: "Contextualized states at the output of the final block."
     branches: [shared-prediction]
     resources: [fr/contextualized-representations, en/contextualized-representations, fr/logits, en/logits]
+  - id: vocabulary-projection-parameters
+    kind: data
+    role: parameters
+    labels: {fr: "Paramètres de la tête de sortie", en: "Output-head parameters"}
+    descriptions:
+      fr: "Dans le GPT de référence, le code stocke W_head de forme V×d et un biais de forme V ; la projection applique sa transposée pour produire V logits à partir d'un état de largeur d. Ces paramètres restent distincts de la matrice E, même si leurs formes stockées coïncident. Le partage des poids est une variante architecturale, non supposée ici."
+      en: "In the reference GPT, code stores W_head with shape V×d and a bias of shape V; the projection applies its transpose to produce V logits from a width-d state. These parameters remain separate from embedding matrix E even though their stored shapes match. Weight tying is an architectural variant and is not assumed here."
+    branches: [shared-prediction, training]
+    resources: [fr/logits, en/logits]
   - id: vocabulary-projection
     kind: operation
     role: output
     labels: {fr: "Projection vers le vocabulaire", en: "Vocabulary projection"}
     descriptions:
-      fr: "Projette chaque état final vers un score par token du vocabulaire."
-      en: "Projects each final state to one score per vocabulary token."
+      fr: "Projette chaque état final de largeur d vers V scores, à l'aide des paramètres de la tête de sortie."
+      en: "Projects each final state of width d to V scores using the output-head parameters."
     branches: [shared-prediction]
     resources: [fr/logits, en/logits]
   - id: logits
@@ -368,8 +386,8 @@ nodes:
     role: output
     labels: {fr: "Logits", en: "Logits"}
     descriptions:
-      fr: "Scores non normalisés sur le vocabulaire, calculés pour chaque position."
-      en: "Unnormalized vocabulary scores computed at each position."
+      fr: "V scores non normalisés, un par entrée du vocabulaire, calculés pour chaque position."
+      en: "V unnormalized scores, one per vocabulary entry, computed at each position."
     branches: [shared-prediction, generation, observed-target-scoring, evaluation, training, inference-execution]
     resources: [fr/logits, en/logits]
   - id: vocabulary-softmax
@@ -377,8 +395,8 @@ nodes:
     role: probability
     labels: {fr: "Softmax du vocabulaire", en: "Vocabulary softmax"}
     descriptions:
-      fr: "Convertit les logits d'une position en distribution conditionnelle sur le prochain token."
-      en: "Converts one position's logits into a conditional distribution over the next token."
+      fr: "Normalise les V logits d'une position en une distribution conditionnelle sur les mêmes V entrées du vocabulaire."
+      en: "Normalizes the V logits at one position into a conditional distribution over the same V vocabulary entries."
     branches: [shared-prediction, generation, observed-target-scoring, evaluation, training, inference-execution]
     resources: [fr/probabilites, en/probabilities]
   - id: next-token-distribution
@@ -386,8 +404,8 @@ nodes:
     role: prediction
     labels: {fr: "Distribution conditionnelle du prochain token", en: "Next-token conditional distribution"}
     descriptions:
-      fr: "Distribution pθ(· | contexte) commune à la génération et au scoring d'une cible observée."
-      en: "The pθ(· | context) distribution shared by generation and observed-target scoring."
+      fr: "Distribution pθ(· | contexte) portée par les V entrées du vocabulaire, commune à la génération et au scoring d'une cible observée."
+      en: "The pθ(· | context) distribution over the V vocabulary entries, shared by generation and observed-target scoring."
     branches: [shared-prediction, generation, observed-target-scoring, evaluation, training, inference-execution]
     resources: [fr/probabilites, en/probabilities, fr/generation, en/generation, fr/vraisemblance, en/likelihood]
   - id: decoding-policy
@@ -666,8 +684,8 @@ relation_types:
     direction: directed
     labels: {fr: "conditionne", en: "conditions"}
     descriptions:
-      fr: "La source détermine le contexte, la cible ou la contrainte de sélection utilisée par la cible."
-      en: "The source determines the context, target, or selection constraint used by the target."
+      fr: "La source détermine une condition d'entrée, de dimension ou de sélection applicable à la cible."
+      en: "The source determines an input, dimensional, or selection constraint applicable to the target."
   uses-optional:
     direction: directed
     labels: {fr: "peut être utilisé par", en: "may be used by"}
@@ -679,12 +697,14 @@ edges:
   - {id: e-context-tokenization, from: raw-text-context, type: consumes, to: tokenization}
   - {id: e-tokenization-tokens, from: tokenization, type: produces, to: tokens}
   - {id: e-tokens-id-encoding, from: tokens, type: consumes, to: token-id-encoding}
+  - {id: e-vocabulary-id-encoding, from: token-vocabulary, type: consumes, to: token-id-encoding}
   - {id: e-id-encoding-ids, from: token-id-encoding, type: produces, to: token-ids}
   - {id: e-ids-context, from: token-ids, type: produces, to: token-context}
   - {id: e-context-forward, from: token-context, type: consumes, to: forward-computation}
   - {id: e-parameters-forward, from: model-parameters, type: consumes, to: forward-computation}
   - {id: e-forward-logits, from: forward-computation, type: produces, to: logits}
   - {id: e-embedding-weights-lookup, from: token-embedding-matrix, type: consumes, to: embedding-lookup}
+  - {id: e-vocabulary-embedding-rows, from: token-vocabulary, type: conditions, to: token-embedding-matrix}
   - {id: e-query-weights-projection, from: query-projection-weights, type: consumes, to: query-projection}
   - {id: e-key-weights-projection, from: key-projection-weights, type: consumes, to: key-projection}
   - {id: e-value-weights-projection, from: value-projection-weights, type: consumes, to: value-projection}
@@ -717,6 +737,10 @@ edges:
   - {id: e-contextualized-next-block, from: contextualized-hidden-states, type: produces, to: transformer-block-input, repeated: true}
   - {id: e-contextualized-final, from: contextualized-hidden-states, type: produces, to: final-hidden-states}
   - {id: e-final-vocab, from: final-hidden-states, type: consumes, to: vocabulary-projection}
+  - {id: e-vocabulary-output-dimension, from: token-vocabulary, type: conditions, to: vocabulary-projection}
+  - {id: e-vocabulary-output-parameters, from: token-vocabulary, type: conditions, to: vocabulary-projection-parameters}
+  - {id: e-output-head-parameters, from: vocabulary-projection-parameters, type: consumes, to: vocabulary-projection}
+  - {id: e-vocabulary-distribution-support, from: token-vocabulary, type: conditions, to: next-token-distribution}
   - {id: e-vocab-logits, from: vocabulary-projection, type: produces, to: logits}
   - {id: e-logits-softmax, from: logits, type: consumes, to: vocabulary-softmax}
   - {id: e-softmax-distribution, from: vocabulary-softmax, type: produces, to: next-token-distribution}
@@ -756,16 +780,16 @@ views:
     descriptions:
       fr: "Du contexte à la distribution conditionnelle ; le calcul interne des représentations et du Transformer est résumé dans un bloc de passe avant."
       en: "From context to the conditional distribution; the internal representation and Transformer computation is summarized as one forward-pass block."
-    nodes: [raw-text-context, tokenization, tokens, token-id-encoding, token-ids, token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution]
-    edges: [e-context-tokenization, e-tokenization-tokens, e-tokens-id-encoding, e-id-encoding-ids, e-ids-context, e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution]
+    nodes: [raw-text-context, tokenization, tokens, token-vocabulary, token-id-encoding, token-ids, token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution]
+    edges: [e-context-tokenization, e-tokenization-tokens, e-tokens-id-encoding, e-vocabulary-id-encoding, e-id-encoding-ids, e-ids-context, e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-vocabulary-distribution-support]
   - id: representation-pipeline
     branch: shared-prediction
     labels: {fr: "Pipeline des représentations", en: "Representation pipeline"}
     descriptions:
       fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits."
       en: "Details the path from IDs to initial states, then contextualized states and logits."
-    nodes: [token-context, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-hidden-states, vocabulary-projection, logits]
-    edges: [e-context-embedding, e-embedding-weights-lookup, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final, e-final-vocab, e-vocab-logits]
+    nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
+    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
   - id: transformer-block
     branch: transformer-block
     labels: {fr: "Intérieur d'un bloc Transformer", en: "Inside a Transformer block"}

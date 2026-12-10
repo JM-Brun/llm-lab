@@ -75,6 +75,10 @@ Q, K, and V projections consume the input hidden states of a Transformer block. 
 
 The same Q/K/V matrices are applied at all positions within a block; successive blocks have their own projections. The registry's `representation-pipeline` and `transformer-block` views now include the matching parameter nodes and consuming edges. Their bilingual `resources` continue to point to the canonical embedding and Q/K/V lessons.
 
+### Vocabulary cardinality is a shared dimensional constraint
+
+The tokenizer vocabulary is an explicit data node, not merely a phrase in the token-ID encoder's description. Its exact token↔ID mapping is consumed by token-ID encoding; its cardinality `V` conditions the `V × d` embedding table and the `V × d` output-head matrix stored by the reference implementation. The output operation applies the latter's transpose to map width `d` to `V` logits, which define the support of the next-token distribution. The reference GPT uses a separate, untied output head; weight tying remains an architecture-specific alternative. Matching vocabulary sizes are necessary for dimensional compatibility but do not prove that token IDs have the same meaning. The existing `conditions` relation expresses these dimensional constraints without introducing a new relation type.
+
 The resulting attention computation, causal constraint, value aggregation, residual/normalization and MLP contribute to the block output. The block is repeated across layers.
 
 This representation intentionally avoids saying that Q/K/V are calculated after the final contextualized states. The exact ordering of residual and normalization operations remains architecture-dependent; the first graph records a conceptual block computation rather than a universal Pre-LN/Post-LN implementation.
