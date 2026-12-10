@@ -3314,9 +3314,9 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
   color: #475569;
   font-size: .76rem;
 }
-.attention-color-legend__item.attn-score { border-color: var(--llm-attn-score); background: var(--llm-attn-score-tint); }
-.attention-color-legend__item.attn-weights { border-color: var(--llm-attn-weight); background: var(--llm-attn-weight-tint); }
-.attention-color-legend__item.attn-output { border-color: var(--llm-attn-output); background: var(--llm-attn-output-tint); }
+.attention-color-legend__item.attn-score { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); }
+.attention-color-legend__item.attn-weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); }
+.attention-color-legend__item.attn-output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); }
 
 .meta-flow__result.attn-result--scores { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); }
 .meta-flow__result.attn-result--scores strong { color: var(--llm-attn-score); }
