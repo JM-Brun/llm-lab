@@ -52,7 +52,7 @@ The original 2026-10-30 source-level scan found 32 SVG files; a recursive enumer
 
 | File(s) | Referenced from | Initial classification |
 |---|---|---|
-| `attention-calculation-flow-en.svg`, `attention-calculation-flow.svg` | EN/FR `scaled-dot-product-attention.qmd` and `transformer.qmd` | Project-managed SVG pair; verify authorship/history and licence |
+| `attention-calculation-flow-en.svg`, `attention-calculation-flow.svg` | EN/FR `scaled-dot-product-attention.qmd` and `transformer.qmd` | Project-managed SVG pair; 2026-12-10 refinement aligns scores (violet), normalized weights (green-teal) and output (orange) with the established attention-matrix palette; authorship/history and licence still require their existing verification |
 | `attention-vs-mlp-en.svg`, `attention-vs-mlp.svg` | EN/FR `transformer.qmd` | Project-managed SVG pair; verify authorship/history and licence |
 | `bpe-merges-en.svg`, `bpe-merges-fr.svg` | No reference found in the scanned Quarto source files | Present but currently unreferenced; retain files and investigate intended use/provenance |
 | `causal-attention-mask.svg` | EN/FR `causal-masking.qmd` | Project-managed SVG; verify authorship/history and licence |
@@ -428,7 +428,7 @@ The second source-level pilot reviews the EN/FR tokenization, positional-encodin
 | `positional-entry-points-en-mobile.svg`, `positional-entry-points-fr-mobile.svg` | EN/FR `positional-encoding.qmd` responsive figure | Original mobile compositions authored for this contribution from the existing three-lane positional-mechanism diagram. Owner provenance confirmation remains pending; no asset-level licence declared. |
 | `causal-attention-mask-fr.svg` | FR `causal-masking.qmd` desktop figure | Localized project-authored counterpart to the existing EN causal mask matrix. Owner provenance confirmation remains pending; no asset-level licence declared. |
 | `causal-attention-mask-mobile.svg`, `causal-attention-mask-fr-mobile.svg` | EN/FR `causal-masking.qmd` mobile figure | Original mobile compositions of the four-position query/key visibility matrix. Owner provenance confirmation remains pending; no asset-level licence declared. |
-| `attention-calculation-flow-en-mobile.svg`, `attention-calculation-flow-fr-mobile.svg` | EN/FR `scaled-dot-product-attention.qmd` mobile figure | Original mobile compositions of the existing Q/K → scores → mask → softmax path and the separate A/V inputs to O=AV. Owner provenance confirmation remains pending; no asset-level licence declared. |
+| `attention-calculation-flow-en-mobile.svg`, `attention-calculation-flow-fr-mobile.svg` | EN/FR `scaled-dot-product-attention.qmd` mobile figure | Original mobile compositions of the existing Q/K → scores → mask → softmax path and the separate A/V inputs to O=AV; 2026-12-10 refinement applies the same violet / green-teal / orange result palette as desktop. Owner provenance confirmation remains pending; no asset-level licence declared. |
 
 The positional-encoding desktop diagram was moved from a collapsed callout into the main lesson flow; the partial two-branch stepper was removed because it repeated only a subset of the three mechanisms. The existing desktop attention diagram was retained and paired with mobile compositions. The causal-mask figure now has language-specific desktop/mobile variants and explicit query-row/key-column semantics.
 
