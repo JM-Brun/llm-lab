@@ -1567,7 +1567,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier de mémoire",
-        "Une deuxième question pour vérifier la distinction",
+        "Distinguer RoPE d'un encodage absolu",
+        "Distinguer visibilité causale et position explicite",
         "Carte visuelle — Même token, deux positions",
         "Pour approfondir"
       ],
