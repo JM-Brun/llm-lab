@@ -40,7 +40,7 @@ flowchart LR
 <ul>
 <li><strong>Token-ID context</strong>: Ordered sequence of IDs conditioning the next prediction.</li>
 <li><strong>Token vocabulary</strong>: Finite set of tokens and their IDs; its cardinality V fixes the number of embedding-matrix rows and the number of logits per position. The exact token↔ID mapping must match the model weights: matching sizes alone do not guarantee compatibility.</li>
-<li><strong>Token embedding matrix E</strong>: Learned table E of shape V×d_model: one row per vocabulary entry and one column per embedding dimension; the ID selects the corresponding row.</li>
+<li><strong>Token embedding matrix E</strong>: Learned table E of shape V×d_model in the reference GPT: one row per vocabulary entry and one column per residual-stream dimension; the ID selects the corresponding row.</li>
 <li><strong>Embedding lookup</strong>: Retrieves a learned vector for each token ID.</li>
 <li><strong>Token embeddings</strong>: Initial vectors associated with token IDs, before contextualization.</li>
 <li><strong>Positional information</strong>: Information that lets the model distinguish positions in the sequence.</li>
