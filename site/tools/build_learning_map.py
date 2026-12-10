@@ -58,6 +58,7 @@ COLUMN_ORDER = {
     "deepen": 4,
     "practice": 5,
     "reference": 6,
+    "foundations": 7,
 }
 
 
