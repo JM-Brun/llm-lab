@@ -1338,8 +1338,10 @@ def test_review_destination_is_localized_and_separate_from_practice() -> None:
     assert copy["en"]["destinations"]["review"] == "Review"
     script = RENDERERS["PROGRESSIVE_MAP_TEMPLATE"]
     destination_order = (
-        'var DESTINATIONS = ["orient", "understand", "review", "build", '
-        '"deepen", "practice", "reference"];'
+        "var DESTINATIONS = [\n"
+        '    "orient", "understand", "review", "build",\n'
+        '    "deepen", "practice", "reference", "foundations"\n'
+        "  ];"
     )
     assert destination_order in script
 
