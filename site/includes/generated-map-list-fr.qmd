@@ -87,6 +87,7 @@
       - [La passe avant (\*forward pass\*)](forward-pass.html)
       - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.html)
       - [Q/K/V : formulation mathématique et variantes](queries-keys-values-advanced.html)
+      - [Mécanismes positionnels : comparaison des approches](positional-encoding-mechanisms.html)
       - [Architectures Transformer : encodeur, encodeur-décodeur et décodeur](transformer-architectures.html)
       - [Attention croisée : faire communiquer deux séquences](cross-attention.html)
       - [Architectures multimodales : comprendre et générer](multimodal-architectures.html)
