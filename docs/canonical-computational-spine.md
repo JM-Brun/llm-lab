@@ -55,7 +55,7 @@ The input and block computations must distinguish **learned parameters** from **
 - The same projection matrices are applied across positions within a block. Successive blocks have their own learned projections. In standard MHA, the query-head and key/value-head counts are equal ($H_q=H_{kv}$); GQA/MQA use fewer K/V heads ($H_{kv}<H_q$), sharing K/V projections across query heads. Implementations may store projections in fused tensors without changing the parameter/activation distinction.
 - Training gradients can update these matrices; inference and scoring use them without parameter updates.
 
-Other learned matrices include the attention output projection, MLP weights and vocabulary output projection. Some architectures tie the vocabulary output weights to the token embedding matrix; this is optional, not universal. Positional information is also architecture-dependent: it may be learned, fixed, or applied through transformations such as RoPE.
+The vocabulary output head also has learned parameters. In the reference GPT, its matrix $W_{out}\in\mathbb{R}^{d_{model}\times V}$ and bias $b_{out}\in\mathbb{R}^{V}$ are separate from $E$ (untied). Some architectures instead tie the output weights to $E^\top$; this is an architecture choice, not a universal rule. Positional information is also architecture-dependent: it may be learned, fixed, or applied through transformations such as RoPE.
 
 The registry makes the core distinction explicit through parameter nodes connected to the operations that consume them. The learner-facing projections are the [French synthesis sheet](../site/fr/revision-parameter-matrices.qmd), [English synthesis sheet](../site/en/revision-parameter-matrices.qmd), and the corresponding [French](../site/fr/flashcards-parameter-matrices.qmd) and [English](../site/en/flashcards-parameter-matrices.qmd) flashcards.
 
@@ -118,7 +118,7 @@ The computational graph uses its existing controlled edge types:
 | `scores` / `aggregates` | An observed target is scored and per-token/sequence values are aggregated | distribution + target → target probability → sequence log-likelihood |
 | `differentiates` / `updates` | An objective yields gradients and an optimizer updates parameters | objective → gradients → updated parameters |
 | `feeds-back` | A value becomes context or state for a later iteration | generated token → next context |
-| `conditions` | A policy or observed value constrains target selection, context, or target assignment | decoding policy → generated token; teacher forcing → observed-prefix context |
+| `conditions` | A policy, observed value, or fixed artifact constrains selection, context, target assignment, or a target's dimensions | decoding policy → generated token; teacher forcing → observed-prefix context; vocabulary → embedding rows and output-logit width |
 | `uses-optional` | An optional optimization may be used without being required for correctness | KV cache → decode |
 
 The registry may express a familiar high-level idea such as *dataflow*, *transformation*, *decoding*, *optimization* or *evaluation* through these more precise operational relations. Those high-level words are explanatory categories, not additional edge types to add mechanically. In particular, evaluation is represented by scoring held-out targets and aggregating the resulting metrics; it stops before differentiation or parameter updates.
