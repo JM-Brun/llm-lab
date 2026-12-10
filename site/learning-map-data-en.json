@@ -8822,6 +8822,72 @@
         }
       ],
       "code_resources": []
+    },
+    {
+      "id": "dot-product",
+      "label": "Dot product",
+      "definition": "Operation that maps two real vectors of the same dimension to the sum of the products of their corresponding components. In standard coordinates, it defines the Euclidean inner product; it does not denote every abstract form of inner product.",
+      "importance": "supporting",
+      "domains": [
+        "mathematical-tools-geometry"
+      ],
+      "resources": [
+        {
+          "id": "en/scaled-dot-product-attention",
+          "title": "Scaled dot-product attention",
+          "href": "scaled-dot-product-attention.html"
+        },
+        {
+          "id": "en/attention-score-scaling",
+          "title": "Why scale attention scores?",
+          "href": "attention-score-scaling.html"
+        },
+        {
+          "id": "en/cosine-similarity",
+          "title": "Does cosine similarity measure semantic similarity?",
+          "href": "cosine-similarity.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "cosine-similarity",
+      "label": "Cosine similarity",
+      "definition": "Measures the angular alignment of two non-zero vectors by dividing their Euclidean dot product by the product of their Euclidean norms. It is invariant to positive rescaling of the vectors and is not, by itself, a measure of semantic similarity.",
+      "importance": "supporting",
+      "domains": [
+        "mathematical-tools-geometry"
+      ],
+      "resources": [
+        {
+          "id": "en/cosine-similarity",
+          "title": "Does cosine similarity measure semantic similarity?",
+          "href": "cosine-similarity.html"
+        },
+        {
+          "id": "en/embedding-space",
+          "title": "From token IDs to vectors: embeddings",
+          "href": "embedding-space.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "scaling-laws",
+      "label": "Scaling laws",
+      "definition": "Empirical regularities relating training resources — notably parameters, data, and compute — to a performance measure such as loss within specified experimental regimes. Their scope depends on the protocol; they are neither universal laws nor causal relationships beyond the studied domain.",
+      "importance": "supporting",
+      "domains": [
+        "scale-research"
+      ],
+      "resources": [
+        {
+          "id": "en/scaling-laws",
+          "title": "Scaling laws: parameters, data, and compute",
+          "href": "scaling-laws.html"
+        }
+      ],
+      "code_resources": []
     }
   ],
   "concept_domains": [
@@ -8851,6 +8917,16 @@
     }
   ],
   "concept_relations": [
+    {
+      "from": "dot-product",
+      "type": "part-of",
+      "to": "scaled-dot-product-attention"
+    },
+    {
+      "from": "dot-product",
+      "type": "part-of",
+      "to": "cosine-similarity"
+    },
     {
       "from": "tokenizer",
       "type": "applies-to",
