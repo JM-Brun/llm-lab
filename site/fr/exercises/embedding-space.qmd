@@ -24,9 +24,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:embedding-space-exerc
 
 [← Retour à la leçon : Espace des embeddings](../embedding-space.qmd)
 
-## Vérifier sa compréhension
+## Mettre les notions à l'épreuve
 
-Cette page regroupe les questions, exercices et expériences propres à la leçon Espace des embeddings. Pour les exercices transversaux sur les données textuelles, consultez la [collection Données textuelles](../exercises-text-data.qmd#donnees-textuelles), dans la partie **Pratiquer**. Cette page appartient à cette partie et ne fait pas partie du parcours principal.
+Cette page regroupe les questions, exercices et expériences propres à la leçon Espace des embeddings. Les rappels sur l'ID, la ligne sélectionnée et la forme de la table sont centralisés dans la [fiche de révision sur les embeddings](../revision-embedding-space.qmd). Pour les exercices transversaux sur les données textuelles, consultez la [collection Données textuelles](../exercises-text-data.qmd#donnees-textuelles), dans la partie **Pratiquer**. Cette page appartient à cette partie et ne fait pas partie du parcours principal.
 
 1. Une projection 2D montre deux groupes de points bien séparés. Cela prouve-t-il que le modèle distingue correctement ces catégories sur de nouvelles données ?
 
