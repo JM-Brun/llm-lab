@@ -107,17 +107,17 @@ To measure lossless compression, we must compare two binary representations of t
 
 At position $i$, let $t_i$ be the observed token and $c_i$ the **context**: the prefix of tokens actually supplied to the model to predict $t_i$—the initial prompt and the already observed continuation tokens that remain within its context window. The model's parameters are denoted by $\theta$. The model assigns $t_i$ a **conditional probability** $P_\theta(t_i\mid c_i)$: this is the model's predicted probability for the token given that prefix, not its raw frequency in the corpus. For a fixed context, the probabilities of the tokens in the tokenizer's vocabulary form a distribution that sums to 1; this distribution is obtained from the logits using softmax (see [Probabilities and softmax](probabilities.qmd)). The **surprisal** of the observed token is:
 
-$
+$$
 I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
-$
+$$
 
 The base-2 logarithm sets the unit: a probability of $1/2$ corresponds to 1 bit; a probability of $1/8$ corresponds to 3 bits. The less probable the observed token was according to the model, the higher its surprisal. This is an **ideal code length assigned by the model**, not the number of bits used to store the token ID in a file and not, by itself, the actual length of a compressed stream.
 
 For a continuation of $T$ tokens, let $c_0$ denote the initial context (the prompt). The context then grows after each observation, and the probabilities are successive conditional probabilities:
 
-$
+$$
 L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_0,t_{<i}).
-$
+$$
 
 Here, $t_{<i}$ denotes the preceding continuation tokens, namely $t_1,\ldots,t_{i-1}$. This sum follows from the probability chain rule; it does not assume that tokens are independent. It measures the ideal length of the continuation **conditional on the prompt**: if the prompt itself must be transmitted, its code length must be added. An entropy coder, such as an arithmetic coder, can produce a stream whose length approaches this quantity, subject to coding overhead. The decoder must have access to the same model, tokenizer, and conventions. If these components must be transmitted alongside the text, their cost also belongs in the accounting. For the concepts in sequence: [Probabilities and softmax](probabilities.qmd) explains the next-token distribution; [Measuring the unexpected](surprisal-information-content.qmd) develops surprisal and distinguishes it from entropy; the [Compression and LLMs revision sheet](compression-revision.qmd) brings together the conditions for predictive coding.
 
