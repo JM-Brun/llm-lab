@@ -55,7 +55,7 @@ These paths point to existing canonical pages. They do not duplicate their lesso
 
 Foundations is an independent, cross-cutting destination:
 
-- it is not a mandatory prerequisite for [Understand](llm-overview.qmd) or [Build](build-path.qmd) ;
+- it is not a mandatory prerequisite for [Understand](llm-overview.qmd) or [Build](build-path.qmd);
 - it complements [Deepen](deepen.qmd), which covers advanced mechanisms, variants and research questions;
 - exercises and experiments remain in [Practice and experiment](exercises.qmd).
 
