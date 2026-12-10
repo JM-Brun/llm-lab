@@ -368,8 +368,8 @@ nodes:
     role: parameters
     labels: {fr: "Paramètres de la tête de sortie", en: "Output-head parameters"}
     descriptions:
-      fr: "Dans le GPT de référence, la tête contient W_out de forme d×V et un biais de forme V ; ces paramètres sont distincts de la matrice d'embeddings E. Le partage des poids est une variante architecturale, non supposée ici."
-      en: "In the reference GPT, the head contains W_out of shape d×V and a bias of shape V; these parameters are separate from the token embedding matrix E. Weight tying is an architectural variant and is not assumed here."
+      fr: "Dans le GPT de référence, le code stocke W_head de forme V×d et un biais de forme V ; la projection applique sa transposée pour produire V logits à partir d'un état de largeur d. Ces paramètres restent distincts de la matrice E, même si leurs formes stockées coïncident. Le partage des poids est une variante architecturale, non supposée ici."
+      en: "In the reference GPT, code stores W_head with shape V×d and a bias of shape V; the projection applies its transpose to produce V logits from a width-d state. These parameters remain separate from embedding matrix E even though their stored shapes match. Weight tying is an architectural variant and is not assumed here."
     branches: [shared-prediction, training]
     resources: [fr/logits, en/logits]
   - id: vocabulary-projection
