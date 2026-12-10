@@ -170,14 +170,24 @@ Takase et al. studied SentencePiece unigram vocabularies from 5k to 500k on Engl
 
 Imagine an assistant that processes documents in several languages, with a limited context window and a latency constraint. The tokenizer that produces the fewest tokens on average is not necessarily the best choice: we need to know which cost decreases, which cost increases, and for which users.
 
-The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider two fictional tokenizers applied to the same text collection, holding the model's hidden dimension $d$ fixed between A and B:
+The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider the same collection of $N$ input texts, $x_1,\ldots,x_N$. Each text is tokenized separately and counts as one sequence here; we count emitted tokens, without padding or truncation. If special tokens are added to the model input, they must be counted according to the same convention for both tokenizers.
+
+The length $T(x_j)$ of a sequence is the **number of token occurrences** in it: equivalently, the number of token positions the model receives to process that input. Average sequence length is the arithmetic mean over the $N$ texts. For tokenizer A, for example:
+
+$$
+\bar T_A=\frac{1}{N}\sum_{j=1}^{N}T_A(x_j).
+$$
+
+Its unit is **tokens per sequence** (or token positions per sequence), not characters, bytes, or bits. We will assume this average is 120 for A and 80 for B. These values are **assumptions chosen to construct the example**, not experimental measurements or a mathematical consequence of vocabulary size. They represent the fact that, over this same collection of texts, B encodes the content with fewer units on average. A vocabulary four times larger may make it possible to learn longer units, but does not by itself guarantee shorter sequences: the result depends on the learned tokens and how well they match the texts being processed.
+
+We also hold the model's hidden dimension $d$ fixed between A and B, to isolate the effects of $T$ and $V$:
 
 ### Worked example: fewer positions, larger vocabulary
 
 | | Tokenizer A | Tokenizer B |
 |---|---:|---:|
 | Vocabulary size | $V$ | $4V$ |
-| Average sequence length | 120 positions | 80 positions |
+| Average input-sequence length | 120 tokens/sequence | 80 tokens/sequence |
 | Embedding table ($V\times d$) | $Vd$ | $4Vd$ |
 | Output matrix (additional storage) | $0$ when tied; $Vd$ otherwise | $0$ when tied; $4Vd$ otherwise |
 | Total embedding + output storage | $Vd$ when tied; $2Vd$ otherwise | $4Vd$ when tied; $8Vd$ otherwise |
