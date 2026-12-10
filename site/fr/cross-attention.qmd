@@ -82,13 +82,13 @@ Notons :
 
 Les projections apprises sont distinctes :
 
-$
+$$
 \begin{aligned}
 \textcolor{#075d65}{Q} &= YW_Q, &
 \textcolor{#29478e}{K} &= XW_K, &
 \textcolor{#9b4e3c}{V} &= XW_V.
 \end{aligned}
-$
+$$
 
 Avec (W_Q\in\mathbb{R}^{d_d\times d_k}), (W_K\in\mathbb{R}^{d_e\times d_k}) et (W_V\in\mathbb{R}^{d_e\times d_v}), on obtient :
 
@@ -100,7 +100,7 @@ Les longueurs (T) et (S) peuvent être différentes. C'est attendu : le décodeu
 
 L'attention croisée à produit scalaire mise à l'échelle s'écrit :
 
-$
+$$
 \begin{aligned}
 \textcolor{#4f3d91}{S} &= \textcolor{#075d65}{Q}\textcolor{#29478e}{K}^{\top}
 && \text{(scores)} \\
@@ -114,7 +114,7 @@ $
 && \text{(sortie pondérée)} \\
 \operatorname{CrossAttention}(Y,X) &= \textcolor{#8f3f0f}{O}.
 \end{aligned}
-$
+$$
 
 Les matrices de scores (S), (S') et (S''), ainsi que les poids (A), ont toutes la forme (T\times S). Chaque ligne correspond à une position cible et chaque colonne à une position source. Le softmax est appliqué ligne par ligne, sur l'axe des positions source accessibles : chaque ligne de (A) forme donc une distribution de poids utilisée pour agréger les valeurs de l'encodeur. La sortie (O=AV) a la forme (T\times d_v).
 
