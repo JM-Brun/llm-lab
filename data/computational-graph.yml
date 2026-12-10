@@ -684,8 +684,8 @@ relation_types:
     direction: directed
     labels: {fr: "conditionne", en: "conditions"}
     descriptions:
-      fr: "La source détermine le contexte, la cible ou la contrainte de sélection utilisée par la cible."
-      en: "The source determines the context, target, or selection constraint used by the target."
+      fr: "La source détermine une condition d'entrée, de dimension ou de sélection applicable à la cible."
+      en: "The source determines an input, dimensional, or selection constraint applicable to the target."
   uses-optional:
     direction: directed
     labels: {fr: "peut être utilisé par", en: "may be used by"}
