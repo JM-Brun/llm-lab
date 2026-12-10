@@ -5,6 +5,8 @@ Details the path from IDs to initial states, then contextualized states and logi
 ```{mermaid}
 flowchart LR
     n_token-context(["Token-ID context"])
+    n_token-vocabulary(["Token vocabulary"])
+    n_token-embedding-matrix(["Token embedding matrix E"])
     n_embedding-lookup["Embedding lookup"]
     n_token-embeddings(["Token embeddings"])
     n_positional-information(["Positional information"])
@@ -13,9 +15,12 @@ flowchart LR
     n_block-update["Residuals, normalization, and MLP"]
     n_contextualized-hidden-states(["Contextualized hidden states"])
     n_final-hidden-states(["Final hidden states"])
+    n_vocabulary-projection-parameters(["Output-head parameters"])
     n_vocabulary-projection["Vocabulary projection"]
     n_logits(["Logits"])
     n_token-context -->|is consumed by| n_embedding-lookup
+    n_token-vocabulary -->|conditions| n_token-embedding-matrix
+    n_token-embedding-matrix -->|is consumed by| n_embedding-lookup
     n_embedding-lookup -->|produces| n_token-embeddings
     n_token-embeddings -->|is combined by| n_initial-hidden-states
     n_positional-information -->|is combined by| n_initial-hidden-states
@@ -23,6 +28,9 @@ flowchart LR
     n_block-update -->|produces| n_contextualized-hidden-states
     n_contextualized-hidden-states -->|produces| n_final-hidden-states
     n_final-hidden-states -->|is consumed by| n_vocabulary-projection
+    n_token-vocabulary -->|conditions| n_vocabulary-projection
+    n_token-vocabulary -->|conditions| n_vocabulary-projection-parameters
+    n_vocabulary-projection-parameters -->|is consumed by| n_vocabulary-projection
     n_vocabulary-projection -->|produces| n_logits
 ```
 
@@ -31,6 +39,8 @@ flowchart LR
 
 <ul>
 <li><strong>Token-ID context</strong>: Ordered sequence of IDs conditioning the next prediction.</li>
+<li><strong>Token vocabulary</strong>: Finite set of tokens and their IDs; its cardinality V fixes the number of embedding-matrix rows and the number of logits per position. The exact token↔ID mapping must match the model weights: matching sizes alone do not guarantee compatibility.</li>
+<li><strong>Token embedding matrix E</strong>: Learned table E of shape V×d_model: one row per vocabulary entry and one column per embedding dimension; the ID selects the corresponding row.</li>
 <li><strong>Embedding lookup</strong>: Retrieves a learned vector for each token ID.</li>
 <li><strong>Token embeddings</strong>: Initial vectors associated with token IDs, before contextualization.</li>
 <li><strong>Positional information</strong>: Information that lets the model distinguish positions in the sequence.</li>
@@ -38,13 +48,16 @@ flowchart LR
 <li><strong>Transformer-block input</strong>: States received by a given block; Q/K/V projections are computed from these states.</li>
 <li><strong>Residuals, normalization, and MLP</strong>: Combines the attention output with residual connections, normalization, and the MLP sublayer.</li>
 <li><strong>Contextualized hidden states</strong>: States transformed by the blocks; each block receives the previous block&#x27;s states and recomputes its Q/K/V projections.</li>
-<li><strong>Final hidden states</strong>: Contextualized states at the output of the final block.</li>
-<li><strong>Vocabulary projection</strong>: Projects each final state to one score per vocabulary token.</li>
+<li><strong>Final hidden states</strong>: Contextualized states at the output of the final block, with shape (B,T,d_model) for a batch of B sequences and T positions.</li>
+<li><strong>Output-head parameters</strong>: In LLM Lab’s educational NumPy GPT, the output head stores W_head ∈ R^(V×d_model) and b_head ∈ R^V. It is separate from the embedding matrix E ∈ R^(V×d_model): the initialized model has two distinct arrays. The GPT-2 loader copies the values of wte.weight into token_embedding and w_head, then initializes b_head to zero; the matrices therefore have identical values, but the parameters are not genuinely tied (there is no shared storage). Other architectures may use weight tying, meaning E and the output projection refer to the same parameter, or omit the bias.</li>
+<li><strong>Vocabulary projection</strong>: For X_final with shape (B,T,d_model), computes Z = X_final W_head^T + b_head, with W_head shaped (V,d_model) and b_head shaped (V); the result Z contains V logits per position and has shape (B,T,V).</li>
 <li><strong>Logits</strong>: Unnormalized vocabulary scores computed at each position.</li>
 </ul>
 
 <ol>
 <li><strong>Token-ID context</strong> — is consumed by → <strong>Embedding lookup</strong></li>
+<li><strong>Token vocabulary</strong> — conditions → <strong>Token embedding matrix E</strong></li>
+<li><strong>Token embedding matrix E</strong> — is consumed by → <strong>Embedding lookup</strong></li>
 <li><strong>Embedding lookup</strong> — produces → <strong>Token embeddings</strong></li>
 <li><strong>Token embeddings</strong> — is combined by → <strong>Initial hidden states</strong></li>
 <li><strong>Positional information</strong> — is combined by → <strong>Initial hidden states</strong></li>
@@ -52,6 +65,9 @@ flowchart LR
 <li><strong>Residuals, normalization, and MLP</strong> — produces → <strong>Contextualized hidden states</strong></li>
 <li><strong>Contextualized hidden states</strong> — produces → <strong>Final hidden states</strong></li>
 <li><strong>Final hidden states</strong> — is consumed by → <strong>Vocabulary projection</strong></li>
+<li><strong>Token vocabulary</strong> — conditions → <strong>Vocabulary projection</strong></li>
+<li><strong>Token vocabulary</strong> — conditions → <strong>Output-head parameters</strong></li>
+<li><strong>Output-head parameters</strong> — is consumed by → <strong>Vocabulary projection</strong></li>
 <li><strong>Vocabulary projection</strong> — produces → <strong>Logits</strong></li>
 </ol>
 
