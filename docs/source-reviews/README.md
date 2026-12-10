@@ -23,6 +23,7 @@ Source reviews assess individual sources. Cross-source dossiers compare perspect
 | Comparison | Scope | Entry point | Current state |
 |---|---|---|---|
 | Raschka and Hugging Face learning paths | From-scratch GPT implementation versus ecosystem/task-oriented LLM curriculum; transferable design principles and implications for LLM Lab | [Comparative audit](learning-path-comparison-2026-11-05.md) | Dated structural comparison (2026-11-05); not a learner-outcome evaluation |
+| Raschka and LLM Lab: positional information and Q/K/V | Focused comparison of Raschka's integrated implementation-led sequence with LLM Lab's separate Understand and Build routes; reuses Chapter 3/4 audits and the existing Q/K/V learning-graph model | [Focused audit](../audits/raschka-vs-llm-lab-positional-attention-learning-crosswalk-2026-12-10.md) | Dated crosswalk (2026-12-10); no new lesson or concept justified; source scans and implementation evidence remain with their existing owners |
 
 ## Living collections
 
