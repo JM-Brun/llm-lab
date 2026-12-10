@@ -174,7 +174,10 @@ PROGRESSIVE_MAP_TEMPLATE = r"""<script>
 (function () {
   "use strict";
 
-  var DESTINATIONS = ["orient", "understand", "review", "build", "deepen", "practice", "reference", "foundations"];
+  var DESTINATIONS = [
+    "orient", "understand", "review", "build",
+    "deepen", "practice", "reference", "foundations"
+  ];
 
   var COPY = __LEARNING_MAP_COPY__;
 
