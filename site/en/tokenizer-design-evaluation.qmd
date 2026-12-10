@@ -48,7 +48,14 @@ A tokenizer splits text into units the model can process. Longer units often red
 
 *LLM Lab Advent Calendar 2026 · Door 3 · about 18 minutes*
 
-> **Prerequisites** — No technical background is required to follow the tokenizer comparison: you only need to distinguish source text from the token sequence a model receives; the [Text data](text-data.qmd) page introduces the pipeline. To fully understand the predictive-compression passage, two additional ideas are useful: the [next-token probability distribution](probabilities.qmd), followed by the [surprisal of an observed token](surprisal-information-content.qmd). These are targeted deep dives, not prerequisites for the entire page.
+> **Prerequisites and reading path**
+> - **Minimum foundation:** distinguish source text, tokens, and their IDs; see [From text to tokens](text-data.qmd).
+> - **Segmentation:** [Tokenization strategies](tokenization-strategies.qmd) is recommended for understanding how boundaries and vocabularies are built, but this page recaps the concepts needed for its comparison.
+> - **Architecture costs:** [Embeddings](embedding-space.qmd) and [logits](logits.qmd) are briefly recalled in the relevant section; their dedicated pages provide the full explanations.
+> - **Predictive compression:** to understand surprisal, first read [Probabilities and softmax](probabilities.qmd), then [Measuring the unexpected](surprisal-information-content.qmd).
+> - **Byte comparisons:** [Unicode, UTF-8, and normalization](unicode-text.qmd) is useful for exploring the difference between characters and bytes.
+>
+> Measurement concepts and quantities are defined as they appear: no prior course in statistics or information theory is required to follow the page's main argument.
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Learning outcomes"}
 By the end of this page, you will be able to:
@@ -98,7 +105,7 @@ This calculation measures **segmentation density**: how many tokens are needed t
 
 To measure lossless compression, we must compare two binary representations of the same content: for example, the original UTF-8 text and the binary stream actually emitted by a compressor. Predictive compression uses a **probabilistic model** that assigns a probability to the next token.
 
-At position $i$, let $t_i$ be the observed token and $c_i$ the **context**: the sequence of tokens already known before that position (the prompt, followed by the previously observed continuation tokens). The model assigns the token a **conditional probability** $P_\theta(t_i\mid c_i)$. For a fixed context, the probabilities of all possible next tokens form a distribution that sums to 1. The **surprisal** of the observed token is:
+At position $i$, let $t_i$ be the observed token and $c_i$ the **context**: the sequence of tokens already known before that position (the prompt, followed by the previously observed continuation tokens). The model, whose parameters are denoted by $\theta$, assigns the token a **conditional probability** $P_\theta(t_i\mid c_i)$. For a fixed context, the probabilities of all possible next tokens form a distribution that sums to 1. The **surprisal** of the observed token is:
 
 $
 I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
@@ -106,7 +113,7 @@ $
 
 The base-2 logarithm sets the unit: a probability of $1/2$ corresponds to 1 bit; a probability of $1/8$ corresponds to 3 bits. The less probable the observed token was according to the model, the higher its surprisal. This is an **ideal code length assigned by the model**, not the number of bits used to store the token ID in a file and not, by itself, the actual length of a compressed stream.
 
-For a continuation of $T$ tokens, the context grows after each observation and the probabilities are successive conditional probabilities:
+For a continuation of $T$ tokens, let $c_0$ denote the initial context (the prompt). The context then grows after each observation, and the probabilities are successive conditional probabilities:
 
 $
 L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_0,t_{<i}).
@@ -114,7 +121,7 @@ $
 
 This sum follows from the probability chain rule; it does not assume that tokens are independent. An entropy coder, such as an arithmetic coder, can produce a stream whose length approaches this quantity, subject to coding overhead. The decoder must have access to the same model, tokenizer, and conventions. If these components must be transmitted alongside the text, their cost also belongs in the accounting. For the concepts in sequence: [Probabilities and softmax](probabilities.qmd) explains the next-token distribution; [Measuring the unexpected](surprisal-information-content.qmd) develops surprisal and distinguishes it from entropy; the [Compression and LLMs revision sheet](compression-revision.qmd) brings together the conditions for predictive coding.
 
-Token count alone therefore does not determine binary code length. A tokenizer may produce fewer tokens without making the final compressed stream shorter: token probabilities, vocabulary size, the coding method, and side information also matter. The [Compression and LLMs revision sheet](compression-revision.qmd) develops the connection between prediction, surprisal, and binary coding; [Measuring the unexpected](surprisal-information-content.qmd) defines surprisal and entropy.
+Token count alone therefore does not determine binary code length. A tokenizer may produce fewer tokens without making the final compressed stream shorter: token probabilities, vocabulary size, the coding method, and side information also matter.
 
 Byte comparisons also depend on the text encoding. In UTF-8, common ASCII characters use one byte, precomposed “é” uses two, and “€” uses three. Unicode code points must also be distinguished from perceived characters: a grapheme can contain several code points. UTF-8 bytes are neither tokens nor token IDs. [Unicode, UTF-8, and normalization](unicode-text.qmd) explains these distinctions in more detail.
 
