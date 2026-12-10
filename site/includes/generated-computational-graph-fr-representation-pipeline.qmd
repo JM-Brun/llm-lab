@@ -40,7 +40,7 @@ flowchart LR
 <ul>
 <li><strong>Contexte en identifiants</strong>: Séquence ordonnée d&#x27;identifiants conditionnant la prochaine prédiction.</li>
 <li><strong>Vocabulaire de tokens</strong>: Ensemble fini des tokens et de leurs identifiants ; sa cardinalité V fixe le nombre de lignes de la matrice d&#x27;embeddings et le nombre de logits par position. La correspondance exacte token↔ID doit être celle associée aux poids du modèle : une taille égale ne suffit pas à garantir la compatibilité.</li>
-<li><strong>Matrice d&#x27;embeddings E</strong>: Table apprise E de forme V×d_model : une ligne par entrée du vocabulaire et une colonne par dimension d&#x27;embedding ; l&#x27;ID sélectionne la ligne correspondante.</li>
+<li><strong>Matrice d&#x27;embeddings E</strong>: Table apprise E de forme V×d_model dans le GPT de référence : une ligne par entrée du vocabulaire et une colonne par dimension du flux résiduel ; l&#x27;ID sélectionne la ligne correspondante.</li>
 <li><strong>Consultation de la matrice d&#x27;embeddings</strong>: Récupère un vecteur appris pour chaque identifiant de token.</li>
 <li><strong>Embeddings des tokens</strong>: Vecteurs initiaux associés aux identifiants, avant contextualisation.</li>
 <li><strong>Information positionnelle</strong>: Information qui permet au modèle de distinguer les positions dans la séquence.</li>
