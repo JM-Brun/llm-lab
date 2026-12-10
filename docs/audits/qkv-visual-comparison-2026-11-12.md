@@ -114,7 +114,7 @@ La figure est intégrée à la leçon Q/K/V dans les deux langues, avec une comp
 
 The bilingual Q/K/V and scaled-dot-product-attention lessons now reuse the three-object palette already established by the attention-matrix figures in this audit:
 
-- **Scores S — violet:** raw Q–K compatibility values, before softmax; these are not probabilities.
+- **Scores S, S′, S″ — violet:** Q–K compatibility values before softmax, whether raw, scaled or masked; these are not probabilities.
 - **Weights A — green-teal:** row-wise softmax outputs, normalized over the keys accessible to each query.
 - **Output O — orange:** the weighted aggregation of V using A.
 
