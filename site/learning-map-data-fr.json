@@ -1560,7 +1560,7 @@
       "domain": null,
       "scope": "Fiche de synthèse sur l’ordre, les points d’injection absolus et relatifs, les biais de score et la distinction entre visibilité causale et ordre implicite dans NoPE.",
       "summary": "",
-      "purpose": "Distinguer ce qu’indiquent la position et le masque causal, puis prédire l’effet d’une permutation.",
+      "purpose": "Distinguer les mécanismes positionnels absolus et relatifs du masque causal, puis prédire l’effet d’une permutation.",
       "revision_of": [
         "fr/positional-encoding"
       ],
