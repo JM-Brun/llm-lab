@@ -124,6 +124,7 @@ Use these dimensions consistently:
 
 - **`type`**: `entry-point`, `system-overview`, `concept-lesson`, `concept-bridge`, `guided-build`, `deep-dive`, `exercise-hub`, `exercise-collection`, `experiment-guide`, `glossary`, `historical-reference`, `bibliography`.
 - **`destination`**: `orient`, `understand`, `review`, `build`, `deepen`, `practice`, `reference`, `foundations`.
+- **`foundations` destination:** reserved for general mathematical/theoretical foundations that are useful across LLM topics. It is a first-class, cross-cutting destination, not a third mandatory learning path or a prerequisite for Understand or Build. Its entry point uses the existing `entry-point` type and does not declare a page-level `domain`; the latter remains specific to Deepen content pages.
 - **`topic`**: a stable kebab-case subject/grouping identifier for the page; use the same identifier for French and English counterparts even when their filenames differ. It is not a canonical concept ID.
 - **`level`**: `overview`, `core`, `applied`, `advanced`, `reference`. This describes the page's editorial depth or role, **not whether it is mandatory in the guided route**. Route membership and optionality are defined independently by `pages` and `optional_pages` in `data/guided-route.yml`. A page can therefore be `level:core` and still be an optional route companion: it may explain a foundational idea without being required to follow the main sequence.
 - **`language`**: `fr`, `en`, or `shared` for language-neutral resources.
