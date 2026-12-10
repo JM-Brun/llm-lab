@@ -1,5 +1,7 @@
 // Browser-audit implementation is independent of Quarto output: PR checks reuse
 // the exact-base published artifact and rebuild only when that cache is unavailable.
+// The homepage contract includes Foundations as a fourth, cross-cutting entry card;
+// it must not be mistaken for a third mandatory learning path.
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
