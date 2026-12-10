@@ -109,6 +109,8 @@ $$
 
 - $V$ is the size of the vocabulary associated with the model's tokenizer.
 - $d$ is the embedding dimension.
+
+In the project's reference GPT, this width matches the residual-stream width: $d=d_{model}$. This equality describes that configuration; other architectures may use different embedding and hidden widths.
 - $E_{i,:}$ denotes all components of row $i$.
 
 For an ID sequence $(i_0,\ldots,i_{T-1})$, lookup is applied at every position $t$, in the same order:

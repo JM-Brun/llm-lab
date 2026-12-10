@@ -107,6 +107,8 @@ $$
 
 - $V$ est la taille du vocabulaire du tokenizer associé au modèle.
 - $d$ est la dimension des vecteurs d'embedding.
+
+Dans le GPT de référence du projet, cette largeur coïncide avec celle du flux résiduel : $d=d_{model}$. Cette égalité décrit cette configuration ; d'autres architectures peuvent distinguer la largeur des embeddings de la largeur cachée.
 - $E_{i,:}$ désigne toutes les composantes de la ligne $i$.
 
 Pour une séquence d'IDs $(i_0,\ldots,i_{T-1})$, le lookup s'applique à chaque position $t$, dans le même ordre :
