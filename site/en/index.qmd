@@ -38,7 +38,7 @@ Large language models (LLMs) are a family of neural models trained on large amou
 
 ## Where to start
 
-Choose between two independent primary paths: **understand LLMs theoretically** or **build a small GPT**. They share canonical concepts, but have distinct goals, progressions, and prerequisites. Neither is a required continuation of the other. The [resource and concept map](learning-map.qmd) lets you navigate freely between them. The Understand path assumes comfort with vectors and matrices and basic probability; derivatives and the chain rule appear in the loss and gradients lessons, and the code examples use basic Python and NumPy.
+Choose between two independent primary paths: **understand LLMs theoretically** or **build a small GPT**. They share canonical concepts, but have distinct goals, progressions, and prerequisites. Neither is a required continuation of the other. The cross-cutting **Foundations** destination provides general mathematical tools without becoming a third primary path or a prerequisite. The [resource and concept map](learning-map.qmd) lets you navigate freely between them. The Understand path assumes comfort with vectors and matrices and basic probability; derivatives and the chain rule appear in the loss and gradients lessons, and the code examples use basic Python and NumPy.
 
 <div class="learning-entry-grid">
   <article class="learning-entry learning-entry-primary">
@@ -58,6 +58,12 @@ Choose between two independent primary paths: **understand LLMs theoretically** 
     <h3>Explore the foundations</h3>
     <p>Consult mathematical derivations, architectures, and technical references without treating them as prerequisites.</p>
     <a class="learning-entry-link" href="deepen.qmd">Explore deep dives <span aria-hidden="true">→</span></a>
+  </article>
+  <article class="learning-entry">
+    <p class="learning-entry-kicker">04 · CROSS-CUTTING FOUNDATIONS</p>
+    <h3>Mathematical foundations</h3>
+    <p>Connect linear algebra, geometry, probability and statistics to LLM mechanisms without duplicating the lessons that apply them.</p>
+    <a class="learning-entry-link" href="en/foundations.qmd">Explore Foundations <span aria-hidden="true">→</span></a>
   </article>
 </div>
 
