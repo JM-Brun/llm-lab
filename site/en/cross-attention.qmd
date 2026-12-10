@@ -116,7 +116,7 @@ $$
 \end{aligned}
 $$
 
-The score matrices (S), (S'), and (S''), as well as the weights (A), all have shape (T\times S). Each row corresponds to a target position and each column to a source position. Softmax is applied row by row, over the axis of accessible source positions: each row of (A) is therefore a weight distribution used to aggregate the encoder values. The output (O=AV) has shape (T\times d_v).
+The score matrices (S), (S'), and (S''), as well as the weights (A), all have shape (T\times S). The optional additive mask (M) has the same shape; when no masking is needed, (M) is the zero matrix. Each row corresponds to a target position and each column to a source position. Softmax is applied row by row, over the axis of accessible source positions: each row of (A) is therefore a weight distribution used to aggregate the encoder values. The output (O=AV) has shape (T\times d_v).
 
 ## Worked example: translating a sentence
 
