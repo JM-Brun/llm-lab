@@ -3319,15 +3319,15 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 .attention-color-legend__item.attn-output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); }
 
 .meta-flow__result.attn-result--scores { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); }
-.meta-flow__result.attn-result--scores strong { color: var(--llm-attn-score); }
+.meta-flow__result.attn-result--scores strong { color: #334155; }
 .meta-flow__result.attn-result--weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); }
-.meta-flow__result.attn-result--weights strong { color: var(--llm-attn-weight); }
+.meta-flow__result.attn-result--weights strong { color: #334155; }
 .meta-flow__result.attn-result--output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); }
-.meta-flow__result.attn-result--output strong { color: var(--llm-attn-output); }
+.meta-flow__result.attn-result--output strong { color: #334155; }
 
-.pipeline-stepper .step-item.attn-step--scores { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); color: var(--llm-attn-score); }
-.pipeline-stepper .step-item.attn-step--weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); color: var(--llm-attn-weight); }
-.pipeline-stepper .step-item.attn-step--output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); color: var(--llm-attn-output); }
+.pipeline-stepper .step-item.attn-step--scores { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); color: #334155; }
+.pipeline-stepper .step-item.attn-step--weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); color: #334155; }
+.pipeline-stepper .step-item.attn-step--output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); color: #334155; }
 
 @media (max-width: 600px) {
   .attention-color-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
