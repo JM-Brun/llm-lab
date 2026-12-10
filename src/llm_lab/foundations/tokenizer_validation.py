@@ -17,7 +17,9 @@ from typing import Protocol, cast
 
 GPT2_SMALL_REPOSITORY = "openai-community/gpt2"
 GPT2_SMALL_REVISION = "282e17ddc99feebb3443a5904dd65ac6d0b86055"
-GPT2_SMALL_TOKENIZER_URL = f"https://huggingface.co/openai-community/gpt2/resolve/{GPT2_SMALL_REVISION}/tokenizer.json"
+GPT2_SMALL_TOKENIZER_URL = (
+    f"https://huggingface.co/openai-community/gpt2/resolve/{GPT2_SMALL_REVISION}/tokenizer.json"
+)
 
 
 class GPT2Encoding(Protocol):
