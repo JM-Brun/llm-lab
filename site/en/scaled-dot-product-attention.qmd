@@ -82,7 +82,7 @@ For one head, $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\tim
 
 $
 \textcolor{#176b45}{O}=\textcolor{#8a5a00}{A}\,\textcolor{#9b4e3c}{V},\qquad
-\textcolor{#8a5a00}{A}=\operatorname{softmax}\left(\textcolor{#5b4b8a}{\frac{QK^\top}{\sqrt{d_k}}}+M\right).
+\textcolor{#8a5a00}{A}=\operatorname{softmax}\left(\textcolor{#5b4b8a}{\frac{\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top}{\sqrt{d_k}}}+M\right).
 $
 
 The raw scores $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, the scaled scores $S'=S/\sqrt{d_k}$, the masked scores $S''=S'+M$ and the weights $A=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $O=A\textcolor{#9b4e3c}{V}$ has shape $T\times d_v$.
