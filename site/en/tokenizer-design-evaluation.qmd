@@ -92,7 +92,7 @@ The four strategies therefore produce 9, 1, 2, and 3 tokens for the same text. T
 
 The inverse ratio gives the same comparison in the other direction: 1, 9, 4.5, and 3 bytes per token, respectively.
 
-We should also distinguish **sequence length** from **vocabulary size**. For this single word, strategies A, B, C, and D use 7, 1, 2, and 3 distinct units, respectively. These are the entries in this example's toy vocabulary; the counts 9, 1, 2, and 3 measure sequence length. In a real corpus, the vocabulary is built from the full collection of texts.
+We should also distinguish **sequence length** from **vocabulary size**. The toy vocabulary contains 7, 1, 2, and 3 distinct token types for strategies A, B, C, and D, respectively. Yet sequence A contains 9 token occurrences: some token types, such as `i` and `t`, recur. The counts 9, 1, 2, and 3 measure sequence length; the counts 7, 1, 2, and 3 count distinct entries in the toy vocabulary. In a real tokenizer, the vocabulary is learned or selected from a training corpus and then remains fixed when encoding new text.
 
 This calculation measures **segmentation density**: how many tokens are needed to represent a given amount of text. It compares the length of the tokenizer's sequence with the source text's size in UTF-8 bytes. It does not tell us how many bits would be needed to store or transmit the text.
 
@@ -139,7 +139,7 @@ The training budget also changes what a comparison means:
 - **Fixed token budget:** models process the same number of token positions, but not necessarily the same number of passes over the same raw corpus.
 - **Fixed data passes (epochs):** models see the same corpus passes, but a tokenizer that produces longer sequences creates more training tokens and may require more computation.
 
-Takase et al. studied SentencePiece unigram vocabularies from 5k to 500k on English and Japanese, under both a fixed-token and a fixed-epoch setup. Larger vocabularies performed better in those experiments; with a fixed epoch, the smaller vocabularies produced substantially more training tokens, especially for Japanese. This is evidence about those models, languages, datasets, and training protocols—not a universal rule that the largest vocabulary is always best. See [Takase et al. (Findings of ACL 2025)](https://aclanthology.org/2025.findings-acl.57/).
+Takase et al. studied SentencePiece unigram vocabularies from 5k to 500k on English and Japanese under two regimes: a fixed budget of 1 trillion tokens, then a fixed number of corpus passes (one epoch). Larger vocabularies performed better in both regimes. However, neither regime holds raw-text exposure and compute constant at the same time: with a fixed token budget, the 500k vocabulary processes about 1.5 epochs in English and 2 in Japanese, compared with one epoch for the 5k vocabulary, so it sees more data. With a fixed number of epochs, smaller vocabularies produce more training tokens and consume more compute, especially in Japanese. This is evidence about those models, languages, datasets, and training protocols—not a universal rule that the largest vocabulary is always best. See [Takase et al. (Findings of ACL 2025)](https://aclanthology.org/2025.findings-acl.57/).
 
 **Practical rule:** choose vocabulary size jointly with model architecture, language mix, data distribution, and compute budget. Compare both model quality and total system cost; token count alone is not enough.
 
@@ -159,9 +159,9 @@ The trade-off becomes concrete when sequence length is considered alongside voca
 | Output matrix (additional storage) | $0$ when tied; $Vd$ otherwise | $0$ when tied; $4Vd$ otherwise |
 | Total embedding + output storage | $Vd$ when tied; $2Vd$ otherwise | $4Vd$ when tied; $8Vd$ otherwise |
 | Output-projection computation (logits, per training sequence) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
-| Position pairs scored by dense attention (per head and layer) | $120^2$ | $80^2$ |
+| Entries in the dense attention-score matrix before causal masking (per head and layer) | $120^2$ | $80^2$ |
 
-These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For standard dense attention, the number of position pairs falls from $120^2$ to $80^2$, a ratio of $4/9$; this ratio concerns position pairs, not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
+These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For dense attention that computes the full score matrix before applying the causal mask, the number of entries falls from $120^2$ to $80^2$, a ratio of $4/9$. An implementation that exploits causality can avoid computing future positions and process only the permitted triangle; the exact operation count therefore depends on the kernel. In either case, dense attention remains quadratic in sequence length; this ratio is not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
 
 Output-logit computation introduces another trade-off. In standard causal training, the output projection is applied at every position to produce a distribution over the vocabulary. At fixed hidden dimension, its cost is proportional to $T V d$: $120Vd$ for A versus $80 \times 4Vd = 320Vd$ for B, or $8/3$ times as much. Tying input and output weights can reduce storage, but it does not remove the projection computation; see [Logits](logits.qmd) for the role of this layer. During generation, logits are usually computed only for the final position; the cost of that projection per generated token remains proportional to $Vd$.
 
