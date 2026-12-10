@@ -94,7 +94,7 @@ The attention lessons reuse a **local, explicitly labelled** palette to distingu
 | Q | Teal | Existing Q identity token | Query vectors |
 | K | Blue | Existing K identity token | Key vectors |
 | V | Terracotta | Existing V identity token | Value vectors supplied to aggregation |
-| Scores S | Violet (`#6555A5`) | Deep violet (`#4F3D91`) | Unnormalized Q–K compatibility values; not probabilities |
+| Scores S, S′, S″ | Violet (`#6555A5`) | Deep violet (`#4F3D91`) | Q–K compatibility values before softmax (raw, scaled or masked stage); not probabilities |
 | Weights A | Green-teal (`#087F70`) | Deep teal (`#00695C`) | Row-wise softmax outputs; normalized over accessible keys |
 | Output O | Orange (`#DF8B67`) | Deep orange (`#8F3F0F`) | Weighted aggregation of V using A |
 
