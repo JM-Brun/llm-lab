@@ -64,6 +64,10 @@ def test_exact_tokenizer_mapping_is_accepted(
     assert report.as_dict() == {
         "expected_model_repository": "openai-community/gpt2",
         "expected_model_revision": "282e17ddc99feebb3443a5904dd65ac6d0b86055",
+        "expected_tokenizer_asset_url": (
+            "https://huggingface.co/openai-community/gpt2/resolve/"
+            "282e17ddc99feebb3443a5904dd65ac6d0b86055/tokenizer.json"
+        ),
         "encoding": "gpt2",
         "tiktoken_version": "test-version",
         "regular_token_count": 2,
