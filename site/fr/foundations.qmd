@@ -42,8 +42,6 @@ Les ressources LLM existantes montrent déjà plusieurs usages de ces outils : [
 
 Les ressources LLM mobilisent déjà ces outils dans les [probabilités du prochain token](probabilites.qmd), l'[entropie prédictive](entropy.qmd), la [vraisemblance](vraisemblance.qmd), l'[entropie croisée](cross-entropy.qmd) et les [gradients](gradients.qmd). Le module général doit notamment permettre de reconstruire les hypothèses probabilistes de certaines dérivations, sans supposer qu'elles sont automatiquement satisfaites par les activations d'un Transformer entraîné.
 
-<text-placeholder />
-
 ## Deux parcours d'application
 
 Les socles mathématiques se prolongent dans deux familles de mécanismes LLM :
