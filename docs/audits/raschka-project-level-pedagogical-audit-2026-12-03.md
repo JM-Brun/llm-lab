@@ -123,6 +123,7 @@ No LLM Lab lesson or implementation change follows from these upstream maintenan
 - **A2/A3/A4 remain separate adaptation branches**, not additions to G8.
 - **Appendix B remains the only identified source-audit access limitation** in the baseline chapter/appendix inventory (#103).
 - Preserve the source-to-destination evidence in the existing audits; use this report as the project-level synthesis, not a second detailed issue backlog.
+- For a focused comparison of the two learning architectures on positional information and Q/K/V, use the [2026-12-10 comparative crosswalk](raschka-vs-llm-lab-positional-attention-learning-crosswalk-2026-12-10.md). It reuses #97/#98 and the existing Q/K/V learning-graph comparison; it does not reopen the source scans or authorize duplicate lessons.
 
 ## Revisit triggers
 
