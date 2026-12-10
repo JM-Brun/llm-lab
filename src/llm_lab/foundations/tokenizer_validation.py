@@ -15,6 +15,12 @@ from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Protocol, cast
 
+GPT2_SMALL_REPOSITORY = "openai-community/gpt2"
+GPT2_SMALL_REVISION = "282e17ddc99feebb3443a5904dd65ac6d0b86055"
+GPT2_SMALL_TOKENIZER_URL = (
+    f"https://huggingface.co/openai-community/gpt2/resolve/{GPT2_SMALL_REVISION}/tokenizer.json"
+)
+
 
 class GPT2Encoding(Protocol):
     """Small public surface required from a GPT-2 tiktoken encoding."""
@@ -30,6 +36,9 @@ class GPT2Encoding(Protocol):
 class TokenizerMappingReport:
     """Summary of an exact tokenizer vocabulary comparison."""
 
+    expected_model_repository: str
+    expected_model_revision: str
+    expected_tokenizer_asset_url: str
     encoding_name: str
     tiktoken_version: str
     regular_token_count: int
@@ -41,6 +50,9 @@ class TokenizerMappingReport:
     def as_dict(self) -> dict[str, str | int | bool]:
         """Return a JSON-serializable report."""
         return {
+            "expected_model_repository": self.expected_model_repository,
+            "expected_model_revision": self.expected_model_revision,
+            "expected_tokenizer_asset_url": self.expected_tokenizer_asset_url,
             "encoding": self.encoding_name,
             "tiktoken_version": self.tiktoken_version,
             "regular_token_count": self.regular_token_count,
@@ -206,6 +218,9 @@ def compare_gpt2_tokenizer_mapping(
     if expected_vocab_size != len(expected_regular) + len(expected_special):
         raise ValueError("tiktoken vocabulary is not the expected GPT-2 vocabulary")
     return TokenizerMappingReport(
+        expected_model_repository=GPT2_SMALL_REPOSITORY,
+        expected_model_revision=GPT2_SMALL_REVISION,
+        expected_tokenizer_asset_url=GPT2_SMALL_TOKENIZER_URL,
         encoding_name=encoding_name,
         tiktoken_version=_installed_tiktoken_version(),
         regular_token_count=len(expected_regular),
