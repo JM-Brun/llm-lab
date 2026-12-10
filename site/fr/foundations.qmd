@@ -1,0 +1,64 @@
+---
+title: "Fondements mathématiques"
+subtitle: "Des outils généraux pour comprendre les mécanismes des modèles de langage"
+keywords: ["type:entry-point", "destination:foundations", "topic:foundations", "level:overview", "language:fr", "status:published"]
+lang: fr
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/foundations"
+scope: "Point d’entrée vers les socles mathématiques transversaux utiles à l’étude des modèles de langage, leurs parcours d’application et les ressources LLM canoniques qui mobilisent ces outils."
+purpose: "Orienter le lecteur entre les modules généraux de mathématiques, les applications LLM existantes et les parcours principaux, sans imposer de prérequis supplémentaire."
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["fr/embedding-space", "fr/tensors", "fr/probabilites", "fr/attention-score-scaling", "fr/gradients"]
+tags: ["type:entry-point", "destination:foundations", "topic:foundations", "level:overview", "language:fr", "status:published"]
+-->
+
+::: {.chapter-lead}
+Les modèles de langage mobilisent des outils mathématiques généraux. Cette destination vise à les rendre compréhensibles en eux-mêmes, puis à montrer où et comment les mécanismes des LLM les utilisent.
+:::
+
+## Deux socles pour le pilote initial
+
+Le pilote Foundations est limité à deux modules généraux. Ils sont conçus pour être utiles au-delà d'un mécanisme ou d'une architecture particulière.
+
+### Algèbre linéaire et géométrie
+
+**Objectif :** comprendre les vecteurs, les matrices et les transformations qu'ils représentent, puis interpréter les produits scalaires, les normes et les projections.
+
+La progression prévue va des opérations sur les vecteurs aux combinaisons linéaires, matrices, bases et dimensions, puis aux applications linéaires et affines et à leur interprétation géométrique.
+
+Les ressources LLM existantes montrent déjà plusieurs usages de ces outils : [espace des embeddings](embedding-space.qmd), [tenseurs et opérations](tensors.qmd), [similarité cosinus](cosine-similarity.qmd), [mise à l'échelle des scores d'attention](attention-score-scaling.qmd) et [requêtes, clés et valeurs](queries-keys-values.qmd). Elles restent propriétaires des explications propres aux LLM ; elles ne remplacent pas un socle général.
+
+### Probabilités et statistiques
+
+**Objectif :** distinguer expérience, variable aléatoire, réalisation et loi, puis savoir raisonner sur l'espérance, la variance, l'indépendance, la covariance et les distributions conditionnelles.
+
+Les ressources LLM mobilisent déjà ces outils dans les [probabilités du prochain token](probabilites.qmd), l'[entropie prédictive](entropy.qmd), la [vraisemblance](vraisemblance.qmd), l'[entropie croisée](cross-entropy.qmd) et les [gradients](gradients.qmd). Le module général doit notamment permettre de reconstruire les hypothèses probabilistes de certaines dérivations, sans supposer qu'elles sont automatiquement satisfaites par les activations d'un Transformer entraîné.
+
+<text-placeholder />
+
+## Deux parcours d'application
+
+Les socles mathématiques se prolongent dans deux familles de mécanismes LLM :
+
+- **Mathématiques du Transformer :** représentations, projections Q/K/V, formes et dimensions, attention, produit scalaire, résidus et MLP.
+- **Mathématiques de la prédiction et de l'apprentissage :** distributions conditionnelles, factorisation autorégressive, vraisemblance, entropie, cross-entropie, loss, gradients et mises à jour.
+
+Ces parcours renvoient vers les pages canoniques existantes. Ils ne dupliquent pas leurs cours et ne constituent pas une troisième voie obligatoire.
+
+## Place dans LLM Lab
+
+Foundations est une destination transversale et indépendante :
+
+- elle n'est pas un prérequis obligatoire avant [Comprendre](llm-overview.qmd) ou [Construire](build-path.qmd) ;
+- elle complète [Approfondir](deepen.qmd), qui traite les mécanismes avancés, leurs variantes et les questions de recherche ;
+- les exercices et expériences restent dans [S'exercer et expérimenter](exercises.qmd).
+
+Le pilote ne comprend pas encore de modules généraux publiés. Leur création, leurs exercices et leur revue mathématique relèvent de la Phase 4, après validation de cette infrastructure de navigation.
