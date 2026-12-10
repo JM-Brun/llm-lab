@@ -68,7 +68,7 @@ La préparation du corpus et l'entraînement du tokenizer relèvent du parcours 
 
 3. **Comment choisir une taille de vocabulaire et comparer des tokenizers ?**  
    [Concevoir et évaluer un tokenizer](tokenizer-design-evaluation.qmd)  
-   - Prérequis : [Stratégies de tokenisation](tokenization-strategies.qmd), ainsi que les bases de la mesure et de l'évaluation expérimentale.  
+   - Prérequis minimal : [Du texte aux tokens](text-data.qmd). Lecture recommandée : [Stratégies de tokenisation](tokenization-strategies.qmd). La page définit les métriques nécessaires ; ses détours sur les coûts d'architecture et la compression renvoient aux notions correspondantes.  
    - Apport : relier longueur, budgets, coûts système, métriques et qualité en aval.
 
 4. **Comment préparer les données et ajuster le tokenizer d'un modèle ?**  
