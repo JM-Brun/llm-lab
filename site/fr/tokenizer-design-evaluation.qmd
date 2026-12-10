@@ -115,9 +115,9 @@ Le logarithme en base 2 fixe l'unité : une probabilité de $1/2$ correspond à 
 
 Pour une continuation de $T$ tokens, notons $c_i$ le contexte effectivement fourni au modèle lorsqu'il prédit $t_i$. Après chaque observation, ce contexte est mis à jour selon la politique de fenêtre de contexte du modèle : il peut inclure le prompt initial et les tokens précédents de la continuation, dans la limite de la fenêtre disponible. La longueur idéale de code conditionnelle de la continuation est alors :
 
-$
+$$
 L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_i).
-$
+$$
 
 Chaque $c_i$ est le préfixe présenté à l'étape $i$ selon la politique de fenêtre de contexte du modèle. Si le prompt complet et tout le préfixe de continuation tiennent dans la fenêtre, alors $c_i=(c_0,t_{<i})$ ; sinon, les tokens plus anciens sont écartés selon cette politique. La somme découle de la règle de chaîne des probabilités pour le modèle autorégressif ainsi défini ; elle ne suppose pas que les tokens soient indépendants. Elle mesure la longueur idéale de la continuation conditionnellement au prompt initial et à la politique de contexte du modèle. Si le prompt lui-même doit être transmis, son coût doit être ajouté. Un codeur entropique, par exemple arithmétique, peut produire un flux dont la longueur approche cette quantité, avec des surcoûts de codage. Le décodeur doit disposer du même modèle, du même tokenizer et des mêmes conventions. Si ces éléments doivent être transmis avec le texte, leur coût doit aussi entrer dans le bilan. Pour reprendre les notions dans l'ordre : [Probabilités et softmax](probabilites.qmd) explique la distribution du prochain token ; [Mesurer l'inattendu](surprisal-information-content.qmd) développe le surprisal et sa distinction avec l'entropie ; la [fiche de révision sur la compression et les LLM](compression-revision.qmd) rassemble les conditions du codage prédictif.
 
