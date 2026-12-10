@@ -26,18 +26,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:embedding-space-exerc
 
 ## Check your understanding
 
-This page collects the questions, exercises, and experiments specific to the Embedding space lesson. For cross-cutting exercises on text data, see the [Text data collection](../exercises-text-data.qmd#text-data) under **Practice**. This page belongs to that section and is not part of the main learning path.
+This page collects the questions, exercises, and experiments specific to the Embedding space lesson. Recall about IDs, selected rows, and table shape is centralized in the [embedding review sheet](../revision-embedding-space.qmd). For cross-cutting exercises on text data, see the [Text data collection](../exercises-text-data.qmd#text-data) under **Practice**. This page belongs to that section and is not part of the main learning path.
 
-1. An embedding matrix has $V$ rows and vectors of dimension $d$. How many parameters does it contain, and what does ID $i$ select?
-
-<details>
-<summary>Show the reasoning</summary>
-
-The matrix contains $V\times d$ parameters. ID $i$ selects row $E_{i,:}$; its integer value is an index, not a semantic coordinate. Positional processing and contextualization happen afterwards, depending on the architecture (see the two dedicated lessons).
-
-</details>
-
-2. A 2D projection shows two clearly separated point clusters. Does this prove that the model correctly distinguishes these categories on new data?
+1. A 2D projection shows two clearly separated point clusters. Does this prove that the model correctly distinguishes these categories on new data?
 
 <details>
 <summary>Show the reasoning</summary>
@@ -49,7 +40,7 @@ No. A 2D projection preserves only selected aspects of the geometry and may crea
 **You have understood this step if** you can explain that an ID selects a table row, distinguish the row index from the stored vector, and separate the initial vector from contextualized states.
 
 
-3. Compare two architectures with the same tokenizer and token embedding table. In A, a learned positional embedding is added to token lookups before the first block. In B, RoPE is applied to queries and keys inside each attention layer. For the same sequence of token IDs, what can you say about the lookup vectors, where positional information enters, and the contextualized states? Why would it be wrong to say that both architectures “add a positional vector to the lookup”?
+2. Compare two architectures with the same tokenizer and token embedding table. In A, a learned positional embedding is added to token lookups before the first block. In B, RoPE is applied to queries and keys inside each attention layer. For the same sequence of token IDs, what can you say about the lookup vectors, where positional information enters, and the contextualized states? Why would it be wrong to say that both architectures “add a positional vector to the lookup”?
 
 <details>
 <summary>Show the reasoning</summary>
@@ -60,22 +51,26 @@ Both architectures share the token embedding table. They therefore read the same
 
 </details>
 
-4. Renumber the IDs in sequence \([17,42,8,17]\) as \([2,0,1,2]\). The new table \(E'\) moves rows so that \(E'_{2,:}=E_{17,:}\), \(E'_{0,:}=E_{42,:}\), and \(E'_{1,:}=E_{8,:}\). Does lookup produce the same vectors? What happens if the IDs are renumbered without moving the rows?
+3. Rename token IDs using a vocabulary permutation \(\pi\). Move the input-table rows so that \(E'_{\pi(i),:}=E_{i,:}\). To preserve the complete model's predictions after this renaming, which output parameters must also be permuted? How are the logits rearranged?
 
 <details>
 <summary>Show the reasoning</summary>
 
-Yes. Lookup returns the same vector sequence: \(E'_{2,:},E'_{0,:},E'_{1,:},E'_{2,:}\) correspond respectively to \(E_{17,:},E_{42,:},E_{8,:},E_{17,:}\). Only the numerical names of the addresses have changed. If the IDs are renumbered without moving the rows, lookup generally retrieves different vectors.
+Lookup still returns the same vectors for the same tokens, because each old row \(i\) is moved to the new address \(\pi(i)\). But the model also predicts an output ID, so the same permutation must be applied to the output-projection rows and its bias, when present:
+$
+W'_{\mathrm{head},\pi(i),:}=W_{\mathrm{head},i,:},
+\qquad
+b'_{\mathrm{head},\pi(i)}=b_{\mathrm{head},i}.
+$
+The logit associated with old ID \(i\) is then found at new address \(\pi(i)\). Probabilities associated with tokens remain unchanged after reindexing. If input embeddings and the output head share weights, the permutation must preserve that tying.
 
-This invariance applies only to the input table. To preserve a complete model's behaviour, all other vocabulary-indexed parameters must also be permuted consistently, including the output projection.
-
-**Success criterion:** explain why the numerical values of IDs are arbitrary while the ID-to-row mapping must remain consistent.
+**Success criterion:** distinguish lookup invariance from full-model invariance, and follow the permutation through to the output logits.
 
 </details>
 
 <a id="b05-embedding-is-not-a-definition"></a>
 
-5. **Is an embedding vector a definition of the word it represents?** Explain what the row selected by an ID actually contains, why its coordinates cannot be read as a definition, and what can change between two occurrences of the same ID.
+4. **Is an embedding vector a definition of the word it represents?** Explain what the row selected by an ID actually contains, why its coordinates cannot be read as a definition, and what can change between two occurrences of the same ID.
 
 <details>
 <summary>Show the reasoning</summary>
