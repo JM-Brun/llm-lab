@@ -19,7 +19,7 @@ suggested_route:
 hierarchy:
   parents: ["en/tokenization-and-tokenizers"]
   children: ["en/tokenizer-multilingual-evaluation"]
-related: ["en/tokenization-strategies", "en/text-data", "en/unicode-text", "en/compression-revision", "en/exercises-text-data"]
+related: ["en/tokenization-strategies", "en/text-data", "en/unicode-text", "en/probabilities", "en/surprisal-information-content", "en/compression-revision", "en/exercises-text-data"]
 tags: ["type:deep-dive", "destination:deepen", "topic:tokenizer-design-evaluation", "level:advanced", "language:en", "status:published"]
 -->
 
@@ -48,7 +48,14 @@ A tokenizer splits text into units the model can process. Longer units often red
 
 *LLM Lab Advent Calendar 2026 · Door 3 · about 18 minutes*
 
-> **Prerequisites** — No technical background is required. You only need to distinguish source text from the token sequence a model receives; the [Text data](text-data.qmd) page introduces the full pipeline.
+> **Prerequisites and reading path**
+> - **Minimum foundation:** distinguish source text, tokens, and their IDs; see [From text to tokens](text-data.qmd).
+> - **Segmentation:** [Tokenization strategies](tokenization-strategies.qmd) is recommended for understanding how boundaries and vocabularies are built, but this page recaps the concepts needed for its comparison.
+> - **Architecture costs:** [Embeddings](embedding-space.qmd) and [logits](logits.qmd) are briefly recalled in the relevant section; their dedicated pages provide the full explanations.
+> - **Predictive compression:** to understand surprisal, first read [Probabilities and softmax](probabilities.qmd), then [Measuring the unexpected](surprisal-information-content.qmd).
+> - **Byte comparisons:** [Unicode, UTF-8, and normalization](unicode-text.qmd) is useful for exploring the difference between characters and bytes.
+>
+> Measurement concepts and quantities are defined as they appear: no prior course in statistics or information theory is required to follow the page's main argument.
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Learning outcomes"}
 By the end of this page, you will be able to:
@@ -96,9 +103,25 @@ We should also distinguish **sequence length** from **vocabulary size**. The toy
 
 This calculation measures **segmentation density**: how many tokens are needed to represent a given amount of text. It compares the length of the tokenizer's sequence with the source text's size in UTF-8 bytes. It does not tell us how many bits would be needed to store or transmit the text.
 
-To measure lossless compression, we must compare two binary representations of the same content: for example, the original UTF-8 text and the binary stream actually emitted by a compressor. That stream depends on a coding method and, for predictive compression, a probabilistic model. For an observed token in a given context, the model's ideal cost is its surprisal, $-\log_2 p(token\mid context)$ bits. These conditional costs add up over a sequence. An entropy coder can approach this ideal length, but the decoder must have access to the same model, tokenizer, and conventions. If these components must be transmitted alongside the text, their cost also belongs in the accounting.
+To measure lossless compression, we must compare two binary representations of the same content: for example, the original UTF-8 text and the binary stream actually emitted by a compressor. Predictive compression uses a **probabilistic model** that assigns a probability to the next token.
 
-Token count alone therefore does not determine binary code length. A tokenizer may produce fewer tokens without making the final compressed stream shorter: token probabilities, vocabulary size, the coding method, and side information also matter. The [Compression and LLMs revision sheet](compression-revision.qmd) develops the connection between prediction, surprisal, and binary coding; [Measuring the unexpected](surprisal-information-content.qmd) defines surprisal and entropy.
+At position $i$, let $t_i$ be the observed token and $c_i$ the **context**: the prefix of tokens actually supplied to the model to predict $t_i$—the initial prompt and the already observed continuation tokens that remain within its context window. The model's parameters are denoted by $\theta$. The model assigns $t_i$ a **conditional probability** $P_\theta(t_i\mid c_i)$: this is the model's predicted probability for the token given that prefix, not its raw frequency in the corpus. For a fixed context, the probabilities of the tokens in the tokenizer's vocabulary form a distribution that sums to 1; this distribution is obtained from the logits using softmax (see [Probabilities and softmax](probabilities.qmd)). The **surprisal** of the observed token is:
+
+$$
+I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
+$$
+
+The base-2 logarithm sets the unit: a probability of $1/2$ corresponds to 1 bit; a probability of $1/8$ corresponds to 3 bits. The less probable the observed token was according to the model, the higher its surprisal. This is an **ideal code length assigned by the model**, not the number of bits used to store the token ID in a file and not, by itself, the actual length of a compressed stream.
+
+For a continuation of $T$ tokens, let $c_i$ denote the context actually supplied to the model when it predicts $t_i$. After each observation, this context is updated according to the model's context-window policy: it may include the initial prompt and preceding continuation tokens, subject to the available window. The ideal conditional code length of the continuation is:
+
+$$
+L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_i).
+$$
+
+Each $c_i$ is the prefix presented at step $i$ under the model's context-window policy. If the entire prompt and continuation prefix fit, then $c_i=(c_0,t_{<i})$; otherwise, earlier tokens are omitted according to that policy. The sum follows from the probability chain rule for the resulting autoregressive model; it does not assume that tokens are independent. It measures the ideal length of the continuation conditional on the initial prompt and the model's context policy. If the prompt itself must be transmitted, its code length must be added. An entropy coder, such as an arithmetic coder, can produce a stream whose length approaches this quantity, subject to coding overhead. The decoder must have access to the same model, tokenizer, and conventions. If these components must be transmitted alongside the text, their cost also belongs in the accounting. For the concepts in sequence: [Probabilities and softmax](probabilities.qmd) explains the next-token distribution; [Measuring the unexpected](surprisal-information-content.qmd) develops surprisal and distinguishes it from entropy; the [Compression and LLMs revision sheet](compression-revision.qmd) brings together the conditions for predictive coding.
+
+Token count alone therefore does not determine binary code length. A tokenizer may produce fewer tokens without making the final compressed stream shorter: token probabilities, vocabulary size, the coding method, and side information also matter.
 
 Byte comparisons also depend on the text encoding. In UTF-8, common ASCII characters use one byte, precomposed “é” uses two, and “€” uses three. Unicode code points must also be distinguished from perceived characters: a grapheme can contain several code points. UTF-8 bytes are neither tokens nor token IDs. [Unicode, UTF-8, and normalization](unicode-text.qmd) explains these distinctions in more detail.
 
@@ -147,21 +170,31 @@ Takase et al. studied SentencePiece unigram vocabularies from 5k to 500k on Engl
 
 Imagine an assistant that processes documents in several languages, with a limited context window and a latency constraint. The tokenizer that produces the fewest tokens on average is not necessarily the best choice: we need to know which cost decreases, which cost increases, and for which users.
 
-The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider two fictional tokenizers applied to the same text collection, holding the model's hidden dimension $d$ fixed between A and B:
+The trade-off becomes concrete when sequence length is considered alongside vocabulary-dependent cost. Consider the same collection of $N$ input texts, $x_1,\ldots,x_N$. Each text is tokenized separately and counts as one sequence here; we count emitted tokens, without padding or truncation. If special tokens are added to the model input, they must be counted according to the same convention for both tokenizers.
+
+The length $T(x_j)$ of a sequence is the **number of token occurrences** in it: equivalently, the number of token positions the model receives to process that input. Average sequence length is the arithmetic mean over the $N$ texts. For tokenizer A, for example:
+
+$$
+\bar T_A=\frac{1}{N}\sum_{j=1}^{N}T_A(x_j).
+$$
+
+Its unit is **tokens per sequence** (or token positions per sequence), not characters, bytes, or bits. We will assume this average is 120 for A and 80 for B. These values are **assumptions chosen to construct the example**, not experimental measurements or a mathematical consequence of vocabulary size. They represent the fact that, over this same collection of texts, B encodes the content with fewer units on average. A vocabulary four times larger may make it possible to learn longer units, but does not by itself guarantee shorter sequences: the result depends on the learned tokens and how well they match the texts being processed.
+
+We also hold the model's hidden dimension $d$ fixed between A and B, to isolate the effects of $T$ and $V$:
 
 ### Worked example: fewer positions, larger vocabulary
 
 | | Tokenizer A | Tokenizer B |
 |---|---:|---:|
 | Vocabulary size | $V$ | $4V$ |
-| Average sequence length | 120 positions | 80 positions |
+| Average input-sequence length | 120 tokens/sequence | 80 tokens/sequence |
 | Embedding table ($V\times d$) | $Vd$ | $4Vd$ |
 | Output matrix (additional storage) | $0$ when tied; $Vd$ otherwise | $0$ when tied; $4Vd$ otherwise |
 | Total embedding + output storage | $Vd$ when tied; $2Vd$ otherwise | $4Vd$ when tied; $8Vd$ otherwise |
 | Output-projection computation (logits, per training sequence) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Entries in the dense attention-score matrix before causal masking (per head and layer) | $120^2$ | $80^2$ |
 
-These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For dense attention that computes the full score matrix before applying the causal mask, the number of entries falls from $120^2$ to $80^2$, a ratio of $4/9$. An implementation that exploits causality can avoid computing future positions and process only the permitted triangle; the exact operation count therefore depends on the kernel. In either case, dense attention remains quadratic in sequence length; this ratio is not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
+These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. To read the quadratic costs in the table, we treat 120 and 80 here as representative uniform sequence lengths. In a corpus with variable sequence lengths $T_1,\ldots,T_N$, the average number of attention-matrix entries is proportional to $\frac{1}{N}\sum_{j=1}^{N}T_j^2$, not, in general, to the square of the average length $\bar T^2$. The values $120^2$ and $80^2$ therefore cannot be inferred from average lengths alone when lengths vary. For dense attention that computes the full score matrix before applying the causal mask, the number of entries in this example falls from $120^2$ to $80^2$, a ratio of $4/9$. An implementation that exploits causality can avoid computing future positions and process only the permitted triangle; the exact operation count therefore depends on the kernel. In either case, dense attention remains quadratic in sequence length; this ratio is not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
 
 Output-logit computation introduces another trade-off. In standard causal training, the output projection is applied at every position to produce a distribution over the vocabulary. At fixed hidden dimension, its cost is proportional to $T V d$: $120Vd$ for A versus $80 \times 4Vd = 320Vd$ for B, or $8/3$ times as much. Tying input and output weights can reduce storage, but it does not remove the projection computation; see [Logits](logits.qmd) for the role of this layer. During generation, logits are usually computed only for the final position; the cost of that projection per generated token remains proportional to $Vd$.
 

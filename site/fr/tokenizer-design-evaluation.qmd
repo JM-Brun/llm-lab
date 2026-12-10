@@ -19,7 +19,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/tokenization-and-tokenizers"]
   children: ["fr/tokenizer-multilingual-evaluation"]
-related: ["fr/tokenization-strategies", "fr/text-data", "fr/unicode-text", "fr/compression-revision", "fr/exercises-text-data"]
+related: ["fr/tokenization-strategies", "fr/text-data", "fr/unicode-text", "fr/probabilites", "fr/surprisal-information-content", "fr/compression-revision", "fr/exercises-text-data"]
 tags: ["type:deep-dive", "destination:deepen", "topic:tokenizer-design-evaluation", "level:advanced", "language:fr", "status:published"]
 -->
 
@@ -48,7 +48,14 @@ Le bon tokenizer ne minimise pas un compteur isolé : il équilibre longueur des
 
 *Calendrier de l’Avent 2026 · Porte 3 · environ 18 minutes*
 
-> **Prérequis** — Aucun prérequis technique n’est nécessaire. Il suffit de distinguer le texte source de la séquence de tokens qu’un modèle reçoit ; la page [Données textuelles](text-data.qmd) présente le pipeline complet.
+> **Prérequis et parcours de lecture**
+> - **Socle minimal :** distinguer le texte source, les tokens et leurs IDs ; voir [Du texte aux tokens](text-data.qmd).
+> - **Segmentation :** [Stratégies de tokenisation](tokenization-strategies.qmd) est une lecture recommandée pour comprendre comment les frontières et le vocabulaire sont construits, mais la comparaison commence par rappeler les notions utiles.
+> - **Coûts d'architecture :** les notions d'[embeddings](embedding-space.qmd) et de [logits](logits.qmd) sont rappelées dans la section concernée ; leurs pages dédiées apportent le détail.
+> - **Compression prédictive :** pour comprendre le surprisal, lire d'abord [Probabilités et softmax](probabilites.qmd), puis [Mesurer l'inattendu](surprisal-information-content.qmd).
+> - **Comparaison en octets :** [Unicode, UTF-8 et normalisation](unicode-text.qmd) est utile pour approfondir les différences entre caractères et octets.
+>
+> Les notions de mesure et les grandeurs utilisées sont définies au fil de la page : aucun cours préalable de statistique ou de théorie de l'information n'est requis pour suivre son argument principal.
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Objectifs d’apprentissage"}
 À l’issue de cette page, vous pourrez :
@@ -96,9 +103,25 @@ Il faut aussi distinguer **longueur de séquence** et **taille du vocabulaire**.
 
 Ce calcul mesure une **densité de segmentation** : combien de tokens sont nécessaires pour représenter une quantité donnée de texte. Il compare la longueur de la séquence produite par le tokenizer à la taille du texte source en octets UTF-8. Il ne dit pas combien de bits seraient nécessaires pour stocker ou transmettre ce texte.
 
-Pour mesurer une compression sans perte, il faut comparer deux représentations binaires du même contenu : par exemple, le texte UTF-8 initial et le flux binaire effectivement produit par un compresseur. Ce dernier dépend d'un codeur et, dans le cas d'une compression prédictive, d'un modèle probabiliste. Pour un token observé dans un contexte donné, le coût idéal associé au modèle est son surprisal, $-\log_2 p(token\mid contexte)$ bits. Sur une séquence, ces coûts conditionnels s'additionnent. Un codeur entropique peut approcher cette longueur idéale, mais il faut que le décodeur dispose du même modèle, du même tokenizer et des mêmes conventions. Si ces éléments doivent être transmis avec le texte, leur coût doit aussi entrer dans le bilan.
+Pour mesurer une compression sans perte, il faut comparer deux représentations binaires du même contenu : par exemple, le texte UTF-8 initial et le flux binaire effectivement produit par un compresseur. En compression prédictive, le codeur s'appuie sur un **modèle probabiliste** qui attribue une probabilité au prochain token.
 
-Le nombre de tokens ne détermine donc pas à lui seul la longueur du code binaire. Un tokenizer peut produire moins de tokens sans que le flux compressé final soit plus court : les probabilités attribuées aux tokens, la taille du vocabulaire, le codage choisi et les informations auxiliaires comptent également. La [fiche de révision sur la compression et les LLM](compression-revision.qmd) développe le lien entre prédiction, surprisal et codage binaire ; [Mesurer l'inattendu](surprisal-information-content.qmd) définit le surprisal et l'entropie.
+À la position $i$, notons $t_i$ le token observé et $c_i$ le **contexte**, c'est-à-dire le préfixe de tokens effectivement fourni au modèle pour prédire $t_i$ : le prompt initial et les tokens déjà observés de la continuation qui restent dans sa fenêtre de contexte. Les paramètres du modèle sont notés $\theta$. Le modèle attribue à $t_i$ une **probabilité conditionnelle** $P_\theta(t_i\mid c_i)$ : c'est la probabilité prédite de ce token sachant ce préfixe, et non une fréquence brute dans le corpus. Pour un contexte donné, les probabilités des tokens du vocabulaire du tokenizer forment une distribution dont la somme vaut 1 ; cette distribution est obtenue à partir des logits par la softmax (voir [Probabilités et softmax](probabilites.qmd)). Le **surprisal** de l'observation est alors :
+
+$$
+I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
+$$
+
+Le logarithme en base 2 fixe l'unité : une probabilité de $1/2$ correspond à 1 bit ; une probabilité de $1/8$ correspond à 3 bits. Plus le token observé était improbable selon le modèle, plus son surprisal est élevé. Il s'agit d'une **longueur idéale de code attribuée par le modèle**, pas du nombre de bits occupés par l'ID du token dans un fichier ni, à lui seul, de la longueur réelle d'un flux compressé.
+
+Pour une continuation de $T$ tokens, notons $c_i$ le contexte effectivement fourni au modèle lorsqu'il prédit $t_i$. Après chaque observation, ce contexte est mis à jour selon la politique de fenêtre de contexte du modèle : il peut inclure le prompt initial et les tokens précédents de la continuation, dans la limite de la fenêtre disponible. La longueur idéale de code conditionnelle de la continuation est alors :
+
+$$
+L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_i).
+$$
+
+Chaque $c_i$ est le préfixe présenté à l'étape $i$ selon la politique de fenêtre de contexte du modèle. Si le prompt complet et tout le préfixe de continuation tiennent dans la fenêtre, alors $c_i=(c_0,t_{<i})$ ; sinon, les tokens plus anciens sont écartés selon cette politique. La somme découle de la règle de chaîne des probabilités pour le modèle autorégressif ainsi défini ; elle ne suppose pas que les tokens soient indépendants. Elle mesure la longueur idéale de la continuation conditionnellement au prompt initial et à la politique de contexte du modèle. Si le prompt lui-même doit être transmis, son coût doit être ajouté. Un codeur entropique, par exemple arithmétique, peut produire un flux dont la longueur approche cette quantité, avec des surcoûts de codage. Le décodeur doit disposer du même modèle, du même tokenizer et des mêmes conventions. Si ces éléments doivent être transmis avec le texte, leur coût doit aussi entrer dans le bilan. Pour reprendre les notions dans l'ordre : [Probabilités et softmax](probabilites.qmd) explique la distribution du prochain token ; [Mesurer l'inattendu](surprisal-information-content.qmd) développe le surprisal et sa distinction avec l'entropie ; la [fiche de révision sur la compression et les LLM](compression-revision.qmd) rassemble les conditions du codage prédictif.
+
+Le nombre de tokens ne détermine donc pas à lui seul la longueur du code binaire. Un tokenizer peut produire moins de tokens sans que le flux compressé final soit plus court : les probabilités attribuées aux tokens, la taille du vocabulaire, le codage choisi et les informations auxiliaires comptent également.
 
 La comparaison en octets dépend aussi de l'encodage du texte. En UTF-8, les caractères ASCII courants occupent un octet, le « é » précomposé en occupe deux, et le symbole « € » en occupe trois. Il faut distinguer les points de code Unicode des caractères perçus : un graphème peut réunir plusieurs points de code. Les octets UTF-8 ne sont ni les tokens ni leurs identifiants. La page [Unicode, UTF-8 et normalisation](unicode-text.qmd) détaille ces différences.
 
@@ -147,21 +170,31 @@ Takase et al. ont étudié des vocabulaires unigrammes SentencePiece de 5 000 à
 
 Imaginons un assistant destiné à traiter des documents en plusieurs langues, avec une fenêtre de contexte limitée et une contrainte de latence. Le tokenizer qui produit le moins de tokens en moyenne n'est pas nécessairement le meilleur choix : il faut savoir quel coût diminue, quel coût augmente et pour quels utilisateurs.
 
-Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons deux tokenizers fictifs appliqués au même ensemble de textes, en maintenant la dimension cachée $d$ du modèle identique entre A et B :
+Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons le même ensemble de $N$ textes d'entrée $x_1,\ldots,x_N$. Chaque texte est tokenisé séparément et constitue ici une séquence ; on compte les tokens émis, sans padding ni troncature. Si des tokens spéciaux sont ajoutés à l'entrée du modèle, ils doivent être comptés selon la même convention pour les deux tokenizers.
+
+La longueur $T(x_j)$ d'une séquence est le **nombre d'occurrences de tokens** dans cette séquence : c'est aussi le nombre de positions-token que le modèle reçoit pour traiter cette entrée. La longueur moyenne est la moyenne arithmétique sur les $N$ textes. Pour le tokenizer A, par exemple :
+
+$$
+\bar T_A=\frac{1}{N}\sum_{j=1}^{N}T_A(x_j).
+$$
+
+Elle s'exprime en **tokens par séquence** (ou positions-token par séquence), et non en caractères, octets ou bits. Nous allons supposer que cette moyenne vaut 120 pour A et 80 pour B. Ces valeurs sont des **hypothèses choisies pour construire l'exemple**, pas des mesures expérimentales ni une conséquence mathématique de la taille du vocabulaire. Elles représentent le fait que, sur ce même ensemble de textes, B encode en moyenne le contenu avec moins d'unités. Un vocabulaire quatre fois plus grand peut permettre d'apprendre des unités plus longues, mais ne garantit pas à lui seul une séquence plus courte : le résultat dépend des tokens appris et de leur adéquation aux textes traités.
+
+Nous maintenons également la dimension cachée $d$ du modèle identique entre A et B, afin d'isoler les effets de $T$ et de $V$ :
 
 ### Exemple chiffré : moins de positions, vocabulaire plus grand
 
 | | Tokenizer A | Tokenizer B |
 |---|---:|---:|
 | Taille du vocabulaire | $V$ | $4V$ |
-| Longueur moyenne d'une séquence | 120 positions | 80 positions |
+| Longueur moyenne d'une séquence d'entrée | 120 tokens/séquence | 80 tokens/séquence |
 | Table d'embeddings ($V\times d$) | $Vd$ | $4Vd$ |
 | Matrice de sortie (stockage additionnel) | $0$ si poids liés ; $Vd$ sinon | $0$ si poids liés ; $4Vd$ sinon |
 | Stockage total embeddings + sortie | $Vd$ si poids liés ; $2Vd$ sinon | $4Vd$ si poids liés ; $8Vd$ sinon |
 | Calcul de la projection de sortie (logits, par séquence d'entraînement) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
 | Entrées de la matrice dense des scores d'attention avant masque causal (par tête et par couche) | $120^2$ | $80^2$ |
 
-Ces nombres sont **un exemple construit**, pas les résultats d'un benchmark. Ils isolent plusieurs termes. B réduit la longueur moyenne d'un tiers. Pour une attention dense qui calcule la matrice complète avant d'appliquer le masque causal, le nombre d'entrées passe de $120^2$ à $80^2$, soit un rapport de $4/9$. Une implémentation qui exploite la causalité peut éviter de calculer les positions futures et ne traiter que le triangle autorisé ; le nombre exact d'opérations dépend donc du noyau utilisé. Dans les deux cas, la dépendance en longueur reste quadratique pour l'attention dense ; ce ratio ne représente pas le coût total du Transformer. Mais le stockage des paramètres indexés par le vocabulaire est multiplié par quatre.
+Ces nombres sont **un exemple construit**, pas les résultats d'un benchmark. Ils isolent plusieurs termes. B réduit la longueur moyenne d'un tiers. Pour lire les coûts quadratiques du tableau, nous traitons ici 120 et 80 comme des longueurs représentatives uniformes. Dans un corpus où les séquences ont des longueurs variables $T_1,\ldots,T_N$, le nombre moyen d'entrées de matrices d'attention est proportionnel à $\frac{1}{N}\sum_{j=1}^{N}T_j^2$, et non, en général, au carré de la longueur moyenne $\bar T^2$. Les valeurs $120^2$ et $80^2$ ne peuvent donc pas être déduites des seules longueurs moyennes si les longueurs varient. Pour une attention dense qui calcule la matrice complète avant d'appliquer le masque causal, le nombre d'entrées passe ici de $120^2$ à $80^2$, soit un rapport de $4/9$. Une implémentation qui exploite la causalité peut éviter de calculer les positions futures et ne traiter que le triangle autorisé ; le nombre exact d'opérations dépend donc du noyau utilisé. Dans les deux cas, la dépendance en longueur reste quadratique pour l'attention dense ; ce ratio ne représente pas le coût total du Transformer. Mais le stockage des paramètres indexés par le vocabulaire est multiplié par quatre.
 
 Le calcul des logits introduit un compromis supplémentaire. En entraînement causal standard, la projection de sortie est appliquée à chaque position pour produire une distribution sur le vocabulaire. À dimension cachée fixée, son coût est de l'ordre de $T V d$ : $120Vd$ pour A, contre $80 \times 4Vd = 320Vd$ pour B, soit $8/3$ fois plus. Le partage éventuel des poids d'entrée et de sortie peut réduire le stockage, mais il ne supprime pas le calcul de projection ; voir [Logits](logits.qmd) pour le rôle de cette couche. En génération, les logits sont généralement calculés à la dernière position seulement ; le coût de cette projection par token généré reste proportionnel à $Vd$.
 
