@@ -3241,3 +3241,35 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
   .skeleton-review th,
   .skeleton-review td { overflow-wrap: anywhere; }
 }
+
+
+/* Q/K/V identity colors, reused from the self-attention overview SVGs.
+   Keep the semantic mapping consistent in diagrams, prose and equations. */
+.qkv-q { color: #075d65; }
+.qkv-k { color: #29478e; }
+.qkv-v { color: #9b4e3c; }
+.qkv-symbol { font-weight: 850; }
+.meta-flow__branch.qkv-branch {
+  border-top-width: 3px;
+  border-top-style: solid;
+}
+.meta-flow__branch.qkv-q {
+  border-top-color: #087f8c;
+  background: #dff2f1;
+}
+.meta-flow__branch.qkv-k {
+  border-top-color: #617bc5;
+  background: #e7edff;
+}
+.meta-flow__branch.qkv-v {
+  border-top-color: #df8b67;
+  background: #fff0e8;
+}
+.meta-flow__branch.qkv-q strong { color: #075d65; }
+.meta-flow__branch.qkv-k strong { color: #29478e; }
+.meta-flow__branch.qkv-v strong { color: #9b4e3c; }
+
+/* Keep the role label and its explanation visually separated in each Q/K/V card. */
+.meta-flow__branch.qkv-branch strong {
+  margin-right: 0.4rem;
+}

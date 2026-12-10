@@ -39,7 +39,7 @@ L'attention à produit scalaire compare les requêtes aux clés pour calculer de
 </div>
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
-L'attention n'est pas une opération unique : elle enchaîne **scores → mise à l'échelle → masque éventuel → softmax → agrégation**. Les scores comparent Q et K ; les poids sont normalisés ligne par ligne ; la sortie est une combinaison des V.
+L'attention n'est pas une opération unique : elle enchaîne **scores → mise à l'échelle → masque éventuel → softmax → agrégation**. Les scores comparent <span class="qkv-q">Q</span> et <span class="qkv-k">K</span> ; les poids sont normalisés ligne par ligne ; la sortie est une combinaison des <span class="qkv-v">V</span>.
 
 **Première lecture :** suivez le passage des scores aux poids, puis des poids à la sortie. Gardez ces trois objets distincts.
 
@@ -49,7 +49,7 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
 <div class="pipeline-stepper" role="group" aria-label="Étapes du calcul de l’attention avec masque éventuel">
   <a class="step-item" href="queries-keys-values.qmd">Q, K, V</a>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item">Scores QKᵀ</span>
+  <span class="step-item">Scores <span class="qkv-q">Q</span><span class="qkv-k">K</span>ᵀ</span>
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item">Mise à l’échelle</span>
   <span class="step-arrow" aria-hidden="true">→</span>
@@ -57,7 +57,7 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item active">Softmax par requête</span>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item">Somme pondérée de V</span>
+  <span class="step-item">Somme pondérée de <span class="qkv-v">V</span></span>
 </div>
 
 ## Le calcul d'un seul regard
@@ -67,18 +67,18 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
     <source media="(max-width: 600px)" srcset="../images/attention-calculation-flow-fr-mobile.svg">
     <img src="../images/attention-calculation-flow.svg" alt="Q et K produisent les scores QKᵀ mis à l’échelle par √dₖ ; un masque éventuel intervient avant le softmax ligne par ligne. Les poids A obtenus et les valeurs V alimentent ensemble l’agrégation O = AV." style="width:100%;height:auto">
   </picture>
-  <figcaption>Deux chemins se rejoignent : Q et K déterminent les poids, tandis que V fournit le contenu agrégé. Les scores bruts, les poids normalisés et la sortie sont trois objets différents ; pour chaque ligne non vide, les poids autorisés somment à 1.</figcaption>
+  <figcaption>Deux chemins se rejoignent : <span class="qkv-q">Q</span> et <span class="qkv-k">K</span> déterminent les poids, tandis que <span class="qkv-v">V</span> fournit le contenu agrégé. Les scores bruts, les poids normalisés et la sortie sont trois objets différents ; pour chaque ligne non vide, les poids autorisés somment à 1.</figcaption>
 </figure>
 
 ## Calcul en cinq étapes {#calcul-en-cinq-etapes}
 
-Pour une tête, $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$, où $T$ désigne ici la longueur de la séquence.
+Pour une tête, $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$ et $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$, où $T$ désigne ici la longueur de la séquence.
 
 $$
-O=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+O=\operatorname{softmax}\left(\frac{\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top}{\sqrt{d_k}}+M\right)\textcolor{#9b4e3c}{V}.
 $$
 
-Les scores bruts $S=QK^\top$, les scores mis à l’échelle $S'=S/\sqrt{d_k}$, les scores masqués $S''=S'+M$ et les poids $A=\operatorname{softmax}(S'')$ ont tous la forme $T\times T$, comme le masque facultatif $M$. Avec la convention matricielle par lignes adoptée ici, la ligne $i$ correspond à la requête de la position $i$ et la colonne $j$ à la clé de la position $j$ : le softmax est appliqué sur l’axe des clés, indépendamment pour chaque requête. Pour chaque requête, le [softmax](probabilites.qmd#des-logits-à-une-distribution-catégorielle) divise l’exponentielle du score de chaque clé accessible par la somme des exponentielles sur ces clés. Enfin, $O=AV$ est de forme $T\times d_v$.
+Les scores bruts $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, les scores mis à l’échelle $S'=S/\sqrt{d_k}$, les scores masqués $S''=S'+M$ et les poids $A=\operatorname{softmax}(S'')$ ont tous la forme $T\times T$, comme le masque facultatif $M$. Avec la convention matricielle par lignes adoptée ici, la ligne $i$ correspond à la requête de la position $i$ et la colonne $j$ à la clé de la position $j$ : le softmax est appliqué sur l’axe des clés, indépendamment pour chaque requête. Pour chaque requête, le [softmax](probabilites.qmd#des-logits-à-une-distribution-catégorielle) divise l’exponentielle du score de chaque clé accessible par la somme des exponentielles sur ces clés. Enfin, $O=A\textcolor{#9b4e3c}{V}$ est de forme $T\times d_v$.
 
 Ici, $M$ désigne un masque additif strict : $M_{ij}=0$ pour un couple requête-clé autorisé et $M_{ij}=-\infty$ pour un couple interdit. Si aucun masque n'est nécessaire, on omet $M$ (ce qui revient à utiliser une matrice nulle). Dans ce calcul, le masque additif s’applique aux scores mis à l’échelle **avant** le softmax. La leçon suivante, sur le [masque causal](causal-masking.qmd), explique comment construire ce masque et déduire les positions accessibles.
 
@@ -87,7 +87,7 @@ Dans le fil rouge « C'est une bonne situation, ça, scribe ? », suivez la dern
 <details class="attention-computation-step">
 <summary>1 — Comparer les requêtes aux clés</summary>
 
-Le produit $S=QK^\top$ prend deux matrices $Q$ et $K$ de forme $T\times d_k$ et donne une matrice $S$ de forme $T\times T$. Une ligne contient les scores d'une requête face aux $T$ clés.
+Le produit $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ prend deux matrices $\textcolor{#075d65}{Q}$ et $\textcolor{#29478e}{K}$ de forme $T\times d_k$ et donne une matrice $S$ de forme $T\times T$. Une ligne contient les scores d'une requête face aux $T$ clés.
 
 </details>
 
@@ -115,7 +115,7 @@ On applique $A=\operatorname{softmax}(S'')$ ligne par ligne. L'entrée $S''$ et 
 <details class="attention-computation-step">
 <summary>5 — Combiner les valeurs avec ces poids</summary>
 
-Le produit $O=AV$ prend les poids $A$ de forme $T\times T$ et les valeurs $V$ de forme $T\times d_v$. Il donne une sortie $O$ de forme $T\times d_v$, avec une somme pondérée par requête.
+Le produit $O=A\textcolor{#9b4e3c}{V}$ prend les poids $A$ de forme $T\times T$ et les valeurs $\textcolor{#9b4e3c}{V}$ de forme $T\times d_v$. Il donne une sortie $O$ de forme $T\times d_v$, avec une somme pondérée par requête.
 
 </details>
 

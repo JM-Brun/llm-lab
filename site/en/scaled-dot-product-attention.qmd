@@ -39,7 +39,7 @@ Scaled dot-product attention turns learned compatibility scores between queries 
 </div>
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
-Attention is not one indivisible operation: it is the sequence **scores → scaling → optional mask → softmax → aggregation**. Scores compare Q and K; weights are normalized row by row; the output is a weighted combination of V.
+Attention is not one indivisible operation: it is the sequence **scores → scaling → optional mask → softmax → aggregation**. Scores compare <span class="qkv-q">Q</span> and <span class="qkv-k">K</span>; weights are normalized row by row; the output is a weighted combination of <span class="qkv-v">V</span>.
 
 **First pass:** follow the transition from scores to weights, then from weights to the output. Keep these three objects distinct.
 
@@ -49,7 +49,7 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
 <div class="pipeline-stepper" role="group" aria-label="Steps in attention computation, including an optional mask">
   <a class="step-item" href="queries-keys-values.qmd">Q, K, V</a>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item">QKᵀ scores</span>
+  <span class="step-item"><span class="qkv-q">Q</span><span class="qkv-k">K</span>ᵀ scores</span>
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item">Scaling</span>
   <span class="step-arrow" aria-hidden="true">→</span>
@@ -57,7 +57,7 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item active">Softmax per query</span>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item">Weighted sum of V</span>
+  <span class="step-item">Weighted sum of <span class="qkv-v">V</span></span>
 </div>
 
 ## The computation at a glance
@@ -67,18 +67,18 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
     <source media="(max-width: 600px)" srcset="../images/attention-calculation-flow-en-mobile.svg">
     <img src="../images/attention-calculation-flow-en.svg" alt="Q and K produce scores QKᵀ scaled by √dₖ; an optional mask is applied before row-wise softmax. The resulting weights A and values V jointly feed the aggregation O = AV." style="width:100%;height:auto">
   </picture>
-  <figcaption>Two paths meet: Q and K determine the weights, while V supplies the aggregated content. Raw scores, normalized weights, and the output are distinct objects; allowed weights sum to 1 in each non-empty row.</figcaption>
+  <figcaption>Two paths meet: <span class="qkv-q">Q</span> and <span class="qkv-k">K</span> determine the weights, while <span class="qkv-v">V</span> supplies the aggregated content. Raw scores, normalized weights, and the output are distinct objects; allowed weights sum to 1 in each non-empty row.</figcaption>
 </figure>
 
 ## Five computation steps {#five-computation-steps}
 
-For one head, $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$, where $T$ is the sequence length.
+For one head, $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$ and $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$, where $T$ is the sequence length.
 
 $$
-O=\operatorname{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}+M\right)V.
+O=\operatorname{softmax}\left(\frac{\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top}{\sqrt{d_k}}+M\right)\textcolor{#9b4e3c}{V}.
 $$
 
-The raw scores $S=QK^\top$, the scaled scores $S'=S/\sqrt{d_k}$, the masked scores $S''=S'+M$ and the weights $A=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $O=AV$ has shape $T\times d_v$.
+The raw scores $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, the scaled scores $S'=S/\sqrt{d_k}$, the masked scores $S''=S'+M$ and the weights $A=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $O=A\textcolor{#9b4e3c}{V}$ has shape $T\times d_v$.
 
 Here $M$ denotes an additive hard mask: $M_{ij}=0$ for an allowed query-key pair and $M_{ij}=-\infty$ for a disallowed pair. If no mask is needed, omit $M$ (equivalently, use an all-zero matrix). In this computation, the additive mask is applied to scaled scores **before** softmax. The next lesson, on [causal masking](causal-masking.qmd), explains how to construct the mask and identify accessible positions.
 
@@ -87,7 +87,7 @@ In the running example “What have the Romans ever done for us?”, follow the 
 <details class="attention-computation-step">
 <summary>1 — Compare queries with keys</summary>
 
-The product $S=QK^\top$ takes two matrices $Q$ and $K$ of shape $T\times d_k$ and yields a matrix $S$ of shape $T\times T$. Each row contains one query's scores against all $T$ keys.
+The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matrices $\textcolor{#075d65}{Q}$ and $\textcolor{#29478e}{K}$ of shape $T\times d_k$ and yields a matrix $S$ of shape $T\times T$. Each row contains one query's scores against all $T$ keys.
 
 </details>
 
@@ -115,7 +115,7 @@ Apply $A=\operatorname{softmax}(S'')$ row by row. The input $S''$ and output $A$
 <details class="attention-computation-step">
 <summary>5 — Combine the values with these weights</summary>
 
-The product $O=AV$ takes weights $A$ of shape $T\times T$ and values $V$ of shape $T\times d_v$. The output $O$ has shape $T\times d_v$, with one weighted sum per query.
+The product $O=A\textcolor{#9b4e3c}{V}$ takes weights $A$ of shape $T\times T$ and values $\textcolor{#9b4e3c}{V}$ of shape $T\times d_v$. The output $O$ has shape $T\times d_v$, with one weighted sum per query.
 
 </details>
 

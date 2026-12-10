@@ -56,21 +56,21 @@ This example is adapted from [Neha KK](https://medium.com/@nkk18072004/understan
 <strong>Learned Q, K and V projections</strong><span>Three parallel transformations of the same input state</span>
 :::
 ::: {.meta-flow__branches}
-::: {.meta-flow__branch}
-<strong>Q · Query</strong><span>Vector compared with keys</span>
+::: {.meta-flow__branch .qkv-branch .qkv-q}
+<strong><span class="qkv-symbol">Q</span> · Query</strong><span>Vector compared with keys</span>
 :::
-::: {.meta-flow__branch}
-<strong>K · Key</strong><span>Vector compared with queries</span>
+::: {.meta-flow__branch .qkv-branch .qkv-k}
+<strong><span class="qkv-symbol">K</span> · Key</strong><span>Vector compared with queries</span>
 :::
-::: {.meta-flow__branch}
-<strong>V · Value</strong><span>The content that can be aggregated</span>
+::: {.meta-flow__branch .qkv-branch .qkv-v}
+<strong><span class="qkv-symbol">V</span> · Value</strong><span>The content that can be aggregated</span>
 :::
 :::
 ::: {.meta-flow__relation}
-Q and K determine the weights; V provides the content to mix
+<span class="qkv-q">Q</span> and <span class="qkv-k">K</span> determine the weights; <span class="qkv-v">V</span> provides the content to mix
 :::
 ::: {.meta-flow__result}
-<strong>QKᵀ → scores → <a href="scaled-dot-product-attention.qmd#five-computation-steps">weight computation</a></strong>
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → scores → <a href="scaled-dot-product-attention.qmd#five-computation-steps">weight computation</a></strong>
 :::
 ::: {.meta-flow__result}
 <strong>Weights × V → weighted sum → attention output</strong>
@@ -81,11 +81,12 @@ Q and K determine the weights; V provides the content to mix
 
 The three projections are easiest to distinguish by following the flow of information:
 
-- **Q — the query:** what the current position is looking to match in the context;
-- **K — the key:** what each position presents for comparison with a query;
-- **V — the value:** the information carried by that position and available to be transmitted.
+- <span class="qkv-q"><strong>Q — the query:</strong></span> what the current position is looking to match in the context;
+- <span class="qkv-k"><strong>K — the key:</strong></span> what each position presents for comparison with a query;
+- <span class="qkv-v"><strong>V — the value:</strong></span> the information carried by that position and available to be transmitted.
 
-Q and K therefore determine **how attention is distributed**. V supplies **the content that is aggregated** using that distribution. K and V can represent different features: compatibility supports routing, while the value carries the transmitted content. They are learned numerical vectors, not readable labels or ready-made answers.
+
+<span class="qkv-q">Q</span> and <span class="qkv-k">K</span> therefore determine **how attention is distributed**. <span class="qkv-v">V</span> supplies **the content that is aggregated** using that distribution. K and V can represent different features: compatibility supports routing, while the value carries the transmitted content. They are learned numerical vectors, not readable labels or ready-made answers.
 
 ::: {.callout-tip title="Another intuition: a recommendation system"}
 Imagine a system that compares a request with several candidate items, then combines information from those items according to the resulting weights:
@@ -123,9 +124,9 @@ For a sequence of $T$ positions, write $X\in\mathbb{R}^{T\times d_{model}}$:
 
 $$
 \begin{aligned}
-Q &= XW_Q,\\
-K &= XW_K,\\
-V &= XW_V.
+\textcolor{#075d65}{Q} &= X\textcolor{#075d65}{W_Q},\\
+\textcolor{#29478e}{K} &= X\textcolor{#29478e}{W_K},\\
+\textcolor{#9b4e3c}{V} &= X\textcolor{#9b4e3c}{W_V}.
 \end{aligned}
 $$
 
@@ -133,8 +134,8 @@ The matrices $W_Q$, $W_K$, and $W_V$ are **distinct but learned jointly**. They 
 
 With $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ and $W_V\in\mathbb{R}^{d_{model}\times d_v}$, the outputs have these shapes:
 
-- $Q,K\in\mathbb{R}^{T\times d_k}$;
-- $V\in\mathbb{R}^{T\times d_v}$.
+- $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$;
+- $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$.
 
 Each row corresponds to one position. The same projection matrices are applied at every position, while the input representations vary. The dimensions $d_k$ and $d_v$ need not be equal; optional biases are omitted here. This shared provenance is specific to self-attention; in [cross-attention](cross-attention.qmd), Q comes from the querying stream, while K and V come from the stream being queried. To trace these projections in the block implementation, see the [guided Transformer-block walkthrough](transformer-block-walkthrough.qmd); general dimension and axis conventions are covered in the [tensor reference](tensors.qmd).
 
@@ -143,9 +144,10 @@ Each row corresponds to one position. The same projection matrices are applied a
 
 The functional distinction is simple but fundamental:
 
-- **Q and K** determine compatibility scores, then attention weights;
-- **V** supplies the vectors combined using those weights;
-- changing V alone therefore leaves the weights unchanged, even though the aggregated content may change.
+- <span class="qkv-q"><strong>Q</strong></span> and <span class="qkv-k"><strong>K</strong></span> determine compatibility scores, then attention weights;
+- <span class="qkv-v"><strong>V</strong></span> supplies the vectors combined using those weights;
+- changing <span class="qkv-v"><strong>V</strong></span> alone therefore leaves the weights unchanged, even though the aggregated content may change.
+
 
 The weights are not a universal measure of semantic relevance, and attention is not nearest-neighbour search in the initial embedding space: it operates on learned projections. The limits of this interpretation and the gradient paths are developed in the [advanced Q/K/V deep dive](queries-keys-values-advanced.qmd).
 
