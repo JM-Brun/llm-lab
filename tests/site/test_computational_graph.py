@@ -293,8 +293,8 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     assert "V×d" in output_head["descriptions"]["en"]
     assert "transposée" in output_head["descriptions"]["fr"]
     assert "transpose" in output_head["descriptions"]["en"]
-    assert "untied" in output_head["descriptions"]["en"]
-    assert "distincts de la matrice d'embeddings E" in output_head["descriptions"]["fr"]
+    assert "separate from embedding matrix E" in output_head["descriptions"]["en"]
+    assert "distincts de la matrice E" in output_head["descriptions"]["fr"]
 
     expected_edges = {
         "e-vocabulary-id-encoding": ("token-vocabulary", "consumes", "token-id-encoding"),
