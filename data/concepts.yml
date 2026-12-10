@@ -1068,6 +1068,63 @@ concepts:
     domains: [probabilistic-foundations-training, text-tokenization]
     resources: [fr/advent-calendar-story-day-01, en/advent-calendar-story-day-01, fr/lexical-richness-deep-dive, en/lexical-richness-deep-dive]
 
+
+  - id: dot-product
+    importance: supporting
+    labels: {fr: "Produit scalaire", en: "Dot product"}
+    definitions:
+      fr: >-
+        Opération qui associe à deux vecteurs réels de même dimension la somme des produits
+        de leurs composantes correspondantes. Dans les coordonnées usuelles, elle définit
+        le produit intérieur euclidien ; elle ne désigne pas toute forme abstraite de produit intérieur.
+      en: >-
+        Operation that maps two real vectors of the same dimension to the sum of the products
+        of their corresponding components. In standard coordinates, it defines the Euclidean
+        inner product; it does not denote every abstract form of inner product.
+    domains: [mathematical-tools-geometry]
+    resources:
+      - fr/scaled-dot-product-attention
+      - en/scaled-dot-product-attention
+      - fr/attention-score-scaling
+      - en/attention-score-scaling
+      - fr/cosine-similarity
+      - en/cosine-similarity
+  - id: cosine-similarity
+    importance: supporting
+    labels: {fr: "Similarité cosinus", en: "Cosine similarity"}
+    definitions:
+      fr: >-
+        Mesure l'alignement angulaire de deux vecteurs non nuls en rapportant leur produit
+        scalaire euclidien au produit de leurs normes euclidiennes. Elle neutralise l'effet
+        de l'échelle positive des vecteurs et ne constitue pas, à elle seule, une mesure de
+        similarité sémantique.
+      en: >-
+        Measures the angular alignment of two non-zero vectors by dividing their Euclidean
+        dot product by the product of their Euclidean norms. It is invariant to positive
+        rescaling of the vectors and is not, by itself, a measure of semantic similarity.
+    domains: [mathematical-tools-geometry]
+    resources:
+      - fr/cosine-similarity
+      - en/cosine-similarity
+      - fr/embedding-space
+      - en/embedding-space
+  - id: scaling-laws
+    importance: supporting
+    labels: {fr: "Lois d'échelle", en: "Scaling laws"}
+    definitions:
+      fr: >-
+        Régularités empiriques reliant, dans des régimes expérimentaux déterminés, les ressources
+        d'entraînement — notamment paramètres, données et calcul — à une mesure de performance
+        telle que la perte. Leur portée dépend du protocole et ne constitue ni une loi universelle
+        ni une relation causale au-delà du domaine étudié.
+      en: >-
+        Empirical regularities relating training resources — notably parameters, data, and compute —
+        to a performance measure such as loss within specified experimental regimes. Their scope
+        depends on the protocol; they are neither universal laws nor causal relationships beyond
+        the studied domain.
+    domains: [scale-research]
+    resources: [fr/scaling-laws, en/scaling-laws]
+
 relation_types:
   represented-by:
     direction: directed
@@ -1208,6 +1265,10 @@ relation_types:
       en: "The source is a model, empirical law, or bounded construction that approximates selected aspects of the target’s behaviour without being identical to it; the scope and assumptions of the approximation must be explicit."
 
 relations:
+
+  - {from: dot-product, type: part-of, to: scaled-dot-product-attention}
+  - {from: dot-product, type: part-of, to: cosine-similarity}
+
 
   - {from: tokenizer, type: applies-to, to: tokenization}
   - {from: tokenizer-pipeline, type: part-of, to: tokenizer}
