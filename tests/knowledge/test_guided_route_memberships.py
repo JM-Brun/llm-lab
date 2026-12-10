@@ -65,10 +65,9 @@ def test_membership_projection_preserves_core_optional_and_multiple_contexts(
     # not to the conceptual Theory route.
     assert f"{language}/training-examples" not in memberships
 
+    # The architecture comparison is now a Deepen resource, not a guided-route member.
     optional_page = f"{language}/transformer-architectures"
-    assert [(item.stage_id, item.role) for item in memberships[optional_page]] == [
-        ("orientation", "optional")
-    ]
+    assert optional_page not in memberships
 
     core_page = f"{language}/embedding-space"
     assert [(item.stage_id, item.role) for item in memberships[core_page]] == [

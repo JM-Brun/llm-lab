@@ -2,8 +2,6 @@
 - **Fondements mathématiques**
   - [Fondements mathématiques](foundations.html)
 - **Comprendre les LLM**
-  - Architectures et variantes (facultatif)
-    - [Architectures Transformer : encodeur, encodeur-décodeur et décodeur](transformer-architectures.html)
   - [Panorama : qu’est-ce qu’un LLM ?](llm-overview.html)
   - [Pourquoi représenter le langage numériquement ?](language-representation.html)
   - [Du texte aux tokens : représenter le langage](text-data.html)
@@ -89,6 +87,7 @@
       - [La passe avant (\*forward pass\*)](forward-pass.html)
       - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.html)
       - [Q/K/V : formulation mathématique et variantes](queries-keys-values-advanced.html)
+      - [Architectures Transformer : encodeur, encodeur-décodeur et décodeur](transformer-architectures.html)
       - [Attention croisée : faire communiquer deux séquences](cross-attention.html)
       - [Architectures multimodales : comprendre et générer](multimodal-architectures.html)
       - [RoPE : géométrie, dérivation et limites](rope.html)

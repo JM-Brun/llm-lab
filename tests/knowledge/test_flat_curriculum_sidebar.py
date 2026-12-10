@@ -121,29 +121,10 @@ def test_understand_and_review_sidebars_are_flat_canonical_projections(
     expected_review.extend(extra_review_pages)
 
     assert _direct_page_paths(understand["contents"]) == expected_understand
-    optional_title = (
-        "Architectures et variantes (facultatif)"
-        if language == "fr"
-        else "Architecture comparison (optional)"
-    )
     optional_sections = [
         item for item in understand["contents"] if isinstance(item, dict) and "section" in item
     ]
-    assert optional_sections == [
-        {
-            "section": optional_title,
-            "contents": [
-                {
-                    "text": (
-                        "Comparer les architectures Transformer"
-                        if language == "fr"
-                        else "Compare Transformer architectures"
-                    ),
-                    "href": f"{language}/transformer-architectures.qmd",
-                }
-            ],
-        }
-    ]
+    assert optional_sections == []
     assert _page_paths(review["contents"]) == expected_review
     assert all(
         isinstance(item, dict) and set(item) == {"text", "href"}
@@ -183,11 +164,15 @@ def test_foundational_lessons_are_not_misclassified_as_deep_dive_or_core_sidebar
     # These pages are foundational Understand lessons, not optional deep dives.
     # The Deepen hub may point to them as related lessons without reclassifying
     # them or adding them to the Deepen sidebar.
-    for slug in ("transformer-architectures", "llm-limits", "post-training"):
+    for slug in ("llm-limits", "post-training"):
         path = f"{language}/{slug}.qmd"
         assert path not in core_paths
         assert path not in deepen_paths
         assert f"({slug}.qmd)" in editorial_hub
+
+    architecture_path = f"{language}/transformer-architectures.qmd"
+    assert architecture_path not in core_paths
+    assert architecture_path in deepen_paths
 
     assert f"{language}/experience-information-theory.qmd" in practice_paths
     assert f"{language}/experience-information-theory.qmd" not in core_paths

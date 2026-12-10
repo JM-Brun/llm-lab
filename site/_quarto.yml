@@ -469,10 +469,6 @@ website:
               href: fr/contextualized-representations.qmd
             - text: "Transformer"
               href: fr/transformer.qmd
-            - section: "Architectures et variantes (facultatif)"
-              contents:
-                - text: "Comparer les architectures Transformer"
-                  href: fr/transformer-architectures.qmd
             - text: "Requêtes, clés, valeurs"
               href: fr/queries-keys-values.qmd
             - text: "Calcul de l’attention"
@@ -670,6 +666,7 @@ website:
                     - fr/forward-pass.qmd
                     - fr/contextualized-representations-advanced.qmd
                     - fr/queries-keys-values-advanced.qmd
+                    - fr/transformer-architectures.qmd
                     - fr/cross-attention.qmd
 
                     - fr/multimodal-architectures.qmd
@@ -754,10 +751,6 @@ website:
               href: en/contextualized-representations.qmd
             - text: "Transformer"
               href: en/transformer.qmd
-            - section: "Architecture comparison (optional)"
-              contents:
-                - text: "Compare Transformer architectures"
-                  href: en/transformer-architectures.qmd
             - text: "Queries, keys, values"
               href: en/queries-keys-values.qmd
             - text: "Attention computation"
@@ -955,6 +948,7 @@ website:
                     - en/forward-pass.qmd
                     - en/contextualized-representations-advanced.qmd
                     - en/queries-keys-values-advanced.qmd
+                    - en/transformer-architectures.qmd
                     - en/cross-attention.qmd
 
                     - en/multimodal-architectures.qmd

@@ -30,7 +30,6 @@ Situer le contexte et les paramètres du modèle. Suivre deux tours de générat
 
 **Ressources facultatives**
 
-- [Architectures Transformer : encodeur, encodeur-décodeur et décodeur](transformer-architectures.html)
 - [Objectif d'entraînement : garanties et limites](llm-limits.html)
 - [De GPT-2 aux systèmes LLM contemporains](llm-evolution.html)
 - [Next-Concept Modeling : générer par niveaux de représentation](next-concept-modeling.html)

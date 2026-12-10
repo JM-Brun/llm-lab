@@ -62,7 +62,7 @@ Le calendrier conserve une histoire centrale et autonome ; il ne doit pas absorb
 
 **Point d'entrée :** commencez par [l'attention à produit scalaire](scaled-dot-product-attention.qmd) ; les variantes et dérivations ci-dessous restent facultatives.
 
-**Leçon fondamentale associée :** [Architectures Transformer : encodeur, encodeur-décodeur et décodeur](transformer-architectures.qmd) — compare les trois grandes configurations et leurs flux d'information ; ce cours Understand n'est pas un approfondissement spécialisé.
+**Repère architectural :** [Comparer les architectures Transformer](transformer-architectures.qmd) — une comparaison transversale des configurations encodeur seul, encodeur-décodeur et décodeur seul. À consulter lorsque la question du rôle de l'encodeur ou du choix d'architecture se pose ; cette lecture n'est pas un prérequis au parcours principal.
 
 - [Pourquoi mettre les scores d'attention à l'échelle ?](attention-score-scaling.qmd) — variance des produits scalaires sous hypothèses gaussiennes, concentration du softmax et limites du facteur $\sqrt{d_k}$.
 - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.qmd) — formalisation du contexte accessible, des masques et de l'évolution des états cachés.

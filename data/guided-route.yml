@@ -32,8 +32,8 @@ stages:
         objects: ["concept:next-token-prediction", "concept:autoregressive-generation"]
         outcome: {fr: "Suivre deux tours de prédiction et de réinjection", en: "Trace two rounds of prediction and feedback"}
     optional_pages:
-      fr: [fr/transformer-architectures, fr/llm-limits, fr/llm-evolution, fr/next-concept-modeling]
-      en: [en/transformer-architectures, en/llm-limits, en/llm-evolution, en/next-concept-modeling]
+      fr: [fr/llm-limits, fr/llm-evolution, fr/next-concept-modeling]
+      en: [en/llm-limits, en/llm-evolution, en/next-concept-modeling]
 
   - id: text-input
     title:

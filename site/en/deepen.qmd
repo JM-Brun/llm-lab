@@ -61,7 +61,7 @@ The calendar keeps one central, self-contained story; it should not absorb long 
 
 **Start here:** begin with [scaled dot-product attention](scaled-dot-product-attention.qmd); the variants and derivations below are optional extensions.
 
-**Related core lesson:** [Transformer architectures: encoder, encoder–decoder, and decoder](transformer-architectures.qmd) — compares the three main configurations and their information flow; this Understand lesson is not a specialist deep dive.
+**Architectural reference:** [Compare Transformer architectures](transformer-architectures.qmd) — a cross-cutting comparison of encoder-only, encoder–decoder, and decoder-only configurations. Consult it when the role of an encoder or the choice of architecture becomes relevant; it is not a prerequisite for the main learning path.
 
 - [Why scale attention scores?](attention-score-scaling.qmd) — dot-product variance under Gaussian assumptions, softmax concentration, and the limits of the $\sqrt{d_k}$ factor.
 - [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.qmd) — formalizing accessible context, masks, and hidden-state evolution.
