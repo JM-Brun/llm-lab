@@ -1,7 +1,7 @@
 ---
 title: "Exercices — Position et encodage positionnel"
-subtitle: "Questions de vérification, exercices et corrigés"
-description-meta: "Questions de vérification et exercices associés à la leçon Position et encodage positionnel."
+subtitle: "Exercices de transfert et corrigés"
+description-meta: "Exercices de transfert sur la position, l'extrapolation et le masque causal."
 keywords: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-exercises", "level:applied", "language:fr", "status:published"]
 lang: fr
 ---
@@ -9,9 +9,9 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/positional-encoding-exercises"
-summary: "Questions de vérification et exercices associés à la leçon Position et encodage positionnel."
-scope: "Regroupe les questions et exercices corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle ni la fiche de révision dédiée."
-purpose: "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon."
+summary: "Exercices de transfert corrigés sur la position et l'encodage positionnel."
+scope: "Regroupe les exercices de transfert de la leçon correspondante, sans dupliquer les rappels conceptuels de la fiche de révision dédiée."
+purpose: "Appliquer les distinctions entre position, extrapolation et visibilité causale à des cas contrôlés."
 suggested_route:
   previous: null
   next: null
@@ -28,16 +28,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:positional-encoding-e
 
 Des exercices formatifs mobilisent cette page dans la [collection Transformer](../exercises.qmd#transformer).
 
-1. RoPE ajoute-t-il un vecteur de position aux plongements des tokens ?
-
-<details>
-<summary>Afficher la réponse</summary>
-
-Non. RoPE applique des rotations dépendant de la position aux vecteurs requête et clé, après projection et avant le produit scalaire des scores. C'est un mécanisme relatif, distinct des encodages absolus ajoutés aux représentations d'entrée.
-
-</details>
-
-2. La formule sinusoïdale permet de calculer un vecteur pour une position jamais rencontrée pendant l'entraînement. Peut-on en conclure que le modèle généralisera correctement à cette longueur ?
+1. La formule sinusoïdale permet de calculer un vecteur pour une position jamais rencontrée pendant l'entraînement. Peut-on en conclure que le modèle généralisera correctement à cette longueur ?
 
 <details>
 <summary>Afficher la réponse</summary>
@@ -46,7 +37,7 @@ Non. La formule définit un signal pour cette position, mais le modèle doit enc
 
 </details>
 
-Vous avez compris cette étape si vous pouvez expliquer le rôle de RoPE après projection, distinguer un signal sinusoïdal calculable d'une extrapolation effectivement apprise, et analyser ce que le masque causal permet ou non de distinguer dans les deux exercices de transfert ci-dessous.
+Vous avez compris cette étape si vous pouvez distinguer un signal sinusoïdal calculable d'une extrapolation effectivement apprise, et analyser ce que le masque causal permet ou non de distinguer dans les deux exercices de transfert ci-dessous.
 
 ## Suivre un token à rang fixe {#ex-causal-prefix-order}
 
