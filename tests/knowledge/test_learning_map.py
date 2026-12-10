@@ -1323,8 +1323,10 @@ def test_foundations_destination_is_localized_and_appended_after_existing_destin
     assert copy["en"]["destinations"]["foundations"] == "Foundations"
     script = RENDERERS["PROGRESSIVE_MAP_TEMPLATE"]
     destination_order = (
-        'var DESTINATIONS = ["orient", "understand", "review", "build", '
-        '"deepen", "practice", "reference", "foundations"];'
+        'var DESTINATIONS = [\\n'
+        '    "orient", "understand", "review", "build",\\n'
+        '    "deepen", "practice", "reference", "foundations"\\n'
+        '  ];'
     )
     assert destination_order in script
     assert MODULE["COLUMN_ORDER"]["foundations"] == 7
