@@ -45,7 +45,8 @@ The expected values above describe the GPT-2 vocabulary contract; they are
 revision, the tiktoken version and the tokenizer asset SHA-256. The repository
 and revision identify the snapshot the validator is intended to check; they do
 not independently prove where a local file came from. Preserve the pinned
-download URL and hash with the report. Archive it and the command output
+download URL and hash with the report; the URL records the intended source,
+while the hash identifies the exact local bytes that were checked. Archive it and the command output
 alongside the checkpoint parity report. The two reports must identify the same
 expected repository and revision before they can be treated as evidence for
 one model snapshot.
