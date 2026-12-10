@@ -75,13 +75,13 @@ Cet exemple est adapté de [Neha KK](https://medium.com/@nkk18072004/understandi
   <span class="attention-color-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
 </div>
 ::: {.meta-flow__result .attn-result--scores}
-<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → <span class="attn-score">scores S</span> : compatibilité</strong>
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → compatibilité → <span class="attn-score">scores S</span></strong>
 :::
 ::: {.meta-flow__result .attn-result--weights}
 <strong>Softmax → <span class="attn-weights">poids A</span></strong>
 :::
 ::: {.meta-flow__result .attn-result--output}
-<strong><span class="attn-weights">Poids A</span> × <span class="qkv-v">V</span> → <span class="attn-output">agrégation et sortie O</span></strong>
+<strong><span class="attn-weights">Poids A</span> × <span class="qkv-v">V</span> → agrégation → <span class="attn-output">sortie O</span></strong>
 :::
 ::::
 
