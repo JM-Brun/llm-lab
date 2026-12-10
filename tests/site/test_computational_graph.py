@@ -273,6 +273,50 @@ def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> No
     assert checked_models > 0
 
 
+def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
+    """Keep tokenizer IDs, embedding rows, and vocabulary logits dimensionally aligned."""
+    registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
+    data = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in data["nodes"]}
+    edges = {edge["id"]: edge for edge in data["edges"]}
+    views = {view["id"]: view for view in data["views"]}
+
+    vocabulary = nodes["token-vocabulary"]
+    embedding = nodes["token-embedding-matrix"]
+    output_head = nodes["vocabulary-projection-parameters"]
+    output_projection = nodes["vocabulary-projection"]
+
+    assert "cardinality V" in vocabulary["descriptions"]["en"]
+    assert "cardinalité V" in vocabulary["descriptions"]["fr"]
+    assert "V×d" in embedding["descriptions"]["fr"]
+    assert "V×d" in embedding["descriptions"]["en"]
+    assert "d×V" in output_head["descriptions"]["fr"]
+    assert "d×V" in output_head["descriptions"]["en"]
+    assert "untied" in output_head["descriptions"]["en"]
+    assert "distincts de la matrice d'embeddings E" in output_head["descriptions"]["fr"]
+
+    expected_edges = {
+        "e-vocabulary-id-encoding": ("token-vocabulary", "consumes", "token-id-encoding"),
+        "e-vocabulary-embedding-rows": ("token-vocabulary", "conditions", "token-embedding-matrix"),
+        "e-vocabulary-output-dimension": ("token-vocabulary", "conditions", "vocabulary-projection"),
+        "e-vocabulary-output-parameters": ("token-vocabulary", "conditions", "vocabulary-projection-parameters"),
+        "e-output-head-parameters": ("vocabulary-projection-parameters", "consumes", "vocabulary-projection"),
+        "e-vocabulary-distribution-support": ("token-vocabulary", "conditions", "next-token-distribution"),
+    }
+    for edge_id, expected in expected_edges.items():
+        edge = edges[edge_id]
+        assert (edge["from"], edge["type"], edge["to"]) == expected
+
+    assert {"token-vocabulary", "vocabulary-projection-parameters"}.issubset(
+        views["representation-pipeline"]["nodes"]
+    )
+    assert {"e-vocabulary-embedding-rows", "e-vocabulary-output-parameters", "e-output-head-parameters"}.issubset(
+        views["representation-pipeline"]["edges"]
+    )
+    assert "token-vocabulary" in views["persistent-spine"]["nodes"]
+    assert "e-vocabulary-id-encoding" in views["persistent-spine"]["edges"]
+
+
 def test_embedding_and_qkv_parameter_matrices_are_distinct_from_activations() -> None:
     """Keep learned matrix nodes separate from lookup/projection outputs."""
     registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
