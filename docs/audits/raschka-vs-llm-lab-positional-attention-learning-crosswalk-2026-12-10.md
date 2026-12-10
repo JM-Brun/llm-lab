@@ -12,6 +12,7 @@ This report reuses, rather than replaces, the existing evidence:
 - Chapter 4 source audit: [#98](https://github.com/JM-Brun/llm-lab/issues/98), including learned absolute position embeddings, GPT assembly, shape contracts and the distinction between conceptual coverage and an end-to-end implementation.
 - Project-level synthesis: [Raschka project-level pedagogical audit](raschka-project-level-pedagogical-audit-2026-12-03.md).
 - Existing cross-source Q/K/V dossier: [Q/K/V source collection](../source-reviews/qkv-source-collection.md), including the [Q/K/V learning-graph comparison](../source-reviews/qkv-learning-graph-comparison-2026-11.md).
+- Existing positional-source synthesis: [Positional encoding: source compilation and editorial model](../source-syntheses/positional-encoding-source-synthesis-2026-11-26.md), which consolidates primary sources and pedagogical/implementation references, including Raschka's separate 2026 positional-embeddings article. This article is distinct from the book and its Chapter 4 baseline.
 - Separate Raschka implementation tutorial review: [Understanding and Coding Self-Attention (2024)](../source-reviews/raschka-understanding-coding-self-attention-2024.md). This magazine article is a distinct source, not the book or repository.
 
 LLM Lab evidence is taken from the canonical bilingual lessons and current architecture documents: [positional encoding](../../site/fr/positional-encoding.qmd), [Q/K/V](../../site/fr/queries-keys-values.qmd), [scaled dot-product attention](../../site/fr/scaled-dot-product-attention.qmd), [learning path](../learning-path.md), [canonical computational spine](../canonical-computational-spine.md), and the [Build roadmap #78](https://github.com/JM-Brun/llm-lab/issues/78).
@@ -80,7 +81,7 @@ It then compares different ways to make positional information available:
 
 The lesson also separates **positional information** from **causal visibility**. A causal mask restricts which positions can be consulted; it is not interchangeable with a positional encoding.
 
-This broader comparison is not a replacement for the Build choice. It teaches why the mechanism exists, which design families solve related problems, and where each family enters the computation.
+This broader comparison is supported by the existing positional-source synthesis and its primary-source reviews, not by attributing every listed family to the book. It is not a replacement for the Build choice. It teaches why the mechanism exists, which design families solve related problems, and where each family enters the computation.
 
 ### 3.3 Comparative crosswalk
 
