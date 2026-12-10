@@ -55,7 +55,7 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
 <div class="pipeline-stepper" role="group" aria-label="Étapes du calcul de l’attention avec masque éventuel">
   <a class="step-item" href="queries-keys-values.qmd">Q, K, V</a>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item attn-step--scores">Scores S · <span class="qkv-q">Q</span><span class="qkv-k">K</span>ᵀ</span>
+  <span class="step-item attn-step--scores">Scores <span class="attn-score">S</span> · <span class="qkv-q">Q</span><span class="qkv-k">K</span>ᵀ</span>
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item">Mise à l’échelle</span>
   <span class="step-arrow" aria-hidden="true">→</span>
@@ -63,7 +63,7 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item active attn-step--weights">Softmax → <span class="attn-weights">poids A</span></span>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item attn-step--output"><span class="attn-weights">Poids A</span> × <span class="qkv-v">V</span> → sortie O</span>
+  <span class="step-item attn-step--output"><span class="attn-weights">Poids A</span> × <span class="qkv-v">V</span> → <span class="attn-output">sortie O</span></span>
 </div>
 
 ## Le calcul d'un seul regard
