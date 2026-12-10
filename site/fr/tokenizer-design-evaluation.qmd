@@ -107,17 +107,17 @@ Pour mesurer une compression sans perte, il faut comparer deux représentations 
 
 À la position $i$, notons $t_i$ le token observé et $c_i$ le **contexte**, c'est-à-dire le préfixe de tokens effectivement fourni au modèle pour prédire $t_i$ : le prompt initial et les tokens déjà observés de la continuation qui restent dans sa fenêtre de contexte. Les paramètres du modèle sont notés $\theta$. Le modèle attribue à $t_i$ une **probabilité conditionnelle** $P_\theta(t_i\mid c_i)$ : c'est la probabilité prédite de ce token sachant ce préfixe, et non une fréquence brute dans le corpus. Pour un contexte donné, les probabilités des tokens du vocabulaire du tokenizer forment une distribution dont la somme vaut 1 ; cette distribution est obtenue à partir des logits par la softmax (voir [Probabilités et softmax](probabilites.qmd)). Le **surprisal** de l'observation est alors :
 
-$
+$$
 I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
-$
+$$
 
 Le logarithme en base 2 fixe l'unité : une probabilité de $1/2$ correspond à 1 bit ; une probabilité de $1/8$ correspond à 3 bits. Plus le token observé était improbable selon le modèle, plus son surprisal est élevé. Il s'agit d'une **longueur idéale de code attribuée par le modèle**, pas du nombre de bits occupés par l'ID du token dans un fichier ni, à lui seul, de la longueur réelle d'un flux compressé.
 
 Pour une continuation de $T$ tokens, si $c_0$ désigne le contexte initial (le prompt), le contexte s'allonge après chaque observation et les probabilités sont conditionnelles successives :
 
-$
+$$
 L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_0,t_{<i}).
-$
+$$
 
 Ici, $t_{<i}$ désigne les tokens précédents de la continuation, soit $t_1,\ldots,t_{i-1}$. Cette somme découle de la règle de chaîne des probabilités ; elle ne suppose pas que les tokens soient indépendants. Elle mesure la longueur idéale de la continuation **conditionnellement au prompt** : si le prompt lui-même doit être transmis, son coût doit être ajouté. Un codeur entropique, par exemple arithmétique, peut produire un flux dont la longueur approche cette quantité, avec des surcoûts de codage. Le décodeur doit disposer du même modèle, du même tokenizer et des mêmes conventions. Si ces éléments doivent être transmis avec le texte, leur coût doit aussi entrer dans le bilan. Pour reprendre les notions dans l'ordre : [Probabilités et softmax](probabilites.qmd) explique la distribution du prochain token ; [Mesurer l'inattendu](surprisal-information-content.qmd) développe le surprisal et sa distinction avec l'entropie ; la [fiche de révision sur la compression et les LLM](compression-revision.qmd) rassemble les conditions du codage prédictif.
 
