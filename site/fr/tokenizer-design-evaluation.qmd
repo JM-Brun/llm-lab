@@ -48,7 +48,14 @@ Le bon tokenizer ne minimise pas un compteur isolé : il équilibre longueur des
 
 *Calendrier de l’Avent 2026 · Porte 3 · environ 18 minutes*
 
-> **Prérequis** — Aucun prérequis technique n’est nécessaire pour suivre la comparaison des tokenizers : il suffit de distinguer le texte source de la séquence de tokens qu’un modèle reçoit ; la page [Données textuelles](text-data.qmd) présente le pipeline. Pour comprendre précisément le passage sur la compression prédictive, deux notions supplémentaires sont utiles : la [distribution de probabilité du prochain token](probabilites.qmd), puis le [surprisal d’un token observé](surprisal-information-content.qmd). Ce sont des approfondissements ciblés, pas des prérequis à toute la page.
+> **Prérequis et parcours de lecture**
+> - **Socle minimal :** distinguer le texte source, les tokens et leurs IDs ; voir [Du texte aux tokens](text-data.qmd).
+> - **Segmentation :** [Stratégies de tokenisation](tokenization-strategies.qmd) est une lecture recommandée pour comprendre comment les frontières et le vocabulaire sont construits, mais la comparaison commence par rappeler les notions utiles.
+> - **Coûts d'architecture :** les notions d'[embeddings](embedding-space.qmd) et de [logits](logits.qmd) sont rappelées dans la section concernée ; leurs pages dédiées apportent le détail.
+> - **Compression prédictive :** pour comprendre le surprisal, lire d'abord [Probabilités et softmax](probabilites.qmd), puis [Mesurer l'inattendu](surprisal-information-content.qmd).
+> - **Comparaison en octets :** [Unicode, UTF-8 et normalisation](unicode-text.qmd) est utile pour approfondir les différences entre caractères et octets.
+>
+> Les notions de mesure et les grandeurs utilisées sont définies au fil de la page : aucun cours préalable de statistique ou de théorie de l'information n'est requis pour suivre son argument principal.
 
 ::: {.callout-note .learning-outcomes collapse="true" title="Objectifs d’apprentissage"}
 À l’issue de cette page, vous pourrez :
@@ -98,7 +105,7 @@ Ce calcul mesure une **densité de segmentation** : combien de tokens sont néce
 
 Pour mesurer une compression sans perte, il faut comparer deux représentations binaires du même contenu : par exemple, le texte UTF-8 initial et le flux binaire effectivement produit par un compresseur. En compression prédictive, le codeur s'appuie sur un **modèle probabiliste** qui attribue une probabilité au prochain token.
 
-À la position $i$, notons $t_i$ le token observé et $c_i$ le **contexte**, c'est-à-dire la séquence des tokens déjà connus avant cette position (le prompt, puis les tokens précédents de la continuation). Le modèle attribue à ce token une **probabilité conditionnelle** $P_\theta(t_i\mid c_i)$ : elle dépend du contexte et les probabilités de tous les tokens possibles, dans ce même contexte, forment une distribution dont la somme vaut 1. Le **surprisal** de l'observation est alors :
+À la position $i$, notons $t_i$ le token observé et $c_i$ le **contexte**, c'est-à-dire la séquence des tokens déjà connus avant cette position (le prompt, puis les tokens précédents de la continuation). Le modèle, dont les paramètres sont notés $\theta$, attribue à ce token une **probabilité conditionnelle** $P_\theta(t_i\mid c_i)$ : elle dépend du contexte et les probabilités de tous les tokens possibles, dans ce même contexte, forment une distribution dont la somme vaut 1. Le **surprisal** de l'observation est alors :
 
 $
 I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
@@ -106,7 +113,7 @@ $
 
 Le logarithme en base 2 fixe l'unité : une probabilité de $1/2$ correspond à 1 bit ; une probabilité de $1/8$ correspond à 3 bits. Plus le token observé était improbable selon le modèle, plus son surprisal est élevé. Il s'agit d'une **longueur idéale de code attribuée par le modèle**, pas du nombre de bits occupés par l'ID du token dans un fichier ni, à lui seul, de la longueur réelle d'un flux compressé.
 
-Pour une continuation de $T$ tokens, le contexte s'allonge après chaque observation et les probabilités sont conditionnelles successives :
+Pour une continuation de $T$ tokens, si $c_0$ désigne le contexte initial (le prompt), le contexte s'allonge après chaque observation et les probabilités sont conditionnelles successives :
 
 $
 L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_0,t_{<i}).
@@ -114,7 +121,7 @@ $
 
 Cette somme découle de la règle de chaîne des probabilités ; elle ne suppose pas que les tokens soient indépendants. Un codeur entropique, par exemple arithmétique, peut produire un flux dont la longueur approche cette quantité, avec des surcoûts de codage. Le décodeur doit disposer du même modèle, du même tokenizer et des mêmes conventions. Si ces éléments doivent être transmis avec le texte, leur coût doit aussi entrer dans le bilan. Pour reprendre les notions dans l'ordre : [Probabilités et softmax](probabilites.qmd) explique la distribution du prochain token ; [Mesurer l'inattendu](surprisal-information-content.qmd) développe le surprisal et sa distinction avec l'entropie ; la [fiche de révision sur la compression et les LLM](compression-revision.qmd) rassemble les conditions du codage prédictif.
 
-Le nombre de tokens ne détermine donc pas à lui seul la longueur du code binaire. Un tokenizer peut produire moins de tokens sans que le flux compressé final soit plus court : les probabilités attribuées aux tokens, la taille du vocabulaire, le codage choisi et les informations auxiliaires comptent également. La [fiche de révision sur la compression et les LLM](compression-revision.qmd) développe le lien entre prédiction, surprisal et codage binaire ; [Mesurer l'inattendu](surprisal-information-content.qmd) définit le surprisal et l'entropie.
+Le nombre de tokens ne détermine donc pas à lui seul la longueur du code binaire. Un tokenizer peut produire moins de tokens sans que le flux compressé final soit plus court : les probabilités attribuées aux tokens, la taille du vocabulaire, le codage choisi et les informations auxiliaires comptent également.
 
 La comparaison en octets dépend aussi de l'encodage du texte. En UTF-8, les caractères ASCII courants occupent un octet, le « é » précomposé en occupe deux, et le symbole « € » en occupe trois. Il faut distinguer les points de code Unicode des caractères perçus : un graphème peut réunir plusieurs points de code. Les octets UTF-8 ne sont ni les tokens ni leurs identifiants. La page [Unicode, UTF-8 et normalisation](unicode-text.qmd) détaille ces différences.
 
