@@ -56,14 +56,14 @@ Cet exemple est adapté de [Neha KK](https://medium.com/@nkk18072004/understandi
 <strong>Projections apprises Q, K et V</strong><span>Trois transformations parallèles du même état d’entrée</span>
 :::
 ::: {.meta-flow__branches}
-::: {.meta-flow__branch}
-<strong>Q · Query</strong><span>Vecteur comparé aux clés</span>
+::: {.meta-flow__branch .qkv-branch .qkv-q}
+<strong><span class="qkv-symbol">Q</span> · Query</strong><span>Vecteur comparé aux clés</span>
 :::
-::: {.meta-flow__branch}
-<strong>K · Key</strong><span>Vecteur comparé aux requêtes</span>
+::: {.meta-flow__branch .qkv-branch .qkv-k}
+<strong><span class="qkv-symbol">K</span> · Key</strong><span>Vecteur comparé aux requêtes</span>
 :::
-::: {.meta-flow__branch}
-<strong>V · Value</strong><span>Le contenu qui pourra être agrégé</span>
+::: {.meta-flow__branch .qkv-branch .qkv-v}
+<strong><span class="qkv-symbol">V</span> · Value</strong><span>Le contenu qui pourra être agrégé</span>
 :::
 :::
 ::: {.meta-flow__relation}
@@ -81,9 +81,10 @@ Q et K déterminent les poids ; V fournit le contenu à mélanger
 
 On peut distinguer les trois projections en suivant le trajet de l'information :
 
-- **Q — la requête :** ce que la position courante cherche à faire correspondre dans le contexte ;
-- **K — la clé :** ce que chaque position présente pour être comparé à la requête ;
-- **V — la valeur :** l'information portée par cette position et susceptible d'être transmise.
+- <span class="qkv-q"><strong>Q — la requête :</strong></span> ce que la position courante cherche à faire correspondre dans le contexte ;
+- <span class="qkv-k"><strong>K — la clé :</strong></span> ce que chaque position présente pour être comparé à la requête ;
+- <span class="qkv-v"><strong>V — la valeur :</strong></span> l’information portée par cette position et susceptible d’être transmise.
+
 
 Q et K servent donc à déterminer **la répartition de l'attention**. V fournit **le contenu agrégé** à l'aide de cette répartition. K et V peuvent représenter des caractéristiques différentes : la compatibilité sert au routage, tandis que la valeur porte le contenu transmis. Ce sont des vecteurs numériques appris, pas des étiquettes lisibles ni des réponses toutes faites.
 
@@ -123,9 +124,9 @@ Pour une séquence de $T$ positions, on écrit $X\in\mathbb{R}^{T\times d_{model
 
 $$
 \begin{aligned}
-Q &= XW_Q,\\
-K &= XW_K,\\
-V &= XW_V.
+\textcolor{#075d65}{Q} &= X\textcolor{#075d65}{W_Q},\\
+\textcolor{#29478e}{K} &= X\textcolor{#29478e}{W_K},\\
+\textcolor{#9b4e3c}{V} &= X\textcolor{#9b4e3c}{W_V}.
 \end{aligned}
 $$
 
@@ -133,8 +134,8 @@ Les matrices $W_Q$, $W_K$ et $W_V$ sont **distinctes, mais apprises conjointemen
 
 Avec $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ et $W_V\in\mathbb{R}^{d_{model}\times d_v}$, les sorties ont les formes suivantes :
 
-- $Q,K\in\mathbb{R}^{T\times d_k}$ ;
-- $V\in\mathbb{R}^{T\times d_v}$.
+- $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$ ;
+- $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$.
 
 Chaque ligne correspond à une position. Les mêmes matrices de projection sont appliquées à toutes les positions, mais les représentations d'entrée varient. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
 
@@ -143,9 +144,10 @@ Chaque ligne correspond à une position. Les mêmes matrices de projection sont 
 
 La distinction fonctionnelle est simple, mais fondamentale :
 
-- **Q et K** déterminent les scores de compatibilité, puis les poids d'attention ;
-- **V** fournit les vecteurs combinés à l'aide de ces poids ;
+- <span class="qkv-q"><strong>Q</strong></span> et <span class="qkv-k"><strong>K</strong></span> déterminent les scores de compatibilité, puis les poids d’attention ;
+- <span class="qkv-v"><strong>V</strong></span> fournit les vecteurs combinés à l’aide de ces poids ;
 - changer V seul ne change donc pas les poids, même si le contenu agrégé peut changer.
+
 
 Les poids ne sont pas une mesure universelle de pertinence sémantique et l'attention n'est pas une recherche du plus proche voisin dans les embeddings initiaux : elle opère sur des projections apprises. Les limites de cette interprétation et les chemins de gradient sont détaillés dans l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
 
