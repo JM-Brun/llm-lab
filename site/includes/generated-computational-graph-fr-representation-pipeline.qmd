@@ -14,10 +14,10 @@ flowchart LR
     n_transformer-block-input(["Entrée d'un bloc Transformer"])
     n_block-update["Résidus, normalisation et MLP"]
     n_contextualized-hidden-states(["États cachés contextualisés"])
-    n_final-hidden-states(["États cachés finaux"])
-    n_vocabulary-projection-parameters(["Paramètres de la tête de sortie"])
-    n_vocabulary-projection["Projection vers le vocabulaire"]
-    n_logits(["Logits"])
+    n_final-hidden-states(["États cachés finaux<br/>(B,T,d_model)"])
+    n_vocabulary-projection-parameters(["Tête de sortie<br/>W_head (V,d_model), b_head (V)"])
+    n_vocabulary-projection["Projection<br/>Z = X_final W_head^T + b_head<br/>(B,T,d_model) → (B,T,V)"]
+    n_logits(["Logits<br/>(B,T,V)"])
     n_token-context -->|est consommé par| n_embedding-lookup
     n_token-embedding-matrix -->|est consommé par| n_embedding-lookup
     n_token-vocabulary -->|conditionne| n_token-embedding-matrix
@@ -48,10 +48,15 @@ flowchart LR
 <li><strong>Entrée d&#x27;un bloc Transformer</strong>: États reçus par un bloc donné ; les projections Q/K/V sont calculées à partir de ces états.</li>
 <li><strong>Résidus, normalisation et MLP</strong>: Combine la sortie d&#x27;attention avec les connexions résiduelles, la normalisation et le sous-réseau MLP.</li>
 <li><strong>États cachés contextualisés</strong>: États transformés par les blocs ; chaque bloc reçoit les états du bloc précédent et recalcule ses projections Q/K/V.</li>
-<li><strong>États cachés finaux</strong>: États contextualisés en sortie du dernier bloc, de forme (B,T,d_model) pour un batch de B séquences de T positions.</li>
-<li><strong>Paramètres de la tête de sortie</strong>: Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux distincts. La projection applique la transposée de W_head puis ajoute b_head. Le chargeur GPT-2 copie les valeurs de wte.weight dans token_embedding et w_head, puis initialise b_head à zéro ; les valeurs des matrices sont alors identiques, mais les paramètres ne sont pas réellement liés (pas de stockage partagé). D’autres architectures peuvent pratiquer le weight tying, c’est-à-dire utiliser un même paramètre pour E et la projection de sortie, ou omettre le biais.</li>
-<li><strong>Projection vers le vocabulaire</strong>: Pour X_final de forme (B,T,d_model), calcule Z = X_final W_head^T + b_head, avec W_head de forme (V,d_model) et b_head de forme (V) ; le résultat Z contient V logits par position et a la forme (B,T,V).</li>
-<li><strong>Logits</strong>: Scores non normalisés sur le vocabulaire, calculés pour chaque position.</li>
+<li><strong>États cachés finaux
+(B,T,d_model)</strong>: États contextualisés en sortie du dernier bloc, de forme (B,T,d_model) pour un batch de B séquences de T positions.</li>
+<li><strong>Tête de sortie
+W_head (V,d_model), b_head (V)</strong>: Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux distincts. La projection applique la transposée de W_head puis ajoute b_head. Le chargeur GPT-2 copie les valeurs de wte.weight dans token_embedding et w_head, puis initialise b_head à zéro ; les valeurs des matrices sont alors identiques, mais les paramètres ne sont pas réellement liés (pas de stockage partagé). D’autres architectures peuvent pratiquer le weight tying, c’est-à-dire utiliser un même paramètre pour E et la projection de sortie, ou omettre le biais.</li>
+<li><strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong>: Pour X_final de forme (B,T,d_model), calcule Z = X_final W_head^T + b_head, avec W_head de forme (V,d_model) et b_head de forme (V) ; le résultat Z contient V logits par position et a la forme (B,T,V).</li>
+<li><strong>Logits
+(B,T,V)</strong>: Scores non normalisés sur le vocabulaire, calculés pour chaque position.</li>
 </ul>
 
 <ol>
@@ -63,12 +68,25 @@ flowchart LR
 <li><strong>Information positionnelle</strong> — est combiné par → <strong>États cachés initiaux</strong></li>
 <li><strong>États cachés initiaux</strong> — produit → <strong>Entrée d&#x27;un bloc Transformer</strong></li>
 <li><strong>Résidus, normalisation et MLP</strong> — produit → <strong>États cachés contextualisés</strong></li>
-<li><strong>États cachés contextualisés</strong> — produit → <strong>États cachés finaux</strong></li>
-<li><strong>États cachés finaux</strong> — est consommé par → <strong>Projection vers le vocabulaire</strong></li>
-<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Projection vers le vocabulaire</strong></li>
-<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Paramètres de la tête de sortie</strong></li>
-<li><strong>Paramètres de la tête de sortie</strong> — est consommé par → <strong>Projection vers le vocabulaire</strong></li>
-<li><strong>Projection vers le vocabulaire</strong> — produit → <strong>Logits</strong></li>
+<li><strong>États cachés contextualisés</strong> — produit → <strong>États cachés finaux
+(B,T,d_model)</strong></li>
+<li><strong>États cachés finaux
+(B,T,d_model)</strong> — est consommé par → <strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong></li>
+<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong></li>
+<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Tête de sortie
+W_head (V,d_model), b_head (V)</strong></li>
+<li><strong>Tête de sortie
+W_head (V,d_model), b_head (V)</strong> — est consommé par → <strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong></li>
+<li><strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong> — produit → <strong>Logits
+(B,T,V)</strong></li>
 </ol>
 
 </details>
