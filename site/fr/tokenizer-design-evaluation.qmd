@@ -105,7 +105,7 @@ Ce calcul mesure une **densité de segmentation** : combien de tokens sont néce
 
 Pour mesurer une compression sans perte, il faut comparer deux représentations binaires du même contenu : par exemple, le texte UTF-8 initial et le flux binaire effectivement produit par un compresseur. En compression prédictive, le codeur s'appuie sur un **modèle probabiliste** qui attribue une probabilité au prochain token.
 
-À la position $i$, notons $t_i$ le token observé et $c_i$ le **contexte**, c'est-à-dire la séquence des tokens déjà connus avant cette position (le prompt, puis les tokens précédents de la continuation). Le modèle, dont les paramètres sont notés $\theta$, attribue à ce token une **probabilité conditionnelle** $P_\theta(t_i\mid c_i)$ : elle dépend du contexte et les probabilités de tous les tokens possibles, dans ce même contexte, forment une distribution dont la somme vaut 1. Le **surprisal** de l'observation est alors :
+À la position $i$, notons $t_i$ le token observé et $c_i$ le **contexte**, c'est-à-dire la séquence des tokens déjà connus avant cette position (le prompt, puis les tokens précédents de la continuation). Le modèle, dont les paramètres sont notés $\theta$, attribue à ce token une **probabilité conditionnelle** $P_\theta(t_i\mid c_i)$ : elle dépend du contexte. Pour un contexte donné, les probabilités des tokens du vocabulaire du tokenizer forment une distribution dont la somme vaut 1. Le **surprisal** de l'observation est alors :
 
 $
 I_\theta(t_i\mid c_i)=-\log_2 P_\theta(t_i\mid c_i)\quad\text{bits}.
