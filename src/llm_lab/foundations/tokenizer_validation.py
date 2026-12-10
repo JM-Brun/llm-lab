@@ -17,6 +17,10 @@ from typing import Protocol, cast
 
 GPT2_SMALL_REPOSITORY = "openai-community/gpt2"
 GPT2_SMALL_REVISION = "282e17ddc99feebb3443a5904dd65ac6d0b86055"
+GPT2_SMALL_TOKENIZER_URL = (
+    "https://huggingface.co/openai-community/gpt2/resolve/"
+    f"{GPT2_SMALL_REVISION}/tokenizer.json"
+)
 
 
 class GPT2Encoding(Protocol):
@@ -35,6 +39,7 @@ class TokenizerMappingReport:
 
     expected_model_repository: str
     expected_model_revision: str
+    expected_tokenizer_asset_url: str
     encoding_name: str
     tiktoken_version: str
     regular_token_count: int
@@ -48,6 +53,7 @@ class TokenizerMappingReport:
         return {
             "expected_model_repository": self.expected_model_repository,
             "expected_model_revision": self.expected_model_revision,
+            "expected_tokenizer_asset_url": self.expected_tokenizer_asset_url,
             "encoding": self.encoding_name,
             "tiktoken_version": self.tiktoken_version,
             "regular_token_count": self.regular_token_count,
@@ -215,6 +221,7 @@ def compare_gpt2_tokenizer_mapping(
     return TokenizerMappingReport(
         expected_model_repository=GPT2_SMALL_REPOSITORY,
         expected_model_revision=GPT2_SMALL_REVISION,
+        expected_tokenizer_asset_url=GPT2_SMALL_TOKENIZER_URL,
         encoding_name=encoding_name,
         tiktoken_version=_installed_tiktoken_version(),
         regular_token_count=len(expected_regular),
