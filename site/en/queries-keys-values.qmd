@@ -146,7 +146,7 @@ The functional distinction is simple but fundamental:
 
 - <span class="qkv-q"><strong>Q</strong></span> and <span class="qkv-k"><strong>K</strong></span> determine compatibility scores, then attention weights;
 - <span class="qkv-v"><strong>V</strong></span> supplies the vectors combined using those weights;
-- changing V alone therefore leaves the weights unchanged, even though the aggregated content may change.
+- changing <span class="qkv-v"><strong>V</strong></span> alone therefore leaves the weights unchanged, even though the aggregated content may change.
 
 
 The weights are not a universal measure of semantic relevance, and attention is not nearest-neighbour search in the initial embedding space: it operates on learned projections. The limits of this interpretation and the gradient paths are developed in the [advanced Q/K/V deep dive](queries-keys-values-advanced.qmd).
