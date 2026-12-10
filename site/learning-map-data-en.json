@@ -1115,7 +1115,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 122
+      "rank": 123
     },
     {
       "id": "en/review-path",
@@ -1139,7 +1139,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 133
     },
     {
       "id": "en/revision-causal-masking",
@@ -1169,7 +1169,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 133
+      "rank": 134
     },
     {
       "id": "en/revision-context-engineering",
@@ -1199,7 +1199,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 134
+      "rank": 135
     },
     {
       "id": "en/revision-contextualized-representations",
@@ -1230,7 +1230,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 136
     },
     {
       "id": "en/revision-cross-entropy",
@@ -1260,7 +1260,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 137
     },
     {
       "id": "en/revision-embedding-space",
@@ -1290,7 +1290,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 138
     },
     {
       "id": "en/revision-entropy",
@@ -1322,7 +1322,7 @@
       "related": [
         "en/entropy-synthesis"
       ],
-      "rank": 138
+      "rank": 139
     },
     {
       "id": "en/revision-gradients",
@@ -1352,7 +1352,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 140
     },
     {
       "id": "en/revision-in-context-learning",
@@ -1382,7 +1382,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 141
     },
     {
       "id": "en/revision-inference-generation",
@@ -1413,7 +1413,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 141
+      "rank": 142
     },
     {
       "id": "en/revision-information-theory",
@@ -1446,7 +1446,7 @@
       "related": [
         "en/experience-information-theory"
       ],
-      "rank": 142
+      "rank": 143
     },
     {
       "id": "en/revision-language-representation",
@@ -1480,7 +1480,7 @@
         "en/revision-text-data",
         "en/revision-embedding-space"
       ],
-      "rank": 143
+      "rank": 144
     },
     {
       "id": "en/revision-llm-overview",
@@ -1510,7 +1510,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 145
     },
     {
       "id": "en/revision-logits",
@@ -1540,7 +1540,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 145
+      "rank": 146
     },
     {
       "id": "en/revision-loss",
@@ -1570,7 +1570,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 146
+      "rank": 147
     },
     {
       "id": "en/revision-parameter-matrices",
@@ -1601,7 +1601,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 148
     },
     {
       "id": "en/revision-positional-encoding",
@@ -1634,7 +1634,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 148
+      "rank": 149
     },
     {
       "id": "en/revision-probabilites",
@@ -1664,7 +1664,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 149
+      "rank": 150
     },
     {
       "id": "en/revision-queries-keys-values",
@@ -1695,7 +1695,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 150
+      "rank": 151
     },
     {
       "id": "en/revision-scaled-dot-product-attention",
@@ -1725,7 +1725,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 152
     },
     {
       "id": "en/revision-text-data",
@@ -1757,7 +1757,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 153
     },
     {
       "id": "en/revision-training-loop",
@@ -1787,7 +1787,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 154
     },
     {
       "id": "en/revision-transformer",
@@ -1817,7 +1817,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 155
     },
     {
       "id": "en/revision-vraisemblance",
@@ -1847,7 +1847,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 156
     },
     {
       "id": "en/build-path",
@@ -3098,7 +3098,7 @@
         "en/probabilities",
         "en/surprisal-information-content"
       ],
-      "rank": 123
+      "rank": 124
     },
     {
       "id": "en/heaps-law-deep-dive",
@@ -3131,7 +3131,7 @@
         "en/zipf-law-deep-dive",
         "en/lexical-richness-deep-dive"
       ],
-      "rank": 124
+      "rank": 125
     },
     {
       "id": "en/hybrid-llm-architectures",
@@ -3168,7 +3168,7 @@
         "en/scaling-laws",
         "en/hybrid-llm-architectures-exercises"
       ],
-      "rank": 125
+      "rank": 126
     },
     {
       "id": "en/jepa-platonic-representation",
@@ -3205,7 +3205,7 @@
         "en/llm-limits",
         "en/jepa-platonic-representation-exercises"
       ],
-      "rank": 126
+      "rank": 127
     },
     {
       "id": "en/lexical-richness-deep-dive",
@@ -3240,7 +3240,7 @@
         "en/zipf-law-deep-dive",
         "en/heaps-law-deep-dive"
       ],
-      "rank": 127
+      "rank": 128
     },
     {
       "id": "en/llm-evolution",
@@ -3285,7 +3285,7 @@
         "en/experimental-evaluation",
         "en/llm-evolution-exercises"
       ],
-      "rank": 128
+      "rank": 129
     },
     {
       "id": "en/multimodal-architectures",
@@ -3322,7 +3322,7 @@
         "en/transformer-architectures",
         "en/llm-evolution"
       ],
-      "rank": 129
+      "rank": 130
     },
     {
       "id": "en/next-concept-modeling",
@@ -3360,7 +3360,7 @@
         "en/llm-computational-complexity",
         "en/transformer-architectures"
       ],
-      "rank": 130
+      "rank": 131
     },
     {
       "id": "en/rag-memory-boundaries",
@@ -3400,7 +3400,7 @@
         "en/post-training",
         "en/document-retrieval"
       ],
-      "rank": 131
+      "rank": 132
     },
     {
       "id": "en/scaling-laws",
@@ -3431,7 +3431,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 156
+      "rank": 157
     },
     {
       "id": "en/score-centering",
@@ -3466,7 +3466,7 @@
         "en/llm-evolution",
         "en/score-centering-exercises"
       ],
-      "rank": 157
+      "rank": 158
     },
     {
       "id": "en/surprisal-information-content",
@@ -3507,7 +3507,7 @@
         "en/logits",
         "en/probabilities"
       ],
-      "rank": 158
+      "rank": 159
     },
     {
       "id": "en/tokenization-and-tokenizers",
@@ -3548,7 +3548,7 @@
         "en/exercises-text-data",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 159
+      "rank": 160
     },
     {
       "id": "en/tokenization-strategies",
@@ -3588,7 +3588,7 @@
         "en/training-examples",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 160
+      "rank": 161
     },
     {
       "id": "en/tokenizer-design-evaluation",
@@ -3629,7 +3629,7 @@
         "en/compression-revision",
         "en/exercises-text-data"
       ],
-      "rank": 161
+      "rank": 162
     },
     {
       "id": "en/tokenizer-multilingual-evaluation",
@@ -3665,7 +3665,7 @@
         "en/text-data",
         "en/scaling-laws"
       ],
-      "rank": 162
+      "rank": 163
     },
     {
       "id": "en/unicode-text",
@@ -3699,7 +3699,7 @@
       "related": [
         "en/text-data"
       ],
-      "rank": 163
+      "rank": 164
     },
     {
       "id": "en/universal-artificial-intelligence",
@@ -3737,7 +3737,7 @@
         "en/llm-computational-complexity",
         "en/universal-artificial-intelligence-exercises"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "en/zipf-law-deep-dive",
@@ -3774,7 +3774,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 165
+      "rank": 166
     },
     {
       "id": "en/exercises",
@@ -4634,7 +4634,7 @@
       "related": [
         "en/gpt-model-walkthrough"
       ],
-      "rank": 87
+      "rank": 88
     },
     {
       "id": "en/gpt-ops-walkthrough-exercises",
@@ -4662,7 +4662,7 @@
       "related": [
         "en/gpt-ops-walkthrough"
       ],
-      "rank": 88
+      "rank": 89
     },
     {
       "id": "en/gradients-exercises",
@@ -4693,7 +4693,7 @@
         "en/gradients",
         "en/cross-entropy"
       ],
-      "rank": 89
+      "rank": 90
     },
     {
       "id": "en/hybrid-llm-architectures-exercises",
@@ -4722,7 +4722,7 @@
       "related": [
         "en/hybrid-llm-architectures"
       ],
-      "rank": 90
+      "rank": 91
     },
     {
       "id": "en/in-context-learning-exercises",
@@ -4750,7 +4750,7 @@
       "related": [
         "en/in-context-learning"
       ],
-      "rank": 91
+      "rank": 92
     },
     {
       "id": "en/jepa-platonic-representation-exercises",
@@ -4782,7 +4782,7 @@
       "related": [
         "en/jepa-platonic-representation"
       ],
-      "rank": 92
+      "rank": 93
     },
     {
       "id": "en/likelihood-exercises",
@@ -4813,7 +4813,7 @@
         "en/likelihood",
         "en/generation"
       ],
-      "rank": 93
+      "rank": 94
     },
     {
       "id": "en/llm-computational-complexity-exercises",
@@ -4842,7 +4842,7 @@
       "related": [
         "en/llm-computational-complexity"
       ],
-      "rank": 94
+      "rank": 95
     },
     {
       "id": "en/llm-evolution-exercises",
@@ -4870,7 +4870,7 @@
       "related": [
         "en/llm-evolution"
       ],
-      "rank": 95
+      "rank": 96
     },
     {
       "id": "en/llm-limits-exercises",
@@ -4898,7 +4898,7 @@
       "related": [
         "en/llm-limits"
       ],
-      "rank": 96
+      "rank": 97
     },
     {
       "id": "en/llm-overview-exercises",
@@ -4926,7 +4926,7 @@
       "related": [
         "en/llm-overview"
       ],
-      "rank": 97
+      "rank": 98
     },
     {
       "id": "en/logits-exercises",
@@ -4958,7 +4958,7 @@
         "en/transformer",
         "en/scaled-dot-product-attention"
       ],
-      "rank": 98
+      "rank": 99
     },
     {
       "id": "en/loss-exercises",
@@ -4988,7 +4988,7 @@
       "related": [
         "en/loss"
       ],
-      "rank": 99
+      "rank": 100
     },
     {
       "id": "en/multimodal-architectures-exercises",
@@ -5017,7 +5017,7 @@
       "related": [
         "en/multimodal-architectures"
       ],
-      "rank": 100
+      "rank": 101
     },
     {
       "id": "en/next-concept-modeling-exercises",
@@ -5045,7 +5045,7 @@
       "related": [
         "en/next-concept-modeling"
       ],
-      "rank": 101
+      "rank": 102
     },
     {
       "id": "en/positional-encoding-exercises",
@@ -5075,7 +5075,7 @@
       "related": [
         "en/positional-encoding"
       ],
-      "rank": 102
+      "rank": 103
     },
     {
       "id": "en/probabilities-exercises",
@@ -5109,7 +5109,7 @@
         "en/exercises-generation",
         "en/decoding-strategies"
       ],
-      "rank": 103
+      "rank": 104
     },
     {
       "id": "en/queries-keys-values-exercises",
@@ -5139,7 +5139,7 @@
         "en/queries-keys-values",
         "en/exercises-attention"
       ],
-      "rank": 104
+      "rank": 105
     },
     {
       "id": "en/rag-memory-boundaries-exercises",
@@ -5172,7 +5172,7 @@
       "related": [
         "en/rag-memory-boundaries"
       ],
-      "rank": 105
+      "rank": 106
     },
     {
       "id": "en/rope-exercises",
@@ -5200,7 +5200,7 @@
       "related": [
         "en/rope"
       ],
-      "rank": 106
+      "rank": 107
     },
     {
       "id": "en/scaled-dot-product-attention-exercises",
@@ -5229,7 +5229,7 @@
       "related": [
         "en/scaled-dot-product-attention"
       ],
-      "rank": 107
+      "rank": 108
     },
     {
       "id": "en/score-centering-exercises",
@@ -5261,7 +5261,7 @@
       "related": [
         "en/score-centering"
       ],
-      "rank": 108
+      "rank": 109
     },
     {
       "id": "en/sinusoidal-positional-encoding-exercises",
@@ -5290,7 +5290,7 @@
       "related": [
         "en/sinusoidal-positional-encoding"
       ],
-      "rank": 109
+      "rank": 110
     },
     {
       "id": "en/tensors-exercises",
@@ -5322,7 +5322,7 @@
       "related": [
         "en/tensors"
       ],
-      "rank": 110
+      "rank": 111
     },
     {
       "id": "en/text-data-exercises",
@@ -5356,7 +5356,7 @@
         "en/text-data",
         "en/embedding-space"
       ],
-      "rank": 111
+      "rank": 112
     },
     {
       "id": "en/tokenization-strategies-exercises",
@@ -5387,7 +5387,7 @@
       "related": [
         "en/tokenization-strategies"
       ],
-      "rank": 112
+      "rank": 113
     },
     {
       "id": "en/training-examples-exercises",
@@ -5420,7 +5420,7 @@
       "related": [
         "en/training-examples"
       ],
-      "rank": 113
+      "rank": 114
     },
     {
       "id": "en/training-loop-exercises",
@@ -5449,7 +5449,7 @@
       "related": [
         "en/training-loop"
       ],
-      "rank": 114
+      "rank": 115
     },
     {
       "id": "en/transformer-architectures-exercises",
@@ -5477,7 +5477,7 @@
       "related": [
         "en/transformer-architectures"
       ],
-      "rank": 115
+      "rank": 116
     },
     {
       "id": "en/transformer-block-walkthrough-exercises",
@@ -5505,7 +5505,7 @@
       "related": [
         "en/transformer-block-walkthrough"
       ],
-      "rank": 116
+      "rank": 117
     },
     {
       "id": "en/transformer-exercises",
@@ -5536,7 +5536,7 @@
         "en/transformer",
         "en/transformer-history"
       ],
-      "rank": 117
+      "rank": 118
     },
     {
       "id": "en/unicode-text-exercises",
@@ -5564,7 +5564,7 @@
       "related": [
         "en/unicode-text"
       ],
-      "rank": 118
+      "rank": 119
     },
     {
       "id": "en/universal-artificial-intelligence-exercises",
@@ -5597,7 +5597,7 @@
       "related": [
         "en/universal-artificial-intelligence"
       ],
-      "rank": 119
+      "rank": 120
     },
     {
       "id": "en/zipf-law-exercises",
@@ -5629,7 +5629,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 120
+      "rank": 121
     },
     {
       "id": "en/experience-information-theory",
@@ -5665,7 +5665,7 @@
         "en/revision-information-theory",
         "en/surprisal-information-content"
       ],
-      "rank": 121
+      "rank": 122
     },
     {
       "id": "en/glossary",
@@ -5775,10 +5775,54 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 166
+      "rank": 167
+    },
+    {
+      "id": "en/foundations",
+      "title": "Mathematical foundations",
+      "href": "foundations.html",
+      "language": "en",
+      "destination": "foundations",
+      "level": "overview",
+      "type": "entry-point",
+      "topic": "foundations",
+      "domain": null,
+      "scope": "Entry point to the general mathematical foundations used to study language models, their application paths, and the canonical LLM resources that mobilize these tools.",
+      "summary": "",
+      "purpose": "Orient readers among general mathematics modules, existing LLM applications, and the main learning paths without imposing an additional prerequisite.",
+      "covered_stages": [],
+      "section_headings": [
+        "Two foundations in the initial pilot",
+        "Linear algebra and geometry",
+        "Probability and statistics",
+        "Two application paths",
+        "Place within LLM Lab"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [
+        "en/embedding-space",
+        "en/tensors",
+        "en/probabilities",
+        "en/attention-score-scaling",
+        "en/gradients"
+      ],
+      "rank": 87
     }
   ],
   "navigation": [
+    {
+      "id": "mathematical-foundations",
+      "title": "Mathematical foundations",
+      "pages": [
+        "en/foundations"
+      ],
+      "sections": []
+    },
     {
       "id": "understand-llms",
       "title": "Understand LLMs",
