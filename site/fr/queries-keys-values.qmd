@@ -146,7 +146,7 @@ La distinction fonctionnelle est simple, mais fondamentale :
 
 - <span class="qkv-q"><strong>Q</strong></span> et <span class="qkv-k"><strong>K</strong></span> déterminent les scores de compatibilité, puis les poids d’attention ;
 - <span class="qkv-v"><strong>V</strong></span> fournit les vecteurs combinés à l’aide de ces poids ;
-- changer V seul ne change donc pas les poids, même si le contenu agrégé peut changer.
+- changer <span class="qkv-v"><strong>V</strong></span> seul ne change donc pas les poids, même si le contenu agrégé peut changer.
 
 
 Les poids ne sont pas une mesure universelle de pertinence sémantique et l'attention n'est pas une recherche du plus proche voisin dans les embeddings initiaux : elle opère sur des projections apprises. Les limites de cette interprétation et les chemins de gradient sont détaillés dans l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
