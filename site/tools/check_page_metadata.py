@@ -32,7 +32,16 @@ TAG_TYPES = {
     "historical-reference",
     "bibliography",
 }
-DESTINATIONS = {"orient", "understand", "review", "build", "deepen", "practice", "reference"}
+DESTINATIONS = {
+    "orient",
+    "understand",
+    "review",
+    "build",
+    "deepen",
+    "practice",
+    "reference",
+    "foundations",
+}
 LEVELS = {"overview", "core", "applied", "advanced", "reference"}
 LANGUAGES = {"fr", "en", "shared"}
 STATUSES = {"published", "planned", "retired"}

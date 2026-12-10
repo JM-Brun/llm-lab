@@ -1,5 +1,7 @@
 // Browser-audit implementation is independent of Quarto output: PR checks reuse
 // the exact-base published artifact and rebuild only when that cache is unavailable.
+// The homepage contract includes Foundations as a fourth, cross-cutting entry card;
+// it must not be mistaken for a third mandatory learning path.
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
@@ -931,12 +933,14 @@ async function runCase(testCase, caseIndex) {
         : ["exercises.html", "experimental-evaluation.html"];
       const endsWith = (actual, expected) => actual.length === expected.length
         && expected.every((suffix, index) => actual[index].path.endsWith(`/${lang}/${suffix}`));
-      const cardsOk = item.homepageOrientation.entryCardCount === 3
-        && endsWith(item.homepageOrientation.entryCards, ["llm-overview.html", "build-path.html", "deepen.html"]);
+      const cardsOk = item.homepageOrientation.entryCardCount === 4
+        && endsWith(item.homepageOrientation.entryCards, [
+          "llm-overview.html", "build-path.html", "deepen.html", "foundations.html",
+        ]);
       const practiceOk = endsWith(item.homepageOrientation.practiceLinks, expectedPractice);
       const heroOk = item.homepageOrientation.heroLinks.length === 2
         && endsWith(item.homepageOrientation.heroLinks, ["llm-overview.html", "learning-map.html"]);
-      if (!cardsOk) throw new Error("homepage must expose the three expected Understand / Build / Deepen entry cards");
+      if (!cardsOk) throw new Error("homepage must expose the four expected Understand / Build / Deepen / Foundations entry cards");
       if (!practiceOk) throw new Error(
         `homepage transversal Practice links are missing or misrouted (container present: ${item.homepageOrientation.practiceContainerPresent}; anchors: ${item.homepageOrientation.practiceAnchorCount}; observed: ${JSON.stringify(item.homepageOrientation.practiceLinks)})`,
       );
