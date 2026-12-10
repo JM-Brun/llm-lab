@@ -170,14 +170,24 @@ Takase et al. ont étudié des vocabulaires unigrammes SentencePiece de 5 000 à
 
 Imaginons un assistant destiné à traiter des documents en plusieurs langues, avec une fenêtre de contexte limitée et une contrainte de latence. Le tokenizer qui produit le moins de tokens en moyenne n'est pas nécessairement le meilleur choix : il faut savoir quel coût diminue, quel coût augmente et pour quels utilisateurs.
 
-Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons deux tokenizers fictifs appliqués au même ensemble de textes, en maintenant la dimension cachée $d$ du modèle identique entre A et B :
+Le compromis devient concret lorsqu'on met en regard la longueur des séquences et le coût dépendant du vocabulaire. Considérons le même ensemble de $N$ textes d'entrée $x_1,\ldots,x_N$. Chaque texte est tokenisé séparément et constitue ici une séquence ; on compte les tokens émis, sans padding ni troncature. Si des tokens spéciaux sont ajoutés à l'entrée du modèle, ils doivent être comptés selon la même convention pour les deux tokenizers.
+
+La longueur $T(x_j)$ d'une séquence est le **nombre d'occurrences de tokens** dans cette séquence : c'est aussi le nombre de positions-token que le modèle reçoit pour traiter cette entrée. La longueur moyenne est la moyenne arithmétique sur les $N$ textes. Pour le tokenizer A, par exemple :
+
+$$
+\bar T_A=\frac{1}{N}\sum_{j=1}^{N}T_A(x_j).
+$$
+
+Elle s'exprime en **tokens par séquence** (ou positions-token par séquence), et non en caractères, octets ou bits. Nous allons supposer que cette moyenne vaut 120 pour A et 80 pour B. Ces valeurs sont des **hypothèses choisies pour construire l'exemple**, pas des mesures expérimentales ni une conséquence mathématique de la taille du vocabulaire. Elles représentent le fait que, sur ce même ensemble de textes, B encode en moyenne le contenu avec moins d'unités. Un vocabulaire quatre fois plus grand peut permettre d'apprendre des unités plus longues, mais ne garantit pas à lui seul une séquence plus courte : le résultat dépend des tokens appris et de leur adéquation aux textes traités.
+
+Nous maintenons également la dimension cachée $d$ du modèle identique entre A et B, afin d'isoler les effets de $T$ et de $V$ :
 
 ### Exemple chiffré : moins de positions, vocabulaire plus grand
 
 | | Tokenizer A | Tokenizer B |
 |---|---:|---:|
 | Taille du vocabulaire | $V$ | $4V$ |
-| Longueur moyenne d'une séquence | 120 positions | 80 positions |
+| Longueur moyenne d'une séquence d'entrée | 120 tokens/séquence | 80 tokens/séquence |
 | Table d'embeddings ($V\times d$) | $Vd$ | $4Vd$ |
 | Matrice de sortie (stockage additionnel) | $0$ si poids liés ; $Vd$ sinon | $0$ si poids liés ; $4Vd$ sinon |
 | Stockage total embeddings + sortie | $Vd$ si poids liés ; $2Vd$ sinon | $4Vd$ si poids liés ; $8Vd$ sinon |
