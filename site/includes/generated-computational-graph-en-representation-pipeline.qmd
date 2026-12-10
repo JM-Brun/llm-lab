@@ -19,8 +19,8 @@ flowchart LR
     n_vocabulary-projection["Vocabulary projection"]
     n_logits(["Logits"])
     n_token-context -->|is consumed by| n_embedding-lookup
-    n_token-vocabulary -->|conditions| n_token-embedding-matrix
     n_token-embedding-matrix -->|is consumed by| n_embedding-lookup
+    n_token-vocabulary -->|conditions| n_token-embedding-matrix
     n_embedding-lookup -->|produces| n_token-embeddings
     n_token-embeddings -->|is combined by| n_initial-hidden-states
     n_positional-information -->|is combined by| n_initial-hidden-states
@@ -56,8 +56,8 @@ flowchart LR
 
 <ol>
 <li><strong>Token-ID context</strong> — is consumed by → <strong>Embedding lookup</strong></li>
-<li><strong>Token vocabulary</strong> — conditions → <strong>Token embedding matrix E</strong></li>
 <li><strong>Token embedding matrix E</strong> — is consumed by → <strong>Embedding lookup</strong></li>
+<li><strong>Token vocabulary</strong> — conditions → <strong>Token embedding matrix E</strong></li>
 <li><strong>Embedding lookup</strong> — produces → <strong>Token embeddings</strong></li>
 <li><strong>Token embeddings</strong> — is combined by → <strong>Initial hidden states</strong></li>
 <li><strong>Positional information</strong> — is combined by → <strong>Initial hidden states</strong></li>
