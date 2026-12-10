@@ -1097,7 +1097,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 131
+      "rank": 132
     },
     {
       "id": "fr/revision-causal-masking",
@@ -1126,7 +1126,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 133
     },
     {
       "id": "fr/revision-context-engineering",
@@ -1155,7 +1155,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 133
+      "rank": 134
     },
     {
       "id": "fr/revision-contextualized-representations",
@@ -1185,7 +1185,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 134
+      "rank": 135
     },
     {
       "id": "fr/revision-cross-entropy",
@@ -1214,7 +1214,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 136
     },
     {
       "id": "fr/revision-embedding-space",
@@ -1243,7 +1243,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 137
     },
     {
       "id": "fr/revision-entropy",
@@ -1274,7 +1274,7 @@
       "related": [
         "fr/synthese-entropie"
       ],
-      "rank": 137
+      "rank": 138
     },
     {
       "id": "fr/revision-gradients",
@@ -1303,7 +1303,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 139
     },
     {
       "id": "fr/revision-in-context-learning",
@@ -1332,7 +1332,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 140
     },
     {
       "id": "fr/revision-inference-generation",
@@ -1362,7 +1362,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 141
     },
     {
       "id": "fr/revision-information-theory",
@@ -1395,7 +1395,7 @@
       "related": [
         "fr/experience-information-theory"
       ],
-      "rank": 141
+      "rank": 142
     },
     {
       "id": "fr/revision-language-representation",
@@ -1428,7 +1428,7 @@
         "fr/revision-text-data",
         "fr/revision-embedding-space"
       ],
-      "rank": 142
+      "rank": 143
     },
     {
       "id": "fr/revision-llm-overview",
@@ -1457,7 +1457,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 143
+      "rank": 144
     },
     {
       "id": "fr/revision-logits",
@@ -1486,7 +1486,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 145
     },
     {
       "id": "fr/revision-loss",
@@ -1515,7 +1515,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 145
+      "rank": 146
     },
     {
       "id": "fr/revision-parameter-matrices",
@@ -1546,7 +1546,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 146
+      "rank": 147
     },
     {
       "id": "fr/revision-positional-encoding",
@@ -1578,7 +1578,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 148
     },
     {
       "id": "fr/revision-probabilites",
@@ -1607,7 +1607,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 148
+      "rank": 149
     },
     {
       "id": "fr/revision-queries-keys-values",
@@ -1637,7 +1637,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 149
+      "rank": 150
     },
     {
       "id": "fr/revision-scaled-dot-product-attention",
@@ -1666,7 +1666,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 150
+      "rank": 151
     },
     {
       "id": "fr/revision-text-data",
@@ -1697,7 +1697,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 152
     },
     {
       "id": "fr/revision-training-loop",
@@ -1726,7 +1726,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 153
     },
     {
       "id": "fr/revision-transformer",
@@ -1755,7 +1755,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 154
     },
     {
       "id": "fr/revision-vraisemblance",
@@ -1784,7 +1784,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 155
     },
     {
       "id": "fr/synthese-entropie",
@@ -1826,7 +1826,7 @@
         "fr/loss",
         "fr/compression-revision"
       ],
-      "rank": 158
+      "rank": 159
     },
     {
       "id": "fr/build-path",
@@ -3111,7 +3111,7 @@
         "fr/zipf-law-deep-dive",
         "fr/lexical-richness-deep-dive"
       ],
-      "rank": 123
+      "rank": 124
     },
     {
       "id": "fr/hybrid-llm-architectures",
@@ -3148,7 +3148,7 @@
         "fr/scaling-laws",
         "fr/hybrid-llm-architectures-exercises"
       ],
-      "rank": 124
+      "rank": 125
     },
     {
       "id": "fr/jepa-platonic-representation",
@@ -3185,7 +3185,7 @@
         "fr/llm-limits",
         "fr/jepa-platonic-representation-exercises"
       ],
-      "rank": 125
+      "rank": 126
     },
     {
       "id": "fr/lexical-richness-deep-dive",
@@ -3220,7 +3220,7 @@
         "fr/zipf-law-deep-dive",
         "fr/heaps-law-deep-dive"
       ],
-      "rank": 126
+      "rank": 127
     },
     {
       "id": "fr/llm-evolution",
@@ -3265,7 +3265,7 @@
         "fr/evaluation-experimentale",
         "fr/llm-evolution-exercises"
       ],
-      "rank": 127
+      "rank": 128
     },
     {
       "id": "fr/multimodal-architectures",
@@ -3302,7 +3302,7 @@
         "fr/transformer-architectures",
         "fr/llm-evolution"
       ],
-      "rank": 128
+      "rank": 129
     },
     {
       "id": "fr/next-concept-modeling",
@@ -3340,7 +3340,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures"
       ],
-      "rank": 129
+      "rank": 130
     },
     {
       "id": "fr/rag-memory-boundaries",
@@ -3380,7 +3380,7 @@
         "fr/post-training",
         "fr/document-retrieval"
       ],
-      "rank": 130
+      "rank": 131
     },
     {
       "id": "fr/scaling-laws",
@@ -3411,7 +3411,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 156
     },
     {
       "id": "fr/score-centering",
@@ -3446,7 +3446,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 156
+      "rank": 157
     },
     {
       "id": "fr/surprisal-information-content",
@@ -3487,7 +3487,7 @@
         "fr/logits",
         "fr/probabilites"
       ],
-      "rank": 157
+      "rank": 158
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -3528,7 +3528,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 159
+      "rank": 160
     },
     {
       "id": "fr/tokenization-strategies",
@@ -3568,7 +3568,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 160
+      "rank": 161
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -3609,7 +3609,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 161
+      "rank": 162
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -3645,7 +3645,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 162
+      "rank": 163
     },
     {
       "id": "fr/unicode-text",
@@ -3679,7 +3679,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 163
+      "rank": 164
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -3717,7 +3717,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -3754,7 +3754,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 165
+      "rank": 166
     },
     {
       "id": "fr/exercises",
@@ -5755,7 +5755,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 166
+      "rank": 167
     },
     {
       "id": "fr/foundations",
@@ -5791,7 +5791,7 @@
         "fr/attention-score-scaling",
         "fr/gradients"
       ],
-      "rank": 85
+      "rank": 123
     }
   ],
   "navigation": [
