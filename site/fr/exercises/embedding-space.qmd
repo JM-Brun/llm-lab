@@ -57,11 +57,11 @@ Les deux architectures partagent la même table de plongements. Pour chaque ID, 
 <summary>Afficher le raisonnement</summary>
 
 Le lookup conserve les mêmes vecteurs associés aux mêmes tokens, puisque chaque ancienne ligne \(i\) est déplacée vers la nouvelle adresse \(\pi(i)\). Mais le modèle prédit lui aussi un ID de sortie : il faut donc appliquer la même permutation aux lignes de la projection de sortie et à son biais, lorsqu'il existe :
-$
+$$
 W'_{\mathrm{head},\pi(i),:}=W_{\mathrm{head},i,:},
 \qquad
 b'_{\mathrm{head},\pi(i)}=b_{\mathrm{head},i}.
-$
+$$
 Le logit associé à l'ancien ID \(i\) se retrouve alors à la nouvelle adresse \(\pi(i)\). Les probabilités associées aux tokens restent inchangées après réindexation. Si les embeddings d'entrée et la tête de sortie partagent leurs poids, la permutation doit préserver ce partage.
 
 **Critère de réussite :** distinguer l'invariance du lookup de celle du modèle complet, et suivre la permutation jusqu'aux logits de sortie.
