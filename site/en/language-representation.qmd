@@ -164,7 +164,7 @@ flowchart TD
     P["Positional information"] --> F
     F --> G["N_layers Transformer blocks"]
     G --> H["Final states: (B, T, d_model)"]
-    W["Reference GPT output head: W_head (V, d_model), b_out (V)"] --> I["Projection: X W_head^T + b_out"]
+    W["Reference GPT output head: W_head (V, d_model), no bias"] --> I["Projection: X W_head^T"]
     H --> I
     I --> J["Logits: (B, T, V)"]
 ```
@@ -192,7 +192,7 @@ The following shapes distinguish query heads from key/value heads explicitly. St
 | Keys and values (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Fewer K/V heads than query heads, with $H_{kv}<H_q$ |
 | MLP intermediate activations | $(B,T,d_{ff})$ | Internal width of the nonlinear transformation |
 | Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
-| Reference GPT output head | $W_{head}:(V,d_{model})$, $b_{out}:(V)$ | Parameters separate from $E$; the matrix is applied transposed |
+| Reference GPT output head | $W_{head}:(V,d_{model})$ | Parameter separate from $E$; applied transposed, with no bias in this implementation |
 | Output projection | $(B,T,d_{model})\times(d_{model},V)\to(B,T,V)$ | Each state becomes one score per vocabulary entry |
 | Logits | $(B,T,V)$ | One score for every candidate token at every position |
 
@@ -200,7 +200,7 @@ In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, t
 
 ### Why does the vocabulary axis disappear and then return?
 
-The embedding matrix has shape $E \in \mathbb{R}^{V \times d_{model}}$. Lookup uses each ID as a row index and produces a $(B,T,d_{model})$ tensor. The vocabulary is therefore not an activation axis carried through the Transformer blocks. After the final block, the reference GPT's output head stores a separate matrix $W_{head}\in\mathbb{R}^{V\times d_{model}}$ and bias $b_{out}\in\mathbb{R}^{V}$. It applies the transposed matrix: $Z=X_{final}W_{head}^{\top}+b_{out}$, giving $(B,T,d_{model})\times(d_{model},V)\to(B,T,V)$; the bias is broadcast across batch and sequence axes. The logits therefore have shape $(B,T,V)$.
+The embedding matrix has shape $E \\in \\mathbb{R}^{V \\times d_{model}}$. Lookup uses each ID as a row index and produces a $(B,T,d_{model})$ tensor. The vocabulary is therefore not an activation axis carried through the Transformer blocks. After the final block, the reference GPT implementation stores a separate output-head matrix $W_{head}\\in\\mathbb{R}^{V\\times d_{model}}$. Its linear layer is configured with `bias=False`, so it applies the transposed matrix without an additive bias: $Z=X_{final}W_{head}^{\\top}$, giving $(B,T,d_{model})\\times(d_{model},V)\\to(B,T,V)$. The logits therefore have shape $(B,T,V)$. Other architectures or implementations may choose a biased output projection.
 
 The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters. Storage conventions may transpose the output matrix, so always state the orientation being used.
 
