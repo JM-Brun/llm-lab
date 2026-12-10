@@ -3607,6 +3607,8 @@
         "fr/tokenization-strategies",
         "fr/text-data",
         "fr/unicode-text",
+        "fr/probabilites",
+        "fr/surprisal-information-content",
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
