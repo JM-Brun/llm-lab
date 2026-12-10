@@ -1,0 +1,62 @@
+---
+title: "Mathematical foundations"
+subtitle: "General tools for understanding the mechanisms of language models"
+keywords: ["type:entry-point", "destination:foundations", "topic:foundations", "level:overview", "language:en", "status:published"]
+lang: en
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/foundations"
+scope: "Entry point to the general mathematical foundations used to study language models, their application paths, and the canonical LLM resources that mobilize these tools."
+purpose: "Orient readers among general mathematics modules, existing LLM applications, and the main learning paths without imposing an additional prerequisite."
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: ["en/embedding-space", "en/tensors", "en/probabilities", "en/attention-score-scaling", "en/gradients"]
+tags: ["type:entry-point", "destination:foundations", "topic:foundations", "level:overview", "language:en", "status:published"]
+-->
+
+::: {.chapter-lead}
+Language models rely on general mathematical tools. This destination aims to make those tools understandable in their own right, then show where and how LLM mechanisms use them.
+:::
+
+## Two foundations in the initial pilot
+
+The Foundations pilot is limited to two general modules. They are intended to remain useful beyond any one mechanism or architecture.
+
+### Linear algebra and geometry
+
+**Objective:** understand vectors, matrices and the transformations they represent, then interpret dot products, norms and projections.
+
+The proposed progression moves from vector operations to linear combinations, matrices, bases and dimensions, then to linear and affine maps and their geometric interpretation.
+
+Existing LLM resources already demonstrate several uses of these tools: [embedding space](embedding-space.qmd), [tensors and operations](tensors.qmd), [cosine similarity](cosine-similarity.qmd), [attention-score scaling](attention-score-scaling.qmd), and [queries, keys and values](queries-keys-values.qmd). These pages remain the canonical owners of LLM-specific explanations; they do not replace a general foundation.
+
+### Probability and statistics
+
+**Objective:** distinguish experiment, random variable, realization and distribution, then reason about expectation, variance, independence, covariance and conditional distributions.
+
+Existing LLM resources already use these tools in [next-token probabilities](probabilities.qmd), [predictive entropy](entropy.qmd), [likelihood](likelihood.qmd), [cross-entropy](cross-entropy.qmd), and [gradients](gradients.qmd). The general module should make it possible to reconstruct the probabilistic assumptions behind selected derivations, without assuming that those assumptions automatically hold for activations in a trained Transformer.
+
+## Two application paths
+
+The mathematical foundations connect to two families of LLM mechanisms:
+
+- **Transformer mathematics:** representations, Q/K/V projections, shapes and dimensions, attention, dot products, residuals and MLPs.
+- **Prediction and learning mathematics:** conditional distributions, autoregressive factorization, likelihood, entropy, cross-entropy, loss, gradients and updates.
+
+These paths point to existing canonical pages. They do not duplicate their lessons and do not form a mandatory third route.
+
+## Place within LLM Lab
+
+Foundations is an independent, cross-cutting destination:
+
+- it is not a mandatory prerequisite for [Understand](llm-overview.qmd) or [Build](build-path.qmd);
+- it complements [Deepen](deepen.qmd), which covers advanced mechanisms, variants and research questions;
+- exercises and experiments remain in [Practice and experiment](exercises.qmd).
+
+The pilot does not yet include published general-mathematics modules. Their creation, exercises and mathematical review belong to Phase 4, after this navigation infrastructure has been validated.

@@ -77,6 +77,7 @@ project:
   render:
     - index.qmd
     - fr/scientific-calendar.qmd
+    - fr/foundations.qmd
     - fr/advent-calendar-story-day-01.qmd
     - fr/advent-calendar-story-day-19.qmd
     - fr/advent-calendar-story-day-20.qmd
@@ -91,6 +92,7 @@ project:
     - fr/learning-map.qmd
     - en/index.qmd
     - en/scientific-calendar.qmd
+    - en/foundations.qmd
     - en/advent-calendar-story-day-01.qmd
     - en/advent-calendar-story-day-19.qmd
     - en/advent-calendar-story-day-20.qmd
@@ -448,6 +450,9 @@ website:
           text: "Parcours guidé et carte des ressources"
         - href: fr/scientific-calendar.qmd
           text: "Calendrier scientifique · 24 histoires"
+        - section: "Fondements mathématiques"
+          contents:
+            - fr/foundations.qmd
         - section: "Comprendre les LLM"
           contents:
             - text: "Panorama LLM"
@@ -730,6 +735,9 @@ website:
           text: "Guided route and resource map"
         - href: en/scientific-calendar.qmd
           text: "Scientific calendar · 24 stories"
+        - section: "Mathematical foundations"
+          contents:
+            - en/foundations.qmd
         - section: "Understand LLMs"
           contents:
             - text: "LLM overview"
