@@ -115,9 +115,9 @@ The base-2 logarithm sets the unit: a probability of $1/2$ corresponds to 1 bit;
 
 For a continuation of $T$ tokens, let $c_i$ denote the context actually supplied to the model when it predicts $t_i$. After each observation, this context is updated according to the model's context-window policy: it may include the initial prompt and preceding continuation tokens, subject to the available window. The ideal conditional code length of the continuation is:
 
-$
+$$
 L^*_\theta(t_{1:T}\mid c_0)=\sum_{i=1}^{T}-\log_2 P_\theta(t_i\mid c_i).
-$
+$$
 
 Each $c_i$ is the prefix presented at step $i$ under the model's context-window policy. If the entire prompt and continuation prefix fit, then $c_i=(c_0,t_{<i})$; otherwise, earlier tokens are omitted according to that policy. The sum follows from the probability chain rule for the resulting autoregressive model; it does not assume that tokens are independent. It measures the ideal length of the continuation conditional on the initial prompt and the model's context policy. If the prompt itself must be transmitted, its code length must be added. An entropy coder, such as an arithmetic coder, can produce a stream whose length approaches this quantity, subject to coding overhead. The decoder must have access to the same model, tokenizer, and conventions. If these components must be transmitted alongside the text, their cost also belongs in the accounting. For the concepts in sequence: [Probabilities and softmax](probabilities.qmd) explains the next-token distribution; [Measuring the unexpected](surprisal-information-content.qmd) develops surprisal and distinguishes it from entropy; the [Compression and LLMs revision sheet](compression-revision.qmd) brings together the conditions for predictive coding.
 
