@@ -36,8 +36,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Vous savez, moi je ne crois pas",
     ),
     "positional-encoding": (
-        "C'est une bonne situation, ça, scribe ?",
-        "Vous savez, moi",
+        "signer le registre, puis le dater",
     ),
     "contextualized-representations": (
         "une bonne situation, ça, scribe ?",
