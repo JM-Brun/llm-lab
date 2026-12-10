@@ -3268,3 +3268,8 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 .meta-flow__branch.qkv-q strong { color: #075d65; }
 .meta-flow__branch.qkv-k strong { color: #29478e; }
 .meta-flow__branch.qkv-v strong { color: #9b4e3c; }
+
+/* Keep the role label and its explanation visually separated in each Q/K/V card. */
+.meta-flow__branch.qkv-branch strong {
+  margin-right: 0.4rem;
+}
