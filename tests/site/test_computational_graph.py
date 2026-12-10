@@ -295,6 +295,10 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     assert "transpose" in output_head["descriptions"]["en"]
     assert "separate from embedding matrix E" in output_head["descriptions"]["en"]
     assert "distincts de la matrice E" in output_head["descriptions"]["fr"]
+    assert "`bias=False`" in output_head["descriptions"]["en"]
+    assert "`bias=False`" in output_head["descriptions"]["fr"]
+    assert "b_out" not in output_head["descriptions"]["en"]
+    assert "b_out" not in output_head["descriptions"]["fr"]
 
     expected_edges = {
         "e-vocabulary-id-encoding": ("token-vocabulary", "consumes", "token-id-encoding"),
