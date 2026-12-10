@@ -24,7 +24,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:embedding-space-exerc
 
 [← Back to the lesson: Embedding space](../embedding-space.qmd)
 
-## Put the concepts to work
+## Check your understanding
 
 This page collects the questions, exercises, and experiments specific to the Embedding space lesson. Recall about IDs, selected rows, and table shape is centralized in the [embedding review sheet](../revision-embedding-space.qmd). For cross-cutting exercises on text data, see the [Text data collection](../exercises-text-data.qmd#text-data) under **Practice**. This page belongs to that section and is not part of the main learning path.
 
