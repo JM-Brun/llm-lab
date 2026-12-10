@@ -92,7 +92,7 @@ Les quatre stratégies produisent donc 9, 1, 2 et 3 tokens pour le même texte. 
 
 Dans l'autre sens, cela représente respectivement 1, 9, 4,5 et 3 octets par token. Les deux ratios décrivent la même comparaison, dans des sens inverses.
 
-Il faut aussi distinguer **longueur de séquence** et **taille du vocabulaire**. Pour ce seul mot, les stratégies A, B, C et D mobilisent respectivement 7, 1, 2 et 3 unités distinctes. Ce sont les entrées du mini-vocabulaire de cet exemple ; les nombres 9, 1, 2 et 3 mesurent la longueur de la séquence. Sur un corpus réel, le vocabulaire se construit à partir de l'ensemble des textes.
+Il faut aussi distinguer **longueur de séquence** et **taille du vocabulaire**. Le mini-vocabulaire contient respectivement 7, 1, 2 et 3 types de tokens distincts pour les stratégies A, B, C et D. La séquence A contient pourtant 9 occurrences de tokens : certaines unités, comme `i` et `t`, sont répétées. Les nombres 9, 1, 2 et 3 mesurent la longueur de la séquence ; les nombres 7, 1, 2 et 3 comptent les entrées distinctes du mini-vocabulaire. Dans un tokenizer réel, le vocabulaire est appris ou sélectionné à partir d'un corpus d'entraînement, puis reste fixé lors de l'encodage des nouveaux textes.
 
 Ce calcul mesure une **densité de segmentation** : combien de tokens sont nécessaires pour représenter une quantité donnée de texte. Il compare la longueur de la séquence produite par le tokenizer à la taille du texte source en octets UTF-8. Il ne dit pas combien de bits seraient nécessaires pour stocker ou transmettre ce texte.
 
