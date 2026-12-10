@@ -284,7 +284,6 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     vocabulary = nodes["token-vocabulary"]
     embedding = nodes["token-embedding-matrix"]
     output_head = nodes["vocabulary-projection-parameters"]
-    output_projection = nodes["vocabulary-projection"]
 
     assert "cardinality V" in vocabulary["descriptions"]["en"]
     assert "cardinalité V" in vocabulary["descriptions"]["fr"]
@@ -299,9 +298,21 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
         "e-vocabulary-id-encoding": ("token-vocabulary", "consumes", "token-id-encoding"),
         "e-vocabulary-embedding-rows": ("token-vocabulary", "conditions", "token-embedding-matrix"),
         "e-vocabulary-output-dimension": ("token-vocabulary", "conditions", "vocabulary-projection"),
-        "e-vocabulary-output-parameters": ("token-vocabulary", "conditions", "vocabulary-projection-parameters"),
-        "e-output-head-parameters": ("vocabulary-projection-parameters", "consumes", "vocabulary-projection"),
-        "e-vocabulary-distribution-support": ("token-vocabulary", "conditions", "next-token-distribution"),
+        "e-vocabulary-output-parameters": (
+            "token-vocabulary",
+            "conditions",
+            "vocabulary-projection-parameters",
+        ),
+        "e-output-head-parameters": (
+            "vocabulary-projection-parameters",
+            "consumes",
+            "vocabulary-projection",
+        ),
+        "e-vocabulary-distribution-support": (
+            "token-vocabulary",
+            "conditions",
+            "next-token-distribution",
+        ),
     }
     for edge_id, expected in expected_edges.items():
         edge = edges[edge_id]
@@ -310,9 +321,12 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     assert {"token-vocabulary", "vocabulary-projection-parameters"}.issubset(
         views["representation-pipeline"]["nodes"]
     )
-    assert {"e-vocabulary-embedding-rows", "e-vocabulary-output-parameters", "e-output-head-parameters"}.issubset(
-        views["representation-pipeline"]["edges"]
-    )
+    expected_view_edges = {
+        "e-vocabulary-embedding-rows",
+        "e-vocabulary-output-parameters",
+        "e-output-head-parameters",
+    }
+    assert expected_view_edges.issubset(views["representation-pipeline"]["edges"])
     assert "token-vocabulary" in views["persistent-spine"]["nodes"]
     assert "e-vocabulary-id-encoding" in views["persistent-spine"]["edges"]
 
