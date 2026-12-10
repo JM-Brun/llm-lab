@@ -98,7 +98,7 @@ The attention lessons reuse a **local, explicitly labelled** palette to distingu
 | Weights A | Green-teal (`#087F70`) | Deep teal (`#00695C`) | Row-wise softmax outputs; normalized over accessible keys |
 | Output O | Orange (`#DF8B67`) | Deep orange (`#8F3F0F`) | Weighted aggregation of V using A |
 
-The corresponding pale surfaces are violet `#F0EAFF`, green-teal `#E3F5EF`, and orange `#FFF0E8`. Use the shared `--llm-attn-*` tokens and `.attn-score`, `.attn-weights`, and `.attn-output` classes rather than scattering literal colours through lesson content.
+The corresponding pale surfaces reuse the existing attention-matrix tints: violet `#D9D4F5`, green-teal `#C9EEE5`, and orange `#FFE0CE`. The darker text colours above provide WCAG AA contrast on those tints (approximately 6.1:1, 5.3:1 and 5.8:1 respectively). Use the shared `--llm-attn-*` tokens and `.attn-score`, `.attn-weights`, and `.attn-output` classes rather than scattering literal colours through lesson content.
 
 **Scope and boundaries:**
 
