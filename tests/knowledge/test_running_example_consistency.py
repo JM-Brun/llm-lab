@@ -35,10 +35,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "C'est une bonne situation, ça, scribe ?",
         "Vous savez, moi je ne crois pas",
     ),
-    "positional-encoding": (
-        "C'est une bonne situation, ça, scribe ?",
-        "Vous savez, moi",
-    ),
+    "positional-encoding": ("signer le registre, puis le dater",),
     "contextualized-representations": (
         "une bonne situation, ça, scribe ?",
         "de bonne ou de mauvaise situation",
