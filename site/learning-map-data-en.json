@@ -3627,6 +3627,8 @@
         "en/tokenization-strategies",
         "en/text-data",
         "en/unicode-text",
+        "en/probabilities",
+        "en/surprisal-information-content",
         "en/compression-revision",
         "en/exercises-text-data"
       ],
