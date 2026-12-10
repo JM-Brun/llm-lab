@@ -358,6 +358,44 @@ def test_bilingual_parity_detects_relation_divergence() -> None:
     assert any("FR/EN children relations differ" in error for error in errors)
 
 
+def test_foundations_is_a_supported_page_destination_without_a_domain(tmp_path: Path) -> None:
+    valid_tags = [
+        "type:entry-point",
+        "destination:foundations",
+        "topic:foundations",
+        "level:overview",
+        "language:fr",
+        "status:published",
+    ]
+    errors: list[str] = []
+    dimensions = MODULE["_tag_map"](valid_tags, "foundations-page", errors)
+    assert dimensions["destination"] == "foundations"
+    assert not errors
+
+    source = REPOSITORY_ROOT / "site" / "fr" / "foundations.qmd"
+    content = source.read_text(encoding="utf-8")
+    site = tmp_path / "site"
+    target = site / "fr" / "foundations.qmd"
+    target.parent.mkdir(parents=True)
+    target.write_text(content, encoding="utf-8")
+    page_errors: list[str] = []
+    page = MODULE["_load_page"](target, site, page_errors)
+    assert page is not None
+    assert page["tags"]["destination"] == "foundations"
+    assert page["domain"] is None
+    assert not any(".domain:" in error for error in page_errors)
+
+    invalid = content.replace(
+        "tags: [\"type:entry-point\"",
+        "domain: \"architectures-mechanisms\"\ntags: [\"type:entry-point\"",
+        1,
+    )
+    target.write_text(invalid, encoding="utf-8")
+    invalid_errors: list[str] = []
+    MODULE["_load_page"](target, site, invalid_errors)
+    assert any("only Deepen content pages may declare a domain" in error for error in invalid_errors)
+
+
 def test_review_is_a_supported_page_destination() -> None:
     valid_tags = [
         "type:concept-bridge",
