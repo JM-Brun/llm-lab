@@ -3280,13 +3280,13 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 :root {
   --llm-attn-score-accent: #6555A5;
   --llm-attn-score: #4F3D91;
-  --llm-attn-score-tint: #F0EAFF;
+  --llm-attn-score-tint: #D9D4F5;
   --llm-attn-weight-accent: #087F70;
   --llm-attn-weight: #00695C;
-  --llm-attn-weight-tint: #E3F5EF;
+  --llm-attn-weight-tint: #C9EEE5;
   --llm-attn-output-accent: #DF8B67;
   --llm-attn-output: #8F3F0F;
-  --llm-attn-output-tint: #FFF0E8;
+  --llm-attn-output-tint: #FFE0CE;
 }
 
 .attn-score { color: var(--llm-attn-score); }
