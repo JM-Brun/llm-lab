@@ -106,16 +106,16 @@ The score for “They” rises by $0.08$. A fresh softmax gives $p'(\text{They})
 Consider this small scalar network:
 
 $$
-h=w_1x,\\qquad u=w_2h,\\qquad v=w_3h,\\qquad z=u+v,
-\\qquad \\mathcal L=\\frac12(z-y)^2.
+h=w_1x,\qquad u=w_2h,\qquad v=w_3h,\qquad z=u+v,
+\qquad \mathcal L=\frac12(z-y)^2.
 $$
 
 Set $x=2$, $w_1=3$, $w_2=4$, $w_3=1$, and $y=10$. The same hidden state $h$ feeds two branches that merge at $z$.
 
-1. Run the forward pass: compute $h$, $u$, $v$, $z$, and $\\mathcal L$.
-2. Starting from the loss, compute $\\partial\\mathcal L/\\partial z$, then the derivatives with respect to $u$ and $v$.
-3. Compute $\\partial\\mathcal L/\\partial h$. Why must two contributions be added?
-4. Continue back to the parameter of the first transformation: compute $\\partial\\mathcal L/\\partial w_1$. Also compute the gradients of $w_2$ and $w_3$.
+1. Run the forward pass: compute $h$, $u$, $v$, $z$, and $\mathcal L$.
+2. Starting from the loss, compute $\partial\mathcal L/\partial z$, then the derivatives with respect to $u$ and $v$.
+3. Compute $\partial\mathcal L/\partial h$. Why must two contributions be added?
+4. Continue back to the parameter of the first transformation: compute $\partial\mathcal L/\partial w_1$. Also compute the gradients of $w_2$ and $w_3$.
 5. Explain why this gradient calculation has not yet changed any parameter.
 
 <details>
@@ -124,52 +124,52 @@ Set $x=2$, $w_1=3$, $w_2=4$, $w_3=1$, and $y=10$. The same hidden state $h$ feed
 **Forward pass:**
 
 $$
-h=3\\times2=6,\\quad u=4\\times6=24,\\quad v=1\\times6=6,
+h=3\times2=6,\quad u=4\times6=24,\quad v=1\times6=6,
 $$
 $$
-z=24+6=30,\\qquad \\mathcal L=\\frac12(30-10)^2=200.
+z=24+6=30,\qquad \mathcal L=\frac12(30-10)^2=200.
 $$
 
 **Backward pass:**
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial z}=z-y=20.
+\frac{\partial\mathcal L}{\partial z}=z-y=20.
 $$
 
 Since $z=u+v$, both branches receive this derivative:
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial u}=20,
-\\qquad
-\\frac{\\partial\\mathcal L}{\\partial v}=20.
+\frac{\partial\mathcal L}{\partial u}=20,
+\qquad
+\frac{\partial\mathcal L}{\partial v}=20.
 $$
 
 The two paths meet at $h$. Their contributions add:
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial h}
-=\\frac{\\partial\\mathcal L}{\\partial u}\\frac{\\partial u}{\\partial h}
-+\\frac{\\partial\\mathcal L}{\\partial v}\\frac{\\partial v}{\\partial h}
-=20\\times4+20\\times1=100.
+\frac{\partial\mathcal L}{\partial h}
+=\frac{\partial\mathcal L}{\partial u}\frac{\partial u}{\partial h}
++\frac{\partial\mathcal L}{\partial v}\frac{\partial v}{\partial h}
+=20\times4+20\times1=100.
 $$
 
 Since $h=w_1x$:
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial w_1}
-=\\frac{\\partial\\mathcal L}{\\partial h}\\frac{\\partial h}{\\partial w_1}
-=100\\times2=200.
+\frac{\partial\mathcal L}{\partial w_1}
+=\frac{\partial\mathcal L}{\partial h}\frac{\partial h}{\partial w_1}
+=100\times2=200.
 $$
 
 Finally:
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial w_2}=20\\times6=120,
-\\qquad
-\\frac{\\partial\\mathcal L}{\\partial w_3}=20\\times6=120.
+\frac{\partial\mathcal L}{\partial w_2}=20\times6=120,
+\qquad
+\frac{\partial\mathcal L}{\partial w_3}=20\times6=120.
 $$
 
-The gradient of $w_1$ includes both dependency paths through the shared node $h$. Backpropagation accumulates contributions at that node before continuing to earlier parameters. The parameters remain unchanged: an update requires an optimizer rule, for example $w_i\\leftarrow w_i-\\eta\\,\\partial\\mathcal L/\\partial w_i$.
+The gradient of $w_1$ includes both dependency paths through the shared node $h$. Backpropagation accumulates contributions at that node before continuing to earlier parameters. The parameters remain unchanged: an update requires an optimizer rule, for example $w_i\leftarrow w_i-\eta\,\partial\mathcal L/\partial w_i$.
 
 </details>
 
