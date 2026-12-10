@@ -987,7 +987,7 @@
         "Passer d’une cible à un lot",
         "Optimiseur, gradient et taux d'apprentissage",
         "Loss d'entraînement et loss de validation",
-        "Le pré-entraînement est la même boucle à grande échelle"
+        "Le pré-entraînement causal d'un GPT reprend cette boucle à grande échelle"
       ],
       "route": {
         "previous": "fr/gradients",
