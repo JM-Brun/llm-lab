@@ -1615,7 +1615,7 @@
       "domain": null,
       "scope": "A synthesis sheet on order, absolute and relative insertion points, score biases, and the distinction between causal visibility and implicit order in NoPE.",
       "summary": "",
-      "purpose": "Distinguish what position and causal masking specify, then predict the effect of a permutation.",
+      "purpose": "Distinguish absolute and relative positional mechanisms from causal masking, then predict the effect of a permutation.",
       "revision_of": [
         "en/positional-encoding"
       ],
