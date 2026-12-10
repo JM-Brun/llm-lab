@@ -55,7 +55,7 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
 <div class="pipeline-stepper" role="group" aria-label="Steps in attention computation, including an optional mask">
   <a class="step-item" href="queries-keys-values.qmd">Q, K, V</a>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item attn-step--scores">Scores S · <span class="qkv-q">Q</span><span class="qkv-k">K</span>ᵀ</span>
+  <span class="step-item attn-step--scores">Scores <span class="attn-score">S</span> · <span class="qkv-q">Q</span><span class="qkv-k">K</span>ᵀ</span>
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item">Scaling</span>
   <span class="step-arrow" aria-hidden="true">→</span>
@@ -63,7 +63,7 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item active attn-step--weights">Softmax → <span class="attn-weights">weights A</span></span>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item attn-step--output"><span class="attn-weights">Weights A</span> × <span class="qkv-v">V</span> → output O</span>
+  <span class="step-item attn-step--output"><span class="attn-weights">Weights A</span> × <span class="qkv-v">V</span> → <span class="attn-output">output O</span></span>
 </div>
 
 ## The computation at a glance
