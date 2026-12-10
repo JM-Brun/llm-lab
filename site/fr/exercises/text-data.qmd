@@ -24,9 +24,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 [← Retour aux leçons : Pourquoi représenter le langage numériquement ?](../language-representation.qmd) · [Texte et données](../text-data.qmd)
 
-## Passer du rappel à l'application
+## Vérifier sa compréhension
 
-Les rappels sur les IDs, le lookup et la distinction entre vecteur initial et état contextualisé sont centralisés dans les fiches [Langage et représentations](../revision-language-representation.qmd) et [Texte et données](../revision-text-data.qmd). Les exercices ci-dessous les mobilisent dans des situations concrètes.
+Les rappels sur les IDs, le lookup et la distinction entre vecteur initial et état contextualisé sont centralisés dans les fiches [Langage et représentations](../revision-language-representation.qmd) et [Texte et données](../revision-text-data.qmd). Les exercices ci-dessous les mobilisent dans des situations concrètes. Les exercices étendus sur les tokenizers, les fenêtres et les données textuelles sont regroupés dans la [collection d’exercices sur les données textuelles](../exercises-text-data.qmd#donnees-textuelles).
 
 ## Comparer le coût en tokens d'une traduction
 
