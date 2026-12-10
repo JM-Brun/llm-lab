@@ -160,7 +160,7 @@ flowchart TD
     P["Information de position"] --> F
     F --> G["N_layers blocs Transformer"]
     G --> H["États finaux : (B, T, d_model)"]
-    W["Tête GPT de référence : W_head (V, d_model), sans biais"] --> I["Projection : X W_head^T"]
+    W["Tête GPT LLM Lab : W_head (V, d_model), b_head (V)"] --> I["Projection : X W_head^T + b_head"]
     H --> I
     I --> J["Logits : (B, T, V)"]
 ```
@@ -188,15 +188,15 @@ Les formes suivantes distinguent explicitement les têtes de requête et les tê
 | Clés et valeurs (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Moins de têtes K/V que de têtes de requête, avec $H_{kv} < H_q$ |
 | Activations intermédiaires du MLP | $(B,T,d_{ff})$ | La largeur interne de la transformation non linéaire |
 | Flux résiduel et états finaux | $(B,T,d_{model})$ | Une représentation de largeur constante par position |
-| Tête de sortie du GPT de référence | $W_{head}:(V,d_{model})$ | Paramètre distinct de $E$ ; matrice transposée, sans biais dans cette implémentation |
-| Projection de sortie | $(B,T,d_{model})\times(d_{model},V)\to(B,T,V)$ | Chaque état devient un score par entrée du vocabulaire |
+| Tête de sortie du GPT LLM Lab | $W_{head}:(V,d_{model}),\ b_{head}:(V)$ | Matrice distincte de $E$ dans le modèle initialisé ; biais ajouté à chaque position |
+| Projection de sortie | $(B,T,d_{model})\times(d_{model},V)+(V)\to(B,T,V)$ | Le biais est diffusé sur les axes batch et séquence |
 | Logits | $(B,T,V)$ | Un score pour chaque token candidat à chaque position |
 
 En MHA standard, $H_q=H_{kv}$ et $H_q \times d_{head}=d_{model}$. En GQA/MQA, le nombre de têtes de requête reste $H_q$, mais les clés et valeurs sont partagées entre moins de têtes : $H_{kv}<H_q$. La largeur du flux résiduel est généralement fixée par les projections de requête ; il faut donc distinguer le nombre de têtes Q de celui des têtes K/V. Le mécanisme de position dépend aussi de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention. Le lien du schéma entre position et états initiaux est donc conceptuel, pas l'affirmation d'une addition universelle.
 
 ### Pourquoi l'axe du vocabulaire disparaît-il puis réapparaît-il ?
 
-La matrice d'embeddings a la forme $E \in \mathbb{R}^{V \times d_{model}}$. Le lookup utilise chaque ID comme indice de ligne et produit un tenseur $(B,T,d_{model})$. Le vocabulaire n'est donc pas un axe des activations qui traversent les blocs Transformer. Après le dernier bloc, l'implémentation GPT de référence stocke une matrice distincte pour la tête de sortie, $W_{head}\in\mathbb{R}^{V\times d_{model}}$. Sa couche linéaire est configurée avec `bias=False` : elle applique donc la matrice transposée sans biais additif, $Z=X_{final}W_{head}^{\top}$, soit $(B,T,d_{model})\times(d_{model},V)\to(B,T,V)$. Les logits ont donc la forme $(B,T,V)$. D'autres architectures ou implémentations peuvent choisir une projection de sortie avec biais.
+La matrice d'embeddings a la forme $E \in \mathbb{R}^{V \times d_{model}}$. Le lookup utilise chaque ID comme indice de ligne et produit un tenseur $(B,T,d_{model})$. Le vocabulaire n'est donc pas un axe des activations qui traversent les blocs Transformer. Après le dernier bloc, le GPT pédagogique de LLM Lab applique une tête de sortie distincte, $W_{head}\in\mathbb{R}^{V\times d_{model}}$, et un biais $b_{head}\in\mathbb{R}^{V}$ : $Z=X_{final}W_{head}^{\top}+b_{head}$. La multiplication donne $(B,T,d_{model})\times(d_{model},V)$, puis le biais est diffusé sur les axes batch et séquence pour obtenir $(B,T,V)$. Le chargeur du checkpoint GPT-2 copie les valeurs de la matrice d'embeddings dans la tête de sortie et initialise le biais à zéro ; les deux tableaux restent distincts en mémoire. D'autres implémentations peuvent partager directement les poids ou omettre le biais.
 
 Les deux extrémités doivent respecter le même dictionnaire d'IDs : l'ID $i$ sélectionne l'embedding du token $i$ à l'entrée et le logit $i$ évalue ce même token à la sortie. Si les poids sont liés (*weight tying*), la tête de sortie réutilise la matrice d'embeddings transposée ; sinon, elle possède ses propres paramètres indexés par le vocabulaire. Les conventions de stockage peuvent transposer la matrice de sortie : il faut toujours préciser l'orientation utilisée.
 
