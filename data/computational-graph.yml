@@ -107,10 +107,10 @@ nodes:
     role: parameters
     labels: {fr: "Matrice d'embeddings E", en: "Token embedding matrix E"}
     descriptions:
-      fr: "Table apprise E de forme V×d : une ligne par entrée du vocabulaire et une colonne par dimension d'embedding ; l'ID sélectionne la ligne correspondante."
-      en: "Learned table E of shape V×d: one row per vocabulary entry and one column per embedding dimension; the ID selects the corresponding row."
+      fr: "Table apprise E de forme V×d_model dans le GPT de référence : une ligne par entrée du vocabulaire et une colonne par dimension du flux résiduel ; l'ID sélectionne la ligne correspondante."
+      en: "Learned table E of shape V×d_model in the reference GPT: one row per vocabulary entry and one column per residual-stream dimension; the ID selects the corresponding row."
     branches: [shared-prediction, training]
-    resources: [fr/embedding-space, en/embedding-space]
+    resources: [fr/embedding-space, en/embedding-space, fr/revision-parameter-matrices, en/revision-parameter-matrices]
   - id: query-projection-weights
     kind: data
     role: parameters
