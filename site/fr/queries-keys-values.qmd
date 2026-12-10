@@ -67,10 +67,10 @@ Cet exemple est adapté de [Neha KK](https://medium.com/@nkk18072004/understandi
 :::
 :::
 ::: {.meta-flow__relation}
-Q et K déterminent les poids ; V fournit le contenu à mélanger
+<span class="qkv-q">Q</span> et <span class="qkv-k">K</span> déterminent les poids ; <span class="qkv-v">V</span> fournit le contenu à mélanger
 :::
 ::: {.meta-flow__result}
-<strong>QKᵀ → scores → <a href="scaled-dot-product-attention.qmd#calcul-en-cinq-etapes">calcul des poids</a></strong>
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → scores → <a href="scaled-dot-product-attention.qmd#calcul-en-cinq-etapes">calcul des poids</a></strong>
 :::
 ::: {.meta-flow__result}
 <strong>Poids × V → somme pondérée → sortie de l’attention</strong>
@@ -86,7 +86,7 @@ On peut distinguer les trois projections en suivant le trajet de l'information :
 - <span class="qkv-v"><strong>V — la valeur :</strong></span> l’information portée par cette position et susceptible d’être transmise.
 
 
-Q et K servent donc à déterminer **la répartition de l'attention**. V fournit **le contenu agrégé** à l'aide de cette répartition. K et V peuvent représenter des caractéristiques différentes : la compatibilité sert au routage, tandis que la valeur porte le contenu transmis. Ce sont des vecteurs numériques appris, pas des étiquettes lisibles ni des réponses toutes faites.
+<span class="qkv-q">Q</span> et <span class="qkv-k">K</span> servent donc à déterminer **la répartition de l'attention**. <span class="qkv-v">V</span> fournit **le contenu agrégé** à l'aide de cette répartition. K et V peuvent représenter des caractéristiques différentes : la compatibilité sert au routage, tandis que la valeur porte le contenu transmis. Ce sont des vecteurs numériques appris, pas des étiquettes lisibles ni des réponses toutes faites.
 
 ::: {.callout-tip title="Une autre intuition : un moteur de recommandation"}
 Imaginez un système qui compare une demande à plusieurs éléments proposés, puis combine des informations issues des éléments selon les poids calculés :
