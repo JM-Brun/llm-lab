@@ -76,10 +76,10 @@ Identify embeddings and positional information. Compare initial and contextualiz
 **Optional resources**
 
 - [Tensors in a Transformer: shapes and axes](tensors.html)
-- [RoPE: geometry, derivation, and limitations](rope.html)
-- [Sinusoidal positional encodings: frequencies, geometry, and limits](sinusoidal-positional-encoding.html)
 - [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.html)
 - [Embeddings: from vector representations to search spaces](embeddings-deep-dive.html)
+- [RoPE: geometry, derivation, and limitations](rope.html)
+- [Sinusoidal positional encodings: frequencies, geometry, and limits](sinusoidal-positional-encoding.html)
 
 :::
 

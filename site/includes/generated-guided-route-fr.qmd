@@ -76,10 +76,10 @@ Identifier les plongements et l’information de position. Comparer les états i
 **Ressources facultatives**
 
 - [Tenseurs dans un Transformer : formes et axes](tensors.html)
-- [RoPE : géométrie, dérivation et limites](rope.html)
-- [Encodages positionnels sinusoïdaux : fréquences, géométrie et limites](sinusoidal-positional-encoding.html)
 - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.html)
 - [Embeddings : des représentations vectorielles aux espaces de recherche](embeddings-deep-dive.html)
+- [RoPE : géométrie, dérivation et limites](rope.html)
+- [Encodages positionnels sinusoïdaux : fréquences, géométrie et limites](sinusoidal-positional-encoding.html)
 
 :::
 

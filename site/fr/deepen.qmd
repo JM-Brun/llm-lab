@@ -67,6 +67,7 @@ Le calendrier conserve une histoire centrale et autonome ; il ne doit pas absorb
 - [Pourquoi mettre les scores d'attention à l'échelle ?](attention-score-scaling.qmd) — variance des produits scalaires sous hypothèses gaussiennes, concentration du softmax et limites du facteur $\sqrt{d_k}$.
 - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.qmd) — formalisation du contexte accessible, des masques et de l'évolution des états cachés.
 - [Q/K/V : formulation mathématique et variantes](queries-keys-values-advanced.qmd) — équations par position, dimensions avec lot, géométrie des compatibilités, chemins de gradient et partage des têtes/projections.
+- [Mécanismes positionnels : comparaison des approches](positional-encoding-mechanisms.qmd) — positions absolues et relatives, Shaw, biais T5 et ALiBi, RoPE, NoPE et points d’injection dans l’attention.
 - [Attention croisée](cross-attention.qmd) — transfert d'information entre deux séquences, notamment dans les architectures encodeur-décodeur et multimodales.
 - [Architectures multimodales : comprendre et générer](multimodal-architectures.qmd) — distinguer les voies d'entrée, les projecteurs, les décodeurs et les mécanismes de génération propres aux modalités.
 - [Encodages positionnels sinusoïdaux](sinusoidal-positional-encoding.qmd) — fréquences logarithmiques, longueurs d'onde, dérivation de la propriété de décalage linéaire, implémentation et limites d'extrapolation.

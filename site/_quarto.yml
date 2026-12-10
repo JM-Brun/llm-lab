@@ -240,9 +240,11 @@ project:
     - fr/contextualized-representations.qmd
     - en/contextualized-representations.qmd
     - fr/positional-encoding.qmd
+    - fr/positional-encoding-mechanisms.qmd
     - fr/sinusoidal-positional-encoding.qmd
     - fr/rope.qmd
     - en/positional-encoding.qmd
+    - en/positional-encoding-mechanisms.qmd
     - en/sinusoidal-positional-encoding.qmd
     - en/rope.qmd
     - fr/exercises.qmd
@@ -666,6 +668,7 @@ website:
                     - fr/forward-pass.qmd
                     - fr/contextualized-representations-advanced.qmd
                     - fr/queries-keys-values-advanced.qmd
+                    - fr/positional-encoding-mechanisms.qmd
                     - fr/transformer-architectures.qmd
                     - fr/cross-attention.qmd
 
@@ -948,6 +951,7 @@ website:
                     - en/forward-pass.qmd
                     - en/contextualized-representations-advanced.qmd
                     - en/queries-keys-values-advanced.qmd
+                    - en/positional-encoding-mechanisms.qmd
                     - en/transformer-architectures.qmd
                     - en/cross-attention.qmd
 

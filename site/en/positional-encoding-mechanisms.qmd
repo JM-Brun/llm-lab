@@ -1,0 +1,108 @@
+---
+title: "Positional mechanisms: comparing the approaches"
+subtitle: "Where and how positional relations enter attention"
+description-meta: "Compares absolute and relative positional mechanisms, Shaw representations, T5 and ALiBi biases, RoPE, and NoPE architectures."
+keywords: ["type:deep-dive", "destination:deepen", "topic:positional-mechanism-comparison", "level:advanced", "language:en", "status:published"]
+lang: en
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/positional-encoding-mechanisms"
+summary: "Compares positional families and the insertion points of major variants, then distinguishes positional information from causal visibility."
+scope: "Comparative deep dive: learned absolute embeddings, Shaw relative representations, T5 and ALiBi relative biases, RoPE rotations, NoPE approaches, and the distinction from causal masking. Detailed sinusoidal and RoPE derivations remain on their dedicated pages."
+purpose: "Classify positional mechanisms, locate their intervention in attention computation, and avoid conflating absolute position, relative distance, and causal visibility."
+domain: "architectures-mechanisms"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: ["en/positional-encoding"]
+  children: []
+related: ["en/sinusoidal-positional-encoding", "en/rope", "en/causal-masking", "en/queries-keys-values"]
+tags: ["type:deep-dive", "destination:deepen", "topic:positional-mechanism-comparison", "level:advanced", "language:en", "status:published"]
+-->
+
+::: {.chapter-lead}
+This page compares positional mechanisms beyond the basic intuition. The important question is not only whether a method is absolute or relative: we must also identify **where it acts in the computation** and what information it makes available. Detailed derivations remain in the dedicated pages on [sinusoidal encodings](sinusoidal-positional-encoding.qmd) and [RoPE](rope.qmd).
+:::
+
+## Two explicit families and one special case
+
+- **Absolute:** a vector depends on each token's position index. It may be fixed, as in sinusoidal encoding, or learned directly.
+- **Relative:** the computation takes the offset between a query and a key into account. Methods differ in how this offset is injected.
+- **NoPE:** no explicit positional mechanism is added. In some causal architectures, the mask structure can nevertheless provide an implicit ordering signal.
+
+The absolute/relative distinction describes the kind of reference; it does not fully specify the operation. **NoPE is not a third family of explicit encoding**: it is the case in which no explicit positional mechanism is added.
+
+## Where do the mechanisms act?
+
+<figure id="fig-positional-entry-points-deep">
+  <img src="../images/positional-entry-points-en.svg" alt="Three insertion paths: add an absolute vector at the input, rotate queries and keys with RoPE after projection, or add a relative bias to scores before softmax." style="width:100%;height:auto">
+  <figcaption>Three representative insertion points. Shaw's relative representations are richer than a simple score bias: they can modify both compatibility and aggregation.</figcaption>
+</figure>
+
+| Mechanism | Information used | Where does it act? | Distinctive feature |
+|---|---|---|---|
+| Learned absolute embeddings | Position index | Added to token embeddings before the blocks | A separate vector is learned for each supported position. |
+| Sinusoidal encoding | Position index | Added at the input | Deterministic signal built from multiple frequencies. |
+| Shaw et al. | Offset between positions | In query-key compatibility and value aggregation | The offset can affect both the score and the content transmitted. |
+| T5 relative bias | Offset grouped into buckets | Added to the score before softmax | Nearby distances are distinguished more finely; larger ones are grouped. |
+| ALiBi | Distance between positions | Penalty added to the score before softmax | Per-head linear bias, without a table of positional vectors. |
+| RoPE | Each position index, combined in the Q/K product | Rotates queries and keys after projection | The resulting score depends on the relative offset. |
+
+## Four relative mechanisms to distinguish
+
+### Shaw's relative representations
+
+Shaw, Uszkoreit, and Vaswani (2018) associate learned vectors with offsets between positions. These vectors enrich query-key compatibility, but also the information aggregated from values. The offset therefore does more than add a scalar to the score: it can also modify the content being transmitted.
+
+### T5 relative bias
+
+T5 groups offsets into categories called *buckets*. A learned bias is associated with each bucket and each attention head. Nearby distances are distinguished more finely, while larger distances are grouped. The bias is added to attention scores before softmax.
+
+### ALiBi
+
+ALiBi (*Attention with Linear Biases*) adds a penalty to scores that increases with the distance between positions. The slope depends on the attention head. This bias favors nearby positions without learning a table of positional vectors. However, the extrapolation results reported in the paper depend on the studied protocol: the mechanism alone does not guarantee generalization to every length.
+
+### RoPE
+
+RoPE (*Rotary Position Embedding*) applies position-dependent rotations to queries and keys after their projections, before the dot product. Combining the rotations makes the score depend on the relative offset. RoPE therefore belongs to the relative family, even though the rotations applied to each vector use the absolute index of its position.
+
+The [dedicated RoPE page](rope.qmd) derives this property for a coordinate pair and examines implementation conventions and extrapolation limits.
+
+## NoPE: when the mask provides implicit order
+
+Some architectures described as NoPE (*No Positional Embeddings*) add no explicit positional mechanism. In a causal Transformer, accessible prefixes are nested: position 4 can access positions 0 through 4, while position 5 can access positions 0 through 5. The structure of this visibility can therefore provide an implicit ordering signal.
+
+This does not mean that the mask becomes a positional encoding in the usual sense. It provides neither an absolute coordinate nor an explicit representation of the distance between two tokens. We must distinguish:
+
+- **content**, supplied by token embeddings;
+- **position or relation**, represented explicitly by a positional mechanism when one exists;
+- **visibility**, imposed by the causal mask.
+
+Causal masking and positional mechanisms are therefore different sources of information, even though the structure of the former can induce exploitable order.
+
+## What should be compared?
+
+When analyzing an architecture, three questions prevent shortcuts:
+
+1. **What information is represented?** An absolute index, a relative offset, or only a visibility structure?
+2. **Where does it act?** At the input, in Q/K projections, in the scores, or in aggregation?
+3. **What is actually guaranteed?** A formula may compute a signal at a given position without guaranteeing that learned parameters generalize to longer contexts.
+
+## References
+
+- [Vaswani et al. (2017), *Attention Is All You Need*](https://arxiv.org/abs/1706.03762) — absolute sinusoidal encodings.
+- [Shaw et al. (2018), *Self-Attention with Relative Position Representations*](https://aclanthology.org/N18-2074/) — relative representations in compatibility and aggregation.
+- [Raffel et al. (2020), *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*](https://arxiv.org/abs/1910.10683) — bucketed relative bias in T5.
+- [Press et al. (2022), *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation*](https://arxiv.org/abs/2108.12409) — ALiBi.
+- [Su et al. (2021), *RoFormer: Enhanced Transformer with Rotary Position Embedding*](https://arxiv.org/abs/2104.09864) — RoPE.
+- [Haviv et al. (2022), *Transformer Language Models without Positional Encodings Still Learn Positional Information*](https://aclanthology.org/2022.findings-emnlp.99/) — implicit positional information in causal language models without explicit encodings.
+- [Kazemnejad et al. (2023), *The Impact of Positional Encoding on Length Generalization in Transformers*](https://papers.neurips.cc/paper_files/paper/2023/hash/4e85362c02172c0c6567ce593122d31c-Abstract-Conference.html) — theoretical and empirical study of NoPE and explicit positional mechanisms.
+
+**Back to the foundations:** [positional encoding](positional-encoding.qmd) · **Deep dives:** [sinusoidal](sinusoidal-positional-encoding.qmd) · [RoPE](rope.qmd).
+
+::: {.language-switch}
+**Language:** [Français](../fr/positional-encoding-mechanisms.qmd) · [English](positional-encoding-mechanisms.qmd)
+:::

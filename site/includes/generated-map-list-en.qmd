@@ -87,6 +87,7 @@
       - [The forward pass](forward-pass.html)
       - [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.html)
       - [Q/K/V: mathematical formulation and variants](queries-keys-values-advanced.html)
+      - [Positional mechanisms: comparing the approaches](positional-encoding-mechanisms.html)
       - [Transformer architectures: encoder, encoder–decoder, and decoder](transformer-architectures.html)
       - [Cross-attention: connecting two sequences](cross-attention.html)
       - [Multimodal architectures: understanding and generation](multimodal-architectures.html)
