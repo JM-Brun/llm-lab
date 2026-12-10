@@ -51,18 +51,18 @@ Both architectures share the token embedding table. They therefore read the same
 
 </details>
 
-3. Rename token IDs using a vocabulary permutation \\(\\pi\\). Move the input-table rows so that \\(E'_{\\pi(i),:}=E_{i,:}\\). To preserve the complete model's predictions after this renaming, which output parameters must also be permuted? How are the logits rearranged?
+3. Rename token IDs using a vocabulary permutation \(\pi\). Move the input-table rows so that \(E'_{\pi(i),:}=E_{i,:}\). To preserve the complete model's predictions after this renaming, which output parameters must also be permuted? How are the logits rearranged?
 
 <details>
 <summary>Show the reasoning</summary>
 
-Lookup still returns the same vectors for the same tokens, because each old row \\(i\\) is moved to the new address \\(\\pi(i)\\). But the model also predicts an output ID, so the same permutation must be applied to the output-projection rows and its bias, when present:
-\\[
-W'_{\\mathrm{head},\\pi(i),:}=W_{\\mathrm{head},i,:},
-\\qquad
-b'_{\\mathrm{head},\\pi(i)}=b_{\\mathrm{head},i}.
-\\]
-The logit associated with old ID \\(i\\) is then found at new address \\(\\pi(i)\\). Probabilities associated with tokens remain unchanged after reindexing. If input embeddings and the output head share weights, the permutation must preserve that tying.
+Lookup still returns the same vectors for the same tokens, because each old row \(i\) is moved to the new address \(\pi(i)\). But the model also predicts an output ID, so the same permutation must be applied to the output-projection rows and its bias, when present:
+$
+W'_{\mathrm{head},\pi(i),:}=W_{\mathrm{head},i,:},
+\qquad
+b'_{\mathrm{head},\pi(i)}=b_{\mathrm{head},i}.
+$
+The logit associated with old ID \(i\) is then found at new address \(\pi(i)\). Probabilities associated with tokens remain unchanged after reindexing. If input embeddings and the output head share weights, the permutation must preserve that tying.
 
 **Success criterion:** distinguish lookup invariance from full-model invariance, and follow the permutation through to the output logits.
 
