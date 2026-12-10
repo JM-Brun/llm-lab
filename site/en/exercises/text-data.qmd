@@ -24,9 +24,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 [← Back to the lessons: Why represent language numerically?](../language-representation.qmd) · [Text and data](../text-data.qmd)
 
-## From recall to application
+## Check your understanding
 
-Recall about token IDs, lookup, and the distinction between initial vectors and contextualized states is centralized in the [Language representation](../revision-language-representation.qmd) and [Text and data](../revision-text-data.qmd) review sheets. The exercises below apply these ideas to concrete situations.
+Recall about token IDs, lookup, and the distinction between initial vectors and contextualized states is centralized in the [Language representation](../revision-language-representation.qmd) and [Text and data](../revision-text-data.qmd) review sheets. The exercises below apply these ideas to concrete situations. Extended tokenizer, windowing, and text-data exercises are collected in the [Text data exercise collection](../exercises-text-data.qmd#text-data).
 
 ## Compare the token cost of a translation
 
