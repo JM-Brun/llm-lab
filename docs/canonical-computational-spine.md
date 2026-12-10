@@ -31,6 +31,8 @@ These are typed relations, not a total order. Likelihood, loss, gradients, and p
 
 `text → tokens → token IDs → embedding lookup → positional information → initial hidden states`
 
+The token-to-ID mapping is supplied by the tokenizer's vocabulary. Its cardinality `V` fixes the first dimension of the learned embedding table `E ∈ ℝ^{V×d_model}` and the vocabulary dimension of the output logits. The exact token↔ID mapping must match the one paired with the model weights; equal vocabulary sizes alone are not sufficient.
+
 The terms **initial hidden states** and **contextualized hidden states** must not be treated as synonyms.
 
 ### 2.2 Transformer block computation
