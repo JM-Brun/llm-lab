@@ -69,11 +69,19 @@ This example is adapted from [Neha KK](https://medium.com/@nkk18072004/understan
 ::: {.meta-flow__relation}
 <span class="qkv-q">Q</span> and <span class="qkv-k">K</span> determine the weights; <span class="qkv-v">V</span> provides the content to mix
 :::
-::: {.meta-flow__result}
-<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → scores → <a href="scaled-dot-product-attention.qmd#five-computation-steps">weight computation</a></strong>
+<div class="attention-color-legend" role="list" aria-label="Attention result color key">
+  <span class="attention-color-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
+  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
+  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
+</div>
+::: {.meta-flow__result .attn-result--scores}
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → compatibility → <span class="attn-score">scores S</span></strong>
 :::
-::: {.meta-flow__result}
-<strong>Weights × V → weighted sum → attention output</strong>
+::: {.meta-flow__result .attn-result--weights}
+<strong>Softmax → <span class="attn-weights">weights A</span></strong>
+:::
+::: {.meta-flow__result .attn-result--output}
+<strong><span class="attn-weights">Weights A</span> × <span class="qkv-v">V</span> → aggregation → <span class="attn-output">output O</span></strong>
 :::
 ::::
 

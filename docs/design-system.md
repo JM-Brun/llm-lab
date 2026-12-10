@@ -85,6 +85,32 @@ The same representation should retain the same visual form wherever it appears. 
 
 Use colour only when it adds a real discrimination that shape and notation cannot provide. In most prose pages, show these distinctions inline through typography, delimiters, labels and equations; reserve coloured data objects for diagrams where readers must track a representation across multiple transformations. Do not add a legend to a page when only one representation is present.
 
+### Attention-result objects: a scoped semantic palette
+
+The attention lessons reuse a **local, explicitly labelled** palette to distinguish three successive mathematical objects. This extends the Q/K/V identity colours without redefining the site-wide brand or the colours used for learning-stage transitions.
+
+| Object | Diagram accent | Accessible text colour on a pale tint | Meaning |
+|---|---|---|---|
+| Q | Teal | Existing Q identity token | Query vectors |
+| K | Blue | Existing K identity token | Key vectors |
+| V | Terracotta | Existing V identity token | Value vectors supplied to aggregation |
+| Scores S, S′, S″ | Violet (`#6555A5`) | Deep violet (`#4F3D91`) | Q–K compatibility values before softmax (raw, scaled or masked stage); not probabilities |
+| Weights A | Green-teal (`#087F70`) | Deep teal (`#00695C`) | Row-wise softmax outputs; normalized over accessible keys |
+| Output O | Orange (`#DF8B67`) | Deep orange (`#8F3F0F`) | Weighted aggregation of V using A |
+
+The corresponding pale surfaces reuse the existing attention-matrix tints: violet `#D9D4F5`, green-teal `#C9EEE5`, and orange `#FFE0CE`. The darker text colours above provide WCAG AA contrast on those tints (approximately 6.1:1, 5.3:1 and 5.8:1 respectively). Use the shared `--llm-attn-*` tokens and `.attn-score`, `.attn-weights`, and `.attn-output` classes rather than scattering literal colours through lesson content.
+
+**Scope and boundaries:**
+
+- The colours identify the **data objects** S, A and O, not the operations that produce them. Keep operations such as scaling and softmax neutral; colour the resulting weights A green-teal.
+- Keep the causal mask visually distinct as a constraint, not as another attention-result object.
+- Keep arrows neutral unless direction itself is the teaching focus.
+- Preserve Q/K/V identity colours inside equations and diagrams; for example, colour Q and K individually even when their product contributes to a violet S.
+- Show a compact textual legend when a diagram introduces the S/A/O mapping. Labels, equations, dimensions and contrast must still carry the meaning without colour.
+- This is an attention-specific convention, not a general colour assignment for every score, probability, vector or output elsewhere in LLM Lab.
+
+This mapping reuses the established [Q/K/V visual comparison](audits/qkv-visual-comparison-2026-11-12.md), which distinguishes scores (violet), normalized weights (green) and aggregated output (orange). It is deliberately scoped to the attention calculation and must not be conflated with the separate computational-role palette.
+
 ### Composing the two dimensions
 
 When a diagram needs to show both an operation and the data it manipulates:

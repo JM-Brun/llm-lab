@@ -109,3 +109,17 @@ Ajout d'une figure dédiée, en versions desktop/mobile et française/anglaise, 
 La palette distingue les scores (violet), les poids normalisés (vert) et la sortie agrégée (orange). Les valeurs de la matrice A sont un exemple numérique illustratif ; les motifs des scores et de la sortie sont des intensités schématiques, pas des données extraites d'un modèle. La figure ne représente ni masque causal ni axes batch/têtes, qui dépendent du contexte architectural.
 
 La figure est intégrée à la leçon Q/K/V dans les deux langues, avec une composition mobile distincte. La revue du SVG desktop confirme que les dimensions Q/K/V sont maintenant chacune libellées une seule fois.
+
+## Reuse of the score / weight / output palette in the full attention path — 2026-12-10
+
+The bilingual Q/K/V and scaled-dot-product-attention lessons now reuse the three-object palette already established by the attention-matrix figures in this audit:
+
+- **Scores S, S′, S″ — violet:** Q–K compatibility values before softmax, whether raw, scaled or masked; these are not probabilities.
+- **Weights A — green-teal:** row-wise softmax outputs, normalized over the keys accessible to each query.
+- **Output O — orange:** the weighted aggregation of V using A.
+
+The existing Q/K/V identity colours remain unchanged: Q teal, K blue and V terracotta. The operation labels (scaling and softmax) remain neutral; the causal mask remains a separately labelled constraint. The distinction is intentional: colour identifies the data object, not the operation currently acting on it.
+
+The four localized attention-flow SVGs (desktop and mobile, EN and FR), the Q/K/V flow cards, the scaled-attention stepper and the main attention equation now carry the same mapping. The shared tokens and local legend are defined in the [visual design system](../design-system.md).
+
+**Validation boundary:** this is a source-level consistency update. Quarto rendering, desktop/mobile browser inspection, dark-theme inspection and contrast/accessibility checks are still required before treating the refinement as visually validated. The earlier 2026-11-12 browser evidence does not cover these 2026-12-10 changes.
