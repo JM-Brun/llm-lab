@@ -61,7 +61,7 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
   <span class="step-arrow" aria-hidden="true">→</span>
   <a class="step-item" href="causal-masking.qmd">Optional mask</a>
   <span class="step-arrow" aria-hidden="true">→</span>
-  <span class="step-item active">Softmax → <span class="attn-weights">weights A</span></span>
+  <span class="step-item active attn-step--weights">Softmax → <span class="attn-weights">weights A</span></span>
   <span class="step-arrow" aria-hidden="true">→</span>
   <span class="step-item attn-step--output"><span class="attn-weights">Weights A</span> × <span class="qkv-v">V</span> → output O</span>
 </div>
@@ -85,7 +85,7 @@ $
 \textcolor{#8a5a00}{A}=\operatorname{softmax}\left(\textcolor{#5b4b8a}{\frac{\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top}{\sqrt{d_k}}}+M\right).
 $
 
-The raw scores $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, the scaled scores $S'=S/\sqrt{d_k}$, the masked scores $S''=S'+M$ and the weights $A=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $O=A\textcolor{#9b4e3c}{V}$ has shape $T\times d_v$.
+The raw scores $\textcolor{#5b4b8a}{S}=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, the scaled scores $\textcolor{#5b4b8a}{S'}=S/\sqrt{d_k}$, the masked scores $\textcolor{#5b4b8a}{S''}=S'+M$ and the weights $\textcolor{#8a5a00}{A}=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $\textcolor{#176b45}{O}=\textcolor{#8a5a00}{A}\textcolor{#9b4e3c}{V}$ has shape $T\times d_v$.
 
 Here $M$ denotes an additive hard mask: $M_{ij}=0$ for an allowed query-key pair and $M_{ij}=-\infty$ for a disallowed pair. If no mask is needed, omit $M$ (equivalently, use an all-zero matrix). In this computation, the additive mask is applied to scaled scores **before** softmax. The next lesson, on [causal masking](causal-masking.qmd), explains how to construct the mask and identify accessible positions.
 
