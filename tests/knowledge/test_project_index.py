@@ -550,8 +550,6 @@ def test_real_repository_index_has_referential_integrity() -> None:
         "en/training-examples",
         "fr/causal-masking",
         "en/causal-masking",
-        "fr/transformer-architectures",
-        "en/transformer-architectures",
         "fr/llm-overview",
         "en/llm-overview",
         "fr/generation",
@@ -619,7 +617,7 @@ def test_real_repository_index_has_referential_integrity() -> None:
     } == {"fr/positional-encoding", "en/positional-encoding"}
     assert (
         sum(item["status"] == "not_assessed" for item in index.revision_support_by_page.values())
-        == len(index.revision_support_by_page) - 64
+        == len(index.revision_support_by_page) - 62
     )
     assert all(edge.target in index.pages_by_id for edge in index.page_edges)
     assert index.stats() == ProjectIndex.build(ROOT).stats()

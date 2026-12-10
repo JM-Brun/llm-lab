@@ -116,7 +116,6 @@
       ],
       "children": [
         "fr/transformer",
-        "fr/transformer-architectures",
         "fr/generation",
         "fr/build-path",
         "fr/language-modeling-math",
@@ -228,49 +227,6 @@
       "rank": 9
     },
     {
-      "id": "fr/transformer-architectures",
-      "title": "Architectures Transformer : encodeur, encodeur-décodeur et décodeur",
-      "href": "transformer-architectures.html",
-      "language": "fr",
-      "destination": "understand",
-      "level": "core",
-      "type": "concept-lesson",
-      "topic": "transformer-architectures",
-      "domain": null,
-      "scope": "Ressource de comparaison facultative : présente les trois configurations Transformer selon le contexte accessible, le flux d'information et les mécanismes d'attention ; distingue architecture, objectif d'entraînement et tâche, puis situe les limites de cette classification.",
-      "summary": "",
-      "purpose": "Le lecteur doit pouvoir comparer encodeur seul, encodeur-décodeur et décodeur seul, expliquer les rôles des attentions bidirectionnelle, causale et croisée, et ne pas confondre architecture, objectif et tâche.",
-      "covered_stages": [],
-      "section_headings": [
-        "Vue comparative",
-        "Les trois architectures en un schéma",
-        "Encodeur seul : contextualiser une entrée",
-        "Encodeur-décodeur : transformer une séquence en une autre",
-        "Décodeur seul : prolonger un préfixe",
-        "Architecture, objectif et tâche : trois notions différentes"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/llm-overview"
-      ],
-      "children": [
-        "fr/cross-attention",
-        "fr/transformer",
-        "fr/transformer-explainer"
-      ],
-      "related": [
-        "fr/transformer-history",
-        "fr/generation",
-        "fr/hybrid-llm-architectures",
-        "fr/llm-computational-complexity",
-        "fr/transformer-architectures-exercises"
-      ],
-      "rank": 10
-    },
-    {
       "id": "fr/generation",
       "title": "Générer du texte : l'inférence pas à pas",
       "href": "generation.html",
@@ -312,7 +268,7 @@
         "fr/training-examples",
         "fr/generation-exercises"
       ],
-      "rank": 11
+      "rank": 10
     },
     {
       "id": "fr/llm-limits",
@@ -349,7 +305,7 @@
         "fr/emergence",
         "fr/llm-limits-exercises"
       ],
-      "rank": 14
+      "rank": 13
     },
     {
       "id": "fr/queries-keys-values",
@@ -390,7 +346,7 @@
         "fr/transformer-block-walkthrough",
         "fr/queries-keys-values-exercises"
       ],
-      "rank": 22
+      "rank": 21
     },
     {
       "id": "fr/scaled-dot-product-attention",
@@ -429,7 +385,7 @@
         "fr/queries-keys-values",
         "fr/scaled-dot-product-attention-exercises"
       ],
-      "rank": 23
+      "rank": 22
     },
     {
       "id": "fr/logits",
@@ -468,7 +424,7 @@
         "fr/generation",
         "fr/logits-exercises"
       ],
-      "rank": 24
+      "rank": 23
     },
     {
       "id": "fr/text-data",
@@ -508,7 +464,7 @@
         "fr/tokenization-and-tokenizers",
         "fr/tokenization-strategies"
       ],
-      "rank": 31
+      "rank": 30
     },
     {
       "id": "fr/in-context-learning",
@@ -545,7 +501,7 @@
         "fr/contextualized-representations",
         "fr/in-context-learning-exercises"
       ],
-      "rank": 34
+      "rank": 31
     },
     {
       "id": "fr/causal-masking",
@@ -581,7 +537,7 @@
         "fr/logits",
         "fr/causal-masking-exercises"
       ],
-      "rank": 38
+      "rank": 35
     },
     {
       "id": "fr/probabilites",
@@ -621,7 +577,7 @@
         "fr/vraisemblance",
         "fr/probabilites-exercises"
       ],
-      "rank": 40
+      "rank": 37
     },
     {
       "id": "fr/embedding-space",
@@ -661,7 +617,7 @@
         "fr/embedding-space-exercises",
         "fr/gpt-model-walkthrough"
       ],
-      "rank": 41
+      "rank": 38
     },
     {
       "id": "fr/context-engineering",
@@ -702,7 +658,7 @@
         "fr/document-retrieval",
         "fr/context-engineering-exercises"
       ],
-      "rank": 42
+      "rank": 39
     },
     {
       "id": "fr/entropy",
@@ -742,7 +698,7 @@
         "fr/compression-revision",
         "fr/experience-information-theory"
       ],
-      "rank": 44
+      "rank": 41
     },
     {
       "id": "fr/positional-encoding",
@@ -783,7 +739,7 @@
         "fr/causal-masking",
         "fr/positional-encoding-exercises"
       ],
-      "rank": 45
+      "rank": 42
     },
     {
       "id": "fr/vraisemblance",
@@ -819,7 +775,7 @@
         "fr/cross-entropy",
         "fr/vraisemblance-exercises"
       ],
-      "rank": 47
+      "rank": 44
     },
     {
       "id": "fr/cross-entropy",
@@ -857,7 +813,7 @@
         "fr/language-modeling-math",
         "fr/cross-entropy-exercises"
       ],
-      "rank": 48
+      "rank": 45
     },
     {
       "id": "fr/contextualized-representations",
@@ -894,7 +850,7 @@
         "fr/contextualized-representations-advanced",
         "fr/contextualized-representations-exercises"
       ],
-      "rank": 49
+      "rank": 46
     },
     {
       "id": "fr/loss",
@@ -930,7 +886,7 @@
         "fr/training-loop",
         "fr/loss-exercises"
       ],
-      "rank": 52
+      "rank": 49
     },
     {
       "id": "fr/gradients",
@@ -965,7 +921,7 @@
         "fr/training-loop",
         "fr/gradients-exercises"
       ],
-      "rank": 53
+      "rank": 50
     },
     {
       "id": "fr/training-loop",
@@ -1004,7 +960,7 @@
         "fr/build-path",
         "fr/evaluation-experimentale"
       ],
-      "rank": 54
+      "rank": 51
     },
     {
       "id": "fr/post-training",
@@ -1046,7 +1002,7 @@
         "fr/glossary",
         "fr/llm-limits"
       ],
-      "rank": 55
+      "rank": 52
     },
     {
       "id": "fr/flashcards-parameter-matrices",
@@ -1073,7 +1029,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 121
+      "rank": 119
     },
     {
       "id": "fr/review-path",
@@ -1097,7 +1053,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 130
     },
     {
       "id": "fr/revision-causal-masking",
@@ -1126,7 +1082,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 133
+      "rank": 131
     },
     {
       "id": "fr/revision-context-engineering",
@@ -1155,7 +1111,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 134
+      "rank": 132
     },
     {
       "id": "fr/revision-contextualized-representations",
@@ -1185,7 +1141,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 133
     },
     {
       "id": "fr/revision-cross-entropy",
@@ -1214,7 +1170,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 134
     },
     {
       "id": "fr/revision-embedding-space",
@@ -1243,7 +1199,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 135
     },
     {
       "id": "fr/revision-entropy",
@@ -1274,7 +1230,7 @@
       "related": [
         "fr/synthese-entropie"
       ],
-      "rank": 138
+      "rank": 136
     },
     {
       "id": "fr/revision-gradients",
@@ -1303,7 +1259,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 137
     },
     {
       "id": "fr/revision-in-context-learning",
@@ -1332,7 +1288,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 138
     },
     {
       "id": "fr/revision-inference-generation",
@@ -1362,7 +1318,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 141
+      "rank": 139
     },
     {
       "id": "fr/revision-information-theory",
@@ -1395,7 +1351,7 @@
       "related": [
         "fr/experience-information-theory"
       ],
-      "rank": 142
+      "rank": 140
     },
     {
       "id": "fr/revision-language-representation",
@@ -1428,7 +1384,7 @@
         "fr/revision-text-data",
         "fr/revision-embedding-space"
       ],
-      "rank": 143
+      "rank": 141
     },
     {
       "id": "fr/revision-llm-overview",
@@ -1457,7 +1413,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 142
     },
     {
       "id": "fr/revision-logits",
@@ -1486,7 +1442,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 145
+      "rank": 143
     },
     {
       "id": "fr/revision-loss",
@@ -1515,7 +1471,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 146
+      "rank": 144
     },
     {
       "id": "fr/revision-parameter-matrices",
@@ -1546,7 +1502,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 145
     },
     {
       "id": "fr/revision-positional-encoding",
@@ -1579,7 +1535,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 148
+      "rank": 146
     },
     {
       "id": "fr/revision-probabilites",
@@ -1608,7 +1564,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 149
+      "rank": 147
     },
     {
       "id": "fr/revision-queries-keys-values",
@@ -1638,7 +1594,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 150
+      "rank": 148
     },
     {
       "id": "fr/revision-scaled-dot-product-attention",
@@ -1667,7 +1623,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 149
     },
     {
       "id": "fr/revision-text-data",
@@ -1698,7 +1654,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 150
     },
     {
       "id": "fr/revision-training-loop",
@@ -1727,7 +1683,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 151
     },
     {
       "id": "fr/revision-transformer",
@@ -1756,7 +1712,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 152
     },
     {
       "id": "fr/revision-vraisemblance",
@@ -1785,7 +1741,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 153
     },
     {
       "id": "fr/synthese-entropie",
@@ -1827,7 +1783,7 @@
         "fr/loss",
         "fr/compression-revision"
       ],
-      "rank": 159
+      "rank": 157
     },
     {
       "id": "fr/build-path",
@@ -1904,7 +1860,7 @@
         "fr/transformer",
         "fr/gpt-config-walkthrough-exercises"
       ],
-      "rank": 16
+      "rank": 15
     },
     {
       "id": "fr/gpt-ops-walkthrough",
@@ -1941,7 +1897,7 @@
         "fr/tensors",
         "fr/gpt-ops-walkthrough-exercises"
       ],
-      "rank": 17
+      "rank": 16
     },
     {
       "id": "fr/transformer-block-walkthrough",
@@ -1981,7 +1937,7 @@
         "fr/contextualized-representations",
         "fr/transformer-block-walkthrough-exercises"
       ],
-      "rank": 18
+      "rank": 17
     },
     {
       "id": "fr/gpt-model-walkthrough",
@@ -2020,7 +1976,7 @@
         "fr/logits",
         "fr/gpt-model-walkthrough-exercises"
       ],
-      "rank": 19
+      "rank": 18
     },
     {
       "id": "fr/gpt-generation-walkthrough",
@@ -2058,7 +2014,7 @@
         "fr/probabilites",
         "fr/gpt-generation-walkthrough-exercises"
       ],
-      "rank": 20
+      "rank": 19
     },
     {
       "id": "fr/corpus-preparation",
@@ -2099,7 +2055,7 @@
         "fr/evaluation-experimentale",
         "fr/corpus-preparation-exercises"
       ],
-      "rank": 21
+      "rank": 20
     },
     {
       "id": "fr/training-examples",
@@ -2136,7 +2092,7 @@
         "fr/vraisemblance",
         "fr/training-examples-exercises"
       ],
-      "rank": 36
+      "rank": 33
     },
     {
       "id": "fr/language-modeling-math",
@@ -2176,7 +2132,7 @@
         "fr/mathematical-foundations",
         "fr/exercises-foundations"
       ],
-      "rank": 12
+      "rank": 11
     },
     {
       "id": "fr/mathematical-foundations",
@@ -2213,7 +2169,7 @@
       "related": [
         "fr/exercises-foundations"
       ],
-      "rank": 13
+      "rank": 12
     },
     {
       "id": "fr/llm-computational-complexity",
@@ -2252,45 +2208,7 @@
         "fr/scaling-laws",
         "fr/llm-computational-complexity-exercises"
       ],
-      "rank": 15
-    },
-    {
-      "id": "fr/cross-attention",
-      "title": "Attention croisée : faire communiquer deux séquences",
-      "href": "cross-attention.html",
-      "language": "fr",
-      "destination": "deepen",
-      "level": "advanced",
-      "type": "deep-dive",
-      "topic": "cross-attention",
-      "domain": "architectures-mechanisms",
-      "scope": "Explique l'attention croisée dans les Transformers encodeur-décodeur, la provenance de Q, K et V, les dimensions, le flux d'information et les masques éventuels.",
-      "summary": "",
-      "purpose": "Approfondissement avancé : formaliser l'attention croisée, établir la provenance de Q/K/V et les dimensions des tenseurs, analyser les masques et situer le mécanisme dans les architectures encodeur-décodeur et multimodales.",
-      "covered_stages": [],
-      "section_headings": [
-        "L'idée en un schéma",
-        "Auto-attention ou attention croisée ?",
-        "D'où viennent Q, K et V ?",
-        "Exemple concret : traduire une phrase",
-        "Quels masques s'appliquent ?",
-        "Où se trouve-t-elle dans le bloc décodeur ?"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/transformer-architectures"
-      ],
-      "children": [],
-      "related": [
-        "fr/queries-keys-values",
-        "fr/scaled-dot-product-attention",
-        "fr/causal-masking",
-        "fr/cross-attention-exercises"
-      ],
-      "rank": 32
+      "rank": 14
     },
     {
       "id": "fr/tensors",
@@ -2326,7 +2244,7 @@
         "fr/transformer",
         "fr/tensors-exercises"
       ],
-      "rank": 35
+      "rank": 32
     },
     {
       "id": "fr/queries-keys-values-advanced",
@@ -2366,7 +2284,7 @@
         "fr/gradients",
         "fr/exercises-attention"
       ],
-      "rank": 37
+      "rank": 34
     },
     {
       "id": "fr/attention-score-scaling",
@@ -2402,7 +2320,7 @@
         "fr/probabilites",
         "fr/exercises-attention"
       ],
-      "rank": 39
+      "rank": 36
     },
     {
       "id": "fr/cosine-similarity",
@@ -2437,7 +2355,7 @@
       "related": [
         "fr/exercises-foundations"
       ],
-      "rank": 43
+      "rank": 40
     },
     {
       "id": "fr/linearite-embeddings",
@@ -2472,7 +2390,7 @@
       "related": [
         "fr/exercises-foundations"
       ],
-      "rank": 46
+      "rank": 43
     },
     {
       "id": "fr/rope",
@@ -2510,7 +2428,7 @@
         "fr/causal-masking",
         "fr/rope-exercises"
       ],
-      "rank": 50
+      "rank": 47
     },
     {
       "id": "fr/sinusoidal-positional-encoding",
@@ -2547,7 +2465,7 @@
         "fr/queries-keys-values",
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 51
+      "rank": 48
     },
     {
       "id": "fr/advent-calendar-story-day-01",
@@ -2588,7 +2506,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 57
+      "rank": 54
     },
     {
       "id": "fr/advent-calendar-story-day-19",
@@ -2622,7 +2540,7 @@
         "fr/gradients",
         "fr/gradients-exercises"
       ],
-      "rank": 58
+      "rank": 55
     },
     {
       "id": "fr/advent-calendar-story-day-20",
@@ -2656,7 +2574,7 @@
         "fr/training-loop",
         "fr/training-loop-exercises"
       ],
-      "rank": 59
+      "rank": 56
     },
     {
       "id": "fr/advent-calendar-story-day-22",
@@ -2690,7 +2608,7 @@
         "fr/scaling-laws",
         "fr/evaluation-experimentale"
       ],
-      "rank": 60
+      "rank": 57
     },
     {
       "id": "fr/causal-inference",
@@ -2730,7 +2648,7 @@
         "fr/training-loop",
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 61
+      "rank": 58
     },
     {
       "id": "fr/compression-revision",
@@ -2773,7 +2691,7 @@
         "fr/llm-evolution",
         "fr/llm-computational-complexity"
       ],
-      "rank": 62
+      "rank": 59
     },
     {
       "id": "fr/contextualized-representations-advanced",
@@ -2811,7 +2729,45 @@
         "fr/rope",
         "fr/transformer"
       ],
-      "rank": 63
+      "rank": 60
+    },
+    {
+      "id": "fr/cross-attention",
+      "title": "Attention croisée : faire communiquer deux séquences",
+      "href": "cross-attention.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "cross-attention",
+      "domain": "architectures-mechanisms",
+      "scope": "Explique l'attention croisée dans les Transformers encodeur-décodeur, la provenance de Q, K et V, les dimensions, le flux d'information et les masques éventuels.",
+      "summary": "",
+      "purpose": "Approfondissement avancé : formaliser l'attention croisée, établir la provenance de Q/K/V et les dimensions des tenseurs, analyser les masques et situer le mécanisme dans les architectures encodeur-décodeur et multimodales.",
+      "covered_stages": [],
+      "section_headings": [
+        "L'idée en un schéma",
+        "Auto-attention ou attention croisée ?",
+        "D'où viennent Q, K et V ?",
+        "Exemple concret : traduire une phrase",
+        "Quels masques s'appliquent ?",
+        "Où se trouve-t-elle dans le bloc décodeur ?"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/transformer-architectures"
+      ],
+      "children": [],
+      "related": [
+        "fr/queries-keys-values",
+        "fr/scaled-dot-product-attention",
+        "fr/causal-masking",
+        "fr/cross-attention-exercises"
+      ],
+      "rank": 61
     },
     {
       "id": "fr/decoding-strategies",
@@ -2849,7 +2805,7 @@
         "fr/exercises-generation",
         "fr/decoding-strategies-exercises"
       ],
-      "rank": 64
+      "rank": 62
     },
     {
       "id": "fr/deepen",
@@ -2892,7 +2848,7 @@
         "fr/causal-inference"
       ],
       "related": [],
-      "rank": 65
+      "rank": 63
     },
     {
       "id": "fr/document-retrieval",
@@ -2930,7 +2886,7 @@
         "fr/in-context-learning",
         "fr/document-retrieval-exercises"
       ],
-      "rank": 66
+      "rank": 64
     },
     {
       "id": "fr/double-descent",
@@ -2965,7 +2921,7 @@
         "fr/scaling-laws",
         "fr/evaluation-experimentale"
       ],
-      "rank": 67
+      "rank": 65
     },
     {
       "id": "fr/embeddings-deep-dive",
@@ -3004,7 +2960,7 @@
         "fr/linearite-embeddings",
         "fr/tokenizer-design-evaluation"
       ],
-      "rank": 68
+      "rank": 66
     },
     {
       "id": "fr/emergence",
@@ -3040,7 +2996,7 @@
         "fr/evaluation-experimentale",
         "fr/emergence-exercises"
       ],
-      "rank": 69
+      "rank": 67
     },
     {
       "id": "fr/forward-pass",
@@ -3079,7 +3035,7 @@
         "fr/probabilites",
         "fr/surprisal-information-content"
       ],
-      "rank": 122
+      "rank": 120
     },
     {
       "id": "fr/heaps-law-deep-dive",
@@ -3112,7 +3068,7 @@
         "fr/zipf-law-deep-dive",
         "fr/lexical-richness-deep-dive"
       ],
-      "rank": 124
+      "rank": 122
     },
     {
       "id": "fr/hybrid-llm-architectures",
@@ -3149,7 +3105,7 @@
         "fr/scaling-laws",
         "fr/hybrid-llm-architectures-exercises"
       ],
-      "rank": 125
+      "rank": 123
     },
     {
       "id": "fr/jepa-platonic-representation",
@@ -3186,7 +3142,7 @@
         "fr/llm-limits",
         "fr/jepa-platonic-representation-exercises"
       ],
-      "rank": 126
+      "rank": 124
     },
     {
       "id": "fr/lexical-richness-deep-dive",
@@ -3221,7 +3177,7 @@
         "fr/zipf-law-deep-dive",
         "fr/heaps-law-deep-dive"
       ],
-      "rank": 127
+      "rank": 125
     },
     {
       "id": "fr/llm-evolution",
@@ -3266,7 +3222,7 @@
         "fr/evaluation-experimentale",
         "fr/llm-evolution-exercises"
       ],
-      "rank": 128
+      "rank": 126
     },
     {
       "id": "fr/multimodal-architectures",
@@ -3303,7 +3259,7 @@
         "fr/transformer-architectures",
         "fr/llm-evolution"
       ],
-      "rank": 129
+      "rank": 127
     },
     {
       "id": "fr/next-concept-modeling",
@@ -3341,7 +3297,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures"
       ],
-      "rank": 130
+      "rank": 128
     },
     {
       "id": "fr/rag-memory-boundaries",
@@ -3381,7 +3337,7 @@
         "fr/post-training",
         "fr/document-retrieval"
       ],
-      "rank": 131
+      "rank": 129
     },
     {
       "id": "fr/scaling-laws",
@@ -3412,7 +3368,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 156
+      "rank": 154
     },
     {
       "id": "fr/score-centering",
@@ -3447,7 +3403,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 157
+      "rank": 155
     },
     {
       "id": "fr/surprisal-information-content",
@@ -3488,7 +3444,7 @@
         "fr/logits",
         "fr/probabilites"
       ],
-      "rank": 158
+      "rank": 156
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -3529,7 +3485,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 160
+      "rank": 158
     },
     {
       "id": "fr/tokenization-strategies",
@@ -3569,7 +3525,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 161
+      "rank": 159
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -3612,7 +3568,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 162
+      "rank": 160
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -3648,7 +3604,49 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 163
+      "rank": 161
+    },
+    {
+      "id": "fr/transformer-architectures",
+      "title": "Architectures Transformer : encodeur, encodeur-décodeur et décodeur",
+      "href": "transformer-architectures.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "transformer-architectures",
+      "domain": "architectures-mechanisms",
+      "scope": "Approfondissement comparatif des trois configurations Transformer — encodeur seul, encodeur-décodeur et décodeur seul — selon le contexte accessible, le flux d'information et les mécanismes d'attention ; distingue architecture, objectif d'entraînement et tâche, puis situe les limites de cette classification.",
+      "summary": "",
+      "purpose": "Le lecteur doit pouvoir comparer encodeur seul, encodeur-décodeur et décodeur seul, expliquer les rôles des attentions bidirectionnelle, causale et croisée, et ne pas confondre architecture, objectif et tâche.",
+      "covered_stages": [],
+      "section_headings": [
+        "Vue comparative",
+        "Les trois architectures en un schéma",
+        "Encodeur seul : contextualiser une entrée",
+        "Encodeur-décodeur : transformer une séquence en une autre",
+        "Décodeur seul : prolonger un préfixe",
+        "Architecture, objectif et tâche : trois notions différentes"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [
+        "fr/cross-attention",
+        "fr/transformer",
+        "fr/transformer-explainer"
+      ],
+      "related": [
+        "fr/llm-overview",
+        "fr/transformer-history",
+        "fr/generation",
+        "fr/hybrid-llm-architectures",
+        "fr/llm-computational-complexity",
+        "fr/transformer-architectures-exercises"
+      ],
+      "rank": 162
     },
     {
       "id": "fr/unicode-text",
@@ -3870,7 +3868,7 @@
         "fr/cosine-similarity",
         "fr/linearite-embeddings"
       ],
-      "rank": 25
+      "rank": 24
     },
     {
       "id": "fr/exercises-text-data",
@@ -3903,7 +3901,7 @@
       ],
       "children": [],
       "related": [],
-      "rank": 26
+      "rank": 25
     },
     {
       "id": "fr/exercises-attention",
@@ -3944,7 +3942,7 @@
         "fr/cross-attention",
         "fr/transformer-block-walkthrough"
       ],
-      "rank": 27
+      "rank": 26
     },
     {
       "id": "fr/exercises-transformer",
@@ -3976,7 +3974,7 @@
       ],
       "children": [],
       "related": [],
-      "rank": 28
+      "rank": 27
     },
     {
       "id": "fr/exercises-generation",
@@ -4012,7 +4010,7 @@
         "fr/decoding-strategies",
         "fr/generation-exercises"
       ],
-      "rank": 29
+      "rank": 28
     },
     {
       "id": "fr/exercises-zipf-law",
@@ -4048,43 +4046,7 @@
         "fr/advent-calendar-story-day-01",
         "fr/zipf-law-exercises"
       ],
-      "rank": 30
-    },
-    {
-      "id": "fr/transformer-explainer",
-      "title": "Explorer et comparer des Transformers",
-      "href": "transformer-explainer.html",
-      "language": "fr",
-      "destination": "practice",
-      "level": "applied",
-      "type": "experiment-guide",
-      "topic": "transformer-explainer",
-      "domain": null,
-      "scope": "Activité pratique : exécuter et comparer un encodeur seul (BERT), un décodeur seul (GPT-2) et un encodeur-décodeur (T5), puis explorer GPT-2 small avec Transformer Explainer : observer tokenisation, représentations, attention et décodage ; concevoir des expériences contrôlées ; identifier la chaîne computationnelle derrière l’interface ; distinguer observation visuelle et preuve sur le calcul ; auditer les limites de la visualisation et les choix d’implémentation, notamment la composition top-k puis top-p (troncation d’affichage suivie du nucleus). Ne remplace pas les leçons conceptuelles sur les architectures.",
-      "summary": "",
-      "purpose": "Le lecteur doit pouvoir exécuter un exemple minimal de BERT, GPT-2 et T5 et relier les interfaces observées à leurs familles architecturales sans en déduire un classement de qualité ; formuler et tester une hypothèse sur une exécution de GPT-2 ; identifier la chaîne de calcul derrière l’interface ; distinguer observation visuelle et preuve computationnelle ; expliquer précisément le choix top-k puis top-p et ses conséquences sur le seuil du nucleus.",
-      "covered_stages": [],
-      "section_headings": [
-        "Comparer trois familles Transformer",
-        "Exécuter un exemple de chaque famille",
-        "Observer un Transformer en fonctionnement",
-        "Une expérience guidée en quatre observations",
-        "Expériences contrôlées : passer de l'observation au test",
-        "Lire le code de Transformer Explainer"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/transformer-architectures"
-      ],
-      "children": [],
-      "related": [
-        "fr/exercises",
-        "fr/decoding-strategies"
-      ],
-      "rank": 33
+      "rank": 29
     },
     {
       "id": "fr/post-training-exercises",
@@ -4117,7 +4079,7 @@
         "fr/training-loop",
         "fr/llm-limits"
       ],
-      "rank": 56
+      "rank": 53
     },
     {
       "id": "fr/causal-masking-exercises",
@@ -4146,7 +4108,7 @@
       "related": [
         "fr/causal-masking"
       ],
-      "rank": 70
+      "rank": 68
     },
     {
       "id": "fr/compression-revision-exercises",
@@ -4175,7 +4137,7 @@
       "related": [
         "fr/compression-revision"
       ],
-      "rank": 71
+      "rank": 69
     },
     {
       "id": "fr/context-engineering-exercises",
@@ -4208,7 +4170,7 @@
         "fr/context-engineering",
         "fr/in-context-learning"
       ],
-      "rank": 72
+      "rank": 70
     },
     {
       "id": "fr/contextualized-representations-exercises",
@@ -4238,7 +4200,7 @@
       "related": [
         "fr/contextualized-representations"
       ],
-      "rank": 73
+      "rank": 71
     },
     {
       "id": "fr/corpus-preparation-exercises",
@@ -4266,7 +4228,7 @@
       "related": [
         "fr/corpus-preparation"
       ],
-      "rank": 74
+      "rank": 72
     },
     {
       "id": "fr/cross-attention-exercises",
@@ -4295,7 +4257,7 @@
       "related": [
         "fr/cross-attention"
       ],
-      "rank": 75
+      "rank": 73
     },
     {
       "id": "fr/cross-entropy-exercises",
@@ -4323,7 +4285,7 @@
       "related": [
         "fr/cross-entropy"
       ],
-      "rank": 76
+      "rank": 74
     },
     {
       "id": "fr/decoding-strategies-exercises",
@@ -4352,7 +4314,7 @@
       "related": [
         "fr/decoding-strategies"
       ],
-      "rank": 77
+      "rank": 75
     },
     {
       "id": "fr/document-retrieval-exercises",
@@ -4385,7 +4347,7 @@
         "fr/document-retrieval",
         "fr/rag-memory-boundaries"
       ],
-      "rank": 78
+      "rank": 76
     },
     {
       "id": "fr/embedding-space-exercises",
@@ -4416,7 +4378,7 @@
       "related": [
         "fr/embedding-space"
       ],
-      "rank": 79
+      "rank": 77
     },
     {
       "id": "fr/embeddings-deep-dive-exercises",
@@ -4445,7 +4407,7 @@
       "related": [
         "fr/embeddings-deep-dive"
       ],
-      "rank": 80
+      "rank": 78
     },
     {
       "id": "fr/emergence-exercises",
@@ -4473,7 +4435,7 @@
       "related": [
         "fr/emergence"
       ],
-      "rank": 81
+      "rank": 79
     },
     {
       "id": "fr/entropy-exercises",
@@ -4503,7 +4465,7 @@
       "related": [
         "fr/entropy"
       ],
-      "rank": 82
+      "rank": 80
     },
     {
       "id": "fr/generation-exercises",
@@ -4533,7 +4495,7 @@
         "fr/generation",
         "fr/exercises-generation"
       ],
-      "rank": 83
+      "rank": 81
     },
     {
       "id": "fr/gpt-config-walkthrough-exercises",
@@ -4561,7 +4523,7 @@
       "related": [
         "fr/gpt-config-walkthrough"
       ],
-      "rank": 84
+      "rank": 82
     },
     {
       "id": "fr/gpt-generation-walkthrough-exercises",
@@ -4589,7 +4551,7 @@
       "related": [
         "fr/gpt-generation-walkthrough"
       ],
-      "rank": 85
+      "rank": 83
     },
     {
       "id": "fr/gpt-model-walkthrough-exercises",
@@ -4617,7 +4579,7 @@
       "related": [
         "fr/gpt-model-walkthrough"
       ],
-      "rank": 86
+      "rank": 84
     },
     {
       "id": "fr/gpt-ops-walkthrough-exercises",
@@ -4645,7 +4607,7 @@
       "related": [
         "fr/gpt-ops-walkthrough"
       ],
-      "rank": 87
+      "rank": 85
     },
     {
       "id": "fr/gradients-exercises",
@@ -4676,7 +4638,7 @@
         "fr/gradients",
         "fr/cross-entropy"
       ],
-      "rank": 88
+      "rank": 86
     },
     {
       "id": "fr/hybrid-llm-architectures-exercises",
@@ -4705,7 +4667,7 @@
       "related": [
         "fr/hybrid-llm-architectures"
       ],
-      "rank": 89
+      "rank": 87
     },
     {
       "id": "fr/in-context-learning-exercises",
@@ -4733,7 +4695,7 @@
       "related": [
         "fr/in-context-learning"
       ],
-      "rank": 90
+      "rank": 88
     },
     {
       "id": "fr/jepa-platonic-representation-exercises",
@@ -4765,7 +4727,7 @@
       "related": [
         "fr/jepa-platonic-representation"
       ],
-      "rank": 91
+      "rank": 89
     },
     {
       "id": "fr/llm-computational-complexity-exercises",
@@ -4794,7 +4756,7 @@
       "related": [
         "fr/llm-computational-complexity"
       ],
-      "rank": 92
+      "rank": 90
     },
     {
       "id": "fr/llm-evolution-exercises",
@@ -4822,7 +4784,7 @@
       "related": [
         "fr/llm-evolution"
       ],
-      "rank": 93
+      "rank": 91
     },
     {
       "id": "fr/llm-limits-exercises",
@@ -4850,7 +4812,7 @@
       "related": [
         "fr/llm-limits"
       ],
-      "rank": 94
+      "rank": 92
     },
     {
       "id": "fr/llm-overview-exercises",
@@ -4878,7 +4840,7 @@
       "related": [
         "fr/llm-overview"
       ],
-      "rank": 95
+      "rank": 93
     },
     {
       "id": "fr/logits-exercises",
@@ -4910,7 +4872,7 @@
         "fr/transformer",
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 96
+      "rank": 94
     },
     {
       "id": "fr/loss-exercises",
@@ -4940,7 +4902,7 @@
       "related": [
         "fr/loss"
       ],
-      "rank": 97
+      "rank": 95
     },
     {
       "id": "fr/multimodal-architectures-exercises",
@@ -4969,7 +4931,7 @@
       "related": [
         "fr/multimodal-architectures"
       ],
-      "rank": 98
+      "rank": 96
     },
     {
       "id": "fr/next-concept-modeling-exercises",
@@ -4997,7 +4959,7 @@
       "related": [
         "fr/next-concept-modeling"
       ],
-      "rank": 99
+      "rank": 97
     },
     {
       "id": "fr/positional-encoding-exercises",
@@ -5027,7 +4989,7 @@
       "related": [
         "fr/positional-encoding"
       ],
-      "rank": 100
+      "rank": 98
     },
     {
       "id": "fr/probabilites-exercises",
@@ -5061,7 +5023,7 @@
         "fr/exercises-generation",
         "fr/decoding-strategies"
       ],
-      "rank": 101
+      "rank": 99
     },
     {
       "id": "fr/queries-keys-values-exercises",
@@ -5091,7 +5053,7 @@
         "fr/queries-keys-values",
         "fr/exercises-attention"
       ],
-      "rank": 102
+      "rank": 100
     },
     {
       "id": "fr/rag-memory-boundaries-exercises",
@@ -5124,7 +5086,7 @@
       "related": [
         "fr/rag-memory-boundaries"
       ],
-      "rank": 103
+      "rank": 101
     },
     {
       "id": "fr/rope-exercises",
@@ -5152,7 +5114,7 @@
       "related": [
         "fr/rope"
       ],
-      "rank": 104
+      "rank": 102
     },
     {
       "id": "fr/scaled-dot-product-attention-exercises",
@@ -5181,7 +5143,7 @@
       "related": [
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 105
+      "rank": 103
     },
     {
       "id": "fr/score-centering-exercises",
@@ -5213,7 +5175,7 @@
       "related": [
         "fr/score-centering"
       ],
-      "rank": 106
+      "rank": 104
     },
     {
       "id": "fr/sinusoidal-positional-encoding-exercises",
@@ -5242,7 +5204,7 @@
       "related": [
         "fr/sinusoidal-positional-encoding"
       ],
-      "rank": 107
+      "rank": 105
     },
     {
       "id": "fr/tensors-exercises",
@@ -5274,7 +5236,7 @@
       "related": [
         "fr/tensors"
       ],
-      "rank": 108
+      "rank": 106
     },
     {
       "id": "fr/text-data-exercises",
@@ -5308,7 +5270,7 @@
         "fr/text-data",
         "fr/embedding-space"
       ],
-      "rank": 109
+      "rank": 107
     },
     {
       "id": "fr/tokenization-strategies-exercises",
@@ -5339,7 +5301,7 @@
       "related": [
         "fr/tokenization-strategies"
       ],
-      "rank": 110
+      "rank": 108
     },
     {
       "id": "fr/training-examples-exercises",
@@ -5372,7 +5334,7 @@
       "related": [
         "fr/training-examples"
       ],
-      "rank": 111
+      "rank": 109
     },
     {
       "id": "fr/training-loop-exercises",
@@ -5401,7 +5363,7 @@
       "related": [
         "fr/training-loop"
       ],
-      "rank": 112
+      "rank": 110
     },
     {
       "id": "fr/transformer-architectures-exercises",
@@ -5429,7 +5391,7 @@
       "related": [
         "fr/transformer-architectures"
       ],
-      "rank": 113
+      "rank": 111
     },
     {
       "id": "fr/transformer-block-walkthrough-exercises",
@@ -5457,7 +5419,7 @@
       "related": [
         "fr/transformer-block-walkthrough"
       ],
-      "rank": 114
+      "rank": 112
     },
     {
       "id": "fr/transformer-exercises",
@@ -5488,7 +5450,7 @@
         "fr/transformer",
         "fr/transformer-history"
       ],
-      "rank": 115
+      "rank": 113
     },
     {
       "id": "fr/unicode-text-exercises",
@@ -5516,7 +5478,7 @@
       "related": [
         "fr/unicode-text"
       ],
-      "rank": 116
+      "rank": 114
     },
     {
       "id": "fr/universal-artificial-intelligence-exercises",
@@ -5549,7 +5511,7 @@
       "related": [
         "fr/universal-artificial-intelligence"
       ],
-      "rank": 117
+      "rank": 115
     },
     {
       "id": "fr/vraisemblance-exercises",
@@ -5580,7 +5542,7 @@
         "fr/vraisemblance",
         "fr/generation"
       ],
-      "rank": 118
+      "rank": 116
     },
     {
       "id": "fr/zipf-law-exercises",
@@ -5612,7 +5574,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 119
+      "rank": 117
     },
     {
       "id": "fr/experience-information-theory",
@@ -5648,7 +5610,43 @@
         "fr/revision-information-theory",
         "fr/surprisal-information-content"
       ],
-      "rank": 120
+      "rank": 118
+    },
+    {
+      "id": "fr/transformer-explainer",
+      "title": "Explorer et comparer des Transformers",
+      "href": "transformer-explainer.html",
+      "language": "fr",
+      "destination": "practice",
+      "level": "applied",
+      "type": "experiment-guide",
+      "topic": "transformer-explainer",
+      "domain": null,
+      "scope": "Activité pratique : exécuter et comparer un encodeur seul (BERT), un décodeur seul (GPT-2) et un encodeur-décodeur (T5), puis explorer GPT-2 small avec Transformer Explainer : observer tokenisation, représentations, attention et décodage ; concevoir des expériences contrôlées ; identifier la chaîne computationnelle derrière l’interface ; distinguer observation visuelle et preuve sur le calcul ; auditer les limites de la visualisation et les choix d’implémentation, notamment la composition top-k puis top-p (troncation d’affichage suivie du nucleus). Ne remplace pas les leçons conceptuelles sur les architectures.",
+      "summary": "",
+      "purpose": "Le lecteur doit pouvoir exécuter un exemple minimal de BERT, GPT-2 et T5 et relier les interfaces observées à leurs familles architecturales sans en déduire un classement de qualité ; formuler et tester une hypothèse sur une exécution de GPT-2 ; identifier la chaîne de calcul derrière l’interface ; distinguer observation visuelle et preuve computationnelle ; expliquer précisément le choix top-k puis top-p et ses conséquences sur le seuil du nucleus.",
+      "covered_stages": [],
+      "section_headings": [
+        "Comparer trois familles Transformer",
+        "Exécuter un exemple de chaque famille",
+        "Observer un Transformer en fonctionnement",
+        "Une expérience guidée en quatre observations",
+        "Expériences contrôlées : passer de l'observation au test",
+        "Lire le code de Transformer Explainer"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/transformer-architectures"
+      ],
+      "children": [],
+      "related": [
+        "fr/exercises",
+        "fr/decoding-strategies"
+      ],
+      "rank": 163
     },
     {
       "id": "fr/glossary",
@@ -5794,7 +5792,7 @@
         "fr/attention-score-scaling",
         "fr/gradients"
       ],
-      "rank": 123
+      "rank": 121
     }
   ],
   "navigation": [
@@ -5832,14 +5830,7 @@
         "fr/gradients",
         "fr/training-loop"
       ],
-      "sections": [
-        {
-          "title": "Architectures et variantes (facultatif)",
-          "pages": [
-            "fr/transformer-architectures"
-          ]
-        }
-      ]
+      "sections": []
     },
     {
       "id": "reviser",
@@ -5977,6 +5968,7 @@
                 "fr/forward-pass",
                 "fr/contextualized-representations-advanced",
                 "fr/queries-keys-values-advanced",
+                "fr/transformer-architectures",
                 "fr/cross-attention",
                 "fr/multimodal-architectures",
                 "fr/rope",

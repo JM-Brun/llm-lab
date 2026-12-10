@@ -30,7 +30,6 @@ Locate the model’s context and parameters. Follow two generation steps in the 
 
 **Optional resources**
 
-- [Transformer architectures: encoder, encoder–decoder, and decoder](transformer-architectures.html)
 - [The training objective: guarantees and limits](llm-limits.html)
 - [From GPT-2 to contemporary LLM systems](llm-evolution.html)
 - [Next-Concept Modeling: generation over representation levels](next-concept-modeling.html)

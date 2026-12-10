@@ -2,7 +2,7 @@
 title: "Transformer architectures: encoder, encoder–decoder, and decoder"
 subtitle: "Three ways to organize sequence processing"
 description: "Compare encoder-only, encoder–decoder, and decoder-only Transformer architectures, their information flow, and typical objectives."
-keywords: ["type:concept-lesson","destination:understand","topic:transformer-architectures","level:core","language:en","status:published"]
+keywords: ["type:deep-dive","destination:deepen","topic:transformer-architectures","level:advanced","language:en","status:published"]
 lang: en
 sidebar: en
 ---
@@ -10,25 +10,20 @@ sidebar: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/transformer-architectures"
-scope: "Optional comparison resource: presents the three Transformer configurations by context visibility, information flow, and attention mechanisms; distinguishes architecture, training objective, and task, then states the limits of this classification."
+scope: "Comparative deep dive into the three Transformer configurations — encoder-only, encoder–decoder, and decoder-only — by context visibility, information flow, and attention mechanisms; distinguishes architecture, training objective, and task, then states the limits of this classification."
 purpose: "Readers should be able to compare encoder-only, encoder–decoder, and decoder-only models, explain bidirectional, causal, and cross-attention, and keep architecture, objective, and task distinct."
 suggested_route:
   previous: null
   next: null
 hierarchy:
-  parents: ["en/llm-overview"]
+  parents: []
   children: ["en/cross-attention", "en/transformer", "en/transformer-explainer"]
-related: ["en/transformer-history", "en/generation", "en/hybrid-llm-architectures", "en/llm-computational-complexity", "en/transformer-architectures-exercises"]
-revision_support:
-  status: integrated_sufficient
-  evidence:
-    - anchor: revision-summary
-      note: "The recap and comparison table cover the three architectures, information flow and attention mechanisms; the dedicated practice page helps distinguish architecture, objective and task."
-tags: ["type:concept-lesson", "destination:understand", "topic:transformer-architectures", "level:core", "language:en", "status:published"]
+related: ["en/llm-overview", "en/transformer-history", "en/generation", "en/hybrid-llm-architectures", "en/llm-computational-complexity", "en/transformer-architectures-exercises"]
+domain: "architectures-mechanisms"
+tags: ["type:deep-dive", "destination:deepen", "topic:transformer-architectures", "level:advanced", "language:en", "status:published"]
 -->
 
 
-{{< include ../includes/generated-guided-context-en-transformer-architectures.qmd >}}
 ::: {.chapter-lead}
 A Transformer can use an encoder, a decoder, or both. This choice determines which positions can exchange information and how the model processes a sequence. It does not, by itself, determine the training objective or the task being performed.
 :::

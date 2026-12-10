@@ -2,7 +2,7 @@
 title: "Architectures Transformer : encodeur, encodeur-décodeur et décodeur"
 subtitle: "Trois façons d'organiser le traitement d'une séquence"
 description: "Compare les architectures Transformer encodeur seul, encodeur-décodeur et décodeur seul, leurs flux d'information et leurs objectifs typiques."
-keywords: ["type:concept-lesson","destination:understand","topic:transformer-architectures","level:core","language:fr","status:published"]
+keywords: ["type:deep-dive","destination:deepen","topic:transformer-architectures","level:advanced","language:fr","status:published"]
 lang: fr
 sidebar: fr
 ---
@@ -10,25 +10,20 @@ sidebar: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/transformer-architectures"
-scope: "Ressource de comparaison facultative : présente les trois configurations Transformer selon le contexte accessible, le flux d'information et les mécanismes d'attention ; distingue architecture, objectif d'entraînement et tâche, puis situe les limites de cette classification."
+scope: "Approfondissement comparatif des trois configurations Transformer — encodeur seul, encodeur-décodeur et décodeur seul — selon le contexte accessible, le flux d'information et les mécanismes d'attention ; distingue architecture, objectif d'entraînement et tâche, puis situe les limites de cette classification."
 purpose: "Le lecteur doit pouvoir comparer encodeur seul, encodeur-décodeur et décodeur seul, expliquer les rôles des attentions bidirectionnelle, causale et croisée, et ne pas confondre architecture, objectif et tâche."
 suggested_route:
   previous: null
   next: null
 hierarchy:
-  parents: ["fr/llm-overview"]
+  parents: []
   children: ["fr/cross-attention", "fr/transformer", "fr/transformer-explainer"]
-related: ["fr/transformer-history", "fr/generation", "fr/hybrid-llm-architectures", "fr/llm-computational-complexity", "fr/transformer-architectures-exercises"]
-revision_support:
-  status: integrated_sufficient
-  evidence:
-    - anchor: revision-summary
-      note: "Le récapitulatif et le tableau comparent les trois architectures, les flux d'information et les mécanismes d'attention ; la page d'exercices dédiée aide à distinguer architecture, objectif et tâche."
-tags: ["type:concept-lesson", "destination:understand", "topic:transformer-architectures", "level:core", "language:fr", "status:published"]
+related: ["fr/llm-overview", "fr/transformer-history", "fr/generation", "fr/hybrid-llm-architectures", "fr/llm-computational-complexity", "fr/transformer-architectures-exercises"]
+domain: "architectures-mechanisms"
+tags: ["type:deep-dive", "destination:deepen", "topic:transformer-architectures", "level:advanced", "language:fr", "status:published"]
 -->
 
 
-{{< include ../includes/generated-guided-context-fr-transformer-architectures.qmd >}}
 ::: {.chapter-lead}
 Un Transformer peut utiliser un encodeur, un décodeur ou les deux. Ce choix détermine quelles positions peuvent échanger de l'information et comment le modèle traite une séquence. Il ne fixe pas, à lui seul, l'objectif d'entraînement ni la tâche réalisée.
 :::

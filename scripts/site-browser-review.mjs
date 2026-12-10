@@ -1948,16 +1948,19 @@ async function runCase(testCase, caseIndex) {
       }
 
       const context = page.locator(".guided-page-context");
-      const contextFreePage = [
-        "experimental-evaluation.html", "evaluation-experimentale.html",
-      ].includes(pagePath);
+      const contextFreeReasons = {
+        "experimental-evaluation.html": "Evaluation is cross-cutting, not a guided-route stage.",
+        "evaluation-experimentale.html": "L’évaluation est transversale et ne constitue pas une étape du parcours guidé.",
+        "transformer-architectures.html": "Optional Deepen comparison, not a guided-route stage.",
+      };
+      const contextFreePage = Object.hasOwn(contextFreeReasons, pagePath);
       if (contextFreePage) {
         if (await context.count() !== 0) {
           throw new Error("this page must not expose generated guided-route context in its lesson content");
         }
         item.routeContext = {
           expectedAbsent: true,
-          reason: "Evaluation is cross-cutting, not a guided-route stage.",
+          reason: contextFreeReasons[pagePath],
         };
       } else {
         if (await context.count() !== 1) throw new Error("guided-route context is missing");

@@ -18,11 +18,13 @@ from build_learning_map import (
 
 @pytest.mark.parametrize("language", ["fr", "en"])
 def test_flat_sidebar_entries_are_projected_once(language: str) -> None:
-    """Flat Understand navigation keeps each former section entry exactly once."""
+    """The architecture comparison belongs to Deepen, not core Understand navigation."""
     pages = load_pages()
     navigation = load_navigation(language, pages)
     understand_title = "Comprendre les LLM" if language == "fr" else "Understand LLMs"
+    deepen_title = "Approfondir" if language == "fr" else "Deepen your understanding"
     understand = next(area for area in navigation if area["title"] == understand_title)
+    deepen = next(area for area in navigation if area["title"] == deepen_title)
 
     expected_pages = [
         f"{language}/embedding-space",
@@ -31,17 +33,18 @@ def test_flat_sidebar_entries_are_projected_once(language: str) -> None:
     ]
     assert all(page_id in understand["pages"] for page_id in expected_pages)
     assert all(understand["pages"].count(page_id) == 1 for page_id in expected_pages)
-    optional_title = (
-        "Architectures et variantes (facultatif)"
-        if language == "fr"
-        else "Architecture comparison (optional)"
-    )
-    assert understand["sections"] == [
-        {
-            "title": optional_title,
-            "pages": [f"{language}/transformer-architectures"],
-        }
-    ]
+    assert understand["sections"] == []
+
+    def section_pages(section: dict) -> list[str]:
+        return [
+            *section.get("pages", []),
+            *(page for child in section.get("sections", []) for page in section_pages(child)),
+        ]
+
+    deepen_pages = [*deepen["pages"]]
+    for section in deepen["sections"]:
+        deepen_pages.extend(section_pages(section))
+    assert f"{language}/transformer-architectures" in deepen_pages
 
 
 @pytest.mark.parametrize("language", ["fr", "en"])
