@@ -371,7 +371,7 @@ nodes:
       fr: "Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux séparés. Le chargeur GPT-2 copie les valeurs de wte.weight dans token_embedding et w_head, puis initialise b_head à zéro ; les valeurs des matrices sont alors identiques, mais les paramètres ne sont pas réellement liés (pas de stockage partagé). D’autres architectures peuvent pratiquer le weight tying, c’est-à-dire utiliser un même paramètre pour E et la projection de sortie, ou omettre le biais."
       en: "In LLM Lab’s educational NumPy GPT, the output head stores W_head ∈ R^(V×d_model) and b_head ∈ R^V. It is separate from the embedding matrix E ∈ R^(V×d_model): the initialized model has two distinct arrays. The GPT-2 loader copies the values of wte.weight into token_embedding and w_head, then initializes b_head to zero; the matrices therefore have identical values, but the parameters are not genuinely tied (there is no shared storage). Other architectures may use weight tying, meaning E and the output projection refer to the same parameter, or omit the bias."
     branches: [shared-prediction, training]
-    resources: [fr/logits, en/logits]
+    resources: [fr/logits, en/logits, fr/revision-parameter-matrices, en/revision-parameter-matrices]
   - id: vocabulary-projection
     kind: operation
     role: output
