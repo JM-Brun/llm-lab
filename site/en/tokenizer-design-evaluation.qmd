@@ -92,7 +92,7 @@ The four strategies therefore produce 9, 1, 2, and 3 tokens for the same text. T
 
 The inverse ratio gives the same comparison in the other direction: 1, 9, 4.5, and 3 bytes per token, respectively.
 
-We should also distinguish **sequence length** from **vocabulary size**. For this single word, strategies A, B, C, and D use 7, 1, 2, and 3 distinct units, respectively. These are the entries in this example's toy vocabulary; the counts 9, 1, 2, and 3 measure sequence length. In a real corpus, the vocabulary is built from the full collection of texts.
+We should also distinguish **sequence length** from **vocabulary size**. The toy vocabulary contains 7, 1, 2, and 3 distinct token types for strategies A, B, C, and D, respectively. Yet sequence A contains 9 token occurrences: some token types, such as `i` and `t`, recur. The counts 9, 1, 2, and 3 measure sequence length; the counts 7, 1, 2, and 3 count distinct entries in the toy vocabulary. In a real tokenizer, the vocabulary is learned or selected from a training corpus and then remains fixed when encoding new text.
 
 This calculation measures **segmentation density**: how many tokens are needed to represent a given amount of text. It compares the length of the tokenizer's sequence with the source text's size in UTF-8 bytes. It does not tell us how many bits would be needed to store or transmit the text.
 
