@@ -63,7 +63,7 @@ Choose between two independent primary paths: **understand LLMs theoretically** 
     <p class="learning-entry-kicker">04 · CROSS-CUTTING FOUNDATIONS</p>
     <h3>Mathematical foundations</h3>
     <p>Connect linear algebra, geometry, probability and statistics to LLM mechanisms without duplicating the lessons that apply them.</p>
-    <a class="learning-entry-link" href="en/foundations.qmd">Explore Foundations <span aria-hidden="true">→</span></a>
+    <a class="learning-entry-link" href="foundations.qmd">Explore Foundations <span aria-hidden="true">→</span></a>
   </article>
 </div>
 
