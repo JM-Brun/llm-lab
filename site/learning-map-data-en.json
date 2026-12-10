@@ -987,7 +987,7 @@
         "From one target to a batch",
         "Optimizer, gradient, and learning rate",
         "Training loss versus validation loss",
-        "Pretraining is the same loop at scale"
+        "Causal GPT pretraining uses this loop at scale"
       ],
       "route": {
         "previous": "en/gradients",
