@@ -7,9 +7,14 @@ Ce répertoire conserve les rapports d'audit, les constats vérifiables et les m
 - **Parcours, pages et expérience lecteur** : audits de cohérence des routes, transitions, destinations, contenus et navigation rendue.
 - **Architecture et outillage** : revues de contrats, registres, validateurs, générateurs, intégrité et capacité technique.
 - **Couverture pédagogique et validation** : audits de contenu, exercices, preuves d'accessibilité et retours apprenants, avec leurs limites explicites.
+- **Comparaisons pédagogiques** : analyses datées des progressions, modèles conceptuels et articulations entre routes ; elles réutilisent les audits de sources et ne constituent pas un backlog parallèle.
 - **Benchmarks et mesures** : résultats reproductibles associés à un commit, une machine ou un runner, une configuration et un jeu de données précis.
 
 Le classement décrit la nature de la preuve, pas son degré d'actualité. Un audit daté peut rester utile comme référence historique sans justifier de nouvelles actions.
+
+## Comparaisons pédagogiques
+
+- [Raschka et LLM Lab : comparaison des parcours sur l'information positionnelle et l'attention](raschka-vs-llm-lab-positional-attention-learning-crosswalk-2026-12-10.md) — complément ciblé à l'audit projet #757 ; réutilise #97/#98 et les modèles comparatifs Q/K/V existants. Compare les choix d'explication et les dépendances sans imposer un mapping chapitre-page ni justifier de nouvelles leçons.
 
 ## Cycle de vie documentaire
 
