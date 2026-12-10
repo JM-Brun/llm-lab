@@ -159,9 +159,9 @@ The trade-off becomes concrete when sequence length is considered alongside voca
 | Output matrix (additional storage) | $0$ when tied; $Vd$ otherwise | $0$ when tied; $4Vd$ otherwise |
 | Total embedding + output storage | $Vd$ when tied; $2Vd$ otherwise | $4Vd$ when tied; $8Vd$ otherwise |
 | Output-projection computation (logits, per training sequence) | $\propto 120Vd$ | $\propto 80 \times 4Vd = 320Vd$ |
-| Position pairs scored by dense attention (per head and layer) | $120^2$ | $80^2$ |
+| Entries in the dense attention-score matrix before causal masking (per head and layer) | $120^2$ | $80^2$ |
 
-These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For standard dense attention, the number of position pairs falls from $120^2$ to $80^2$, a ratio of $4/9$; this ratio concerns position pairs, not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
+These values are a **constructed example**, not benchmark results. They isolate several terms. B reduces average sequence length by one third. For dense attention that computes the full score matrix before applying the causal mask, the number of entries falls from $120^2$ to $80^2$, a ratio of $4/9$. An implementation that exploits causality can avoid computing future positions and process only the permitted triangle; the exact operation count therefore depends on the kernel. In either case, dense attention remains quadratic in sequence length; this ratio is not the total cost of the Transformer. But vocabulary-indexed parameter storage is four times larger.
 
 Output-logit computation introduces another trade-off. In standard causal training, the output projection is applied at every position to produce a distribution over the vocabulary. At fixed hidden dimension, its cost is proportional to $T V d$: $120Vd$ for A versus $80 \times 4Vd = 320Vd$ for B, or $8/3$ times as much. Tying input and output weights can reduce storage, but it does not remove the projection computation; see [Logits](logits.qmd) for the role of this layer. During generation, logits are usually computed only for the final position; the cost of that projection per generated token remains proportional to $Vd$.
 
