@@ -450,8 +450,9 @@ website:
           text: "Parcours guidé et carte des ressources"
         - href: fr/scientific-calendar.qmd
           text: "Calendrier scientifique · 24 histoires"
-        - href: fr/foundations.qmd
-          text: "Fondements mathématiques"
+        - section: "Fondements mathématiques"
+          contents:
+            - fr/foundations.qmd
         - section: "Comprendre les LLM"
           contents:
             - text: "Panorama LLM"
@@ -734,8 +735,9 @@ website:
           text: "Guided route and resource map"
         - href: en/scientific-calendar.qmd
           text: "Scientific calendar · 24 stories"
-        - href: en/foundations.qmd
-          text: "Mathematical foundations"
+        - section: "Mathematical foundations"
+          contents:
+            - en/foundations.qmd
         - section: "Understand LLMs"
           contents:
             - text: "LLM overview"
