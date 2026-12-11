@@ -151,6 +151,7 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
     ),
 }
 
+
 def test_generation_candidate_probabilities_form_a_distribution() -> None:
     source = (ROOT / "site" / "fr" / "generation.qmd").read_text(encoding="utf-8")
     source = source.replace("\u00a0", " ")
