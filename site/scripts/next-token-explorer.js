@@ -6,7 +6,7 @@
       turns: [
         [["Le", 0.6], ["Il", 0.2], ["Cette", 0.1], ["Mais", 0.1]],
         [["pronom", 0.5], ["chat", 0.3], ["chien", 0.2]],
-        [[",", 0.8, ""], ["que", 0.1], [":", 0.1, "\u202f"]]
+        [["il", 0.8], ["désigne", 0.1], ["renvoie", 0.1]]
       ],
       alternative: [["désigne", 0.4], ["renvoie", 0.4], ["concerne", 0.2]],
       distribution: turn => `Distribution du prochain token · tour ${turn}`,
