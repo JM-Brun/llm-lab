@@ -111,7 +111,7 @@ These methods typically produce a static vector per lexical vocabulary entry. Th
 
 Models such as ELMo, then BERT-like encoders and Transformers, produce representations that depend on the sequence and position being processed. The same lexical input can lead to different states in two contexts.
 
-In “The cat chased the dog because it was fast,” the lookup vector for “it” is not yet a representation of its antecedent. The hidden state computed at that position depends on the accessible prefix; a sentence embedding, by contrast, aims to represent the whole text under a different objective.
+In “The cat chased the dog because it was fast,” the lookup vector or vectors for the tokenization of “it” are not yet a representation of its antecedent. The hidden state computed at that position depends on the accessible prefix; a sentence embedding, by contrast, aims to represent the whole text under a different objective.
 
 Still, distinguish:
 
