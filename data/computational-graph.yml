@@ -863,10 +863,10 @@ views:
     branch: generation
     labels: {fr: "Branche génération", en: "Generation branch"}
     descriptions:
-      fr: "Sélectionne un token depuis la distribution puis le réinjecte dans le contexte."
-      en: "Selects a token from the distribution and feeds it back into the context."
-    nodes: [token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution, decoding-policy, greedy-selection, sampling-distribution-preparation, sampling-distribution, categorical-sampling, generated-token]
-    edges: [e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-logits-greedy-selection, e-greedy-selection-token, e-logits-sampling-preparation, e-sampling-preparation-distribution, e-sampling-distribution-draw, e-categorical-sampling-token, e-policy-conditions-token, e-token-feedback]
+      fr: "À partir des logits, sélectionne directement le maximum en mode glouton, ou prépare une distribution ajustée puis effectue un tirage en mode échantillonnage ; réinjecte ensuite le token choisi dans le contexte."
+      en: "From the logits, either selects the maximum directly in greedy mode or prepares an adjusted distribution and samples from it; then feeds the selected token back into the context."
+    nodes: [token-context, model-parameters, forward-computation, logits, decoding-policy, greedy-selection, sampling-distribution-preparation, sampling-distribution, categorical-sampling, generated-token]
+    edges: [e-context-forward, e-parameters-forward, e-forward-logits, e-logits-greedy-selection, e-greedy-selection-token, e-logits-sampling-preparation, e-sampling-preparation-distribution, e-sampling-distribution-draw, e-categorical-sampling-token, e-policy-conditions-token, e-token-feedback]
   - id: observed-target-scoring
     branch: observed-target-scoring
     labels: {fr: "Scoring d'une cible observée", en: "Observed-target scoring"}
