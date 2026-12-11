@@ -84,10 +84,12 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
     "llm-overview": (
         "The cat chased the dog because it was fast.",
         "The pronoun",
+        "can refer to either the cat or the dog.",
     ),
     "generation": (
         "The cat chased the dog because it was fast.",
         "The pronoun",
+        "can refer to either the cat or the dog.",
     ),
     "text-data": (
         "The cat chased the dog because it was fast",
