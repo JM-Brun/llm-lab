@@ -37,6 +37,15 @@ Q and K determine the attention weights; V supplies the vectors whose content is
 
 </details>
 
+**Apply this to a sentence:** in “The cat chased the dog because it was fast,” assume “it” is represented by one token and focus on its position. Which vectors are involved in computing the scores, and which are involved in aggregation? Does the head guarantee that the correct antecedent is identified?
+
+<details>
+<summary>Show the reasoning</summary>
+
+The query $Q$ at this position is compared with keys $K$ at all accessible positions, including those of the tokens for “cat” and “dog”. The weights derived from the scores then combine the values $V$. This computation does not guarantee that the head has correctly resolved coreference.
+
+</details>
+
 ## A progressive practice path
 
 The self-check above tests the fundamental distinction between attention weights and aggregated content. To work through the projections without duplicating exercises across pages, use the targeted activities in the [attention exercise collection](../exercises-attention.qmd#attention):
