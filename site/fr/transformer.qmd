@@ -33,6 +33,8 @@ tags: ["type:system-overview", "destination:understand", "topic:transformer", "l
 Un **GPT** est un modèle de langage construit autour d'un **Transformer décodeur seul**. Le Transformer ne désigne pas une étape de traitement placée entre deux composants : c'est une architecture de réseau neuronal. Dans un GPT décodeur seul, son cœur est une pile de blocs Transformer qui transforment les représentations des tokens. À partir de ces représentations, le réseau calcule des **logits**, c'est-à-dire un score pour chaque token du vocabulaire.
 
 Cette page montre d'abord à quoi ressemble cette architecture, puis suit une passe avant à travers ses blocs jusqu'aux logits. Elle s'arrête à la sortie du réseau : la conversion des logits en probabilités et la sélection du prochain token appartiennent au décodage, pas au calcul interne du Transformer.
+
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », les états associés aux positions de « chat », « chien » et « il » traversent les mêmes blocs, mais chaque position dispose d'un préfixe causal différent. Les opérations internes d'un bloc transforment ces états ; elles ne constituent pas une étape ajoutée après une contextualisation déjà achevée.
 :::
 
 ::: {.callout-tip title="Le Transformer en une minute" #revision-summary}
