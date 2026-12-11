@@ -49,6 +49,8 @@ Le texte déjà présent dans le contexte est :
 
 > **Préfixe / prompt :** « C'est une bonne situation, ça, scribe ? »
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », le lookup du token « il » (ou de ses sous-tokens, selon le tokenizer) sélectionne seulement les lignes correspondantes de la matrice. Il ne désigne ni « chat » ni « chien » comme antécédent : cette dépendance relève des transformations contextuelles qui suivent.
+
 La [tokenisation du préfixe](text-data.qmd#tokenizer-output) donne à son dernier token l’ID GPT-2 `5633`. Dans la table associée à GPT-2, cet ID indique quelle ligne lire. La position indique le rang du token dans la séquence. Le découpage dépend du tokenizer, y compris à la fin de la question.
 
 <details>
