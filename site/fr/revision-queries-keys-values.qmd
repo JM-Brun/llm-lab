@@ -41,6 +41,15 @@ Modifier V peut changer la somme pondérée. Les poids dépendent des scores cal
 
 </details>
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », que calcule la requête à la position de « il » ? Et que ne permet pas de conclure la sortie de la tête ?
+
+<details>
+<summary>Afficher la réponse</summary>
+
+La requête est comparée aux clés de toutes les positions accessibles, dont celles des tokens correspondant à « chat » et « chien » ; les poids servent ensuite à agréger les valeurs. Cette sortie ne prouve pas, à elle seule, que le modèle a correctement résolu la coréférence.
+
+</details>
+
 ::: {.visual-recall}
 
 ### Carte visuelle — Des scores à la sortie {#visual-recall}
