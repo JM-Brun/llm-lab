@@ -64,7 +64,7 @@ One qualification: a visible word is not guaranteed to correspond to one token. 
 
 The initial lookup is not the whole network input: the architecture must also handle position, and Transformer blocks then build states that depend on accessible context. Positional mechanisms vary across models; a position vector is therefore not always added directly to the embedding.
 
-In “The cat chased the dog because it was fast,” the position of “it” can access both preceding nouns, but not yet the predicate “was fast”. At the final position of the sentence, that predicate becomes accessible. The available context therefore depends on the position being considered.
+In “The cat chased the dog because it was fast,” assuming “it” is represented by one token, its position can access both preceding nouns, but not yet the predicate “was fast”. At the final position of the sentence, that predicate becomes accessible. The available context therefore depends on the position being considered.
 
  <figure id="fig-contextualized-embeddings">
   <picture>
