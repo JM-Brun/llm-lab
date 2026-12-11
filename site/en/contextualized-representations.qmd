@@ -83,7 +83,7 @@ This original illustration is motivated by [Ethayarajh (2019), *How Contextual a
 </div>
 </details>
 
-Dependencies between positions are not limited to lexical ambiguity: they can also involve pronoun reference. This requires more linguistic analysis, so it is reserved for the [advanced page on contextualized representations](contextualized-representations-advanced.qmd).
+Dependencies between positions also involve pronoun reference. In “The cat chased the dog because it was fast,” “it” can refer to either of the two noun phrases already present. At the pronoun's position, the model has access to those earlier expressions, but not yet to the predicate “was fast”, which comes later. This lesson focuses on that computational boundary; the detailed linguistic analysis remains in the [advanced page on contextualized representations](contextualized-representations-advanced.qmd).
 
 ### A controlled experiment: change the past or the future
 
