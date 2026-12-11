@@ -245,7 +245,7 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
   const hasGlobalSiteChange = changedFiles.some(file =>
     /^site\/(\.quarto|_quarto\.yml|.*\.(css|scss|js))$/.test(file) ||
     /^site\/_extensions\//.test(file)
-  ) || (changedFiles.includes("scripts/site-browser-review.mjs") && changedPages.size === 0)
+  ) || (changedFiles.length === 1 && changedFiles[0] === "scripts/site-browser-review.mjs")
     || hasSharedChromeChange;
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
