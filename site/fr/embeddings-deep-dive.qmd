@@ -111,7 +111,7 @@ Ces méthodes produisent typiquement un vecteur statique par entrée lexicale. L
 
 Les modèles comme ELMo, puis les encodeurs de type BERT et les Transformers, produisent des représentations qui dépendent de la séquence et de la position considérées. Une même entrée lexicale peut conduire à des états différents dans deux contextes.
 
-Dans « Le chat a poursuivi le chien parce qu'il était rapide », le vecteur de lookup du token « il » n'est pas encore une représentation de son antécédent. L'état caché calculé à cette position dépend du préfixe accessible ; un embedding de phrase, lui, vise à représenter le texte entier selon un objectif distinct.
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », le vecteur de lookup du ou des tokens qui encodent « il » n'est pas encore une représentation de son antécédent. L'état caché calculé à cette position dépend du préfixe accessible ; un embedding de phrase, lui, vise à représenter le texte entier selon un objectif distinct.
 
 Il faut néanmoins distinguer :
 
