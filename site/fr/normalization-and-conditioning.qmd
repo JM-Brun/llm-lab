@@ -199,6 +199,8 @@ $$
 
 Lorsque $\epsilon=0$, le numérateur et le dénominateur sont multipliés par le même facteur positif, pour LayerNorm comme pour RMSNorm. Les deux sorties restent donc inchangées :
 
+Ces égalités supposent que les dénominateurs sont définis : $v(x)>0$ pour LayerNorm et $m(x)>0$ pour RMSNorm. Avec $\epsilon=0$, un vecteur constant rend la première expression indéfinie ; le vecteur nul rend la seconde indéfinie.
+
 $$
 \begin{aligned}
 \operatorname{LN}_{0}(ax)&=\operatorname{LN}_{0}(x),\\
