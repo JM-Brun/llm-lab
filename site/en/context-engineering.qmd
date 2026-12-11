@@ -45,7 +45,7 @@ An assistant must answer a question about a software repository. A useful contex
 
 Injecting the entire repository and conversation history without selection is rarely useful. It is also important to distinguish observed code from instructions: a file may contain malicious or outdated text that must not become an instruction to the model.
 
-“The cat chased the dog because it was fast” remains ambiguous when no other evidence is supplied. A retrieved note stating that the dog had been running at full speed while the cat had remained still adds a relevant cue. The application should select that note because it is relevant and retain its provenance; its presence changes the available information without guaranteeing that the model interprets the reference correctly.
+“The cat chased the dog because it was fast” remains ambiguous when no other evidence is supplied. A retrieved note stating that the cat was much faster than the dog adds a relevant cue. The application should select that note because it is relevant and retain its provenance; its presence changes the available information without guaranteeing that the model interprets the reference correctly.
 
 ## Three levels of context that should not be confused
 
