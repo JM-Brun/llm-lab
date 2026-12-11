@@ -26,7 +26,7 @@ tags: ["type:guided-build", "destination:build", "topic:reference-gpt-generation
 -->
 
 ::: {.chapter-lead}
-Ce fichier transforme les logits en séquence : à chaque étape, retraiter le contexte, lire les logits à la dernière position, choisir un token, l'ajouter, recommencer. Cette page est la cinquième et dernière étape (5 sur 5) de la visite guidée ; le [modèle](gpt-model-walkthrough.qmd) est supposé lu. Code : [`src/llm_lab/foundations/generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py).
+Ce fichier transforme les logits en séquence : à chaque étape, retraiter le contexte, lire les logits à la dernière position, choisir un token, l'ajouter, recommencer. Cette page est la cinquième et dernière étape (5 sur 5) de la visite guidée ; le [modèle](gpt-model-walkthrough.qmd) est supposé lu. Un prompt peut contenir « Le chat a poursuivi le chien parce qu'il était rapide » ; après tokenisation, la fonction ne reçoit que des IDs et prolonge cette séquence token par token, sans analyse explicite du référent. Code : [`src/llm_lab/foundations/generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py).
 :::
 ::: {.callout-tip title="La génération en une minute" #revision-summary}
 À chaque itération, le générateur valide le prompt, conserve la fenêtre de contexte autorisée, exécute le modèle, lit les logits de la dernière position, choisit un token (glouton ou échantillonné après température), l'ajoute au contexte puis recommence. Cette version ne met pas en cache les clés/valeurs et ne définit pas de règle d'arrêt anticipé : ces limites font partie du contrat, pas d'une fonctionnalité implicite.
