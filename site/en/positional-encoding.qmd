@@ -39,7 +39,7 @@ The lookup maps a token ID to a vector. Two occurrences of the same token theref
 
 Self-attention that receives only content, with no order-dependent signal, treats positions symmetrically. If the input tokens are permuted, the outputs are permuted in the same way: the computation follows the permutation but does not know which occurrence was first. It therefore needs additional information.
 
-In “The cat chased the dog because it was fast,” the positions of “cat”, “dog”, and “it” are distinct. The network must be able to use their order; lexical lookup alone does not provide it.
+In “The cat chased the dog because it was fast,” the positions of the tokens encoding “cat”, “dog”, and “it” are distinct. The network must be able to use their order; lexical lookup alone does not provide it.
 
 ## Two main families
 
