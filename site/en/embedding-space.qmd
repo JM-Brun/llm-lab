@@ -54,11 +54,9 @@ In “The cat chased the dog because it was fast,” lookup for the token “it�
 [Tokenizing the prefix](text-data.qmd#tokenizer-output) assigns its final token the GPT-2 ID `30`. In the table paired with GPT-2, that ID tells the model which row to read. Position tells it where the token occurs in the sequence. Segmentation depends on the tokenizer, including at the end of the question.
 
 <details>
-<summary>Background to the running example</summary>
+<summary>The continuation</summary>
 
-The replies add examples such as aqueducts, sanitation, roads, and irrigation. They are not yet present when the model processes the prefix. In the scene, different members of the group supply these replies, so this is a context-and-response analogy rather than a single-speaker generation trace. No universal segmentation or token ID is assumed here.
-
-For a controlled, single-speaker continuation used to trace next-token mechanics, keep a separate illustrative example in mind: **“They built roads between distant towns.”** It is not one of the group's replies and does not turn the scene into a single-speaker generation trace.
+The continuation is not part of the prompt when the model first processes it. During generation, each selected token is appended to the context before the next prediction. The exact segmentation and IDs depend on the tokenizer.
 
 </details>
 
