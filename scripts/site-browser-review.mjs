@@ -81,7 +81,7 @@ const cases = [
     }))
   ),
   ...routeContextCases.flatMap(testCase =>
-    ["llm-overview.html", "generation.html", "text-data.html", "tokenization-strategies.html", "unicode-text.html", "tokenizer-design-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "rope.html", "transformer.html", "queries-keys-values.html", "scaled-dot-product-attention.html", "causal-masking.html", "attention-score-scaling.html", "cross-attention.html", "logits.html", testCase.lang === "fr" ? "probabilites.html" : "probabilities.html", testCase.lang === "fr" ? "vraisemblance.html" : "likelihood.html", "decoding-strategies.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", testCase.lang === "fr" ? "evaluation-experimentale.html" : "experimental-evaluation.html", "scaling-laws.html", "transformer-architectures.html", "llm-limits.html"].map(page => ({
+    ["llm-overview.html", "generation.html", "language-representation.html", "text-data.html", "tokenization-strategies.html", "unicode-text.html", "tokenizer-design-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "rope.html", "transformer.html", "queries-keys-values.html", "scaled-dot-product-attention.html", "causal-masking.html", "attention-score-scaling.html", "cross-attention.html", "logits.html", testCase.lang === "fr" ? "probabilites.html" : "probabilities.html", testCase.lang === "fr" ? "vraisemblance.html" : "likelihood.html", "decoding-strategies.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", testCase.lang === "fr" ? "evaluation-experimentale.html" : "experimental-evaluation.html", "scaling-laws.html", "transformer-architectures.html", "llm-limits.html"].map(page => ({
       ...testCase, page, kind: "route-context",
     }))
   ),
@@ -114,7 +114,7 @@ const cases = [
   // #320: inspect the complete text → representations entry chain on mobile
   // in both languages, in addition to the desktop route-context baseline.
   ...representationResponsiveCases.flatMap(testCase =>
-    ["text-data.html", "embedding-space.html", "positional-encoding.html", "tensors.html"].map(page => ({
+    ["language-representation.html", "text-data.html", "embedding-space.html", "positional-encoding.html", "tensors.html"].map(page => ({
       ...testCase, page, kind: "route-context",
     }))
   ),
@@ -250,7 +250,7 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
 
   if (hasGlobalSiteChange || changedPages.size === 0) {
     const smokePages = new Set(["learning-map.html", "llm-overview.html", "index.html", "text-data.html"]);
-    const targetedReviewPages = new Set(["surprisal-information-content.html", "review-path.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
+    const targetedReviewPages = new Set(["surprisal-information-content.html", "review-path.html", "exercises.html", "transformer.html", "decoding-strategies.html", "logits.html", "probabilities.html", "probabilites.html", "entropy.html", "scaled-dot-product-attention.html", "transformer-architectures.html", "likelihood.html", "vraisemblance.html", "cross-entropy.html", "loss.html", "gradients.html", "training-loop.html", "generation.html", "language-representation.html", "text-data.html", "tokenization-strategies.html", "tokenizer-design-evaluation.html", "tokenizer-multilingual-evaluation.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "tensors.html", "training-examples.html", "experimental-evaluation.html", "evaluation-experimentale.html", "build-path.html", "queries-keys-values.html", "llm-limits.html", "llm-computational-complexity.html", "rag-memory-boundaries.html", "context-engineering.html", "document-retrieval.html", "exercises/context-engineering.html", "exercises/document-retrieval.html", "exercises/generation.html", "exercises/gradients.html", "exercises/llm-computational-complexity.html", "exercises/loss.html", "exercises/training-loop.html"]);
     const sidebarPilotPages = new Set(["text-data.html", "embedding-space.html", "positional-encoding.html", "contextualized-representations.html", "queries-keys-values.html"]);
     // A Quarto sidebar change must inspect the linked section entry and its children.
     // they share page-navigation, responsive, and rendered-math assertions.
@@ -1421,7 +1421,7 @@ async function runCase(testCase, caseIndex) {
     }
 
     const capturePage = kind !== "route-context" || label === "desktop" ||
-      ["text-data.html", "embedding-space.html", "positional-encoding.html", "tensors.html"].includes(pagePath);
+      ["language-representation.html", "text-data.html", "embedding-space.html", "positional-encoding.html", "tensors.html"].includes(pagePath);
     if (capturePage) {
       const safePageName = pagePath.replace(/[^a-z0-9-]+/gi, "-").replace(/^-|-$/g, "");
       const screenshot = path.join(OUT, `${safePageName}-${lang}-${label}-${theme}.png`);
