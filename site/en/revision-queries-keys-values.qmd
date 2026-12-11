@@ -41,6 +41,15 @@ Changing V can change the weighted sum. The weights depend on the scores compute
 
 </details>
 
+In “The cat chased the dog because it was fast,” what does the query compute at the position of “it”? And what does the head output not allow us to conclude?
+
+<details>
+<summary>Show the answer</summary>
+
+The query is compared with keys at all accessible positions, including those of the tokens for “cat” and “dog”; the weights then aggregate the values. This output alone does not prove that the model has correctly resolved coreference.
+
+</details>
+
 ::: {.visual-recall}
 
 ### Visual card — From scores to output {#visual-recall}
