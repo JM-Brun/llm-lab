@@ -431,10 +431,46 @@ nodes:
     role: generation
     labels: {fr: "Politique de décodage", en: "Decoding policy"}
     descriptions:
-      fr: "Règle de sélection ou d'échantillonnage appliquée à la distribution : greedy, température, top-k ou top-p."
-      en: "Selection or sampling rule applied to the distribution: greedy, temperature, top-k, or top-p."
+      fr: "Choisit le chemin de sélection : argmax glouton directement sur les logits, ou échantillonnage après transformation de la distribution. Dans le code de référence, température puis softmax, top-k puis top-p facultatifs et renormalisation précèdent le tirage."
+      en: "Chooses the selection path: greedy argmax directly on logits, or sampling after distribution transformation. In the reference code, temperature then softmax, optional top-k then top-p filtering, and renormalization precede the draw."
     branches: [generation]
     resources: [fr/decoding-strategies, en/decoding-strategies, fr/generation, en/generation]
+  - id: greedy-selection
+    kind: operation
+    role: generation
+    labels: {fr: "Sélection gloutonne (argmax)", en: "Greedy selection (argmax)"}
+    descriptions:
+      fr: "Sélectionne l'indice du logit maximal. La softmax n'est pas nécessaire : elle conserve l'ordre des scores. Le code NumPy de référence applique directement argmax aux logits."
+      en: "Selects the index of the largest logit. Softmax is unnecessary because it preserves score ordering. The reference NumPy code applies argmax directly to logits."
+    branches: [generation]
+    resources: [fr/generation, en/generation, fr/decoding-strategies, en/decoding-strategies]
+  - id: sampling-distribution-preparation
+    kind: operation
+    role: generation
+    labels: {fr: "Préparation de la distribution de tirage", en: "Sampling-distribution preparation"}
+    descriptions:
+      fr: "Sur le chemin d'échantillonnage, divise les logits par la température, calcule la softmax, applique éventuellement top-k puis top-p sur les probabilités et renormalise les candidats conservés. L'ordre est celui de l'implémentation de référence, pas une règle universelle."
+      en: "On the sampling path, divides logits by temperature, computes softmax, optionally applies top-k then top-p to probabilities, and renormalizes the retained candidates. This order describes the reference implementation, not a universal rule."
+    branches: [generation]
+    resources: [fr/generation, en/generation, fr/decoding-strategies, en/decoding-strategies]
+  - id: sampling-distribution
+    kind: data
+    role: prediction
+    labels: {fr: "Distribution effective de tirage", en: "Effective sampling distribution"}
+    descriptions:
+      fr: "Distribution après température et filtres éventuels ; elle peut différer de la distribution softmax brute du modèle."
+      en: "Distribution after temperature and optional filters; it may differ from the model's unmodified softmax distribution."
+    branches: [generation]
+    resources: [fr/generation, en/generation, fr/decoding-strategies, en/decoding-strategies]
+  - id: categorical-sampling
+    kind: operation
+    role: generation
+    labels: {fr: "Tirage catégoriel", en: "Categorical sampling"}
+    descriptions:
+      fr: "Tire un identifiant de token selon la distribution effective, à l'aide du générateur pseudo-aléatoire fourni."
+      en: "Draws a token ID according to the effective distribution, using the supplied pseudorandom generator."
+    branches: [generation]
+    resources: [fr/generation, en/generation, fr/decoding-strategies, en/decoding-strategies]
   - id: generated-token
     kind: data
     role: generation
@@ -764,7 +800,12 @@ edges:
   - {id: e-vocab-logits, from: vocabulary-projection, type: produces, to: logits}
   - {id: e-logits-softmax, from: logits, type: consumes, to: vocabulary-softmax}
   - {id: e-softmax-distribution, from: vocabulary-softmax, type: produces, to: next-token-distribution}
-  - {id: e-distribution-select-token, from: next-token-distribution, type: selects, to: generated-token}
+  - {id: e-logits-greedy-selection, from: logits, type: consumes, to: greedy-selection}
+  - {id: e-greedy-selection-token, from: greedy-selection, type: produces, to: generated-token}
+  - {id: e-logits-sampling-preparation, from: logits, type: consumes, to: sampling-distribution-preparation}
+  - {id: e-sampling-preparation-distribution, from: sampling-distribution-preparation, type: produces, to: sampling-distribution}
+  - {id: e-sampling-distribution-draw, from: sampling-distribution, type: consumes, to: categorical-sampling}
+  - {id: e-categorical-sampling-token, from: categorical-sampling, type: produces, to: generated-token}
   - {id: e-policy-conditions-token, from: decoding-policy, type: conditions, to: generated-token}
   - {id: e-token-feedback, from: generated-token, type: feeds-back, to: token-context, feedback: true}
   - {id: e-distribution-target, from: next-token-distribution, type: scores, to: target-probability}
@@ -824,8 +865,8 @@ views:
     descriptions:
       fr: "Sélectionne un token depuis la distribution puis le réinjecte dans le contexte."
       en: "Selects a token from the distribution and feeds it back into the context."
-    nodes: [token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution, decoding-policy, generated-token]
-    edges: [e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-distribution-select-token, e-policy-conditions-token, e-token-feedback]
+    nodes: [token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution, decoding-policy, greedy-selection, sampling-distribution-preparation, sampling-distribution, categorical-sampling, generated-token]
+    edges: [e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-logits-greedy-selection, e-greedy-selection-token, e-logits-sampling-preparation, e-sampling-preparation-distribution, e-sampling-distribution-draw, e-categorical-sampling-token, e-policy-conditions-token, e-token-feedback]
   - id: observed-target-scoring
     branch: observed-target-scoring
     labels: {fr: "Scoring d'une cible observée", en: "Observed-target scoring"}

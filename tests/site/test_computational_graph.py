@@ -213,21 +213,52 @@ def test_scoring_and_evaluation_views_include_observed_prefix_conditioning() -> 
     assert "only the prefix preceding its target" in context["descriptions"]["en"]
 
 
-def test_generation_graph_separates_distribution_selection_from_policy() -> None:
+def test_generation_graph_separates_greedy_and_sampling_paths() -> None:
     registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
     data = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in data["nodes"]}
     edges = {edge["id"]: edge for edge in data["edges"]}
+    views = {view["id"]: view for view in data["views"]}
 
-    assert edges["e-distribution-select-token"] == {
-        "id": "e-distribution-select-token",
-        "from": "next-token-distribution",
-        "type": "selects",
-        "to": "generated-token",
+    assert nodes["greedy-selection"]["kind"] == "operation"
+    assert nodes["sampling-distribution-preparation"]["kind"] == "operation"
+    assert nodes["sampling-distribution"]["kind"] == "data"
+    assert nodes["categorical-sampling"]["kind"] == "operation"
+
+    expected_edges = {
+        "e-logits-greedy-selection": ("logits", "consumes", "greedy-selection"),
+        "e-greedy-selection-token": ("greedy-selection", "produces", "generated-token"),
+        "e-logits-sampling-preparation": (
+            "logits",
+            "consumes",
+            "sampling-distribution-preparation",
+        ),
+        "e-sampling-preparation-distribution": (
+            "sampling-distribution-preparation",
+            "produces",
+            "sampling-distribution",
+        ),
+        "e-sampling-distribution-draw": (
+            "sampling-distribution",
+            "consumes",
+            "categorical-sampling",
+        ),
+        "e-categorical-sampling-token": (
+            "categorical-sampling",
+            "produces",
+            "generated-token",
+        ),
     }
+    for edge_id, expected in expected_edges.items():
+        edge = edges[edge_id]
+        assert (edge["from"], edge["type"], edge["to"]) == expected
+
     assert edges["e-policy-conditions-token"]["from"] == "decoding-policy"
     assert edges["e-policy-conditions-token"]["to"] == "generated-token"
-    assert "e-distribution-policy" not in edges
-    assert "e-policy-token" not in edges
+    assert "greedy-selection" in views["generation"]["nodes"]
+    assert "sampling-distribution-preparation" in views["generation"]["nodes"]
+    assert "categorical-sampling" in views["generation"]["nodes"]
+    assert "e-distribution-select-token" not in edges
 
 
 def test_views_must_resolve_nodes_edges_and_branch_membership() -> None:

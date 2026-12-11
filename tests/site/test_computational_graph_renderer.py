@@ -39,8 +39,8 @@ def test_render_view_uses_localized_node_and_relation_labels() -> None:
     assert "flowchart LR" in french
     assert "Contexte en identifiants" in french
     assert "Token-ID context" in english
-    assert "sert à sélectionner" in french
-    assert "is used to select" in english
+    assert "produit" in french
+    assert "produces" in english
     assert "n_generated-token" in french
     assert "<summary>Alternative textuelle</summary>" in french
     assert "<summary>Text alternative</summary>" in english
