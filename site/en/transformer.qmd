@@ -34,7 +34,7 @@ A **GPT** is a language model built around a **decoder-only Transformer**. The T
 
 This page first shows what that architecture looks like, then follows a forward pass through its blocks to the logits. It stops at the network output: converting logits into probabilities and selecting the next token belong to decoding, not to the Transformer's internal computation.
 
-In “The cat chased the dog because it was fast,” the states at the positions of “cat”, “dog”, and “it” pass through the same stack of blocks, but each position has a different causal prefix available. A block's internal operations transform these states; they are not an extra stage applied after contextualization is complete.
+In “The cat chased the dog because it was fast,” the token representations pass through the same stack of blocks, but each position has its own causal prefix available. A block's internal operations transform these states; they are not an extra stage applied after contextualization is complete.
 :::
 
 ::: {.callout-tip title="The Transformer in one minute" #revision-summary}
