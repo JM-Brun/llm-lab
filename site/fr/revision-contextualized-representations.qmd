@@ -50,7 +50,7 @@ Oui, si elles reçoivent le même ID, leur lookup est identique. Dans des préfi
 
 Non. Le masque causal interdit à cette position de consulter le futur. Une modification du préfixe accessible peut, elle, changer l’état.
 
-Dans « Le chat a poursuivi le chien parce qu'il était rapide », que peut exploiter l'état à la position de « il », et quelle information lui manque encore ?
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », en supposant que « il » corresponde à un token, que peut exploiter l'état à cette position, et quelle information lui manque encore ?
 
 <details>
 <summary>Afficher la réponse</summary>
