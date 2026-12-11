@@ -42,6 +42,15 @@ Check whether the right document was retrieved, whether the relevant passage was
 
 </details>
 
+If a note saying that the cat is faster than the dog remains in the RAG index but is not supplied, can the model use it to interpret “it”?
+
+<details>
+<summary>Show the answer</summary>
+
+No. Retrieval alone does not change the model's context. The note must be included in the input or made available through a tool; even then, it provides a cue, not a guarantee of correct interpretation.
+
+</details>
+
 ::: {.language-switch}
 **Language** · [Français](../fr/revision-context-engineering.qmd) · [English](../en/revision-context-engineering.qmd)
 :::
