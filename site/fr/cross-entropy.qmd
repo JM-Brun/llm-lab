@@ -70,9 +70,9 @@ $$
 
 Le coût augmente lorsque le modèle attribue une faible probabilité au token observé. Une prédiction incorrecte mais très confiante est donc fortement pénalisée.
 
-### Calcul numérique : la cible « Vous »
+### Calcul numérique : la cible « Le »
 
-Au premier tour de la génération, la distribution illustrative est $p=(0{,}6;\,0{,}2;\,0{,}1;\,0{,}1)$ pour (« Vous », « Je », « Moi », « Oui »). La cible observée dans la continuation illustrative est « Vous », représentée par la distribution one-hot $q=(1;0;0;0)$. L'entropie croisée se réduit alors à :
+Pour le préfixe « Le chat a poursuivi le chien parce qu'il était rapide », la distribution illustrative est $p=(0{,}6;\,0{,}2;\,0{,}1;\,0{,}1)$ pour (« Le », « Il », « Cette », « Mais »). La cible observée dans la continuation illustrative est « Le », représentée par la distribution one-hot $q=(1;0;0;0)$. L'entropie croisée se réduit alors à :
 
 $$
 H(q,p)=-\sum_i q_i\log p_i=-\log(0{,}6)\approx0{,}511\text{ nat}.
@@ -82,13 +82,13 @@ Les trois autres probabilités ne disparaissent pas de la distribution : elles c
 
 ### Quand le token choisi et la cible diffèrent {#chosen-token-vs-target}
 
-Reprenez le même préfixe et les mêmes probabilités. Le décodage glouton choisit « Vous » ($0{,}6$). Imaginez maintenant une **autre continuation observée** qui commence par « Je » ($0{,}2$).
+Reprenez le même préfixe et les mêmes probabilités. Le décodage glouton choisit « Le » ($0{,}6$). Imaginez maintenant une **autre continuation observée** qui commence par « Il » ($0{,}2$).
 
 - **Avant de connaître la cible**, l’[entropie prédictive](entropy.qmd) vaut toujours $1{,}089$ nat. La distribution de ce premier tour est identique.
-- **Pour scorer « Je »**, la perte à cette position vaut $-\ln(0{,}2)\approx 1{,}609$ nat. Elle se calcule à partir de la cible observée.
+- **Pour scorer « Il »**, la perte à cette position vaut $-\ln(0{,}2)\approx 1{,}609$ nat. Elle se calcule à partir de la cible observée.
 - **Pour entraîner le modèle**, cette perte peut contribuer à l’[objectif du lot](loss.qmd). La rétropropagation calcule les gradients et l’[optimiseur](training-loop.qmd) applique la mise à jour.
 
-Après le premier token, la génération poursuit avec « Vous » dans son préfixe. Le scoring poursuit avec « Je » dans le sien. [Comparer les deux préfixes sur une trace de deux tokens](exercises/vraisemblance.qmd#ex-generation-versus-scoring).
+Après le premier token, la génération poursuit avec « Le » dans son préfixe. Le scoring poursuit avec « Il » dans le sien. [Comparer les deux préfixes sur une trace de deux tokens](exercises/vraisemblance.qmd#ex-generation-versus-scoring).
 
 ## Intuition visuelle : la perte mesure la surprise du token observé {#intuition-visuelle}
 
