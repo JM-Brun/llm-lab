@@ -35,7 +35,7 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 
 The response is built one token at a time. From the text so far, the **language model** computes probabilities for the next token. A decoding rule selects a token, which is appended to the text before the next calculation. A language model trained at scale is a **large language model** (LLM).
 
-**The prefix** is “The cat chased the dog because it was fast.” **The continuation** is what comes next. For this illustrative trace, take a continuation beginning “The pronoun ‘it’ could refer to either animal.” The continuation is illustrative; it is not a transcript of an actual generation. The numerical values below are fictitious. The LLM is the model that the [conversational assistant](#model-to-conversational-system) queries. This overview starts by following the model’s computation.
+**The prefix** is “The cat chased the dog because it was fast.” **The continuation** is what comes next. For this illustrative trace, take a continuation beginning “The pronoun ‘it’ can refer to either the cat or the dog.” The continuation is illustrative; it is not a transcript of an actual generation. The numerical values below are fictitious. The LLM is the model that the [conversational assistant](#model-to-conversational-system) queries. This overview starts by following the model’s computation.
 :::
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
