@@ -35,7 +35,7 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 
 La réponse se construit un token après l'autre. À partir du texte déjà écrit, le **modèle de langage** calcule des probabilités pour le prochain token. Une règle de décodage sélectionne un token, qui rejoint le texte avant le calcul suivant. Un modèle de langage entraîné à grande échelle est un **grand modèle de langage** (*large language model*, LLM).
 
-Le préfixe est « Le chat a poursuivi le chien parce qu'il était rapide. » Pour suivre le mécanisme, prenons une continuation illustrative commençant par « Le pronom « il » peut renvoyer aux deux animaux. ». Cette continuation est illustrative et ne transcrit pas une génération réelle. Les valeurs numériques qui suivent sont fictives. Le LLM est le modèle qu’interroge [l’assistant conversationnel](#model-to-conversational-system). Le panorama commence par suivre le calcul du modèle.
+Le préfixe est « Le chat a poursuivi le chien parce qu'il était rapide. » Pour suivre le mécanisme, prenons une continuation illustrative commençant par « Le pronom “il” peut renvoyer aux deux animaux. ». Cette continuation est illustrative et ne transcrit pas une génération réelle. Les valeurs numériques qui suivent sont fictives. Le LLM est le modèle qu’interroge [l’assistant conversationnel](#model-to-conversational-system). Le panorama commence par suivre le calcul du modèle.
 :::
 
 ::: {.callout-tip title="L'idée à retenir" #revision-summary}
