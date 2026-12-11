@@ -67,7 +67,7 @@ Suivons trois tours de boucle. Les probabilités sont fictives, comme dans le pa
   </li>
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Contexte</strong> <span data-generation-prefix>Le chat a poursuivi le chien parce qu'il était rapide Le <mark class="next-token-explorer__added">pronom</mark></span></p>
+      <p class="mb-1"><strong>Contexte</strong> <span data-generation-prefix>Le chat a poursuivi le chien parce qu'il était rapide. Le <mark class="next-token-explorer__added">pronom</mark></span></p>
       <p class="mb-1"><strong>Distribution (extrait)</strong> <span data-generation-distribution>« il » 0,8 · « désigne » 0,1 · « renvoie » 0,1</span></p>
       <p class="mb-0"><strong>Token choisi</strong> <span data-generation-choice>« il »</span></p>
     </div>
