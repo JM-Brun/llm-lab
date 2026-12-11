@@ -49,6 +49,8 @@ The text already present in the context is:
 
 > **Prefix / prompt:** “What have the Romans ever done for us?”
 
+In “The cat chased the dog because it was fast,” lookup for the token “it” (or its sub-tokens, depending on the tokenizer) selects only the corresponding rows of the embedding matrix. It does not identify either “cat” or “dog” as the antecedent; that dependency belongs to the contextual transformations that follow.
+
 [Tokenizing the prefix](text-data.qmd#tokenizer-output) assigns its final token the GPT-2 ID `30`. In the table paired with GPT-2, that ID tells the model which row to read. Position tells it where the token occurs in the sequence. Segmentation depends on the tokenizer, including at the end of the question.
 
 <details>
