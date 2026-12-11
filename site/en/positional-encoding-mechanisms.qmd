@@ -75,7 +75,7 @@ The [dedicated RoPE page](rope.qmd) derives this property for a coordinate pair 
 
 Some architectures described as NoPE (*No Positional Embeddings*) add no explicit positional mechanism. In a causal Transformer, accessible prefixes are nested: position 4 can access positions 0 through 4, while position 5 can access positions 0 through 5. The structure of this visibility can therefore provide an implicit ordering signal.
 
-In “The cat chased the dog because it was fast,” the pronoun position can access the nouns that precede it, but not the predicate that follows. The final position has a longer prefix. This nesting provides exploitable order structure without adding explicit positional coordinates.
+In “The cat chased the dog because it was fast,” under a simplified segmentation where the pronoun is one token, its position can access the nouns that precede it, but not the predicate that follows. The final position has a longer prefix. This nesting provides exploitable order structure without adding explicit positional coordinates.
 
 This does not mean that the mask becomes a positional encoding in the usual sense. It provides neither an absolute coordinate nor an explicit representation of the distance between two tokens. We must distinguish:
 
