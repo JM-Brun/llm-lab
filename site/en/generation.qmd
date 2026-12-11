@@ -67,7 +67,7 @@ Let us follow three turns of the loop. The probabilities are made up, as in the 
   </li>
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>The cat chased the dog because it was fast The <mark class="next-token-explorer__added">pronoun</mark></span></p>
+      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>The cat chased the dog because it was fast. The <mark class="next-token-explorer__added">pronoun</mark></span></p>
       <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“it” 0.8 · “refers” 0.1 · “could” 0.1</span></p>
       <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“it”</span></p>
     </div>
