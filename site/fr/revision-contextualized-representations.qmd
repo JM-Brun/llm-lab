@@ -50,6 +50,15 @@ Oui, si elles reçoivent le même ID, leur lookup est identique. Dans des préfi
 
 Non. Le masque causal interdit à cette position de consulter le futur. Une modification du préfixe accessible peut, elle, changer l’état.
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », que peut exploiter l'état à la position de « il », et quelle information lui manque encore ?
+
+<details>
+<summary>Afficher la réponse</summary>
+
+Il peut exploiter les tokens précédents, dont ceux correspondant à « chat » et « chien », mais pas encore le prédicat « était rapide ». À la position finale, ce prédicat appartient au préfixe accessible. Cela décrit une frontière de calcul, pas une résolution garantie de la coréférence.
+
+</details>
+
 </details>
 
 [Prévoir quels changements peuvent modifier l’état courant](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). La dernière question de l’exercice, consacrée au scoring et à la perte, est à reprendre après les leçons correspondantes.
