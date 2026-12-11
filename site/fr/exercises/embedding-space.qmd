@@ -26,18 +26,9 @@ tags: ["type:exercise-hub", "destination:practice", "topic:embedding-space-exerc
 
 ## Vérifier sa compréhension
 
-Cette page regroupe les questions, exercices et expériences propres à la leçon Espace des embeddings. Pour les exercices transversaux sur les données textuelles, consultez la [collection Données textuelles](../exercises-text-data.qmd#donnees-textuelles), dans la partie **Pratiquer**. Cette page appartient à cette partie et ne fait pas partie du parcours principal.
+Cette page regroupe les questions, exercices et expériences propres à la leçon Espace des embeddings. Les rappels sur l'ID, la ligne sélectionnée et la forme de la table sont centralisés dans la [fiche de révision sur les embeddings](../revision-embedding-space.qmd). Pour les exercices transversaux sur les données textuelles, consultez la [collection Données textuelles](../exercises-text-data.qmd#donnees-textuelles), dans la partie **Pratiquer**. Cette page appartient à cette partie et ne fait pas partie du parcours principal.
 
-1. Une matrice contient $V$ lignes et des vecteurs de dimension $d$. Combien de paramètres contient-elle, et que sélectionne l'ID $i$ ?
-
-<details>
-<summary>Afficher le raisonnement</summary>
-
-La matrice contient $V\times d$ paramètres. L'ID $i$ sélectionne la ligne $E_{i,:}$ ; sa valeur entière sert d'indice, pas de coordonnée sémantique. Le traitement positionnel et la contextualisation interviennent ensuite, selon l'architecture (voir les deux pages dédiées).
-
-</details>
-
-2. Une projection 2D montre deux groupes de points bien séparés. Cela prouve-t-il que le modèle distingue correctement ces catégories sur de nouvelles données ?
+1. Une projection 2D montre deux groupes de points bien séparés. Cela prouve-t-il que le modèle distingue correctement ces catégories sur de nouvelles données ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
@@ -49,7 +40,7 @@ Non. Une projection 2D ne préserve qu’une partie de la géométrie et peut cr
 **Vous avez compris cette étape si** vous pouvez expliquer qu'un ID sélectionne une ligne de la table, distinguer l'indice du vecteur stocké, et séparer le vecteur initial des états contextualisés.
 
 
-3. On compare deux architectures à tokenizer et table de plongements de tokens identiques. Dans A, un embedding positionnel appris est ajouté au lookup des tokens avant le premier bloc. Dans B, RoPE est appliqué aux requêtes et aux clés dans chaque couche d'attention. Pour une même séquence d'IDs, que pouvez-vous affirmer sur les vecteurs issus du lookup, sur l'endroit où intervient l'information positionnelle et sur les états contextualisés ? Pourquoi serait-il faux de dire que les deux architectures « ajoutent un vecteur de position au lookup » ?
+2. On compare deux architectures à tokenizer et table de plongements de tokens identiques. Dans A, un embedding positionnel appris est ajouté au lookup des tokens avant le premier bloc. Dans B, RoPE est appliqué aux requêtes et aux clés dans chaque couche d'attention. Pour une même séquence d'IDs, que pouvez-vous affirmer sur les vecteurs issus du lookup, sur l'endroit où intervient l'information positionnelle et sur les états contextualisés ? Pourquoi serait-il faux de dire que les deux architectures « ajoutent un vecteur de position au lookup » ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
@@ -60,22 +51,26 @@ Les deux architectures partagent la même table de plongements. Pour chaque ID, 
 
 </details>
 
-4. On renumérote les IDs de la séquence \([17,42,8,17]\) en \([2,0,1,2]\). La nouvelle table \(E'\) déplace les lignes de sorte que \(E'_{2,:}=E_{17,:}\), \(E'_{0,:}=E_{42,:}\) et \(E'_{1,:}=E_{8,:}\). Le lookup produit-t-il les mêmes vecteurs ? Que se passe-t-il si l'on renumérote les IDs sans déplacer les lignes ?
+3. On renomme les IDs au moyen d'une permutation \(\pi\) du vocabulaire. On déplace les lignes de la table d'entrée selon \(E'_{\pi(i),:}=E_{i,:}\). Pour que le modèle complet conserve ses prédictions après ce renommage, quels paramètres de sortie faut-il également permuter ? Comment les logits se réorganisent-ils ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
 
-Oui, le lookup produit la même séquence de vecteurs : \(E'_{2,:},E'_{0,:},E'_{1,:},E'_{2,:}\) correspond respectivement à \(E_{17,:},E_{42,:},E_{8,:},E_{17,:}\). Seul le nom numérique des adresses a changé. Si les IDs sont renumérotés sans déplacer les lignes, le lookup lit généralement d'autres vecteurs.
+Le lookup conserve les mêmes vecteurs associés aux mêmes tokens, puisque chaque ancienne ligne \(i\) est déplacée vers la nouvelle adresse \(\pi(i)\). Mais le modèle prédit lui aussi un ID de sortie : il faut donc appliquer la même permutation aux lignes de la projection de sortie et à son biais, lorsqu'il existe :
+$$
+W'_{\mathrm{head},\pi(i),:}=W_{\mathrm{head},i,:},
+\qquad
+b'_{\mathrm{head},\pi(i)}=b_{\mathrm{head},i}.
+$$
+Le logit associé à l'ancien ID \(i\) se retrouve alors à la nouvelle adresse \(\pi(i)\). Les probabilités associées aux tokens restent inchangées après réindexation. Si les embeddings d'entrée et la tête de sortie partagent leurs poids, la permutation doit préserver ce partage.
 
-Cette invariance ne porte que sur la table d'entrée. Pour préserver le comportement d'un modèle complet, il faut aussi permuter de façon cohérente les autres paramètres indexés par le vocabulaire, notamment la projection de sortie.
-
-**Critère de réussite :** expliquer pourquoi les valeurs numériques des IDs sont arbitraires, mais pourquoi la correspondance ID–ligne doit rester cohérente.
+**Critère de réussite :** distinguer l'invariance du lookup de celle du modèle complet, et suivre la permutation jusqu'aux logits de sortie.
 
 </details>
 
 <a id="b05-embedding-is-not-a-definition"></a>
 
-5. **Un vecteur d'embedding est-il une définition du mot qu'il représente ?** Expliquez ce que contient réellement la ligne sélectionnée par un ID, pourquoi ses coordonnées ne se lisent pas comme une définition, et ce qui peut changer entre deux occurrences du même ID.
+4. **Un vecteur d'embedding est-il une définition du mot qu'il représente ?** Expliquez ce que contient réellement la ligne sélectionnée par un ID, pourquoi ses coordonnées ne se lisent pas comme une définition, et ce qui peut changer entre deux occurrences du même ID.
 
 <details>
 <summary>Afficher le raisonnement</summary>

@@ -26,27 +26,7 @@ tags: ["type:exercise-hub", "destination:practice", "topic:text-data-exercises",
 
 ## Check your understanding
 
-These short checks cover the shared conceptual ground between the language-representation bridge and the **Text and data** lesson. The following sections then move from recall to applied exercises.
-
-1. Why do two occurrences of the same token ID select the same initial vector, even though their later representations may differ?
-
-<details>
-<summary>Show the reasoning</summary>
-
-The ID indexes one row of the embedding table, so both occurrences retrieve the same initial vector (for fixed parameters). Their positions and accessible contexts can differ; positional information and causal self-attention then allow the Transformer to produce different contextualized states.
-
-</details>
-
-2. Does the numerical value of a token ID express its meaning, frequency, or similarity to another token?
-
-<details>
-<summary>Show the reasoning</summary>
-
-No. An ID is an index in a particular vocabulary. Its numerical value is an arbitrary label; semantic information is represented by learned parameters and subsequent computations, not by the magnitude or proximity of ID numbers.
-
-</details>
-
-For extended tokenizer, windowing, and token-data practice, see the [Text data exercise collection](../exercises-text-data.qmd#text-data).
+Recall about token IDs, lookup, and the distinction between initial vectors and contextualized states is centralized in the [Language representation](../revision-language-representation.qmd) and [Text and data](../revision-text-data.qmd) review sheets. The exercises below apply these ideas to concrete situations. Extended tokenizer, windowing, and text-data exercises are collected in the [Text data exercise collection](../exercises-text-data.qmd#text-data).
 
 ## Compare the token cost of a translation
 
