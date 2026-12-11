@@ -32,7 +32,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
     ),
     "contextualized-representations": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
-        "le prédicat « était rapide »",
+        "au prédicat « était rapide »",
     ),
     "vraisemblance": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
