@@ -53,7 +53,7 @@ Likelihood measures the probability of observed data for fixed parameters. In au
 </div>
 
 
-In the running example, the likelihood of the continuation is built from the conditional probabilities of its successive tokens: each probability is evaluated using the prefix available at that step, extended with the previously observed tokens.
+The likelihood of a continuation is built from the conditional probabilities of its successive tokens: each probability is evaluated using the prefix available at that step, extended with the previously observed tokens.
 
 ## Autoregressive factorization
 
