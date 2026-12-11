@@ -67,7 +67,7 @@ Pour une cible one-hot, les composantes de ce gradient somment à zéro : $\sum_
 
 La [loss du batch](loss.qmd) agrège les pertes des cibles valides. Isolons ici la première cible pour calculer comment sa perte varie avec les logits.
 
-Reprenons la distribution du premier tour, $p=(0{,}6;0{,}2;0{,}1;0{,}1)$, avec « Vous » comme cible, représentée par le vecteur $y=(1;0;0;0)$. Le gradient par rapport aux logits est :
+Pour le préfixe « Le chat a poursuivi le chien parce qu'il était rapide », reprenons la distribution illustrative $p=(0{,}6;0{,}2;0{,}1;0{,}1)$ avec « Le » comme cible, représentée par le vecteur $y=(1;0;0;0)$. Le gradient par rapport aux logits est :
 
 $$
 g_z=p-y=(-0{,}4;\,0{,}2;\,0{,}1;\,0{,}1).
