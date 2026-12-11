@@ -2016,6 +2016,7 @@ async function runCase(testCase, caseIndex) {
         } else {
           const expectedStage = {
             "llm-overview.html": "guided-stage-orientation",
+            "language-representation.html": "guided-stage-text-input",
             "text-data.html": "guided-stage-text-input",
             "tokenization-strategies.html": "guided-stage-text-input",
             "unicode-text.html": "guided-stage-text-input",
