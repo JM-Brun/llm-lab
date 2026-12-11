@@ -1547,7 +1547,7 @@ async function runCase(testCase, caseIndex) {
       const comparisonTables = page.locator("main table");
       const comparisonTableIndex = await comparisonTables.evaluateAll((tables, label) =>
         tables.findIndex(table =>
-          table.querySelector("thead th")?.textContent?.trim().replace(/\\s+/g, " ") === label
+          table.querySelector("thead th")?.textContent?.trim() === label
         ), firstColumnLabel);
       if (comparisonTableIndex < 0) {
         throw new Error("Review route comparison table is missing; expected first header " + firstColumnLabel);
