@@ -64,9 +64,9 @@ One qualification: a visible word is not guaranteed to correspond to one token. 
 
 The initial lookup is not the whole network input: the architecture must also handle position, and Transformer blocks then build states that depend on accessible context. Positional mechanisms vary across models; a position vector is therefore not always added directly to the embedding.
 
-In the running example, “What have the Romans ever done for us?” is already in the context. As “They built roads between distant towns.” is generated, each new token is processed against the context available at that step, which grows throughout the loop.
+In “The cat chased the dog because it was fast,” the position of “it” can access both preceding nouns, but not yet the predicate “was fast”. At the final position of the sentence, that predicate becomes accessible. The available context therefore depends on the position being considered.
 
-<figure id="fig-contextualized-embeddings">
+ <figure id="fig-contextualized-embeddings">
   <picture>
     <source media="(max-width: 600px)" srcset="../images/contextualized-embeddings-en-mobile.svg">
     <img src="../images/contextualized-embeddings-en.svg" alt="Two sequences place bank at the same simplified position. Both occurrences share the same initial lookup, while each Transformer block combines that state with the sequence-specific accessible context before producing a hidden state that may differ." style="width:100%;height:auto">
@@ -83,7 +83,7 @@ This original illustration is motivated by [Ethayarajh (2019), *How Contextual a
 </div>
 </details>
 
-Dependencies between positions also involve pronoun reference. In “The cat chased the dog because it was fast,” “it” can refer to either of the two noun phrases already present. At the pronoun's position, the model has access to those earlier expressions, but not yet to the predicate “was fast”, which comes later. This lesson focuses on that computational boundary; the detailed linguistic analysis remains in the [advanced page on contextualized representations](contextualized-representations-advanced.qmd).
+The detailed linguistic analysis of this coreference — and of the cues that may favor one antecedent over the other — remains in the [advanced page on contextualized representations](contextualized-representations-advanced.qmd).
 
 ### A controlled experiment: change the past or the future
 
