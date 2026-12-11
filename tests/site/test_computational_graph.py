@@ -258,6 +258,12 @@ def test_generation_graph_separates_greedy_and_sampling_paths() -> None:
     assert "greedy-selection" in views["generation"]["nodes"]
     assert "sampling-distribution-preparation" in views["generation"]["nodes"]
     assert "categorical-sampling" in views["generation"]["nodes"]
+    assert "vocabulary-softmax" not in views["generation"]["nodes"]
+    assert "next-token-distribution" not in views["generation"]["nodes"]
+    assert "e-logits-softmax" not in views["generation"]["edges"]
+    assert "e-softmax-distribution" not in views["generation"]["edges"]
+    assert "distribution" in views["generation"]["descriptions"]["en"]
+    assert "logits" in views["generation"]["descriptions"]["en"]
     assert "e-distribution-select-token" not in edges
 
 
