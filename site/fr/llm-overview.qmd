@@ -31,11 +31,11 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 {{< include ../includes/generated-guided-context-fr-llm-overview.qmd >}}
 
 ::: {.chapter-lead}
-« C'est une bonne situation, ça, scribe ? » Une question courte peut appeler une réponse beaucoup plus longue. Posez-la à un assistant conversationnel : lui aussi enchaîne. Comment un programme produit-il une suite à partir d'une question ?
+« Le chat a poursuivi le chien parce qu'il était rapide. » À qui renvoie « il » : au chat ou au chien ? Cette phrase pose une difficulté linguistique que le contexte peut aider à éclairer. Mais un LLM ne reçoit pas une analyse grammaticale : il reçoit une séquence de tokens et calcule une distribution pour le token suivant. Comment passe-t-on du texte à cette prédiction ?
 
 La réponse se construit un token après l'autre. À partir du texte déjà écrit, le **modèle de langage** calcule des probabilités pour le prochain token. Une règle de décodage sélectionne un token, qui rejoint le texte avant le calcul suivant. Un modèle de langage entraîné à grande échelle est un **grand modèle de langage** (*large language model*, LLM).
 
-Le préfixe est « C'est une bonne situation, ça, scribe ? ». Pour suivre le mécanisme, prenons une continuation illustrative commençant par « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… ». Cette continuation est illustrative et ne transcrit pas une génération réelle. Les valeurs numériques qui suivent sont fictives. Le LLM est le modèle qu’interroge [l’assistant conversationnel](#model-to-conversational-system). Le panorama commence par suivre le calcul du modèle.
+Le préfixe est « Le chat a poursuivi le chien parce qu'il était rapide. ». Pour suivre le mécanisme, prenons une continuation illustrative commençant par « Le pronom « il » peut renvoyer aux deux animaux. ». Cette continuation est illustrative et ne transcrit pas une génération réelle. Les valeurs numériques qui suivent sont fictives. Le LLM est le modèle qu’interroge [l’assistant conversationnel](#model-to-conversational-system). Le panorama commence par suivre le calcul du modèle.
 :::
 
 ::: {.callout-tip title="L'idée à retenir" #revision-summary}
@@ -55,20 +55,20 @@ Les sections sur le transfert, l'information externe et les systèmes conversati
 
 ## Ce que le modèle prédit {#what-model-predicts}
 
-Le texte « C'est une bonne situation, ça, scribe ? » est le **préfixe** : la partie déjà fournie au modèle. La **continuation** est ce qui vient ensuite. À partir du préfixe, le modèle calcule une distribution de probabilités pour le token suivant. Imaginons le résultat suivant :
+La phrase « Le chat a poursuivi le chien parce qu'il était rapide. » est le **préfixe** : la partie déjà fournie au modèle. La **continuation** est ce qui vient ensuite. À partir du préfixe, le modèle calcule une distribution de probabilités pour le token suivant. Imaginons le résultat suivant :
 
 | Suite possible (un mot pour simplifier) | Probabilité |
 |---|---:|
-| « Vous » | 0,6 |
-| « Je » | 0,2 |
-| « Moi » | 0,1 |
-| « Oui » | 0,1 |
+| « Le » | 0,6 |
+| « Il » | 0,2 |
+| « Cette » | 0,1 |
+| « Mais » | 0,1 |
 
 Ces valeurs sont fictives. Dans un vrai tokenizer, un token peut être un fragment de mot ; le même exemple numérique est repris dans plusieurs pages pour permettre des calculs à la main.
 
 C'est une **distribution conditionnelle** : les probabilités sont calculées en tenant compte du préfixe et leur somme vaut 1. Si la règle de décodage choisit « Vous », ce token est ajouté au contexte ; le modèle recalcule alors une nouvelle distribution, désormais conditionnée par le préfixe enrichi.
 
-Au tour 2, la question suivie de « Vous » donne une nouvelle distribution illustrative. « savez » reçoit 0,5, « êtes » 0,3 et « voyez » 0,2. Si la règle choisit « savez », le contexte contient désormais « Vous savez ». Les paramètres sont les mêmes aux deux tours.
+Au tour 2, la phrase suivie de « Le » donne une nouvelle distribution illustrative. « pronom » reçoit 0,5, « chat » 0,3 et « chien » 0,2. Si la règle choisit « pronom », le contexte contient désormais « Le pronom ». Les paramètres sont les mêmes aux deux tours.
 
 Trois termes suffisent :
 
@@ -83,9 +83,9 @@ Une suite probable n'est pas nécessairement vraie : bien prédire ne prouve pas
 {{< include ../includes/next-token-explorer.html >}}
 
 <details>
-<summary>Si la règle retient « Je » au premier tour, qu'est-ce qui change au deuxième ?</summary>
+<summary>Si la règle retient « Il » au premier tour, qu'est-ce qui change au deuxième ?</summary>
 
-Le nouveau préfixe se termine par « Je ». Le modèle recalcule la distribution à partir de ce préfixe, avec les mêmes paramètres. Les probabilités du tableau du deuxième tour correspondent au préfixe qui se termine par « Vous ».
+Le nouveau préfixe se termine par « Il ». Le modèle recalcule la distribution à partir de ce préfixe, avec les mêmes paramètres. Les probabilités du tableau du deuxième tour correspondent au préfixe qui se termine par « Le ».
 
 </details>
 
