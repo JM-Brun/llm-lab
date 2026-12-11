@@ -77,7 +77,7 @@ $$
 
 ### Calcul sur trois unités observées
 
-Pour la continuation « Le pronom il », après « Le chat a poursuivi le chien parce qu'il était rapide », les probabilités conditionnelles illustratives sont successivement $0{,}6$, $0{,}5$ et $0{,}8$. Pour ce calcul simplifié, les unités affichées sont traitées comme des tokens ; il ne s'agit pas d'une segmentation mesurée avec un tokenizer particulier. Les pertes locales sont donc :
+Pour la continuation « Le pronom il », après « Le chat a poursuivi le chien parce qu'il était rapide. », les probabilités conditionnelles illustratives sont successivement $0{,}6$, $0{,}5$ et $0{,}8$. Pour ce calcul simplifié, les unités affichées sont traitées comme des tokens ; il ne s'agit pas d'une segmentation mesurée avec un tokenizer particulier. Les pertes locales sont donc :
 
 $$
 \begin{gathered}
