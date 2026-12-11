@@ -354,13 +354,31 @@ nodes:
       en: "States transformed by the blocks; each block receives the previous block's states and recomputes its Q/K/V projections."
     branches: [shared-prediction, transformer-block]
     resources: [fr/contextualized-representations, en/contextualized-representations, fr/transformer, en/transformer, fr/linearite-embeddings, en/embedding-linearity]
+  - id: final-normalization-parameters
+    kind: data
+    role: parameters
+    labels: {fr: "Paramètres de normalisation finale γ_f, β_f", en: "Final normalization parameters γ_f, β_f"}
+    descriptions:
+      fr: "Paramètres appris de la dernière LayerNorm : γ_f et β_f ont chacun la forme (d_model) et agissent indépendamment sur chaque position."
+      en: "Learned parameters of the final LayerNorm: γ_f and β_f each have shape (d_model) and act independently at every position."
+    branches: [shared-prediction, training]
+    resources: [fr/transformer, en/transformer, fr/revision-parameter-matrices, en/revision-parameter-matrices]
+  - id: final-layer-normalization
+    kind: operation
+    role: normalization
+    labels: {fr: "Normalisation finale (LayerNorm)", en: "Final normalization (LayerNorm)"}
+    descriptions:
+      fr: "Normalise le dernier état de chaque position avec γ_f et β_f avant la tête de sortie ; la forme (B,T,d_model) est conservée."
+      en: "Normalizes the last-block state at each position using γ_f and β_f before the output head; shape (B,T,d_model) is preserved."
+    branches: [shared-prediction]
+    resources: [fr/transformer, en/transformer]
   - id: final-hidden-states
     kind: data
     role: representation
-    labels: {fr: "États cachés finaux\n(B,T,d_model)", en: "Final hidden states\n(B,T,d_model)"}
+    labels: {fr: "États finaux normalisés\n(B,T,d_model)", en: "Final normalized hidden states\n(B,T,d_model)"}
     descriptions:
-      fr: "États contextualisés en sortie du dernier bloc, de forme (B,T,d_model) pour un batch de B séquences de T positions."
-      en: "Contextualized states at the output of the final block, with shape (B,T,d_model) for a batch of B sequences and T positions."
+      fr: "États produits après la LayerNorm finale appliquée à la sortie du dernier bloc ; X_final désigne ces états normalisés, de forme (B,T,d_model)."
+      en: "States produced after the final LayerNorm applied to the last block output; X_final denotes these normalized states, with shape (B,T,d_model)."
     branches: [shared-prediction]
     resources: [fr/contextualized-representations, en/contextualized-representations, fr/logits, en/logits]
   - id: vocabulary-projection-parameters
@@ -368,8 +386,8 @@ nodes:
     role: parameters
     labels: {fr: "Tête de sortie\nW_head (V,d_model), b_head (V)", en: "Output head\nW_head (V,d_model), b_head (V)"}
     descriptions:
-      fr: "Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux distincts. La projection applique la transposée de W_head puis ajoute b_head. Le checkpoint GPT-2 lie conceptuellement ces poids : le chargeur copie wte.weight dans token_embedding et dans w_head, puis initialise b_head à zéro ; les valeurs sont identiques, mais les deux tableaux restent distincts en mémoire. L’implémentation NumPy préserve donc l’égalité des valeurs attendue par le checkpoint, sans partager physiquement le stockage. D’autres architectures peuvent utiliser un véritable weight tying, où E et la projection de sortie référencent le même paramètre, ou omettre le biais."
-      en: "In LLM Lab’s educational NumPy GPT, the output head stores W_head ∈ R^(V×d_model) and b_head ∈ R^V. It is separate from the embedding matrix E ∈ R^(V×d_model): the initialized model has two separate arrays. The projection applies W_head transposed and then adds b_head. The GPT-2 checkpoint conceptually ties these weights: the loader copies wte.weight into token_embedding and w_head, then initializes b_head to zero; the values are identical, but the two arrays remain separate in memory. The NumPy implementation therefore preserves the value equality expected by the checkpoint without physically sharing storage. Other architectures may use genuine weight tying, where E and the output projection refer to the same parameter, or omit the bias."
+      fr: "Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux distincts. La projection applique la transposée de W_head puis ajoute b_head. Le checkpoint GPT-2 lie conceptuellement ces poids : le checkpoint ne fournit pas de biais indépendant pour la tête de sortie : le chargeur crée b_head à zéro. Il copie wte.weight dans token_embedding et dans w_head ; les valeurs sont identiques, mais les deux tableaux restent distincts en mémoire. L’implémentation NumPy préserve donc l’égalité des valeurs attendue par le checkpoint, sans partager physiquement le stockage. D’autres architectures peuvent utiliser un véritable weight tying, où E et la projection de sortie référencent le même paramètre, ou omettre le biais."
+      en: "In LLM Lab’s educational NumPy GPT, the output head stores W_head ∈ R^(V×d_model) and b_head ∈ R^V. It is separate from the embedding matrix E ∈ R^(V×d_model): the initialized model has two separate arrays. The projection applies W_head transposed and then adds b_head. The GPT-2 checkpoint conceptually ties these weights: the checkpoint provides no independent output-head bias, so the loader creates b_head as zeros. It copies wte.weight into token_embedding and w_head; the values are identical, but the two arrays remain separate in memory. The NumPy implementation therefore preserves the value equality expected by the checkpoint without physically sharing storage. Other architectures may use genuine weight tying, where E and the output projection refer to the same parameter, or omit the bias."
     branches: [shared-prediction, training]
     resources: [fr/logits, en/logits, fr/revision-parameter-matrices, en/revision-parameter-matrices]
   - id: vocabulary-projection
@@ -735,7 +753,9 @@ edges:
   - {id: e-block-residual, from: transformer-block-input, type: consumes, to: block-update}
   - {id: e-block-contextualized, from: block-update, type: produces, to: contextualized-hidden-states}
   - {id: e-contextualized-next-block, from: contextualized-hidden-states, type: produces, to: transformer-block-input, repeated: true}
-  - {id: e-contextualized-final, from: contextualized-hidden-states, type: produces, to: final-hidden-states}
+  - {id: e-contextualized-final-normalization, from: contextualized-hidden-states, type: consumes, to: final-layer-normalization}
+  - {id: e-final-normalization-parameters, from: final-normalization-parameters, type: consumes, to: final-layer-normalization}
+  - {id: e-contextualized-final, from: final-layer-normalization, type: produces, to: final-hidden-states}
   - {id: e-final-vocab, from: final-hidden-states, type: consumes, to: vocabulary-projection}
   - {id: e-vocabulary-output-dimension, from: token-vocabulary, type: conditions, to: vocabulary-projection}
   - {id: e-vocabulary-output-parameters, from: token-vocabulary, type: conditions, to: vocabulary-projection-parameters}
@@ -788,8 +808,8 @@ views:
     descriptions:
       fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits."
       en: "Details the path from IDs to initial states, then contextualized states and logits."
-    nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
-    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
+    nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-normalization-parameters, final-layer-normalization, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
+    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final-normalization, e-final-normalization-parameters, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
   - id: transformer-block
     branch: transformer-block
     labels: {fr: "Intérieur d'un bloc Transformer", en: "Inside a Transformer block"}
