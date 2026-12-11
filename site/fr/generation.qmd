@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:inference-generat
 {{< include ../includes/generated-guided-context-fr-generation.qmd >}}
 
 ::: {.chapter-lead}
-Reprenons le premier tour de la prédiction : après « Le chat a poursuivi le chien parce qu'il était rapide », le modèle donne 0,6 à « Le », 0,2 à « Il ». Un tableau de probabilités n'est pas encore une réponse. Comment passe-t-on de l'un à l'autre ?
+Reprenons le premier tour de la prédiction : après « Le chat a poursuivi le chien parce qu'il était rapide. », le modèle donne 0,6 à « Le », 0,2 à « Il ». Un tableau de probabilités n'est pas encore une réponse. Comment passe-t-on de l'un à l'autre ?
 
 En répétant quatre gestes : prédire, sélectionner, réinjecter, puis continuer ou s'arrêter. Cette boucle est la **génération autorégressive**. Pendant qu'elle tourne, les paramètres du modèle ne changent pas : produire une réponse n'est pas apprendre.
 :::
