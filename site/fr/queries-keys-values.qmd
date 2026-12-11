@@ -41,7 +41,7 @@ C'est le rôle de l'auto-attention. Pour chaque position, le mécanisme construi
 
 Pour suivre le calcul, considérons la position du pronom « il ». Sa requête Q est comparée aux clés K de toutes les positions accessibles, notamment celles de « chat » et de « chien ». Les poids obtenus servent ensuite à agréger les valeurs V correspondantes. Cela ne signifie ni que la tête choisit consciemment un antécédent ni que ses poids révèlent, à eux seuls, une interprétation linguistique correcte.
 
- <div class="epistemic-badges">
+<div class="epistemic-badges">
   <span class="epistemic-badge badge-concept">Concept vérifié</span>
   <span class="epistemic-badge badge-status">Architecture : Transformer</span>
 </div>
