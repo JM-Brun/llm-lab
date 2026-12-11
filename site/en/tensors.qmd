@@ -97,6 +97,8 @@ A block's dimensions describe complementary design choices. They do not all deno
 - \(d_{\mathrm{head}}\) (also written \(d_h\)): dimension per head; in standard multi-head attention, concatenation typically gives \(H d_{\mathrm{head}}=d_{\mathrm{model}}\);
 - \(d_{\mathrm{ff}}\): intermediate MLP dimension, before projection back to \(d_{\mathrm{model}}\).
 
+This relation with $H$ describes **standard MHA**, where the number of query heads and key/value heads is the same. To compare variants, distinguish $H_q$ (Q heads) from $H_{KV}$ (K/V heads): MHA has $H_{KV}=H_q$, GQA shares K/V heads across multiple Q heads, and MQA uses a single K/V head ($H_{KV}=1$). The concatenated query width is often $H_q d_{\mathrm{head}}$, while K/V projection widths depend on $H_{KV}$; these counts must not be conflated. See the detailed comparison of [attention variants](transformer-block-walkthrough.qmd#attention-variants).
+
 **GPT-2 124M reference:** \(L=12\), \(d_{\mathrm{model}}=768\), \(H=12\), \(d_{\mathrm{head}}=64\), and \(d_{\mathrm{ff}}=3072=4d_{\mathrm{model}}\). These values describe this configuration, not a universal rule. Recent architectures may change the number of query and key/value heads, use gated MLPs, or choose different dimension ratios.
 
 The term *width* is sometimes used for a different internal dimension; always check the convention used by the model under discussion. In the project's reference configuration, the corresponding parameters are named `embedding_dim` for $d_{\mathrm{model}}$ and `mlp_hidden_dim` for $d_{\mathrm{ff}}$. For their definitions and parameter-level details, see the [GPT configuration walkthrough](gpt-config-walkthrough.qmd).
