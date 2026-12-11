@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:inference-generat
 {{< include ../includes/generated-guided-context-en-generation.qmd >}}
 
 ::: {.chapter-lead}
-Return to the first prediction: after “The cat chased the dog because it was fast”, the model gives 0.6 to “The” and 0.2 to “It”. A table of probabilities is not yet an answer. How do we get from one to the other?
+Start with “The cat chased the dog because it was fast.” The model's first prediction assigns 0.6 to “The” and 0.2 to “It”. A table of probabilities is not yet an answer. How do we get from one to the other?
 
 By repeating four moves: predict, select, feed back, then continue or stop. This loop is **autoregressive generation**. While it runs, the model's parameters do not change: producing a response is not learning.
 :::
