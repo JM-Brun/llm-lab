@@ -284,6 +284,13 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     vocabulary = nodes["token-vocabulary"]
     embedding = nodes["token-embedding-matrix"]
     output_head = nodes["vocabulary-projection-parameters"]
+    output_projection = nodes["vocabulary-projection"]
+
+    for language in ("fr", "en"):
+        assert "Z = X_final W_head^T + b_head" in output_projection["labels"][language]
+        assert "(B,T,d_model)" in output_projection["labels"][language]
+        assert "(B,T,V)" in output_projection["labels"][language]
+        assert "X_final" in output_projection["descriptions"][language]
 
     assert "cardinality V" in vocabulary["descriptions"]["en"]
     assert "cardinalité V" in vocabulary["descriptions"]["fr"]

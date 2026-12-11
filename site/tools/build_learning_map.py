@@ -1293,7 +1293,8 @@ def resolve_conceptual_visits(
         label, resources, href = objects[reference]
         if resource_id is not None and resource_id not in resources:
             raise ValueError(f"{where}: {reference!r} does not list {resource_id!r} as a resource")
-        label = escape_markdown_text(label)
+        # Keep route entries on one line even when map labels carry visual line breaks.
+        label = escape_markdown_text(label.replace("\n", " · "))
         return f"[{label}]({href})" if href else label
 
     seen_objects: set[str] = set()

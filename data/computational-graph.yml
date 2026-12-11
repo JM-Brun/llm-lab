@@ -107,10 +107,10 @@ nodes:
     role: parameters
     labels: {fr: "Matrice d'embeddings E", en: "Token embedding matrix E"}
     descriptions:
-      fr: "Table apprise E de forme V×d : une ligne par entrée du vocabulaire et une colonne par dimension d'embedding ; l'ID sélectionne la ligne correspondante."
-      en: "Learned table E of shape V×d: one row per vocabulary entry and one column per embedding dimension; the ID selects the corresponding row."
+      fr: "Table apprise E de forme V×d_model dans le GPT de référence : une ligne par entrée du vocabulaire et une colonne par dimension du flux résiduel ; l'ID sélectionne la ligne correspondante."
+      en: "Learned table E of shape V×d_model in the reference GPT: one row per vocabulary entry and one column per residual-stream dimension; the ID selects the corresponding row."
     branches: [shared-prediction, training]
-    resources: [fr/embedding-space, en/embedding-space]
+    resources: [fr/embedding-space, en/embedding-space, fr/revision-parameter-matrices, en/revision-parameter-matrices]
   - id: query-projection-weights
     kind: data
     role: parameters
@@ -357,34 +357,34 @@ nodes:
   - id: final-hidden-states
     kind: data
     role: representation
-    labels: {fr: "États cachés finaux", en: "Final hidden states"}
+    labels: {fr: "États cachés finaux\n(B,T,d_model)", en: "Final hidden states\n(B,T,d_model)"}
     descriptions:
-      fr: "États contextualisés en sortie du dernier bloc."
-      en: "Contextualized states at the output of the final block."
+      fr: "États contextualisés en sortie du dernier bloc, de forme (B,T,d_model) pour un batch de B séquences de T positions."
+      en: "Contextualized states at the output of the final block, with shape (B,T,d_model) for a batch of B sequences and T positions."
     branches: [shared-prediction]
     resources: [fr/contextualized-representations, en/contextualized-representations, fr/logits, en/logits]
   - id: vocabulary-projection-parameters
     kind: data
     role: parameters
-    labels: {fr: "Paramètres de la tête de sortie", en: "Output-head parameters"}
+    labels: {fr: "Tête de sortie\nW_head (V,d_model), b_head (V)", en: "Output head\nW_head (V,d_model), b_head (V)"}
     descriptions:
-      fr: "Dans l’implémentation pédagogique NumPy de LLM Lab, la tête de sortie stocke W_head de forme V×d et b_head de forme V ; la projection applique la transposée de W_head puis ajoute b_head. Le modèle initialisé utilise une matrice W_head distincte de E. Le chargeur GPT-2 copie toutefois wte.weight dans token_embedding et w_head, puis initialise b_head à zéro : les valeurs sont alors identiques, mais restent stockées dans deux tableaux distincts. D’autres architectures peuvent partager réellement les poids ou supprimer le biais."
-      en: "In LLM Lab's educational NumPy GPT, the output head stores W_head with shape V×d and b_head with shape V; the projection applies W_head transposed and then adds b_head. The initialized model uses a W_head matrix separate from E. The GPT-2 loader, however, copies wte.weight into token_embedding and w_head, then initializes b_head to zero: the values are identical, but remain stored in two separate arrays. Other architectures may genuinely share the weights or omit the bias."
+      fr: "Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux distincts. La projection applique la transposée de W_head puis ajoute b_head. Le checkpoint GPT-2 lie conceptuellement ces poids : le chargeur copie wte.weight dans token_embedding et dans w_head, puis initialise b_head à zéro ; les valeurs sont identiques, mais les deux tableaux restent distincts en mémoire. L’implémentation NumPy préserve donc l’égalité des valeurs attendue par le checkpoint, sans partager physiquement le stockage. D’autres architectures peuvent utiliser un véritable weight tying, où E et la projection de sortie référencent le même paramètre, ou omettre le biais."
+      en: "In LLM Lab’s educational NumPy GPT, the output head stores W_head ∈ R^(V×d_model) and b_head ∈ R^V. It is separate from the embedding matrix E ∈ R^(V×d_model): the initialized model has two separate arrays. The projection applies W_head transposed and then adds b_head. The GPT-2 checkpoint conceptually ties these weights: the loader copies wte.weight into token_embedding and w_head, then initializes b_head to zero; the values are identical, but the two arrays remain separate in memory. The NumPy implementation therefore preserves the value equality expected by the checkpoint without physically sharing storage. Other architectures may use genuine weight tying, where E and the output projection refer to the same parameter, or omit the bias."
     branches: [shared-prediction, training]
-    resources: [fr/logits, en/logits]
+    resources: [fr/logits, en/logits, fr/revision-parameter-matrices, en/revision-parameter-matrices]
   - id: vocabulary-projection
     kind: operation
     role: output
-    labels: {fr: "Projection vers le vocabulaire", en: "Vocabulary projection"}
+    labels: {fr: "Projection\nZ = X_final W_head^T + b_head\n(B,T,d_model) → (B,T,V)", en: "Projection\nZ = X_final W_head^T + b_head\n(B,T,d_model) → (B,T,V)"}
     descriptions:
-      fr: "Projette chaque état final de largeur d vers V scores, à l'aide des paramètres de la tête de sortie."
-      en: "Projects each final state of width d to V scores using the output-head parameters."
+      fr: "Pour X_final de forme (B,T,d_model), calcule Z = X_final W_head^T + b_head, avec W_head de forme (V,d_model) et b_head de forme (V) ; le résultat Z contient V logits par position et a la forme (B,T,V)."
+      en: "For X_final with shape (B,T,d_model), computes Z = X_final W_head^T + b_head, with W_head shaped (V,d_model) and b_head shaped (V); the result Z contains V logits per position and has shape (B,T,V)."
     branches: [shared-prediction]
     resources: [fr/logits, en/logits]
   - id: logits
     kind: data
     role: output
-    labels: {fr: "Logits", en: "Logits"}
+    labels: {fr: "Logits\n(B,T,V)", en: "Logits\n(B,T,V)"}
     descriptions:
       fr: "V scores non normalisés, un par entrée du vocabulaire, calculés pour chaque position."
       en: "V unnormalized scores, one per vocabulary entry, computed at each position."

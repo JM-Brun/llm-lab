@@ -5,6 +5,8 @@ Détaille le passage des identifiants aux états initiaux, puis aux états conte
 ```{mermaid}
 flowchart LR
     n_token-context(["Contexte en identifiants"])
+    n_token-vocabulary(["Vocabulaire de tokens"])
+    n_token-embedding-matrix(["Matrice d'embeddings E"])
     n_embedding-lookup["Consultation de la matrice d'embeddings"]
     n_token-embeddings(["Embeddings des tokens"])
     n_positional-information(["Information positionnelle"])
@@ -12,10 +14,13 @@ flowchart LR
     n_transformer-block-input(["Entrée d'un bloc Transformer"])
     n_block-update["Résidus, normalisation et MLP"]
     n_contextualized-hidden-states(["États cachés contextualisés"])
-    n_final-hidden-states(["États cachés finaux"])
-    n_vocabulary-projection["Projection vers le vocabulaire"]
-    n_logits(["Logits"])
+    n_final-hidden-states(["États cachés finaux<br/>(B,T,d_model)"])
+    n_vocabulary-projection-parameters(["Tête de sortie<br/>W_head (V,d_model), b_head (V)"])
+    n_vocabulary-projection["Projection<br/>Z = X_final W_head^T + b_head<br/>(B,T,d_model) → (B,T,V)"]
+    n_logits(["Logits<br/>(B,T,V)"])
     n_token-context -->|est consommé par| n_embedding-lookup
+    n_token-embedding-matrix -->|est consommé par| n_embedding-lookup
+    n_token-vocabulary -->|conditionne| n_token-embedding-matrix
     n_embedding-lookup -->|produit| n_token-embeddings
     n_token-embeddings -->|est combiné par| n_initial-hidden-states
     n_positional-information -->|est combiné par| n_initial-hidden-states
@@ -23,6 +28,9 @@ flowchart LR
     n_block-update -->|produit| n_contextualized-hidden-states
     n_contextualized-hidden-states -->|produit| n_final-hidden-states
     n_final-hidden-states -->|est consommé par| n_vocabulary-projection
+    n_token-vocabulary -->|conditionne| n_vocabulary-projection
+    n_token-vocabulary -->|conditionne| n_vocabulary-projection-parameters
+    n_vocabulary-projection-parameters -->|est consommé par| n_vocabulary-projection
     n_vocabulary-projection -->|produit| n_logits
 ```
 
@@ -31,6 +39,8 @@ flowchart LR
 
 <ul>
 <li><strong>Contexte en identifiants</strong>: Séquence ordonnée d&#x27;identifiants conditionnant la prochaine prédiction.</li>
+<li><strong>Vocabulaire de tokens</strong>: Ensemble fini des tokens et de leurs identifiants ; sa cardinalité V fixe le nombre de lignes de la matrice d&#x27;embeddings et le nombre de logits par position. La correspondance exacte token↔ID doit être celle associée aux poids du modèle : une taille égale ne suffit pas à garantir la compatibilité.</li>
+<li><strong>Matrice d&#x27;embeddings E</strong>: Table apprise E de forme V×d_model dans le GPT de référence : une ligne par entrée du vocabulaire et une colonne par dimension du flux résiduel ; l&#x27;ID sélectionne la ligne correspondante.</li>
 <li><strong>Consultation de la matrice d&#x27;embeddings</strong>: Récupère un vecteur appris pour chaque identifiant de token.</li>
 <li><strong>Embeddings des tokens</strong>: Vecteurs initiaux associés aux identifiants, avant contextualisation.</li>
 <li><strong>Information positionnelle</strong>: Information qui permet au modèle de distinguer les positions dans la séquence.</li>
@@ -38,21 +48,45 @@ flowchart LR
 <li><strong>Entrée d&#x27;un bloc Transformer</strong>: États reçus par un bloc donné ; les projections Q/K/V sont calculées à partir de ces états.</li>
 <li><strong>Résidus, normalisation et MLP</strong>: Combine la sortie d&#x27;attention avec les connexions résiduelles, la normalisation et le sous-réseau MLP.</li>
 <li><strong>États cachés contextualisés</strong>: États transformés par les blocs ; chaque bloc reçoit les états du bloc précédent et recalcule ses projections Q/K/V.</li>
-<li><strong>États cachés finaux</strong>: États contextualisés en sortie du dernier bloc.</li>
-<li><strong>Projection vers le vocabulaire</strong>: Projette chaque état final vers un score par token du vocabulaire.</li>
-<li><strong>Logits</strong>: Scores non normalisés sur le vocabulaire, calculés pour chaque position.</li>
+<li><strong>États cachés finaux
+(B,T,d_model)</strong>: États contextualisés en sortie du dernier bloc, de forme (B,T,d_model) pour un batch de B séquences de T positions.</li>
+<li><strong>Tête de sortie
+W_head (V,d_model), b_head (V)</strong>: Dans le GPT pédagogique NumPy de LLM Lab, la tête stocke W_head ∈ R^(V×d_model) et b_head ∈ R^V. Elle est distincte de la matrice d’embeddings E ∈ R^(V×d_model) : le modèle initialisé possède deux tableaux distincts. La projection applique la transposée de W_head puis ajoute b_head. Le checkpoint GPT-2 lie conceptuellement ces poids : le chargeur copie wte.weight dans token_embedding et dans w_head, puis initialise b_head à zéro ; les valeurs sont identiques, mais les deux tableaux restent distincts en mémoire. L’implémentation NumPy préserve donc l’égalité des valeurs attendue par le checkpoint, sans partager physiquement le stockage. D’autres architectures peuvent utiliser un véritable weight tying, où E et la projection de sortie référencent le même paramètre, ou omettre le biais.</li>
+<li><strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong>: Pour X_final de forme (B,T,d_model), calcule Z = X_final W_head^T + b_head, avec W_head de forme (V,d_model) et b_head de forme (V) ; le résultat Z contient V logits par position et a la forme (B,T,V).</li>
+<li><strong>Logits
+(B,T,V)</strong>: Scores non normalisés sur le vocabulaire, calculés pour chaque position.</li>
 </ul>
 
 <ol>
 <li><strong>Contexte en identifiants</strong> — est consommé par → <strong>Consultation de la matrice d&#x27;embeddings</strong></li>
+<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Matrice d&#x27;embeddings E</strong></li>
+<li><strong>Matrice d&#x27;embeddings E</strong> — est consommé par → <strong>Consultation de la matrice d&#x27;embeddings</strong></li>
 <li><strong>Consultation de la matrice d&#x27;embeddings</strong> — produit → <strong>Embeddings des tokens</strong></li>
 <li><strong>Embeddings des tokens</strong> — est combiné par → <strong>États cachés initiaux</strong></li>
 <li><strong>Information positionnelle</strong> — est combiné par → <strong>États cachés initiaux</strong></li>
 <li><strong>États cachés initiaux</strong> — produit → <strong>Entrée d&#x27;un bloc Transformer</strong></li>
 <li><strong>Résidus, normalisation et MLP</strong> — produit → <strong>États cachés contextualisés</strong></li>
-<li><strong>États cachés contextualisés</strong> — produit → <strong>États cachés finaux</strong></li>
-<li><strong>États cachés finaux</strong> — est consommé par → <strong>Projection vers le vocabulaire</strong></li>
-<li><strong>Projection vers le vocabulaire</strong> — produit → <strong>Logits</strong></li>
+<li><strong>États cachés contextualisés</strong> — produit → <strong>États cachés finaux
+(B,T,d_model)</strong></li>
+<li><strong>États cachés finaux
+(B,T,d_model)</strong> — est consommé par → <strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong></li>
+<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong></li>
+<li><strong>Vocabulaire de tokens</strong> — conditionne → <strong>Tête de sortie
+W_head (V,d_model), b_head (V)</strong></li>
+<li><strong>Tête de sortie
+W_head (V,d_model), b_head (V)</strong> — est consommé par → <strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong></li>
+<li><strong>Projection
+Z = X_final W_head^T + b_head
+(B,T,d_model) → (B,T,V)</strong> — produit → <strong>Logits
+(B,T,V)</strong></li>
 </ol>
 
 </details>
