@@ -147,6 +147,10 @@ Un **Token ID est une adresse de ligne**, pas un vecteur ni une coordonnée dans
 
 Ces deux occurrences lisent le même vecteur. L’[encodage positionnel](positional-encoding.qmd) explique comment leur rang intervient dans le calcul. Les blocs Transformer intègrent les informations du préfixe accessible pour produire des [représentations contextualisées](contextualized-representations.qmd).
 
+## Pratique
+
+Les questions et exercices de cette leçon sont regroupés sur sa [page de pratique dédiée](exercises/embedding-space.qmd).
+
 {{< include ../includes/generated-suggested-route-fr-embedding-space.qmd >}}
 
 ::: {.language-switch}
