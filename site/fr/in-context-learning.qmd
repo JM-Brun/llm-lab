@@ -52,6 +52,18 @@ Sentiment :
 
 Le premier exemple fournit une démonstration locale. Le modèle peut l'utiliser pour produire une étiquette cohérente pour le second texte, même si aucune mise à jour de poids n'a lieu.
 
+La même logique peut illustrer une tâche de coréférence :
+
+```text
+Phrase : « Le chien a poursuivi le chat parce qu'il était rapide. »
+Antécédents possibles de « il » : le chien ; le chat
+
+Phrase : « Le chat a poursuivi le chien parce qu'il était rapide. »
+Antécédents possibles de « il » :
+```
+
+L'exemple fournit une convention de réponse — énumérer les antécédents possibles — mais n'apporte pas d'indice permettant de choisir entre eux dans la seconde phrase. Le prompt oriente la tâche ; il ne rend pas déterminée une information qui ne l'est pas.
+
 Le périmètre du terme varie selon les travaux : certains réservent *in-context learning* aux démonstrations fournies dans le prompt (notamment le few-shot), tandis que d'autres emploient le terme plus largement pour l'adaptation conditionnée par les instructions. Dans ce parcours, la définition opérationnelle est large ; les réglages zero-shot, one-shot et few-shot restent distingués.
 
 ## Que fait le modèle avec les exemples ?
