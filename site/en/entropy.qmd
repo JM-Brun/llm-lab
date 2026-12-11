@@ -106,7 +106,7 @@ H(p)&=-\sum_v p(v)\ln p(v)\\
 \end{aligned}
 $$
 
-The maximum for four outcomes is $\ln4\approx1.386$ nats, so this distribution reaches about 79% of that maximum. These illustrative values let us follow the same example through [likelihood](likelihood.qmd), [cross-entropy](cross-entropy.qmd), and [gradients](gradients.qmd).
+The maximum for four outcomes is $\ln4\approx1.386$ nats, so this distribution reaches about 79% of that maximum. Entropy is a property of the predicted distribution alone; [cross-entropy](cross-entropy.qmd) additionally takes an observed target into account.
 
 <figure id="fig-entropy-distributions">
   <picture>
