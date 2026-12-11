@@ -106,16 +106,16 @@ Le score de « Vous » augmente de $0{,}08$. Une nouvelle softmax donne $p'(\tex
 Considérez ce petit réseau scalaire :
 
 $$
-h=w_1x,\\qquad u=w_2h,\\qquad v=w_3h,\\qquad z=u+v,
-\\qquad \\mathcal L=\\frac12(z-y)^2.
+h=w_1x,\qquad u=w_2h,\qquad v=w_3h,\qquad z=u+v,
+\qquad \mathcal L=\frac12(z-y)^2.
 $$
 
 On fixe $x=2$, $w_1=3$, $w_2=4$, $w_3=1$ et $y=10$. Le même état caché $h$ alimente deux branches qui se rejoignent dans $z$.
 
-1. Effectuez la passe avant : calculez $h$, $u$, $v$, $z$ et $\\mathcal L$.
-2. En partant de la loss, calculez $\\partial\\mathcal L/\\partial z$, puis les dérivées par rapport à $u$ et $v$.
-3. Calculez $\\partial\\mathcal L/\\partial h$. Pourquoi faut-il additionner deux contributions ?
-4. Remontez jusqu'au paramètre de la première transformation : calculez $\\partial\\mathcal L/\\partial w_1$. Calculez aussi les gradients de $w_2$ et $w_3$.
+1. Effectuez la passe avant : calculez $h$, $u$, $v$, $z$ et $\mathcal L$.
+2. En partant de la loss, calculez $\partial\mathcal L/\partial z$, puis les dérivées par rapport à $u$ et $v$.
+3. Calculez $\partial\mathcal L/\partial h$. Pourquoi faut-il additionner deux contributions ?
+4. Remontez jusqu'au paramètre de la première transformation : calculez $\partial\mathcal L/\partial w_1$. Calculez aussi les gradients de $w_2$ et $w_3$.
 5. Expliquez pourquoi ce calcul de gradients ne modifie encore aucun paramètre.
 
 <details>
@@ -124,52 +124,52 @@ On fixe $x=2$, $w_1=3$, $w_2=4$, $w_3=1$ et $y=10$. Le même état caché $h$ al
 **Passe avant :**
 
 $$
-h=3\\times2=6,\\quad u=4\\times6=24,\\quad v=1\\times6=6,
+h=3\times2=6,\quad u=4\times6=24,\quad v=1\times6=6,
 $$
 $$
-z=24+6=30,\\qquad \\mathcal L=\\frac12(30-10)^2=200.
+z=24+6=30,\qquad \mathcal L=\frac12(30-10)^2=200.
 $$
 
 **Passe arrière :**
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial z}=z-y=20.
+\frac{\partial\mathcal L}{\partial z}=z-y=20.
 $$
 
 Comme $z=u+v$, chaque branche reçoit cette dérivée :
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial u}=20,
-\\qquad
-\\frac{\\partial\\mathcal L}{\\partial v}=20.
+\frac{\partial\mathcal L}{\partial u}=20,
+\qquad
+\frac{\partial\mathcal L}{\partial v}=20.
 $$
 
 Les deux chemins se rejoignent en $h$. Leurs contributions s'additionnent :
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial h}
-=\\frac{\\partial\\mathcal L}{\\partial u}\\frac{\\partial u}{\\partial h}
-+\\frac{\\partial\\mathcal L}{\\partial v}\\frac{\\partial v}{\\partial h}
-=20\\times4+20\\times1=100.
+\frac{\partial\mathcal L}{\partial h}
+=\frac{\partial\mathcal L}{\partial u}\frac{\partial u}{\partial h}
++\frac{\partial\mathcal L}{\partial v}\frac{\partial v}{\partial h}
+=20\times4+20\times1=100.
 $$
 
 Puis $h=w_1x$, donc :
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial w_1}
-=\\frac{\\partial\\mathcal L}{\\partial h}\\frac{\\partial h}{\\partial w_1}
-=100\\times2=200.
+\frac{\partial\mathcal L}{\partial w_1}
+=\frac{\partial\mathcal L}{\partial h}\frac{\partial h}{\partial w_1}
+=100\times2=200.
 $$
 
 Enfin :
 
 $$
-\\frac{\\partial\\mathcal L}{\\partial w_2}=20\\times6=120,
-\\qquad
-\\frac{\\partial\\mathcal L}{\\partial w_3}=20\\times6=120.
+\frac{\partial\mathcal L}{\partial w_2}=20\times6=120,
+\qquad
+\frac{\partial\mathcal L}{\partial w_3}=20\times6=120.
 $$
 
-Le gradient de $w_1$ contient bien les deux chemins de dépendance qui passent par $h$. La rétropropagation accumule les contributions au nœud partagé avant de poursuivre vers les paramètres en amont. Les paramètres restent inchangés : une mise à jour nécessite une règle d'optimisation, par exemple $w_i\\leftarrow w_i-\\eta\\,\\partial\\mathcal L/\\partial w_i$.
+Le gradient de $w_1$ contient bien les deux chemins de dépendance qui passent par $h$. La rétropropagation accumule les contributions au nœud partagé avant de poursuivre vers les paramètres en amont. Les paramètres restent inchangés : une mise à jour nécessite une règle d'optimisation, par exemple $w_i\leftarrow w_i-\eta\,\partial\mathcal L/\partial w_i$.
 
 </details>
 
