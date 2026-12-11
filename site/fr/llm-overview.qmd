@@ -64,7 +64,7 @@ La phrase « Le chat a poursuivi le chien parce qu'il était rapide. » est le *
 | « Cette » | 0,1 |
 | « Mais » | 0,1 |
 
-Ces valeurs sont fictives. Dans un vrai tokenizer, un token peut être un fragment de mot ; le même exemple numérique est repris dans plusieurs pages pour permettre des calculs à la main.
+Ces valeurs sont fictives. Dans un vrai tokenizer, un token peut être un fragment de mot ; elles servent ici uniquement à illustrer une distribution conditionnelle.
 
 C'est une **distribution conditionnelle** : les probabilités sont calculées en tenant compte du préfixe et leur somme vaut 1. Si la règle de décodage choisit « Le », ce token est ajouté au contexte ; le modèle recalcule alors une nouvelle distribution, désormais conditionnée par le préfixe enrichi.
 
