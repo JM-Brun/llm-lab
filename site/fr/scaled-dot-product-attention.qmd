@@ -94,7 +94,7 @@ Les scores bruts $\textcolor{#4f3d91}{S}=\textcolor{#075d65}{Q}\textcolor{#29478
 
 Ici, $M$ désigne un masque additif strict : $M_{ij}=0$ pour un couple requête-clé autorisé et $M_{ij}=-\infty$ pour un couple interdit. Si aucun masque n'est nécessaire, on omet $M$ (ce qui revient à utiliser une matrice nulle). Dans ce calcul, le masque additif s’applique aux scores mis à l’échelle **avant** le softmax. La leçon suivante, sur le [masque causal](causal-masking.qmd), explique comment construire ce masque et déduire les positions accessibles.
 
-Dans « Le chat a poursuivi le chien parce qu'il était rapide », suivez la position du pronom « il ». Sa requête est comparée aux clés des positions accessibles, puis les poids obtenus servent à combiner leurs valeurs. Le résultat est la sortie de cette tête à la position du pronom ; il ne constitue pas, à lui seul, une preuve que le modèle a correctement identifié son antécédent. Le [masque causal](causal-masking.qmd) fixe les positions accessibles.
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », suivez la position du token qui encode le pronom « il ». Sa requête est comparée aux clés des positions accessibles, puis les poids obtenus servent à combiner leurs valeurs. Le résultat est la sortie de cette tête à la position du pronom ; il ne constitue pas, à lui seul, une preuve que le modèle a correctement identifié son antécédent. Le [masque causal](causal-masking.qmd) fixe les positions accessibles.
 
 <details class="attention-computation-step">
 <summary>1 — Comparer les requêtes aux clés</summary>
