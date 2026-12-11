@@ -34,7 +34,7 @@ Un **GPT** est un modèle de langage construit autour d'un **Transformer décode
 
 Cette page montre d'abord à quoi ressemble cette architecture, puis suit une passe avant à travers ses blocs jusqu'aux logits. Elle s'arrête à la sortie du réseau : la conversion des logits en probabilités et la sélection du prochain token appartiennent au décodage, pas au calcul interne du Transformer.
 
-Dans « Le chat a poursuivi le chien parce qu'il était rapide », les états associés aux positions de « chat », « chien » et « il » traversent les mêmes blocs, mais chaque position dispose d'un préfixe causal différent. Les opérations internes d'un bloc transforment ces états ; elles ne constituent pas une étape ajoutée après une contextualisation déjà achevée.
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », les représentations des tokens de la phrase traversent les mêmes blocs ; chaque position dispose toutefois de son propre préfixe causal. Les opérations internes d'un bloc transforment ces états ; elles ne constituent pas une étape ajoutée après une contextualisation déjà achevée.
 :::
 
 ::: {.callout-tip title="Le Transformer en une minute" #revision-summary}
