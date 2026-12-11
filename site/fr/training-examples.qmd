@@ -61,6 +61,15 @@ flowchart TB
 
 Entrée et cible ont la même longueur. La cible est décalée d’une position dans le flux source : chaque position doit prédire le token qui suit. Le dernier token d’entrée fournit du contexte ; il n’est pas sa propre cible.
 
+Sur « Le chat a poursuivi le chien parce qu'il était rapide », un découpage pédagogique au niveau des mots permet de voir ce décalage :
+
+```text
+Entrée : Le | chat | a | poursuivi | le | chien | parce | qu'il | était | rapide
+Cible  : chat | a | poursuivi | le | chien | parce | qu'il | était | rapide | .
+```
+
+Ce découpage sert uniquement à montrer l'alignement entrée-cible ; ce n'est pas la sortie d'un tokenizer donné. Un tokenizer sous-mot peut découper différemment, notamment autour de l'apostrophe et de la ponctuation.
+
 Pour vérifier cet alignement sur un flux concret et un stride explicite, l'exercice dédié demande de construire deux fenêtres entrée-cible successives.
 
 </details>
