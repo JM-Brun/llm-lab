@@ -284,6 +284,8 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     vocabulary = nodes["token-vocabulary"]
     embedding = nodes["token-embedding-matrix"]
     output_head = nodes["vocabulary-projection-parameters"]
+    final_norm = nodes["final-layer-normalization"]
+    final_norm_parameters = nodes["final-normalization-parameters"]
     output_projection = nodes["vocabulary-projection"]
 
     for language in ("fr", "en"):
@@ -291,6 +293,14 @@ def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
         assert "(B,T,d_model)" in output_projection["labels"][language]
         assert "(B,T,V)" in output_projection["labels"][language]
         assert "X_final" in output_projection["descriptions"][language]
+
+    assert final_norm["kind"] == "operation"
+    assert final_norm_parameters["role"] == "parameters"
+    assert edges["e-contextualized-final-normalization"]["to"] == "final-layer-normalization"
+    assert edges["e-final-normalization-parameters"]["from"] == "final-normalization-parameters"
+    assert edges["e-contextualized-final"]["from"] == "final-layer-normalization"
+    assert "final-normalization-parameters" in views["representation-pipeline"]["nodes"]
+    assert "final-layer-normalization" in views["representation-pipeline"]["nodes"]
 
     assert "cardinality V" in vocabulary["descriptions"]["en"]
     assert "cardinalité V" in vocabulary["descriptions"]["fr"]
