@@ -67,7 +67,7 @@ For a one-hot target, the components of this gradient sum to zero: $\sum_i(p_i-\
 
 The [batch loss](loss.qmd) aggregates losses over valid targets. Here, isolate the first target to compute how its loss changes with the logits.
 
-For the first step of the Romans example, $p=(0.6,0.2,0.1,0.1)$ and target $y=0$ (“They”), so:
+For the first token after “The cat chased the dog because it was fast”, $p=(0.6,0.2,0.1,0.1)$ and target $y=0$ (“The”), so:
 
 $$
 g_z=\nabla_z\ell=p-\mathrm{onehot}(y)=(-0.4,0.2,0.1,0.1).

@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:positional-encodi
 {{< include ../includes/generated-guided-context-en-positional-encoding.qmd >}}
 
 ::: {.chapter-lead}
-A Transformer receives a sequence of tokens, but the vector retrieved from the embedding table initially describes the token's content, not its place in the sequence. “Date the register, then sign it” does not describe the same procedure as “sign the register, then date it”. The computation must therefore be given access to order. This page explains why, introduces the main families of solutions, and builds a concrete sinusoidal-encoding example. We also reuse the English running example from the learning path: “They built roads between distant towns.” Its interpretation depends on the order of the words.
+A Transformer receives a sequence of tokens, but the vector retrieved from the embedding table initially describes the token's content, not its place in the sequence. “Date the register, then sign it” does not describe the same procedure as “sign the register, then date it”. The computation must therefore be given access to order. This page explains why, introduces the main families of solutions, and builds a concrete sinusoidal-encoding example.
 :::
 
 ## Content does not provide position {#permutation-equivariance}
@@ -38,6 +38,8 @@ A Transformer receives a sequence of tokens, but the vector retrieved from the e
 The lookup maps a token ID to a vector. Two occurrences of the same token therefore retrieve the same initial vector, even if one appears near the beginning and the other near the end of a sentence. Lexical content is represented; the occurrence's rank is not.
 
 Self-attention that receives only content, with no order-dependent signal, treats positions symmetrically. If the input tokens are permuted, the outputs are permuted in the same way: the computation follows the permutation but does not know which occurrence was first. It therefore needs additional information.
+
+In “The cat chased the dog because it was fast,” the positions of the tokens encoding “cat”, “dog”, and “it” are distinct. The network must be able to use their order; lexical lookup alone does not provide it.
 
 ## Two main families
 

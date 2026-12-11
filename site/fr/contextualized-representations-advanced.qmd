@@ -142,7 +142,7 @@ Cette comparaison est un dispositif pédagogique contrôlé, pas une affirmation
 
 ## 4 bis. Une dépendance entre positions : la référence pronominale
 
-Considérons : « L'animal était fatigué parce qu'il avait couru. » Le pronom « il » renvoie à « l'animal ». Il ne s'agit pas de désambiguïser deux sens d'un même token, mais de traiter une relation entre des positions distinctes.
+Considérons : « Le chat a poursuivi le chien parce qu'il était rapide. » Le pronom « il » peut renvoyer au chat ou au chien. Il ne s'agit pas de désambiguïser deux sens d'un même token, mais de traiter une relation entre des positions distinctes.
 
 La représentation du pronom peut intégrer des informations issues de son préfixe accessible. Cet exemple motive l'étude des interactions entre positions ; il ne démontre pas qu'une tête d'attention particulière identifie nécessairement l'antécédent, ni que l'attention seule réalise toute la résolution de coréférence.
 

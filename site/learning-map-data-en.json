@@ -677,7 +677,7 @@
       "covered_stages": [],
       "section_headings": [
         "Entropy of the next-token distribution",
-        "Numerical example: the Roman question's next-token distribution",
+        "Numerical example: an illustrative next-token distribution",
         "Predictive entropy and the observed token are different questions",
         "Entropy, temperature, and generation",
         "What entropy does not establish",
@@ -794,7 +794,7 @@
       "covered_stages": [],
       "section_headings": [
         "Objective for one token",
-        "A calculation using the running example",
+        "A calculation for the first observed token",
         "When the selected token differs from the target",
         "Visual intuition: the loss measures the surprise of the observed token",
         "Connection to the gradient",

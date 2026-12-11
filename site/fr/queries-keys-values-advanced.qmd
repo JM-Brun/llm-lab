@@ -77,7 +77,7 @@ Les projections apprises transforment l'espace d'entrée afin que les compatibil
 
 Une clé contribue à déterminer si une position reçoit du poids d'attention ; la valeur associée détermine ce que cette position apporte à l'agrégation. K et V sont calculées à partir du même état d'entrée dans l'auto-attention standard, mais leurs matrices distinctes leur permettent de représenter des caractéristiques différentes.
 
-À titre d'illustration hypothétique, une clé pourrait contribuer à repérer une position ayant un rôle grammatical utile, tandis que sa valeur transporterait une information sémantique. Cet exemple décrit une possibilité fonctionnelle ; il ne prétend pas qu'une tête entraînée particulière a été observée en train de réaliser cette séparation.
+À titre d'illustration hypothétique, une clé pourrait contribuer à repérer une position ayant un rôle grammatical utile, tandis que sa valeur transporterait une information sémantique. Dans « Le chat a poursuivi le chien parce qu'il était rapide », en supposant que « il » corresponde à un token, la requête à cette position est comparée aux clés accessibles, dont celles des deux noms ; les poids servent ensuite à agréger les valeurs. Cet exemple décrit une possibilité fonctionnelle, pas la preuve qu'une tête particulière identifie l'antécédent.
 
 Les valeurs ne sont pas comparées entre elles, ni directement à la requête, pour choisir la plus proche. La sélection relative passe par les scores Q–K ; les poids qui en résultent sont ensuite appliqués aux V. Cette distinction évite de confondre la compatibilité utilisée pour router l'information et le contenu effectivement transmis.
 

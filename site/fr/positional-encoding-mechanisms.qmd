@@ -75,6 +75,8 @@ La [page dédiée à RoPE](rope.qmd) dérive cette propriété pour une paire de
 
 Certaines architectures dites NoPE (*No Positional Embeddings*) n'ajoutent pas de mécanisme positionnel explicite. Dans un Transformer causal, les préfixes accessibles sont emboîtés : la position 4 peut consulter les positions 0 à 4, tandis que la position 5 peut consulter les positions 0 à 5. La structure de cette visibilité peut donc fournir un signal d'ordre implicite.
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », supposons que le pronom corresponde à un token : sa position a accès aux noms qui le précèdent, mais pas au prédicat qui le suit. La position finale dispose d'un préfixe plus long. Cet emboîtement donne une structure d'ordre exploitable, sans ajouter de coordonnées positionnelles explicites.
+
 Cela ne signifie pas que le masque devient un encodage positionnel au sens habituel. Il ne fournit ni coordonnée absolue ni représentation explicite de la distance entre deux tokens. Il faut distinguer :
 
 - **le contenu**, fourni par les embeddings de tokens ;

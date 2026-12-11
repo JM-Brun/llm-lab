@@ -69,6 +69,8 @@ Une précision : un mot visible ne correspond pas nécessairement à un seul tok
 
 Le lookup initial ne suffit pas à décrire l'entrée du réseau : l'architecture doit aussi traiter la position, puis les blocs Transformer construisent des états dépendant du contexte accessible. Le mécanisme positionnel varie selon les modèles ; un vecteur de position n'est donc pas toujours ajouté directement à l'embedding.
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », en supposant que « il » corresponde à un token, sa position a accès aux deux noms qui précèdent, mais pas encore au prédicat « était rapide ». À la dernière position de la phrase, ce prédicat devient accessible. Le contexte disponible dépend donc de la position considérée.
+
 <figure id="fig-contextualized-embeddings">
   <picture>
     <source media="(max-width: 600px)" srcset="../images/contextualized-embeddings-fr-mobile.svg">
@@ -86,7 +88,7 @@ Cette illustration originale s'inspire de [Ethayarajh (2019), *How Contextual ar
 </div>
 </details>
 
-Les dépendances entre positions ne se limitent pas à l’ambiguïté d’un mot : elles peuvent aussi concerner la référence d’un pronom. Cet exemple demande davantage d’analyse linguistique et est réservé à l’[approfondissement sur les représentations contextualisées](contextualized-representations-advanced.qmd).
+L'analyse linguistique détaillée de cette coréférence — et des indices qui peuvent favoriser l'un ou l'autre antécédent — reste dans l'[approfondissement sur les représentations contextualisées](contextualized-representations-advanced.qmd).
 
 
 La réponse commence ensuite par « Vous savez, moi je ne crois pas… ». Les tokens ajoutés occupent de nouvelles positions ; ils peuvent influer sur les états calculés à ces positions et aux suivantes, sans modifier les états déjà calculés aux positions antérieures dans un GPT causal.

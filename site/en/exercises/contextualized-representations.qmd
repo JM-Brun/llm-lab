@@ -38,6 +38,15 @@ Now consider “They built roads.” Who does **they** refer to in this exchange
 
 You have understood this step if you can distinguish **the identity of the initial vector**, **context-dependent information built by the Transformer**, and **the interpretation of a reference in the dialogue**. The same initial vector does not force identical hidden states; this example also does not prove that one attention head alone resolves reference.
 
+In “The cat chased the dog because it was fast,” assume “it” is represented by one token. Which context items are accessible at its position? Is the predicate “was fast” already visible?
+
+<details>
+<summary>Show the reasoning</summary>
+
+The tokens for “cat” and “dog” precede the pronoun and therefore belong to its accessible prefix. “Was fast” comes later and is not visible at that position. It becomes accessible at later positions. The causal mask sets this boundary without guaranteeing coreference resolution.
+
+</details>
+
 ## Which change can reach the current state? {#ex-contextualization-causal-boundary}
 
 In a causal GPT with fixed parameters, consider three sequences of token IDs: `[A, X, U]`, `[B, X, U]`, and `[A, X, V]`. Inspect the second position, occupied by `X`, in all three sequences. Position indices match and the forward pass is deterministic.

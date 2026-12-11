@@ -793,7 +793,7 @@
       "covered_stages": [],
       "section_headings": [
         "Objectif pour un token",
-        "Calcul numérique : la cible « Vous »",
+        "Calcul numérique : la cible « Le »",
         "Quand le token choisi et la cible diffèrent",
         "Intuition visuelle : la perte mesure la surprise du token observé",
         "Lien avec le gradient",

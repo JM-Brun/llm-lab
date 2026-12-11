@@ -26,7 +26,7 @@ tags: ["type:guided-build", "destination:build", "topic:reference-gpt-generation
 -->
 
 ::: {.chapter-lead}
-This file turns logits into a sequence: at each step, reprocess the context, read the logits at the final position, pick one token, append it, repeat. This page is the fifth and last stop (5 of 5) of the tour; the [model](gpt-model-walkthrough.qmd) is assumed read. Source: [`src/llm_lab/foundations/generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py).
+This file turns logits into a sequence: at each step, reprocess the context, read the logits at the final position, pick one token, append it, repeat. This page is the fifth and last stop (5 of 5) of the tour; the [model](gpt-model-walkthrough.qmd) is assumed read. A prompt may contain “The cat chased the dog because it was fast”; after tokenization, the function receives only IDs and extends that sequence token by token, without an explicit analysis of the pronoun's referent. Source: [`src/llm_lab/foundations/generate.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py).
 :::
 ::: {.callout-tip title="Generation in one minute" #revision-summary}
 At each iteration, the generator validates the prompt, keeps the allowed context window, runs the model, reads the final-position logits, selects a token (greedy or sampled after temperature), appends it to the context, and repeats. This version does not cache keys/values or define an early-stopping rule; these limitations are part of its contract, not implicit features.

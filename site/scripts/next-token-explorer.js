@@ -4,11 +4,11 @@
   const copy = {
     fr: {
       turns: [
-        [["Vous", 0.6], ["Je", 0.2], ["Moi", 0.1], ["Oui", 0.1]],
-        [["savez", 0.5], ["êtes", 0.3], ["voyez", 0.2]],
-        [[",", 0.8, ""], ["que", 0.1], [":", 0.1, "\u202f"]]
+        [["Le", 0.6], ["Il", 0.2], ["Cette", 0.1], ["Mais", 0.1]],
+        [["pronom", 0.5], ["chat", 0.3], ["chien", 0.2]],
+        [["il", 0.8], ["désigne", 0.1], ["renvoie", 0.1]]
       ],
-      alternative: [["pense", 0.4], ["crois", 0.4], ["dirais", 0.2]],
+      alternative: [["désigne", 0.4], ["renvoie", 0.4], ["concerne", 0.2]],
       distribution: turn => `Distribution du prochain token · tour ${turn}`,
       add: (token, probability) => `Ajouter « ${token} » (probabilité ${probability})`,
       unknown: "La distribution suivante dépend de ce nouveau préfixe. Ses valeurs ne figurent pas dans la trace.",
@@ -17,11 +17,11 @@
     },
     en: {
       turns: [
-        [["They", 0.6], ["Aqueducts", 0.2], ["Nothing", 0.1], ["Well", 0.1]],
-        [["built", 0.5], ["gave", 0.3], ["made", 0.2]],
-        [["roads", 0.8], ["bridges", 0.1], ["walls", 0.1]]
+        [["The", 0.6], ["It", 0.2], ["This", 0.1], ["But", 0.1]],
+        [["pronoun", 0.5], ["cat", 0.3], ["dog", 0.2]],
+        [["it", 0.8], ["refers", 0.1], ["could", 0.1]]
       ],
-      alternative: [["brought", 0.4], ["supplied", 0.4], ["provided", 0.2]],
+      alternative: [["refers", 0.4], ["means", 0.4], ["concerns", 0.2]],
       distribution: turn => `Next-token distribution · turn ${turn}`,
       add: (token, probability) => `Append “${token}” (probability ${probability})`,
       unknown: "The next distribution depends on this new prefix. Its values are outside the worked trace.",

@@ -49,6 +49,8 @@ Le texte déjà présent dans le contexte est :
 
 > **Préfixe / prompt :** « C'est une bonne situation, ça, scribe ? »
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », le lookup du token « il » (ou de ses sous-tokens, selon le tokenizer) sélectionne seulement les lignes correspondantes de la matrice. Il ne désigne ni « chat » ni « chien » comme antécédent : cette dépendance relève des transformations contextuelles qui suivent.
+
 La [tokenisation du préfixe](text-data.qmd#tokenizer-output) donne à son dernier token l’ID GPT-2 `5633`. Dans la table associée à GPT-2, cet ID indique quelle ligne lire. La position indique le rang du token dans la séquence. Le découpage dépend du tokenizer, y compris à la fin de la question.
 
 <details>
@@ -62,7 +64,7 @@ La continuation commence par « Vous savez, moi je ne crois pas qu'il y ait de b
 
 La matrice de plongements, notée $E$, est une table apprise. Elle contient une ligne par ID du vocabulaire ; chaque ligne contient un vecteur de nombres réels.
 
-Pour suivre concrètement le lookup, distinguons la sortie GPT-2 du préfixe et une courte séquence illustrative liée au fil rouge : « le scribe décrit le scribe ». On suppose ici un tokenizer jouet qui associe ces cinq tokens aux IDs `[5, 17, 42, 5, 17]`. Avec une indexation des positions à partir de zéro, la position $t$ indique le rang dans la séquence, tandis que $i_t$ désigne l’ID présent à cette position. Le lookup lit donc, dans l’ordre, les lignes $E_{5,:}$, $E_{17,:}$, $E_{42,:}$, $E_{5,:}$ et $E_{17,:}$.
+Pour suivre concrètement le lookup, distinguons la sortie GPT-2 du préfixe et une courte séquence jouet : « le chat poursuit le chat ». On suppose ici un tokenizer jouet qui associe ces cinq tokens aux IDs `[5, 17, 42, 5, 17]`. Avec une indexation des positions à partir de zéro, la position $t$ indique le rang dans la séquence, tandis que $i_t$ désigne l’ID présent à cette position. Le lookup lit donc, dans l’ordre, les lignes $E_{5,:}$, $E_{17,:}$, $E_{42,:}$, $E_{5,:}$ et $E_{17,:}$.
 
 | Position $t$ | 0 | 1 | 2 | 3 | 4 |
 |---|---:|---:|---:|---:|---:|
@@ -70,7 +72,7 @@ Pour suivre concrètement le lookup, distinguons la sortie GPT-2 du préfixe et 
 | Ligne sélectionnée | $E_{5,:}$ | $E_{17,:}$ | $E_{42,:}$ | $E_{5,:}$ | $E_{17,:}$ |
 | Vecteur obtenu | $E_{5,:}$ | $(2,-1)$ | $E_{42,:}$ | $E_{5,:}$ | $(2,-1)$ |
 
-Pour rendre visible la répétition, on fixe le vecteur jouet de la ligne 17 à $(2,-1)$. Cette valeur est illustrative : elle ne correspond pas à une ligne extraite des poids réels de GPT-2. Les deux occurrences de « scribe » lisent exactement le même vecteur parce qu’elles utilisent le même ID et la même table. Les vecteurs des lignes 5 et 42 restent symboliques : leurs valeurs ne sont pas nécessaires pour comprendre l’ordre du lookup.
+Pour rendre visible la répétition, on fixe le vecteur jouet de la ligne 17 à $(2,-1)$. Cette valeur est illustrative : elle ne correspond pas à une ligne extraite des poids réels de GPT-2. Les deux occurrences de « chat » lisent exactement le même vecteur parce qu’elles utilisent le même ID et la même table. Les vecteurs des lignes 5 et 42 restent symboliques : leurs valeurs ne sont pas nécessaires pour comprendre l’ordre du lookup.
 
 <figure id="fig-embedding-lookup">
   <picture>

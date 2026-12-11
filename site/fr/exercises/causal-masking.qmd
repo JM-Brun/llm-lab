@@ -37,6 +37,15 @@ Le score interdit est masqué avant le softmax (conceptuellement $-\infty$) : le
 
 </details>
 
+**Application à une phrase :** dans un découpage pédagogique où « qu' » et « il » sont séparés, la position de « il » dans « Le chat a poursuivi le chien parce qu'il était rapide » peut-elle accéder à « était rapide » ? Quelles informations sont déjà dans son préfixe ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Non. Elle peut consulter les tokens précédents, dont ceux correspondant à « chat » et « chien », ainsi que son propre token. Elle ne peut pas consulter « était rapide », qui vient après. À la dernière position, le prédicat est accessible. Le masque impose cette frontière d'information ; il ne choisit pas l'antécédent du pronom.
+
+</details>
+
 [Comparer l'effet d'un changement avant ou après une position](contextualized-representations.qmd#ex-contextualization-causal-boundary).
 
 <a id="ex-attention-causal-prefix-invariance"></a>

@@ -99,6 +99,8 @@ The result of Tancik and co-authors is therefore not “more frequencies are alw
 
 A token position is also a coordinate. In the original Transformer, Vaswani and co-authors add pairs of sine and cosine functions to token embeddings, with frequencies following a geometric progression. The pairs therefore do not all vary at the same rate: some change rapidly with position, while others change much more slowly.
 
+In “The cat chased the dog because it was fast,” the two nouns precede the pronoun, and the predicate follows it. Positional representation makes this order available to the network; it does not, by itself, determine which noun the pronoun refers to.
+
 This is an idea related to *Fourier features*: transform a coordinate into a vector that exposes several scales of variation. But the two constructions are not identical:
 
 - the original Transformer uses a deterministic bank of frequencies fixed by a formula;

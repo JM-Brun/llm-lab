@@ -42,6 +42,15 @@ Vérifier si le bon document a été récupéré, si le passage pertinent était
 
 </details>
 
+Si une note indiquant que le chat est plus rapide que le chien reste dans l'index RAG mais n'est pas transmise, le modèle peut-il l'utiliser pour interpréter « il » ?
+
+<details>
+<summary>Afficher la réponse</summary>
+
+Non. La récupération seule ne modifie pas le contexte du modèle. La note doit être transmise dans l'entrée ou rendue accessible par un outil ; même alors, elle fournit un indice, pas une garantie d'interprétation correcte.
+
+</details>
+
 ::: {.language-switch}
 **Langue** · [Français](../fr/revision-context-engineering.qmd) · [English](../en/revision-context-engineering.qmd)
 :::

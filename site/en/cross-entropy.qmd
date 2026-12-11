@@ -52,7 +52,7 @@ For one context, the model predicts a distribution $p$ and we have a target $q$.
 
 To connect this formula to training, also inspect how [input-target examples](training-examples.qmd) are built and how loss masking is applied. Do not confuse it with the [entropy of the predicted distribution](entropy.qmd): entropy describes the spread of probabilities before the next token is observed, while cross-entropy loss scores the probability assigned to the observed target (or a target distribution).
 
-In the running example, the target token is the next token actually present in the reference continuation. Cross-entropy penalizes the model when it assigns that token a low probability; it does not directly compare whole sentences as indivisible objects.
+For “The cat chased the dog because it was fast,” the target token is the next token actually present in the reference continuation. Cross-entropy penalizes the model when it assigns that token a low probability; it does not directly compare whole sentences as indivisible objects.
 
 ## Objective for one token {#objective-for-one-token}
 
@@ -70,9 +70,9 @@ $$
 
 The cost increases when the model assigns low probability to the observed token. A wrong but highly confident prediction is therefore strongly penalized.
 
-### A calculation using the running example
+### A calculation for the first observed token
 
-For the Romans example, let $p=(0.6,0.2,0.1,0.1)$ for “They”, “Aqueducts”, “Nothing”, and “Well”, and let the one-hot target be $q=(1,0,0,0)$ because “They” is the observed next token. Then:
+For the prefix “The cat chased the dog because it was fast,” let $p=(0.6,0.2,0.1,0.1)$ for “The”, “It”, “This”, and “But”, and let the one-hot target be $q=(1,0,0,0)$ because “The” is the observed next token. Then:
 
 $$
 H(q,p)=-\sum_i q_i\log p_i=-\log(0.6)\approx0.511\text{ nats}.
@@ -82,13 +82,13 @@ Only the target probability appears explicitly in this one-hot expression. The o
 
 ### When the selected token differs from the target {#chosen-token-vs-target}
 
-Keep the same prefix and probabilities. Greedy decoding selects “They” ($0.6$). Now imagine a **different observed continuation** that starts with “Aqueducts” ($0.2$).
+Keep the same prefix and probabilities. Greedy decoding selects “The” ($0.6$). Now imagine a **different observed continuation** that starts with “It” ($0.2$).
 
 - **Before observing the target**, [predictive entropy](entropy.qmd) is still $1.089$ nats. The first-turn distribution is the same.
-- **To score “Aqueducts”**, the loss at this position is $-\ln(0.2)\approx 1.609$ nats. It is computed from the observed target.
+- **To score “It”**, the loss at this position is $-\ln(0.2)\approx 1.609$ nats. It is computed from the observed target.
 - **To train the model**, this loss can contribute to the [batch objective](loss.qmd). Backpropagation computes gradients and the [optimizer](training-loop.qmd) applies the update.
 
-After the first token, generation continues with “They” in its prefix. Scoring continues with “Aqueducts” in its prefix. [Compare the two prefixes in a two-token trace](exercises/likelihood.qmd#ex-generation-versus-scoring).
+After the first token, generation continues with “The” in its prefix. Scoring continues with “It” in its prefix. [Compare the two prefixes in a two-token trace](exercises/likelihood.qmd#ex-generation-versus-scoring).
 
 ## Visual intuition: the loss measures the surprise of the observed token {#visual-intuition}
 

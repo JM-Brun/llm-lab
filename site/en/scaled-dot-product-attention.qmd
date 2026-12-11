@@ -94,7 +94,7 @@ The raw scores $\textcolor{#4f3d91}{S}=\textcolor{#075d65}{Q}\textcolor{#29478e}
 
 Here $M$ denotes an additive hard mask: $M_{ij}=0$ for an allowed query-key pair and $M_{ij}=-\infty$ for a disallowed pair. If no mask is needed, omit $M$ (equivalently, use an all-zero matrix). In this computation, the additive mask is applied to scaled scores **before** softmax. The next lesson, on [causal masking](causal-masking.qmd), explains how to construct the mask and identify accessible positions.
 
-In the running example “What have the Romans ever done for us?”, follow the final position of the prefix. Its query is compared with the keys at accessible positions, and its weights combine their values. The sum is the head's output for that position. The [causal mask](causal-masking.qmd) determines which positions are accessible.
+In “The cat chased the dog because it was fast,” follow the position of the token encoding the pronoun “it”. Its query is compared with the keys at accessible positions, and the resulting weights combine their values. The result is this head's output at the pronoun position; by itself, it does not prove that the model has correctly identified the pronoun's antecedent. The [causal mask](causal-masking.qmd) determines which positions are accessible.
 
 <details class="attention-computation-step">
 <summary>1 — Compare queries with keys</summary>

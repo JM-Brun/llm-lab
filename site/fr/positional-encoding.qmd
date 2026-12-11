@@ -39,6 +39,8 @@ Le lookup associe un identifiant de token à un vecteur. Deux occurrences du mê
 
 Une auto-attention qui ne reçoit que le contenu, sans aucun signal dépendant de l'ordre, traite les positions de façon symétrique. Si l'on permute les tokens en entrée, les sorties sont permutées de la même façon : le calcul suit la permutation, mais ne sait pas quelle occurrence était la première. Il faut donc lui fournir une information supplémentaire.
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », les positions des tokens qui encodent « chat », « chien » et « il » sont distinctes. Le réseau doit pouvoir exploiter leur ordre ; le lookup lexical seul ne le fournit pas.
+
 ## Deux grandes familles
 
 - **Position absolue :** représenter la position occupée par chaque token dans la séquence. Un vecteur est associé à chaque indice ; il peut être calculé par une formule fixe ou appris pendant l'entraînement.

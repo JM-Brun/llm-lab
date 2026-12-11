@@ -77,7 +77,7 @@ Learned projections transform the input space so that task-useful compatibilitie
 
 A key contributes to determining whether a position receives attention weight; its associated value determines what that position contributes to the aggregation. K and V are computed from the same input state in standard self-attention, but their distinct matrices allow them to represent different features.
 
-As a hypothetical illustration, a key might help identify a position with a useful grammatical role, while its value carries semantic information. This describes a possible functional separation; it is not a claim that a particular trained head has been observed to perform it.
+As a hypothetical illustration, a key might help identify a position with a useful grammatical role, while its value carries semantic information. In “The cat chased the dog because it was fast,” assuming “it” is represented by one token, the query at that position is compared with accessible keys, including those of the two nouns; the weights then aggregate the values. This illustrates a possible functional separation, not evidence that a particular head identifies the antecedent.
 
 Values are not compared with one another, or directly with the query, to select the nearest one. Relative selection operates through Q–K scores; the resulting weights are then applied to V. This distinction prevents confusing the compatibility used to route information with the content actually transmitted.
 

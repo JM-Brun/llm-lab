@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:text-data", "leve
 {{< include ../includes/generated-guided-context-en-text-data.qmd >}}
 
 ::: {.chapter-lead}
-In the overview, the model predicts the next token from the prefix “What have the Romans ever done for us?” In what form does it receive that question?
+In the overview, “The cat chased the dog because it was fast” raises a reference question: which animal does “it” refer to? The tokenizer does not settle that question; it turns the text into tokens and then IDs. In what form does the model receive the sentence?
 
 A **tokenizer** splits text into units called **tokens**. A token is not necessarily a whole word: it can be a word, a word fragment, a punctuation mark, or a fragment that includes a space. Its **vocabulary** maps each token to an integer identifier (ID). That ID is a label local to the tokenizer's vocabulary; it does not represent a meaningful numerical quantity. The model receives the IDs in text order.
 :::
@@ -38,6 +38,8 @@ A **tokenizer** splits text into units called **tokens**. A token is not necessa
 ## From the prefix to token IDs {#the-path-from-text-to-model}
 
 ::: {#tokenizer-output}
+To inspect the exact IDs produced by GPT-2, we now use a different prefix whose segmentation can be checked token by token.
+
 Exact prefix to copy: `What have the Romans ever done for us?`. The GPT-2 tokenizer produces nine tokens. The last is the **question mark** (`"?"`), with ID `30`.
 
 The GPT-2 tokenizer makes the value of this running example concrete. In this exact prefix, `Romans` is represented by one token, including its preceding space:

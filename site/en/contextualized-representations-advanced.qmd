@@ -142,7 +142,7 @@ This comparison is a controlled pedagogical setup, not a claim that a model enco
 
 ## 4 bis. A dependency between positions: pronoun reference
 
-Consider: “The animal was tired because it had been running.” The pronoun “it” refers to “the animal”. This is not a case of disambiguating two senses of one token; it is a relation between distinct positions in the sequence.
+Consider: “The cat chased the dog because it was fast.” The pronoun “it” may refer to either the cat or the dog. This is not a case of disambiguating two senses of one token; it is a relation between distinct positions in the sequence.
 
 The pronoun's representation can incorporate information from its accessible prefix. This example motivates the study of interactions between positions; it does not show that a particular attention head necessarily identifies the antecedent, or that attention alone performs complete coreference resolution.
 

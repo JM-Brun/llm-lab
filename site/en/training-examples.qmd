@@ -61,6 +61,15 @@ flowchart TB
 
 Input and target have equal lengths. The target is shifted one position in the source stream: each position predicts the following token. The final input token provides context; it is not its own target.
 
+For “The cat chased the dog because it was fast,” a pedagogical word-level segmentation makes the shift visible:
+
+```text
+Input : The | cat | chased | the | dog | because | it | was | fast
+Target: cat | chased | the | dog | because | it | was | fast | .
+```
+
+This segmentation is only for illustrating input-target alignment; it is not the output of a particular tokenizer. A subword tokenizer may split units differently, especially around punctuation.
+
 To verify this alignment on a concrete stream and explicit stride, the dedicated exercise asks you to construct two successive input-target windows.
 
 </details>

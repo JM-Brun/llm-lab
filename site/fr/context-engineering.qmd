@@ -45,6 +45,8 @@ Un assistant doit répondre à une question sur un dépôt logiciel. Un contexte
 
 Injecter tout le dépôt et tout l'historique sans sélection est rarement utile. Il faut aussi distinguer un extrait de code observé d'une instruction : un fichier peut contenir du texte malveillant ou obsolète qui ne doit pas devenir une consigne pour le modèle.
 
+La phrase « Le chat a poursuivi le chien parce qu'il était rapide » reste ambiguë si aucun autre élément n'est fourni. Une note récupérée précisant que le chat était nettement plus rapide que le chien apporte un indice supplémentaire. L'application doit sélectionner cette note parce qu'elle est pertinente et en conserver la provenance ; sa présence modifie les informations disponibles, sans garantir que le modèle interprète correctement la référence.
+
 ## Trois niveaux de contexte à ne pas confondre
 
 | Niveau | Ce qui est disponible |

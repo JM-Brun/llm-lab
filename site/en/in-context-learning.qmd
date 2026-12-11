@@ -52,6 +52,18 @@ Sentiment:
 
 The first example provides a local demonstration. The model can use it to produce a consistent label for the second text even though no weight update occurs.
 
+The same pattern can demonstrate a coreference task:
+
+```text
+Sentence: “The dog chased the cat because it was fast.”
+Possible antecedents of “it”: the dog; the cat
+
+Sentence: “The cat chased the dog because it was fast.”
+Possible antecedents of “it”:
+```
+
+The example supplies an output convention—list the possible antecedents—but gives no evidence that selects one in the second sentence. The prompt steers the task; it does not make underdetermined information determinate.
+
 The term's scope varies across the literature: some authors reserve *in-context learning* for demonstrations supplied in the prompt (especially few-shot settings), while others use it more broadly for instruction-conditioned adaptation. This path uses the broader operational definition while keeping zero-shot, one-shot, and few-shot settings distinct.
 
 ## What does the model do with examples?

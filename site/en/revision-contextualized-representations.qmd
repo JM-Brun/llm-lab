@@ -50,6 +50,15 @@ With parameters and position fixed, can changing a token after the studied posit
 
 No. The causal mask prevents that position from accessing the future. A change to the accessible prefix can change its state.
 
+In “The cat chased the dog because it was fast,” assuming “it” is represented by one token, what can the state at that position use, and what information is not available yet?
+
+<details>
+<summary>Show the answer</summary>
+
+It can use preceding tokens, including those for “cat” and “dog”, but not yet the predicate “was fast”. At the final position, that predicate belongs to the accessible prefix. This describes a computation boundary, not guaranteed coreference resolution.
+
+</details>
+
 </details>
 
 [Predict which changes can affect the current state](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Revisit the exercise’s final scoring-and-loss question after the corresponding lessons.

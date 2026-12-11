@@ -30,6 +30,8 @@ tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagati
 
 Imagine a network that computes an intermediate representation \(h\), then uses it in two transformations. The first branch produces \(u\), the second produces \(v\), and their outputs are combined to compute \(z\), followed by a loss \(\mathcal L\).
 
+In an LLM, this loss may be computed on the target token “The” predicted after “The cat chased the dog because it was fast”. Its gradient travels back from the target-token score through the output head and blocks, then accumulates on shared parameters. The two-branch graph below simplifies this path; it is not an exact diagram of a Transformer architecture.
+
 A change in \(h\) therefore affects the loss along two paths. Following only one measures only part of its influence. Overwriting the first contribution with the second instead of adding them also discards part of the signal.
 
 This is the subtle point of backpropagation in a branched graph: **derivatives travel backward through the graph, and contributions accumulate when they reach the same variable**.

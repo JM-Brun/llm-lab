@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:text-data", "leve
 {{< include ../includes/generated-guided-context-fr-text-data.qmd >}}
 
 ::: {.chapter-lead}
-Dans le panorama, le modèle prédit le prochain token à partir du préfixe « C'est une bonne situation, ça, scribe ? ». Sous quelle forme reçoit-il cette question ?
+Dans le panorama, la phrase « Le chat a poursuivi le chien parce qu'il était rapide » pose une question de référence : à qui renvoie « il » ? Le tokenizer ne tranche pas cette question ; il transforme le texte en tokens puis en IDs. Sous quelle forme le modèle reçoit-il cette phrase ?
 
 Un **tokenizer** découpe le texte en unités appelées **tokens**. Un token n'est pas nécessairement un mot entier : il peut être un mot, un fragment de mot, un signe de ponctuation ou un fragment qui inclut un espace. Son **vocabulaire** associe chaque token à un identifiant entier (ID). Cet ID est un identifiant local au vocabulaire du tokenizer ; il ne représente pas une quantité porteuse de sens. Le modèle reçoit les IDs dans l'ordre du texte.
 :::
@@ -38,6 +38,8 @@ Un **tokenizer** découpe le texte en unités appelées **tokens**. Un token n'e
 ## Du préfixe aux identifiants {#le-parcours-du-texte-au-modèle}
 
 ::: {#tokenizer-output}
+Pour examiner précisément les IDs produits par GPT-2, prenons maintenant un autre préfixe, dont le découpage peut être vérifié token par token.
+
 Préfixe exact à copier (apostrophe droite `'`, U+0027, et non apostrophe typographique `’`, U+2019) : Les deux caractères ne s’encodent pas avec les mêmes octets en UTF-8 et le découpage peut s’en trouver modifié. `C'est une bonne situation, ça, scribe ?`. Le tokenizer GPT-2 produit 15 tokens. Le dernier contient **l’espace et le point d’interrogation** (`" ?"`) et son ID est `5633`.
 
 Le tokenizer GPT-2 montre immédiatement pourquoi il est utile de garder cet exemple. Dans ce préfixe précis, `situation` forme un token, tandis que `scribe` est découpé en deux. Les fragments incluent parfois l'espace qui précède le mot :

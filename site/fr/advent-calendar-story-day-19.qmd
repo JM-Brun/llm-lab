@@ -30,6 +30,8 @@ tags: ["type:deep-dive", "destination:deepen", "topic:advent-story-backpropagati
 
 Imaginez un réseau qui calcule une représentation intermédiaire \(h\), puis l'utilise dans deux transformations. La première branche produit \(u\), la seconde \(v\), et leurs résultats sont réunis pour calculer \(z\), puis une perte \(\mathcal L\).
 
+Dans un LLM, cette perte peut notamment être calculée sur le token « Le » prédit après « Le chat a poursuivi le chien parce qu'il était rapide ». Son gradient remonte depuis le score du token cible à travers la tête de sortie et les blocs, puis s'accumule sur les paramètres partagés. Le graphe à deux branches ci-dessous simplifie ce parcours ; il ne représente pas exactement l'architecture d'un Transformer.
+
 Une modification de \(h\) agit donc sur la perte par deux chemins. N'en suivre qu'un ne mesure qu'une partie de son influence. Écraser la première contribution avec la seconde au lieu de les additionner ferait également perdre une partie du signal.
 
 C'est le point subtil de la rétropropagation dans un graphe ramifié : **les dérivées remontent le graphe en sens inverse, et les contributions s'accumulent lorsqu'elles atteignent une même variable**.

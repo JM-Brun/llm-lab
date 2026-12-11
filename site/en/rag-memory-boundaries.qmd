@@ -38,6 +38,8 @@ A document can exist in a database, be indexed, and be retrieved without the mod
 
 **The decisive boundary is transmission.** A vector database, application history, or file on a server does not spontaneously become model knowledge. Supplying a passage, in turn, does not guarantee correct interpretation.
 
+For “The cat chased the dog because it was fast,” a note stating that the cat is much faster than the dog may help favor one antecedent. If the note remains in the index without being supplied, the model cannot use it in that answer; if it is added to context, it provides a cue without guaranteeing a correct interpretation.
+
 This extends the three context levels described in [Context engineering](context-engineering.qmd): information selected by the application, the sequence actually supplied to the model, and positions accessible during Transformer computation. See also [Contextualized representations](contextualized-representations.qmd) and [Causal masking](causal-masking.qmd).
 
 ## 2. From search to transmission {#rag-search-transmission}

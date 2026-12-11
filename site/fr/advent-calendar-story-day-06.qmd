@@ -99,6 +99,8 @@ Le résultat de Tancik et ses coauteurs n’est donc pas « plus de fréquences 
 
 Une position de token est elle aussi une coordonnée. Dans le Transformer original, Vaswani et ses coauteurs ajoutent aux embeddings des paires de sinus et de cosinus dont les fréquences suivent une progression géométrique. Les paires ne varient donc pas toutes à la même vitesse : certaines changent rapidement avec la position, d’autres beaucoup plus lentement.
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », l'ordre place les deux noms avant le pronom, puis le prédicat après lui. La représentation positionnelle rend cet ordre exploitable ; elle ne détermine pas, à elle seule, à quel nom le pronom renvoie.
+
 C’est une parenté d’idée avec les *Fourier features* : transformer une coordonnée en un vecteur qui expose plusieurs échelles de variation. Mais les deux constructions ne sont pas identiques :
 
 - le Transformer original utilise une banque déterministe de fréquences fixées par une formule ;

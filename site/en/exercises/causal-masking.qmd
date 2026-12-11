@@ -37,6 +37,15 @@ The forbidden score is masked before softmax (conceptually set to $-\infty$): th
 
 </details>
 
+**Apply this to a sentence:** in a pedagogical word-level segmentation, can the position of “it” in “The cat chased the dog because it was fast” attend to “was fast”? What information is already in its prefix?
+
+<details>
+<summary>Show the reasoning</summary>
+
+No. It can attend to preceding tokens, including those for “cat” and “dog”, and to its own token. It cannot attend to “was fast”, which comes later. At the final position, the predicate is accessible. The mask imposes this information boundary; it does not select the pronoun's antecedent.
+
+</details>
+
 [Compare the effect of a change before or after a position](contextualized-representations.qmd#ex-contextualization-causal-boundary).
 
 <a id="ex-attention-causal-prefix-invariance"></a>

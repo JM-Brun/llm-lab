@@ -37,6 +37,15 @@ Q et K déterminent les poids d'attention ; V fournit les vecteurs dont le conte
 
 </details>
 
+**Application à une phrase :** dans « Le chat a poursuivi le chien parce qu'il était rapide », supposons que « il » corresponde à un token et considérons sa position. Quels vecteurs interviennent dans le calcul des scores, puis dans l'agrégation ? La tête garantit-elle que le bon antécédent est identifié ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+La requête $Q$ de cette position est comparée aux clés $K$ de toutes les positions accessibles, dont celles des tokens correspondant à « chat » et « chien ». Les poids issus des scores pondèrent ensuite les valeurs $V$. Ce calcul ne garantit pas que la tête ait correctement résolu la coréférence.
+
+</details>
+
 ## Parcours d'exercices progressifs
 
 La vérification précédente teste la distinction fondamentale entre les poids et le contenu agrégé. Pour travailler les projections sans recopier les exercices dans plusieurs pages, suivez les activités ciblées de la [collection d'exercices sur l'attention](../exercises-attention.qmd#attention) :

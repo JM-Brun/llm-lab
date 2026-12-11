@@ -38,6 +38,8 @@ Un document peut exister dans une base, être indexé et retrouvé sans que le m
 
 **La frontière déterminante est la transmission.** Une base vectorielle, un historique applicatif ou un fichier sur un serveur ne deviennent pas spontanément des connaissances du modèle. Inversement, transmettre un passage ne garantit pas qu'il sera correctement interprété.
 
+Pour « Le chat a poursuivi le chien parce qu'il était rapide », une note indiquant que le chat est nettement plus rapide que le chien peut aider à privilégier un antécédent. Si cette note reste dans l'index sans être transmise, le modèle ne peut pas l'utiliser dans cette réponse ; si elle est ajoutée au contexte, elle apporte un indice sans garantir une interprétation correcte.
+
 Cette distinction prolonge les trois niveaux de contexte décrits dans [Ingénierie du contexte](context-engineering.qmd) : informations sélectionnées par l'application, séquence réellement fournie au modèle et positions accessibles dans le calcul du Transformer. Voir aussi [Représentations contextualisées](contextualized-representations.qmd) et [Masquage causal](causal-masking.qmd).
 
 ## 2. De la recherche à la transmission {#rag-search-transmission}

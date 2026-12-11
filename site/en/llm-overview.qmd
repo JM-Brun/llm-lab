@@ -31,11 +31,11 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 {{< include ../includes/generated-guided-context-en-llm-overview.qmd >}}
 
 ::: {.chapter-lead}
-“What have the Romans ever done for us?” The question sets off a long series of answers. Put the same question to a conversational assistant: it carries on too. How does a program produce a continuation from a question?
+“The cat chased the dog because it was fast.” Which animal does “it” refer to: the cat or the dog? The sentence poses a linguistic ambiguity that context may help resolve. But an LLM does not receive a grammatical analysis: it receives a sequence of tokens and computes a distribution for the next token. How does text become that prediction?
 
 The response is built one token at a time. From the text so far, the **language model** computes probabilities for the next token. A decoding rule selects a token, which is appended to the text before the next calculation. A language model trained at scale is a **large language model** (LLM).
 
-**The prefix** is the question: “What have the Romans ever done for us?” It is the text supplied to the model. **The continuation** is what comes next. In the film, several characters answer in turn with aqueducts, sanitation, roads, and irrigation. The scene is a hook, not a literal single-speaker generation. For calculations, the path uses an original continuation written for LLM Lab: “They built roads between distant towns.” The characters are fictional. The LLM is the model that the [conversational assistant](#model-to-conversational-system) queries. This overview starts by following the model’s computation.
+**The prefix** is “The cat chased the dog because it was fast.” **The continuation** is what comes next. For this illustrative trace, take a continuation beginning “The pronoun ‘it’ can refer to either the cat or the dog.” The continuation is illustrative; it is not a transcript of an actual generation. The numerical values below are fictitious. The LLM is the model that the [conversational assistant](#model-to-conversational-system) queries. This overview starts by following the model’s computation.
 :::
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
@@ -55,20 +55,20 @@ The sections on transfer, external information, and conversational systems then 
 
 ## What the model predicts {#what-model-predicts}
 
-The question “What have the Romans ever done for us?” is the **prefix**: the text already supplied to the model. The **continuation** is what comes next. Given the prefix, the model computes a probability distribution for the next token. Imagine the following result:
+The sentence “The cat chased the dog because it was fast.” is the **prefix**: the text already supplied to the model. The **continuation** is what comes next. Given the prefix, the model computes a probability distribution for the next token. Imagine the following result:
 
 | Possible next token | Probability |
 |---|---:|
-| “They” | 0.6 |
-| “Aqueducts” | 0.2 |
-| “Nothing” | 0.1 |
-| “Well” | 0.1 |
+| “The” | 0.6 |
+| “It” | 0.2 |
+| “This” | 0.1 |
+| “But” | 0.1 |
 
-These values are illustrative. Real tokens can be word fragments; the same numbers are reused across pages so the calculations can be checked by hand.
+These values are illustrative. Real tokens can be word fragments; the numbers simply illustrate one possible conditional distribution.
 
-This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “They”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
+This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “The”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
 
-In turn 2, the question followed by “They” yields a new illustrative distribution. “built” gets 0.5, “gave” 0.3 and “made” 0.2. If the rule selects “built,” the context now contains “They built.” The parameters are the same in both turns.
+In turn 2, the sentence followed by “The” yields a new illustrative distribution. “pronoun” gets 0.5, “cat” 0.3 and “dog” 0.2. If the rule selects “pronoun,” the context now contains “The pronoun.” The parameters are the same in both turns.
 
 Three terms are enough:
 
@@ -83,9 +83,9 @@ A probable continuation is not necessarily true: good prediction does not prove 
 {{< include ../includes/next-token-explorer.html >}}
 
 <details>
-<summary>If the rule selects “Aqueducts” first, what changes on the second turn?</summary>
+<summary>If the rule selects “It” first, what changes on the second turn?</summary>
 
-The new prefix ends in “Aqueducts.” The model recomputes the distribution from that prefix with the same parameters. The second-turn probabilities above were computed for the prefix ending in “They.”
+The new prefix ends in “It.” The model recomputes the distribution from that prefix with the same parameters. The second-turn probabilities above were computed for the prefix ending in “The.”
 
 </details>
 
