@@ -42,6 +42,15 @@ The target is D. The causal mask allows A, B and C, each of which gets weight $\
 
 </details>
 
+In “The cat chased the dog because it was fast,” can the token “it” attend to “was fast” at its own position?
+
+<details>
+<summary>Show the answer</summary>
+
+No: the predicate comes after the pronoun. It becomes accessible at later positions, including the final position of the sentence.
+
+</details>
+
 ::: {.language-switch}
 **Language** · [Français](../fr/revision-causal-masking.qmd) · [English](../en/revision-causal-masking.qmd)
 :::
