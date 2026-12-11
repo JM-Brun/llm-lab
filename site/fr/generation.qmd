@@ -35,7 +35,7 @@ Reprenons le premier tour de la prédiction : après « Le chat a poursuivi le c
 En répétant quatre gestes : prédire, sélectionner, réinjecter, puis continuer ou s'arrêter. Cette boucle est la **génération autorégressive**. Pendant qu'elle tourne, les paramètres du modèle ne changent pas : produire une réponse n'est pas apprendre.
 :::
 
-Le préfixe fourni est « Le chat a poursuivi le chien parce qu'il était rapide ». La continuation illustrative suivie ici est « Le pronom “il” peut renvoyer au chat ou au chien. ». Les probabilités ci-dessous sont fictives et ne prétendent pas reproduire la sortie d'un modèle.
+Le préfixe fourni est « Le chat a poursuivi le chien parce qu'il était rapide ». La continuation illustrative suivie ici est « Le pronom “il” peut renvoyer au chat ou au chien. » Les probabilités ci-dessous sont fictives et ne prétendent pas reproduire la sortie d'un modèle.
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
 - **Le modèle calcule, une règle choisit.** Le modèle fournit une distribution sur le prochain token. Une règle de décodage, extérieure au réseau, en tire un seul token.
