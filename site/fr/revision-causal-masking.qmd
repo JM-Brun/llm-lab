@@ -42,7 +42,7 @@ La cible est D. Le masque causal autorise A, B et C, qui reçoivent chacun un po
 
 </details>
 
-Dans « Le chat a poursuivi le chien parce qu'il était rapide », en supposant que « il » corresponde à un token, peut-il consulter « était rapide » à sa position ?
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », en supposant que le tokenizer encode « il » par un token, celui-ci peut-il consulter « était rapide » à sa position ?
 
 <details>
 <summary>Afficher la réponse</summary>
