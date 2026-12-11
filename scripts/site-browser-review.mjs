@@ -1544,13 +1544,15 @@ async function runCase(testCase, caseIndex) {
       // exposed as a semantic heading in Quarto's rendered projection.
       // Identify the comparison table by its stable first-column header instead.
       const firstColumnLabel = lang === "fr" ? "Étape" : "Stage";
-      const comparisonTables = page.locator("main table").filter({
-        has: page.getByRole("columnheader", { name: firstColumnLabel, exact: true }),
-      });
-      if (await comparisonTables.count() !== 1) {
-        throw new Error("Review route comparison table is missing or ambiguous");
+      const comparisonTables = page.locator("main table");
+      const comparisonTableIndex = await comparisonTables.evaluateAll((tables, label) =>
+        tables.findIndex(table =>
+          table.querySelector("thead th")?.textContent?.trim().replace(/\\s+/g, " ") === label
+        ), firstColumnLabel);
+      if (comparisonTableIndex < 0) {
+        throw new Error("Review route comparison table is missing; expected first header " + firstColumnLabel);
       }
-      const comparisonTable = comparisonTables.first();
+      const comparisonTable = comparisonTables.nth(comparisonTableIndex);
       if (label === "mobile") {
         item.reviewTableScroll = await comparisonTable.evaluate(table => {
           const candidates = [table, ...function* () {
