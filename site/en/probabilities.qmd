@@ -54,20 +54,20 @@ Probabilities are positive and sum to one. This normalization does not prove tha
 
 <a id="running-example-next-token"></a>
 
-For the prefix “What have the Romans ever done for us?”, take a toy vocabulary of four tokens. The logits in the [output projection example](logits.qmd#running-example-output-projection) are chosen to reproduce the probabilities of the first step in the running example. The exponentials sum to 10, so softmax divides each by 10.
+For the prefix “The cat chased the dog because it was fast”, take a toy vocabulary of four tokens. The logits in the [output projection example](logits.qmd#running-example-output-projection) are chosen to reproduce the probabilities of the first step in the running example. The exponentials sum to 10, so softmax divides each by 10.
 
 ::: {.probability-example}
 
 | Candidate token | Logit | Exponential | Probability |
 |---|---:|---:|---:|
-| “They” | $\ln 6$ | 6 | 0.6 |
-| “Aqueducts” | $\ln 2$ | 2 | 0.2 |
-| “Nothing” | $0$ | 1 | 0.1 |
-| “Well” | $0$ | 1 | 0.1 |
+| “The” | $\ln 6$ | 6 | 0.6 |
+| “It” | $\ln 2$ | 2 | 0.2 |
+| “This” | $0$ | 1 | 0.1 |
+| “But” | $0$ | 1 | 0.1 |
 :::
 
 
-The illustrative continuation takes “They”. Once this token is appended to the prefix, the [next generation step](generation.qmd#the-loop-on-an-example) uses a new distribution.
+The illustrative continuation takes “The”. Once this token is appended to the prefix, the [next generation step](generation.qmd#the-loop-on-an-example) uses a new distribution.
 
 ## Conditional probability in an autoregressive model
 
