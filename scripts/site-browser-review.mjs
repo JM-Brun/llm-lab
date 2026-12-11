@@ -1536,6 +1536,103 @@ async function runCase(testCase, caseIndex) {
 
     } // end runInteractiveAudit keyboard checks
 
+    if (kind === "review-route") {
+      // #2188: exercise the Review-specific mobile table and every generated
+      // cross-stage transfer destination. The source contract remains canonical;
+      // this checks that its rendered links resolve in the published projection.
+      const comparisonHeading = page.getByRole("heading", {
+        name: lang === "fr" ? "Comparer les usages" : "Compare the uses",
+        exact: true,
+      });
+      if (await comparisonHeading.count() !== 1) {
+        throw new Error("Review route comparison heading is missing or ambiguous");
+      }
+      const comparisonTable = comparisonHeading.locator("xpath=following::table[1]");
+      if (await comparisonTable.count() !== 1) {
+        throw new Error("Review route comparison table is missing");
+      }
+      if (label === "mobile") {
+        item.reviewTableScroll = await comparisonTable.evaluate(table => {
+          const candidates = [table, ...function* () {
+            let node = table.parentElement;
+            while (node) { yield node; node = node.parentElement; }
+          }()];
+          const scrollport = candidates.find(node => {
+            const style = getComputedStyle(node);
+            return node.scrollWidth > node.clientWidth + 1 &&
+              ["auto", "scroll"].includes(style.overflowX);
+          });
+          if (!scrollport) return { available: false };
+          const before = scrollport.scrollLeft;
+          scrollport.scrollLeft = scrollport.scrollWidth;
+          const lastCell = table.querySelector("tr:last-child > *:last-child");
+          const portRect = scrollport.getBoundingClientRect();
+          const cellRect = lastCell?.getBoundingClientRect();
+          const result = {
+            available: true,
+            scrollport: scrollport.tagName.toLowerCase() + (scrollport.className ? "." + String(scrollport.className).trim().replace(/\\s+/g, ".") : ""),
+            clientWidth: scrollport.clientWidth,
+            scrollWidth: scrollport.scrollWidth,
+            before,
+            after: scrollport.scrollLeft,
+            lastColumnVisible: Boolean(cellRect && cellRect.right <= portRect.right + 1 && cellRect.left >= portRect.left - 1),
+            focusable: scrollport.tabIndex >= 0,
+          };
+          scrollport.scrollLeft = before;
+          return result;
+        });
+        if (!item.reviewTableScroll.available || item.reviewTableScroll.after <= item.reviewTableScroll.before ||
+            !item.reviewTableScroll.lastColumnVisible) {
+          throw new Error("Review comparison table cannot expose its last column through horizontal scrolling");
+        }
+      }
+
+      if (runInteractiveAudit) {
+        const disclosures = page.locator("main details > summary");
+        item.reviewDisclosures = { count: await disclosures.count(), keyboardChecks: [] };
+        for (let index = 0; index < item.reviewDisclosures.count; index++) {
+          const summary = disclosures.nth(index);
+          const details = summary.locator("xpath=..");
+          const initiallyOpen = await details.evaluate(node => node.hasAttribute("open"));
+          await summary.focus();
+          await page.keyboard.press("Enter");
+          const openedByEnter = await details.evaluate(node => node.hasAttribute("open"));
+          await page.keyboard.press("Space");
+          const restoredBySpace = await details.evaluate(node => node.hasAttribute("open"));
+          item.reviewDisclosures.keyboardChecks.push({ index, initiallyOpen, openedByEnter, restoredBySpace });
+          if (openedByEnter === initiallyOpen || restoredBySpace !== initiallyOpen) {
+            throw new Error("Review disclosure failed native Enter/Space keyboard activation");
+          }
+        }
+        if (!item.reviewDisclosures.count) {
+          throw new Error("Review route has no keyboard-testable native disclosures");
+        }
+
+        const transferLinks = page.locator('main a[href*="#ex-"]');
+        const hrefs = await transferLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
+        item.reviewTransferLinks = [];
+        for (const href of hrefs) {
+          if (!href || !/exercise/i.test(href)) continue;
+          const target = new URL(href, page.url());
+          const response = await page.request.get(target.href);
+          const html = await response.text();
+          const anchor = target.hash ? decodeURIComponent(target.hash.slice(1)) : "";
+          const anchorExists = anchor ? await page.evaluate(({ html: source, id }) => {
+            const doc = new DOMParser().parseFromString(source, "text/html");
+            return Boolean(doc.getElementById(id));
+          }, { html, id: anchor }) : false;
+          const record = { href, status: response.status(), anchor, anchorExists };
+          item.reviewTransferLinks.push(record);
+          if (!response.ok() || !anchorExists) {
+            throw new Error("Review transfer destination or exercise anchor does not resolve: " + JSON.stringify(record));
+          }
+        }
+        if (item.reviewTransferLinks.length !== 11) {
+          throw new Error("Review route must render exactly 11 cross-stage transfer links; observed " + item.reviewTransferLinks.length);
+        }
+      }
+    }
+
     if (kind === "learning-map") {
       // #337: the generated static list is a separate navigation fallback,
       // not merely a textual duplicate of the interactive map.
