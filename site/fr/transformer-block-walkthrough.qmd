@@ -26,7 +26,7 @@ tags: ["type:guided-build", "destination:build", "topic:reference-transformer-bl
 -->
 
 ::: {.chapter-lead}
-Cette page est la troisième étape (3 sur 5) de la visite guidée du code de référence. Le bloc est l'unité répétée du réseau. Cette page suit le fichier ligne par ligne, de l'initialisation des paramètres jusqu'au `forward` complet. Code : [`src/llm_lab/foundations/transformer_block.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py#L50-L186).
+Cette page est la troisième étape (3 sur 5) de la visite guidée du code de référence. Le bloc est l'unité répétée du réseau. Cette page suit le fichier ligne par ligne, de l'initialisation des paramètres jusqu'au `forward` complet. Dans « Le chat a poursuivi le chien parce qu'il était rapide », le bloc traite les représentations des tokens et applique ses projections et son masque ; il ne reçoit pas une étiquette symbolique indiquant quel nom est l'antécédent. Code : [`src/llm_lab/foundations/transformer_block.py`](https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py#L50-L186).
 :::
 ::: {.callout-tip title="Le bloc Transformer en une minute" #revision-summary}
 Le bloc de référence suit un ordre pré-LN : normaliser, calculer l'auto-attention multi-têtes, ajouter le chemin résiduel, puis normaliser, appliquer le MLP et ajouter son résidu. Les projections Q/K/V/O et les formes permettent de suivre le calcul ; les variantes MQA/GQA, MLA et attention locale sont comparées comme architectures, sans être présentées comme implémentées dans ce code.
