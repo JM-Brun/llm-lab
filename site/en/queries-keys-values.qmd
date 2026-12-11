@@ -41,8 +41,6 @@ That is what self-attention provides. For each position, the mechanism builds tw
 
 To trace the computation, focus on the position of the pronoun “it”. Its query Q is compared with the keys K at all accessible positions, including those of “cat” and “dog”. The resulting weights are then used to aggregate the corresponding values V. This does not mean that the head consciously chooses an antecedent or that its weights, by themselves, reveal a correct linguistic interpretation.
 
-The sentence motivates the need for context; it does not prove that one isolated head resolves coreference or describe the attention weights of a trained model.
-
 <div class="epistemic-badges">
   <span class="epistemic-badge badge-concept">Verified concept</span>
   <span class="epistemic-badge badge-status">Architecture: Transformer</span>
