@@ -77,7 +77,7 @@ $$
 
 ### Calculation on three observed units
 
-For the illustrative continuation “The pronoun it” after “The cat chased the dog because it was fast”, the conditional probabilities are successively $0.6$, $0.5$, and $0.8$. For this simplified calculation, the displayed units are treated as tokens; this is not a segmentation measured with a particular tokenizer. The local losses are therefore:
+For the illustrative continuation “The pronoun it” after “The cat chased the dog because it was fast.”, the conditional probabilities are successively $0.6$, $0.5$, and $0.8$. For this simplified calculation, the displayed units are treated as tokens; this is not a segmentation measured with a particular tokenizer. The local losses are therefore:
 
 $$
 \begin{gathered}
