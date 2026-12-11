@@ -66,7 +66,7 @@ The sentence “The cat chased the dog because it was fast.” is the **prefix**
 
 These values are illustrative. Real tokens can be word fragments; the same numbers are reused across pages so the calculations can be checked by hand.
 
-This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “They”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
+This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “The”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
 
 In turn 2, the sentence followed by “The” yields a new illustrative distribution. “pronoun” gets 0.5, “cat” 0.3 and “dog” 0.2. If the rule selects “pronoun,” the context now contains “The pronoun.” The parameters are the same in both turns.
 
