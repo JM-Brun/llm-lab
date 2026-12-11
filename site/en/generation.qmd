@@ -53,14 +53,14 @@ Let us follow three turns of the loop. The probabilities are made up, as in the 
 <ol class="list-group list-group-numbered mb-3" data-generation-trace role="list">
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>The cat chased the dog because it was fast</span></p>
+      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>The cat chased the dog because it was fast.</span></p>
       <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“The” 0.6 · “It” 0.2 · “This” 0.1 · “But” 0.1</span></p>
       <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“The”</span></p>
     </div>
   </li>
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>The cat chased the dog because it was fast <mark class="next-token-explorer__added">The</mark></span></p>
+      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>The cat chased the dog because it was fast. <mark class="next-token-explorer__added">The</mark></span></p>
       <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“pronoun” 0.5 · “cat” 0.3 · “dog” 0.2</span></p>
       <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“pronoun”</span></p>
     </div>
