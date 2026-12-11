@@ -63,7 +63,7 @@ Le masque causal impose une règle d'information : **la sortie à la position $i
 
 Lorsqu'on entraîne un modèle à prédire le token suivant, toutes les positions d'une séquence peuvent être calculées en parallèle. Sans masque, cependant, la représentation d'une position pourrait utiliser des tokens qui ne seraient pas encore connus au moment de la génération. Le masque rend donc l'entraînement parallèle compatible avec l'objectif autorégressif.
 
-Pour « C'est une bonne situation, ça, scribe ? », la dernière position du préfixe peut consulter toute la question, y compris son propre token. Si la question et sa continuation sont présentes ensemble pendant l'entraînement, le masque empêche cette position de consulter « Vous » et la suite. En génération, la continuation sera ajoutée après la prédiction.
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », la position de « il » peut consulter les tokens précédents, notamment « chat » et « chien », ainsi que son propre token. Elle ne peut pas consulter « était rapide », qui vient après. Si toute la phrase est présente dans une séquence d'entraînement, le masque causal impose cette même limite à la position du pronom. À la dernière position, en revanche, le prédicat est devenu accessible.
 
 <span id="causal-mask-definition"></span>
 
