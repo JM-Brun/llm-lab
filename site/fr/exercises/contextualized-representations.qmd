@@ -38,6 +38,15 @@ Puis observez « moi je ne crois pas… » : à qui renvoient *moi* et *je* ? Po
 
 Vous avez compris cette étape si vous distinguez **identité du vecteur initial**, **information contextuelle construite par le Transformer** et **interprétation référentielle**. Le même ID initial ne garantit pas des états cachés identiques ; inversement, ce seul exemple ne prouve pas qu'une tête d'attention résout à elle seule la coréférence.
 
+Dans « Le chat a poursuivi le chien parce qu'il était rapide », supposons que « il » corresponde à un token. À sa position, quels éléments du contexte sont accessibles ? Le prédicat « était rapide » l'est-il déjà ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+Les tokens correspondant à « chat » et « chien » précèdent le pronom et appartiennent donc à son préfixe accessible. « Était rapide » vient après et n'est pas visible à cette position. Il devient accessible aux positions suivantes. Le masque causal fixe cette frontière sans garantir la résolution de la coréférence.
+
+</details>
+
 ## Quel changement peut atteindre l'état courant ? {#ex-contextualization-causal-boundary}
 
 Dans un GPT causal aux paramètres fixes, considérez trois séquences d'identifiants : `[A, X, U]`, `[B, X, U]` et `[A, X, V]`. Observez la deuxième position, celle de `X`, dans les trois séquences. Les indices de position sont identiques et la passe avant est déterministe.
