@@ -64,7 +64,7 @@ The sentence “The cat chased the dog because it was fast.” is the **prefix**
 | “This” | 0.1 |
 | “But” | 0.1 |
 
-These values are illustrative. Real tokens can be word fragments; the same numbers are reused across pages so the calculations can be checked by hand.
+These values are illustrative. Real tokens can be word fragments; the numbers simply illustrate one possible conditional distribution.
 
 This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “The”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
 
