@@ -48,7 +48,7 @@ La distinction centrale est la suivante :
 - \(RMS_\epsilon(x)=\frac{x}{\sqrt{\frac1d\sum_i x_i^2+\epsilon}}\), avant application éventuelle du gain appris ;
 - LayerNorm est invariante par translation \(x\mapsto x+c\mathbf1\), même pour \(\epsilon>0\), car la moyenne se translate et la variance centrée reste inchangée ;
 - RMSNorm n'est pas généralement invariante par translation, car le second moment moyen change ;
-- pour \(\epsilon=0\), les deux opérateurs sont invariants par homothétie positive \(x\mapsto ax\), \(a>0\) ;
+- pour \(\epsilon=0\), les deux opérateurs sont invariants par homothétie positive \(x\mapsto ax\), \(a>0\), sous réserve que les dénominateurs soient définis : \(v(x)>0\) pour LayerNorm et \(m(x)>0\) pour RMSNorm ;
 - pour \(\epsilon>0\), cette invariance d'échelle exacte est rompue ; après simplification par \(a\), le dénominateur fait intervenir \(\epsilon/a^2\) ;
 - une homothétie négative inverse le signe de la sortie même dans le cas idéal \(\epsilon=0\) ;
 - avec \(\epsilon>0\), le RMS de la sortie RMSNorm vaut \(\sqrt{m/(m+\epsilon)}\), avec \(m=\operatorname{mean}(x^2)\), et non exactement 1 ;
