@@ -806,6 +806,7 @@ edges:
   - {id: e-sampling-preparation-distribution, from: sampling-distribution-preparation, type: produces, to: sampling-distribution}
   - {id: e-sampling-distribution-draw, from: sampling-distribution, type: consumes, to: categorical-sampling}
   - {id: e-categorical-sampling-token, from: categorical-sampling, type: produces, to: generated-token}
+  - {id: e-distribution-select-token, from: sampling-distribution, type: selects, to: generated-token}
   - {id: e-policy-conditions-token, from: decoding-policy, type: conditions, to: generated-token}
   - {id: e-token-feedback, from: generated-token, type: feeds-back, to: token-context, feedback: true}
   - {id: e-distribution-target, from: next-token-distribution, type: scores, to: target-probability}
@@ -866,7 +867,7 @@ views:
       fr: "Sélectionne un token depuis la distribution puis le réinjecte dans le contexte."
       en: "Selects a token from the distribution and feeds it back into the context."
     nodes: [token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution, decoding-policy, greedy-selection, sampling-distribution-preparation, sampling-distribution, categorical-sampling, generated-token]
-    edges: [e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-logits-greedy-selection, e-greedy-selection-token, e-logits-sampling-preparation, e-sampling-preparation-distribution, e-sampling-distribution-draw, e-categorical-sampling-token, e-policy-conditions-token, e-token-feedback]
+    edges: [e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-logits-greedy-selection, e-greedy-selection-token, e-logits-sampling-preparation, e-sampling-preparation-distribution, e-sampling-distribution-draw, e-categorical-sampling-token, e-distribution-select-token, e-policy-conditions-token, e-token-feedback]
   - id: observed-target-scoring
     branch: observed-target-scoring
     labels: {fr: "Scoring d'une cible observée", en: "Observed-target scoring"}
