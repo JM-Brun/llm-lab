@@ -53,14 +53,14 @@ Suivons trois tours de boucle. Les probabilités sont fictives, comme dans le pa
 <ol class="list-group list-group-numbered mb-3" data-generation-trace role="list">
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Contexte</strong> <span data-generation-prefix>Le chat a poursuivi le chien parce qu'il était rapide</span></p>
+      <p class="mb-1"><strong>Contexte</strong> <span data-generation-prefix>Le chat a poursuivi le chien parce qu'il était rapide.</span></p>
       <p class="mb-1"><strong>Distribution (extrait)</strong> <span data-generation-distribution>« Le » 0,6 · « Il » 0,2 · « Cette » 0,1 · « Mais » 0,1</span></p>
       <p class="mb-0"><strong>Token choisi</strong> <span data-generation-choice>« Le »</span></p>
     </div>
   </li>
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Contexte</strong> <span data-generation-prefix>Le chat a poursuivi le chien parce qu'il était rapide <mark class="next-token-explorer__added">Le</mark></span></p>
+      <p class="mb-1"><strong>Contexte</strong> <span data-generation-prefix>Le chat a poursuivi le chien parce qu'il était rapide. <mark class="next-token-explorer__added">Le</mark></span></p>
       <p class="mb-1"><strong>Distribution (extrait)</strong> <span data-generation-distribution>« pronom » 0,5 · « chat » 0,3 · « chien » 0,2</span></p>
       <p class="mb-0"><strong>Token choisi</strong> <span data-generation-choice>« pronom »</span></p>
     </div>
