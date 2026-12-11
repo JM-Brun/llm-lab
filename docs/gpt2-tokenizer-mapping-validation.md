@@ -41,9 +41,14 @@ Expected report for the pinned GPT-2 tokenizer:
 - exact match: `true`
 
 The expected values above describe the GPT-2 vocabulary contract; they are
-**not** a report of an execution against the downloaded asset. Archive the
-actual JSON report, tiktoken version, tokenizer asset SHA-256, model revision
-and command output when running the validation.
+**not** a report of an execution against the downloaded asset. The emitted JSON
+report records the expected model repository and immutable revision, the
+expected tokenizer asset URL, the tiktoken version and the tokenizer asset
+SHA-256. The URL records the intended source; it does not prove where a local
+file came from. The SHA-256 identifies the exact local bytes that were checked.
+Archive the JSON report and command output alongside the checkpoint parity
+report. The two reports must identify the same expected repository and revision
+before they can be treated as evidence for one model snapshot.
 
 This comparison validates the vocabulary mapping, not every tokenizer
 pipeline detail (pre-tokenization, normalization or decoding behavior).
