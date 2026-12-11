@@ -228,7 +228,11 @@ def test_generation_graph_separates_greedy_and_sampling_paths() -> None:
     expected_edges = {
         "e-logits-greedy-selection": ("logits", "consumes", "greedy-selection"),
         "e-greedy-selection-token": ("greedy-selection", "produces", "generated-token"),
-        "e-logits-sampling-preparation": ("logits", "consumes", "sampling-distribution-preparation"),
+        "e-logits-sampling-preparation": (
+            "logits",
+            "consumes",
+            "sampling-distribution-preparation",
+        ),
         "e-sampling-preparation-distribution": (
             "sampling-distribution-preparation",
             "produces",
