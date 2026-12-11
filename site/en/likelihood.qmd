@@ -86,7 +86,7 @@ The logarithm turns products into sums, which are more stable and convenient to 
 
 ## Example: scoring the continuation
 
-Consider the observed continuation “The pronoun it” after the prefix “The cat chased the dog because it was fast”. Suppose the conditional probabilities assigned to its three successive tokens are $0.6$, $0.5$, and $0.8$. Each value is evaluated after extending the observed prefix with the preceding reference tokens; they are not independent probabilities. For this illustration, treat each displayed unit as one token.
+Consider the observed continuation “The pronoun it” after the prefix “The cat chased the dog because it was fast.” Suppose the conditional probabilities assigned to its three successive tokens are $0.6$, $0.5$, and $0.8$. Each value is evaluated after extending the observed prefix with the preceding reference tokens; they are not independent probabilities. For this illustration, treat each displayed unit as one token.
 
 $$
 P(\text{“The pronoun it”}\mid c)=0.6\times0.5\times0.8=0.24.
