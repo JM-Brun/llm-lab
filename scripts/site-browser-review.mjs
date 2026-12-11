@@ -1611,10 +1611,12 @@ async function runCase(testCase, caseIndex) {
         }
 
         const transferLinks = page.locator('main a[href*="#ex-"]');
-        const hrefs = await transferLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
+        const renderedHrefs = await transferLinks.evaluateAll(links => links.map(link => link.getAttribute("href")));
+        // The same destination can be linked from both the stage summary and
+        // the comparison table. Validate destinations, not duplicate link instances.
+        const hrefs = [...new Set(renderedHrefs.filter(href => href && /exercise/i.test(href)))];
         item.reviewTransferLinks = [];
         for (const href of hrefs) {
-          if (!href || !/exercise/i.test(href)) continue;
           const target = new URL(href, page.url());
           const response = await page.request.get(target.href);
           const html = await response.text();
