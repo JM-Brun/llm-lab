@@ -1540,17 +1540,17 @@ async function runCase(testCase, caseIndex) {
       // #2188: exercise the Review-specific mobile table and every generated
       // cross-stage transfer destination. The source contract remains canonical;
       // this checks that its rendered links resolve in the published projection.
-      const comparisonHeading = page.getByRole("heading", {
-        name: lang === "fr" ? "Comparer les usages" : "Compare the uses",
-        exact: true,
+      // The generated heading is visually styled but is not consistently
+      // exposed as a semantic heading in Quarto's rendered projection.
+      // Identify the comparison table by its stable first-column header instead.
+      const firstColumnLabel = lang === "fr" ? "Étape" : "Stage";
+      const comparisonTables = page.locator("main table").filter({
+        has: page.getByRole("columnheader", { name: firstColumnLabel, exact: true }),
       });
-      if (await comparisonHeading.count() !== 1) {
-        throw new Error("Review route comparison heading is missing or ambiguous");
+      if (await comparisonTables.count() !== 1) {
+        throw new Error("Review route comparison table is missing or ambiguous");
       }
-      const comparisonTable = comparisonHeading.locator("xpath=following::table[1]");
-      if (await comparisonTable.count() !== 1) {
-        throw new Error("Review route comparison table is missing");
-      }
+      const comparisonTable = comparisonTables.first();
       if (label === "mobile") {
         item.reviewTableScroll = await comparisonTable.evaluate(table => {
           const candidates = [table, ...function* () {
