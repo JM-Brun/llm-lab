@@ -1634,6 +1634,48 @@ async function runCase(testCase, caseIndex) {
         if (item.reviewTransferLinks.length !== 11) {
           throw new Error("Review route must render exactly 11 cross-stage transfer links; observed " + item.reviewTransferLinks.length);
         }
+
+        // #2188: verify that a reader can move from Review to the canonical
+        // Understand route and return through the same language's sidebar.
+        // Keep this desktop-only: the mobile navigation disclosure is owned
+        // by the separate menu/accessibility review.
+        if (label === "desktop") {
+          const switchPage = await page.context().newPage();
+          try {
+            await switchPage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+            const overviewLink = switchPage.locator('#quarto-sidebar a[href$="llm-overview.html"]');
+            const reviewLink = switchPage.locator('#quarto-sidebar a[href$="review-path.html"]');
+            item.reviewRouteSwitch = {
+              overviewLinkCount: await overviewLink.count(),
+              reviewLinkCount: await reviewLink.count(),
+              steps: [],
+            };
+            if (item.reviewRouteSwitch.overviewLinkCount !== 1 ||
+                item.reviewRouteSwitch.reviewLinkCount !== 1) {
+              throw new Error("Review/Understand sidebar switch must expose one canonical link to each route");
+            }
+
+            await overviewLink.click();
+            await switchPage.waitForURL(
+              target => target.pathname.endsWith(`/${lang}/llm-overview.html`),
+              { timeout: 5000 }
+            );
+            item.reviewRouteSwitch.steps.push({ destination: "understand", url: switchPage.url() });
+
+            const returnLink = switchPage.locator('#quarto-sidebar a[href$="review-path.html"]');
+            if (await returnLink.count() !== 1) {
+              throw new Error("Understand sidebar must expose exactly one link back to Review");
+            }
+            await returnLink.click();
+            await switchPage.waitForURL(
+              target => target.pathname.endsWith(`/${lang}/review-path.html`),
+              { timeout: 5000 }
+            );
+            item.reviewRouteSwitch.steps.push({ destination: "review", url: switchPage.url() });
+          } finally {
+            await switchPage.close();
+          }
+        }
       }
     }
 
