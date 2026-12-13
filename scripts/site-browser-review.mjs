@@ -21,6 +21,11 @@ const visualCases = [
   { lang: "fr", viewport: { width: 390, height: 844 }, label: "mobile", theme: "light" },
 ];
 
+const logitsDiagramCases = [
+  ...visualCases,
+  { lang: "en", viewport: { width: 768, height: 1024 }, label: "tablet", theme: "light" },
+  { lang: "fr", viewport: { width: 768, height: 1024 }, label: "tablet", theme: "light" },
+];
 const routeContextCases = visualCases.filter(testCase => testCase.theme === "light" && testCase.label === "desktop");
 const representationResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
 const transformerOverviewResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
