@@ -199,7 +199,7 @@ model:
 
 ### 2.1 État des modélisations individuelles
 
-État vérifié sur `main` le 9 décembre 2026. La présence d'un modèle individuel ne vaut ni validation de la leçon associée ni approbation éditoriale de son propriétaire.
+État vérifié sur `main` le 13 décembre 2026. La présence d'un modèle individuel ne vaut ni validation de la leçon associée ni approbation éditoriale de son propriétaire.
 
 | Porte(s) | Modèle individuel ou décision de réutilisation | État et réserve |
 |---|---|---|
@@ -208,7 +208,7 @@ model:
 | 05 | Réutilisation de `contextualized-representations-advanced` FR/EN ; les deux pages contiennent déjà le contraste contrôlé `bank`, à position fixe, avec continuation future masquée. Aucun modèle individuel distinct n'est nécessaire pour l'audit actuel. | Seule la décision explicite du propriétaire sur la réutilisation autonome et le périmètre reste ouverte dans #1669 ; ne pas créer de doublon. |
 | 06 | `day-06-model.md`, intégré par [PR #2165](https://github.com/JM-Brun/llm-lab/pull/2165). | Présent sur `main`. |
 | 07 | Réutilisation de `queries-keys-values` recommandée ; destination actuelle du manifeste dans Understand. | Exception à arbitrer par rapport au contrat de collection qui oriente normalement vers une histoire Deepen ; ne pas modifier le manifeste sans décision propriétaire. |
-| 08 | Réutilisation de la page canonique sur les distributions / histogrammes recommandée. | Pas de modèle distinct à créer par défaut ; décision de réutilisation à confirmer. |
+| 08 | `day-08-model.md`, proposé dans [PR #2246](https://github.com/JM-Brun/llm-lab/pull/2246), pour la page Deepen `attention-score-scaling` FR/EN. | Modèle Content / Meta préparé à partir des sources existantes ; page publiée mais `page_status: reuse-audit`. L'acceptation explicite de la réutilisation reste à décider ; la PR documentaire ne change aucun statut. |
 | 09 | Réutilisation de `decoding-strategies` sauf si l'objectif distinct exige la reconstruction explicite de Gibbs/Boltzmann, de la fonction de partition et de l'identité entropie-énergie libre. | Arbitrage de périmètre propriétaire requis avant de créer une page ou un modèle séparé. |
 | 10 | Réutilisation de `causal-masking` ; l'expérience de dépendance par retrait d'une entrée de masque relève plutôt de Practice. | Pas de modèle Deepen autonome recommandé en l'état. |
 | 11–12 | `day-11-model.md` et `day-12-model.md`, intégrés par [PR #2168](https://github.com/JM-Brun/llm-lab/pull/2168) ; quatre brouillons Deepen FR/EN intégrés par [PR #2207](https://github.com/JM-Brun/llm-lab/pull/2207). | Création autorisée et intégrée à `main`. Audit visuel de PR #2207 : les captures ont révélé des formules absentes malgré le succès des contrôles automatiques ; la correction des délimiteurs Quarto et de la lisibilité mobile est suivie dans [PR #2208](https://github.com/JM-Brun/llm-lab/pull/2208). Les pages restent hors `project.render` et de la navigation publique jusqu'à validation du nouveau rendu et acceptation éditoriale. |
