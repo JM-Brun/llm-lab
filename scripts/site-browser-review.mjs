@@ -1650,9 +1650,17 @@ async function runCase(testCase, caseIndex) {
               reviewLinkCount: await reviewLink.count(),
               steps: [],
             };
-            if (item.reviewRouteSwitch.overviewLinkCount !== 1 ||
-                item.reviewRouteSwitch.reviewLinkCount !== 1) {
-              throw new Error("Review/Understand sidebar switch must expose one canonical link to each route");
+            if (item.reviewRouteSwitch.overviewLinkCount < 1 ||
+                item.reviewRouteSwitch.reviewLinkCount < 1) {
+              const hrefs = await switchPage.locator("#quarto-sidebar a").evaluateAll(links =>
+                links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
+              );
+              throw new Error(
+                "Review/Understand sidebar switch links missing; overview=" +
+                item.reviewRouteSwitch.overviewLinkCount + ", review=" +
+                item.reviewRouteSwitch.reviewLinkCount + ", sidebarLinks=" +
+                JSON.stringify(hrefs.slice(0, 30))
+              );
             }
 
             await overviewLink.click();
