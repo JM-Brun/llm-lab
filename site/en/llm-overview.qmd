@@ -31,7 +31,7 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 {{< include ../includes/generated-guided-context-en-llm-overview.qmd >}}
 
 ::: {.chapter-lead}
-The sentence “The cat chased the dog because it was fast” illustrates an ambiguity that context can help resolve. To trace the prediction loop, use a different prefix: “What have the Romans ever done for us?” From the text so far, the **language model** computes a probability distribution for the next token. A decoding rule selects a token, which is appended to the text before the next calculation. How does text become that prediction?
+The sentence “The cat chased the dog because it was fast.” illustrates an ambiguity that context can help resolve. To trace the prediction loop, use a different prefix: “What have the Romans ever done for us?” From the text so far, the **language model** computes a probability distribution for the next token. A decoding rule selects a token, which is appended to the text before the next calculation. How does text become that prediction?
 
 The response is built one token at a time. A language model trained at scale is a **large language model** (LLM).
 
