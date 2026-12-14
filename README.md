@@ -14,6 +14,7 @@ The aim is to learn from small, inspectable models and evidence, not to train a 
 - **Measure and challenge claims.** Define questions and baselines; record data provenance, configurations, seeds, metrics, compute costs, and limitations. Use counterexamples and failure analysis, and distinguish an illustration, a passing test, and an experimental result.
 - **Keep the public material complete and bilingual.** French and English should preserve the same claims and qualifications. The public lab must stand on its own even when general concepts are also developed in a separate private knowledge base; no private repository is a reading or build dependency.
 - **Respect provenance and reuse.** Cite the work that supports a claim, check rights for code, data, and figures, and avoid committing secrets, raw datasets, or model weights.
+- The concise project doctrine and its canonical references are collected in the [Project overview](docs/project-overview.md); detailed authoring rules live in the [contributor guiding principles](docs/contributor-guiding-principles.md).
 
 ## Start here
 
