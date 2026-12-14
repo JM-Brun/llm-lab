@@ -38,15 +38,6 @@ Now consider “They built roads.” Who does **they** refer to in this exchange
 
 You have understood this step if you can distinguish **the identity of the initial vector**, **context-dependent information built by the Transformer**, and **the interpretation of a reference in the dialogue**. The same initial vector does not force identical hidden states; this example also does not prove that one attention head alone resolves reference.
 
-Now consider the translated phrasing “As for me, I don't think there is a good or bad situation.” Who do “me” and “I” refer to? Why does this reference not mean the initial embedding lookup already contains the information?
-
-<details>
-<summary>Show the reasoning</summary>
-
-Both pronouns refer to the speaker. Their relationship is interpreted from the sequence and its context; it is not a separate fact stored in the initial embedding lookup.
-
-</details>
-
 ## Which change can reach the current state? {#ex-contextualization-causal-boundary}
 
 In a causal GPT with fixed parameters, consider three sequences of token IDs: `[A, X, U]`, `[B, X, U]`, and `[A, X, V]`. Inspect the second position, occupied by `X`, in all three sequences. Position indices match and the forward pass is deterministic.
