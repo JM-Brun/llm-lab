@@ -2080,6 +2080,12 @@ async function runCase(testCase, caseIndex) {
           disclosureOverflow.documentWidth > disclosureOverflow.viewportWidth + 1) {
         throw new Error("reopening the concept disclosure introduced horizontal overflow or failed");
       }
+      if (label === "desktop") {
+        const stageBox = await stageWithConcepts.boundingBox();
+        if (!stageBox || stageBox.width < 250) {
+          throw new Error("conceptual stage card is too narrow on desktop: " + JSON.stringify(stageBox));
+        }
+      }
       item.conceptualRouteDisclosure = {
         outerStageEnter: true,
         innerEnter: true,
