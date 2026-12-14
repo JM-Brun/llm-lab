@@ -157,7 +157,7 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
 def test_generation_candidate_probabilities_form_a_distribution() -> None:
     source = (ROOT / "site" / "fr" / "generation.qmd").read_text(encoding="utf-8")
     source = source.replace("\u00a0", " ")
-    assert "« scribe » 0,5 · « document » 0,3 · « rouleau » 0,2" in source
+    assert "« scribe » 0,5 · « document » 0,3 · « rouleau » 0,2" in source
     assert "« pronom » 0,6 · « chat » 0,2 · « chien » 0,2" not in source
 
 
