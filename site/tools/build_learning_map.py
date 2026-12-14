@@ -1429,15 +1429,28 @@ def render_stage_concept_relations(
         return []
 
     fr = language == "fr"
-    note = (
-        "Seul le type de relation « prérequis » exprime une dépendance d’apprentissage ; "
-        "les autres relations décrivent d’autres liens conceptuels et ne définissent pas "
-        "un ordre de lecture."
-        if fr
-        else "Only the “prerequisite” relation type expresses a learning dependency; "
-        "other relation types describe different conceptual links and do not define "
-        "a reading order."
-    )
+    learning_dependency_labels = [
+        escape_markdown_text(definition["label"])
+        for definition in relation_types.values()
+        if definition["learning_dependency"]
+    ]
+    if learning_dependency_labels:
+        dependency_names = " / ".join(learning_dependency_labels)
+        note = (
+            f"Les types « {dependency_names} » signalent une dépendance d’apprentissage ; "
+            "les autres relations décrivent d’autres liens conceptuels et ne définissent "
+            "pas un ordre de lecture."
+            if fr
+            else f"The {dependency_names} relation type(s) signal learning dependencies; "
+            "other relations describe different conceptual links and do not define "
+            "a reading order."
+        )
+    else:
+        note = (
+            "Ces relations décrivent des liens conceptuels, pas un ordre de lecture."
+            if fr
+            else "These relations describe conceptual links, not a reading order."
+        )
     lines: list[str] = []
     for relation in selected:
         source_id = relation["from"]
