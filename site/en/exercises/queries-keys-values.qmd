@@ -42,7 +42,7 @@ Q and K determine the attention weights; V supplies the vectors whose content is
 <details>
 <summary>Show the reasoning</summary>
 
-The query $Q$ at this position is compared with keys $K$ at all accessible positions, including those of the tokens for “lectern” and “scroll”. The weights derived from the scores then combine the values $V$. This computation does not guarantee that the head has correctly resolved coreference.
+The query $Q$ at this position is compared with keys $K$ at all accessible positions, including the position where “Caius Bonus” was mentioned. The weights derived from the scores then combine the values $V$. This computation does not guarantee that the head alone has correctly interpreted the pronoun.
 
 </details>
 
