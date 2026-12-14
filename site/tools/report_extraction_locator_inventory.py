@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from strict_yaml import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -77,7 +78,7 @@ def collect_inventory(root: Path = ROOT) -> dict[str, Any]:
 
     for path in files:
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = load_yaml(path)
         except OSError as exc:
             yaml_errors.append(_error_record(path, "file-read-failed", exc))
             continue
