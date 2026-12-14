@@ -1251,6 +1251,8 @@ class ConceptualVisit:
 
     page: ResolvedPage
     stage_id: str
+    object_ids: tuple[str, ...]
+    mobilized_ids: tuple[str, ...]
     objects: tuple[str, ...]
     mobilizes: tuple[str, ...]
     outcome: str
@@ -1319,6 +1321,8 @@ def resolve_conceptual_visits(
                 ConceptualVisit(
                     page=page,
                     stage_id=stage.id,
+                    object_ids=tuple(focus.objects),
+                    mobilized_ids=tuple(focus.mobilizes),
                     objects=tuple(resolve(ref, where, page.id) for ref in focus.objects),
                     mobilizes=tuple(resolve(ref, where) for ref in focus.mobilizes),
                     outcome=escape_markdown_text(getattr(focus.outcome, language)),
@@ -1407,6 +1411,7 @@ def render_global_conceptual_skeleton(
     language: str,
     lesson_contracts: dict[str, ResolvedLessonContract],
     concept_graph: dict[str, Any],
+    computational_nodes: list[dict[str, Any]],
 ) -> str:
     """Render the global stage spine and its explicitly authored branch relations."""
     if language not in {"fr", "en"}:
@@ -1420,7 +1425,7 @@ def render_global_conceptual_skeleton(
             ),
             "question": "Question",
             "result": "Résultat",
-            "concepts": "Repères mobilisés → objets étudiés",
+            "concepts": "Concepts",
             "signature": "Signature",
             "criterion": "Critère de lecture",
             "input": "Entrée applicative en amont",
@@ -1446,7 +1451,7 @@ def render_global_conceptual_skeleton(
             ),
             "question": "Question",
             "result": "Result",
-            "concepts": "Ideas mobilized → objects studied",
+            "concepts": "Concepts",
             "signature": "Signature",
             "criterion": "Reading criterion",
             "input": "Upstream application input",
@@ -1467,10 +1472,10 @@ def render_global_conceptual_skeleton(
     concepts_by_id = {item["id"]: item for item in concept_graph.get("concepts", [])}
     relation_types = concept_graph.get("concept_relation_types", {})
     concept_relations = concept_graph.get("concept_relations", [])
+    nodes_by_id = {node["id"]: node for node in computational_nodes}
 
     def concept_id_from_reference(reference: str) -> str | None:
-        match = re.search(r"learning-map\.html#mode=concepts&concept=([a-z0-9-]+)", reference)
-        return match.group(1) if match else None
+        return reference.removeprefix("concept:") if reference.startswith("concept:") else None
 
     lines = [
         '<section class="conceptual-route-spine" aria-label="'
@@ -1491,15 +1496,88 @@ def render_global_conceptual_skeleton(
         criterion = escape_markdown_text(getattr(overview.criterion, language))
         stage_visits = [visit for visit in visits if visit.stage_id == stage.id]
         stage_concepts: list[str] = []
-        concept_lines = []
-        concept_marker = "](learning-map.html#mode=concepts&concept="
+        concept_lines: list[str] = []
+        node_kind_labels = (
+            {
+                "operation": "Opérations",
+                "data": "Objets, états et paramètres",
+                "control": "Contraintes et contrôles",
+                "policy": "Politiques",
+            }
+            if language == "fr"
+            else {
+                "operation": "Operations",
+                "data": "Data, states and parameters",
+                "control": "Constraints and controls",
+                "policy": "Policies",
+            }
+        )
+        outcome_label = "Résultat d'apprentissage" if language == "fr" else "Learning outcome"
+
+        def resolved_labels_for_kind(
+            visit: ConceptualVisit, kind: str, *, mobilized: bool
+        ) -> list[str]:
+            references = visit.mobilized_ids if mobilized else visit.object_ids
+            resolved = visit.mobilizes if mobilized else visit.objects
+            labels_for_kind = []
+            for reference, label in zip(references, resolved, strict=True):
+                if not reference.startswith("node:"):
+                    continue
+                node_id = reference.removeprefix("node:")
+                node = nodes_by_id.get(node_id)
+                if node is None:
+                    raise ValueError(f"{stage.id}: missing computational node {node_id!r}")
+                if node["kind"] == kind:
+                    labels_for_kind.append(label)
+            return labels_for_kind
+
         for visit in stage_visits:
-            mobilized = " + ".join(visit.mobilizes)
-            studied = " + ".join(visit.objects)
-            concept_lines.append(f"- {mobilized} → {studied}" if mobilized else f"- {studied}")
-            for reference in (*visit.mobilizes, *visit.objects):
-                if concept_marker in reference and reference not in stage_concepts:
-                    stage_concepts.append(reference)
+            mobilized_concepts = [
+                label
+                for reference, label in zip(visit.mobilized_ids, visit.mobilizes, strict=True)
+                if reference.startswith("concept:")
+            ]
+            studied_concepts = [
+                label
+                for reference, label in zip(visit.object_ids, visit.objects, strict=True)
+                if reference.startswith("concept:")
+            ]
+            if mobilized_concepts or studied_concepts:
+                concept_chain = (
+                    f"{' + '.join(mobilized_concepts)} → {' + '.join(studied_concepts)}"
+                    if mobilized_concepts
+                    else " + ".join(studied_concepts)
+                )
+                concept_lines.append(f"- **{labels['concepts']} :** {concept_chain}")
+
+            for kind, kind_label in node_kind_labels.items():
+                mobilized_nodes = resolved_labels_for_kind(visit, kind, mobilized=True)
+                studied_nodes = resolved_labels_for_kind(visit, kind, mobilized=False)
+                if not mobilized_nodes and not studied_nodes:
+                    continue
+                node_chain = (
+                    f"{' + '.join(mobilized_nodes)} → {' + '.join(studied_nodes)}"
+                    if mobilized_nodes
+                    else " + ".join(studied_nodes)
+                )
+                separator = " :" if language == "fr" else ":"
+                concept_lines.append(f"- **{kind_label}{separator}** {node_chain}")
+
+            concept_lines.append(
+                f"- **{outcome_label} :** [{visit.outcome}]({visit.page.href})"
+                if language == "fr"
+                else f"- **{outcome_label}:** [{visit.outcome}]({visit.page.href})"
+            )
+
+            for reference in (*visit.mobilized_ids, *visit.object_ids):
+                concept_id = concept_id_from_reference(reference)
+                if concept_id is not None:
+                    concept_link = (
+                        f"[{escape_markdown_text(concepts_by_id[concept_id]['label'])}]"
+                        f"(learning-map.html#{concept_fragment(concept_id)})"
+                    )
+                    if concept_link not in stage_concepts:
+                        stage_concepts.append(concept_link)
         concept_labels = []
         for reference in stage_concepts:
             match = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", reference)
@@ -1510,7 +1588,7 @@ def render_global_conceptual_skeleton(
         stage_concept_ids: list[str] = []
         stage_pages_by_concept: dict[str, list[ResolvedPage]] = {}
         for visit in stage_visits:
-            for reference in (*visit.mobilizes, *visit.objects):
+            for reference in (*visit.mobilized_ids, *visit.object_ids):
                 concept_id = concept_id_from_reference(reference)
                 if concept_id is None or concept_id not in concepts_by_id:
                     continue
@@ -1699,6 +1777,7 @@ def render_conceptual_route(
     lesson_contracts: dict[str, ResolvedLessonContract],
     transitions: list[ResolvedGuidedRouteTransition] | None = None,
     concept_graph: dict[str, Any] | None = None,
+    computational_nodes: list[dict[str, Any]] | None = None,
 ) -> str:
     """Render the global conceptual spine, then the existing comparison and lesson details."""
     validate_route_projection(stages)
@@ -1730,6 +1809,7 @@ def render_conceptual_route(
                 language,
                 lesson_contracts,
                 concept_graph or {},
+                computational_nodes or [],
             ),
         ]
     )
@@ -2280,6 +2360,7 @@ def prepare_build(language: str) -> dict[Path, str]:
                 lesson_contracts,
                 guided_transitions,
                 concept_graph,
+                computation["nodes"],
             )
         )
     artifacts.update(
