@@ -88,6 +88,12 @@ The contract in [revision-resource-contract.md](revision-resource-contract.md) a
 
 The reader-facing Review route is a projection of the same nine-stage Understand curriculum, not a second curriculum. Preserve its stage/lesson traversal, primary synthesis aids, optional stops and aid→lesson semantics under #1541.
 
+### 4.2.1 Shared conceptual skeletons and revision resources
+
+A conceptual skeleton is the smallest faithful structure from which a subject's reasoning can be reconstructed. It serves both as a learner-facing revision view and as an author-facing high-level plan. It is not a short article, generic abstract, list of headings or a second curriculum. The shared [Conceptual skeleton contract](conceptual-skeleton-contract.md) defines its intellectual structure, scientific-fidelity rules and boundaries with synthesis, revision sheets, flashcards, visual recall, Practice and Deepen resources.
+
+Keep the formats distinct: the skeleton exposes the reasoning architecture; a synthesis recovers the central mechanism and result; a revision sheet is a compact reference; flashcards prompt precise active recall; visual recall asks the learner to reconstruct a relation or process; Practice requires application or transfer. Existing page/resource identities and the revision role contract remain authoritative. Do not introduce a new skeleton registry or metadata vocabulary merely to make every format look symmetrical.
+
 ### 4.3 Practice & experiment — application and transfer
 
 **Purpose:** move from recognition to problem solving, reconstruction, implementation and experimental reasoning.
