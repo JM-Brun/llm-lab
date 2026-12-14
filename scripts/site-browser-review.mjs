@@ -1668,7 +1668,7 @@ async function runCase(testCase, caseIndex) {
             async function revealSidebarLink(link) {
               for (let depth = 0; depth < 6 && !(await link.isVisible()); depth += 1) {
                 const toggle = link.locator(
-                  "xpath=ancestor::div[contains(@class,'sidebar-item')][.//button[@aria-expanded='false']][1] button[aria-expanded='false']"
+                  "xpath=ancestor::div[contains(@class,'sidebar-item')][.//button[@aria-expanded='false']][1]//button[@aria-expanded='false']"
                 ).first();
                 if (!(await toggle.count())) break;
                 await toggle.click();
