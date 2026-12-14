@@ -34,7 +34,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 **Préparation :** la [lecture guidée du schéma fondateur](transformer.qmd#lire-le-schema-fondateur-de-2017) et la [comparaison des architectures](transformer-architectures.qmd). Cet exercice vérifie la lecture du Transformer encodeur-décodeur de 2017 et sa distinction avec GPT décodeur seul.
 
-1. Dans le schéma original, identifiez les trois sous-couches d'attention et les flux de représentations auxquels elles s'appliquent.
+1. Décrivez les piles encodeur et décodeur, identifiez les trois sous-couches d'attention et indiquez où sont produits les scores de sortie.
 2. Pour l'attention encodeur-décodeur, indiquez la provenance de Q, K et V.
 3. Quelles positions le masque causal autorise-t-il pour une position donnée du décodeur ? En quoi cela diffère-t-il de l'auto-attention de l'encodeur ?
 4. Que signifie Add & Norm ? Comparez l'ordre Post-LN du schéma historique à l'ordre Pre-LN du bloc étudié dans LLM Lab.
@@ -53,7 +53,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 <details>
 <summary>Afficher le corrigé détaillé</summary>
 
-1. L'encodeur applique une auto-attention non causale à son flux d'entrée. Le décodeur applique une auto-attention masquée à son flux cible, puis une attention encodeur-décodeur qui relie les représentations du décodeur aux sorties de l'encodeur.
+1. L'encodeur reçoit les embeddings de la séquence source et l'information positionnelle, puis répète des blocs d'auto-attention non causale et de réseau feed-forward. Le décodeur reçoit les embeddings de la séquence cible décalée et l'information positionnelle, puis répète l'auto-attention masquée, l'attention encodeur-décodeur et le réseau feed-forward. Les trois sous-couches d'attention sont donc l'auto-attention de l'encodeur, l'auto-attention masquée du décodeur et l'attention croisée qui relie les représentations du décodeur aux sorties de l'encodeur. La projection linéaire finale produit les scores du vocabulaire.
 2. Dans l'attention encodeur-décodeur, Q provient des représentations du décodeur ; K et V proviennent des sorties de l'encodeur.
 3. À la position cible $t$, le masque causal autorise les positions précédentes et courante ($j \leq t$), mais exclut les positions futures. L'auto-attention de l'encodeur n'applique pas cette contrainte causale : chaque position d'entrée peut prendre en compte les autres positions de la séquence.
 4. Add & Norm désigne l'addition résiduelle et la normalisation. Dans le schéma de 2017, l'addition précède la normalisation (Post-LN). Dans le bloc Pre-LN de référence, la normalisation précède la sous-couche ; sa sortie est ensuite ajoutée au flux résiduel. Ces ordres ne sont pas interchangeables.
