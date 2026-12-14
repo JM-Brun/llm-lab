@@ -1,0 +1,203 @@
+schema_version: 1
+source_id: vincent-granville-new-dnn-architecture-minitwins
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The LinkedIn Pulse article body could not be retrieved directly. The available evidence is its user-supplied title and URL plus the BondingAI research overview retrieved through indexed web search."
+      - "The overview describes MiniTwins and makes a separate set of claims about a larger system called Twins. This is insufficient to reconstruct the LinkedIn article's complete argument or teaching sequence."
+    inferred_elements:
+      - "The distinction between an objective function, an optimizer and a neural-network architecture is an editorial reconstruction for later comparison, not a declared structure of the article."
+      - "The learning outcomes, prerequisites and reading route below are a bounded reviewer reconstruction from the accessible BondingAI overview. They are not attributed to the inaccessible LinkedIn article and do not claim to recover its teaching sequence."
+  source_graph:
+    nodes:
+      - {id: src-minitwins, kind: proposed-optimizer, description: "MiniTwins, presented as a deterministic gradient-free optimizer for high-dimensional objective functions.", locator: "BondingAI overview, About this paper"}
+      - {id: src-objective-landscape, kind: computational-object, description: "The noisy or non-differentiable objective landscapes on which MiniTwins is said to operate.", locator: "BondingAI overview, About this paper"}
+      - {id: src-twins, kind: proposed-training-system, description: "Twins, presented as a larger system intended for LLM pre-training without backpropagation.", locator: "BondingAI overview, Training that corrects itself"}
+      - {id: src-adamw, kind: baseline-optimizer, description: "AdamW, named by the overview as the intended alternative/baseline for Twins.", locator: "BondingAI overview, Training that corrects itself"}
+    edges:
+      - {from: src-minitwins, type: claimed-to-optimize, to: src-objective-landscape}
+      - {from: src-twins, type: presented-as-alternative-to, to: src-adamw}
+    interpretation: "Partial source-local reconstruction from the BondingAI overview only. These edges record the publisher's presentation, not independently established algorithmic properties or a formal architecture."
+  learning_outcomes:
+    - status: inferred
+      outcome: "Distinguish a model's forward computation, its objective function and the optimizer that proposes parameter updates."
+      basis: "Reviewer synthesis in the source review's Main technical distinction; the accessible overview names MiniTwins as an optimizer but does not state learner outcomes."
+    - status: inferred
+      outcome: "Distinguish gradient-based optimization from gradient-free search, without assuming that gradient-free methods eliminate objective-evaluation cost."
+      basis: "Reviewer synthesis in the source review's Main technical distinction; the overview's gradient-free characterization is publisher-reported and unverified."
+    - status: inferred
+      outcome: "Separate the overview's MiniTwins optimizer claims from its distinct, unverified claims about the proposed Twins LLM-training system."
+      basis: "The accessible BondingAI overview has separate sections for MiniTwins and Twins; this distinction is editorially inferred."
+    - status: inferred
+      outcome: "Identify the evidence needed to assess optimization benchmarks and an LLM-scale training claim; do not treat publisher-reported results as independently verified."
+      basis: "Reviewer synthesis of the missing evidence listed in the source review's Claims and evidence status table."
+  assumed_prerequisites:
+    - status: inferred
+      topic: "Basic familiarity with parameterized functions, objective or loss functions, and parameter optimization."
+      basis: "Reviewer-inferred from the conceptual distinction required to assess the overview; not stated as a prerequisite by the source."
+    - status: inferred
+      topic: "Familiarity with gradients and backpropagation is useful for understanding the proposed contrast."
+      basis: "Reviewer-inferred from the overview's contrast with backpropagation; not evidence that the source itself assumes this knowledge."
+  teaching_route:
+    - order: 1
+      section: "Evidence boundary"
+      function: establish-source-limitations
+      moves:
+        - "Record that the LinkedIn article body was unavailable."
+        - "Limit source-derived claims to the accessible BondingAI overview."
+        - "Keep publisher claims distinct from reviewer analysis."
+    - order: 2
+      section: "Model, objective and optimizer"
+      function: establish-training-components
+      moves:
+        - "Separate the model's forward computation from objective evaluation."
+        - "Separate differentiation from the optimizer update."
+        - "Avoid treating backpropagation as an optimizer."
+    - order: 3
+      section: "MiniTwins claims"
+      function: assess-gradient-free-optimization
+      moves:
+        - "Record the gradient-free characterization as an unverified publisher claim."
+        - "Identify missing update-rule, evaluation-budget and convergence evidence."
+        - "Keep the reported benchmarks separate from independently reproduced results."
+    - order: 4
+      section: "Twins LLM-training proposal"
+      function: assess-llm-scale-evidence
+      moves:
+        - "Treat the proposed Twins system separately from MiniTwins."
+        - "Identify missing architecture, training-run, compute and evaluation evidence."
+        - "Do not describe Twins as a demonstrated AdamW replacement."
+    - order: 5
+      section: "Editorial decision"
+      function: delimit-pedagogical-use
+      moves:
+        - "Retain the source as an optional research lead."
+        - "Defer learner-facing integration pending primary technical material and reproducible comparisons."
+  pedagogical_strengths:
+    - "The available overview foregrounds a useful comparison question: can parameter optimization be performed without explicitly computing gradients?"
+    - "It distinguishes a small-scale optimizer demonstration (MiniTwins) from a proposed LLM-training system (Twins), although the article's own exposition remains unavailable."
+  pedagogical_limits:
+    - "The original LinkedIn article text, its figures and its argument sequence were not inspected."
+    - "The available overview is promotional/research communication, not a tutorial with a recoverable learner route."
+    - "No derivation of the update rule, complexity analysis or reproducible code was inspected."
+  comparison:
+    dossier: docs/source-reviews/vincent-granville-minitwins-2026-12.md
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: [data/guided-route.yml, docs/learning-path.md]
+    decision: "Defer canonical changes. Retain the source as an optional research lead on gradient-free optimization; do not alter the core training route or optimizer concept until the algorithm and LLM-scale evidence are inspected."
+    structures_kept_separate: [source-semantic-graph, source-pedagogical-route, canonical-concept-graph, canonical-learning-routes, site-navigation]
+items:
+  - id: vincent-granville-new-dnn-architecture-minitwins:minitwins-gradient-free
+    kind: method
+    summary: "BondingAI presents MiniTwins as a deterministic optimizer that does not calculate gradients and is intended to optimize objective functions over dimensions ranging from 2 to 1,000,000."
+    locator: {type: section, value: "About this paper", label: "BondingAI MiniTwins research overview"}
+    evidence:
+      kind: author-presentation
+      confidence: unverified
+      scope: "The public BondingAI overview's description of MiniTwins."
+      assumptions: []
+      limitations:
+        - "The LinkedIn article body and the underlying paper were not directly inspected."
+        - "The update rule, evaluation count, convergence conditions and computational complexity are unknown."
+        - "The claim describes the author's presentation, not an independently verified result."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [method:gradient-free-optimization, topic:optimization]
+      concept_ids: [optimizer, gradient]
+    candidate_destinations:
+      pages: [fr/gradients, en/gradients, fr/training-loop, en/training-loop]
+      concepts: [optimizer, gradient]
+    disposition: defer
+    disposition_rationale: "Potentially useful as a contrast to gradient-based optimization, but the algorithm must be inspected and compared fairly before it can support a learner-facing explanation."
+
+  - id: vincent-granville-new-dnn-architecture-minitwins:one-million-dimensions
+    kind: benchmark
+    summary: "The BondingAI overview reports that MiniTwins handled a one-million-dimensional optimization problem in approximately 65 seconds on a CPU."
+    locator: {type: section, value: "Scale beyond SciPy's reach", label: "BondingAI MiniTwins research overview"}
+    evidence:
+      kind: author-reported-benchmark
+      confidence: unverified
+      scope: "One reported CPU benchmark at one million dimensions."
+      assumptions: []
+      limitations:
+        - "The objective function, hardware specification, implementation, evaluation budget and stopping criterion were not inspected."
+        - "No raw logs or independent reproduction are available in the inspected material."
+        - "Dimension alone is insufficient to characterize optimization difficulty."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [method:gradient-free-optimization, topic:high-dimensional-optimization]
+      concept_ids: [optimizer]
+    candidate_destinations:
+      pages: [fr/gradients, en/gradients]
+      concepts: [optimizer]
+    disposition: defer
+    disposition_rationale: "Keep as an author-reported result only. Do not compare it with other optimizers until the objective, evaluation budget and hardware are matched."
+
+  - id: vincent-granville-new-dnn-architecture-minitwins:ten-thousand-dimensions
+    kind: benchmark
+    summary: "The overview reports 0.17 seconds and a 90% loss reduction for MiniTwins at 10,000 dimensions; it reports 164 seconds for SciPy Powell on the same problem, with Powell reaching a 100% loss reduction."
+    locator: {type: section, value: "Key result", label: "BondingAI MiniTwins research overview; Table 5 is referenced"}
+    evidence:
+      kind: author-reported-benchmark
+      confidence: unverified
+      scope: "One reported 10,000-dimensional comparison between MiniTwins and SciPy Powell."
+      assumptions: []
+      limitations:
+        - "The table, objective definition, code, evaluation budget, tolerances and machine configuration were not inspected."
+        - "The reported outcomes are not equal: 90% versus 100% loss reduction. Runtime alone does not establish superior optimization quality."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [method:gradient-free-optimization, topic:benchmarking]
+      concept_ids: [optimizer]
+    candidate_destinations:
+      pages: [fr/gradients, en/gradients]
+      concepts: [optimizer]
+    disposition: defer
+    disposition_rationale: "The comparison is incomplete as presented in the indexed overview: runtime and achieved loss reduction differ. Require the underlying table and a matched-budget reproduction."
+
+  - id: vincent-granville-new-dnn-architecture-minitwins:twins-llm-training
+    kind: architecture
+    summary: "The BondingAI overview presents Twins as a larger system intended for LLM pre-training without backpropagation and as an alternative to AdamW."
+    locator: {type: section, value: "Training that corrects itself", label: "BondingAI MiniTwins research overview"}
+    evidence:
+      kind: author-claim
+      confidence: unverified
+      scope: "The overview's description of the proposed Twins system."
+      assumptions: []
+      limitations:
+        - "No model architecture, training corpus, parameter count, token count, training run, evaluation suite or checkpoint was inspected."
+        - "The overview says AdamW comparisons are forthcoming; no comparative result is available in the inspected material."
+        - "The claimed avoidance of quadratic layer-to-layer cost is not defined mathematically in the available text."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [architectures-mechanisms]
+      tags: [method:gradient-free-optimization, topic:llm-training]
+      concept_ids: [optimizer, gradient, training-loop]
+    candidate_destinations:
+      pages: [fr/training-loop, en/training-loop, fr/gradients, en/gradients]
+      concepts: [optimizer, gradient, training-loop]
+    disposition: defer
+    disposition_rationale: "This is the most consequential claim but also the least substantiated. Require primary technical documentation and a reproducible LLM-scale comparison before integration."
+
+  - id: vincent-granville-new-dnn-architecture-minitwins:optimization-vs-backpropagation
+    kind: misconception
+    summary: "The source lead motivates a useful distinction: backpropagation computes derivatives efficiently, whereas an optimizer uses available information to propose parameter updates. Gradient-free optimization removes the need to compute derivatives explicitly but does not remove the need to evaluate the objective or pay for search."
+    locator: {type: editorial-analysis, value: "Synthesis based on the source's gradient-free claim; not a direct quotation or claim made explicitly in the inaccessible LinkedIn article"}
+    evidence:
+      kind: reviewer-analysis
+      confidence: established
+      scope: "General mathematical distinction used to interpret the source's proposal."
+      assumptions: ["The objective function can be evaluated for candidate parameter values."]
+      limitations: ["This is an editorial clarification, not a source-derived result about MiniTwins or Twins."]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:optimization, method:gradient-free-optimization, topic:backpropagation]
+      concept_ids: [optimizer, gradient, training-loop]
+    candidate_destinations:
+      pages: [fr/gradients, en/gradients, fr/training-loop, en/training-loop]
+      concepts: [optimizer, gradient, training-loop]
+    disposition: defer
+    disposition_rationale: "This distinction is already implicit in the canonical gradient-based training explanation; assess whether a bounded contrast improves the lesson after the exact current page comparison."

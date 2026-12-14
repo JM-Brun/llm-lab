@@ -30,12 +30,12 @@ tags: ["type:concept-lesson", "destination:understand", "topic:inference-generat
 {{< include ../includes/generated-guided-context-en-generation.qmd >}}
 
 ::: {.chapter-lead}
-Start with “Otis moved the lectern beside the scroll because it was blocking the passage.” The model's first prediction assigns 0.6 to “The” and 0.2 to “It”. A table of probabilities is not yet an answer. How do we get from one to the other?
+Start with “What have the Romans ever done for us?” The model's first prediction assigns 0.6 to “They” and 0.2 to “The”. A table of probabilities is not yet an answer. How do we get from one to the other?
 
 By repeating four moves: predict, select, feed back, then continue or stop. This loop is **autoregressive generation**. While it runs, the model's parameters do not change: producing a response is not learning.
 :::
 
-**Prefix supplied:** “Otis moved the lectern beside the scroll because it was blocking the passage.” **Continuation followed here:** “The pronoun ‘it’ can refer to either the lectern or the scroll.” This is an illustrative continuation, not a model output; its tokens are appended one at a time.
+**Prefix supplied:** “What have the Romans ever done for us?” **Continuation followed here:** “They built roads.” This is an illustrative continuation, not a model output or a film quotation; its tokens are appended one at a time.
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
 - **The model computes, a rule chooses.** The model supplies a distribution over the next token. A decoding rule, outside the network, draws a single token from it.
@@ -53,23 +53,23 @@ Let us follow three turns of the loop. The probabilities are made up, as in the 
 <ol class="list-group list-group-numbered mb-3" data-generation-trace role="list">
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>Otis moved the lectern beside the scroll because it was blocking the passage.</span></p>
-      <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“The” 0.6 · “It” 0.2 · “This” 0.1 · “But” 0.1</span></p>
-      <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“The”</span></p>
+      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>What have the Romans ever done for us?</span></p>
+      <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“They” 0.6 · “The” 0.2 · “It” 0.1 · “But” 0.1</span></p>
+      <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“They”</span></p>
     </div>
   </li>
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>Otis moved the lectern beside the scroll because it was blocking the passage. <mark class="next-token-explorer__added">The</mark></span></p>
-      <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“pronoun” 0.5 · “lectern” 0.3 · “scroll” 0.2</span></p>
-      <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“pronoun”</span></p>
+      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>What have the Romans ever done for us? <mark class="next-token-explorer__added">They</mark></span></p>
+      <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“built” 0.5 · “did” 0.3 · “were” 0.2</span></p>
+      <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“built”</span></p>
     </div>
   </li>
   <li class="list-group-item d-flex gap-2">
     <div>
-      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>Otis moved the lectern beside the scroll because it was blocking the passage. The <mark class="next-token-explorer__added">pronoun</mark></span></p>
-      <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“it” 0.8 · “refers” 0.1 · “could” 0.1</span></p>
-      <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“it”</span></p>
+      <p class="mb-1"><strong>Context</strong> <span data-generation-prefix>What have the Romans ever done for us? They <mark class="next-token-explorer__added">built</mark></span></p>
+      <p class="mb-1"><strong>Distribution (excerpt)</strong> <span data-generation-distribution>“roads” 0.8 · “aqueducts” 0.1 · “bridges” 0.1</span></p>
+      <p class="mb-0"><strong>Chosen token</strong> <span data-generation-choice>“roads”</span></p>
     </div>
   </li>
 </ol>

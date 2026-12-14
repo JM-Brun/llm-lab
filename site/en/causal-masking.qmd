@@ -63,7 +63,7 @@ Causal masking enforces an information rule: **the output at position $i$ must n
 
 When training a model to predict the next token, all positions in a sequence can be computed in parallel. Without a mask, however, a position's representation could use tokens that would not yet be known during generation. The mask makes parallel training compatible with the autoregressive objective.
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” assuming “it” is represented by one token, its position can attend to earlier tokens, including “lectern” and “scroll”, as well as its own token. It cannot attend to “was blocking the passage”, which comes later. If the whole sentence is present in a training sequence, the causal mask imposes the same limit at the pronoun position. At the final position, by contrast, the predicate has become accessible.
+In “What have the Romans ever done for us?”, consider the position of “Romans” (assuming a pedagogical segmentation in which it is one token). That position can attend to its preceding prefix, but not to later tokens such as “ever done for us”. At the final position, the whole question is accessible. The causal mask imposes this information boundary; it does not by itself determine how the sentence is interpreted.
 
 <span id="causal-mask-definition"></span>
 

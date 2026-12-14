@@ -17,6 +17,22 @@ It connects intuition, mathematics, readable implementations, tests and controll
 
 The public repository and site must remain independently understandable and buildable. Private repositories and external services are not reading or build dependencies.
 
+### Design principles
+
+LLM Lab is designed around a small set of complementary rules:
+
+- **Understand the mechanism, then reconstruct it.** Connect intuition, mathematical formulation, readable code, tests and controlled experiments. The goal is to explain a small language model end to end, not to train a production-scale model.
+- **Keep learning experiences distinct.** Understand builds the conceptual model; Build implements and verifies it; Practice applies and tests understanding; Deepen explores optional extensions; Stories provide independent editorial narratives. Review consolidates Understand and points back to its lessons; it is not another curriculum.
+- **Use a learning graph, not one compulsory chain.** Make essential prerequisites explicit, distinguish useful background from optional depth, and preserve the difference between conceptual order, computational dataflow and implementation dependencies.
+- **Give every page a clear learner purpose.** Use flexible page archetypes and progressive disclosure, not a mandatory template. Keep each page self-contained, synthesize rather than concatenate sources, and add a companion page, visual, exercise or interaction only when it answers a distinct question or improves understanding.
+- **Make reasoning reconstructible.** Conceptual skeletons expose the central question, mental model, reasoning chain, concepts, formal structure, distinctions, limits and links without replacing the full explanation.
+- **Use recurring examples with restraint.** A coherent narrative thread may reward recognition across lessons, but must remain implicit, independently understandable and subordinate to the scientific objective. French and English threads have their own source conventions.
+- **Ground claims in inspectable evidence.** State assumptions and limits; distinguish intuition, derivation, implementation, tests and empirical results. Keep examples, code and experiments reproducible where applicable.
+- **Build knowledge from sources rather than collect links.** Inspect and extract claims, compare and validate them, synthesize reusable knowledge, then integrate it into the appropriate learning space with provenance.
+- **Preserve bilingual and public completeness.** French and English must remain substantively equivalent. Public learning content must not depend on private repositories or undocumented external context.
+
+Detailed authoring and review rules: [Contributor guiding principles](contributor-guiding-principles.md) and [Reader experience and editorial method](reader-experience-and-editorial-method.md). The [Conceptual skeleton contract](conceptual-skeleton-contract.md) governs skeletons; the [source integration workflow](workflows/source-to-learning-system-integration.md) and [validation protocol](workflows/source-to-knowledge-validation.md) govern source-to-knowledge work.
+
 ## 2. What learners can explore
 
 The site has **five top-level spaces over a shared knowledge foundation**. They serve different purposes and do not form one mandatory linear sequence.

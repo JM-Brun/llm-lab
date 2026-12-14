@@ -37,12 +37,12 @@ The forbidden score is masked before softmax (conceptually set to $-\infty$): th
 
 </details>
 
-**Apply this to a sentence:** in a pedagogical word-level segmentation, can the position of “it” in “Otis moved the lectern beside the scroll because it was blocking the passage” attend to “was blocking the passage”? What information is already in its prefix?
+**Apply this to a sentence:** in “What have the Romans ever done for us?”, assume “Romans” is one token. At its position, can the model attend to the tokens “ever done for us”? Which part of the question is already in its prefix?
 
 <details>
 <summary>Show the reasoning</summary>
 
-No. It can attend to preceding tokens, including those for “lectern” and “scroll”, and to its own token. It cannot attend to “was blocking the passage”, which comes later. At the final position, the predicate is accessible. The mask imposes this information boundary; it does not select the pronoun's antecedent.
+No. It can attend to the prefix up to “Romans” and to that token itself, but not to later tokens, including “ever done for us”. At the final position, the whole question is accessible. The mask imposes this information boundary.
 
 </details>
 

@@ -2767,10 +2767,10 @@ async function runCase(testCase, caseIndex) {
           }
           const visibleDistribution = await readDistribution();
           if (turn.distribution.length < 2 || JSON.stringify(visibleDistribution) !== JSON.stringify(turn.distribution)) {
-            throw new Error("the displayed distribution differs from the generation lesson");
+            throw new Error("the displayed distribution differs from the generation lesson: explorer=" + JSON.stringify(visibleDistribution) + ", lesson=" + JSON.stringify(turn.distribution));
           }
           if (normalizePrefix(await currentPrefix()) !== normalizePrefix(turn.prefix)) {
-            throw new Error("the displayed prefix differs from the generation lesson");
+            throw new Error("the displayed prefix differs from the generation lesson: explorer=" + JSON.stringify(await currentPrefix()) + ", lesson=" + JSON.stringify(turn.prefix));
           }
           if (index > 0) await page.keyboard.press("Tab");
           if (!(await firstCandidateIsFocused())) throw new Error("the next turn is not reachable by keyboard");
@@ -2798,8 +2798,10 @@ async function runCase(testCase, caseIndex) {
           throw new Error("restart did not restore the initial state and focus");
         }
 
-        await candidate.nth(1).click();
-        const alternative = turns[0].distribution[1][0];
+        const alternative = lang === "fr" ? "Il" : "It";
+        const alternativeIndex = turns[0].distribution.findIndex(([token]) => token === alternative);
+        if (alternativeIndex < 0) throw new Error("the alternative branch token is missing from the worked distribution");
+        await candidate.nth(alternativeIndex).click();
         const staticAlternative = await explorer.locator(`[lang="${lang}"] [data-alternative-distribution]`).textContent();
         const alternativeDistribution = [...staticAlternative.matchAll(/[«“]([^»”]+)[»”]\s+(\d[,.]\d)/g)]
           .map(([, token, probability]) => [token.trim(), probability]);
@@ -2822,8 +2824,12 @@ async function runCase(testCase, caseIndex) {
           throw new Error("the alternative worked branch must end after its second token");
         }
         await reset.click();
-        await candidate.nth(2).click();
-        const unworked = turns[0].distribution[2][0];
+        const unknownIndex = turns[0].distribution.findIndex(
+          ([token], index) => index > 0 && token !== alternative
+        );
+        if (unknownIndex < 0) throw new Error("the unworked branch token is missing from the first distribution");
+        await candidate.nth(unknownIndex).click();
+        const unworked = turns[0].distribution[unknownIndex][0];
         const unknown = lang === "fr" ? "ce nouveau préfixe" : "this new prefix";
         if (!(await currentPrefix()).endsWith(unworked) || await candidate.count() ||
             !(await status.textContent()).includes(unknown)) {
