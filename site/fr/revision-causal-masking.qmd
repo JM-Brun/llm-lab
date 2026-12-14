@@ -42,7 +42,7 @@ La cible est D. Le masque causal autorise A, B et C, qui reçoivent chacun un po
 
 </details>
 
-Dans « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage », en supposant que le tokenizer encode « il » par un token, celui-ci peut-il consulter « gênait le passage » à sa position ?
+Dans « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation », en supposant que « bonne » forme un token, celui-ci peut-il consulter « ou de mauvaise situation » à sa position ?
 
 <details>
 <summary>Afficher la réponse</summary>

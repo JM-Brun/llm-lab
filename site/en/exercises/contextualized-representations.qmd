@@ -34,18 +34,9 @@ Consider the two occurrences of **Romans** in “What have the Romans ever done 
 2. Must their hidden states after the Transformer layers be identical? Explain what the different surrounding sequences can contribute.
 3. Which parts of the computation can use the surrounding words, and which part—the lookup itself—cannot?
 
-Now consider “They built roads.” Who does **they** refer to in this exchange? Why does resolving that reference not mean the initial embedding lookup already contained the answer?
+As a short illustrative continuation of that question, consider “They built roads.” Who does **they** refer to? This is a constructed teaching example, not a film quotation. Why does resolving that reference not mean the initial embedding lookup already contained the answer?
 
 You have understood this step if you can distinguish **the identity of the initial vector**, **context-dependent information built by the Transformer**, and **the interpretation of a reference in the dialogue**. The same initial vector does not force identical hidden states; this example also does not prove that one attention head alone resolves reference.
-
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” assume “it” is represented by one token. Which context items are accessible at its position? Is the predicate “was blocking the passage” already visible?
-
-<details>
-<summary>Show the reasoning</summary>
-
-The tokens for “lectern” and “scroll” precede the pronoun and therefore belong to its accessible prefix. “Was blocking the passage” comes later and is not visible at that position. It becomes accessible at later positions. The causal mask sets this boundary without guaranteeing coreference resolution.
-
-</details>
 
 ## Which change can reach the current state? {#ex-contextualization-causal-boundary}
 

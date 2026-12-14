@@ -41,12 +41,12 @@ Modifier V peut changer la somme pondérée. Les poids dépendent des scores cal
 
 </details>
 
-Dans « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage », que calcule la requête à la position de « il » ? Et que ne permet pas de conclure la sortie de la tête ?
+Dans « C'est lui qui est le mieux placé pour répondre », que calcule la requête à la position de « lui » ? Et que ne permet pas de conclure la sortie de la tête ?
 
 <details>
 <summary>Afficher la réponse</summary>
 
-La requête est comparée aux clés de toutes les positions accessibles, dont celles des tokens correspondant à « pupitre » et « rouleau » ; les poids servent ensuite à agréger les valeurs. Cette sortie ne prouve pas, à elle seule, que le modèle a correctement résolu la coréférence.
+La requête est comparée aux clés de toutes les positions accessibles, notamment celle où « Caius Bonus » a été mentionné ; les poids servent ensuite à agréger les valeurs. Cette sortie ne prouve pas, à elle seule, que le modèle a correctement interprété le pronom.
 
 </details>
 

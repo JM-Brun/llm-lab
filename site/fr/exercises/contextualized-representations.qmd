@@ -38,14 +38,7 @@ Puis observez « moi je ne crois pas… » : à qui renvoient *moi* et *je* ? Po
 
 Vous avez compris cette étape si vous distinguez **identité du vecteur initial**, **information contextuelle construite par le Transformer** et **interprétation référentielle**. Le même ID initial ne garantit pas des états cachés identiques ; inversement, ce seul exemple ne prouve pas qu'une tête d'attention résout à elle seule la coréférence.
 
-Dans « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage », supposons que « il » corresponde à un token. À sa position, quels éléments du contexte sont accessibles ? Le prédicat « gênait le passage » l'est-il déjà ?
 
-<details>
-<summary>Afficher le raisonnement</summary>
-
-Les tokens correspondant à « pupitre » et « rouleau » précèdent le pronom et appartiennent donc à son préfixe accessible. « Gênait le passage » vient après et n'est pas visible à cette position. Il devient accessible aux positions suivantes. Le masque causal fixe cette frontière sans garantir la résolution de la coréférence.
-
-</details>
 
 ## Quel changement peut atteindre l'état courant ? {#ex-contextualization-causal-boundary}
 

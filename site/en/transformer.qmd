@@ -34,7 +34,7 @@ A **GPT** is a language model built around a **decoder-only Transformer**. The T
 
 This page first shows what that architecture looks like, then follows a forward pass through its blocks to the logits. It stops at the network output: converting logits into probabilities and selecting the next token belong to decoding, not to the Transformer's internal computation.
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” the token representations pass through the same stack of blocks, but each position has its own causal prefix available. A block's internal operations transform these states; they are not an extra stage applied after contextualization is complete.
+The word “Romans” appears in “What have the Romans ever done for us?” and “Where did the Romans build their roads?” The corresponding tokens pass through the same Transformer blocks, but each position has its own causal prefix available. A block's internal operations transform these states; they are not an extra stage applied after contextualization is complete.
 :::
 
 ::: {.callout-tip title="The Transformer in one minute" #revision-summary}
@@ -92,7 +92,7 @@ The previous lessons established how text becomes a sequence of IDs, then how th
 
 token IDs → initial representations → first-block input
 
-The prefix “It is a good situation, scribe?” then passes through the block stack before the model produces the next-token logits. The continuation is built through the generation loop; it is not written in advance in the prompt.
+The prefix “What have the Romans ever done for us?” then passes through the block stack before the model produces the next-token logits. The continuation is built through the generation loop; it is not written in advance in the prompt.
 
 <span id="transformer-block-anatomy"></span>
 

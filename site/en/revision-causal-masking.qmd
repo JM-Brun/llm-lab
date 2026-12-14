@@ -42,12 +42,12 @@ The target is D. The causal mask allows A, B and C, each of which gets weight $\
 
 </details>
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” can the token “it” attend to “was blocking the passage” at its own position?
+In “What have the Romans ever done for us?”, assuming “Romans” is one token, can it attend to “ever done for us” at its own position?
 
 <details>
 <summary>Show the answer</summary>
 
-No: the predicate comes after the pronoun. It becomes accessible at later positions, including the final position of the sentence.
+No: those tokens come after “Romans”. They become accessible at later positions, including the final position of the question.
 
 </details>
 

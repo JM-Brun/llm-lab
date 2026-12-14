@@ -55,10 +55,10 @@ The first example provides a local demonstration. The model can use it to produc
 The same pattern can demonstrate a coreference task:
 
 ```text
-Sentence: “Otis moved the lectern beside the scroll because it was blocking the passage.”
-Possible antecedents of “it”: the lectern; the scroll
+Sentence: “The Romans questioned the Judeans because they were suspicious.”
+Possible antecedents of “they”: the Romans; the Judeans
 
-Sentence: “Otis moved the scroll beside the lectern because it was blocking the passage.”
+Sentence: “The Judeans questioned the Romans because they were suspicious.”
 Possible antecedents of “it”:
 ```
 
