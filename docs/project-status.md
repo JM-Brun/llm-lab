@@ -39,7 +39,7 @@ Days 19–22 are technically integrated but still require their owner editorial 
 
 ### 5. Sources and supporting work
 
-- [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) owns provenance and locator reconciliation. The last verified baseline is 193 sources, 143 extraction files and 677 extraction items; refresh the full locator inventory before quoting current locator distributions. Preserve unknown dates/licences where evidence is absent.
+- [#1211](https://github.com/JM-Brun/llm-lab/issues/1211) owns provenance and locator reconciliation. The 193-source / 143-extraction-file / 677-item inventory is the verified 2026-12-04 baseline, not a current total. A fresh count of `data/sources.yml` on 2026-12-14 finds **196 canonical source records**. Extraction-file and extraction-item totals, locator distributions and destination coverage have not yet been recounted at this snapshot; refresh them before quoting current corpus-wide figures. The MiniTwins extraction added after the 2026-12-04 baseline is one known increment, not a substitute for the full recount. Preserve unknown dates/licences where evidence is absent.
 - [#1109](https://github.com/JM-Brun/llm-lab/issues/1109) owns decisions on the three existing synthesis-sheet candidates; [#280](https://github.com/JM-Brun/llm-lab/issues/280) owns incremental page-archetype convergence. Neither warrants a parallel inventory or a blanket template.
 - [#86](https://github.com/JM-Brun/llm-lab/issues/86), [#156](https://github.com/JM-Brun/llm-lab/issues/156) and [#163](https://github.com/JM-Brun/llm-lab/issues/163) retain source/resource curation, visual-asset rights and project-content licensing respectively.
 
