@@ -1385,7 +1385,10 @@ def render_prediction_use_comparison(
         else "On narrow screens, scroll the table horizontally to read all four columns."
     )
     output_lines = [
-        f'::: {{.table-responsive .review-use-comparison tabindex="0" role="region" aria-label="{region_label}"}}',
+        (
+            f'::: {{.table-responsive .review-use-comparison tabindex="0" role="region" '
+            f'aria-label="{region_label}"}}'
+        ),
         *lines,
         ":::",
         "",
