@@ -339,10 +339,10 @@ nodes:
   - id: block-update
     kind: operation
     role: transformer
-    labels: {fr: "Résidus, normalisation et MLP", en: "Residuals, normalization, and MLP"}
+    labels: {fr: "Sortie d'attention, résidus, normalisation et MLP", en: "Attention output, residuals, normalization, and MLP"}
     descriptions:
-      fr: "Combine la sortie d'attention avec les connexions résiduelles, la normalisation et le sous-réseau MLP."
-      en: "Combines the attention output with residual connections, normalization, and the MLP sublayer."
+      fr: "Combine la sortie d'attention avec l'entrée résiduelle, la normalisation et le sous-réseau MLP ; les opérations Q/K/V sont détaillées dans la vue du bloc Transformer."
+      en: "Combines the attention output with the residual input, normalization, and MLP; the Q/K/V operations are detailed in the Transformer-block view."
     branches: [shared-prediction, transformer-block]
     resources: [fr/transformer-block-walkthrough, en/transformer-block-walkthrough, fr/transformer-architectures, en/transformer-architectures]
   - id: contextualized-hidden-states
@@ -844,13 +844,14 @@ views:
     nodes: [raw-text-context, tokenization, tokens, token-vocabulary, token-id-encoding, token-ids, token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution]
     edges: [e-context-tokenization, e-tokenization-tokens, e-tokens-id-encoding, e-vocabulary-id-encoding, e-id-encoding-ids, e-ids-context, e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-vocabulary-distribution-support]
   - id: representation-pipeline
+    direction: TB
     branch: shared-prediction
     labels: {fr: "Pipeline des représentations", en: "Representation pipeline"}
     descriptions:
-      fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits."
-      en: "Details the path from IDs to initial states, then contextualized states and logits."
+      fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits. Le bloc résume l'attention ; la vue dédiée détaille Q/K/V et le masque causal."
+      en: "Details the path from IDs to initial states, then contextualized states and logits. The block summarizes attention; the dedicated view details Q/K/V and causal masking."
     nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-normalization-parameters, final-layer-normalization, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
-    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-contextualized, e-contextualized-final-normalization, e-final-normalization-parameters, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
+    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-residual, e-block-contextualized, e-contextualized-final-normalization, e-final-normalization-parameters, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
   - id: transformer-block
     branch: transformer-block
     labels: {fr: "Intérieur d'un bloc Transformer", en: "Inside a Transformer block"}
