@@ -1416,9 +1416,7 @@ def render_stage_concept_relations(
     language: str,
 ) -> list[str]:
     """Render only canonical concept relations whose endpoints occur in one stage."""
-    concept_ids = {
-        concept_id for visit in stage_visits for concept_id in visit.concept_ids
-    }
+    concept_ids = {concept_id for visit in stage_visits for concept_id in visit.concept_ids}
     concept_by_id = {concept["id"]: concept for concept in concepts}
     selected = [
         relation
@@ -1468,9 +1466,7 @@ def render_stage_concept_relations(
         rationale = relation.get("rationale")
         explanation = f" — {escape_markdown_text(rationale)}" if rationale else ""
         relation_label = escape_markdown_text(relation_type["label"])
-        lines.append(
-            f"- {source_link} — {relation_label} {arrow} {target_link}{explanation}"
-        )
+        lines.append(f"- {source_link} — {relation_label} {arrow} {target_link}{explanation}")
     lines.extend(["", note])
     return lines
 
@@ -1594,11 +1590,7 @@ def render_global_conceptual_skeleton(
                 "",
                 *concept_lines,
                 "",
-                *(
-                    [f"**{labels['relations']}.**", "", *relation_lines]
-                    if relation_lines
-                    else []
-                ),
+                *([f"**{labels['relations']}.**", "", *relation_lines] if relation_lines else []),
                 "",
                 f"**{labels['signature']}.**",
                 "",
