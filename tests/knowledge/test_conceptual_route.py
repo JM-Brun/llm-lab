@@ -141,6 +141,15 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     )
     assert all(f'href="{href}"' in branches for href in branch_hrefs)
 
+    bridges = projection.split('<section class="conceptual-route-bridges"', 1)[1].split(
+        "</section>", 1
+    )[0]
+    bridge_label = "contribue à" if language == "fr" else "contributes to"
+    assert bridge_label in bridges
+    assert "conditional-distribution" in bridges
+    assert "sequence-likelihood" in bridges
+    assert ("ne signifient pas tous" if language == "fr" else "do not all mean") in bridges
+
     uses = projection.split('<details class="conceptual-route-uses">', 1)[1].split("</details>", 1)[
         0
     ]

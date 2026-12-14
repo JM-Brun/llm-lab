@@ -1496,6 +1496,33 @@ a.concept-link:focus-visible {
 }
 .conceptual-route-branches > ul > li > p:last-child { margin-bottom: 0; }
 
+.conceptual-route-bridges {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid #D5DED8;
+  border-left: 4px solid #647B6B;
+  border-radius: .6rem;
+  background: #FBFCFB;
+}
+.conceptual-route-bridges > h4 {
+  margin: 0 0 .35rem;
+  color: #344C3B;
+}
+.conceptual-route-bridges > p {
+  margin: 0 0 .7rem;
+  color: #46564B;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.conceptual-route-bridges > ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.conceptual-route-bridges li {
+  margin: .4rem 0;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 900px) {
   .conceptual-route-spine > ol,
   .conceptual-route-branches > ul {
