@@ -22,7 +22,7 @@ def test_overview_views_are_expanded_but_deep_dive_views_remain_collapsed() -> N
     evaluation = MODULE["render_view"](REGISTRY, "evaluation", "fr")
 
     assert (
-        '::: {.callout-note .computational-graph-view '
+        "::: {.callout-note .computational-graph-view "
         '.computational-graph-view--persistent-spine title="Tronc computationnel"}'
     ) in persistent
     assert "flowchart TB" in persistent
