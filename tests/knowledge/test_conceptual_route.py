@@ -196,6 +196,7 @@ def test_conceptual_route_checks_the_reference_and_its_supporting_page(
     with pytest.raises(ValueError, match=message):
         resolve_conceptual_visits(stages, pages, concepts, nodes, "fr")
 
+
 def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarchy() -> None:
     styles = (ROOT / "site" / "styles.scss").read_text(encoding="utf-8")
 
