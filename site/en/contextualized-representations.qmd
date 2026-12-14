@@ -64,7 +64,7 @@ One qualification: a visible word is not guaranteed to correspond to one token. 
 
 The initial lookup is not the whole network input: the architecture must also handle position, and Transformer blocks then build states that depend on accessible context. Positional mechanisms vary across models; a position vector is therefore not always added directly to the embedding.
 
-In “Is that a good situation, scribe?” and “I don't think there is a good or bad situation,” the word “situation” appears in two contexts: the first refers to a job or occupation; the second, to circumstances. Assuming the same token ID for both occurrences, the initial lookup is identical, but the Transformer can build different states from their respective contexts.
+The two occurrences of “bank” in “The river bank eroded” and “The financial bank collapsed” illustrate the same distinction. Assuming a shared token ID and the same simplified position, the lookup is identical, but the accessible contexts differ; the Transformer can build different states.
 
  <figure id="fig-contextualized-embeddings">
   <picture>
