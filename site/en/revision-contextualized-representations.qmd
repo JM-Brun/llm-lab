@@ -50,7 +50,7 @@ With parameters and position fixed, can changing a token after the studied posit
 
 No. The causal mask prevents that position from accessing the future. A change to the accessible prefix can change its state.
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” assuming “it” is represented by one token, what can the state at that position use, and what information is not available yet?
+In “Is that a good situation, scribe?” and “I don't think there is a good or bad situation,” assume the tokenizer assigns the same ID to both occurrences of “situation”. Why can their contextualized representations differ?
 
 <details>
 <summary>Show the answer</summary>
