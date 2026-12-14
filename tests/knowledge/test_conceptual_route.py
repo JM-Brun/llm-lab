@@ -68,9 +68,15 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     if language == "fr":
         assert "Identifiant entier d'une entrée du vocabulaire" in spine
         assert "est prérequis pour" in spine
+        assert "**Opérations :**" in spine
+        assert "**Objets, états et paramètres :**" in spine
+        assert "**Résultat d'apprentissage :**" in spine
     else:
         assert "Integer identifier for a vocabulary entry" in spine
         assert "is a prerequisite for" in spine
+        assert "**Operations:**" in spine
+        assert "**Data, states and parameters:**" in spine
+        assert "**Learning outcome:**" in spine
     assert "revision-language-representation.html" in spine
 
     input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
