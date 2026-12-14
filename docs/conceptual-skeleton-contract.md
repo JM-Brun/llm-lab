@@ -23,7 +23,9 @@ The skeleton is a derived editorial representation, not a competing source of tr
 | Information | Canonical owner | Skeleton responsibility |
 |---|---|---|
 | Concept identity and semantic relations | `data/concepts.yml`, `data/domains.yml` | Reuse stable concepts and typed relations; do not redefine them |
-| Understand stages and lesson membership | `data/guided-route.yml` | Show the curriculum's conceptual progression without creating another route |
+| Computational operations and dataflow | `data/computational-graph.yml`, `docs/canonical-computational-spine.md` | Preserve operation order, data artifacts and typed operational branches; do not serialize sibling uses into one path |
+| Curriculum module scope and pedagogical dependencies | `docs/learning-path.md` | Preserve module boundaries and genuine pedagogical prerequisites; do not infer them from dataflow |
+| Understand stages and lesson membership | `data/guided-route.yml` | Show the reader-facing pedagogical progression without creating another route |
 | Lesson outcomes and synthesis mapping | `lesson_contracts` in `data/guided-route.yml` | Preserve each lesson's intended outcome and its primary synthesis destination |
 | Scientific explanation and evidence | Published lesson/story pages and validated source records | Point to the authoritative explanation and evidence |
 | Review traversal and revision roles | Existing Review projection and revision contracts | Present a revision-oriented view of the same curriculum |
@@ -77,7 +79,7 @@ A single artifact may serve more than one role only when those functions are gen
 
 ## 6. Use across LLM Lab
 
-- **Understand:** the global skeleton reconstructs the progression from the autoregressive prediction problem through input representation, Transformer computation, prediction and the distinct uses of the resulting conditional distribution. Lesson-level skeletons align with the canonical lesson outcomes.
+- **Understand:** the global skeleton must connect two complementary structures without conflating them. The **guided route** in `data/guided-route.yml` gives the pedagogical order (nine stages, including an early generation preview and later detailed treatment); the **computational spine** in `data/computational-graph.yml` and `docs/canonical-computational-spine.md` describes the actual input/forward computation and its typed branches. The shared path runs from text and token IDs through embedding lookup, positional information, Transformer-block operations, final states, logits and the conditional next-token distribution. Q/K/V are internal operations of each block, not a stage after final contextualized states. The distribution then supports distinct uses: generation selects and feeds back a generated token; observed-target scoring measures a target without updating parameters; evaluation applies scoring to held-out data and stops before updates; training aggregates target losses, differentiates and updates parameters. Context design is an application-level input operation performed before each model call, even though its lesson appears after the generation lesson in the pedagogical route. Keep the route order, computational dataflow and Build implementation dependencies distinct. Lesson-level skeletons align with canonical lesson outcomes.
 - **Review:** the revision route is a projection of the same curriculum. Synthesis pages and retrieval aids preserve stage and lesson order; they do not define a second curriculum.
 - **Build:** a skeleton may expose the implementation sequence and tensor/data contracts, but Build dependencies remain distinct from conceptual prerequisites.
 - **Practice:** skeletons may link to exercises and experiments; they do not absorb exercise collections or solutions.
