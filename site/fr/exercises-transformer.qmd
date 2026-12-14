@@ -32,41 +32,43 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 ### Exercice — Lire le Transformer original et le comparer à GPT (TF-D) {#ex-transformer-original-diagram}
 
-**Préparation :** la section [Lire aussi le schéma fondateur](transformer.qmd#historical-transformer-diagram) et la [comparaison des architectures](transformer-architectures.qmd). Cet exercice vérifie que vous savez lire le schéma encodeur-décodeur de 2017 sans le confondre avec le GPT décodeur seul.
+**Préparation :** la [lecture guidée du schéma fondateur](transformer.qmd#lire-le-schema-fondateur-de-2017) et la [comparaison des architectures](transformer-architectures.qmd). Cet exercice vérifie la lecture du Transformer encodeur-décodeur de 2017 et sa distinction avec GPT décodeur seul.
 
-1. Dans le schéma original, identifiez les trois sous-couches d'attention : auto-attention de l'encodeur, auto-attention masquée du décodeur et attention encodeur-décodeur.
+1. Dans le schéma original, identifiez les trois sous-couches d'attention et les flux de représentations auxquels elles s'appliquent.
 2. Pour l'attention encodeur-décodeur, indiquez la provenance de Q, K et V.
-3. Associez chacun des libellés suivants à son rôle : **Add & Norm**, **Feed Forward**, **Linear**, **Softmax**. Lequel produit les logits ? Lequel transforme ces scores en probabilités ?
-4. Quelles composantes du schéma original ne figurent pas dans un GPT décodeur seul ? Pourquoi ?
-5. Le schéma historique utilise-t-il le même placement de normalisation que le bloc pré-LN de la page LLM Lab ? Expliquez la différence en une phrase.
+3. Quelles positions le masque causal autorise-t-il pour une position donnée du décodeur ? En quoi cela diffère-t-il de l'auto-attention de l'encodeur ?
+4. Que signifie Add & Norm ? Comparez l'ordre Post-LN du schéma historique à l'ordre Pre-LN du bloc étudié dans LLM Lab.
+5. Quelles composantes du schéma original sont absentes de GPT décodeur seul ? Quelles opérations restent sous une forme adaptée ?
+6. Reconstruisez le trajet depuis les représentations d'entrée jusqu'au token ajouté au contexte. Distinguez le calcul des logits, leur conversion éventuelle en probabilités et la sélection du token.
 
 <details>
 <summary>Afficher les indices</summary>
 
-- Dans l'attention croisée, les deux sources de représentations sont différentes.
-- La projection linéaire vers le vocabulaire précède la softmax.
-- Le GPT décodeur seul n'a pas de flux encodeur séparé.
+- L'encodeur et le décodeur n'utilisent pas les mêmes flux dans l'attention encodeur-décodeur.
+- Le masque causal exclut les positions futures du décodeur ; l'encodeur peut traiter toutes les positions d'entrée.
+- La projection linéaire vers le vocabulaire produit les logits ; la sélection du token vient après ce calcul.
 
 </details>
 
 <details>
 <summary>Afficher le corrigé détaillé</summary>
 
-1. L'encodeur possède une auto-attention non causale sur les positions de l'entrée ; le décodeur possède une auto-attention masquée causalement ; la troisième sous-couche est l'attention croisée entre décodeur et sorties de l'encodeur.
-2. Q vient des représentations du décodeur ; K et V viennent des sorties de l'encodeur.
-3. Add & Norm désigne l'addition résiduelle suivie d'une normalisation ; Feed Forward est le MLP appliqué position par position ; Linear projette les états vers les scores du vocabulaire, les **logits** ; Softmax transforme ces logits en probabilités normalisées.
-4. Le GPT décodeur seul n'a ni pile d'encodeur distincte ni attention encodeur-décodeur, puisqu'il traite le préfixe disponible dans un seul flux de représentations avec attention causale. Il conserve une auto-attention causale, un MLP, des chemins résiduels et des normalisations.
-5. Le schéma de 2017 est post-LN : l'addition résiduelle précède la normalisation. Le bloc de référence illustré par LLM Lab est pré-LN : la normalisation précède la sous-couche, puis sa sortie est ajoutée au flux résiduel.
+1. L'encodeur applique une auto-attention non causale à son flux d'entrée. Le décodeur applique une auto-attention masquée à son flux cible, puis une attention encodeur-décodeur qui relie les représentations du décodeur aux sorties de l'encodeur.
+2. Dans l'attention encodeur-décodeur, Q provient des représentations du décodeur ; K et V proviennent des sorties de l'encodeur.
+3. À la position cible $t$, le masque causal autorise les positions précédentes et courante ($j \leq t$), mais exclut les positions futures. L'auto-attention de l'encodeur n'applique pas cette contrainte causale : chaque position d'entrée peut prendre en compte les autres positions de la séquence.
+4. Add & Norm désigne l'addition résiduelle et la normalisation. Dans le schéma de 2017, l'addition précède la normalisation (Post-LN). Dans le bloc Pre-LN de référence, la normalisation précède la sous-couche ; sa sortie est ensuite ajoutée au flux résiduel. Ces ordres ne sont pas interchangeables.
+5. GPT décodeur seul ne possède ni pile d'encodeur distincte ni attention encodeur-décodeur. Il conserve l'auto-attention causale, le MLP, les connexions résiduelles et la normalisation, puis projette les états vers le vocabulaire.
+6. Les représentations traversent les blocs du réseau, puis une projection linéaire produit les logits. Une softmax peut convertir ces scores en distribution de probabilités ; le mécanisme de décodage sélectionne alors un token, qui est ajouté au préfixe pour l'étape suivante. La sélection et l'ajout ne sont pas des opérations de la projection linéaire.
 
 **Erreurs fréquentes :**
 
-- Dire que Q, K et V viennent tous du même flux dans l'attention croisée.
-- Confondre logits et probabilités, ou placer la sélection du token dans la boîte Linear.
-- Dire que GPT est le schéma original auquel on aurait simplement retiré l'encodeur : il faut aussi expliquer le changement de flux et le masque causal.
-- Présenter post-LN et pré-LN comme deux noms du même ordre de calcul.
+- Dire que Q, K et V proviennent du même flux dans l'attention encodeur-décodeur.
+- Autoriser une position future dans l'auto-attention causale du décodeur.
+- Confondre logits et probabilités, ou placer la sélection du token dans la projection Linear.
+- Présenter GPT comme le schéma original auquel on aurait simplement retiré l'encodeur, sans expliquer le flux unique et le masque causal.
+- Traiter Post-LN et Pre-LN comme deux noms du même ordre de calcul.
 
 </details>
-
 
 <a id="exercice-tf-a-tracer-un-bloc-pre-ln-des-formes-a-la-normalisation"></a>
 
