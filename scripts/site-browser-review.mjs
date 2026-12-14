@@ -2048,8 +2048,9 @@ async function runCase(testCase, caseIndex) {
       };
 
       // #2116 / PR #2286: exercise the nested concept disclosure with native keyboard behavior.
-      const stageWithConcepts = page.locator(".conceptual-route-stage")
-        .filter({ has: page.locator("details.conceptual-route-concepts") }).first();
+      const stageWithConcepts = page.locator(
+        "details.conceptual-route-stage:has(details.conceptual-route-concepts)"
+      ).first();
       const stageSummary = stageWithConcepts.locator(":scope > summary");
       const conceptDisclosure = stageWithConcepts.locator("details.conceptual-route-concepts");
       const conceptSummary = conceptDisclosure.locator(":scope > summary");
@@ -2057,7 +2058,26 @@ async function runCase(testCase, caseIndex) {
           await stageWithConcepts.getAttribute("open") !== null ||
           await conceptDisclosure.getAttribute("open") !== null ||
           await stageSummary.count() !== 1 || await conceptSummary.count() !== 1) {
-        throw new Error("the first concept-bearing stage and its nested concept disclosure must both start collapsed");
+        const diagnostic = await page.evaluate(() => {
+          const stages = [...document.querySelectorAll("details.conceptual-route-stage")];
+          const candidates = stages.filter(stage => stage.querySelector("details.conceptual-route-concepts"));
+          const stage = candidates[0];
+          const concepts = stage?.querySelector("details.conceptual-route-concepts");
+          return {
+            stageCount: stages.length,
+            conceptBearingStageCount: candidates.length,
+            stageOpen: stage?.hasAttribute("open") ?? null,
+            nestedDisclosureCount: stage?.querySelectorAll("details.conceptual-route-concepts").length ?? 0,
+            nestedOpen: concepts?.hasAttribute("open") ?? null,
+            stageSummaryCount: stage?.querySelectorAll(":scope > summary").length ?? 0,
+            nestedSummaryCount: concepts?.querySelectorAll(":scope > summary").length ?? 0,
+            stageMarkup: stage?.outerHTML.slice(0, 900) ?? null,
+          };
+        });
+        throw new Error(
+          "the first concept-bearing stage and its nested concept disclosure must both start collapsed: " +
+          JSON.stringify(diagnostic)
+        );
       }
       // Use locator.press so Playwright focuses the native summary immediately
       // before dispatching the key. This avoids relying on a stale activeElement
