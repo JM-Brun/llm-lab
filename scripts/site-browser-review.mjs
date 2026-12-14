@@ -21,6 +21,11 @@ const visualCases = [
   { lang: "fr", viewport: { width: 390, height: 844 }, label: "mobile", theme: "light" },
 ];
 
+const logitsDiagramCases = [
+  ...visualCases,
+  { lang: "en", viewport: { width: 768, height: 1024 }, label: "tablet", theme: "light" },
+  { lang: "fr", viewport: { width: 768, height: 1024 }, label: "tablet", theme: "light" },
+];
 const routeContextCases = visualCases.filter(testCase => testCase.theme === "light" && testCase.label === "desktop");
 const representationResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
 const transformerOverviewResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
@@ -73,6 +78,11 @@ const cases = [
   ),
   ...visualCases.map(testCase => ({
     ...testCase, page: "llm-overview.html", kind: "spine-overview",
+  })),
+  // #1729: the representation-pipeline Mermaid diagram is embedded in Logits.
+  // Check its initial layout at desktop, tablet and mobile widths in both languages.
+  ...logitsDiagramCases.map(testCase => ({
+    ...testCase, page: "logits.html", kind: "logits-diagram",
   })),
 // PR #1507: review all three visual recall cards at desktop and mobile widths.
   ...visualCases.flatMap(testCase =>
@@ -2612,9 +2622,31 @@ async function runCase(testCase, caseIndex) {
     if (kind === "homepage" && pageErrors.length) {
       report.failures.push(`${pagePath}/${lang}/${label}/${theme}: uncaught page errors: ${pageErrors.join(" | ")}`);
     }
-    if (kind === "spine-overview" && consoleErrors.some(message => message.includes("translate(undefined, NaN)"))) {
+    if (["spine-overview", "logits-diagram"].includes(kind) && consoleErrors.some(message => message.includes("translate(undefined, NaN)"))) {
       const malformedSvgCount = (item.svgDiagnostics || []).reduce((count, svg) => count + svg.invalidTransforms.length, 0);
       report.failures.push(`${pagePath}/${lang}/${label}/${theme}: malformed SVG transforms (${malformedSvgCount} offending elements; see svgDiagnostics and consoleErrors)`);
+    }
+    if (kind === "logits-diagram") {
+      // The representation pipeline is the only Mermaid diagram on this page.
+      // Quarto renders Mermaid as an SVG carrying the mermaid-js class;
+      // it is not an SVG nested inside a .mermaid wrapper.
+      const diagram = page.locator("main svg.mermaid-js").first();
+      try {
+        await diagram.waitFor({ state: "visible", timeout: 10000 });
+        const bounds = await diagram.boundingBox();
+        if (!bounds || bounds.width <= 0 || bounds.height <= 0) {
+          throw new Error("representation-pipeline SVG has no rendered dimensions");
+        }
+        const invalidTransforms = await diagram.locator("g").evaluateAll(groups =>
+          groups.filter(group => /undefined|NaN/.test(group.getAttribute("transform") || "")).length
+        );
+        if (invalidTransforms) {
+          throw new Error(`${invalidTransforms} SVG groups have invalid transforms`);
+        }
+        item.logitsDiagram = { visible: true, width: bounds.width, height: bounds.height, invalidTransforms };
+      } catch (error) {
+        report.failures.push(`${pagePath}/${lang}/${label}/${theme}: representation-pipeline diagram failed to render: ${error.message}`);
+      }
     }
     const blockingAxe = (item.axe.violations || []).filter(v => ["aria-allowed-attr", "color-contrast", "nested-interactive"].includes(v.id));
     item.axe.blockingViolationCount = blockingAxe.length;
