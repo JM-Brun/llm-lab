@@ -64,6 +64,14 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     assert "learning-map.html#mode=concepts&concept=token-embedding" in spine
     criterion_label = "**Critère de lecture.**" if language == "fr" else "**Reading criterion.**"
     assert spine.count(criterion_label) == 9
+    assert '<details class="conceptual-route-concepts">' in spine
+    if language == "fr":
+        assert "Identifiant entier d'une entrée du vocabulaire" in spine
+        assert "est prérequis pour" in spine
+    else:
+        assert "Integer identifier for a vocabulary entry" in spine
+        assert "is a prerequisite for" in spine
+    assert "revision-language-representation.html" in spine
 
     input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
         "</aside>", 1
