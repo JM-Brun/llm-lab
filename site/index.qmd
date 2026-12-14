@@ -77,6 +77,7 @@ Deux parcours principaux et indépendants sont proposés : **comprendre théoriq
 <div class="learning-practice-links">
 <a href="fr/exercises.qmd">Exercices</a>
 <a href="fr/evaluation-experimentale.qmd">Évaluation expérimentale</a>
+<a href="fr/review-path.qmd">Fiches de révision</a>
 </div>
 </div>
 
