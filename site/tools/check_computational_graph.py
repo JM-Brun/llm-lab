@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from strict_yaml import load_yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "data" / "computational-graph.yml"
@@ -315,7 +316,7 @@ def validate_graph(data: Any, published_pages: set[str] | None = None) -> list[s
 def main() -> int:
     """Validate the checked-in computational graph."""
     try:
-        data = yaml.safe_load(REGISTRY.read_text(encoding="utf-8"))
+        data = load_yaml(REGISTRY)
     except (OSError, yaml.YAMLError) as exc:
         sys.stderr.write(f"Cannot read computational graph registry: {exc}\n")
         return 1
