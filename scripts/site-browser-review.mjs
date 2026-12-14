@@ -2628,9 +2628,9 @@ async function runCase(testCase, caseIndex) {
     }
     if (kind === "logits-diagram") {
       // The representation pipeline is the only Mermaid diagram on this page.
-      // Scope to the rendered SVG itself: Quarto's callout title is not a stable
-      // DOM boundary across the generated bilingual fragments.
-      const diagram = page.locator(".mermaid svg").first();
+      // Quarto renders Mermaid as an SVG carrying the mermaid-js class;
+      // it is not an SVG nested inside a .mermaid wrapper.
+      const diagram = page.locator("main svg.mermaid-js").first();
       try {
         await diagram.waitFor({ state: "visible", timeout: 10000 });
         const bounds = await diagram.boundingBox();
