@@ -2047,6 +2047,94 @@ async function runCase(testCase, caseIndex) {
         reviewRouteLabel,
       };
 
+      // #2116 / PR #2286: exercise the nested concept disclosure with native keyboard behavior.
+      const stageWithConcepts = page.locator(
+        "details.conceptual-route-stage:has(details.conceptual-route-concepts)"
+      ).first();
+      const stageSummary = stageWithConcepts.locator(":scope > summary");
+      const conceptDisclosure = stageWithConcepts.locator("details.conceptual-route-concepts");
+      const conceptSummary = conceptDisclosure.locator(":scope > summary");
+      if (await stageWithConcepts.count() !== 1 || await conceptDisclosure.count() !== 1 ||
+          await stageSummary.count() !== 1 || await conceptSummary.count() !== 1) {
+        throw new Error("the first concept-bearing stage must expose one outer and one nested summary");
+      }
+      // The map intentionally renders its orientation stage expanded. Normalize
+      // that legitimate initial state before testing keyboard opening, so the
+      // keyboard assertion measures the native disclosure rather than assuming
+      // a collapsed default that the page does not promise.
+      if (await stageWithConcepts.getAttribute("open") !== null) {
+        await stageSummary.click();
+      }
+      if (await stageWithConcepts.getAttribute("open") !== null ||
+          await conceptDisclosure.getAttribute("open") !== null) {
+        throw new Error("the outer stage and nested concept disclosure must be collapsed before keyboard testing");
+      }
+      // Use locator.press so Playwright focuses the native summary immediately
+      // before dispatching the key. This avoids relying on a stale activeElement
+      // after the preceding map assertions and keeps the test on real keyboard input.
+      await stageSummary.press("Enter");
+      if (await stageWithConcepts.getAttribute("open") === null || !(await conceptSummary.isVisible())) {
+        const state = await page.evaluate(() => ({
+          activeTag: document.activeElement?.tagName,
+          activeText: document.activeElement?.textContent?.trim().slice(0, 100),
+        }));
+        throw new Error("Enter did not open the outer stage and reveal its concept summary: " + JSON.stringify(state));
+      }
+      await conceptSummary.press("Enter");
+      if (await conceptDisclosure.getAttribute("open") === null) {
+        throw new Error("Enter did not open the nested concept disclosure");
+      }
+      await conceptSummary.press("Space");
+      if (await conceptDisclosure.getAttribute("open") !== null) {
+        throw new Error("Space did not close the nested concept disclosure");
+      }
+      await page.keyboard.press("Enter");
+      const disclosureOverflow = await page.evaluate(() => ({
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+      }));
+      if (await conceptDisclosure.getAttribute("open") === null ||
+          disclosureOverflow.documentWidth > disclosureOverflow.viewportWidth + 1) {
+        throw new Error("reopening the concept disclosure introduced horizontal overflow or failed");
+      }
+      if (label === "desktop") {
+        const stageBox = await stageWithConcepts.boundingBox();
+        if (!stageBox || stageBox.width < 250) {
+          throw new Error("conceptual stage card is too narrow on desktop: " + JSON.stringify(stageBox));
+        }
+      }
+      // Print must expose both closed disclosure levels; checking only the CSS source is insufficient.
+      await page.evaluate(() => {
+        document.querySelectorAll(".conceptual-route-spine details[open]").forEach(node => node.removeAttribute("open"));
+      });
+      await page.emulateMedia({ media: "print" });
+      const printDisclosure = await page.evaluate(() => {
+        const stage = document.querySelector(".conceptual-route-stage");
+        const concepts = stage?.querySelector("details.conceptual-route-concepts");
+        const visibleContent = details => {
+          const child = [...(details?.children || [])].find(node => node.tagName.toLowerCase() !== "summary");
+          return child ? getComputedStyle(child).display !== "none" : false;
+        };
+        return {
+          outerClosed: Boolean(stage && !stage.open),
+          innerClosed: Boolean(concepts && !concepts.open),
+          outerContentVisible: visibleContent(stage),
+          innerContentVisible: visibleContent(concepts),
+        };
+      });
+      await page.emulateMedia({ media: "screen" });
+      if (!printDisclosure.outerClosed || !printDisclosure.innerClosed ||
+          !printDisclosure.outerContentVisible || !printDisclosure.innerContentVisible) {
+        throw new Error("closed conceptual disclosures are not fully exposed in print: " + JSON.stringify(printDisclosure));
+      }
+      item.conceptualRouteDisclosure = {
+        outerStageEnter: true,
+        innerEnter: true,
+        innerSpaceClose: true,
+        innerEnterReopen: true,
+        horizontalOverflow: false,
+      };
+
       const mapSearch = page.locator("[data-map-search]");
       const expectedNoResults = lang === "fr"
         ? "Aucun résultat pour cette recherche."
