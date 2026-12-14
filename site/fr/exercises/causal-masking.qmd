@@ -42,7 +42,7 @@ Le score interdit est masqué avant le softmax (conceptuellement $-\infty$) : le
 <details>
 <summary>Afficher le raisonnement</summary>
 
-Non. Elle peut consulter les tokens précédents, dont ceux correspondant à « pupitre » et « rouleau », ainsi que son propre token. Elle ne peut pas consulter « gênait le passage », qui vient après. À la dernière position, le prédicat est accessible. Le masque impose cette frontière d'information ; il ne choisit pas l'antécédent du pronom.
+Non. Elle peut consulter le préfixe jusqu'à « bonne » et ce token lui-même, mais pas les tokens qui suivent, dont « ou de mauvaise situation ». À la dernière position, toute la proposition est accessible. Le masque impose cette frontière d'information ; il ne détermine pas l'interprétation du mot.
 
 </details>
 
