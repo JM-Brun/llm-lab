@@ -200,6 +200,9 @@ def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarch
     styles = (ROOT / "site" / "styles.scss").read_text(encoding="utf-8")
 
     assert ".conceptual-route-spine > ol" in styles
+    assert "grid-template-columns: repeat(3, minmax(0, 1fr));" in styles
+    assert "grid-template-columns: repeat(2, minmax(0, 1fr));" in styles
+    assert "grid-template-columns: 1fr;" in styles
     assert "counter-reset: conceptual-stage" in styles
     assert "counter-increment: conceptual-stage" in styles
     assert ".conceptual-route-stage > summary:focus-visible" in styles
