@@ -1255,6 +1255,7 @@ class ConceptualVisit:
     mobilizes: tuple[str, ...]
     outcome: str
     visit_label: str
+    concept_ids: tuple[str, ...]
 
 
 def resolve_conceptual_visits(
@@ -1323,6 +1324,13 @@ def resolve_conceptual_visits(
                     mobilizes=tuple(resolve(ref, where) for ref in focus.mobilizes),
                     outcome=escape_markdown_text(getattr(focus.outcome, language)),
                     visit_label=visit_labels[focus.visit],
+                    concept_ids=tuple(
+                        dict.fromkeys(
+                            reference.removeprefix("concept:")
+                            for reference in (*focus.objects, *focus.mobilizes)
+                            if reference.startswith("concept:")
+                        )
+                    ),
                 )
             )
     return visits
@@ -1400,11 +1408,71 @@ def render_prediction_use_comparison(
     return "\n".join(output_lines)
 
 
+def render_stage_concept_relations(
+    stage_visits: Sequence[ConceptualVisit],
+    concepts: Sequence[dict[str, Any]],
+    relations: Sequence[dict[str, Any]],
+    relation_types: dict[str, dict[str, Any]],
+    language: str,
+) -> list[str]:
+    """Render only canonical concept relations whose endpoints occur in one stage."""
+    concept_ids = {
+        concept_id for visit in stage_visits for concept_id in visit.concept_ids
+    }
+    concept_by_id = {concept["id"]: concept for concept in concepts}
+    selected = [
+        relation
+        for relation in relations
+        if relation["from"] in concept_ids and relation["to"] in concept_ids
+    ]
+    if not selected:
+        return []
+
+    fr = language == "fr"
+    heading = "Relations du registre conceptuel" if fr else "Concept-registry relations"
+    note = (
+        "Seule la relation de type « prérequis » exprime une dépendance d’apprentissage. "
+        "Les autres liens décrivent une relation structurelle, fonctionnelle ou représentative ; "
+        "aucun ne remplace l’ordre pédagogique global."
+        if fr
+        else "Only the “prerequisite” relation type expresses a learning dependency. "
+        "Other links describe structural, functional, or representational relationships; "
+        "none replaces the overall pedagogical order."
+    )
+    lines = [f"**{heading}**", ""]
+    for relation in selected:
+        source_id = relation["from"]
+        target_id = relation["to"]
+        source = concept_by_id[source_id]
+        target = concept_by_id[target_id]
+        relation_type = relation_types[relation["type"]]
+        arrow = "↔" if relation_type["direction"] == "symmetric" else "→"
+        source_link = (
+            f"[{escape_markdown_text(source['label'])}]"
+            f"(learning-map.html#{concept_fragment(source_id)})"
+        )
+        target_link = (
+            f"[{escape_markdown_text(target['label'])}]"
+            f"(learning-map.html#{concept_fragment(target_id)})"
+        )
+        rationale = relation.get("rationale")
+        explanation = f" — {escape_markdown_text(rationale)}" if rationale else ""
+        relation_label = escape_markdown_text(relation_type["label"])
+        lines.append(
+            f"- {source_link} — {relation_label} {arrow} {target_link}{explanation}"
+        )
+    lines.extend(["", note])
+    return lines
+
+
 def render_global_conceptual_skeleton(
     stages: list[ResolvedGuidedRouteStage],
     visits: list[ConceptualVisit],
     transitions: list[ResolvedGuidedRouteTransition],
     language: str,
+    concepts: Sequence[dict[str, Any]],
+    concept_relations: Sequence[dict[str, Any]],
+    relation_types: dict[str, dict[str, Any]],
 ) -> str:
     """Render the global stage spine and its explicitly authored branch relations."""
     if language not in {"fr", "en"}:
@@ -1419,6 +1487,7 @@ def render_global_conceptual_skeleton(
             "question": "Question",
             "result": "Résultat",
             "concepts": "Repères mobilisés → objets étudiés",
+            "relations": "Relations conceptuelles",
             "signature": "Signature",
             "criterion": "Critère de lecture",
             "input": "Entrée applicative en amont",
@@ -1445,6 +1514,7 @@ def render_global_conceptual_skeleton(
             "question": "Question",
             "result": "Result",
             "concepts": "Ideas mobilized → objects studied",
+            "relations": "Conceptual relations",
             "signature": "Signature",
             "criterion": "Reading criterion",
             "input": "Upstream application input",
@@ -1496,6 +1566,9 @@ def render_global_conceptual_skeleton(
             if match:
                 concept_labels.append(escape(match.group(1)))
         concept_summary = " · ".join(concept_labels) or result
+        relation_lines = render_stage_concept_relations(
+            stage_visits, concepts, concept_relations, relation_types, language
+        )
         lines.extend(
             [
                 "<li>",
@@ -1510,6 +1583,12 @@ def render_global_conceptual_skeleton(
                 f"**{labels['concepts']}.**",
                 "",
                 *concept_lines,
+                "",
+                *(
+                    [f"**{labels['relations']}.**", "", *relation_lines]
+                    if relation_lines
+                    else []
+                ),
                 "",
                 f"**{labels['signature']}.**",
                 "",
@@ -1599,6 +1678,7 @@ def render_conceptual_route(
     visits: list[ConceptualVisit],
     language: str,
     lesson_contracts: dict[str, ResolvedLessonContract],
+    concept_graph: dict[str, Any],
     transitions: list[ResolvedGuidedRouteTransition] | None = None,
 ) -> str:
     """Render the global conceptual spine, then the existing comparison and lesson details."""
@@ -1622,7 +1702,18 @@ def render_conceptual_route(
         lines.append(f"- **{french if fr else english}** · {parts}")
 
     lines.extend(
-        ["", render_global_conceptual_skeleton(stages, visits, transitions or [], language)]
+        [
+            "",
+            render_global_conceptual_skeleton(
+                stages,
+                visits,
+                transitions or [],
+                language,
+                concept_graph["concepts"],
+                concept_graph["concept_relations"],
+                concept_graph["concept_relation_types"],
+            ),
+        ]
     )
 
     summary = "Comparer les usages" if fr else "Compare uses"
@@ -2165,7 +2256,12 @@ def prepare_build(language: str) -> dict[Path, str]:
         )
         artifacts[SITE / "includes" / f"generated-conceptual-route-{language}.qmd"] = (
             render_conceptual_route(
-                guided_route, visits, language, lesson_contracts, guided_transitions
+                guided_route,
+                visits,
+                language,
+                lesson_contracts,
+                concept_graph,
+                guided_transitions,
             )
         )
     artifacts.update(
