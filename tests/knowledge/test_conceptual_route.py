@@ -54,9 +54,9 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     result_label = "**Résultat.**" if language == "fr" else "**Result.**"
     assert spine.count(result_label) == 9
     concepts_label = (
-        "**Repères mobilisés → objets étudiés.**"
+        "**Éléments mobilisés et étudiés.**"
         if language == "fr"
-        else "**Ideas mobilized → objects studied.**"
+        else "**Mobilized and studied elements.**"
     )
     assert spine.count(concepts_label) == 9
     assert spine.count("**Signature.**") == 9
