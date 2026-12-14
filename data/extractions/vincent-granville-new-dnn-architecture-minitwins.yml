@@ -8,6 +8,7 @@ pedagogical_model:
       - "The overview describes MiniTwins and makes a separate set of claims about a larger system called Twins. This is insufficient to reconstruct the LinkedIn article's complete argument or teaching sequence."
     inferred_elements:
       - "The distinction between an objective function, an optimizer and a neural-network architecture is an editorial reconstruction for later comparison, not a declared structure of the article."
+      - "The learning outcomes, prerequisites and reading route below are a bounded reviewer reconstruction from the accessible BondingAI overview. They are not attributed to the inaccessible LinkedIn article and do not claim to recover its teaching sequence."
   source_graph:
     nodes:
       - {id: src-minitwins, kind: proposed-optimizer, description: "MiniTwins, presented as a deterministic gradient-free optimizer for high-dimensional objective functions.", locator: "BondingAI overview, About this paper"}
@@ -18,9 +19,20 @@ pedagogical_model:
       - {from: src-minitwins, type: claimed-to-optimize, to: src-objective-landscape}
       - {from: src-twins, type: presented-as-alternative-to, to: src-adamw}
     interpretation: "Partial source-local reconstruction from the BondingAI overview only. These edges record the publisher's presentation, not independently established algorithmic properties or a formal architecture."
-  learning_outcomes: []
-  assumed_prerequisites: []
-  teaching_route: []
+  learning_outcomes:
+    - "Reviewer-inferred: distinguish a model's forward computation, its objective function and the optimizer that proposes parameter updates."
+    - "Reviewer-inferred: distinguish gradient-based optimization from the broader category of gradient-free search, without assuming that gradient-free methods eliminate objective-evaluation cost."
+    - "Reviewer-inferred: separate the overview's MiniTwins optimizer claims from its distinct, unverified claims about the proposed Twins LLM-training system."
+    - "Reviewer-inferred: identify the evidence needed to assess optimization benchmarks and an LLM-scale training claim; do not treat publisher-reported results as independently verified."
+  assumed_prerequisites:
+    - "Reviewer-inferred: basic familiarity with parameterized functions, objective or loss functions, and parameter optimization."
+    - "Reviewer-inferred: familiarity with gradients and backpropagation is useful for understanding the proposed contrast, but is not evidence that the source itself assumes this knowledge."
+  teaching_route:
+    - "Evidence boundary: establish that the LinkedIn article is unavailable and that the accessible BondingAI overview is the limited evidence base."
+    - "Conceptual distinction: separate model/forward computation, objective evaluation, differentiation and optimizer update."
+    - "MiniTwins claims: record the gradient-free method and reported benchmark claims with their unverified status and missing reproducibility details."
+    - "Twins claims: treat the proposed LLM pre-training system separately; identify missing architecture, training-run, compute and evaluation evidence."
+    - "Editorial decision: retain as a research lead and defer learner-facing integration until primary technical material and reproducible comparisons are available."
   pedagogical_strengths:
     - "The available overview foregrounds a useful comparison question: can parameter optimization be performed without explicitly computing gradients?"
     - "It distinguishes a small-scale optimizer demonstration (MiniTwins) from a proposed LLM-training system (Twins), although the article's own exposition remains unavailable."
