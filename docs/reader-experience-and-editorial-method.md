@@ -119,6 +119,53 @@ Include what is relevant, rather than filling every section mechanically:
 
 A concept page should stand on its own for the LLM-specific learning objective. A link to a private knowledge base is never a substitute for a needed definition or derivation. At the same time, do not expand into a general textbook chapter unrelated to the application.
 
+### Independent recurring narrative threads for French and English
+
+The French and English learning paths have **distinct cultural source threads**. They are not translations of one another, and bilingual parity means that both paths teach the same technical mechanisms—not that they reuse the same characters, quotations or narrative examples.
+
+#### French path: Otis and *Astérix et Obélix : Mission Cléopâtre*
+
+The French learning path has a specific primary source: Otis's original tirade, delivered by Édouard Baer in *Astérix et Obélix : Mission Cléopâtre* (2002), beginning with the exchange « C'est une bonne situation, ça, scribe ? » / « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation… ». This dialogue—not a generic collection of props such as a lectern and a scroll—is the principal French Easter egg.
+
+The project already preserves the dialogue in its pedagogical context:
+- [Language representation](../site/fr/language-representation.qmd) uses the opening exchange to distinguish two contextual meanings of *situation* and follows the exact tokenization example.
+- [The French Zipf corpus](../site/fr/advent-calendar-story-day-01.qmd) preserves the longer tirade as the text corpus used for lexical counting. Its transcript is a working textual source, not a certified verbatim edition of the film.
+- The French Q/K/V example uses a second exchange from the same film: after Caius Bonus is mentioned, « Faudrait lui demander. C'est lui qui est le mieux placé pour répondre. » The wording is preserved in [this dialogue transcript](https://zonesons.com/films-de-comedie/asterix-obelix-mission-cleopatre-2002/12836). Treat it as a secondary working transcript, not a certified script; retain the preceding mention of Caius Bonus when using the pronoun-reference example.
+
+Use this source hierarchy for French examples, in order:
+
+1. **The original Otis tirade.** Prefer an exact, contextually suitable phrase or passage from the tirade. Reuse it across lessons when it naturally supports the mechanism being taught; do not distort its wording or meaning to fit an example.
+2. **Other dialogue from the same film.** If no part of the tirade fits the pedagogical purpose, another suitable line from *Astérix et Obélix : Mission Cléopâtre* may be used.
+3. **Other material by Les Nuls.** If the film offers no suitable material, another phrase or reference from the same authors may be considered.
+4. **The same thematic world.** Only when the previous sources do not fit, use a newly constructed example around the same semantic universe—scribe, writing, scroll, dictation, document, and related situations. Such an example is a fallback, not a replacement for the original tirade.
+
+#### English path: Monty Python and the Romans
+
+The English learning path has its **own independent source thread**, drawn from Monty Python—particularly the discussion of Roman rule in *Monty Python's Life of Brian*. Its recognizable anchor is the question “What have the Romans ever done for us?”, already used in the [English contextualized-representations exercises](../site/en/exercises/contextualized-representations.qmd). The paired question “Where did the Romans build their roads?” and the short continuation “They built roads” are pedagogical constructions around that reference; they must not be presented as verbatim dialogue from the film.
+
+Use this source hierarchy for English examples, in order:
+
+1. **The Romans discussion in *Life of Brian*.** Prefer the documented question and other exact, contextually suitable dialogue from that scene.
+2. **Other material by Monty Python.** If the *Life of Brian* scene does not fit the learning objective, consider another suitable Monty Python sketch or film.
+3. **The same thematic world.** Use newly constructed examples around Romans, roads, public works, the assembly and its debate only when the source material does not fit. Keep constructed lines distinguishable from quotations.
+4. **A neutral example.** If the Monty Python material and its thematic world would distort the mechanism, use a neutral example rather than forcing the reference.
+
+#### Rules shared by both paths
+
+Apply these rules independently to the French and English source hierarchies:
+
+- **Keep the references implicit for learners.** Never announce a “running theme”, explain the Easter egg, identify the film or authors, or add editorial commentary about the recurrence on public learning pages. The example must remain understandable without recognizing the reference. Source attribution and provenance belong in repository documentation and internal source records.
+- **Do not force a quotation.** The source hierarchy is a preference order, not a quota. If no suitable phrase supports the concept accurately, use a neutral example rather than contorting the quotation or inventing a misleading connection.
+- **Make pedagogy decisive.** Preserve the variables, causal relations, sequence, ambiguity, counterexample and numerical values required by the lesson. A quotation is not automatically a good example for every mechanism.
+- **Adapt to the mechanism.** A causal-mask example must expose what is and is not available at a given position; an attention example must make the relevant query/key/value relationships intelligible; a generation example must preserve the prefix and token-feedback sequence. Do not copy one sentence mechanically into unrelated contexts.
+- **Preserve wording and context.** Quote only text actually present in the documented source. Do not silently rewrite a line and present it as original dialogue. If a fragment is shortened, retain the meaning and do not splice distant fragments into a fictitious continuous quotation.
+- **Maintain restrained continuity.** Reuse each path's own source and vocabulary where appropriate, but do not multiply characters, props or invented scenes just to make every page look different.
+- **Preserve pedagogical parity, not cultural uniformity.** The French path follows its French source hierarchy; the English path follows its Monty Python hierarchy. Translate technical explanations when needed, but do not translate, replace or transfer one path's cultural Easter egg into the other. English adaptations of French material and French adaptations of English material must never be presented as original dialogue.
+- **Keep illustrative material honest.** Probabilities, outputs and traces invented for an exercise remain illustrative; narrative details are not empirical observations or evidence about model behaviour.
+
+During review, check both the example in isolation and its place in the correct language-specific source hierarchy. The desired effect is discreet recognition within each path—not a single bilingual story imposed on both.
+
+
 ### C. Implementation or test documentation
 
 Answer: **What exactly has been implemented, what contract does it satisfy, and what evidence checks it?**
