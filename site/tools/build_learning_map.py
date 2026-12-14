@@ -1469,7 +1469,7 @@ def render_global_conceptual_skeleton(
     concept_relations = concept_graph.get("concept_relations", [])
 
     def concept_id_from_reference(reference: str) -> str | None:
-        match = re.search(r"learning-map\\.html#mode=concepts&concept=([a-z0-9-]+)", reference)
+        match = re.search(r"learning-map\.html#mode=concepts&concept=([a-z0-9-]+)", reference)
         return match.group(1) if match else None
 
     lines = [
