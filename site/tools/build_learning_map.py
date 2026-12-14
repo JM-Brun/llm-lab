@@ -1869,8 +1869,8 @@ def render_global_conceptual_skeleton(
             else "Conceptual bridges across stages"
         )
         bridge_intro = (
-            "Ces liens proviennent du registre canonique. Leur type indique la nature de la relation ; "
-            "ils ne signifient pas tous qu'une étape est un prérequis de l'autre."
+            "Ces liens proviennent du registre canonique. Leur type indique la nature de la "
+            "relation ; ils ne signifient pas tous qu'une étape est un prérequis de l'autre."
             if language == "fr"
             else "These links come from the canonical registry. Their types describe the relation; "
             "they do not all mean that one stage is a prerequisite for the other."
