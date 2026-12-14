@@ -126,6 +126,7 @@ The French learning path has a **specific primary source**: Otis's original tira
 The project already preserves the dialogue in its pedagogical context:
 - [Language representation](../site/fr/language-representation.qmd) uses the opening exchange to distinguish two contextual meanings of *situation* and follows the exact tokenization example.
 - [The French Zipf corpus](../site/fr/advent-calendar-story-day-01.qmd) preserves the longer tirade as the text corpus used for lexical counting. Its transcript is a working textual source, not a certified verbatim edition of the film.
+- The Q/K/V example uses a second exchange from the same film: after Caius Bonus is mentioned, « Faudrait lui demander. C'est lui qui est le mieux placé pour répondre. » The wording is preserved in [this dialogue transcript](https://zonesons.com/films-de-comedie/asterix-obelix-mission-cleopatre-2002/12836). Treat it as a secondary working transcript, not a certified script; retain the preceding mention of Caius Bonus when using the pronoun-reference example.
 
 Use this source hierarchy for French examples, in order:
 
