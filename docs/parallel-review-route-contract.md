@@ -1,6 +1,6 @@
 # Parallel learning and review routes
 
-**Status:** core bilingual Review route implemented; the visual-recall inventory is complete (three cards, no dedicated flashcard deck), while optional revision formats remain partial by design. Published FR/EN rendering and Review-specific keyboard checks remain.  
+**Status:** core bilingual Review route implemented; three visual-recall prompts are embedded in revision companions, and one separate bilingual text flashcard page provides ten prompts across six lessons. No standalone visual flashcard deck exists. Optional revision formats remain partial by design. Published FR/EN rendering and Review-specific keyboard checks remain.  
 **Date:** 2026-11-23  
 **Canonical route source:** `data/guided-route.yml`  
 **Current reader-facing projections:** `site/<lang>/learning-map.qmd` and `site/<lang>/review-path.qmd`
@@ -85,7 +85,7 @@ The review route has a stable stop for each core lesson. Different revision form
 
 Flashcards are not a second curriculum and must not create new stages. They are revision instruments attached to the corresponding lesson/revision stop. A lesson may have several decks or cards; a deck may cover several lessons only when its coverage is explicit.
 
-The review route must not claim that every lesson has flashcards until an explicit inventory and coverage check establish that fact. Existing visual recall links on `review-path.qmd` are a small manually curated set, not evidence of complete flashcard coverage.
+The review route must not claim that every lesson has flashcards until an explicit inventory and coverage check establish that fact. Existing visual-recall links on `review-path.qmd` are a small manually curated set, not evidence of complete flashcard coverage. The separate `flashcards-parameter-matrices` page is a text-based cross-lesson aid, not one of those embedded visual-recall cards.
 
 Exercises and implementation experiments remain in **Practice & experiment**. The review route may link to them as a separate next step, but must not embed exercise collections in the review sequence or conflate flashcards with worked exercises.
 
@@ -127,7 +127,7 @@ The core route therefore no longer needs a second curriculum registry or a manua
 ### 6.2 Remaining gaps
 
 1. **Optional revision support:** optional learning pages remain optional and discoverable in Deepen. They are not currently projected as optional stops in the Review sidebar. This is a non-blocking extension, not a missing core lesson or a prerequisite for completing the core Review route. Add an optional revision link only where a genuine aid is explicitly registered; do not create aids merely to mirror page counts.
-2. **Visual recall and flashcards:** the inventory is complete in §12. It identifies three bilingual visual-recall cards and no dedicated flashcard deck. This is an evidence-backed description of existing support, not a coverage target; do not repeat the inventory or create cards merely to increase the count.
+2. **Visual recall and flashcards:** the inventory is complete in §12. It identifies three bilingual visual-recall prompts embedded in revision companions, one separate bilingual text flashcard page with ten prompts, and no standalone visual flashcard deck. This is an evidence-backed description of existing support, not a coverage target; do not repeat the inventory or create cards merely to increase the count.
 3. **Learner-facing wording:** the entry-page title and introduction should make the peer-route role explicit without adding another navigation level. This wording correction is proposed in [PR #2190](https://github.com/JM-Brun/llm-lab/pull/2190); its published rendering belongs to #2188.
 4. **Rendered validation:** structural tests and successful rendering do not replace a visual and keyboard review of the Review entry route, route switch, stage disclosures and synthesis destinations at desktop and mobile widths. This remaining published check is tracked in #2188; manual global menu/map accessibility remains with #1928.
 5. **Pedagogical sufficiency:** lesson-level support sufficiency is already recorded separately from link integrity in the revision-resource inventory (62 authored `integrated_sufficient` assessments). These are editorial judgements, not learner-outcome evidence; reassess only when content changes or a concrete defect is found.
@@ -179,7 +179,7 @@ These responsibilities must coordinate through existing canonical registries; no
 - [x] Every core lesson has one primary revision destination in each language.
 - [x] Core stage order, lesson order, objectives, prerequisites and outcomes are structurally checked.
 - [x] Optional learning pages remain outside the core route and are discoverable in Deepen; optional revision stops are not fabricated.
-- [x] Existing flashcards and visual-recall aids have an explicit inventory against the 20 core lesson outcomes; the inventory records three visual-recall cards and no dedicated flashcard deck (2026-12-01).
+- [x] Existing flashcards and visual-recall aids have an explicit inventory against the 20 core lesson outcomes: three embedded visual-recall prompts and one separate bilingual text flashcard page with ten prompts; no standalone visual flashcard deck (2026-12-14).
 - [x] Exercises remain a separate Practice & experiment experience.
 - [x] FR/EN core route structure and destinations are validated.
 - [x] Automated tests protect core order, exact review destinations, optional-page placement and Practice separation.
@@ -262,11 +262,11 @@ No bulk deletion or movement is acceptable without checking that the explanation
 
 
 
-## 12. Visual-recall inventory against the 20 core lesson outcomes — 2026-12-01
+## 12. Visual-recall and flashcard inventory against the 20 core lesson outcomes — 2026-12-14
 
 ### Method and denominator
 
-The inventory follows the 20 core lessons in the canonical route and their per-lesson outcomes in `data/guided-route.yml`. The additional `language-representation` concept bridge is not counted as a twenty-first core lesson. All 20 FR/EN revision companions were inspected for the existing `.visual-recall` pattern, explicit flashcard blocks and visual-recall assets; the bilingual Review entry pages were also checked for their linked cards.
+The inventory follows the 20 core lessons in the canonical route and their per-lesson outcomes in `data/guided-route.yml`. The additional `language-representation` concept bridge is not counted as a twenty-first core lesson. All 20 FR/EN revision companions were inspected for the existing `.visual-recall` pattern, explicit flashcard blocks and visual-recall assets; the bilingual Review entry pages were also checked for their linked cards. The separate page-based `flashcards-parameter-matrices` aid is inventoried independently because it is a cross-lesson resource, not one of those 20 revision companions.
 
 The inventory distinguishes:
 - **visual-recall card:** a deliberate diagram-reconstruction prompt with a concealed correction;
@@ -300,12 +300,12 @@ The 50 typed page-aid links across 40 pages and the 62 `integrated_sufficient` e
 | `gradients` | Use the gradient to compute the parameter change | None | Calculation and transfer questions remain the support. |
 | `training-loop` | Identify when parameters are updated and when the model is evaluated | None | The review companion and separate Practice transfer exercise remain the support. |
 
-The three cards are present in both languages and are the same three links exposed by `review-path.qmd`. No additional `.visual-recall` card or dedicated flashcard deck was found in the 40 FR/EN revision-companion files. The companions do contain synthesis, definitions, textual retrieval, feedback and worked calculations; these must not be relabelled as flashcards.
+The three visual-recall cards are present in both languages and are the same three links exposed by `review-path.qmd`. No additional `.visual-recall` card or embedded flashcard block was found in the 40 FR/EN revision-companion files. Separately, `site/fr/flashcards-parameter-matrices.qmd` and its English counterpart form one published page-based `flashcards` aid: ten text prompts, bilingual, with `revision_of` links to `language-representation`, `embedding-space`, `transformer`, `queries-keys-values`, `scaled-dot-product-attention` and `contextualized-representations`. This page is linked from both Review entry pages. It is not a visual-recall card or a standalone visual deck. The companions also contain synthesis, definitions, textual retrieval, feedback and worked calculations; those elements must not be relabelled as flashcards.
 
 ### Decision
 
 - The inventory criterion is complete: the three existing cards are now mapped to their actual lesson outcomes, and the 17 lessons without a visual-recall card are explicitly visible.
-- **No new card or flashcard deck is justified by this inventory alone.** Absence of a visual card is not evidence that a lesson lacks revision support; the companion page remains the primary revision artifact.
+- **No additional visual-recall card or standalone visual deck is justified by this inventory alone.** The existing text flashcard page already supplies a distinct cross-lesson retrieval aid. Absence of a visual card is not evidence that a lesson lacks revision support; the companion page remains the primary revision artifact.
 - Keep the Q/K/V card as a bounded role-and-flow recall prompt. If later learner evidence shows that the V-only counterfactual is still misunderstood, refine this card rather than creating a parallel deck.
 - Revisit other visual aids only in response to a concrete learner difficulty or a demonstrated retrieval objective. Do not target 20/20 card coverage.
 - The three cards' screen-reader announcement and keyboard/touch behavior belong to the existing manual accessibility gates (#483/#584); this source inventory is not an accessibility validation.
