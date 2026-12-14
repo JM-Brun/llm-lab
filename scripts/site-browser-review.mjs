@@ -2103,6 +2103,13 @@ async function runCase(testCase, caseIndex) {
           throw new Error("conceptual stage card is too narrow on desktop: " + JSON.stringify(stageBox));
         }
       }
+      const summaryLayout = await stageSummary.evaluate(el => ({
+        display: getComputedStyle(el).display,
+        width: Math.round(el.getBoundingClientRect().width),
+      }));
+      if (summaryLayout.display !== "block" || summaryLayout.width < 200) {
+        throw new Error("conceptual stage title and summary must share a readable text flow: " + JSON.stringify(summaryLayout));
+      }
       // Print must expose both closed disclosure levels; checking only the CSS source is insufficient.
       await page.evaluate(() => {
         document.querySelectorAll(".conceptual-route-spine details[open]").forEach(node => node.removeAttribute("open"));
