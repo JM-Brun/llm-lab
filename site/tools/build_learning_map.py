@@ -1512,6 +1512,7 @@ def render_global_conceptual_skeleton(
                 "policy": "Policies",
             }
         )
+        concept_category_label = "Concepts"
         outcome_label = "Résultat d'apprentissage" if language == "fr" else "Learning outcome"
 
         def resolved_labels_for_kind(
@@ -1549,7 +1550,7 @@ def render_global_conceptual_skeleton(
                     else " + ".join(studied_concepts)
                 )
                 separator = " :" if language == "fr" else ":"
-                concept_lines.append(f"- **{labels['concepts']}{separator}** {concept_chain}")
+                concept_lines.append(f"- **{concept_category_label}{separator}** {concept_chain}")
 
             for kind, kind_label in node_kind_labels.items():
                 mobilized_nodes = resolved_labels_for_kind(visit, kind, mobilized=True)
