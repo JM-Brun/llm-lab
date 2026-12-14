@@ -24,7 +24,7 @@ def _write_duplicate_extraction(root: Path) -> None:
     path = root / "data" / "extractions" / "duplicate.yml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        "schema_version: 1\\nschema_version: 2\\nitems: []\\n",
+        "schema_version: 1\nschema_version: 2\nitems: []\n",
         encoding="utf-8",
     )
 
