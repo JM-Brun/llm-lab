@@ -1644,6 +1644,74 @@ async function runCase(testCase, caseIndex) {
         if (item.reviewTransferLinks.length !== 11) {
           throw new Error("Review route must render exactly 11 cross-stage transfer links; observed " + item.reviewTransferLinks.length);
         }
+
+        // #2188: verify that readers can move between the peer Review and
+        // Understand routes through the same-language Quarto sidebar.
+        // Keep this desktop-only; mobile menu interaction is owned elsewhere.
+        if (label === "desktop") {
+          const switchPage = await page.context().newPage();
+          try {
+            await switchPage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+            const overviewLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/llm-overview.html"]`);
+            const reviewLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
+            item.reviewRouteSwitch = {
+              overviewLinkCount: await overviewLink.count(),
+              reviewLinkCount: await reviewLink.count(),
+              steps: [],
+            };
+            if (item.reviewRouteSwitch.overviewLinkCount !== 1 ||
+                item.reviewRouteSwitch.reviewLinkCount !== 1) {
+              const hrefs = await switchPage.locator("#quarto-sidebar a").evaluateAll(links =>
+                links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
+              );
+              throw new Error(
+                "Review/Understand sidebar switch links missing; overview=" +
+                item.reviewRouteSwitch.overviewLinkCount + ", review=" +
+                item.reviewRouteSwitch.reviewLinkCount + ", sidebarLinks=" +
+                JSON.stringify(hrefs.slice(0, 30))
+              );
+            }
+
+            async function revealSidebarLink(link, sectionLabel) {
+              if (await link.isVisible()) return;
+              // Use the accessible name of the actual Quarto section toggle;
+              // do not depend on the tag or wrapper class of its ancestor.
+              const toggle = switchPage.getByRole("button", { name: sectionLabel, exact: true });
+              if (await toggle.count() !== 1) {
+                throw new Error("Expected one sidebar section toggle for " + sectionLabel);
+              }
+              if (await toggle.getAttribute("aria-expanded") !== "true") {
+                await toggle.click();
+              }
+              await link.waitFor({ state: "visible", timeout: 5000 });
+            }
+
+            await revealSidebarLink(
+              overviewLink,
+              lang === "fr" ? "Comprendre les LLM" : "Understand LLMs"
+            );
+            await overviewLink.click();
+            await switchPage.waitForURL(
+              target => target.pathname.endsWith(`/${lang}/llm-overview.html`),
+              { timeout: 5000 }
+            );
+            item.reviewRouteSwitch.steps.push({ destination: "understand", url: switchPage.url() });
+
+            const returnLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
+            await revealSidebarLink(
+              returnLink,
+              lang === "fr" ? "Réviser" : "Review"
+            );
+            await returnLink.click();
+            await switchPage.waitForURL(
+              target => target.pathname.endsWith(`/${lang}/review-path.html`),
+              { timeout: 5000 }
+            );
+            item.reviewRouteSwitch.steps.push({ destination: "review", url: switchPage.url() });
+          } finally {
+            await switchPage.close();
+          }
+        }
       }
     }
 
