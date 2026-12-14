@@ -1643,15 +1643,15 @@ async function runCase(testCase, caseIndex) {
           const switchPage = await page.context().newPage();
           try {
             await switchPage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
-            const overviewLink = switchPage.locator('#quarto-sidebar a[href$="llm-overview.html"]');
-            const reviewLink = switchPage.locator('#quarto-sidebar a[href$="review-path.html"]');
+            const overviewLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/llm-overview.html"]`);
+            const reviewLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
             item.reviewRouteSwitch = {
               overviewLinkCount: await overviewLink.count(),
               reviewLinkCount: await reviewLink.count(),
               steps: [],
             };
-            if (item.reviewRouteSwitch.overviewLinkCount < 1 ||
-                item.reviewRouteSwitch.reviewLinkCount < 1) {
+            if (item.reviewRouteSwitch.overviewLinkCount !== 1 ||
+                item.reviewRouteSwitch.reviewLinkCount !== 1) {
               const hrefs = await switchPage.locator("#quarto-sidebar a").evaluateAll(links =>
                 links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
               );
@@ -1670,7 +1670,7 @@ async function runCase(testCase, caseIndex) {
             );
             item.reviewRouteSwitch.steps.push({ destination: "understand", url: switchPage.url() });
 
-            const returnLink = switchPage.locator('#quarto-sidebar a[href$="review-path.html"]');
+            const returnLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
             if (await returnLink.count() !== 1) {
               throw new Error("Understand sidebar must expose exactly one link back to Review");
             }
