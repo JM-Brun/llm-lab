@@ -9,8 +9,8 @@ For a concise explanation of the project, start with [Project overview](project-
 ## Start by intent
 
 | I want to… | Start here | Then consult |
-| Design a conceptual skeleton or revision view | [Conceptual skeleton contract](conceptual-skeleton-contract.md) | [Parallel learning and review routes](parallel-review-route-contract.md), [Calendar Skeleton View](calendar-skeleton-view-contract.md) |
 |---|---|---|
+| Design a conceptual skeleton or revision view | [Conceptual skeleton contract](conceptual-skeleton-contract.md) | [Parallel learning and review routes](parallel-review-route-contract.md), [Calendar Skeleton View](calendar-skeleton-view-contract.md) |
 | Understand what LLM Lab is and contains | [Project overview](project-overview.md) | [README](../README.md) |
 | Start learning about LLMs | [Published learning site](https://jm-brun.github.io/llm-lab/) | [Learning path](learning-path.md) |
 | Understand the learning spaces and their boundaries | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md) | [Architecture implementation map](llm-lab-architecture-implementation-backlog.md) |
