@@ -1564,7 +1564,10 @@ async function runCase(testCase, caseIndex) {
       }
       const comparisonTable = comparisonTables.nth(comparisonTableIndex);
       if (label === "mobile") {
-        item.reviewTableScroll = await comparisonTable.evaluate(table => {
+        const expectedRegionLabel = lang === "fr"
+          ? "Comparer les usages de la distribution"
+          : "Compare uses of the distribution";
+        item.reviewTableScroll = await comparisonTable.evaluate((table, expectedLabel) => {
           const candidates = [table, ...function* () {
             let node = table.parentElement;
             while (node) { yield node; node = node.parentElement; }
@@ -1575,6 +1578,10 @@ async function runCase(testCase, caseIndex) {
               ["auto", "scroll"].includes(style.overflowX);
           });
           if (!scrollport) return { available: false };
+          const region = table.closest(".review-use-comparison");
+          const regionStyle = region ? getComputedStyle(region) : null;
+          const hint = region?.nextElementSibling;
+          const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
           const before = scrollport.scrollLeft;
           scrollport.scrollLeft = scrollport.scrollWidth;
           const lastCell = table.querySelector("tr:last-child > *:last-child");
@@ -1583,19 +1590,40 @@ async function runCase(testCase, caseIndex) {
           const result = {
             available: true,
             scrollport: scrollport.tagName.toLowerCase() + (scrollport.className ? "." + String(scrollport.className).trim().replace(/\\s+/g, ".") : ""),
+            scrollportIsRegion: scrollport === region,
             clientWidth: scrollport.clientWidth,
             scrollWidth: scrollport.scrollWidth,
             before,
             after: scrollport.scrollLeft,
             lastColumnVisible: Boolean(cellRect && cellRect.right <= portRect.right + 1 && cellRect.left >= portRect.left - 1),
             focusable: scrollport.tabIndex >= 0,
+            role: region?.getAttribute("role") || "",
+            ariaLabel: region?.getAttribute("aria-label") || "",
+            expectedAriaLabel: expectedLabel,
+            tabIndex: region?.tabIndex ?? -1,
+            overflowX: regionStyle?.overflowX || "",
+            tableWidth: table.getBoundingClientRect().width,
+            tableMinWidth: parseFloat(getComputedStyle(table).minWidth) || 0,
+            expectedMinWidth: 44 * rootFontSize,
+            hintVisible: Boolean(hint) && getComputedStyle(hint).display !== "none",
+            viewportWidth: window.innerWidth,
+            documentWidth: document.documentElement.scrollWidth,
           };
           scrollport.scrollLeft = before;
           return result;
-        });
+        }, expectedRegionLabel);
         if (!item.reviewTableScroll.available || item.reviewTableScroll.after <= item.reviewTableScroll.before ||
-            !item.reviewTableScroll.lastColumnVisible) {
-          throw new Error("Review comparison table cannot expose its last column through horizontal scrolling");
+            !item.reviewTableScroll.lastColumnVisible || !item.reviewTableScroll.scrollportIsRegion ||
+            !item.reviewTableScroll.focusable || item.reviewTableScroll.role !== "region" ||
+            item.reviewTableScroll.ariaLabel !== item.reviewTableScroll.expectedAriaLabel ||
+            item.reviewTableScroll.tabIndex !== 0 ||
+            !["auto", "scroll"].includes(item.reviewTableScroll.overflowX) ||
+            item.reviewTableScroll.tableMinWidth < item.reviewTableScroll.expectedMinWidth - 1 ||
+            item.reviewTableScroll.tableWidth < item.reviewTableScroll.tableMinWidth - 1 ||
+            !item.reviewTableScroll.hintVisible ||
+            item.reviewTableScroll.documentWidth > item.reviewTableScroll.viewportWidth + 1) {
+          throw new Error("Review comparison table is not a readable, accessible contained scroll region: " +
+            JSON.stringify(item.reviewTableScroll));
         }
       }
 
