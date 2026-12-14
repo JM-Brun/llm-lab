@@ -16,7 +16,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
     ),
     "generation": (
         "C'est une bonne situation, ça, scribe ?",
-        "« scribe » 0,5 · « document » 0,3 · « rouleau » 0,2",
+        "« scribe » 0,5 · « document » 0,3 · « rouleau » 0,2",
     ),
     "text-data": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
