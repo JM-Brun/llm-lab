@@ -42,7 +42,7 @@ Q et K déterminent les poids d'attention ; V fournit les vecteurs dont le conte
 <details>
 <summary>Afficher le raisonnement</summary>
 
-La requête $Q$ de cette position est comparée aux clés $K$ de toutes les positions accessibles, dont celles des tokens correspondant à « pupitre » et « rouleau ». Les poids issus des scores pondèrent ensuite les valeurs $V$. Ce calcul ne garantit pas que la tête ait correctement résolu la coréférence.
+La requête $Q$ de cette position est comparée aux clés $K$ de toutes les positions accessibles, notamment celle où « Caius Bonus » a été mentionné. Les poids issus des scores pondèrent ensuite les valeurs $V$. Ce calcul ne garantit pas que la tête ait, à elle seule, correctement interprété le pronom.
 
 </details>
 
