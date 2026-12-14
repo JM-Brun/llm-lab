@@ -38,12 +38,12 @@ Now consider “They built roads.” Who does **they** refer to in this exchange
 
 You have understood this step if you can distinguish **the identity of the initial vector**, **context-dependent information built by the Transformer**, and **the interpretation of a reference in the dialogue**. The same initial vector does not force identical hidden states; this example also does not prove that one attention head alone resolves reference.
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” assume “it” is represented by one token. Which context items are accessible at its position? Is the predicate “was blocking the passage” already visible?
+Now consider the translated phrasing “As for me, I don't think there is a good or bad situation.” Who do “me” and “I” refer to? Why does this reference not mean the initial embedding lookup already contains the information?
 
 <details>
 <summary>Show the reasoning</summary>
 
-The tokens for “lectern” and “scroll” precede the pronoun and therefore belong to its accessible prefix. “Was blocking the passage” comes later and is not visible at that position. It becomes accessible at later positions. The causal mask sets this boundary without guaranteeing coreference resolution.
+Both pronouns refer to the speaker. Their relationship is interpreted from the sequence and its context; it is not a separate fact stored in the initial embedding lookup.
 
 </details>
 
