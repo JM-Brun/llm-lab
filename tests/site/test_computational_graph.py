@@ -424,3 +424,27 @@ def test_embedding_and_qkv_parameter_matrices_are_distinct_from_activations() ->
     assert "query-projection-weights" in views["transformer-block"]["nodes"]
     assert "key-projection-weights" in views["transformer-block"]["nodes"]
     assert "value-projection-weights" in views["transformer-block"]["nodes"]
+
+
+def test_feedback_relation_label_covers_generation_and_training_loops() -> None:
+    registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
+    data = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    relation = data["relation_types"]["feeds-back"]
+    edges = {edge["id"]: edge for edge in data["edges"]}
+
+    assert (
+        edges["e-token-feedback"]["from"],
+        edges["e-token-feedback"]["type"],
+        edges["e-token-feedback"]["to"],
+    ) == ("generated-token", "feeds-back", "token-context")
+    assert (
+        edges["e-updated-parameters-feedback"]["from"],
+        edges["e-updated-parameters-feedback"]["type"],
+        edges["e-updated-parameters-feedback"]["to"],
+    ) == ("updated-parameters", "feeds-back", "model-parameters")
+    assert "contexte" not in relation["labels"]["fr"].lower()
+    assert "context" not in relation["labels"]["en"].lower()
+    assert "itération" in relation["labels"]["fr"].lower()
+    assert "iteration" in relation["labels"]["en"].lower()
+    assert "état" in relation["descriptions"]["fr"].lower()
+    assert "state" in relation["descriptions"]["en"].lower()
