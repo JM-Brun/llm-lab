@@ -31,7 +31,7 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 {{< include ../includes/generated-guided-context-fr-llm-overview.qmd >}}
 
 ::: {.chapter-lead}
-Prenons le préfixe « C'est une bonne situation, ça, scribe ? ». À partir du texte déjà écrit, le **modèle de langage** calcule une distribution de probabilités pour le prochain token. Une règle de décodage sélectionne un token, qui rejoint le texte avant le calcul suivant. Comment passe-t-on du texte à cette prédiction ?
+La phrase « Le chat a poursuivi le chien parce qu'il était rapide » illustre une ambiguïté que le contexte peut aider à résoudre. Pour suivre concrètement la boucle de prédiction, prenons un autre préfixe : « C'est une bonne situation, ça, scribe ? ». À partir du texte déjà écrit, le **modèle de langage** calcule une distribution de probabilités pour le prochain token. Une règle de décodage sélectionne un token, qui rejoint le texte avant le calcul suivant. Comment passe-t-on du texte à cette prédiction ?
 
 La réponse se construit un token après l'autre. Un modèle de langage entraîné à grande échelle est un **grand modèle de langage** (*large language model*, LLM).
 
