@@ -1645,6 +1645,105 @@ async function runCase(testCase, caseIndex) {
           throw new Error("Review route must render exactly 11 cross-stage transfer links; observed " + item.reviewTransferLinks.length);
         }
 
+        // #2188: verify all primary revision destinations, the three embedded
+        // visual-recall anchors, the two shared cross-lesson aids, and Practice
+        // exit. This is a published-page link audit, not a new resource quota.
+        if (label === "desktop") {
+          const mainHrefs = await page.locator("main a[href]").evaluateAll(links =>
+            links.map(link => link.getAttribute("href")).filter(Boolean)
+          );
+          const uniqueMainHrefs = [...new Set(mainHrefs)];
+          const primaryRevisionHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.includes(`/${lang}/revision-`) &&
+              target.pathname.endsWith(".html") &&
+              !target.pathname.endsWith(`/${lang}/revision-parameter-matrices.html`) &&
+              !target.hash;
+          });
+          const bridgeRevisionHrefs = primaryRevisionHrefs.filter(href =>
+            new URL(href, page.url()).pathname.endsWith(`/${lang}/revision-language-representation.html`)
+          );
+          const visualRecallHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.includes(`/${lang}/revision-`) && target.hash === "#visual-recall";
+          });
+          const sharedAidHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.endsWith(`/${lang}/revision-parameter-matrices.html`) ||
+              target.pathname.endsWith(`/${lang}/flashcards-parameter-matrices.html`);
+          });
+          const practiceExitHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.endsWith(`/${lang}/exercises/training-loop.html`) &&
+              target.hash === "#end-to-end-transfer";
+          });
+
+          item.reviewLocalNavigation = {
+            primaryRevisionPageCount: primaryRevisionHrefs.length,
+            coreRevisionPageCount: primaryRevisionHrefs.length - bridgeRevisionHrefs.length,
+            bridgeRevisionPageCount: bridgeRevisionHrefs.length,
+            visualRecallCardCount: visualRecallHrefs.length,
+            sharedCrossLessonAidCount: sharedAidHrefs.length,
+            practiceExitCount: practiceExitHrefs.length,
+            destinations: [],
+          };
+          if (primaryRevisionHrefs.length !== 21 || bridgeRevisionHrefs.length !== 1 ||
+              visualRecallHrefs.length !== 3 || sharedAidHrefs.length !== 2 ||
+              practiceExitHrefs.length !== 1) {
+            throw new Error("Review local-navigation inventory mismatch: " + JSON.stringify({
+              primaryRevisionPageCount: primaryRevisionHrefs.length,
+              coreRevisionPageCount: primaryRevisionHrefs.length - bridgeRevisionHrefs.length,
+              bridgeRevisionPageCount: bridgeRevisionHrefs.length,
+              visualRecallCardCount: visualRecallHrefs.length,
+              sharedCrossLessonAidCount: sharedAidHrefs.length,
+              practiceExitCount: practiceExitHrefs.length,
+            }));
+          }
+
+          const requiredBackLinks = new Set([...visualRecallHrefs, ...sharedAidHrefs]);
+          const destinations = [...new Set([
+            ...primaryRevisionHrefs,
+            ...visualRecallHrefs,
+            ...sharedAidHrefs,
+            ...practiceExitHrefs,
+          ])];
+          for (const href of destinations) {
+            const target = new URL(href, page.url());
+            if (!target.pathname.includes(`/${lang}/`)) {
+              throw new Error("Review destination crosses language boundary: " + target.href);
+            }
+            const response = await page.request.get(target.href);
+            const html = await response.text();
+            const anchor = target.hash ? decodeURIComponent(target.hash.slice(1)) : "";
+            const pageDetails = await page.evaluate(({ source, anchorId, baseUrl, language }) => {
+              const doc = new DOMParser().parseFromString(source, "text/html");
+              const title = doc.querySelector("main h1")?.textContent?.trim() || "";
+              const anchorExists = !anchorId || Boolean(doc.getElementById(anchorId));
+              const backToReviewExists = [...doc.querySelectorAll("a[href]")].some(link => {
+                try {
+                  return new URL(link.getAttribute("href"), baseUrl).pathname.endsWith(`/${language}/review-path.html`);
+                } catch {
+                  return false;
+                }
+              });
+              return { title, anchorExists, backToReviewExists };
+            }, { source: html, anchorId: anchor, baseUrl: target.href, language: lang });
+            const record = {
+              href,
+              status: response.status(),
+              title: pageDetails.title,
+              anchor,
+              anchorExists: pageDetails.anchorExists,
+              backToReviewExists: pageDetails.backToReviewExists,
+            };
+            item.reviewLocalNavigation.destinations.push(record);
+            if (!response.ok() || !pageDetails.title || !pageDetails.anchorExists ||
+                (requiredBackLinks.has(href) && !pageDetails.backToReviewExists)) {
+              throw new Error("Review local-navigation destination failed: " + JSON.stringify(record));
+            }
+          }
+        }
+
         // #2188: verify the two peer route indexes, not an individual
         // lesson page. Review links to the Understand map; the Understand map
         // links back to Review. Keep this desktop-only; mobile menu interaction
