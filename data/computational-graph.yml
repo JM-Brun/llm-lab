@@ -844,7 +844,7 @@ views:
     nodes: [raw-text-context, tokenization, tokens, token-vocabulary, token-id-encoding, token-ids, token-context, model-parameters, forward-computation, logits, vocabulary-softmax, next-token-distribution]
     edges: [e-context-tokenization, e-tokenization-tokens, e-tokens-id-encoding, e-vocabulary-id-encoding, e-id-encoding-ids, e-ids-context, e-context-forward, e-parameters-forward, e-forward-logits, e-logits-softmax, e-softmax-distribution, e-vocabulary-distribution-support]
   - id: representation-pipeline
-    direction: TB
+    direction: LR
     branch: shared-prediction
     labels: {fr: "Pipeline des représentations", en: "Representation pipeline"}
     descriptions:

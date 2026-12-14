@@ -15,6 +15,12 @@ MODULE_PATH = (
 MODULE: dict[str, Any] = runpy.run_path(str(MODULE_PATH), run_name="computational_graph_test")
 validate_graph = MODULE["validate_graph"]
 
+RENDERER_PATH = (
+    Path(__file__).resolve().parents[2] / "site" / "tools" / "render_computational_graph.py"
+)
+RENDERER = runpy.run_path(str(RENDERER_PATH), run_name="computational_graph_renderer_test")
+render_view = RENDERER["render_view"]
+
 
 def _bilingual(label: str) -> dict[str, str]:
     return {"fr": label, "en": label}
@@ -318,7 +324,10 @@ def test_representation_pipeline_keeps_the_transformer_block_connected() -> None
     views = {view["id"]: view for view in data["views"]}
     view = views["representation-pipeline"]
 
-    assert view["direction"] == "TB"
+    assert view["direction"] == "LR"
+    rendered = render_view(data, "representation-pipeline", "en")
+    assert "flowchart LR" in rendered
+    assert ".computational-graph-view--representation-pipeline" in rendered
     assert {"transformer-block-input", "block-update"}.issubset(view["nodes"])
     assert {"e-block-residual", "e-block-contextualized"}.issubset(view["edges"])
     assert edges["e-block-residual"]["from"] == "transformer-block-input"
