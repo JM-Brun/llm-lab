@@ -37,12 +37,12 @@ The forbidden score is masked before softmax (conceptually set to $-\infty$): th
 
 </details>
 
-**Apply this to a sentence:** in “I don't think there is a good or bad situation,” assume “good” is one token. At its position, can the model attend to the tokens “or bad situation”? Which part of the text is already in its prefix?
+**Apply this to a sentence:** in “What have the Romans ever done for us?”, assume “Romans” is one token. At its position, can the model attend to the tokens “ever done for us”? Which part of the question is already in its prefix?
 
 <details>
 <summary>Show the reasoning</summary>
 
-No. It can attend to the prefix up to “good” and to that token itself, but not to later tokens, including “or bad situation”. At the final position, the whole clause is accessible. The mask imposes this information boundary; it does not determine the word's interpretation.
+No. It can attend to the prefix up to “Romans” and to that token itself, but not to later tokens, including “ever done for us”. At the final position, the whole question is accessible. The mask imposes this information boundary.
 
 </details>
 
