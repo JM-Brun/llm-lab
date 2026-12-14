@@ -31,11 +31,11 @@ tags: ["type:system-overview", "destination:understand", "topic:llm-overview", "
 {{< include ../includes/generated-guided-context-fr-llm-overview.qmd >}}
 
 ::: {.chapter-lead}
-« Le chat a poursuivi le chien parce qu'il était rapide. » À qui renvoie « il » : au chat ou au chien ? Cette phrase pose une difficulté linguistique que le contexte peut aider à éclairer. Mais un LLM ne reçoit pas une analyse grammaticale : il reçoit une séquence de tokens et calcule une distribution pour le token suivant. Comment passe-t-on du texte à cette prédiction ?
+Prenons le préfixe « C'est une bonne situation, ça, scribe ? ». À partir du texte déjà écrit, le **modèle de langage** calcule une distribution de probabilités pour le prochain token. Une règle de décodage sélectionne un token, qui rejoint le texte avant le calcul suivant. Comment passe-t-on du texte à cette prédiction ?
 
-La réponse se construit un token après l'autre. À partir du texte déjà écrit, le **modèle de langage** calcule des probabilités pour le prochain token. Une règle de décodage sélectionne un token, qui rejoint le texte avant le calcul suivant. Un modèle de langage entraîné à grande échelle est un **grand modèle de langage** (*large language model*, LLM).
+La réponse se construit un token après l'autre. Un modèle de langage entraîné à grande échelle est un **grand modèle de langage** (*large language model*, LLM).
 
-Le préfixe est « Le chat a poursuivi le chien parce qu'il était rapide. » Pour suivre le mécanisme, prenons une continuation illustrative commençant par « Le pronom “il” peut renvoyer au chat ou au chien. » Cette continuation est illustrative et ne transcrit pas une génération réelle. Les valeurs numériques qui suivent sont fictives. Le LLM est le modèle qu’interroge [l’assistant conversationnel](#model-to-conversational-system). Le panorama commence par suivre le calcul du modèle.
+Pour suivre la boucle, continuons avec « Le scribe répond. » Cette continuation est illustrative et ne transcrit pas une génération réelle. Les valeurs numériques qui suivent sont fictives. Le LLM est le modèle qu’interroge [l’assistant conversationnel](#model-to-conversational-system). Le panorama commence par suivre le calcul du modèle.
 :::
 
 ::: {.callout-tip title="L'idée à retenir" #revision-summary}
@@ -55,7 +55,7 @@ Les sections sur le transfert, l'information externe et les systèmes conversati
 
 ## Ce que le modèle prédit {#what-model-predicts}
 
-La phrase « Le chat a poursuivi le chien parce qu'il était rapide. » est le **préfixe** : la partie déjà fournie au modèle. La **continuation** est ce qui vient ensuite. À partir du préfixe, le modèle calcule une distribution de probabilités pour le token suivant. Imaginons le résultat suivant :
+Le préfixe « C'est une bonne situation, ça, scribe ? » est la partie déjà fournie au modèle. La **continuation** est ce qui vient ensuite ; suivons « Le scribe répond. » À partir du préfixe, le modèle calcule une distribution de probabilités pour le token suivant. Imaginons le résultat suivant :
 
 | Suite possible (un mot pour simplifier) | Probabilité |
 |---|---:|
@@ -68,7 +68,7 @@ Ces valeurs sont fictives. Dans un vrai tokenizer, un token peut être un fragme
 
 C'est une **distribution conditionnelle** : les probabilités sont calculées en tenant compte du préfixe et leur somme vaut 1. Si la règle de décodage choisit « Le », ce token est ajouté au contexte ; le modèle recalcule alors une nouvelle distribution, désormais conditionnée par le préfixe enrichi.
 
-Au tour 2, la phrase suivie de « Le » donne une nouvelle distribution illustrative. « pronom » reçoit 0,5, « chat » 0,3 et « chien » 0,2. Si la règle choisit « pronom », le contexte contient désormais « Le pronom ». Les paramètres sont les mêmes aux deux tours.
+Au tour 2, le préfixe suivi de « Le » donne une nouvelle distribution illustrative. « scribe » reçoit 0,5, « document » 0,3 et « rouleau » 0,2. Si la règle choisit « scribe », le contexte contient désormais « Le scribe ». Les paramètres sont les mêmes aux deux tours.
 
 Trois termes suffisent :
 
