@@ -80,6 +80,19 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         assert "**Data, states and parameters:**" in spine
         assert "**Learning outcome:**" in spine
     assert "revision-language-representation.html" in spine
+    embedding_label = "Plongement initial du token" if language == "fr" else "Initial token embedding"
+    embedding_entries = re.findall(
+        rf"- \\*\\*\\[{re.escape(embedding_label)}\\].*?(?=\\n- \\*\\*\\[|\\n</details>)",
+        spine,
+        re.S,
+    )
+    assert embedding_entries
+    assert any("revision-embedding-space.html" in entry for entry in embedding_entries)
+    assert all(
+        "revision-positional-encoding.html" not in entry
+        and "revision-contextualized-representations.html" not in entry
+        for entry in embedding_entries
+    )
 
     input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
         "</aside>", 1
