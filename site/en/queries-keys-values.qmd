@@ -35,11 +35,11 @@ The previous page, [The Transformer in a GPT: architecture and computation](tran
 
 ## The problem: using context {#problem-using-context}
 
-In the exchange where Caius Bonus has just been mentioned, the line is: “We should ask him. He’s the one best placed to answer.” The pronoun **him** refers back to Caius Bonus. Its interpretation therefore depends on information carried by other positions in the sequence, not on its local representation alone.
+After the question “What have the Romans ever done for us?”, consider the illustrative continuation “They built roads.” The pronoun **They** refers back to the Romans. This reference depends on information carried by earlier positions in the sequence, not on the pronoun's local representation alone. The continuation is a constructed teaching example, not a quotation from the film.
 
 That is what self-attention provides. For each position, the mechanism builds two things: **where to look** in the context and **what information to bring back**. Q, K, and V provide the representations needed for these two operations.
 
-To trace the computation, focus on the position of “him” in “We should ask him”. Its query Q is compared with the keys K at all accessible positions, including the position where “Caius Bonus” was mentioned. The resulting weights are then used to aggregate the corresponding values V. This does not mean that the head consciously chooses an antecedent or that its weights, by themselves, reveal a correct linguistic interpretation.
+To trace the computation, focus on the position of “They” in “They built roads”. Its query Q is compared with the keys K at all accessible positions, including the position where “Romans” appeared in the preceding question. The resulting weights are then used to aggregate the corresponding values V. This does not mean that the head consciously chooses an antecedent or that its weights, by themselves, reveal a correct linguistic interpretation.
 
 <div class="epistemic-badges">
   <span class="epistemic-badge badge-concept">Verified concept</span>
