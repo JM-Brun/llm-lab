@@ -1663,6 +1663,19 @@ async function runCase(testCase, caseIndex) {
               );
             }
 
+            // Quarto nests child links in collapsible sidebar sections. Reveal
+            // each collapsed ancestor through its real toggle before clicking.
+            async function revealSidebarLink(link) {
+              for (let depth = 0; depth < 6 && !(await link.isVisible()); depth += 1) {
+                const toggle = link.locator(
+                  "xpath=ancestor::div[contains(@class,'sidebar-item')][.//button[@aria-expanded='false']][1] button[aria-expanded='false']"
+                ).first();
+                if (!(await toggle.count())) break;
+                await toggle.click();
+              }
+              await link.waitFor({ state: "visible", timeout: 5000 });
+            }
+            await revealSidebarLink(overviewLink);
             await overviewLink.click();
             await switchPage.waitForURL(
               target => target.pathname.endsWith(`/${lang}/llm-overview.html`),
@@ -1674,6 +1687,7 @@ async function runCase(testCase, caseIndex) {
             if (await returnLink.count() !== 1) {
               throw new Error("Understand sidebar must expose exactly one link back to Review");
             }
+            await revealSidebarLink(returnLink);
             await returnLink.click();
             await switchPage.waitForURL(
               target => target.pathname.endsWith(`/${lang}/review-path.html`),
