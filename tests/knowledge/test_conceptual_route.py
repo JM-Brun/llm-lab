@@ -84,7 +84,7 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         "Plongement initial du token" if language == "fr" else "Initial token embedding"
     )
     embedding_entries = re.findall(
-        rf"- \\*\\*\\[{re.escape(embedding_label)}\\].*?(?=\\n- \\*\\*\\[|\\n</details>)",
+        rf"- \*\*\[{re.escape(embedding_label)}\].*?(?=\n- \*\*\[|\n</details>)",
         spine,
         re.S,
     )
