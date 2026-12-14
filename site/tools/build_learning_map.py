@@ -1516,7 +1516,11 @@ def render_global_conceptual_skeleton(
         outcome_label = "Résultat d'apprentissage" if language == "fr" else "Learning outcome"
 
         def resolved_labels_for_kind(
-            visit: ConceptualVisit, kind: str, *, mobilized: bool
+            visit: ConceptualVisit,
+            kind: str,
+            *,
+            mobilized: bool,
+            stage_id: str = stage.id,
         ) -> list[str]:
             references = visit.mobilized_ids if mobilized else visit.object_ids
             resolved = visit.mobilizes if mobilized else visit.objects
@@ -1527,7 +1531,7 @@ def render_global_conceptual_skeleton(
                 node_id = reference.removeprefix("node:")
                 node = nodes_by_id.get(node_id)
                 if node is None:
-                    raise ValueError(f"{stage.id}: missing computational node {node_id!r}")
+                    raise ValueError(f"{stage_id}: missing computational node {node_id!r}")
                 if node["kind"] == kind:
                     labels_for_kind.append(label)
             return labels_for_kind
