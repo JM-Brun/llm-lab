@@ -15,8 +15,8 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Le pronom “il” peut renvoyer au chat ou au chien",
     ),
     "generation": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "Le pronom “il” peut renvoyer au pupitre ou au rouleau",
+        "C'est une bonne situation, ça, scribe ?",
+        "« scribe » 0,5 · « document » 0,3 · « rouleau » 0,2",
     ),
     "text-data": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
@@ -31,8 +31,8 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "positions des tokens qui encodent",
     ),
     "contextualized-representations": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "au prédicat « gênait le passage »",
+        "une bonne situation, ça, scribe ?",
+        "de bonne ou de mauvaise situation",
     ),
     "vraisemblance": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
@@ -43,24 +43,24 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Le pronom il",
     ),
     "exercises/contextualized-representations": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "Le prédicat « gênait le passage »",
+        "une bonne situation, ça, scribe ?",
+        "de bonne ou de mauvaise situation",
     ),
     "exercises/queries-keys-values": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "La tête garantit-elle",
+        "Caius Bonus",
+        "À la position de « lui »",
     ),
     "exercises/causal-masking": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "gênait le passage",
+        "bonne ou de mauvaise situation",
+        "ou de mauvaise situation",
     ),
     "revision-causal-masking": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "gênait le passage",
+        "bonne ou de mauvaise situation",
+        "ou de mauvaise situation",
     ),
     "revision-contextualized-representations": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
-        "gênait le passage",
+        "C'est une bonne situation, ça, scribe ?",
+        "de bonne ou de mauvaise situation",
     ),
     "advent-calendar-story-day-06": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
@@ -71,7 +71,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "token « Le »",
     ),
     "gpt-generation-walkthrough": (
-        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
+        "C'est une bonne situation, ça, scribe ?",
         "ne reçoit que des IDs",
     ),
     "transformer-block-walkthrough": (
@@ -87,9 +87,9 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "can refer to either the cat or the dog.",
     ),
     "generation": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage.",
-        "The pronoun",
-        "can refer to either the lectern or the scroll.",
+        "What have the Romans ever done for us?",
+        "“They”",
+        "They built roads.",
     ),
     "text-data": (
         "The cat chased the dog because it was fast",
@@ -104,8 +104,8 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "positions of the tokens encoding",
     ),
     "contextualized-representations": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
-        "predicate “was blocking the passage”",
+        "The river bank eroded",
+        "The financial bank collapsed",
     ),
     "likelihood": (
         "The cat chased the dog because it was fast",
@@ -116,24 +116,24 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "The pronoun it",
     ),
     "exercises/contextualized-representations": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
-        "predicate “was blocking the passage”",
+        "What have the Romans ever done for us?",
+        "constructed teaching example",
     ),
     "exercises/queries-keys-values": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
-        "Does the head guarantee",
+        "What have the Romans ever done for us?",
+        "They built roads.",
     ),
     "exercises/causal-masking": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
-        "was blocking the passage",
+        "What have the Romans ever done for us?",
+        "ever done for us",
     ),
     "revision-causal-masking": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
-        "was blocking the passage",
+        "What have the Romans ever done for us?",
+        "ever done for us",
     ),
     "revision-contextualized-representations": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
-        "predicate “was blocking the passage”",
+        "What have the Romans ever done for us?",
+        "Where did the Romans build their roads?",
     ),
     "advent-calendar-story-day-06": (
         "The cat chased the dog because it was fast",
@@ -144,7 +144,7 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "target token “The”",
     ),
     "gpt-generation-walkthrough": (
-        "Otis moved the lectern beside the scroll because it was blocking the passage",
+        "What have the Romans ever done for us?",
         "receives only IDs",
     ),
     "transformer-block-walkthrough": (
@@ -157,7 +157,7 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
 def test_generation_candidate_probabilities_form_a_distribution() -> None:
     source = (ROOT / "site" / "fr" / "generation.qmd").read_text(encoding="utf-8")
     source = source.replace("\u00a0", " ")
-    assert "« pronom » 0,5 · « pupitre » 0,3 · « rouleau » 0,2" in source
+    assert "« scribe » 0,5 · « document » 0,3 · « rouleau » 0,2" in source
     assert "« pronom » 0,6 · « chat » 0,2 · « chien » 0,2" not in source
 
 
