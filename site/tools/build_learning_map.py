@@ -1429,17 +1429,16 @@ def render_stage_concept_relations(
         return []
 
     fr = language == "fr"
-    heading = "Relations du registre conceptuel" if fr else "Concept-registry relations"
     note = (
-        "Seule la relation de type « prérequis » exprime une dépendance d’apprentissage. "
-        "Les autres liens décrivent une relation structurelle, fonctionnelle ou représentative ; "
-        "aucun ne remplace l’ordre pédagogique global."
+        "Seul le type de relation « prérequis » exprime une dépendance d’apprentissage ; "
+        "les autres relations décrivent d’autres liens conceptuels et ne définissent pas "
+        "un ordre de lecture."
         if fr
-        else "Only the “prerequisite” relation type expresses a learning dependency. "
-        "Other links describe structural, functional, or representational relationships; "
-        "none replaces the overall pedagogical order."
+        else "Only the “prerequisite” relation type expresses a learning dependency; "
+        "other relation types describe different conceptual links and do not define "
+        "a reading order."
     )
-    lines = [f"**{heading}**", ""]
+    lines: list[str] = []
     for relation in selected:
         source_id = relation["from"]
         target_id = relation["to"]
