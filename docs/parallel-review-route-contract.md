@@ -106,6 +106,8 @@ The learning route should in turn expose a clear route switch to the review rout
 
 The route switch must remain discreet enough not to compete with the lesson content, but visible at the entry points and at useful transition points.
 
+**Destination labels and responsive review aids.** Review destinations must remain distinguishable from Practice exercises at the point of choice. Review companions use the existing `destination:review` classification; the end-of-path exercise is explicitly labelled `Pratique —` / `Practice —` while preserving its canonical URL and anchor. Wide comparison tables may scroll horizontally inside a named, keyboard-focusable region with a visible narrow-screen hint; this must not create document-level horizontal overflow or compress the table's columns until their content becomes unreadable.
+
 ## 6. Current implementation and remaining gaps — 2026-11-23
 
 ### 6.1 Implemented core route
@@ -149,7 +151,7 @@ Add tests that derive both route projections from the same `GuidedRouteDocument`
 9. every registered flashcard/deck resolves to at least one valid lesson/revision stop;
 10. no exercise-only page is mistaken for a synthesis or flashcard aid.
 
-Tests should compare structured projections, not scrape rendered prose as the sole source of truth. Separate rendering tests should verify that the reader-facing pages expose the complete route, route switch, links, language destinations and accessible labels.
+Tests should compare structured projections, not scrape rendered prose as the sole source of truth. Separate rendering tests should verify that the reader-facing pages expose the complete route, route switch, links, language destinations and accessible labels. Rendered checks should also verify that the Practice exit is labelled distinctly from Review aids, and that wide comparison tables remain readable in a labelled, keyboard-focusable inner scroll region at mobile widths without widening the document.
 
 A coverage report should distinguish **missing**, **not assessed**, **present**, and **sufficiently reviewed**. A link existing is not evidence that a synthesis or deck is pedagogically sufficient.
 
@@ -184,7 +186,7 @@ These responsibilities must coordinate through existing canonical registries; no
 - [x] FR/EN core route structure and destinations are validated.
 - [x] Automated tests protect core order, exact review destinations, optional-page placement and Practice separation.
 - [x] No parallel curriculum registry or mass-generated low-value revision content is introduced.
-- [ ] Desktop/mobile rendered review and Review-specific keyboard navigation are recorded under #2188. External learner-level validation is not planned (#447 and #1902 are closed as not planned); no mastery claim is made.
+- [ ] Desktop/mobile rendered review and Review-specific keyboard navigation are recorded under #2188, including the peer-route round trip, explicit Practice exit label and mobile comparison-table scroll region. External learner-level validation is not planned (#447 and #1902 are closed as not planned); no mastery claim is made.
 
 ## 11. Lesson size and editorial rhythm
 
