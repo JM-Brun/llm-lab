@@ -147,7 +147,7 @@ $$
 
 Les deux sorties ont un RMS égal à 1 dans cet exemple idéal. Mais seule la sortie LayerNorm a une moyenne nulle. Celle de RMSNorm conserve ici une moyenne d'environ $0.9129$.
 
-| Propriété avant affine apprise | LayerNorm, (epsilon=0) | RMSNorm, (epsilon=0) |
+| Propriété avant affine apprise | LayerNorm (\(\epsilon=0\)) | RMSNorm (\(\epsilon=0\)) |
 |---|---:|---:|
 | Moyenne des composantes | 0 | En général non nulle |
 | RMS des composantes | 1 | 1 |
