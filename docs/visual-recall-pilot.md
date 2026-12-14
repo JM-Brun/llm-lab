@@ -1,6 +1,8 @@
-# Learner pilot for the visual recall cards
+# Exploratory evaluation protocol for the visual-recall cards
 
-The trial compares two ways to present the same three recall prompts. Does a schematic help learners apply a mechanism to a new example five to seven days later? The [revision-aid pilot issue](https://github.com/JM-Brun/llm-lab/issues/1109) tracks this work.
+> **Status — 2026-12-14:** This is a retained, optional protocol, not an active study plan. The independent visual-recall learner study in [#447](https://github.com/JM-Brun/llm-lab/issues/447) was closed as not planned on 2026-12-03. No participant session, delayed follow-up, learner-data collection or learning-effect result is pending or implied. The Review-route work in [#2188](https://github.com/JM-Brun/llm-lab/issues/2188) is a technical/rendering check and does not claim learner validation.
+
+This protocol preserves a possible future comparison of the same three recall prompts in schematic and text formats. The separate synthesis-sheet editorial pilot is tracked by [#1109](https://github.com/JM-Brun/llm-lab/issues/1109); that issue does not own this visual-recall study.
 
 | Mechanism | French card source | English card source |
 |---|---|---|
@@ -8,7 +10,7 @@ The trial compares two ways to present the same three recall prompts. Does a sch
 | Q, K and V | [Requêtes, clés et valeurs](../site/fr/revision-queries-keys-values.qmd) | [Queries, keys, and values](../site/en/revision-queries-keys-values.qmd) |
 | KV cache | [Inférence et génération](../site/fr/revision-inference-generation.qmd) | [Inference and generation](../site/en/revision-inference-generation.qmd) |
 
-## Run the trial
+## If a future learner study is authorized
 
 1. Recruit learners who have completed the three relevant lessons. Record their preferred language and whether they have implemented attention or incremental decoding before. When possible, pair learners with the same language and a comparable level of prior experience. Randomly assign one learner in each pair to each format. Use a format each learner can use comfortably and report any assignment constrained by accessibility needs separately.
 2. On day 0, give each learner the same three card questions in the same order. In the visual condition, show the schematic. In the text condition, replace the schematic with the equivalent text below. Set and record the common time budget for each session before starting. Ask for an answer before revealing the same correction from the corresponding card. Record any difficulty reading or navigating the prompt separately from difficulty answering it.
@@ -57,15 +59,15 @@ Award one point per satisfied criterion. Accept an equivalent explanation in eit
 
 The browser matrix covers all three revision pages in French and English at desktop and mobile widths. It checks the diagram's accessible name, card/lane overflow, and keyboard opening and closing of the answer disclosure.
 
-## Remaining work and completion criteria
+## Future-study checklist (not active acceptance criteria)
 
-The cards, bilingual text equivalents, scoring rubric, and browser checks are implemented. The technical checks establish that the materials render and can be used; they do **not** establish that the diagrams improve recall or transfer. The empirical part of the pilot remains open.
+The cards, bilingual text equivalents, scoring rubric, and browser checks are implemented. The technical checks establish that the materials render and can be used; they do **not** establish that the diagrams improve recall or transfer. No empirical study is currently scheduled. This protocol is retained for possible future use and is not a blocker for the published Review route.
 
 1. **Freeze the materials.** Before recruiting, record the exact card versions, prompts, corrections, scoring rubric, and common time budgets used in both conditions. Do not change one condition after data collection starts; log any unavoidable deviation.
 2. **Run the day-0 sessions.** Recruit learners who have completed the three relevant lessons, record language and prior implementation experience, assign the visual or text condition using the pairing procedure above, and retain incomplete sessions in the completion accounting.
 3. **Complete delayed follow-up.** Collect the three transfer responses five to seven days later, recording the actual delay and any review of the material during the interval.
 4. **Score and analyze.** Apply the six-point rubric without viewing condition assignment where possible. Report participant and completion counts, missing responses, score distributions, paired visual-minus-text differences for complete randomized pairs, and relevant protocol deviations. Do not treat missing responses as incorrect answers.
 5. **Inspect learning failures.** Review incorrect and incomplete explanations by mechanism. Distinguish a misleading visual, a notation problem, a prerequisite gap, and a prompt that does not test the intended transfer.
-6. **Decide and document.** Record the observed limitations and any revisions to the cards. Treat results from a small pilot as diagnostic evidence, not as proof of a general learning effect. Keep issue #1109 open until the sessions, delayed follow-up, analysis, and resulting editorial decisions are documented.
+6. **Decide and document.** Record the observed limitations and any revisions to the cards. Treat results from a small pilot as diagnostic evidence, not as proof of a general learning effect. If a study is later authorized, track it in a dedicated issue with its own scope and evidence; do not use #1109, which owns the separate synthesis-sheet pilot.
 
-A pilot with no completed delayed follow-up is not an evaluated pilot. In that case, report recruitment and attrition status only and leave the learning-effect question unresolved.
+A protocol without completed delayed follow-up is not an evaluated pilot. Until a future study is explicitly authorized and completed, report only that the protocol exists; leave the learning-effect question unresolved.
