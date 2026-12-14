@@ -9209,3 +9209,49 @@ sources:
       concepts: []
       audit_records:
         - docs/source-reviews/causal-inference-foundations-2026-12.md
+
+  - id: vincent-granville-new-dnn-architecture-minitwins
+    title: "New DNN Architecture: 1M dims, backpropagation"
+    creators: ["Vincent Granville"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.linkedin.com/pulse/new-dnn-architecture-1m-dims-backpropagation-vincent-granville-dyc2e/"
+    publisher: "LinkedIn Pulse"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [architectures-mechanisms, mathematical-tools-geometry]
+      tags:
+        - topic:optimization
+        - method:gradient-free-optimization
+        - method:deterministic-optimization
+        - topic:backpropagation
+      concept_ids: [optimizer, gradient, training-loop]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-14"
+        status: partially-scanned
+        inspected_scope:
+          - "User-provided LinkedIn Pulse URL and title."
+          - "BondingAI research overview for MiniTwins, retrieved through indexed web search; direct page opening was unavailable."
+        limitations:
+          - "The LinkedIn article body was not directly accessible; its full text, figures, comments and linked references were not inspected."
+          - "The BondingAI overview is an author/company-controlled presentation, not independent validation."
+          - "No paper PDF, source code, raw benchmark output or AdamW comparison was inspected."
+          - "Publication date, version and reuse licence remain unknown."
+    related:
+      pages: []
+      concepts: [optimizer, gradient, training-loop]
+      audit_records: []
