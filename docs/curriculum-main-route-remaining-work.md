@@ -97,9 +97,9 @@ Cette section actualise l'état des PR et les priorités depuis le 9 décembre. 
 
 ### Corrections de leçons issues de l'audit #2145
 
-- **#2281 — alignement de l'explorateur next-token** : tous les contrôles du head courant ont réussi (suite de tests, qualité Python/domaines, Quarto/browser et secret scanning). La vérification navigateur confirme que le préfixe et la distribution de l'explorateur correspondent à la leçon Generation en FR/EN, desktop/mobile. PR prête, non fusionnée.
-- **#2276 — lisibilité de la chaîne de représentations sur mobile** : suite de tests et qualité Python réussies ; l'audit navigateur a échoué sur des assertions de l'explorateur next-token héritées du même état de base. Les pages Review contrôlées n'ont pas de débordement ; ne pas attribuer cet échec à leur mise en page sans autre preuve.
-- **#2277 — questions de rappel contextualisées** : suite de tests, qualité Python et secret scanning réussis ; l'audit navigateur a également échoué sur les assertions de l'explorateur du panorama. Réévaluer après intégration de la correction #2281 ; ne pas réécrire les questions sur la seule base de cet échec.
+- **#2281 — alignement de l'explorateur next-token** : fusionnée dans `main` le 14 décembre (merge commit `c7f88adf2835e2b3fe32d45ca825359c9cc8cdf3`). Tous les contrôles du head fusionné ont réussi (suite de tests, qualité Python/domaines, Quarto/browser et secret scanning). La vérification navigateur confirme que le préfixe et la distribution de l'explorateur correspondent à la leçon Generation en FR/EN, desktop/mobile.
+- **#2276 — lisibilité de la chaîne de représentations sur mobile** : le défaut de qualité des données MiniTwins a été résolu par #2279 (fusionnée). Le head actuel a passé la qualité Python et le secret scanning ; suite de tests et Quarto/browser sont en cours après synchronisation. Inspecter le rapport final avant de conclure sur la lisibilité mobile.
+- **#2277 — questions de rappel contextualisées** : la correction de l'explorateur #2281 est désormais intégrée. Le head actuel a passé la qualité Python et le secret scanning ; suite de tests et Quarto/browser sont en cours. Vérifier le rendu du disclosure ciblé après ces contrôles.
 - **#2282 — grammaire visuelle du squelette global** : PR ouverte et prête pour revue. Elle ajoute les styles dédiés et un test de contrat visuel sans modifier les données canoniques. Le premier contrôle Python a échoué uniquement sur le formatage Ruff d'une ligne vide dans le test ; correction committée dans le head `98df1c55d65b618ef686a73858b7f7c28d766277`. Le nouveau head doit encore recevoir ses contrôles CI/Quarto/browser. Ne pas traiter le premier run comme une validation finale.
 
 Aucune de ces PR n'est fusionnée dans cette mise à jour. La fusion reste une décision distincte du contrôle technique.
@@ -119,11 +119,10 @@ L'issue a été rouverte : la création de #2282 ne satisfait pas encore ses cri
 
 ### Ordre de travail actualisé
 
-1. Obtenir une décision de fusion pour #2281 après ses contrôles verts ; cette correction supprime les échecs navigateur hérités par #2276/#2277.
-2. Après intégration de #2281, rebaser ou retargeter #2276 et #2277 si nécessaire, puis relancer leurs contrôles navigateur. Ne pas les fusionner sur la base de leur seul succès Python.
-3. Valider le nouveau head de #2282 (Ruff, tests, Quarto/browser, fraîcheur des projections et rendu FR/EN), puis faire examiner le rendu du squelette global.
-4. Consommer ces résultats dans #2145 ; poursuivre ensuite les vérifications publiées #2127, #2188 et #337, puis la revue visuelle #1729.
-5. Garder les validations manuelles #1901, #1928 et #1914 comme travaux distincts et explicitement différés.
+1. Après la fusion de #2281, laisser terminer les contrôles de #2276 et #2277 ; corriger uniquement les nouveaux échecs propres à leur périmètre et inspecter leurs captures FR/EN.
+2. Valider le head de #2282 (tests et qualité Python réussis ; Quarto/browser encore en cours au moment de cette mise à jour), puis examiner le rendu du squelette global avant toute fusion.
+3. Consommer ces résultats dans #2145 ; poursuivre ensuite les vérifications publiées #2127, #2188 et #337, puis la revue visuelle #1729.
+4. Garder les validations manuelles #1901, #1928 et #1914 comme travaux distincts et explicitement différés.
 
 ### Limites de preuve
 
