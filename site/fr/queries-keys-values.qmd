@@ -35,7 +35,7 @@ La page précédente, [Le Transformer dans un GPT : architecture et calcul](tran
 
 ## Le problème : utiliser le contexte {#probleme-utiliser-contexte}
 
-Dans « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage », le pronom **il** peut renvoyer au pupitre ou au rouleau. Un modèle ne peut donc pas toujours interpréter un token à partir de sa seule représentation locale : il doit pouvoir exploiter l'information portée par d'autres positions de la séquence.
+Dans l'échange où Caius Bonus vient d'être évoqué, Astérix propose : « Faudrait lui demander. C'est lui qui est le mieux placé pour répondre. » Le pronom **lui** renvoie à Caius Bonus. Son interprétation dépend donc des informations portées par d'autres positions de la séquence, pas de sa seule représentation locale.
 
 C'est le rôle de l'auto-attention. Pour chaque position, le mécanisme construit deux choses : **où regarder** dans le contexte et **quelle information en rapporter**. Q, K et V fournissent les représentations nécessaires à ces deux opérations.
 
