@@ -15,7 +15,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Le pronom “il” peut renvoyer au chat ou au chien",
     ),
     "generation": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "Le pronom “il” peut renvoyer au pupitre ou au rouleau",
     ),
     "text-data": (
@@ -31,7 +31,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "positions des tokens qui encodent",
     ),
     "contextualized-representations": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "au prédicat « gênait le passage »",
     ),
     "vraisemblance": (
@@ -43,23 +43,23 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Le pronom il",
     ),
     "exercises/contextualized-representations": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "Le prédicat « gênait le passage »",
     ),
     "exercises/queries-keys-values": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "La tête garantit-elle",
     ),
     "exercises/causal-masking": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "gênait le passage",
     ),
     "revision-causal-masking": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "gênait le passage",
     ),
     "revision-contextualized-representations": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "gênait le passage",
     ),
     "advent-calendar-story-day-06": (
@@ -71,7 +71,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "token « Le »",
     ),
     "gpt-generation-walkthrough": (
-        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Otis a déplacé le pupitre près du rouleau parce qu\u2019il gênait le passage",
         "ne reçoit que des IDs",
     ),
     "transformer-block-walkthrough": (
