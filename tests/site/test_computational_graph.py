@@ -310,6 +310,26 @@ def test_calendar_model_computational_crosswalks_resolve_canonical_nodes() -> No
     assert checked_models > 0
 
 
+def test_representation_pipeline_keeps_the_transformer_block_connected() -> None:
+    registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
+    data = yaml.safe_load(registry_path.read_text(encoding="utf-8"))
+    nodes = {node["id"]: node for node in data["nodes"]}
+    edges = {edge["id"]: edge for edge in data["edges"]}
+    views = {view["id"]: view for view in data["views"]}
+    view = views["representation-pipeline"]
+
+    assert view["direction"] == "TB"
+    assert {"transformer-block-input", "block-update"}.issubset(view["nodes"])
+    assert {"e-block-residual", "e-block-contextualized"}.issubset(view["edges"])
+    assert edges["e-block-residual"]["from"] == "transformer-block-input"
+    assert edges["e-block-residual"]["to"] == "block-update"
+    assert "Attention output" in nodes["block-update"]["labels"]["en"]
+    assert "Sortie d'attention" in nodes["block-update"]["labels"]["fr"]
+    assert "Q/K/V" in view["descriptions"]["en"]
+    assert "Q/K/V" in view["descriptions"]["fr"]
+
+
+
 def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     """Keep tokenizer IDs, embedding rows, and vocabulary logits dimensionally aligned."""
     registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
