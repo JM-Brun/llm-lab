@@ -40,6 +40,7 @@ def published_page_ids() -> set[str]:
 
     return {page.page_id for page in load_published_pages(ROOT / "site")}
 
+
 def _bilingual_strings(value: Any, where: str, errors: list[str]) -> None:
     """Require non-empty French and English strings."""
     if not isinstance(value, dict) or set(value) != {"fr", "en"}:
