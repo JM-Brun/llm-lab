@@ -3334,3 +3334,22 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
   .attention-color-legend__item { min-width: 0; padding: .4rem; font-size: .82rem; }
   .attention-color-legend__item small { font-size: .68rem; }
 }
+
+
+/* The representation pipeline is a wide dependency graph. Keep its Mermaid
+   labels at a readable scale and contain horizontal scrolling within the
+   diagram rather than shrinking the complete SVG to the phone viewport. */
+.computational-graph-view--representation-pipeline .mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.computational-graph-view--representation-pipeline .mermaid svg {
+  display: block;
+  width: 100%;
+  min-width: 1450px;
+  max-width: none;
+  height: auto;
+}
