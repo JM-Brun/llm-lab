@@ -1665,17 +1665,24 @@ async function runCase(testCase, caseIndex) {
 
             // Quarto nests child links in collapsible sidebar sections. Reveal
             // each collapsed ancestor through its real toggle before clicking.
-            async function revealSidebarLink(link) {
-              for (let depth = 0; depth < 6 && !(await link.isVisible()); depth += 1) {
-                const toggle = link.locator(
-                  "xpath=ancestor::div[contains(@class,'sidebar-item')][.//button[@aria-expanded='false']][1]//button[@aria-expanded='false']"
-                ).first();
-                if (!(await toggle.count())) break;
+            async function revealSidebarLink(link, sectionLabel) {
+              if (await link.isVisible()) return;
+              // The route links are nested under Quarto's collapsible stage
+              // sections. Target the actual section toggle by its accessible
+              // name instead of relying on a particular wrapper element/tag.
+              const toggle = switchPage.getByRole("button", { name: sectionLabel, exact: true });
+              if (await toggle.count() !== 1) {
+                throw new Error("Expected one sidebar section toggle for " + sectionLabel);
+              }
+              if (await toggle.getAttribute("aria-expanded") !== "true") {
                 await toggle.click();
               }
               await link.waitFor({ state: "visible", timeout: 5000 });
             }
-            await revealSidebarLink(overviewLink);
+            await revealSidebarLink(
+              overviewLink,
+              lang === "fr" ? "Comprendre les LLM" : "Understand LLMs"
+            );
             await overviewLink.click();
             await switchPage.waitForURL(
               target => target.pathname.endsWith(`/${lang}/llm-overview.html`),
@@ -1687,7 +1694,10 @@ async function runCase(testCase, caseIndex) {
             if (await returnLink.count() !== 1) {
               throw new Error("Understand sidebar must expose exactly one link back to Review");
             }
-            await revealSidebarLink(returnLink);
+            await revealSidebarLink(
+              returnLink,
+              lang === "fr" ? "Réviser" : "Review"
+            );
             await returnLink.click();
             await switchPage.waitForURL(
               target => target.pathname.endsWith(`/${lang}/review-path.html`),
