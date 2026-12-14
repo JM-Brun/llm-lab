@@ -329,7 +329,6 @@ def test_representation_pipeline_keeps_the_transformer_block_connected() -> None
     assert "Q/K/V" in view["descriptions"]["fr"]
 
 
-
 def test_vocabulary_controls_embedding_and_output_dimensions() -> None:
     """Keep tokenizer IDs, embedding rows, and vocabulary logits dimensionally aligned."""
     registry_path = Path(__file__).resolve().parents[2] / "data" / "computational-graph.yml"
