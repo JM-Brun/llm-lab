@@ -730,7 +730,7 @@ relation_types:
       en: "The target applies an update using source gradients and parameters."
   feeds-back:
     direction: directed
-    labels: {fr: "réinjecte dans le contexte", en: "feeds back into context"}
+    labels: {fr: "alimente l’itération suivante", en: "feeds the next iteration"}
     descriptions:
       fr: "La donnée source devient un état ou une entrée de l'itération suivante ; cette relation forme une boucle intentionnelle."
       en: "The source data becomes state or input for the next iteration; this relation forms an intentional loop."
