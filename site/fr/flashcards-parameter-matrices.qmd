@@ -77,9 +77,9 @@ Si $X\in\mathbb{R}^{T\times d_{model}}$, alors $W_Q,W_K\in\mathbb{R}^{d_{model}\
 </details>
 
 <details>
-<summary>7. Les mêmes matrices Q/K/V sont-elles utilisées à toutes les positions et dans toutes les couches ?</summary>
+<summary>7. Les projections apprises $W_Q$, $W_K$ et $W_V$ sont-elles partagées entre toutes les positions et toutes les couches ?</summary>
 
-Dans un bloc donné, les mêmes projections sont appliquées à toutes les positions. Les blocs successifs ont leurs propres matrices. Entre têtes, MHA standard a $H_q=H_{kv}$ ; GQA/MQA partagent les têtes K/V entre plusieurs têtes Q ($H_{kv}<H_q$).
+Dans un bloc donné, les mêmes projections sont appliquées à toutes les positions de la séquence. Les blocs successifs ont leurs propres paramètres de projection. Le partage entre têtes dépend de l'architecture : en MHA standard, chaque tête Q possède sa tête K/V correspondante ($H_q=H_{kv}$) ; en GQA, plusieurs têtes Q partagent une tête K/V, et en MQA toutes les têtes Q partagent une seule tête K/V ($H_{kv}<H_q$).
 
 </details>
 
