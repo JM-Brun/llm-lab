@@ -19,7 +19,8 @@ Le manifeste `data/calendars/advent-2026.yml` a été confronté aux 48 destinat
 - **J09 :** seul candidat distinct identifié dans ce lot : interprétation Gibbs/Boltzmann, fonction de partition (Z) et identité (H(p)=\log Z+\beta\mathbb{E}_p[E]). La question doit être reformulée autour de cet objectif, puis approuvée avant toute création.
 - **J10 :** le témoin contrôlé de fuite dans le graphe de calcul est reproductible, mais chevauche la leçon causale ; extension Practice préférable à une seconde leçon, sous réserve d'arbitrage.
 - **J13–16 :** perplexité, température, top-k/top-p et greedy/beam sont déjà traités par les leçons canoniques et Practice. Aucun résultat Deepen distinct n'est établi ; ne pas créer les six fichiers FR/EN absents pour reproduire ces contenus.
-- **J17–18 :** codage et relation produit/somme sont déjà intégrés aux leçons et exercices canoniques ; l'expérience de sous-flux numérique de J18 est en Practice. Ne pas créer de pages doublons.
+- **J17 :** réutiliser `cross-entropy` ; le codage, KL, le regret et l'exercice numérique sont déjà intégrés. Ne pas créer de doublon.
+- **J18 :** ne pas répéter la règle de chaîne ni l'exercice Practice. Une histoire Deepen distincte reste candidate si elle traite la plage représentable de float64, la perte d'information au sous-flux et le calcul direct du log-softmax ; voir la proposition détaillée dans #1683. Aucun fichier ni manifeste ne doit être créé avant arbitrage.
 - **J19–22 :** intégration technique des récits/pages et contrôles déjà réalisés ; reliquat éditorial du propriétaire. Pour J19, J20 et J22, conserver séparément le statut de publication et le libellé visible « aperçu » à arbitrer.
 - **J23 :** réutilisation de `rag-memory-boundaries` ; aucun second contenu RAG justifié par l'audit actuel.
 - **J24 :** leçon quantification FR/EN présente dans les sources, mais toujours planifiée et hors rendu/navigation publics ; lecture éditoriale puis décision d'admission distincte.
@@ -316,7 +317,7 @@ Pour toute figure retenue : données/construction traçables ; distinction expli
 ### Décisions et frontières
 
 - Les issues #1673–#1677 et #1689 portent les propositions visuelles détaillées ; elles ne valent pas approbation de création. La revue du Jour 08 écarte désormais l'histogramme redondant par défaut ; le Jour 10 est réorienté vers une éventuelle extension de Practice plutôt qu'une seconde page.
-- Les portes 13–18 réutilisent les leçons canoniques. Ne pas recréer une page ou une figure calendrier pour satisfaire une symétrie visuelle.
+- Les portes 13–17 réutilisent les leçons canoniques ou restent en arbitrage de collection ; ne pas recréer une page ou une figure calendrier pour satisfaire une symétrie visuelle. J18 est une exception candidate : un visuel sur le seuil de sous-flux et le calcul log-softmax ne se justifie que dans une histoire Deepen distincte approuvée, et ne doit pas recopier l'exercice Practice.
 - Les portes 19–23 disposent déjà de visuels spécifiques ; ne pas ajouter d'illustrations décoratives.
 - Les pages 06, 09–12 et 24 ne doivent pas être considérées comme publiées parce qu'un fichier ou une proposition de figure existe.
 - Le prochain travail utile est de traiter les décisions éditoriales et, lorsqu'une page est admise, de vérifier le visuel dans le rendu FR/EN. La revue de sources seule ne valide ni le rendu final ni l'accessibilité effective.
