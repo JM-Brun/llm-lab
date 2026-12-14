@@ -37,7 +37,7 @@ Le score interdit est masqué avant le softmax (conceptuellement $-\infty$) : le
 
 </details>
 
-**Application à une phrase :** dans un découpage pédagogique où « qu' » et « il » sont séparés, la position de « il » dans « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage » peut-elle accéder à « gênait le passage » ? Quelles informations sont déjà dans son préfixe ?
+**Application à une phrase :** dans « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation », supposons que « bonne » forme un token. À sa position, le modèle peut-il accéder aux tokens « ou de mauvaise situation » ? Quelle partie du texte appartient déjà à son préfixe ?
 
 <details>
 <summary>Afficher le raisonnement</summary>
