@@ -50,14 +50,16 @@ With parameters and position fixed, can changing a token after the studied posit
 
 No. The causal mask prevents that position from accessing the future. A change to the accessible prefix can change its state.
 
+</details>
+
+### A third question about contextual effects
+
 Consider the two occurrences of “Romans” in “What have the Romans ever done for us?” and “Where did the Romans build their roads?” Assume the tokenizer assigns them the same ID and compare them at the same simplified position. Why can their contextualized representations differ?
 
 <details>
 <summary>Show the answer</summary>
 
 The lookup returns the same initial embedding, but the accessible prefixes differ. The Transformer can therefore build different contextualized representations from the same initial vector.
-
-</details>
 
 </details>
 
