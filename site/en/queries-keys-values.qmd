@@ -35,7 +35,7 @@ The previous page, [The Transformer in a GPT: architecture and computation](tran
 
 ## The problem: using context {#problem-using-context}
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” the pronoun **it** could refer to either the lectern or the scroll. A model therefore cannot always interpret a token from its local representation alone: it needs to use information carried by other positions in the sequence.
+In the exchange where Caius Bonus has just been mentioned, the line is: “We should ask him. He’s the one best placed to answer.” The pronoun **him** refers back to Caius Bonus. Its interpretation therefore depends on information carried by other positions in the sequence, not on its local representation alone.
 
 That is what self-attention provides. For each position, the mechanism builds two things: **where to look** in the context and **what information to bring back**. Q, K, and V provide the representations needed for these two operations.
 
