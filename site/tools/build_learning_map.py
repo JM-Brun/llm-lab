@@ -1382,18 +1382,17 @@ def render_prediction_use_comparison(
         if fr
         else "On narrow screens, scroll the table horizontally to read all four columns."
     )
-    return "\n".join(
-        [
-            f'::: {{.table-responsive .review-use-comparison tabindex="0" role="region" aria-label="{region_label}"}}',
-            *lines,
-            ":::",
-            "",
-            f'<p class="table-scroll-hint">{scroll_hint}</p>',
-            "",
-            upstream_note,
-            "",
-        ]
-    )
+    output_lines = [
+        f'::: {{.table-responsive .review-use-comparison tabindex="0" role="region" aria-label="{region_label}"}}',
+        *lines,
+        ":::",
+        "",
+        f'<p class="table-scroll-hint">{scroll_hint}</p>',
+        "",
+        upstream_note,
+        "",
+    ]
+    return "\n".join(output_lines)
 
 
 def render_global_conceptual_skeleton(
