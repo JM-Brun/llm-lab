@@ -39,7 +39,7 @@ Dans l'échange où Caius Bonus vient d'être évoqué, Astérix propose : « Fa
 
 C'est le rôle de l'auto-attention. Pour chaque position, le mécanisme construit deux choses : **où regarder** dans le contexte et **quelle information en rapporter**. Q, K et V fournissent les représentations nécessaires à ces deux opérations.
 
-Pour suivre le calcul, considérons la position du pronom « il ». Sa requête Q est comparée aux clés K de toutes les positions accessibles, notamment celles de « pupitre » et de « rouleau ». Les poids obtenus servent ensuite à agréger les valeurs V correspondantes. Cela ne signifie ni que la tête choisit consciemment un antécédent ni que ses poids révèlent, à eux seuls, une interprétation linguistique correcte.
+Pour suivre le calcul, considérons la position de « lui » dans « C'est lui qui est le mieux placé pour répondre ». Sa requête Q est comparée aux clés K de toutes les positions accessibles, notamment celle où « Caius Bonus » a été mentionné. Les poids obtenus servent ensuite à agréger les valeurs V correspondantes. Cela ne signifie ni que la tête choisit consciemment un antécédent ni que ses poids révèlent, à eux seuls, une interprétation linguistique correcte.
 
 <div class="epistemic-badges">
   <span class="epistemic-badge badge-concept">Concept vérifié</span>
