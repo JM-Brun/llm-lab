@@ -1756,6 +1756,8 @@ async function runCase(testCase, caseIndex) {
             const table = el.querySelector("table");
             const hint = el.nextElementSibling;
             const regionStyle = getComputedStyle(el);
+            const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+            const tableMinWidth = table ? parseFloat(getComputedStyle(table).minWidth) : 0;
             return {
               role: el.getAttribute("role"),
               ariaLabel: el.getAttribute("aria-label"),
@@ -1764,7 +1766,8 @@ async function runCase(testCase, caseIndex) {
               clientWidth: el.clientWidth,
               scrollWidth: el.scrollWidth,
               tableWidth: table?.getBoundingClientRect().width ?? 0,
-              tableMinWidth: table ? getComputedStyle(table).minWidth : "",
+              tableMinWidth,
+              expectedMinWidth: 44 * rootFontSize,
               hintVisible: Boolean(hint) && getComputedStyle(hint).display !== "none",
               viewportWidth: window.innerWidth,
               documentWidth: document.documentElement.scrollWidth,
@@ -1773,8 +1776,10 @@ async function runCase(testCase, caseIndex) {
           item.reviewTableScroll = metrics;
           if (metrics.role !== "region" || !metrics.ariaLabel || metrics.tabIndex < 0 ||
               !["auto", "scroll"].includes(metrics.overflowX) ||
-              metrics.tableWidth < 700 || metrics.scrollWidth <= metrics.clientWidth ||
-              !metrics.hintVisible || metrics.documentWidth > metrics.viewportWidth + 1) {
+              metrics.tableMinWidth < metrics.expectedMinWidth - 1 ||
+              metrics.tableWidth < metrics.tableMinWidth - 1 ||
+              metrics.scrollWidth <= metrics.clientWidth || !metrics.hintVisible ||
+              metrics.documentWidth > metrics.viewportWidth + 1) {
             throw new Error("Review mobile comparison table is not an accessible contained scroll region: " + JSON.stringify(metrics));
           }
         }
