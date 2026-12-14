@@ -63,10 +63,15 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         "**Relations conceptuelles.**" if language == "fr" else "**Conceptual relations.**"
     )
     prerequisite_label = "est prérequis pour" if language == "fr" else "is a prerequisite for"
-    assert relation_heading in spine
-    assert "token-id" in spine and "token-embedding" in spine
-    assert prerequisite_label in spine
-    assert "learning-map.html#mode=concepts&concept=token-id" in spine
+    text_input_stage = re.search(
+        r'data-stage-id="text-input">(.*?)</details>', spine, re.S
+    )
+    assert text_input_stage is not None
+    assert relation_heading in text_input_stage.group(1)
+    assert "token-id" in text_input_stage.group(1)
+    assert "token-embedding" in text_input_stage.group(1)
+    assert prerequisite_label in text_input_stage.group(1)
+    assert "learning-map.html#mode=concepts&concept=token-id" in text_input_stage.group(1)
     assert spine.count("**Signature.**") == 9
     assert "learning-map.html#mode=concepts&concept=token" in spine
     assert "learning-map.html#mode=concepts&concept=token-embedding" in spine
