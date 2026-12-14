@@ -12,6 +12,7 @@ For a concise explanation of the project, start with [Project overview](project-
 |---|---|---|
 | Design a conceptual skeleton or revision view | [Conceptual skeleton contract](conceptual-skeleton-contract.md) | [Parallel learning and review routes](parallel-review-route-contract.md), [Calendar Skeleton View](calendar-skeleton-view-contract.md) |
 | Understand what LLM Lab is and contains | [Project overview](project-overview.md) | [README](../README.md) |
+| Apply the project design principles to content or contributions | [Contributor guiding principles](contributor-guiding-principles.md) | [Reader experience and editorial method](reader-experience-and-editorial-method.md), [Conceptual skeleton contract](conceptual-skeleton-contract.md) |
 | Start learning about LLMs | [Published learning site](https://jm-brun.github.io/llm-lab/) | [Learning path](learning-path.md) |
 | Understand the learning spaces and their boundaries | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md) | [Architecture implementation map](llm-lab-architecture-implementation-backlog.md) |
 | Contribute code, content or documentation | [Contributor guide](../CONTRIBUTING.md) | [Information architecture](information-architecture.md) |
