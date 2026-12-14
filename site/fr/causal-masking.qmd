@@ -63,7 +63,7 @@ Le masque causal impose une règle d'information : **la sortie à la position $i
 
 Lorsqu'on entraîne un modèle à prédire le token suivant, toutes les positions d'une séquence peuvent être calculées en parallèle. Sans masque, cependant, la représentation d'une position pourrait utiliser des tokens qui ne seraient pas encore connus au moment de la génération. Le masque rend donc l'entraînement parallèle compatible avec l'objectif autorégressif.
 
-Dans « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage », en supposant que « il » corresponde à un token, sa position peut consulter les tokens précédents, notamment « pupitre » et « rouleau », ainsi que son propre token. Elle ne peut pas consulter « gênait le passage », qui vient après. Si toute la phrase est présente dans une séquence d'entraînement, le masque causal impose cette même limite à la position du pronom. À la dernière position, en revanche, le prédicat est devenu accessible.
+Dans « Vous savez, moi je ne crois pas qu'il y ait de bonne ou de mauvaise situation », prenons la position du token correspondant à « bonne » (dans un découpage pédagogique où ce mot forme un token). Cette position peut consulter le préfixe qui la précède, mais pas les tokens suivants, notamment « ou de mauvaise situation ». À la dernière position, toute la proposition est accessible. Le masque causal impose cette frontière d'information ; il ne détermine pas à lui seul l'interprétation de « situation ». 
 
 <span id="causal-mask-definition"></span>
 
