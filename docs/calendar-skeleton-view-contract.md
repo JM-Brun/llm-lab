@@ -5,6 +5,8 @@
 
 ## 1. Purpose
 
+This document is the **calendar-specific specialization** of the shared [Conceptual skeleton contract](conceptual-skeleton-contract.md). It adds constraints for independent editorial stories and their page presentation; where the two documents overlap, the shared contract defines the general intellectual and scientific-fidelity principles, while this document governs the calendar implementation.
+
 A Skeleton View is a compact, structured representation of a story that helps a reader reconstruct its reasoning after reading it. It is not a shortened replacement for the story, a second article, or an automatically generated abstract.
 
 The reader should be able to move between two complementary modes on the same day page:
