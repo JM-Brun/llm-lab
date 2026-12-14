@@ -55,7 +55,7 @@ In “Is that a good situation, scribe?” and “I don't think there is a good 
 <details>
 <summary>Show the answer</summary>
 
-It can use preceding tokens, including those for “lectern” and “scroll”, but not yet the predicate “was blocking the passage”. At the final position, that predicate belongs to the accessible prefix. This describes a computation boundary, not guaranteed coreference resolution.
+The lookup returns the same initial embedding, but the contexts differ: “situation” first refers to a job or occupation, then to circumstances. The Transformer can therefore build different contextualized representations.
 
 </details>
 
