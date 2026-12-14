@@ -1744,10 +1744,45 @@ async function runCase(testCase, caseIndex) {
           }
         }
 
+        // #2188: the comparison table scrolls inside a labelled, focusable
+        // region on narrow screens; the document itself must not overflow.
+        if (label === "mobile") {
+          const region = page.locator("main .review-use-comparison");
+          const regionCount = await region.count();
+          if (regionCount !== 1) {
+            throw new Error("Review route must expose exactly one responsive comparison-table region; observed " + regionCount);
+          }
+          const metrics = await region.evaluate(el => {
+            const table = el.querySelector("table");
+            const hint = el.nextElementSibling;
+            const regionStyle = getComputedStyle(el);
+            return {
+              role: el.getAttribute("role"),
+              ariaLabel: el.getAttribute("aria-label"),
+              tabIndex: el.tabIndex,
+              overflowX: regionStyle.overflowX,
+              clientWidth: el.clientWidth,
+              scrollWidth: el.scrollWidth,
+              tableWidth: table?.getBoundingClientRect().width ?? 0,
+              tableMinWidth: table ? getComputedStyle(table).minWidth : "",
+              hintVisible: Boolean(hint) && getComputedStyle(hint).display !== "none",
+              viewportWidth: window.innerWidth,
+              documentWidth: document.documentElement.scrollWidth,
+            };
+          });
+          item.reviewTableScroll = metrics;
+          if (metrics.role !== "region" || !metrics.ariaLabel || metrics.tabIndex < 0 ||
+              !["auto", "scroll"].includes(metrics.overflowX) ||
+              metrics.tableWidth < 700 || metrics.scrollWidth <= metrics.clientWidth ||
+              !metrics.hintVisible || metrics.documentWidth > metrics.viewportWidth + 1) {
+            throw new Error("Review mobile comparison table is not an accessible contained scroll region: " + JSON.stringify(metrics));
+          }
+        }
+
         // #2188: verify the two peer route indexes, not an individual
-        // lesson page. Review links to the Understand map; the Understand
-        // sidebar's Review section links back to the Review route index.
-        // Keep this desktop-only; mobile menu interaction is audited separately.
+        // lesson page. The preview may use a canonical href/target that differs
+        // from its local origin, so test native Enter activation, then load the
+        // corresponding local route to validate the destination.
         if (label === "desktop") {
           const switchPage = await page.context().newPage();
           try {
@@ -1768,13 +1803,42 @@ async function runCase(testCase, caseIndex) {
                 JSON.stringify(hrefs.slice(0, 40))
               );
             }
+
+            const activateByEnter = async (currentPage, link, expectedPath, destination) => {
+              const info = await link.evaluate(el => ({
+                tagName: el.tagName,
+                href: el.href,
+                target: el.target,
+                tabIndex: el.tabIndex,
+                text: (el.textContent || "").trim(),
+              }));
+              const hrefPath = new URL(info.href).pathname;
+              if (info.tagName !== "A" || info.tabIndex < 0 || !hrefPath.endsWith(expectedPath)) {
+                throw new Error("Route link is not a focusable native anchor for " + destination + ": " + JSON.stringify(info));
+              }
+              await link.evaluate(el => {
+                el.dataset.reviewKeyboardActivation = "pending";
+                el.addEventListener("click", event => {
+                  event.preventDefault();
+                  el.dataset.reviewKeyboardActivation = "activated";
+                }, { once: true });
+              });
+              await link.focus();
+              await currentPage.keyboard.press("Enter");
+              const keyboardActivation = await link.getAttribute("data-review-keyboard-activation");
+              if (keyboardActivation !== "activated") {
+                throw new Error("Enter did not activate the " + destination + " route link");
+              }
+              const localUrl = new URL(expectedPath, currentPage.url()).href;
+              await currentPage.goto(localUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
+              return { destination, href: info.href, target: info.target, text: info.text, keyboardActivation, localUrl };
+            };
+
             await understandRouteLink.waitFor({ state: "visible", timeout: 5000 });
-            await understandRouteLink.click();
-            await switchPage.waitForURL(
-              target => target.pathname.endsWith(`/${lang}/learning-map.html`),
-              { waitUntil: "domcontentloaded", timeout: 15000 }
+            const understandStep = await activateByEnter(
+              switchPage, understandRouteLink, `/${lang}/learning-map.html`, "understand-route-index"
             );
-            item.reviewRouteSwitch.steps.push({ destination: "understand-route-index", url: switchPage.url() });
+            item.reviewRouteSwitch.steps.push(understandStep);
 
             const returnLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
             item.reviewRouteSwitch.reviewRouteLinkCount = await returnLink.count();
@@ -1794,17 +1858,17 @@ async function runCase(testCase, caseIndex) {
               if (await toggle.count() !== 1) {
                 throw new Error("Expected one Review sidebar toggle named " + sectionLabel);
               }
+              await toggle.focus();
+              await switchPage.keyboard.press("Enter");
               if (await toggle.getAttribute("aria-expanded") !== "true") {
-                await toggle.click();
+                throw new Error("Enter did not expand the " + sectionLabel + " sidebar section");
               }
             }
             await returnLink.waitFor({ state: "visible", timeout: 5000 });
-            await returnLink.click();
-            await switchPage.waitForURL(
-              target => target.pathname.endsWith(`/${lang}/review-path.html`),
-              { waitUntil: "domcontentloaded", timeout: 15000 }
+            const reviewStep = await activateByEnter(
+              switchPage, returnLink, `/${lang}/review-path.html`, "review-route-index"
             );
-            item.reviewRouteSwitch.steps.push({ destination: "review-route-index", url: switchPage.url() });
+            item.reviewRouteSwitch.steps.push(reviewStep);
           } finally {
             await switchPage.close();
           }
