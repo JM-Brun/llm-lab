@@ -96,6 +96,13 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         for entry in embedding_entries
     )
 
+    concept_details = re.findall(
+        r'<details class="conceptual-route-concepts">(.*?)</details>',
+        projection,
+        re.S,
+    )
+    assert any("revision-entropy.html" in detail for detail in concept_details)
+
     input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
         "</aside>", 1
     )[0]
