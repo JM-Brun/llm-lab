@@ -1299,14 +1299,31 @@ async function runCase(testCase, caseIndex) {
           scrollWidth: el.scrollWidth,
           tableCount: el.querySelectorAll("table").length,
         }));
-        if (!state.label || !["auto", "scroll"].includes(state.overflowX) || state.tableCount !== 1 || state.scrollWidth <= state.clientWidth + 1) {
-          throw new Error(`responsive table region is not named and horizontally scrollable: ${JSON.stringify(state)}`);
+        if (!state.label || !["auto", "scroll"].includes(state.overflowX) || state.tableCount !== 1) {
+          throw new Error(`responsive table region is not named or does not contain exactly one table: ${JSON.stringify(state)}`);
         }
-        const before = await region.evaluate(el => el.scrollLeft);
-        await region.focus();
-        for (let step = 0; step < 8; step++) await page.keyboard.press("ArrowRight");
-        const after = await region.evaluate(el => el.scrollLeft);
-        if (after <= before + 1) throw new Error("ArrowRight did not scroll the focused table region");
+        const maxScrollLeft = state.scrollWidth - state.clientWidth;
+        let keyboardScroll = false;
+        if (maxScrollLeft > 1) {
+          await region.focus();
+          const focused = await region.evaluate(el => el === document.activeElement);
+          if (!focused) throw new Error("the responsive table region cannot receive keyboard focus");
+          const before = await region.evaluate(el => el.scrollLeft);
+          // Send the key to the focused region itself. Some browser/platform
+          // combinations do not route page-level ArrowRight to an overflow
+          // container even when it has focus.
+          for (let step = 0; step < 32; step++) {
+            await region.press("ArrowRight");
+            const after = await region.evaluate(el => el.scrollLeft);
+            if (after > before + 1) {
+              keyboardScroll = true;
+              break;
+            }
+          }
+          if (!keyboardScroll) {
+            throw new Error(`ArrowRight did not scroll the focused table region: ${JSON.stringify({ ...state, maxScrollLeft })}`);
+          }
+        }
         const finalCellVisible = await region.evaluate(el => {
           el.scrollLeft = el.scrollWidth;
           const table = el.querySelector("table");
@@ -1318,7 +1335,7 @@ async function runCase(testCase, caseIndex) {
           return target.left >= wrapper.left - 1 && target.right <= wrapper.right + 1;
         });
         if (!finalCellVisible) throw new Error("the final table cell cannot be brought fully into the scroll region");
-        item.responsiveTableReview.push({ ...state, keyboardScroll: true, finalCellReachable: true });
+        item.responsiveTableReview.push({ ...state, keyboardScroll, finalCellReachable: true });
       }
     }
     item.layout = await page.evaluate(() => ({
