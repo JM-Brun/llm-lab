@@ -92,7 +92,7 @@ The previous lessons established how text becomes a sequence of IDs, then how th
 
 token IDs → initial representations → first-block input
 
-The prefix “It is a good situation, scribe?” then passes through the block stack before the model produces the next-token logits. The continuation is built through the generation loop; it is not written in advance in the prompt.
+The prefix “Is that a good situation, scribe?” then passes through the block stack before the model produces the next-token logits. The continuation is built through the generation loop; it is not written in advance in the prompt.
 
 <span id="transformer-block-anatomy"></span>
 
