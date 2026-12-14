@@ -30,12 +30,27 @@ const routeContextCases = visualCases.filter(testCase => testCase.theme === "lig
 const representationResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
 const transformerOverviewResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
 const movedModuleResponsiveCases = visualCases.filter(testCase => testCase.label === "mobile");
+// #2145 / #2291: the page can fit the viewport while a table is clipped
+// inside its reading column. Review the measured FR/EN tables as named,
+// keyboard-scrollable regions at the narrow mobile viewport.
+const mobileTablePages = {
+  en: ["language-representation.html", "embedding-space.html", "probabilities.html"],
+  fr: ["language-representation.html", "embedding-space.html", "text-data.html", "positional-encoding.html", "probabilites.html"],
+};
+const mobileTableCases = Object.entries(mobileTablePages).flatMap(([lang, pages]) =>
+  pages.map(page => ({
+    ...visualCases.find(testCase => testCase.lang === lang && testCase.label === "mobile"),
+    page,
+    kind: "mobile-table-review",
+  }))
+);
 
 // Review bilingual exercise collections at desktop and mobile sizes.
 // Exercise IDs are semantic, language-neutral anchors rather than opaque codes.
 const exerciseHubCases = visualCases;
 
 const cases = [
+  ...mobileTableCases,
   // The French homepage is the site root; English has its own /en/ landing page.
   ...visualCases.map(testCase => ({
     ...testCase, page: "index.html", kind: "homepage",
@@ -1264,6 +1279,46 @@ async function runCase(testCase, caseIndex) {
         const prefix = lang === "fr" ? (direction === "previous" ? "Page précédente" : "Page suivante") : (direction === "previous" ? "Previous page" : "Next page");
         const normalizedAriaLabel = navigation.ariaLabel?.replace(/\s+:/g, ":");
         if (!normalizedAriaLabel?.startsWith(prefix)) throw new Error(direction + " footer link lacks a localized directional accessible name");
+      }
+    }
+    if (kind === "mobile-table-review") {
+      const expectedRegions = pagePath === "language-representation.html" ? 2
+        : pagePath === "embedding-space.html" && lang === "fr" ? 2 : 1;
+      const regions = page.locator('main .table-responsive[role="region"][tabindex="0"][aria-label]');
+      const regionCount = await regions.count();
+      if (regionCount !== expectedRegions) {
+        throw new Error(`expected ${expectedRegions} named responsive table regions, found ${regionCount}`);
+      }
+      item.responsiveTableReview = [];
+      for (let index = 0; index < regionCount; index++) {
+        const region = regions.nth(index);
+        const state = await region.evaluate(el => ({
+          label: el.getAttribute("aria-label"),
+          overflowX: getComputedStyle(el).overflowX,
+          clientWidth: el.clientWidth,
+          scrollWidth: el.scrollWidth,
+          tableCount: el.querySelectorAll("table").length,
+        }));
+        if (!state.label || !["auto", "scroll"].includes(state.overflowX) || state.tableCount !== 1 || state.scrollWidth <= state.clientWidth + 1) {
+          throw new Error(`responsive table region is not named and horizontally scrollable: ${JSON.stringify(state)}`);
+        }
+        const before = await region.evaluate(el => el.scrollLeft);
+        await region.focus();
+        for (let step = 0; step < 8; step++) await page.keyboard.press("ArrowRight");
+        const after = await region.evaluate(el => el.scrollLeft);
+        if (after <= before + 1) throw new Error("ArrowRight did not scroll the focused table region");
+        const finalCellVisible = await region.evaluate(el => {
+          el.scrollLeft = el.scrollWidth;
+          const table = el.querySelector("table");
+          const lastRow = table?.rows?.[table.rows.length - 1];
+          const cell = lastRow?.cells?.[lastRow.cells.length - 1];
+          if (!cell) return false;
+          const wrapper = el.getBoundingClientRect();
+          const target = cell.getBoundingClientRect();
+          return target.left >= wrapper.left - 1 && target.right <= wrapper.right + 1;
+        });
+        if (!finalCellVisible) throw new Error("the final table cell cannot be brought fully into the scroll region");
+        item.responsiveTableReview.push({ ...state, keyboardScroll: true, finalCellReachable: true });
       }
     }
     item.layout = await page.evaluate(() => ({
