@@ -34,7 +34,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 **Preparation:** the [guided reading of the original diagram](transformer.qmd#read-the-original-transformer-diagram) and the [architecture comparison](transformer-architectures.qmd). This exercise checks your reading of the 2017 encoder–decoder Transformer and distinguishes it from decoder-only GPT.
 
-1. In the original diagram, identify the three attention sublayers and the representation streams they operate on.
+1. Describe the encoder and decoder stacks, identify the three attention sublayers, and indicate where the output scores are produced.
 2. For encoder–decoder attention, state where Q, K and V come from.
 3. Which positions may a given decoder position attend to under the causal mask? How does this differ from encoder self-attention?
 4. What does Add & Norm mean? Compare the historical diagram's Post-LN order with the Pre-LN block studied in LLM Lab.
@@ -53,7 +53,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 <details>
 <summary>Show the worked solution</summary>
 
-1. The encoder applies non-causal self-attention to its input stream. The decoder applies masked self-attention to its target stream, then encoder–decoder attention connects decoder representations to encoder outputs.
+1. The encoder receives the source-sequence embeddings and positional information, then repeats blocks of non-causal self-attention and a feed-forward network. The decoder receives shifted target-sequence embeddings and positional information, then repeats masked self-attention, encoder–decoder attention and a feed-forward network. The three attention sublayers are therefore encoder self-attention, decoder masked self-attention and cross-attention connecting decoder representations to encoder outputs. The final linear projection produces vocabulary scores.
 2. In encoder–decoder attention, Q comes from decoder representations; K and V come from encoder outputs.
 3. At target position $t$, the causal mask allows previous and current positions ($j \leq t$) and excludes future positions. Encoder self-attention does not apply this causal constraint: each input position can attend to the other positions in the sequence.
 4. Add & Norm denotes residual addition and normalization. In the 2017 diagram, addition comes before normalization (Post-LN). In the reference Pre-LN block, normalization comes before the sublayer, whose output is then added to the residual stream. These orders are not interchangeable.
