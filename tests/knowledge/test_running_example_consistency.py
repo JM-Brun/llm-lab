@@ -180,7 +180,7 @@ def test_loss_reuses_generation_probabilities_and_nll_values() -> None:
 @pytest.mark.parametrize("page_id", tuple(FRENCH_EXAMPLE_FRAGMENTS))
 def test_french_pages_include_the_linguistic_case_naturally(page_id: str) -> None:
     source = (ROOT / "site" / "fr" / f"{page_id}.qmd").read_text(encoding="utf-8")
-    source = source.replace("\\u00a0", " ")
+    source = source.replace("\u00a0", " ")
     for fragment in FRENCH_EXAMPLE_FRAGMENTS[page_id]:
         assert fragment.casefold() in source.casefold(), f"fr/{page_id} is missing {fragment!r}"
 
