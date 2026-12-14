@@ -71,7 +71,7 @@ jobs:
         run: uv pip install --python .venv/bin/python -r docs/requirements-history-validation.txt
 
       - name: Install tokenizer example dependency
-        if: steps.validation_scope.outputs.domain_checks == 'true'
+        # The unconditional mypy pass checks tokenizer_validation.py, which imports this optional adapter.
         run: uv pip install --python .venv/bin/python -r docs/requirements-tokenizer-example.txt
 
       - name: Run Day 03 tokenizer pilot twice (NFC and NFKC)
