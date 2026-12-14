@@ -2549,8 +2549,12 @@ async function runCase(testCase, caseIndex) {
           throw new Error("the alternative worked branch must end after its second token");
         }
         await reset.click();
-        await candidate.nth(2).click();
-        const unworked = turns[0].distribution[2][0];
+        const unknownIndex = turns[0].distribution.findIndex(
+          ([token], index) => index > 0 && token !== alternative
+        );
+        if (unknownIndex < 0) throw new Error("the unworked branch token is missing from the first distribution");
+        await candidate.nth(unknownIndex).click();
+        const unworked = turns[0].distribution[unknownIndex][0];
         const unknown = lang === "fr" ? "ce nouveau préfixe" : "this new prefix";
         if (!(await currentPrefix()).endsWith(unworked) || await candidate.count() ||
             !(await status.textContent()).includes(unknown)) {
