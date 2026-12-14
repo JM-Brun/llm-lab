@@ -37,12 +37,12 @@ Q and K determine the attention weights; V supplies the vectors whose content is
 
 </details>
 
-**Apply this to a dialogue:** after Caius Bonus has been mentioned, consider “He’s the one best placed to answer.” At the position of “He”, which vectors are involved in computing the scores and which in aggregation? Does the head alone guarantee the pronoun's interpretation?
+**Apply this to a dialogue:** after “What have the Romans ever done for us?”, consider the illustrative continuation “They built roads.” At the position of “They”, which vectors are involved in computing the scores and which in aggregation? Does the head alone guarantee the pronoun's interpretation?
 
 <details>
 <summary>Show the reasoning</summary>
 
-The query $Q$ at this position is compared with keys $K$ at all accessible positions, including the position where “Caius Bonus” was mentioned. The weights derived from the scores then combine the values $V$. This computation does not guarantee that the head alone has correctly interpreted the pronoun.
+The query $Q$ at this position is compared with keys $K$ at all accessible positions, including the position where “Romans” was mentioned. The weights derived from the scores then combine the values $V$. This computation does not guarantee that the head alone has correctly interpreted the pronoun.
 
 </details>
 
