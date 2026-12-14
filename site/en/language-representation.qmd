@@ -169,6 +169,7 @@ flowchart TD
     I --> J["Logits: (B, T, V)"]
 ```
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Transformer model dimensions"}
 | Symbol | What it counts | Where it appears |
 |---|---|---|
 | $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
@@ -179,9 +180,14 @@ flowchart TD
 | $d_{head}$ | Width of one head | Q, K, and V projections ([derivation and variants](queries-keys-values-advanced.qmd)) |
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
+:::
+::: {.table-scroll-hint}
+On a small screen, scroll horizontally to access every column.
+:::
 
 The following shapes distinguish query heads from key/value heads explicitly. Standard MHA uses the same number of each; GQA/MQA share keys and values across fewer heads.
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Tensor shapes across the computation"}
 | Stage | Typical shape | What the shape represents |
 |---|---:|---|
 | Token IDs | $(B,T)$ | One discrete identifier per position |
@@ -195,6 +201,10 @@ The following shapes distinguish query heads from key/value heads explicitly. St
 | LLM Lab GPT output head | $W_{head}:(V,d_{model}),\ b_{head}:(V)$ | Matrix separate from $E$ in the initialized model; bias added at each position |
 | Output projection | $(B,T,d_{model})\times(d_{model},V)+(V)\to(B,T,V)$ | Bias is broadcast across batch and sequence axes |
 | Logits | $(B,T,V)$ | One score for every candidate token at every position |
+:::
+::: {.table-scroll-hint}
+On a small screen, scroll horizontally to access every column.
+:::
 
 In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 

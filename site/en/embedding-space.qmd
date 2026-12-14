@@ -66,11 +66,16 @@ The embedding matrix, denoted by $E$, is a learned table. It contains one row pe
 
 To work out the rows and vectors by hand, distinguish the GPT-2 prefix output from the toy sequence `[17, 42, 8, 17]` used in the [lookup exercise](exercises/text-data.qmd#ex-text-to-embedding-lookup). The toy tokenizer splits “cat follows the cat” into four tokens. With zero-based sequence positions, $t$ denotes the position while $i_t$ denotes the ID at that position. Lookup therefore reads rows $E_{17,:}$, $E_{42,:}$, $E_{8,:}$, and $E_{17,:}$ in that order.
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Embedding lookup for the token sequence"}
 | Position $t$ | 0 | 1 | 2 | 3 |
 |---|---:|---:|---:|---:|
 | ID $i_t$ | 17 | 42 | 8 | 17 |
 | Selected row | $E_{17,:}$ | $E_{42,:}$ | $E_{8,:}$ | $E_{17,:}$ |
 | Retrieved vector | $(2,-1)$ | $E_{42,:}$ | $E_{8,:}$ | $(2,-1)$ |
+:::
+::: {.table-scroll-hint}
+On a small screen, scroll horizontally to access every column.
+:::
 
 In the following [first-block-input exercise](exercises/text-data.qmd#ex-token-to-block-input), the toy vector for row 17 is fixed at $(2,-1)$ so that both occurrences of `cat` can be traced into the positional step. This value is illustrative; it is not a row extracted from the real GPT-2 weights. Both occurrences retrieve exactly the same vector because they use the same ID and the same table. The vectors in rows 42 and 8 remain symbolic here; the exercise lets us reason about their order without inventing their values.
 

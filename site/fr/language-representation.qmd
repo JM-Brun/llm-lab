@@ -165,6 +165,7 @@ flowchart TD
     I --> J["Logits : (B, T, V)"]
 ```
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Tableau défilant : Dimensions symboliques du Transformer"}
 | Symbole | Ce qu'il compte | Où intervient-il ? |
 |---|---|---|
 | $V$ | Nombre de tokens du vocabulaire | IDs valides, lignes de $E$, classes de sortie |
@@ -175,9 +176,14 @@ flowchart TD
 | $d_{head}$ | Largeur d'une tête | Projections Q, K et V ([dérivation et variantes](queries-keys-values-advanced.qmd)) |
 | $d_{ff}$ | Largeur intermédiaire du MLP | Activations internes du MLP |
 | $N_{layers}$ | Nombre de blocs empilés | Profondeur du réseau, pas un axe d'activation |
+:::
+::: {.table-scroll-hint}
+Sur petit écran, faites défiler horizontalement pour accéder à toutes les colonnes.
+:::
 
 Les formes suivantes distinguent explicitement les têtes de requête et les têtes K/V. En MHA standard, elles sont en même nombre ; en GQA/MQA, les clés et valeurs sont partagées entre moins de têtes.
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Tableau défilant : Formes des tenseurs au fil du calcul"}
 | Étape | Forme typique | Ce que représente la forme |
 |---|---:|---|
 | IDs de tokens | $(B,T)$ | Un identifiant discret par position |
@@ -191,6 +197,10 @@ Les formes suivantes distinguent explicitement les têtes de requête et les tê
 | Tête de sortie du GPT LLM Lab | $W_{head}:(V,d_{model}),\ b_{head}:(V)$ | Matrice distincte de $E$ dans le modèle initialisé ; biais ajouté à chaque position |
 | Projection de sortie | $(B,T,d_{model})\times(d_{model},V)+(V)\to(B,T,V)$ | Le biais est diffusé sur les axes batch et séquence |
 | Logits | $(B,T,V)$ | Un score pour chaque token candidat à chaque position |
+:::
+::: {.table-scroll-hint}
+Sur petit écran, faites défiler horizontalement pour accéder à toutes les colonnes.
+:::
 
 En MHA standard, $H_q=H_{kv}$ et $H_q \times d_{head}=d_{model}$. En GQA/MQA, le nombre de têtes de requête reste $H_q$, mais les clés et valeurs sont partagées entre moins de têtes : $H_{kv}<H_q$. La largeur du flux résiduel est généralement fixée par les projections de requête ; il faut donc distinguer le nombre de têtes Q de celui des têtes K/V. Le mécanisme de position dépend aussi de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention. Le lien du schéma entre position et états initiaux est donc conceptuel, pas l'affirmation d'une addition universelle.
 
