@@ -1975,6 +1975,47 @@ async function runCase(testCase, caseIndex) {
         reviewRouteLabel,
       };
 
+      // #2116 / PR #2286: exercise the nested concept disclosure with native keyboard behavior.
+      const stageWithConcepts = page.locator(".conceptual-route-stage")
+        .filter({ has: page.locator("details.conceptual-route-concepts") }).first();
+      const stageSummary = stageWithConcepts.locator(":scope > summary");
+      const conceptDisclosure = stageWithConcepts.locator("details.conceptual-route-concepts");
+      const conceptSummary = conceptDisclosure.locator(":scope > summary");
+      if (await stageWithConcepts.count() !== 1 || await conceptDisclosure.count() !== 1 ||
+          await conceptDisclosure.getAttribute("open") !== null || await conceptSummary.count() !== 1) {
+        throw new Error("the first concept-bearing stage must contain one initially collapsed concept disclosure");
+      }
+      await stageSummary.focus();
+      await page.keyboard.press("Enter");
+      if (await stageWithConcepts.getAttribute("open") === null || !(await conceptSummary.isVisible())) {
+        throw new Error("Enter did not open the outer stage and reveal its concept summary");
+      }
+      await conceptSummary.focus();
+      await page.keyboard.press("Enter");
+      if (await conceptDisclosure.getAttribute("open") === null) {
+        throw new Error("Enter did not open the nested concept disclosure");
+      }
+      await page.keyboard.press("Space");
+      if (await conceptDisclosure.getAttribute("open") !== null) {
+        throw new Error("Space did not close the nested concept disclosure");
+      }
+      await page.keyboard.press("Enter");
+      const disclosureOverflow = await page.evaluate(() => ({
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+      }));
+      if (await conceptDisclosure.getAttribute("open") === null ||
+          disclosureOverflow.documentWidth > disclosureOverflow.viewportWidth + 1) {
+        throw new Error("reopening the concept disclosure introduced horizontal overflow or failed");
+      }
+      item.conceptualRouteDisclosure = {
+        outerStageEnter: true,
+        innerEnter: true,
+        innerSpaceClose: true,
+        innerEnterReopen: true,
+        horizontalOverflow: false,
+      };
+
       const mapSearch = page.locator("[data-map-search]");
       const expectedNoResults = lang === "fr"
         ? "Aucun résultat pour cette recherche."

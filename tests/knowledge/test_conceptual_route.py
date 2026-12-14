@@ -54,9 +54,9 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     result_label = "**Résultat.**" if language == "fr" else "**Result.**"
     assert spine.count(result_label) == 9
     concepts_label = (
-        "**Repères mobilisés → objets étudiés.**"
+        "**Éléments mobilisés et étudiés.**"
         if language == "fr"
-        else "**Ideas mobilized → objects studied.**"
+        else "**Mobilized and studied elements.**"
     )
     assert spine.count(concepts_label) == 9
     assert spine.count("**Signature.**") == 9
@@ -64,6 +64,44 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
     assert "learning-map.html#mode=concepts&concept=token-embedding" in spine
     criterion_label = "**Critère de lecture.**" if language == "fr" else "**Reading criterion.**"
     assert spine.count(criterion_label) == 9
+    assert '<details class="conceptual-route-concepts">' in spine
+    if language == "fr":
+        assert "Identifiant entier d'une entrée du vocabulaire" in spine
+        assert "est prérequis pour" in spine
+        assert "**Concepts :**" in spine
+        assert "**Opérations :**" in spine
+        assert "**Objets, états et paramètres :**" in spine
+        assert "**Résultat d'apprentissage :**" in spine
+    else:
+        assert "Integer identifier for a vocabulary entry" in spine
+        assert "is a prerequisite for" in spine
+        assert "**Concepts:**" in spine
+        assert "**Operations:**" in spine
+        assert "**Data, states and parameters:**" in spine
+        assert "**Learning outcome:**" in spine
+    assert "revision-language-representation.html" in spine
+    embedding_label = (
+        "Plongement initial du token" if language == "fr" else "Initial token embedding"
+    )
+    embedding_entries = re.findall(
+        rf"- \*\*\[{re.escape(embedding_label)}\].*?(?=\n- \*\*\[|\n</details>)",
+        spine,
+        re.S,
+    )
+    assert embedding_entries
+    assert any("revision-embedding-space.html" in entry for entry in embedding_entries)
+    assert all(
+        "revision-positional-encoding.html" not in entry
+        and "revision-contextualized-representations.html" not in entry
+        for entry in embedding_entries
+    )
+
+    concept_details = re.findall(
+        r'<details class="conceptual-route-concepts">(.*?)</details>',
+        projection,
+        re.S,
+    )
+    assert any("revision-entropy.html" in detail for detail in concept_details)
 
     input_note = projection.split('<aside class="conceptual-route-input"', 1)[1].split(
         "</aside>", 1
@@ -212,3 +250,5 @@ def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarch
     assert "@media (max-width: 900px)" in styles
     assert "@media (max-width: 600px)" in styles
     assert "@media print" in styles
+    assert ".conceptual-route-spine details:not([open]) > :not(summary)" in styles
+    assert "display: block !important;" in styles
