@@ -2627,8 +2627,10 @@ async function runCase(testCase, caseIndex) {
       report.failures.push(`${pagePath}/${lang}/${label}/${theme}: malformed SVG transforms (${malformedSvgCount} offending elements; see svgDiagnostics and consoleErrors)`);
     }
     if (kind === "logits-diagram") {
-      const calloutTitle = lang === "fr" ? "Pipeline des représentations" : "Representation pipeline";
-      const diagram = page.locator(".callout").filter({ hasText: calloutTitle }).locator(".mermaid svg").first();
+      // The representation pipeline is the only Mermaid diagram on this page.
+      // Scope to the rendered SVG itself: Quarto's callout title is not a stable
+      // DOM boundary across the generated bilingual fragments.
+      const diagram = page.locator(".mermaid svg").first();
       try {
         await diagram.waitFor({ state: "visible", timeout: 10000 });
         const bounds = await diagram.boundingBox();
