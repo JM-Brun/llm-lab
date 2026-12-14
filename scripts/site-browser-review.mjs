@@ -1685,8 +1685,17 @@ async function runCase(testCase, caseIndex) {
             visualRecallCardCount: visualRecallHrefs.length,
             sharedCrossLessonAidCount: sharedAidHrefs.length,
             practiceExitCount: practiceExitHrefs.length,
+            practiceExitLabel: "",
             destinations: [],
           };
+          const practiceExitLink = page.locator(`main a[href*="/${lang}/exercises/training-loop.html#end-to-end-transfer"]`).first();
+          const practiceExitLabel = (await practiceExitLink.textContent() || "").trim();
+          item.reviewLocalNavigation.practiceExitLabel = practiceExitLabel;
+          const expectedPracticePrefix = lang === "fr" ? "Pratique —" : "Practice —";
+          if (!practiceExitLabel.startsWith(expectedPracticePrefix)) {
+            throw new Error("Review route must label its end-of-path destination as Practice; observed: " + practiceExitLabel);
+          }
+
           if (primaryRevisionHrefs.length !== 21 || bridgeRevisionHrefs.length !== 1 ||
               visualRecallHrefs.length !== 3 || sharedAidHrefs.length !== 2 ||
               practiceExitHrefs.length !== 1) {
