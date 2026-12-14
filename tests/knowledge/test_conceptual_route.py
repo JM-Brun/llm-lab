@@ -59,7 +59,9 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         else "**Ideas mobilized → objects studied.**"
     )
     assert spine.count(concepts_label) == 9
-    relation_heading = "**Relations conceptuelles.**" if language == "fr" else "**Conceptual relations.**"
+    relation_heading = (
+        "**Relations conceptuelles.**" if language == "fr" else "**Conceptual relations.**"
+    )
     prerequisite_label = "est prérequis pour" if language == "fr" else "is a prerequisite for"
     assert relation_heading in spine
     assert "token-id" in spine and "token-embedding" in spine
