@@ -1469,7 +1469,9 @@ def render_global_conceptual_skeleton(
     concept_relations = concept_graph.get("concept_relations", [])
 
     def concept_id_from_reference(reference: str) -> str | None:
-        match = re.search(r"learning-map\.html#mode=concepts&concept=([a-z0-9-]+)", reference)
+        match = re.search(
+            r"learning-map\.html#mode=concepts&concept=([a-z0-9-]+)", reference
+        )
         return match.group(1) if match else None
 
     lines = [
@@ -1549,9 +1551,11 @@ def render_global_conceptual_skeleton(
                 for page in stage_pages_by_concept.get(concept_id, []):
                     resource_links.append(f"[{escape_markdown_text(page.title)}]({page.href})")
                     if contract := lesson_contracts.get(page.id):
+                        revision_label = (
+                            "Fiche de révision" if language == "fr" else "Review sheet"
+                        )
                         resource_links.append(
-                            f"[{ 'Fiche de révision' if language == 'fr' else 'Review sheet' }]"
-                            f"({contract.synthesis.href})"
+                            f"[{revision_label}]({contract.synthesis.href})"
                         )
                 if resource_links:
                     resource_label = "Ressources" if language == "fr" else "Resources"
