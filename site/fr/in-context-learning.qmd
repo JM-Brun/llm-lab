@@ -55,10 +55,10 @@ Le premier exemple fournit une démonstration locale. Le modèle peut l'utiliser
 La même logique peut illustrer une tâche de coréférence :
 
 ```text
-Phrase : « Le chien a poursuivi le chat parce qu'il était rapide. »
-Antécédents possibles de « il » : le chien ; le chat
+Phrase : « Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage. »
+Antécédents possibles de « il » : le pupitre ; le rouleau
 
-Phrase : « Le chat a poursuivi le chien parce qu'il était rapide. »
+Phrase : « Otis a déplacé le rouleau près du pupitre parce qu’il gênait le passage. »
 Antécédents possibles de « il » :
 ```
 
