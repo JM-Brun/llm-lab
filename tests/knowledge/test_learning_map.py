@@ -1392,11 +1392,11 @@ def test_review_use_comparison_is_a_focusable_bilingual_scroll_region() -> None:
 
     assert '.table-responsive .review-use-comparison tabindex="0" role="region"' in french
     assert 'aria-label="Comparer les usages de la distribution"' in french
-    assert "Faites défiler le tableau horizontalement" in french
+    assert "faites défiler le tableau horizontalement" in french
     assert '.table-responsive .review-use-comparison tabindex="0" role="region"' in english
     assert 'aria-label="Compare uses of the distribution"' in english
     assert "scroll the table horizontally" in english
 
     styles = (MODULE_PATH.parents[1] / "styles.scss").read_text(encoding="utf-8")
-    assert "main.content .review-use-comparison[tabindex=\"0\"] > table" in styles
+    assert 'main.content .review-use-comparison[tabindex="0"] > table' in styles
     assert "min-width: 44rem;" in styles
