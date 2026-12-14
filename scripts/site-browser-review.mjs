@@ -2054,20 +2054,27 @@ async function runCase(testCase, caseIndex) {
       const conceptDisclosure = stageWithConcepts.locator("details.conceptual-route-concepts");
       const conceptSummary = conceptDisclosure.locator(":scope > summary");
       if (await stageWithConcepts.count() !== 1 || await conceptDisclosure.count() !== 1 ||
-          await conceptDisclosure.getAttribute("open") !== null || await conceptSummary.count() !== 1) {
-        throw new Error("the first concept-bearing stage must contain one initially collapsed concept disclosure");
+          await stageWithConcepts.getAttribute("open") !== null ||
+          await conceptDisclosure.getAttribute("open") !== null ||
+          await stageSummary.count() !== 1 || await conceptSummary.count() !== 1) {
+        throw new Error("the first concept-bearing stage and its nested concept disclosure must both start collapsed");
       }
-      await stageSummary.focus();
-      await page.keyboard.press("Enter");
+      // Use locator.press so Playwright focuses the native summary immediately
+      // before dispatching the key. This avoids relying on a stale activeElement
+      // after the preceding map assertions and keeps the test on real keyboard input.
+      await stageSummary.press("Enter");
       if (await stageWithConcepts.getAttribute("open") === null || !(await conceptSummary.isVisible())) {
-        throw new Error("Enter did not open the outer stage and reveal its concept summary");
+        const state = await page.evaluate(() => ({
+          activeTag: document.activeElement?.tagName,
+          activeText: document.activeElement?.textContent?.trim().slice(0, 100),
+        }));
+        throw new Error("Enter did not open the outer stage and reveal its concept summary: " + JSON.stringify(state));
       }
-      await conceptSummary.focus();
-      await page.keyboard.press("Enter");
+      await conceptSummary.press("Enter");
       if (await conceptDisclosure.getAttribute("open") === null) {
         throw new Error("Enter did not open the nested concept disclosure");
       }
-      await page.keyboard.press("Space");
+      await conceptSummary.press("Space");
       if (await conceptDisclosure.getAttribute("open") !== null) {
         throw new Error("Space did not close the nested concept disclosure");
       }
