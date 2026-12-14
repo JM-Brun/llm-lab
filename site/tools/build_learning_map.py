@@ -1619,8 +1619,7 @@ def render_global_conceptual_skeleton(
                 if contract is None:
                     continue
                 existing_resource_ids = {
-                    resource["id"]
-                    for resource in concepts_by_id[concept_id].get("resources", [])
+                    resource["id"] for resource in concepts_by_id[concept_id].get("resources", [])
                 }
                 revision_page = contract.synthesis
                 if revision_page.id in existing_resource_ids:
