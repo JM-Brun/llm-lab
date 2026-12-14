@@ -5,7 +5,7 @@
     fr: {
       turns: [
         [["Le", 0.6], ["Il", 0.2], ["Cette", 0.1], ["Mais", 0.1]],
-        [["pronom", 0.5], ["chat", 0.3], ["chien", 0.2]],
+        [["pronom", 0.5], ["pupitre", 0.3], ["rouleau", 0.2]],
         [["il", 0.8], ["désigne", 0.1], ["renvoie", 0.1]]
       ],
       alternative: [["désigne", 0.4], ["renvoie", 0.4], ["concerne", 0.2]],
@@ -18,7 +18,7 @@
     en: {
       turns: [
         [["The", 0.6], ["It", 0.2], ["This", 0.1], ["But", 0.1]],
-        [["pronoun", 0.5], ["cat", 0.3], ["dog", 0.2]],
+        [["pronoun", 0.5], ["lectern", 0.3], ["scroll", 0.2]],
         [["it", 0.8], ["refers", 0.1], ["could", 0.1]]
       ],
       alternative: [["refers", 0.4], ["means", 0.4], ["concerns", 0.2]],
