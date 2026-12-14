@@ -37,7 +37,7 @@ Q and K determine the attention weights; V supplies the vectors whose content is
 
 </details>
 
-**Apply this to a sentence:** in “Otis moved the lectern beside the scroll because it was blocking the passage,” assume “it” is represented by one token and focus on its position. Which vectors are involved in computing the scores, and which are involved in aggregation? Does the head guarantee that the correct antecedent is identified?
+**Apply this to a dialogue:** after Caius Bonus has been mentioned, consider “He’s the one best placed to answer.” At the position of “He”, which vectors are involved in computing the scores and which in aggregation? Does the head alone guarantee the pronoun's interpretation?
 
 <details>
 <summary>Show the reasoning</summary>
