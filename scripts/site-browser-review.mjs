@@ -2086,6 +2086,30 @@ async function runCase(testCase, caseIndex) {
           throw new Error("conceptual stage card is too narrow on desktop: " + JSON.stringify(stageBox));
         }
       }
+      // Print must expose both closed disclosure levels; checking only the CSS source is insufficient.
+      await page.evaluate(() => {
+        document.querySelectorAll(".conceptual-route-spine details[open]").forEach(node => node.removeAttribute("open"));
+      });
+      await page.emulateMedia({ media: "print" });
+      const printDisclosure = await page.evaluate(() => {
+        const stage = document.querySelector(".conceptual-route-stage");
+        const concepts = stage?.querySelector("details.conceptual-route-concepts");
+        const visibleContent = details => {
+          const child = [...(details?.children || [])].find(node => node.tagName.toLowerCase() !== "summary");
+          return child ? getComputedStyle(child).display !== "none" : false;
+        };
+        return {
+          outerClosed: Boolean(stage && !stage.open),
+          innerClosed: Boolean(concepts && !concepts.open),
+          outerContentVisible: visibleContent(stage),
+          innerContentVisible: visibleContent(concepts),
+        };
+      });
+      await page.emulateMedia({ media: "screen" });
+      if (!printDisclosure.outerClosed || !printDisclosure.innerClosed ||
+          !printDisclosure.outerContentVisible || !printDisclosure.innerContentVisible) {
+        throw new Error("closed conceptual disclosures are not fully exposed in print: " + JSON.stringify(printDisclosure));
+      }
       item.conceptualRouteDisclosure = {
         outerStageEnter: true,
         innerEnter: true,
