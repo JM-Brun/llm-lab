@@ -69,8 +69,6 @@ Une précision : un mot visible ne correspond pas nécessairement à un seul tok
 
 Le lookup initial ne suffit pas à décrire l'entrée du réseau : l'architecture doit aussi traiter la position, puis les blocs Transformer construisent des états dépendant du contexte accessible. Le mécanisme positionnel varie selon les modèles ; un vecteur de position n'est donc pas toujours ajouté directement à l'embedding.
 
-La position détermine quelles parties de la séquence sont accessibles ; le contexte effectivement présent détermine ensuite quelles informations les blocs Transformer peuvent combiner.
-
 <figure id="fig-contextualized-embeddings">
   <picture>
     <source media="(max-width: 600px)" srcset="../images/contextualized-embeddings-fr-mobile.svg">
