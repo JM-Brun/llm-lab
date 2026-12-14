@@ -15,11 +15,11 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from strict_yaml import load_yaml
 
 
 def _load(path: Path) -> dict[str, Any]:
-    with path.open(encoding="utf-8") as stream:
-        value = yaml.safe_load(stream)
+    value = load_yaml(path)
     if not isinstance(value, dict):
         raise ValueError(f"{path}: expected a YAML mapping")
     return value
