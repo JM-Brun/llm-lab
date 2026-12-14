@@ -26,11 +26,12 @@ This review route follows the same nine stages and 20 core lessons as Understand
 
 [Understand route and optional resources](learning-map.qmd) · [Français](../fr/review-path.qmd) · [English](../en/review-path.qmd)
 
-**Visual recall cards for self-testing**
+**Revision formats**
 
-Each card is a short retrieval prompt with a concise correction; try to reconstruct the diagram before opening its answer. · [Same token, two positions](revision-positional-encoding.qmd#visual-recall) · [From scores to output](revision-queries-keys-values.qmd#visual-recall) · [One decode step with a KV cache](revision-inference-generation.qmd#visual-recall)
-
-**Cross-lesson synthesis — learned parameters and activations** · [Conceptual map and cheat sheet](revision-parameter-matrices.qmd) · [E / QKV flashcards](flashcards-parameter-matrices.qmd)
+- **Lesson revision sheets**: one retrieval question and its answer, following the nine stages below.
+- **Visual recall cards**: reconstruct a mechanism before revealing its correction — [Same token, two positions](revision-positional-encoding.qmd#visual-recall) · [From scores to output](revision-queries-keys-values.qmd#visual-recall) · [One decode step with a KV cache](revision-inference-generation.qmd#visual-recall).
+- **Cross-lesson flashcards**: ten questions on learned parameters and activations, linked to six lessons — [E / QKV flashcards](flashcards-parameter-matrices.qmd).
+- **Cross-lesson synthesis**: revisit the conceptual map, tensor dimensions, and the distinction between parameters and activations — [Conceptual map and cheat sheet](revision-parameter-matrices.qmd).
 
 {{< include ../includes/generated-lesson-contracts-en.qmd >}}
 
