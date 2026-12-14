@@ -628,8 +628,10 @@ website:
                     - fr/exercises/unicode-text.qmd
                 - section: "Langage, information et statistiques"
                   contents:
-                    - fr/exercises/zipf-law.qmd
-                    - fr/exercises-zipf-law.qmd
+                    - text: "Auto-vérification — Loi de Zipf"
+                      href: fr/exercises/zipf-law.qmd
+                    - text: "Collection d’exercices — Loi de Zipf"
+                      href: fr/exercises-zipf-law.qmd
                 - section: "Outils mathématiques et géométrie"
                   contents:
                     - fr/exercises/embeddings-deep-dive.qmd
@@ -911,8 +913,10 @@ website:
                     - en/exercises/unicode-text.qmd
                 - section: "Language, information, and statistics"
                   contents:
-                    - en/exercises/zipf-law.qmd
-                    - en/exercises-zipf-law.qmd
+                    - text: "Self-check — Zipf’s law"
+                      href: en/exercises/zipf-law.qmd
+                    - text: "Exercise collection — Zipf’s law"
+                      href: en/exercises-zipf-law.qmd
                 - section: "Mathematical tools and geometry"
                   contents:
                     - en/exercises/embeddings-deep-dive.qmd
