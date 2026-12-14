@@ -1,8 +1,8 @@
 # Squelette méta du parcours Understand — revue de cohérence
 
-**Statut :** revue de documentation ; propositions seulement. Les décisions et priorités restent au [handoff courant](../next-work-handoff-2026-11-09.md) et aux issues [#1477](https://github.com/JM-Brun/llm-lab/issues/1477) et [#1478](https://github.com/JM-Brun/llm-lab/issues/1478).
+**Statut :** revue historique mise à jour le 2026-12-14 ; les trois constats C1–C3 ont été traités et leurs issues sont fermées par la [PR #1482](https://github.com/JM-Brun/llm-lab/pull/1482). Les constats ci-dessous décrivent l'état observé le 2026-11-21 ; la section 5 enregistre leur résolution.
 **Date :** 2026-11-21
-**Périmètre :** reconstruction du squelette méta du parcours Understand à partir des sources canoniques du dépôt, puis vérification de cohérence. Le présent document ne modifie ni `data/guided-route.yml`, ni `docs/learning-path.md`, ni les pages Quarto ; chaque constat propose une correction séparée.
+**Périmètre :** reconstruction du squelette méta du parcours Understand à partir des sources canoniques du dépôt, puis vérification de cohérence. Dans sa version initiale, le présent document ne modifiait ni `data/guided-route.yml`, ni `docs/learning-path.md`, ni les pages Quarto ; chaque constat proposait une correction séparée. Les corrections ont ensuite été appliquées dans un lot documentaire distinct.
 **Méthode :** source-first, comme la [méthode éditoriale partagée](../reader-experience-and-editorial-method.md). Aucune phrase du squelette n'est avancée sans pointeur vers sa source canonique.
 
 Le squelette méta est la question de départ de cette revue : peut-on décrire le parcours entier de façon très synthétique, globale (architecture du parcours) et locale (patron d'une leçon), sans créer une source de vérité concurrente ? La réponse est oui : **tout le squelette se reconstruit à partir des sources existantes**. Les constats qui suivent ne portent pas sur le squelette lui-même, mais sur les endroits où deux sources canoniques divergent.
@@ -84,11 +84,27 @@ La clé `inference-generation` de `conceptual_focus` (étape `inference`) est la
 
 Le parcours Build, `data/concepts.yml`, le graphe computationnel et les pages Quarto ne sont ni audités ni modifiés ici. Aucun nouveau registre, workflow ou tableau de suivi n'est créé (règle d'exploitation du handoff : pas de système parallèle sans limitation démontrée).
 
-## 5. Suivi
+## 5. Résolution des constats
 
-| Constat | Issue | Action proposée |
+Les trois constats ont été traités dans la [PR #1482 — Aligner l’orientation et la topologie du parcours Comprendre](https://github.com/JM-Brun/llm-lab/pull/1482), fusionnée. Les issues correspondantes sont fermées.
+
+| Constat | Issue | Résolution vérifiée dans l'état courant |
 |---|---|---|
-| C1 | [#1477](https://github.com/JM-Brun/llm-lab/issues/1477) | ajout du module `context-use` + réconciliation du décompte dans `docs/learning-path.md` |
-| C2 | [#1478](https://github.com/JM-Brun/llm-lab/issues/1478) | trancher 5 ou 6 mouvements, puis mettre au niveau les deux couches FR/EN |
-| C3 | [#1479](https://github.com/JM-Brun/llm-lab/issues/1479) | mettre à jour « eight canonical stages » en « nine » dans `docs/information-architecture.md` |
-| O1 | aucun | consigné, aucune action |
+| C1 — module `context-use` absent de la topologie | [#1477](https://github.com/JM-Brun/llm-lab/issues/1477) | Le module figure désormais comme frère de `inference`, `scoring` et `training`. La composition du contexte est distinguée de l'usage de la distribution ; elle intervient avant chaque appel, à paramètres fixes. Voir [`docs/learning-path.md`](../learning-path.md), « Canonical module topology ». |
+| C2 — cinq ou six mouvements d'orientation | [#1478](https://github.com/JM-Brun/llm-lab/issues/1478) | La synthèse d'orientation est harmonisée autour de six mouvements, avec la conception et l'exploitation du contexte identifiées séparément. La carte et son équivalent anglais ont été mis à jour. Voir [`docs/understand-path-overview.md`](../understand-path-overview.md) et les cartes FR/EN. |
+| C3 — huit ou neuf étapes dans l'index d'architecture | [#1479](https://github.com/JM-Brun/llm-lab/issues/1479) | L'index décrit désormais les neuf étapes canoniques et explicite le rôle de `context-use`. Voir [`docs/information-architecture.md`](../information-architecture.md). |
+
+La revue initiale reste utile comme trace de raisonnement et de contrôle : elle ne doit plus être utilisée comme liste de tâches ouvertes.
+
+## 6. État canonique à retenir
+
+- `data/guided-route.yml` contient neuf étapes pédagogiques, dans l'ordre : `orientation`, `text-input`, `representations`, `computation`, `prediction`, `inference`, `context-use`, `scoring`, `training`.
+- Les trois enregistrements `transitions` qui suivent décrivent des liens entre étapes ; ils ne sont pas des étapes supplémentaires.
+- Les vingt leçons centrales restent distinctes du pont `language-representation`, qui assure une continuité conceptuelle sans devenir une leçon cœur supplémentaire.
+- Le parcours Review est une projection de révision du même curriculum, pas un deuxième parcours théorique. Sa structure est documentée ; la vérification de son rendu publié et de ses interactions reste suivie séparément dans [#2188](https://github.com/JM-Brun/llm-lab/issues/2188).
+- La topologie Understand et le parcours Build restent deux ordres d'apprentissage distincts : l'ordre conceptuel n'est pas un graphe de dépendances d'implémentation.
+
+## 7. Observation conservée
+
+O1 reste une observation de maintenance, pas un défaut : la clé `inference-generation` de `conceptual_focus` est un identifiant de page-map et non le slug de fichier Quarto. Le générateur résout cette correspondance. Ne pas harmoniser ces identifiants sans vérifier le contrat de page-map et ses références.
+
