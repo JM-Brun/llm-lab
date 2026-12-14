@@ -147,7 +147,7 @@ $$
 
 Both outputs have RMS equal to 1 in this ideal example. But only the LayerNorm output has zero mean. The RMSNorm output retains a mean of about $0.9129$.
 
-| Property before the learned affine transform | LayerNorm, (epsilon=0) | RMSNorm, (epsilon=0) |
+| Property before the learned affine transform | LayerNorm (\(\epsilon=0\)) | RMSNorm (\(\epsilon=0\)) |
 |---|---:|---:|
 | Component mean | 0 | Generally nonzero |
 | Component RMS | 1 | 1 |
