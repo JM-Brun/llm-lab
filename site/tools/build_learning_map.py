@@ -1618,11 +1618,15 @@ def render_global_conceptual_skeleton(
                 contract = lesson_contracts.get(visit.page.id)
                 if contract is None:
                     continue
-                existing_resource_ids = {
-                    resource["id"] for resource in concepts_by_id[concept_id].get("resources", [])
-                }
                 revision_page = contract.synthesis
-                if revision_page.id in existing_resource_ids:
+                # Avoid duplicating a sheet only when it is already displayed in
+                # this stage's resource links. Registry membership alone does not
+                # mean the resource is rendered here.
+                already_displayed = any(
+                    page.id == revision_page.id
+                    for page in stage_pages_by_concept.get(concept_id, [])
+                )
+                if already_displayed:
                     continue
                 pages_for_concept = stage_revision_pages_by_concept.setdefault(concept_id, [])
                 if all(page.id != revision_page.id for page in pages_for_concept):
