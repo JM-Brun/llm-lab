@@ -58,12 +58,17 @@ Pour le préfixe « Le chat a poursuivi le chien parce qu'il était rapide », p
 
 ::: {.probability-example}
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Tableau défilant : Calcul de la distribution softmax sur les tokens candidats"}
 | Token candidat | Logit | Exponentielle | Probabilité |
 |---|---:|---:|---:|
 | « Le » | $\ln 6$ | 6 | 0,6 |
 | « Il » | $\ln 2$ | 2 | 0,2 |
 | « Cette » | $0$ | 1 | 0,1 |
 | « Mais » | $0$ | 1 | 0,1 |
+:::
+::: {.table-scroll-hint}
+Sur petit écran, faites défiler horizontalement pour accéder à toutes les colonnes.
+:::
 :::
 
 
