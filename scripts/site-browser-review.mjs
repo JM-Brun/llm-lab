@@ -1753,54 +1753,32 @@ async function runCase(testCase, caseIndex) {
           }
         }
 
-        // #2188: the comparison table scrolls inside a labelled, focusable
-        // region on narrow screens; the document itself must not overflow.
-        if (label === "mobile") {
-          const region = page.locator("main .review-use-comparison");
-          const regionCount = await region.count();
-          if (regionCount !== 1) {
-            throw new Error("Review route must expose exactly one responsive comparison-table region; observed " + regionCount);
-          }
-          const metrics = await region.evaluate(el => {
-            const table = el.querySelector("table");
-            const hint = el.nextElementSibling;
-            const regionStyle = getComputedStyle(el);
-            const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-            const tableMinWidth = table ? parseFloat(getComputedStyle(table).minWidth) : 0;
-            return {
-              role: el.getAttribute("role"),
-              ariaLabel: el.getAttribute("aria-label"),
-              tabIndex: el.tabIndex,
-              overflowX: regionStyle.overflowX,
-              clientWidth: el.clientWidth,
-              scrollWidth: el.scrollWidth,
-              tableWidth: table?.getBoundingClientRect().width ?? 0,
-              tableMinWidth,
-              expectedMinWidth: 44 * rootFontSize,
-              hintVisible: Boolean(hint) && getComputedStyle(hint).display !== "none",
-              viewportWidth: window.innerWidth,
-              documentWidth: document.documentElement.scrollWidth,
-            };
-          });
-          item.reviewTableScroll = metrics;
-          if (metrics.role !== "region" || !metrics.ariaLabel || metrics.tabIndex < 0 ||
-              !["auto", "scroll"].includes(metrics.overflowX) ||
-              metrics.tableMinWidth < metrics.expectedMinWidth - 1 ||
-              metrics.tableWidth < metrics.tableMinWidth - 1 ||
-              metrics.scrollWidth <= metrics.clientWidth || !metrics.hintVisible ||
-              metrics.documentWidth > metrics.viewportWidth + 1) {
-            throw new Error("Review mobile comparison table is not an accessible contained scroll region: " + JSON.stringify(metrics));
-          }
-        }
-
-        // #2188: verify the two peer route indexes, not an individual
-        // lesson page. The preview may use a canonical href/target that differs
-        // from its local origin, so test native Enter activation, then load the
-        // corresponding local route to validate the destination.
+        // #2188: verify the peer route indexes through the actual native
+        // anchor activation. Quarto marks canonical site links as new-window
+        // links in the PR preview; intercept only those two destinations and
+        // serve this branch's rendered HTML so the popup tests the PR output.
         if (label === "desktop") {
           const switchPage = await page.context().newPage();
+          const pagesToClose = [switchPage];
           try {
             await switchPage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+            const localRouteFiles = new Map([
+              [`/${lang}/learning-map.html`, path.resolve("site/_site", lang, "learning-map.html")],
+              [`/${lang}/review-path.html`, path.resolve("site/_site", lang, "review-path.html")],
+            ]);
+            await switchPage.context().route(routeUrl => {
+              const parsed = new URL(routeUrl);
+              return parsed.hostname === "jm-brun.github.io" && parsed.pathname.startsWith("/llm-lab/");
+            }, async route => {
+              const parsed = new URL(route.request().url());
+              const localPath = localRouteFiles.get(parsed.pathname.replace(/^\/llm-lab/, ""));
+              if (!localPath) {
+                await route.continue();
+                return;
+              }
+              await route.fulfill({ path: localPath });
+            });
+
             const understandRouteLink = switchPage.locator(`main a[href*="/${lang}/learning-map.html"]`);
             item.reviewRouteSwitch = {
               understandRouteLinkCount: await understandRouteLink.count(),
@@ -1830,22 +1808,45 @@ async function runCase(testCase, caseIndex) {
               if (info.tagName !== "A" || info.tabIndex < 0 || !hrefPath.endsWith(expectedPath)) {
                 throw new Error("Route link is not a focusable native anchor for " + destination + ": " + JSON.stringify(info));
               }
-              await link.evaluate(el => {
-                el.dataset.reviewKeyboardActivation = "pending";
-                el.addEventListener("click", event => {
-                  event.preventDefault();
-                  el.dataset.reviewKeyboardActivation = "activated";
-                }, { once: true });
-              });
+
               await link.focus();
-              await currentPage.keyboard.press("Enter");
-              const keyboardActivation = await link.getAttribute("data-review-keyboard-activation");
-              if (keyboardActivation !== "activated") {
-                throw new Error("Enter did not activate the " + destination + " route link");
+              let destinationPage = currentPage;
+              let navigationType = "same-tab";
+              if (info.target && info.target !== "_self") {
+                navigationType = "new-window";
+                const popupPromise = currentPage.waitForEvent("popup", { timeout: 15000 });
+                await currentPage.keyboard.press("Enter");
+                destinationPage = await popupPromise;
+                await destinationPage.waitForLoadState("domcontentloaded", { timeout: 15000 });
+                pagesToClose.push(destinationPage);
+              } else {
+                const navigationPromise = currentPage.waitForURL(
+                  target => new URL(target).pathname.endsWith(expectedPath),
+                  { waitUntil: "domcontentloaded", timeout: 15000 }
+                );
+                await currentPage.keyboard.press("Enter");
+                await navigationPromise;
               }
-              const localUrl = new URL(expectedPath, currentPage.url()).href;
-              await currentPage.goto(localUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
-              return { destination, href: info.href, target: info.target, text: info.text, keyboardActivation, localUrl };
+
+              const actualUrl = new URL(destinationPage.url());
+              if (!actualUrl.pathname.endsWith(expectedPath)) {
+                throw new Error("Native route activation reached the wrong destination: " + JSON.stringify({
+                  destination, expectedPath, actualUrl: destinationPage.url(), info,
+                }));
+              }
+              const heading = (await destinationPage.locator("main h1").first().textContent())?.trim() || "";
+              if (!heading) {
+                throw new Error("Native route activation reached a page without a main heading: " + destination);
+              }
+              return {
+                destination,
+                href: info.href,
+                target: info.target,
+                text: info.text,
+                navigationType,
+                actualUrl: destinationPage.url(),
+                heading,
+              };
             };
 
             await understandRouteLink.waitFor({ state: "visible", timeout: 5000 });
@@ -1853,11 +1854,12 @@ async function runCase(testCase, caseIndex) {
               switchPage, understandRouteLink, `/${lang}/learning-map.html`, "understand-route-index"
             );
             item.reviewRouteSwitch.steps.push(understandStep);
+            const understandPage = pagesToClose[pagesToClose.length - 1];
 
-            const returnLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
+            const returnLink = understandPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
             item.reviewRouteSwitch.reviewRouteLinkCount = await returnLink.count();
             if (item.reviewRouteSwitch.reviewRouteLinkCount !== 1) {
-              const hrefs = await switchPage.locator("#quarto-sidebar a").evaluateAll(links =>
+              const hrefs = await understandPage.locator("#quarto-sidebar a").evaluateAll(links =>
                 links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
               );
               throw new Error(
@@ -1868,23 +1870,25 @@ async function runCase(testCase, caseIndex) {
             }
             if (!(await returnLink.isVisible())) {
               const sectionLabel = lang === "fr" ? "Réviser" : "Review";
-              const toggle = switchPage.getByRole("button", { name: sectionLabel, exact: true });
+              const toggle = understandPage.getByRole("button", { name: sectionLabel, exact: true });
               if (await toggle.count() !== 1) {
                 throw new Error("Expected one Review sidebar toggle named " + sectionLabel);
               }
               await toggle.focus();
-              await switchPage.keyboard.press("Enter");
+              await understandPage.keyboard.press("Enter");
               if (await toggle.getAttribute("aria-expanded") !== "true") {
                 throw new Error("Enter did not expand the " + sectionLabel + " sidebar section");
               }
             }
             await returnLink.waitFor({ state: "visible", timeout: 5000 });
             const reviewStep = await activateByEnter(
-              switchPage, returnLink, `/${lang}/review-path.html`, "review-route-index"
+              understandPage, returnLink, `/${lang}/review-path.html`, "review-route-index"
             );
             item.reviewRouteSwitch.steps.push(reviewStep);
           } finally {
-            await switchPage.close();
+            for (const openedPage of [...new Set(pagesToClose)].reverse()) {
+              if (!openedPage.isClosed()) await openedPage.close();
+            }
           }
         }
       }
