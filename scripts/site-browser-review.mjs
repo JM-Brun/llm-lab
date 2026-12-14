@@ -2492,10 +2492,10 @@ async function runCase(testCase, caseIndex) {
           }
           const visibleDistribution = await readDistribution();
           if (turn.distribution.length < 2 || JSON.stringify(visibleDistribution) !== JSON.stringify(turn.distribution)) {
-            throw new Error("the displayed distribution differs from the generation lesson");
+            throw new Error("the displayed distribution differs from the generation lesson: explorer=" + JSON.stringify(visibleDistribution) + ", lesson=" + JSON.stringify(turn.distribution));
           }
           if (normalizePrefix(await currentPrefix()) !== normalizePrefix(turn.prefix)) {
-            throw new Error("the displayed prefix differs from the generation lesson");
+            throw new Error("the displayed prefix differs from the generation lesson: explorer=" + JSON.stringify(await currentPrefix()) + ", lesson=" + JSON.stringify(turn.prefix));
           }
           if (index > 0) await page.keyboard.press("Tab");
           if (!(await firstCandidateIsFocused())) throw new Error("the next turn is not reachable by keyboard");
