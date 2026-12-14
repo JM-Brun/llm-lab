@@ -1805,6 +1805,86 @@ def render_global_conceptual_skeleton(
             ]
         )
     lines.extend(["</ul>", "</section>", ""])
+
+    # Project only canonical core-concept relations that bridge distinct route stages.
+    # This is a semantic view, not a prerequisite chain or computational dataflow.
+    stage_membership: dict[str, list[int]] = {}
+    for stage_index, stage in enumerate(stages):
+        for visit in (visit for visit in visits if visit.stage_id == stage.id):
+            for reference in (*visit.mobilized_ids, *visit.object_ids):
+                concept_id = concept_id_from_reference(reference)
+                if concept_id is None or concept_id not in concepts_by_id:
+                    continue
+                memberships = stage_membership.setdefault(concept_id, [])
+                if stage_index not in memberships:
+                    memberships.append(stage_index)
+
+    bridge_lines: list[str] = []
+    for relation in concept_relations:
+        source_id = relation["from"]
+        target_id = relation["to"]
+        source = concepts_by_id.get(source_id)
+        target = concepts_by_id.get(target_id)
+        if source is None or target is None:
+            continue
+        if source.get("importance") != "core" or target.get("importance") != "core":
+            continue
+        source_stages = stage_membership.get(source_id, [])
+        target_stages = stage_membership.get(target_id, [])
+        if not source_stages or not target_stages:
+            continue
+        source_index = min(source_stages)
+        target_index = min(target_stages)
+        if source_index == target_index:
+            continue
+        relation_type = relation_types.get(relation["type"])
+        if relation_type is None:
+            continue
+        arrow = "↔" if relation_type["direction"] == "symmetric" else "→"
+        source_link = (
+            f"[{escape_markdown_text(source['label'])}]"
+            f"(learning-map.html#{concept_fragment(source_id)})"
+        )
+        target_link = (
+            f"[{escape_markdown_text(target['label'])}]"
+            f"(learning-map.html#{concept_fragment(target_id)})"
+        )
+        source_stage = escape(stages[source_index].compact_title or stages[source_index].title)
+        target_stage = escape(stages[target_index].compact_title or stages[target_index].title)
+        rationale = relation.get("rationale") or relation_type["description"]
+        bridge_lines.append(
+            f"- **{source_stage} · {source_link}** "
+            f"{escape_markdown_text(relation_type['label'])} {arrow} "
+            f"**{target_stage} · {target_link}** — "
+            f"{escape_markdown_text(rationale)}"
+        )
+
+    if bridge_lines:
+        bridge_title = (
+            "Ponts conceptuels entre étapes" if language == "fr"
+            else "Conceptual bridges across stages"
+        )
+        bridge_intro = (
+            "Ces liens proviennent du registre canonique. Leur type indique la nature de la relation ; "
+            "ils ne signifient pas tous qu'une étape est un prérequis de l'autre."
+            if language == "fr"
+            else "These links come from the canonical registry. Their types describe the relation; "
+            "they do not all mean that one stage is a prerequisite for the other."
+        )
+        lines.extend(
+            [
+                '<section class="conceptual-route-bridges" aria-label="'
+                + escape(bridge_title, quote=True)
+                + '">',
+                f"<h4>{bridge_title}</h4>",
+                f"<p>{bridge_intro}</p>",
+                "<ul>",
+                *bridge_lines,
+                "</ul>",
+                "</section>",
+                "",
+            ]
+        )
     return "\n".join(lines)
 
 
