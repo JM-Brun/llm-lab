@@ -37,7 +37,7 @@ The forbidden score is masked before softmax (conceptually set to $-\infty$): th
 
 </details>
 
-**Apply this to a sentence:** in a pedagogical word-level segmentation, can the position of “it” in “Otis moved the lectern beside the scroll because it was blocking the passage” attend to “was blocking the passage”? What information is already in its prefix?
+**Apply this to a sentence:** in “I don't think there is a good or bad situation,” assume “good” is one token. At its position, can the model attend to the tokens “or bad situation”? Which part of the text is already in its prefix?
 
 <details>
 <summary>Show the reasoning</summary>
