@@ -50,14 +50,16 @@ Oui, si elles reçoivent le même ID, leur lookup est identique. Dans des préfi
 
 Non. Le masque causal interdit à cette position de consulter le futur. Une modification du préfixe accessible peut, elle, changer l’état.
 
+</details>
+
+### Une troisième question : le contexte change-t-il la représentation ?
+
 Dans « C'est une bonne situation, ça, scribe ? » et « je ne crois pas qu'il y ait de bonne ou de mauvaise situation », supposons que le tokenizer attribue le même ID aux deux occurrences de « situation ». Pourquoi leurs représentations contextualisées peuvent-elles différer ?
 
 <details>
 <summary>Afficher la réponse</summary>
 
 Le lookup fournit le même embedding initial, mais les contextes diffèrent : « situation » renvoie d'abord à un poste ou à une profession, puis aux circonstances. Le Transformer peut donc construire des représentations contextualisées différentes.
-
-</details>
 
 </details>
 
