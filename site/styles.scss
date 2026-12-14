@@ -264,6 +264,25 @@ main.content .table-responsive[tabindex="0"] > table {
   max-width: none;
   overflow: visible;
 }
+/* The Review route's four-column comparison needs enough intrinsic width to
+   preserve readable columns; the focusable wrapper owns narrow-screen scroll. */
+main.content .review-use-comparison {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+main.content .review-use-comparison[tabindex="0"] > table {
+  min-width: 44rem;
+}
+.table-scroll-hint {
+  display: none;
+  margin: .35rem 0 .9rem;
+  color: #475569;
+  font-size: .82rem;
+}
+@media (max-width: 900px) {
+  .table-scroll-hint { display: block; }
+}
 main.content table thead {
   background: #DCFCE7;
   color: var(--llm-ink);
