@@ -119,6 +119,22 @@ Include what is relevant, rather than filling every section mechanically:
 
 A concept page should stand on its own for the LLM-specific learning objective. A link to a private knowledge base is never a substitute for a needed definition or derivation. At the same time, do not expand into a general textbook chapter unrelated to the application.
 
+### A discreet recurring narrative thread
+
+LLM Lab may reuse a small fictional narrative vocabulary across examples—for example, Otis, the scribe, the lectern (French: *pupitre*) and the scroll (French: *rouleau*). Its role is to provide quiet continuity and occasional recognition, not to become a subject of instruction or a second storyline.
+
+Apply these rules whenever an example reuses this vocabulary:
+
+1. **Keep it implicit.** Never announce a “running theme”, explain the Easter egg, introduce character biographies, or add reader-facing commentary about the recurrence. The example must read naturally even if the reader has not seen any earlier page.
+2. **Make pedagogy decisive.** Use the narrative only when it serves the exact concept being taught. Do not force it into every page, exercise, diagram, code sample or experiment. If it makes an example less clear, less realistic, longer or more distracting, use a neutral example instead.
+3. **Preserve the instructional structure.** Keep the variables, causal relations, sequence, ambiguity, counterexample or numerical values required by the lesson. Reuse of names and objects must never change what an example demonstrates. In particular, preserve an ambiguity only when resolving or analysing it is part of the learning objective.
+4. **Adapt the situation to the mechanism.** A causal-mask example must expose what is and is not available at a given position; an attention example must make the relevant query/key/value relationships intelligible; a generation example must preserve the prefix and token-feedback sequence. Do not copy one sentence mechanically into unrelated contexts.
+5. **Maintain restrained continuity.** Reuse the established names and object vocabulary consistently when appropriate. New situations may vary, but do not casually rename or multiply characters and props merely to make every page feel different.
+6. **Preserve bilingual equivalence, not literal wording.** French and English examples must teach the same mechanism and retain the same important relationships and qualifications. Use idiomatic formulations and the established language-specific vocabulary (*pupitre / rouleau*; *lectern / scroll*).
+7. **Do not let the motif imply evidence.** These are fictional teaching examples. Keep illustrative probabilities, outputs and traces explicitly illustrative where needed; never present narrative details as empirical observations or model behaviour.
+
+During review, check both the example in isolation and its continuity with the relevant earlier examples. The desired effect is a faint sense of a shared world, not a story the reader must follow.
+
 ### C. Implementation or test documentation
 
 Answer: **What exactly has been implemented, what contract does it satisfy, and what evidence checks it?**
