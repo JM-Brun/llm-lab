@@ -249,6 +249,9 @@ def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarch
     assert ".conceptual-route-branches > ul" in styles
     assert "@media (max-width: 900px)" in styles
     assert "@media (max-width: 600px)" in styles
+    assert "grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));" in styles
+    assert "overflow-wrap: normal;" in styles
+    assert "word-break: normal;" in styles
     assert "@media print" in styles
     assert ".conceptual-route-spine details:not([open]) > :not(summary)" in styles
     assert "display: block !important;" in styles
