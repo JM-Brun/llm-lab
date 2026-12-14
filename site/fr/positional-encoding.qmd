@@ -48,11 +48,16 @@ Dans « Le chat a poursuivi le chien parce qu'il était rapide », les positions
 
 Ces familles répondent à deux questions différentes : « où suis-je dans la séquence ? » et « à quelle distance suis-je de cet autre token ? ». Le tableau compare trois façons représentatives d'introduire cette information ; il ne décrit pas trois étapes successives du calcul.
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Tableau défilant : Comparaison des mécanismes de représentation positionnelle"}
 | Mécanisme | Où intervient-il ? | Information positionnelle |
 |---|---|---|
 | Position absolue (apprise ou sinusoïdale) | Dans la représentation d'entrée, avant les blocs Transformer | Un vecteur associé à l'indice de chaque token |
 | RoPE | Sur les requêtes et les clés, après leur projection et avant le produit scalaire | Une rotation dépendant de la position, dont le produit scalaire fait apparaître le décalage relatif |
 | Biais relatif (T5, ALiBi) | Dans les scores d'attention, avant le softmax | Un terme dépendant de la distance entre la requête et la clé |
+:::
+::: {.table-scroll-hint}
+Sur petit écran, faites défiler horizontalement pour accéder à toutes les colonnes.
+:::
 
 Les variantes et leurs différences sont étudiées dans [l'approfondissement comparatif des mécanismes positionnels](positional-encoding-mechanisms.qmd).
 
