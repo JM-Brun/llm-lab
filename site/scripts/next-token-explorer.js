@@ -3,10 +3,11 @@
 
   const copy = {
     fr: {
+      alternativeToken: "Il",
       turns: [
         [["Le", 0.6], ["Il", 0.2], ["Cette", 0.1], ["Mais", 0.1]],
-        [["pronom", 0.5], ["pupitre", 0.3], ["rouleau", 0.2]],
-        [["il", 0.8], ["désigne", 0.1], ["renvoie", 0.1]]
+        [["scribe", 0.5], ["document", 0.3], ["rouleau", 0.2]],
+        [["répond", 0.8], ["sourit", 0.1], ["réfléchit", 0.1]]
       ],
       alternative: [["désigne", 0.4], ["renvoie", 0.4], ["concerne", 0.2]],
       distribution: turn => `Distribution du prochain token · tour ${turn}`,
@@ -16,10 +17,11 @@
       alternativeEnd: "Cette branche s’arrête après deux ajouts. Revenez au préfixe initial pour comparer les distributions du tour 2."
     },
     en: {
+      alternativeToken: "It",
       turns: [
-        [["The", 0.6], ["It", 0.2], ["This", 0.1], ["But", 0.1]],
-        [["pronoun", 0.5], ["lectern", 0.3], ["scroll", 0.2]],
-        [["it", 0.8], ["refers", 0.1], ["could", 0.1]]
+        [["They", 0.6], ["The", 0.2], ["It", 0.1], ["But", 0.1]],
+        [["built", 0.5], ["did", 0.3], ["were", 0.2]],
+        [["roads", 0.8], ["aqueducts", 0.1], ["bridges", 0.1]]
       ],
       alternative: [["refers", 0.4], ["means", 0.4], ["concerns", 0.2]],
       distribution: turn => `Next-token distribution · turn ${turn}`,
@@ -72,7 +74,7 @@
           const followsTrace = index === 0;
           const atLastTurn = turn + 1 === text.turns.length;
 
-          if (turn === 0 && index === 1) {
+          if (turn === 0 && token === text.alternativeToken) {
             showTurn(turn + 1, text.alternative, true);
           } else if (!isAlternative && followsTrace && !atLastTurn) {
             showTurn(turn + 1);
