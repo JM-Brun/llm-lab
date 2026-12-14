@@ -34,4 +34,4 @@ Chaque carte propose un rappel actif et une correction concise ; essayez de reco
 
 {{< include ../includes/generated-lesson-contracts-fr.qmd >}}
 
-[Relier les étapes dans l’exercice de fin de parcours](exercises/training-loop.qmd#end-to-end-transfer).
+[Pratique — Relier les étapes dans l’exercice de fin de parcours](exercises/training-loop.qmd#end-to-end-transfer).

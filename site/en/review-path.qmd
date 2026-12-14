@@ -34,4 +34,4 @@ Each card is a short retrieval prompt with a concise correction; try to reconstr
 
 {{< include ../includes/generated-lesson-contracts-en.qmd >}}
 
-[Connect the stages in the end-of-path exercise](exercises/training-loop.qmd#end-to-end-transfer).
+[Practice — Connect the stages in the end-of-path exercise](exercises/training-loop.qmd#end-to-end-transfer).

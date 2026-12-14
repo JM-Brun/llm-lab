@@ -1376,7 +1376,28 @@ def render_prediction_use_comparison(
         "Training aggregates penalties on observed targets, backpropagates the gradient, "
         "and applies an update."
     )
-    return "\n".join([*lines, "", upstream_note, ""])
+    region_label = (
+        "Comparer les usages de la distribution" if fr else "Compare uses of the distribution"
+    )
+    scroll_hint = (
+        "Sur petit écran, faites défiler le tableau horizontalement pour lire les quatre colonnes."
+        if fr
+        else "On narrow screens, scroll the table horizontally to read all four columns."
+    )
+    output_lines = [
+        (
+            f'::: {{.table-responsive .review-use-comparison tabindex="0" role="region" '
+            f'aria-label="{region_label}"}}'
+        ),
+        *lines,
+        ":::",
+        "",
+        f'<p class="table-scroll-hint">{scroll_hint}</p>',
+        "",
+        upstream_note,
+        "",
+    ]
+    return "\n".join(output_lines)
 
 
 def render_global_conceptual_skeleton(
