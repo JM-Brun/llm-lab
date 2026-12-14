@@ -1810,7 +1810,9 @@ def render_global_conceptual_skeleton(
     # This is a semantic view, not a prerequisite chain or computational dataflow.
     stage_membership: dict[str, list[int]] = {}
     for stage_index, stage in enumerate(stages):
-        for visit in (visit for visit in visits if visit.stage_id == stage.id):
+        for visit in visits:
+            if visit.stage_id != stage.id:
+                continue
             for reference in (*visit.mobilized_ids, *visit.object_ids):
                 concept_id = concept_id_from_reference(reference)
                 if concept_id is None or concept_id not in concepts_by_id:
@@ -1850,7 +1852,8 @@ def render_global_conceptual_skeleton(
             f"(learning-map.html#{concept_fragment(target_id)})"
         )
         source_stage = escape(stages[source_index].compact_title or stages[source_index].title)
-        target_stage = escape(stages[target_index].compact_title or stages[target_index].title)
+        target_stage_title = stages[target_index].compact_title or stages[target_index].title
+        target_stage = escape(target_stage_title)
         rationale = relation.get("rationale") or relation_type["description"]
         bridge_lines.append(
             f"- **{source_stage} · {source_link}** "
@@ -1861,7 +1864,8 @@ def render_global_conceptual_skeleton(
 
     if bridge_lines:
         bridge_title = (
-            "Ponts conceptuels entre étapes" if language == "fr"
+            "Ponts conceptuels entre étapes"
+            if language == "fr"
             else "Conceptual bridges across stages"
         )
         bridge_intro = (
