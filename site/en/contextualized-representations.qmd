@@ -64,7 +64,7 @@ One qualification: a visible word is not guaranteed to correspond to one token. 
 
 The initial lookup is not the whole network input: the architecture must also handle position, and Transformer blocks then build states that depend on accessible context. Positional mechanisms vary across models; a position vector is therefore not always added directly to the embedding.
 
-In “Otis moved the lectern beside the scroll because it was blocking the passage,” assuming “it” is represented by one token, its position can access both preceding nouns, but not yet the predicate “was blocking the passage”. At the final position of the sentence, that predicate becomes accessible. The available context therefore depends on the position being considered.
+In “Is that a good situation, scribe?” and “I don't think there is a good or bad situation,” the word “situation” appears in two contexts: the first refers to a job or occupation; the second, to circumstances. Assuming the same token ID for both occurrences, the initial lookup is identical, but the Transformer can build different states from their respective contexts.
 
  <figure id="fig-contextualized-embeddings">
   <picture>
