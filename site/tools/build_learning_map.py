@@ -1555,8 +1555,9 @@ def render_global_conceptual_skeleton(
                         )
                 if resource_links:
                     resource_label = "Ressources" if language == "fr" else "Resources"
+                    separator = " :" if language == "fr" else ":"
                     concept_detail_lines.append(
-                        f"  - **{resource_label} :** " + " · ".join(resource_links)
+                        f"  - **{resource_label}{separator}** " + " · ".join(resource_links)
                     )
 
             stage_concept_set = set(stage_concept_ids)
