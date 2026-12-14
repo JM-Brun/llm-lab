@@ -1376,7 +1376,9 @@ def render_prediction_use_comparison(
         "Training aggregates penalties on observed targets, backpropagates the gradient, "
         "and applies an update."
     )
-    region_label = "Comparer les usages de la distribution" if fr else "Compare uses of the distribution"
+    region_label = (
+        "Comparer les usages de la distribution" if fr else "Compare uses of the distribution"
+    )
     scroll_hint = (
         "Sur petit écran, faites défiler le tableau horizontalement pour lire les quatre colonnes."
         if fr
