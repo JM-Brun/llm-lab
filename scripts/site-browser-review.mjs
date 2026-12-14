@@ -2523,8 +2523,10 @@ async function runCase(testCase, caseIndex) {
           throw new Error("restart did not restore the initial state and focus");
         }
 
-        await candidate.nth(1).click();
-        const alternative = turns[0].distribution[1][0];
+        const alternative = lang === "fr" ? "Il" : "It";
+        const alternativeIndex = turns[0].distribution.findIndex(([token]) => token === alternative);
+        if (alternativeIndex < 0) throw new Error("the alternative branch token is missing from the worked distribution");
+        await candidate.nth(alternativeIndex).click();
         const staticAlternative = await explorer.locator(`[lang="${lang}"] [data-alternative-distribution]`).textContent();
         const alternativeDistribution = [...staticAlternative.matchAll(/[«“]([^»”]+)[»”]\s+(\d[,.]\d)/g)]
           .map(([, token, probability]) => [token.trim(), probability]);
