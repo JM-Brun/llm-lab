@@ -155,16 +155,18 @@ Use one stable concept identity per concept, independent of language. Reuse exis
 
 Candidate canonical page IDs already in the route include `contextualized-representations`, `queries-keys-values`, `scaled-dot-product-attention`, `causal-masking`, `logits`, `probabilites` (FR, preserve existing slug), and `probabilities` (EN).
 
-## 7. Implementation sequence
+## 7. Maintenance and extension sequence
 
-1. Audit the current concept registry, relation types, route, Build milestones, page metadata, and generated graph before changing them.
-2. Extend the existing concept registry only for missing language-independent concepts and reviewed semantic relations; keep curriculum-module identities and dependencies in `docs/learning-path.md`.
-3. Validate concept integrity with the existing registry checker: unique IDs, bilingual labels/definitions, valid published page references, domain membership, relation endpoints/types, rationales for prerequisites, and acyclic prerequisite/structural relations.
-4. Treat `data/guided-route.yml` as a projection of the curriculum model; reconcile its flat reader-facing stages only after module ownership and dependencies are stable.
-5. Generate the persistent spine and branch overlays as filtered projections; provide a semantic text/list fallback for accessibility.
-6. Integrate the spine into relevant pages without duplicating concept explanations.
+The computational graph, shared spine, typed operational branches, and learner-facing projections are already integrated. This sequence applies when the model or its explanations change; it is not a list of unfinished implementation steps.
+
+1. Identify the kind of change before editing: computational operation/dataflow, semantic concept relation, curriculum dependency, Build implementation dependency, or editorial navigation. Route it to the existing canonical owner.
+2. Audit the current concept registry, computational graph, relation types, curriculum route, Build milestones, page metadata, and generated projections before changing them.
+3. Extend an existing registry only when a genuinely missing concept, computational artifact/operation, or typed relation is required. Keep curriculum-module identities and dependencies in `docs/learning-path.md`.
+4. Validate the affected canonical source with its existing validator. Do not create a second validator for the same invariant.
+5. Regenerate the persistent spine, branch overlays, and bilingual reader-facing projections from their canonical inputs; retain a semantic text/list fallback for accessibility.
+6. Update only the pages whose instructional question requires the changed projection. Do not insert the full computational graph into every overview or duplicate canonical explanations.
 7. Keep the Build dependency crosswalk separate from conceptual/dataflow order; preserve the early generation preview and later detailed inference treatment.
-8. Add rendered desktop/mobile, keyboard, screen-reader, link and regression tests before considering the model fully integrated.
+8. Validate source-level integrity, rendered desktop/mobile layout, keyboard navigation, screen-reader semantics, link destinations, and regression tests. Report each evidence class separately; a successful render does not establish accessibility or learner comprehension.
 
 ## 8. Non-goals and safeguards
 
@@ -177,14 +179,14 @@ Candidate canonical page IDs already in the route include `contextualized-repres
 - Do not remove existing content during consolidation; map every displaced explanation to its canonical page or preserve it as a clearly scoped deep dive.
 
 
-## 10. Integration hand-off
+## 9. Adopted curriculum topology
+
+The module hierarchy and predecessor/successor model are defined in [`docs/learning-path.md`](learning-path.md#canonical-module-topology-shared-core-and-operational-branches). This is a curriculum model, not a new concept ontology. The bilingual nine-stage route in `data/guided-route.yml` separates the shared prediction core from inference, observed-target scoring and training. It also gives upstream context design its own stage. Evaluation remains cross-cutting. The concept registry includes reviewed concepts for conditional distributions, observed-target scoring, likelihood/NLL, autoregressive generation, prefill/decode/KV cache, teacher forcing, gradients, optimizers, parameter updates, and held-out evaluation. The canonical generation page is intentionally reused for an early overview and a later detailed inference treatment.
+
+## 10. Integration history and evidence hand-off
 
 The canonical model and original eight-stage guided route were integrated on `main` through [PR #578](https://github.com/JM-Brun/llm-lab/pull/578) and the generated-route refresh [PR #586](https://github.com/JM-Brun/llm-lab/pull/586). The reader-facing Theory route was subsequently extended to **nine stages** when context use was made explicit; the current stage definitions live in `data/guided-route.yml`, while the three typed transition records in that file are not stages: prediction to generation, prediction to observed-target scoring, and observed-target scoring to the training objective. [docs/learning-path.md](learning-path.md#canonical-module-topology-shared-core-and-operational-branches) remains the authority for curriculum-module scope and dependencies; the YAML route is its bilingual reader-facing projection.
 
 The detailed persistent-spine and evaluation views were embedded in the bilingual overview through [PR #589](https://github.com/JM-Brun/llm-lab/pull/589). A later pedagogical review found that these structural projections were too metadata-like for the overview's introductory audience. [PR #782](https://github.com/JM-Brun/llm-lab/pull/782) replaced them with a simpler learner-facing diagram while preserving the canonical registry and this architectural document. PR #782 was merged on 2026-11-09; its merge commit [766c243](https://github.com/JM-Brun/llm-lab/commit/766c24377f3b5b485b380aed797dc3f3c3ba1b10) has successful Python, Quarto render, bilingual browser-audit, and Pages-deployment checks. These automated results do not establish manual screen-reader or learner validation. The remaining manual accessibility work is tracked in [#584](https://github.com/JM-Brun/llm-lab/issues/584), while independent learner evidence belongs to [#447](https://github.com/JM-Brun/llm-lab/issues/447).
 
-The active implementation/evidence hand-off is [computational-spine-integration-plan.md](computational-spine-integration-plan.md) and child issue [#584](https://github.com/JM-Brun/llm-lab/issues/584). Continue reusing the existing registries and validators rather than introducing a parallel graph or workflow framework.
-
-## 9. Adopted curriculum topology
-
-The module hierarchy and predecessor/successor model are defined in [`docs/learning-path.md`](learning-path.md#canonical-module-topology-shared-core-and-operational-branches). This is a curriculum model, not a new concept ontology. The bilingual nine-stage route in `data/guided-route.yml` separates the shared prediction core from inference, observed-target scoring and training. It also gives upstream context design its own stage. Evaluation remains cross-cutting. The concept registry includes reviewed concepts for conditional distributions, observed-target scoring, likelihood/NLL, autoregressive generation, prefill/decode/KV cache, teacher forcing, gradients, optimizers, parameter updates, and held-out evaluation. The canonical generation page is intentionally reused for an early overview and a later detailed inference treatment.
+The current human-validation hand-off remains [computational-spine-integration-plan.md](computational-spine-integration-plan.md) and child issue [#584](https://github.com/JM-Brun/llm-lab/issues/584). Reuse the existing registries and validators rather than introducing a parallel graph or workflow framework.
