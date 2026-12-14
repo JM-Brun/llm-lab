@@ -1,8 +1,27 @@
 # Advent calendar — operational entry point
 
-**Status snapshot:** 2026-12-09 (reconciled through the 01–18 issue audits)  
-**Current focus:** finish the bounded owner decisions for doors 01–18, resolve the 07 and 09–18 collection conflicts without duplicate lessons, and preserve the 24 independent Deepen-story invariant unless the owner explicitly revises it. Do not treat technical integration as editorial approval.  
+**Status snapshot:** 2026-12-13 (manifest destinations, issue audits and current integration state rechecked)  
+**Current focus:** resolve collection-level Deepen-destination conflicts without duplicate lessons; complete owner-led editorial decisions for integrated previews; preserve the 24 independent Deepen-story invariant unless the owner explicitly revises it. Do not treat technical integration as editorial approval.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
+
+## Point de contrôle opérationnel — 2026-12-13
+
+Le manifeste `data/calendars/advent-2026.yml` a été confronté aux 48 destinations `lesson_page` FR/EN des 24 portes : 18 paires de fichiers existent (J01–08, J11–12, J17–24) ; les six paires absentes (J09–10, J13–16) correspondent exactement aux entrées `page_status: create`. Ce contrôle vérifie la cohérence fichier/manifeste, pas l'acceptation éditoriale ni la validité d'une destination Deepen.
+
+### Priorités réellement ouvertes
+
+- **J07 et J13–18 :** conflit de collection, pas manque de fichiers. Les audits propriétaires concluent à la réutilisation de ressources existantes pour une partie du contenu, mais plusieurs destinations actuelles sont des leçons Understand ou Practice et ne satisfont donc pas à elles seules la promesse d'une histoire Deepen autonome par porte. Ne pas remapper une page Deepen large ou facultative par simple commodité ; arbitrage explicite du propriétaire requis.
+- **J09 :** seul candidat distinct identifié dans ce lot : interprétation Gibbs/Boltzmann, fonction de partition (Z) et identité (H(p)=\log Z+\beta\mathbb{E}_p[E]). La question doit être reformulée autour de cet objectif, puis approuvée avant toute création.
+- **J10 :** le témoin contrôlé de fuite dans le graphe de calcul est reproductible, mais chevauche la leçon causale ; extension Practice préférable à une seconde leçon, sous réserve d'arbitrage.
+- **J13–16 :** perplexité, température, top-k/top-p et greedy/beam sont déjà traités par les leçons canoniques et Practice. Aucun résultat Deepen distinct n'est établi ; ne pas créer les six fichiers FR/EN absents pour reproduire ces contenus.
+- **J17–18 :** codage et relation produit/somme sont déjà intégrés aux leçons et exercices canoniques ; l'expérience de sous-flux numérique de J18 est en Practice. Ne pas créer de pages doublons.
+- **J19–22 :** intégration technique des récits/pages et contrôles déjà réalisés ; reliquat éditorial du propriétaire. Pour J19, J20 et J22, conserver séparément le statut de publication et le libellé visible « aperçu » à arbitrer.
+- **J23 :** réutilisation de `rag-memory-boundaries` ; aucun second contenu RAG justifié par l'audit actuel.
+- **J24 :** leçon quantification FR/EN présente dans les sources, mais toujours planifiée et hors rendu/navigation publics ; lecture éditoriale puis décision d'admission distincte.
+
+Aucun statut du manifeste, fichier QMD, liste `project.render`, navigation ou publication n'a été modifié par ce contrôle. Le commentaire de vérification fichier/manifeste est consigné dans [#1513](https://github.com/JM-Brun/llm-lab/issues/1513#issuecomment-7678022525). Les issues propriétaires restent les sources des preuves détaillées.
+
+---
 
 ## Mise à jour opérationnelle — réconciliation des portes 01–18 (2026-12-09)
 
