@@ -9254,4 +9254,5 @@ sources:
     related:
       pages: []
       concepts: [optimizer, gradient, training-loop]
-      audit_records: []
+      audit_records:
+        - docs/source-reviews/vincent-granville-minitwins-2026-12.md
