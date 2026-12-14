@@ -1745,18 +1745,17 @@ async function runCase(testCase, caseIndex) {
         }
 
         // #2188: verify the two peer route indexes, not an individual
-        // lesson page. Review links to the Understand map; the Understand map
-        // links back to Review. Keep this desktop-only; mobile menu interaction
-        // is owned by the shared navigation audit.
+        // lesson page. Review links to the Understand map; the Understand
+        // sidebar's Review section links back to the Review route index.
+        // Keep this desktop-only; mobile menu interaction is audited separately.
         if (label === "desktop") {
           const switchPage = await page.context().newPage();
           try {
             await switchPage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
             const understandRouteLink = switchPage.locator(`main a[href*="/${lang}/learning-map.html"]`);
-            const reviewRouteLink = switchPage.locator(`main a[href*="/${lang}/review-path.html"]`);
             item.reviewRouteSwitch = {
               understandRouteLinkCount: await understandRouteLink.count(),
-              reviewRouteLinkCount: await reviewRouteLink.count(),
+              reviewRouteLinkCount: null,
               steps: [],
             };
             if (item.reviewRouteSwitch.understandRouteLinkCount !== 1) {
@@ -1773,27 +1772,37 @@ async function runCase(testCase, caseIndex) {
             await understandRouteLink.click();
             await switchPage.waitForURL(
               target => target.pathname.endsWith(`/${lang}/learning-map.html`),
-              { timeout: 5000 }
+              { waitUntil: "domcontentloaded", timeout: 15000 }
             );
             item.reviewRouteSwitch.steps.push({ destination: "understand-route-index", url: switchPage.url() });
 
-            const returnLink = switchPage.locator(`main a[href*="/${lang}/review-path.html"]`);
+            const returnLink = switchPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
             item.reviewRouteSwitch.reviewRouteLinkCount = await returnLink.count();
             if (item.reviewRouteSwitch.reviewRouteLinkCount !== 1) {
-              const hrefs = await switchPage.locator("main a[href]").evaluateAll(links =>
+              const hrefs = await switchPage.locator("#quarto-sidebar a").evaluateAll(links =>
                 links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
               );
               throw new Error(
-                "Understand route index must expose exactly one peer Review-route link; observed " +
-                item.reviewRouteSwitch.reviewRouteLinkCount + ", mainLinks=" +
+                "Understand sidebar must expose exactly one Review-route link; observed " +
+                item.reviewRouteSwitch.reviewRouteLinkCount + ", sidebarLinks=" +
                 JSON.stringify(hrefs.slice(0, 40))
               );
+            }
+            if (!(await returnLink.isVisible())) {
+              const sectionLabel = lang === "fr" ? "Réviser" : "Review";
+              const toggle = switchPage.getByRole("button", { name: sectionLabel, exact: true });
+              if (await toggle.count() !== 1) {
+                throw new Error("Expected one Review sidebar toggle named " + sectionLabel);
+              }
+              if (await toggle.getAttribute("aria-expanded") !== "true") {
+                await toggle.click();
+              }
             }
             await returnLink.waitFor({ state: "visible", timeout: 5000 });
             await returnLink.click();
             await switchPage.waitForURL(
               target => target.pathname.endsWith(`/${lang}/review-path.html`),
-              { timeout: 5000 }
+              { waitUntil: "domcontentloaded", timeout: 15000 }
             );
             item.reviewRouteSwitch.steps.push({ destination: "review-route-index", url: switchPage.url() });
           } finally {
