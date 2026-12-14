@@ -2,11 +2,14 @@
 
 This index is the **navigation layer** for the repository documentation. It helps readers find the smallest useful set of documents for a task; it does not define a second source of truth.
 
+For the shared rules governing author-facing and learner-facing conceptual skeletons, see [Conceptual skeleton contract](conceptual-skeleton-contract.md). It complements, rather than replaces, the specialized Understand/Review and calendar contracts.
+
 For a concise explanation of the project, start with [Project overview](project-overview.md). For canonical ownership and metadata rules, use [Information architecture](information-architecture.md). For the product-level relationship between learning spaces, shared knowledge and graph families, use [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md).
 
 ## Start by intent
 
 | I want to… | Start here | Then consult |
+| Design a conceptual skeleton or revision view | [Conceptual skeleton contract](conceptual-skeleton-contract.md) | [Parallel learning and review routes](parallel-review-route-contract.md), [Calendar Skeleton View](calendar-skeleton-view-contract.md) |
 |---|---|---|
 | Understand what LLM Lab is and contains | [Project overview](project-overview.md) | [README](../README.md) |
 | Start learning about LLMs | [Published learning site](https://jm-brun.github.io/llm-lab/) | [Learning path](learning-path.md) |
