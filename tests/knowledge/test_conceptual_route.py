@@ -80,7 +80,9 @@ def test_conceptual_route_follows_core_visits_and_links_to_lessons_and_graph(
         assert "**Data, states and parameters:**" in spine
         assert "**Learning outcome:**" in spine
     assert "revision-language-representation.html" in spine
-    embedding_label = "Plongement initial du token" if language == "fr" else "Initial token embedding"
+    embedding_label = (
+        "Plongement initial du token" if language == "fr" else "Initial token embedding"
+    )
     embedding_entries = re.findall(
         rf"- \\*\\*\\[{re.escape(embedding_label)}\\].*?(?=\\n- \\*\\*\\[|\\n</details>)",
         spine,
