@@ -318,7 +318,7 @@ def test_representation_pipeline_keeps_the_transformer_block_connected() -> None
     views = {view["id"]: view for view in data["views"]}
     view = views["representation-pipeline"]
 
-    assert view["direction"] == "TB"
+    assert view["direction"] == "LR"
     assert {"transformer-block-input", "block-update"}.issubset(view["nodes"])
     assert {"e-block-residual", "e-block-contextualized"}.issubset(view["edges"])
     assert edges["e-block-residual"]["from"] == "transformer-block-input"
