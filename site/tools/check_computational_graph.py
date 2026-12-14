@@ -35,35 +35,10 @@ EDGE_TYPES = {
 
 
 def published_page_ids() -> set[str]:
-    """Return stable IDs of published bilingual Quarto pages."""
-    published: set[str] = set()
-    for language in ("fr", "en"):
-        for path in (ROOT / "site" / language).glob("*.qmd"):
-            source = path.read_text(encoding="utf-8")
-            match = re.search(
-                r"<!--\s*\nLLM-LAB-PAGE-MAP v1\n(.*?)\n-->",
-                source,
-                re.DOTALL,
-            )
-            if match is None:
-                continue
-            try:
-                metadata = yaml.safe_load(match.group(1))
-            except yaml.YAMLError:
-                continue
-            if not isinstance(metadata, dict):
-                continue
-            tags = {
-                key: value
-                for item in metadata.get("tags", [])
-                if isinstance(item, str) and ":" in item
-                for key, value in [item.split(":", maxsplit=1)]
-            }
-            page_id = metadata.get("id")
-            if tags.get("status") == "published" and isinstance(page_id, str):
-                published.add(page_id)
-    return published
+    """Return stable IDs of published pages using the canonical page index."""
+    from page_index import load_published_pages
 
+    return {page.page_id for page in load_published_pages(ROOT / "site")}
 
 def _bilingual_strings(value: Any, where: str, errors: list[str]) -> None:
     """Require non-empty French and English strings."""
