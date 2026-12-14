@@ -1435,8 +1435,9 @@ def render_stage_concept_relations(
     if learning_dependency_labels:
         dependency_names = " / ".join(learning_dependency_labels)
         note = (
-            f"Seuls les types marqués comme dépendances d’apprentissage (« {dependency_names} ») "
-            "signalent une telle dépendance ; les autres liens ne définissent pas un ordre de lecture."
+            f"Seuls les types marqués comme dépendances d'apprentissage "
+            f"(« {dependency_names} ») signalent une telle dépendance ; "
+            "les autres liens ne définissent pas un ordre de lecture."
             if fr
             else f"Only relation types marked as learning dependencies (“{dependency_names}”) "
             "signal such a dependency; other links do not define a reading order."
