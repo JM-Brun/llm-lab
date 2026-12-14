@@ -15,8 +15,8 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Le pronom “il” peut renvoyer au chat ou au chien",
     ),
     "generation": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
-        "Le pronom “il” peut renvoyer au chat ou au chien",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Le pronom “il” peut renvoyer au pupitre ou au rouleau",
     ),
     "text-data": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
@@ -31,8 +31,8 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "positions des tokens qui encodent",
     ),
     "contextualized-representations": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
-        "au prédicat « était rapide »",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "au prédicat « gênait le passage »",
     ),
     "vraisemblance": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
@@ -43,24 +43,24 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "Le pronom il",
     ),
     "exercises/contextualized-representations": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
-        "Le prédicat « était rapide »",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "Le prédicat « gênait le passage »",
     ),
     "exercises/queries-keys-values": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
         "La tête garantit-elle",
     ),
     "exercises/causal-masking": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
-        "était rapide",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "gênait le passage",
     ),
     "revision-causal-masking": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
-        "était rapide",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "gênait le passage",
     ),
     "revision-contextualized-representations": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
-        "était rapide",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
+        "gênait le passage",
     ),
     "advent-calendar-story-day-06": (
         "Le chat a poursuivi le chien parce qu'il était rapide",
@@ -71,7 +71,7 @@ FRENCH_EXAMPLE_FRAGMENTS = {
         "token « Le »",
     ),
     "gpt-generation-walkthrough": (
-        "Le chat a poursuivi le chien parce qu'il était rapide",
+        "Otis a déplacé le pupitre près du rouleau parce qu’il gênait le passage",
         "ne reçoit que des IDs",
     ),
     "transformer-block-walkthrough": (
@@ -87,9 +87,9 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "can refer to either the cat or the dog.",
     ),
     "generation": (
-        "The cat chased the dog because it was fast.",
+        "Otis moved the lectern beside the scroll because it was blocking the passage.",
         "The pronoun",
-        "can refer to either the cat or the dog.",
+        "can refer to either the lectern or the scroll.",
     ),
     "text-data": (
         "The cat chased the dog because it was fast",
@@ -104,8 +104,8 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "positions of the tokens encoding",
     ),
     "contextualized-representations": (
-        "The cat chased the dog because it was fast",
-        "predicate “was fast”",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
+        "predicate “was blocking the passage”",
     ),
     "likelihood": (
         "The cat chased the dog because it was fast",
@@ -116,24 +116,24 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "The pronoun it",
     ),
     "exercises/contextualized-representations": (
-        "The cat chased the dog because it was fast",
-        "predicate “was fast”",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
+        "predicate “was blocking the passage”",
     ),
     "exercises/queries-keys-values": (
-        "The cat chased the dog because it was fast",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
         "Does the head guarantee",
     ),
     "exercises/causal-masking": (
-        "The cat chased the dog because it was fast",
-        "was fast",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
+        "was blocking the passage",
     ),
     "revision-causal-masking": (
-        "The cat chased the dog because it was fast",
-        "was fast",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
+        "was blocking the passage",
     ),
     "revision-contextualized-representations": (
-        "The cat chased the dog because it was fast",
-        "predicate “was fast”",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
+        "predicate “was blocking the passage”",
     ),
     "advent-calendar-story-day-06": (
         "The cat chased the dog because it was fast",
@@ -144,7 +144,7 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
         "target token “The”",
     ),
     "gpt-generation-walkthrough": (
-        "The cat chased the dog because it was fast",
+        "Otis moved the lectern beside the scroll because it was blocking the passage",
         "receives only IDs",
     ),
     "transformer-block-walkthrough": (
@@ -157,7 +157,7 @@ ENGLISH_EXAMPLE_FRAGMENTS = {
 def test_generation_candidate_probabilities_form_a_distribution() -> None:
     source = (ROOT / "site" / "fr" / "generation.qmd").read_text(encoding="utf-8")
     source = source.replace("\u00a0", " ")
-    assert "« pronom » 0,5 · « chat » 0,3 · « chien » 0,2" in source
+    assert "« pronom » 0,5 · « pupitre » 0,3 · « rouleau » 0,2" in source
     assert "« pronom » 0,6 · « chat » 0,2 · « chien » 0,2" not in source
 
 
