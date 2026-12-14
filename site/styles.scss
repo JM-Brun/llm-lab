@@ -1348,6 +1348,180 @@ a.concept-link:focus-visible {
 
 
 
+/* Global conceptual skeleton: stage order, expandable detail, and explicit branches. */
+.conceptual-route-spine,
+.conceptual-route-input,
+.conceptual-route-branches {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.conceptual-route-spine {
+  padding: 1rem;
+  border: 1px solid #CFE3D4;
+  border-radius: .7rem;
+  background: #FBFDFC;
+}
+.conceptual-route-spine > h4 {
+  margin: 0 0 .35rem;
+  color: var(--llm-brand-dark);
+}
+.conceptual-route-spine > p {
+  margin: 0 0 .8rem;
+  color: #405347;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.conceptual-route-spine > ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: .9rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: conceptual-stage;
+}
+.conceptual-route-spine > ol > li {
+  min-width: 0;
+  counter-increment: conceptual-stage;
+}
+.conceptual-route-stage {
+  height: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border: 1px solid #D5E4D9;
+  border-radius: .55rem;
+  background: #FFFFFF;
+}
+.conceptual-route-stage > summary {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  padding: .75rem;
+  color: var(--llm-brand-dark);
+  font-weight: 650;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.conceptual-route-stage > summary::-webkit-details-marker { display: none; }
+.conceptual-route-stage > summary::before {
+  flex: 0 0 auto;
+  content: counter(conceptual-stage, decimal-leading-zero);
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.8rem;
+  min-height: 1.8rem;
+  border: 1px solid #CFE3D4;
+  border-radius: .35rem;
+  background: #F1F7F2;
+  color: #315C40;
+  font-size: .76rem;
+  font-variant-numeric: tabular-nums;
+}
+.conceptual-route-stage > summary:focus-visible {
+  outline: 3px solid #A57C27;
+  outline-offset: 3px;
+  border-radius: .4rem;
+}
+.conceptual-route-stage[open] > summary {
+  border-bottom: 1px solid #D5E4D9;
+  background: #F4F8F5;
+}
+.conceptual-route-stage > :not(summary) {
+  margin-right: .85rem;
+  margin-left: .85rem;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.conceptual-route-stage > p:first-of-type { margin-top: .8rem; }
+.conceptual-route-stage > ul { padding-left: 1.1rem; }
+.conceptual-route-stage > :last-child { margin-bottom: .85rem; }
+.conceptual-route-stage a,
+.conceptual-route-branches a { overflow-wrap: anywhere; }
+
+.conceptual-route-input {
+  padding: .85rem 1rem;
+  border-left: 4px solid #2563A6;
+  border-radius: .35rem;
+  background: #F5F9FF;
+  line-height: 1.5;
+}
+.conceptual-route-input > :first-child { color: #234D75; }
+.conceptual-route-input > p:last-child { margin-bottom: 0; }
+
+.conceptual-route-branches {
+  padding: 1rem;
+  border: 1px dashed #A78BC9;
+  border-left: 4px dashed #7651A8;
+  border-radius: .6rem;
+  background: #FAF8FD;
+}
+.conceptual-route-branches > h4 {
+  margin: 0 0 .35rem;
+  color: #59427F;
+}
+.conceptual-route-branches > p {
+  margin: 0 0 .8rem;
+  color: #514765;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.conceptual-route-branches > ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conceptual-route-branches > ul > li {
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid #D9CBEA;
+  border-radius: .5rem;
+  background: #FFFFFF;
+  overflow-wrap: anywhere;
+}
+.conceptual-route-branches > ul > li > strong {
+  display: block;
+  margin-bottom: .45rem;
+  color: #59427F;
+  line-height: 1.45;
+}
+.conceptual-route-branches > ul > li > p {
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.conceptual-route-branches > ul > li > p:last-child { margin-bottom: 0; }
+
+@media (max-width: 900px) {
+  .conceptual-route-spine > ol,
+  .conceptual-route-branches > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .conceptual-route-spine,
+  .conceptual-route-branches { padding: .8rem; }
+  .conceptual-route-spine > ol,
+  .conceptual-route-branches > ul { grid-template-columns: 1fr; }
+  .conceptual-route-stage > summary { padding: .7rem; }
+}
+
+@media print {
+  .conceptual-route-spine,
+  .conceptual-route-input,
+  .conceptual-route-branches {
+    break-inside: avoid;
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+  .conceptual-route-spine > ol,
+  .conceptual-route-branches > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conceptual-route-stage,
+  .conceptual-route-branches > ul > li { break-inside: avoid; }
+}
+
 /* Concept relation legend: definitions are generated from the canonical registry. */
 .learning-map-concept-legend {
   margin: .75rem 0 1rem;
