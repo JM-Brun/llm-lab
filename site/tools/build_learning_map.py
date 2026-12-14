@@ -1405,6 +1405,8 @@ def render_global_conceptual_skeleton(
     visits: list[ConceptualVisit],
     transitions: list[ResolvedGuidedRouteTransition],
     language: str,
+    lesson_contracts: dict[str, ResolvedLessonContract],
+    concept_graph: dict[str, Any],
 ) -> str:
     """Render the global stage spine and its explicitly authored branch relations."""
     if language not in {"fr", "en"}:
@@ -1462,6 +1464,14 @@ def render_global_conceptual_skeleton(
             "symmetric": "Explanatory relation, not a prerequisite",
         },
     }[language]
+    concepts_by_id = {item["id"]: item for item in concept_graph.get("concepts", [])}
+    relation_types = concept_graph.get("concept_relation_types", {})
+    concept_relations = concept_graph.get("concept_relations", [])
+
+    def concept_id_from_reference(reference: str) -> str | None:
+        match = re.search(r"learning-map\\.html#mode=concepts&concept=([a-z0-9-]+)", reference)
+        return match.group(1) if match else None
+
     lines = [
         '<section class="conceptual-route-spine" aria-label="'
         + escape(labels["title"], quote=True)
@@ -1496,6 +1506,94 @@ def render_global_conceptual_skeleton(
             if match:
                 concept_labels.append(escape(match.group(1)))
         concept_summary = " · ".join(concept_labels) or result
+
+        stage_concept_ids: list[str] = []
+        stage_pages_by_concept: dict[str, list[ResolvedPage]] = {}
+        for visit in stage_visits:
+            for reference in (*visit.mobilizes, *visit.objects):
+                concept_id = concept_id_from_reference(reference)
+                if concept_id is None or concept_id not in concepts_by_id:
+                    continue
+                if concept_id not in stage_concept_ids:
+                    stage_concept_ids.append(concept_id)
+                concept_resources = {
+                    resource["id"] for resource in concepts_by_id[concept_id].get("resources", [])
+                }
+                if visit.page.id in concept_resources:
+                    pages_for_concept = stage_pages_by_concept.setdefault(concept_id, [])
+                    if all(page.id != visit.page.id for page in pages_for_concept):
+                        pages_for_concept.append(visit.page)
+
+        concept_detail_lines: list[str] = []
+        if stage_concept_ids:
+            concept_detail_lines.extend(
+                [
+                    '<details class="conceptual-route-concepts">',
+                    (
+                        "<summary>Concepts, définitions et relations</summary>"
+                        if language == "fr"
+                        else "<summary>Concepts, definitions and relations</summary>"
+                    ),
+                    "",
+                ]
+            )
+            for concept_id in stage_concept_ids:
+                concept = concepts_by_id[concept_id]
+                concept_label = escape_markdown_text(concept["label"])
+                concept_link = (
+                    f"[{concept_label}](learning-map.html#{concept_fragment(concept_id)})"
+                )
+                definition = escape_markdown_text(concept["definition"])
+                concept_detail_lines.append(f"- **{concept_link}** — {definition}")
+                resource_links: list[str] = []
+                for page in stage_pages_by_concept.get(concept_id, []):
+                    resource_links.append(f"[{escape_markdown_text(page.title)}]({page.href})")
+                    if contract := lesson_contracts.get(page.id):
+                        resource_links.append(
+                            f"[{ 'Fiche de révision' if language == 'fr' else 'Review sheet' }]"
+                            f"({contract.synthesis.href})"
+                        )
+                if resource_links:
+                    resource_label = "Ressources" if language == "fr" else "Resources"
+                    concept_detail_lines.append(
+                        f"  - **{resource_label} :** " + " · ".join(resource_links)
+                    )
+
+            stage_concept_set = set(stage_concept_ids)
+            relation_lines = []
+            for relation in concept_relations:
+                source_id = relation["from"]
+                target_id = relation["to"]
+                if source_id not in stage_concept_set or target_id not in stage_concept_set:
+                    continue
+                relation_type = relation_types.get(relation["type"])
+                if relation_type is None:
+                    continue
+                source = concepts_by_id[source_id]
+                target = concepts_by_id[target_id]
+                arrow = "↔" if relation_type["direction"] == "symmetric" else "→"
+                source_link = (
+                    f"[{escape_markdown_text(source['label'])}]"
+                    f"(learning-map.html#{concept_fragment(source_id)})"
+                )
+                target_link = (
+                    f"[{escape_markdown_text(target['label'])}]"
+                    f"(learning-map.html#{concept_fragment(target_id)})"
+                )
+                rationale = relation.get("rationale") or relation_type["description"]
+                relation_lines.append(
+                    f"- {source_link} — *{escape_markdown_text(relation_type['label'])}* "
+                    f"{arrow} {target_link} — {escape_markdown_text(rationale)}"
+                )
+            if relation_lines:
+                relation_label = (
+                    "**Relations conceptuelles typées :**"
+                    if language == "fr"
+                    else "**Typed conceptual relations:**"
+                )
+                concept_detail_lines.extend(["", relation_label, "", *relation_lines])
+            concept_detail_lines.extend(["", "</details>", ""])
+
         lines.extend(
             [
                 "<li>",
@@ -1511,11 +1609,12 @@ def render_global_conceptual_skeleton(
                 "",
                 *concept_lines,
                 "",
+                *concept_detail_lines,
                 f"**{labels['signature']}.**",
                 "",
-                "$$",
+                "$",
                 signature,
-                "$$",
+                "$",
                 "",
                 f"**{labels['criterion']}.** {criterion}",
                 "",
@@ -1600,6 +1699,7 @@ def render_conceptual_route(
     language: str,
     lesson_contracts: dict[str, ResolvedLessonContract],
     transitions: list[ResolvedGuidedRouteTransition] | None = None,
+    concept_graph: dict[str, Any] | None = None,
 ) -> str:
     """Render the global conceptual spine, then the existing comparison and lesson details."""
     validate_route_projection(stages)
@@ -1622,7 +1722,17 @@ def render_conceptual_route(
         lines.append(f"- **{french if fr else english}** · {parts}")
 
     lines.extend(
-        ["", render_global_conceptual_skeleton(stages, visits, transitions or [], language)]
+        [
+            "",
+            render_global_conceptual_skeleton(
+                stages,
+                visits,
+                transitions or [],
+                language,
+                lesson_contracts,
+                concept_graph or {},
+            ),
+        ]
     )
 
     summary = "Comparer les usages" if fr else "Compare uses"
@@ -2165,7 +2275,12 @@ def prepare_build(language: str) -> dict[Path, str]:
         )
         artifacts[SITE / "includes" / f"generated-conceptual-route-{language}.qmd"] = (
             render_conceptual_route(
-                guided_route, visits, language, lesson_contracts, guided_transitions
+                guided_route,
+                visits,
+                language,
+                lesson_contracts,
+                guided_transitions,
+                concept_graph,
             )
         )
     artifacts.update(
