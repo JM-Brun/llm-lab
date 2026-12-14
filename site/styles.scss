@@ -1520,6 +1520,10 @@ a.concept-link:focus-visible {
   .conceptual-route-branches > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .conceptual-route-stage,
   .conceptual-route-branches > ul > li { break-inside: avoid; }
+  /* Native details hide closed content on screen; expose it in the printed skeleton. */
+  .conceptual-route-spine details:not([open]) > :not(summary) {
+    display: block !important;
+  }
 }
 
 /* Concept relation legend: definitions are generated from the canonical registry. */
