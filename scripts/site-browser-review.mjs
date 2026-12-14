@@ -1564,7 +1564,10 @@ async function runCase(testCase, caseIndex) {
       }
       const comparisonTable = comparisonTables.nth(comparisonTableIndex);
       if (label === "mobile") {
-        item.reviewTableScroll = await comparisonTable.evaluate(table => {
+        const expectedRegionLabel = lang === "fr"
+          ? "Comparer les usages de la distribution"
+          : "Compare uses of the distribution";
+        item.reviewTableScroll = await comparisonTable.evaluate((table, expectedLabel) => {
           const candidates = [table, ...function* () {
             let node = table.parentElement;
             while (node) { yield node; node = node.parentElement; }
@@ -1575,6 +1578,10 @@ async function runCase(testCase, caseIndex) {
               ["auto", "scroll"].includes(style.overflowX);
           });
           if (!scrollport) return { available: false };
+          const region = table.closest(".review-use-comparison");
+          const regionStyle = region ? getComputedStyle(region) : null;
+          const hint = region?.nextElementSibling;
+          const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
           const before = scrollport.scrollLeft;
           scrollport.scrollLeft = scrollport.scrollWidth;
           const lastCell = table.querySelector("tr:last-child > *:last-child");
@@ -1583,19 +1590,40 @@ async function runCase(testCase, caseIndex) {
           const result = {
             available: true,
             scrollport: scrollport.tagName.toLowerCase() + (scrollport.className ? "." + String(scrollport.className).trim().replace(/\\s+/g, ".") : ""),
+            scrollportIsRegion: scrollport === region,
             clientWidth: scrollport.clientWidth,
             scrollWidth: scrollport.scrollWidth,
             before,
             after: scrollport.scrollLeft,
             lastColumnVisible: Boolean(cellRect && cellRect.right <= portRect.right + 1 && cellRect.left >= portRect.left - 1),
             focusable: scrollport.tabIndex >= 0,
+            role: region?.getAttribute("role") || "",
+            ariaLabel: region?.getAttribute("aria-label") || "",
+            expectedAriaLabel: expectedLabel,
+            tabIndex: region?.tabIndex ?? -1,
+            overflowX: regionStyle?.overflowX || "",
+            tableWidth: table.getBoundingClientRect().width,
+            tableMinWidth: parseFloat(getComputedStyle(table).minWidth) || 0,
+            expectedMinWidth: 44 * rootFontSize,
+            hintVisible: Boolean(hint) && getComputedStyle(hint).display !== "none",
+            viewportWidth: window.innerWidth,
+            documentWidth: document.documentElement.scrollWidth,
           };
           scrollport.scrollLeft = before;
           return result;
-        });
+        }, expectedRegionLabel);
         if (!item.reviewTableScroll.available || item.reviewTableScroll.after <= item.reviewTableScroll.before ||
-            !item.reviewTableScroll.lastColumnVisible) {
-          throw new Error("Review comparison table cannot expose its last column through horizontal scrolling");
+            !item.reviewTableScroll.lastColumnVisible || !item.reviewTableScroll.scrollportIsRegion ||
+            !item.reviewTableScroll.focusable || item.reviewTableScroll.role !== "region" ||
+            item.reviewTableScroll.ariaLabel !== item.reviewTableScroll.expectedAriaLabel ||
+            item.reviewTableScroll.tabIndex !== 0 ||
+            !["auto", "scroll"].includes(item.reviewTableScroll.overflowX) ||
+            item.reviewTableScroll.tableMinWidth < item.reviewTableScroll.expectedMinWidth - 1 ||
+            item.reviewTableScroll.tableWidth < item.reviewTableScroll.tableMinWidth - 1 ||
+            !item.reviewTableScroll.hintVisible ||
+            item.reviewTableScroll.documentWidth > item.reviewTableScroll.viewportWidth + 1) {
+          throw new Error("Review comparison table is not a readable, accessible contained scroll region: " +
+            JSON.stringify(item.reviewTableScroll));
         }
       }
 
@@ -1643,6 +1671,253 @@ async function runCase(testCase, caseIndex) {
         }
         if (item.reviewTransferLinks.length !== 11) {
           throw new Error("Review route must render exactly 11 cross-stage transfer links; observed " + item.reviewTransferLinks.length);
+        }
+
+        // #2188: verify all primary revision destinations, the three embedded
+        // visual-recall anchors, the two shared cross-lesson aids, and Practice
+        // exit. This is a published-page link audit, not a new resource quota.
+        if (label === "desktop") {
+          const mainHrefs = await page.locator("main a[href]").evaluateAll(links =>
+            links.map(link => link.getAttribute("href")).filter(Boolean)
+          );
+          const uniqueMainHrefs = [...new Set(mainHrefs)];
+          const primaryRevisionHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.includes(`/${lang}/revision-`) &&
+              target.pathname.endsWith(".html") &&
+              !target.pathname.endsWith(`/${lang}/revision-parameter-matrices.html`) &&
+              !target.hash;
+          });
+          const bridgeRevisionHrefs = primaryRevisionHrefs.filter(href =>
+            new URL(href, page.url()).pathname.endsWith(`/${lang}/revision-language-representation.html`)
+          );
+          const visualRecallHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.includes(`/${lang}/revision-`) && target.hash === "#visual-recall";
+          });
+          const sharedAidHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.endsWith(`/${lang}/revision-parameter-matrices.html`) ||
+              target.pathname.endsWith(`/${lang}/flashcards-parameter-matrices.html`);
+          });
+          const practiceExitHrefs = uniqueMainHrefs.filter(href => {
+            const target = new URL(href, page.url());
+            return target.pathname.endsWith(`/${lang}/exercises/training-loop.html`) &&
+              target.hash === "#end-to-end-transfer";
+          });
+
+          item.reviewLocalNavigation = {
+            primaryRevisionPageCount: primaryRevisionHrefs.length,
+            coreRevisionPageCount: primaryRevisionHrefs.length - bridgeRevisionHrefs.length,
+            bridgeRevisionPageCount: bridgeRevisionHrefs.length,
+            visualRecallCardCount: visualRecallHrefs.length,
+            sharedCrossLessonAidCount: sharedAidHrefs.length,
+            practiceExitCount: practiceExitHrefs.length,
+            practiceExitLabel: "",
+            destinations: [],
+          };
+          const practiceExitLink = page.locator(`main a[href*="/${lang}/exercises/training-loop.html#end-to-end-transfer"]`).first();
+          const practiceExitLabel = (await practiceExitLink.textContent() || "").trim();
+          item.reviewLocalNavigation.practiceExitLabel = practiceExitLabel;
+          const expectedPracticePrefix = lang === "fr" ? "Pratique —" : "Practice —";
+          if (!practiceExitLabel.startsWith(expectedPracticePrefix)) {
+            throw new Error("Review route must label its end-of-path destination as Practice; observed: " + practiceExitLabel);
+          }
+
+          if (primaryRevisionHrefs.length !== 21 || bridgeRevisionHrefs.length !== 1 ||
+              visualRecallHrefs.length !== 3 || sharedAidHrefs.length !== 2 ||
+              practiceExitHrefs.length !== 1) {
+            throw new Error("Review local-navigation inventory mismatch: " + JSON.stringify({
+              primaryRevisionPageCount: primaryRevisionHrefs.length,
+              coreRevisionPageCount: primaryRevisionHrefs.length - bridgeRevisionHrefs.length,
+              bridgeRevisionPageCount: bridgeRevisionHrefs.length,
+              visualRecallCardCount: visualRecallHrefs.length,
+              sharedCrossLessonAidCount: sharedAidHrefs.length,
+              practiceExitCount: practiceExitHrefs.length,
+            }));
+          }
+
+          const requiredBackLinks = new Set([...visualRecallHrefs, ...sharedAidHrefs]);
+          const destinations = [...new Set([
+            ...primaryRevisionHrefs,
+            ...visualRecallHrefs,
+            ...sharedAidHrefs,
+            ...practiceExitHrefs,
+          ])];
+          for (const href of destinations) {
+            const target = new URL(href, page.url());
+            if (!target.pathname.includes(`/${lang}/`)) {
+              throw new Error("Review destination crosses language boundary: " + target.href);
+            }
+            const response = await page.request.get(target.href);
+            const html = await response.text();
+            const anchor = target.hash ? decodeURIComponent(target.hash.slice(1)) : "";
+            const pageDetails = await page.evaluate(({ source, anchorId, baseUrl, language }) => {
+              const doc = new DOMParser().parseFromString(source, "text/html");
+              const title = doc.querySelector("main h1")?.textContent?.trim() || "";
+              const anchorExists = !anchorId || Boolean(doc.getElementById(anchorId));
+              const backToReviewExists = [...doc.querySelectorAll("a[href]")].some(link => {
+                try {
+                  return new URL(link.getAttribute("href"), baseUrl).pathname.endsWith(`/${language}/review-path.html`);
+                } catch {
+                  return false;
+                }
+              });
+              return { title, anchorExists, backToReviewExists };
+            }, { source: html, anchorId: anchor, baseUrl: target.href, language: lang });
+            const record = {
+              href,
+              status: response.status(),
+              title: pageDetails.title,
+              anchor,
+              anchorExists: pageDetails.anchorExists,
+              backToReviewExists: pageDetails.backToReviewExists,
+            };
+            item.reviewLocalNavigation.destinations.push(record);
+            if (!response.ok() || !pageDetails.title || !pageDetails.anchorExists ||
+                (requiredBackLinks.has(href) && !pageDetails.backToReviewExists)) {
+              throw new Error("Review local-navigation destination failed: " + JSON.stringify(record));
+            }
+          }
+        }
+
+        // #2188: verify the peer route indexes through the actual native
+        // anchor activation. Quarto marks canonical site links as new-window
+        // links in the PR preview; intercept only those two destinations and
+        // serve this branch's rendered HTML so the popup tests the PR output.
+        if (label === "desktop") {
+          const switchPage = await page.context().newPage();
+          const pagesToClose = [switchPage];
+          try {
+            await switchPage.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+            const localRouteFiles = new Map([
+              [`/${lang}/learning-map.html`, path.resolve("site/_site", lang, "learning-map.html")],
+              [`/${lang}/review-path.html`, path.resolve("site/_site", lang, "review-path.html")],
+            ]);
+            await switchPage.context().route(routeUrl => {
+              const parsed = new URL(routeUrl);
+              return parsed.hostname === "jm-brun.github.io" && parsed.pathname.startsWith("/llm-lab/");
+            }, async route => {
+              const parsed = new URL(route.request().url());
+              const localPath = localRouteFiles.get(parsed.pathname.replace(/^\/llm-lab/, ""));
+              if (!localPath) {
+                await route.continue();
+                return;
+              }
+              await route.fulfill({ path: localPath });
+            });
+
+            const understandRouteLink = switchPage.locator(`main a[href*="/${lang}/learning-map.html"]`);
+            item.reviewRouteSwitch = {
+              understandRouteLinkCount: await understandRouteLink.count(),
+              reviewRouteLinkCount: null,
+              steps: [],
+            };
+            if (item.reviewRouteSwitch.understandRouteLinkCount !== 1) {
+              const hrefs = await switchPage.locator("main a[href]").evaluateAll(links =>
+                links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
+              );
+              throw new Error(
+                "Review entry must expose exactly one peer Understand-route link; observed " +
+                item.reviewRouteSwitch.understandRouteLinkCount + ", mainLinks=" +
+                JSON.stringify(hrefs.slice(0, 40))
+              );
+            }
+
+            const activateByEnter = async (currentPage, link, expectedPath, destination) => {
+              const info = await link.evaluate(el => ({
+                tagName: el.tagName,
+                href: el.href,
+                target: el.target,
+                tabIndex: el.tabIndex,
+                text: (el.textContent || "").trim(),
+              }));
+              const hrefPath = new URL(info.href).pathname;
+              if (info.tagName !== "A" || info.tabIndex < 0 || !hrefPath.endsWith(expectedPath)) {
+                throw new Error("Route link is not a focusable native anchor for " + destination + ": " + JSON.stringify(info));
+              }
+
+              await link.focus();
+              let destinationPage = currentPage;
+              let navigationType = "same-tab";
+              if (info.target && info.target !== "_self") {
+                navigationType = "new-window";
+                const popupPromise = currentPage.waitForEvent("popup", { timeout: 15000 });
+                await currentPage.keyboard.press("Enter");
+                destinationPage = await popupPromise;
+                await destinationPage.waitForLoadState("domcontentloaded", { timeout: 15000 });
+                pagesToClose.push(destinationPage);
+              } else {
+                const navigationPromise = currentPage.waitForURL(
+                  target => new URL(target).pathname.endsWith(expectedPath),
+                  { waitUntil: "domcontentloaded", timeout: 15000 }
+                );
+                await currentPage.keyboard.press("Enter");
+                await navigationPromise;
+              }
+
+              const actualUrl = new URL(destinationPage.url());
+              if (!actualUrl.pathname.endsWith(expectedPath)) {
+                throw new Error("Native route activation reached the wrong destination: " + JSON.stringify({
+                  destination, expectedPath, actualUrl: destinationPage.url(), info,
+                }));
+              }
+              const heading = (await destinationPage.locator("main h1").first().textContent())?.trim() || "";
+              if (!heading) {
+                throw new Error("Native route activation reached a page without a main heading: " + destination);
+              }
+              return {
+                destination,
+                href: info.href,
+                target: info.target,
+                text: info.text,
+                navigationType,
+                actualUrl: destinationPage.url(),
+                heading,
+              };
+            };
+
+            await understandRouteLink.waitFor({ state: "visible", timeout: 5000 });
+            const understandStep = await activateByEnter(
+              switchPage, understandRouteLink, `/${lang}/learning-map.html`, "understand-route-index"
+            );
+            item.reviewRouteSwitch.steps.push(understandStep);
+            const understandPage = pagesToClose[pagesToClose.length - 1];
+
+            const returnLink = understandPage.locator(`#quarto-sidebar a[href*="/${lang}/review-path.html"]`);
+            item.reviewRouteSwitch.reviewRouteLinkCount = await returnLink.count();
+            if (item.reviewRouteSwitch.reviewRouteLinkCount !== 1) {
+              const hrefs = await understandPage.locator("#quarto-sidebar a").evaluateAll(links =>
+                links.map(link => ({ text: (link.textContent || "").trim(), href: link.getAttribute("href") }))
+              );
+              throw new Error(
+                "Understand sidebar must expose exactly one Review-route link; observed " +
+                item.reviewRouteSwitch.reviewRouteLinkCount + ", sidebarLinks=" +
+                JSON.stringify(hrefs.slice(0, 40))
+              );
+            }
+            if (!(await returnLink.isVisible())) {
+              const sectionLabel = lang === "fr" ? "Réviser" : "Review";
+              const toggle = understandPage.getByRole("button", { name: sectionLabel, exact: true });
+              if (await toggle.count() !== 1) {
+                throw new Error("Expected one Review sidebar toggle named " + sectionLabel);
+              }
+              await toggle.focus();
+              await understandPage.keyboard.press("Enter");
+              if (await toggle.getAttribute("aria-expanded") !== "true") {
+                throw new Error("Enter did not expand the " + sectionLabel + " sidebar section");
+              }
+            }
+            await returnLink.waitFor({ state: "visible", timeout: 5000 });
+            const reviewStep = await activateByEnter(
+              understandPage, returnLink, `/${lang}/review-path.html`, "review-route-index"
+            );
+            item.reviewRouteSwitch.steps.push(reviewStep);
+          } finally {
+            for (const openedPage of [...new Set(pagesToClose)].reverse()) {
+              if (!openedPage.isClosed()) await openedPage.close();
+            }
+          }
         }
       }
     }
