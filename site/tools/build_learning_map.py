@@ -1593,6 +1593,7 @@ def render_global_conceptual_skeleton(
 
         stage_concept_ids: list[str] = []
         stage_pages_by_concept: dict[str, list[ResolvedPage]] = {}
+        stage_revision_pages_by_concept: dict[str, list[ResolvedPage]] = {}
         for visit in stage_visits:
             for reference in (*visit.mobilized_ids, *visit.object_ids):
                 concept_id = concept_id_from_reference(reference)
@@ -1607,6 +1608,26 @@ def render_global_conceptual_skeleton(
                     pages_for_concept = stage_pages_by_concept.setdefault(concept_id, [])
                     if all(page.id != visit.page.id for page in pages_for_concept):
                         pages_for_concept.append(visit.page)
+
+            # A revision sheet belongs to a concept only when that visit studies it
+            # (objects), not when the lesson merely mobilizes it as prior knowledge.
+            for reference in visit.object_ids:
+                concept_id = concept_id_from_reference(reference)
+                if concept_id is None or concept_id not in concepts_by_id:
+                    continue
+                contract = lesson_contracts.get(visit.page.id)
+                if contract is None:
+                    continue
+                existing_resource_ids = {
+                    resource["id"]
+                    for resource in concepts_by_id[concept_id].get("resources", [])
+                }
+                revision_page = contract.synthesis
+                if revision_page.id in existing_resource_ids:
+                    continue
+                pages_for_concept = stage_revision_pages_by_concept.setdefault(concept_id, [])
+                if all(page.id != revision_page.id for page in pages_for_concept):
+                    pages_for_concept.append(revision_page)
 
         concept_detail_lines: list[str] = []
         if stage_concept_ids:
@@ -1629,17 +1650,25 @@ def render_global_conceptual_skeleton(
                 )
                 definition = escape_markdown_text(concept["definition"])
                 concept_detail_lines.append(f"- **{concept_link}** — {definition}")
-                resource_links: list[str] = []
-                for page in stage_pages_by_concept.get(concept_id, []):
-                    resource_links.append(f"[{escape_markdown_text(page.title)}]({page.href})")
-                    if contract := lesson_contracts.get(page.id):
-                        revision_label = "Fiche de révision" if language == "fr" else "Review sheet"
-                        resource_links.append(f"[{revision_label}]({contract.synthesis.href})")
+                resource_links = [
+                    f"[{escape_markdown_text(page.title)}]({page.href})"
+                    for page in stage_pages_by_concept.get(concept_id, [])
+                ]
                 if resource_links:
                     resource_label = "Ressources" if language == "fr" else "Resources"
                     separator = " :" if language == "fr" else ":"
                     concept_detail_lines.append(
                         f"  - **{resource_label}{separator}** " + " · ".join(resource_links)
+                    )
+                revision_links = [
+                    f"[{escape_markdown_text(page.title)}]({page.href})"
+                    for page in stage_revision_pages_by_concept.get(concept_id, [])
+                ]
+                if revision_links:
+                    revision_label = "Fiches de révision" if language == "fr" else "Review sheets"
+                    separator = " :" if language == "fr" else ":"
+                    concept_detail_lines.append(
+                        f"  - **{revision_label}{separator}** " + " · ".join(revision_links)
                     )
 
             stage_concept_set = set(stage_concept_ids)
