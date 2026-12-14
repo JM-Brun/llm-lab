@@ -1,10 +1,15 @@
 # Advent calendar — operational entry point
 
-**Status snapshot:** 2026-12-13 (manifest destinations, issue audits and current integration state rechecked)  
+**Status snapshot:** 2026-12-14 (post-merge refresh; owner decisions and publication gates remain open)  
 **Current focus:** resolve collection-level Deepen-destination conflicts without duplicate lessons; complete owner-led editorial decisions for integrated previews; preserve the 24 independent Deepen-story invariant unless the owner explicitly revises it. Do not treat technical integration as editorial approval.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
 
-## Point de contrôle opérationnel — 2026-12-13
+## Point de contrôle opérationnel — 2026-12-14
+
+La PR documentaire [#2249](https://github.com/JM-Brun/llm-lab/pull/2249), qui consolidait le contrôle des 48 destinations FR/EN et les arbitrages de collection, a été fusionnée le 14 décembre. Elle ne modifiait ni les pages, ni le manifeste, ni le rendu ou la navigation. La PR ouverte #2247 porte sur les tests de bascule de sidebar Understand/Review et n'est pas un chantier éditorial du calendrier.
+
+**Mise à jour J11–12 :** les quatre pages Deepen FR/EN sont désormais présentes sur `main`. Les défauts de rendu mathématique et de tableaux mobiles ont été corrigés dans #2208 ; la précision sur le domaine des invariances à epsilon nul pour J12 a été intégrée dans #2245. Les contrôles techniques correspondants sont réussis. Les pages restent toutefois hors de `project.render` et de la navigation publique, avec `page_status: in-progress`. Le reliquat est la lecture éditoriale du propriétaire et la décision d'admission/publication ; il ne s'agit plus d'une autorisation de création.
+
 
 Le manifeste `data/calendars/advent-2026.yml` a été confronté aux 48 destinations `lesson_page` FR/EN des 24 portes : 18 paires de fichiers existent (J01–08, J11–12, J17–24) ; les six paires absentes (J09–10, J13–16) correspondent exactement aux entrées `page_status: create`. Ce contrôle vérifie la cohérence fichier/manifeste, pas l'acceptation éditoriale ni la validité d'une destination Deepen.
 
@@ -41,8 +46,8 @@ Cette section est le snapshot courant des issues propriétaires #1653 et #1666�
 | 08 | Dérivation et simulation cohérentes sous les hypothèses explicites ; le tableau et le micro-atelier suffisent, histogramme redondant écarté par défaut. | Inspection publiée FR/EN ciblée, puis décision de réutilisation de la leçon comme destination. |
 | 09 | La seule contribution distincte identifiée est Gibbs/Boltzmann, la fonction de partition \(Z\) et l'identité entropie–énergie ; la question actuelle sur la température chevauche la leçon de décodage. | Reformuler la question et faire approuver ce périmètre avant tout modèle ou page. Garder le témoin unique \(z=(\ln 6,\ln 2,0,0)\). |
 | 10 | Le masque causal et l'invariance de préfixe sont déjà traités par Understand et Practice. | Réutilisation de `causal-masking` recommandée ; décider si le témoin d'ouverture d'une arête future mérite une extension Practice. Aucune seconde leçon. |
-| 11 | Modèle Content / Meta intégré (#2168) ; correction de la propagation des gradients intégrée (#2185). | Décision du propriétaire pour créer la page Deepen FR/EN à partir du modèle validé. |
-| 12 | Modèle Content / Meta intégré (#2168) ; opérateurs, axes, invariances et rôle de \(\epsilon\) contrôlés. | Décider du titre corrigé « LayerNorm et RMSNorm : que normalise-t-on exactement ? », puis autoriser ou non la page Deepen FR/EN. |
+| 11 | Pages Deepen FR/EN créées (#2207), corrigées après inspection visuelle (#2208) ; contrôles techniques réussis. | Lecture éditoriale du propriétaire, puis décision d'admission dans le rendu et la navigation. |
+| 12 | Pages Deepen FR/EN créées (#2207), corrigées (#2208) ; domaine des invariances à ε = 0 précisé dans #2245 ; contrôles techniques réussis. | Lecture éditoriale du propriétaire, puis décision d'admission dans le rendu et la navigation. Le titre corrigé est intégré. |
 | 13 | PPL, tokenisation et comparabilité déjà couverts par `vraisemblance/likelihood`. Aucun récit autonome comparatif distinct n'est établi. | Ne pas créer de seconde définition ; décider si un protocole comparatif réellement distinct justifie une story ou si la porte/la collection doit être révisée. |
 | 14–16 | Température, top-k/top-p, greedy/beam et leurs exemples sont déjà couverts par `decoding-strategies` et Practice. | Ne pas créer trois pages redondantes ni compter la même page trois fois. Décider d'un nouvel objectif démontrable ou réviser la sélection/le contrat. |
 | 17 | Cross-entropy, codage, KL et regret sont déjà dans la leçon canonique et Practice. | Ne pas recopier ces contenus ; décider si un résultat Deepen autonome existe ou réviser la porte/la collection. |
@@ -51,7 +56,7 @@ Cette section est le snapshot courant des issues propriétaires #1653 et #1666�
 ### Ordre d'exécution sans dépendances artificielles
 
 1. **Portes 01–08 :** les corrections techniques générales sont intégrées. Avancer sur les inspections publiées ciblées et les décisions de réutilisation, sans répéter les audits déjà réussis. Préserver impérativement le contenu accepté des jours 01 et 02.
-2. **Portes 09–12 :** faire les arbitrages de périmètre/titre avant toute rédaction. Les jours 11 et 12 ont des modèles validés mais attendent l'autorisation de création ; le jour 09 attend une reformulation ; le jour 10 relève d'une réutilisation/éventuelle extension Practice.
+2. **Portes 09–12 :** J09 attend une reformulation et une approbation de son périmètre ; J10 relève d'une réutilisation/éventuelle extension Practice ; J11–12 sont rédigées et techniquement corrigées, en attente de lecture éditoriale et d'admission/publication.
 3. **Portes 13–18 :** pas de rédaction par défaut. Les audits ont identifié des recouvrements substantiels ; le propriétaire doit décider entre un résultat autonome réellement distinct et une révision explicite de la sélection ou du contrat de collection.
 4. **Après arbitrage seulement :** réconcilier en une seule passe les destinations et `page_status` du manifeste, les pages, les liens de navigation et les issues. Ne jamais modifier le manifeste pour faire disparaître artificiellement une exception.
 
@@ -328,4 +333,4 @@ Les quatre pages FR/EN ont été créées et intégrées à main par la PR #2207
 
 L'audit navigateur de la PR #2207 a couvert les quatre pages en desktop et mobile. Il n'a relevé ni erreur console ni débordement horizontal du viewport. L'inspection manuelle des captures a néanmoins détecté un défaut que les contrôles automatiques ne couvraient pas : les délimiteurs \\( ... \\) et \\[ ... \\] n'étaient pas interprétés par le pipeline Quarto du site ; les formules étaient absentes du rendu. Les tableaux à plusieurs colonnes de la page sur les connexions résiduelles étaient en outre trop comprimés sur mobile.
 
-La PR #2208 corrige les quatre pages : délimiteurs inline et display alignés sur la syntaxe $...$ / $$...$$ utilisée par les leçons existantes, et tableaux étroits remplacés par des listes structurées. Les contrôles Quarto et le nouvel audit navigateur doivent être verts avant de considérer le rendu comme validé. La revue scientifique et pédagogique par le propriétaire reste distincte de ces contrôles techniques.
+La PR #2208 corrige les quatre pages : les délimiteurs inline et display sont alignés sur les syntaxes `$...$` et `$$...$$` utilisées par les leçons existantes, et les tableaux étroits sont remplacés par des listes structurées. Les contrôles Quarto, CI et Secret Scanning sur la tête corrigée sont réussis. La précision mathématique supplémentaire de J12 est intégrée par #2245. Le rendu est donc techniquement validé ; la revue scientifique et pédagogique par le propriétaire reste distincte et n'est pas encore consignée comme acceptée.
