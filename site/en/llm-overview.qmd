@@ -66,7 +66,7 @@ The prefix “What have the Romans ever done for us?” is the text already supp
 
 These values are illustrative. Real tokens can be word fragments; the numbers simply illustrate one possible conditional distribution.
 
-This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “The”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
+This is a **conditional distribution**: probabilities are computed given the prefix and sum to 1. If the decoding rule selects “They”, the token is appended to the context; the model then computes a new distribution conditioned on the extended prefix.
 
 In turn 2, the prefix followed by “They” yields a new illustrative distribution. “built” gets 0.5, “did” 0.3 and “were” 0.2. If the rule selects “built,” the context now contains “They built.” The parameters are the same in both turns.
 
@@ -85,7 +85,7 @@ A probable continuation is not necessarily true: good prediction does not prove 
 <details>
 <summary>If the rule selects “It” first, what changes on the second turn?</summary>
 
-The new prefix ends in “It.” The model recomputes the distribution from that prefix with the same parameters. The second-turn probabilities above were computed for the prefix ending in “The.”
+The new prefix ends in “It.” The model recomputes the distribution from that prefix with the same parameters. The second-turn probabilities above were computed for the prefix ending in “They.”
 
 </details>
 
