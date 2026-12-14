@@ -58,12 +58,17 @@ For the prefix “What have the Romans ever done for us?”, take a toy vocabula
 
 ::: {.probability-example}
 
+::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Softmax calculation for candidate tokens"}
 | Candidate token | Logit | Exponential | Probability |
 |---|---:|---:|---:|
 | “They” | $\ln 6$ | 6 | 0.6 |
 | “The” | $\ln 2$ | 2 | 0.2 |
 | “It” | $0$ | 1 | 0.1 |
 | “But” | $0$ | 1 | 0.1 |
+:::
+::: {.table-scroll-hint}
+On a small screen, scroll horizontally to access every column.
+:::
 :::
 
 
