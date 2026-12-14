@@ -90,3 +90,41 @@ La clôture d'Understand ne signifie ni que Build sait entraîner un modèle, ni
 ## Historique
 
 Le plan détaillé et ses instantanés du 24 novembre au 2 décembre sont conservés dans [l'archive des audits de parcours](archive/route-audits/curriculum-main-route-audit-history-2026-12-02.md). Ils sont utiles pour comprendre les décisions et les migrations, mais ne doivent pas être réutilisés comme état courant sans revalidation.
+
+## Mise à jour opérationnelle — 2026-12-14
+
+Cette section actualise l'état des PR et les priorités depuis le 9 décembre. Elle ne remplace pas les propriétaires canoniques ci-dessus.
+
+### Corrections de leçons issues de l'audit #2145
+
+- **#2281 — alignement de l'explorateur next-token** : tous les contrôles du head courant ont réussi (suite de tests, qualité Python/domaines, Quarto/browser et secret scanning). La vérification navigateur confirme que le préfixe et la distribution de l'explorateur correspondent à la leçon Generation en FR/EN, desktop/mobile. PR prête, non fusionnée.
+- **#2276 — lisibilité de la chaîne de représentations sur mobile** : suite de tests et qualité Python réussies ; l'audit navigateur a échoué sur des assertions de l'explorateur next-token héritées du même état de base. Les pages Review contrôlées n'ont pas de débordement ; ne pas attribuer cet échec à leur mise en page sans autre preuve.
+- **#2277 — questions de rappel contextualisées** : suite de tests, qualité Python et secret scanning réussis ; l'audit navigateur a également échoué sur les assertions de l'explorateur du panorama. Réévaluer après intégration de la correction #2281 ; ne pas réécrire les questions sur la seule base de cet échec.
+- **#2282 — grammaire visuelle du squelette global** : PR ouverte et prête pour revue. Elle ajoute les styles dédiés et un test de contrat visuel sans modifier les données canoniques. Le premier contrôle Python a échoué uniquement sur le formatage Ruff d'une ligne vide dans le test ; correction committée dans le head `98df1c55d65b618ef686a73858b7f7c28d766277`. Le nouveau head doit encore recevoir ses contrôles CI/Quarto/browser. Ne pas traiter le premier run comme une validation finale.
+
+Aucune de ces PR n'est fusionnée dans cette mise à jour. La fusion reste une décision distincte du contrôle technique.
+
+### Squelette conceptuel global — #2116
+
+L'issue a été rouverte : la création de #2282 ne satisfait pas encore ses critères de rendu et de validation. Le contenu canonique était déjà disponible dans `guided-route.yml`, `concepts.yml` et les contrats de leçon ; le travail en cours porte sur sa projection visuelle globale. Les transitions locales par leçon restent inchangées. La PR #2282 ne crée aucun registre, graphe ou prérequis supplémentaire.
+
+### Autres propriétaires — état et séquence
+
+- **#1698** : le découpage Understand / Deepen / Build est livré. Le reliquat est une revue navigateur/accessibilité ciblée des pages affectées par #1706, surtout mobile FR/EN et `tokenizer-multilingual-evaluation`. Aucun nouveau hub ou découpage n'est requis.
+- **#2127** : les corrections dimensionnelles et de continuité source-level sont intégrées. Reste le contrôle du rendu publié et des transitions/liens ; ne pas refaire l'audit scientifique.
+- **#2188** : la structure Review et les transferts sont en place ; restent l'inspection humaine du parcours publié, des destinations et des interactions spécifiques à Review.
+- **#337** : reste le crosswalk publié entre points d'entrée, carte, liste statique, sidebar et destinations FR/EN.
+- **#1729** : reste la revue visuelle manuelle des 20 paires de leçons et l'issue MathJax 4 sur `embedding-space` EN.
+- **#2145** : l'audit source-level 21/21 est terminé ; ne traiter que les écarts avérés et les PR correctives ciblées.
+
+### Ordre de travail actualisé
+
+1. Obtenir une décision de fusion pour #2281 après ses contrôles verts ; cette correction supprime les échecs navigateur hérités par #2276/#2277.
+2. Après intégration de #2281, rebaser ou retargeter #2276 et #2277 si nécessaire, puis relancer leurs contrôles navigateur. Ne pas les fusionner sur la base de leur seul succès Python.
+3. Valider le nouveau head de #2282 (Ruff, tests, Quarto/browser, fraîcheur des projections et rendu FR/EN), puis faire examiner le rendu du squelette global.
+4. Consommer ces résultats dans #2145 ; poursuivre ensuite les vérifications publiées #2127, #2188 et #337, puis la revue visuelle #1729.
+5. Garder les validations manuelles #1901, #1928 et #1914 comme travaux distincts et explicitement différés.
+
+### Limites de preuve
+
+Les contrôles CI réussis sur une PR établissent uniquement la conformité de son head testé. Ils ne prouvent ni fusion, ni publication sur le site, ni validation manuelle, ni apprentissage effectif. Les contrôles Quarto/browser encore en cours ou exécutés sur un ancien head doivent être revalidés après chaque changement de branche.
