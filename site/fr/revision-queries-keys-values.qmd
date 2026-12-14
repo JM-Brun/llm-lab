@@ -46,7 +46,7 @@ Dans « C'est lui qui est le mieux placé pour répondre », que calcule la requ
 <details>
 <summary>Afficher la réponse</summary>
 
-La requête est comparée aux clés de toutes les positions accessibles, dont celles des tokens correspondant à « pupitre » et « rouleau » ; les poids servent ensuite à agréger les valeurs. Cette sortie ne prouve pas, à elle seule, que le modèle a correctement résolu la coréférence.
+La requête est comparée aux clés de toutes les positions accessibles, notamment celle où « Caius Bonus » a été mentionné ; les poids servent ensuite à agréger les valeurs. Cette sortie ne prouve pas, à elle seule, que le modèle a correctement interprété le pronom.
 
 </details>
 
