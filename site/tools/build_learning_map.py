@@ -1425,7 +1425,7 @@ def render_global_conceptual_skeleton(
             ),
             "question": "Question",
             "result": "Résultat",
-            "concepts": "Concepts",
+            "concepts": "Éléments mobilisés et étudiés",
             "signature": "Signature",
             "criterion": "Critère de lecture",
             "input": "Entrée applicative en amont",
@@ -1451,7 +1451,7 @@ def render_global_conceptual_skeleton(
             ),
             "question": "Question",
             "result": "Result",
-            "concepts": "Concepts",
+            "concepts": "Mobilized and studied elements",
             "signature": "Signature",
             "criterion": "Reading criterion",
             "input": "Upstream application input",
@@ -1548,7 +1548,8 @@ def render_global_conceptual_skeleton(
                     if mobilized_concepts
                     else " + ".join(studied_concepts)
                 )
-                concept_lines.append(f"- **{labels['concepts']} :** {concept_chain}")
+                separator = " :" if language == "fr" else ":"
+                concept_lines.append(f"- **{labels['concepts']}{separator}** {concept_chain}")
 
             for kind, kind_label in node_kind_labels.items():
                 mobilized_nodes = resolved_labels_for_kind(visit, kind, mobilized=True)
