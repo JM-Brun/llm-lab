@@ -135,7 +135,7 @@ E_{i_{T-1},:}
 \in \mathbb{R}^{T \times d}
 $$
 
-$T$ est le nombre de positions de la séquence et $d$ la dimension de chaque vecteur. Pour l’exemple $[17,42,8,17]$, $T=4$ et la sortie a donc la forme $(4,d)$. Si un ID apparaît deux fois, les lignes correspondantes de $X$ sont identiques avant tout traitement positionnel. La position $t$, l’ID $i_t$ et le vecteur $E_{i_t,:}$ désignent trois objets distincts.
+$T$ est le nombre de positions de la séquence et $d$ la dimension de chaque vecteur. Pour la séquence jouet française $[5,17,42,5,17]$, $T=5$ et la sortie a donc la forme $(5,d)$. Si un ID apparaît deux fois, les lignes correspondantes de $X$ sont identiques avant tout traitement positionnel. La position $t$, l’ID $i_t$ et le vecteur $E_{i_t,:}$ désignent trois objets distincts.
 
 La matrice contient donc $V \times d$ paramètres. L'entier $i$ n'est ni une coordonnée de l'espace vectoriel, ni une mesure de proximité : deux IDs consécutifs peuvent sélectionner deux vecteurs très éloignés.
 
