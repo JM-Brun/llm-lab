@@ -132,9 +132,9 @@ If each head produces $d_v$ components per position, concatenation has shape $T\
 Queries, keys, and values are not computed once at the Transformer's input and then carried unchanged through the stack. **Each block projects them again from its own input state**, using its own learned parameters. If $X^{(\ell)}$ is the state entering block $\ell$, then schematically:
 
 $$
-Q^{(\ell)}=X^{(\ell)}W_Q^{(\ell)},\quad
-K^{(\ell)}=X^{(\ell)}W_K^{(\ell)},\quad
-V^{(\ell)}=X^{(\ell)}W_V^{(\ell)}.
+Q^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_Q^{(\ell)},\quad
+K^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_K^{(\ell)},\quad
+V^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_V^{(\ell)}.
 $$
 
 In a pre-LN block, the attention output is added to the residual stream; the MLP then transforms each position independently, and its output is added in turn:
