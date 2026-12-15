@@ -9281,7 +9281,7 @@ sources:
       contribution_types: [theory, mathematical-derivation, pedagogy]
       audiences: [learner, practitioner]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
@@ -9294,6 +9294,17 @@ sources:
           - "No course video was watched."
           - "Figures and interactive assets were not inspected as image bytes."
           - "Exercises, quizzes, notebooks and code were not executed or exhaustively inspected."
+          - "No reuse licence for text, figures, video or code was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Direct lesson text: Explorez les réseaux de neurones en couches (layer equations, parameter matrix and chain-rule gradients)"
+          - "Direct lesson text: Maîtrisez les algorithmes d'apprentissage des réseaux récurrents (unrolling, BPTT, shared weights, vanishing/exploding gradients and clipping)"
+          - "Direct lesson text: Construisez des architectures neuronales modulaires (composition of layer families)"
+        limitations:
+          - "The main course page and selected lesson text were inspected; all remaining lesson bodies were not exhaustively reviewed."
+          - "Video, animation, quiz, figures as image bytes, code and learner exercises were not inspected or executed."
+          - "The course's simplified claims about layer composition and RNNs as a reference sequence method were not generalized beyond their source context."
           - "No reuse licence for text, figures, video or code was established."
     related:
       pages: []
@@ -9324,7 +9335,7 @@ sources:
       contribution_types: [theory, implementation, pedagogy]
       audiences: [learner, practitioner]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
@@ -9334,6 +9345,20 @@ sources:
           - "Individual lesson bodies, notebooks, quizzes, videos and exercises were not inspected in this pass."
           - "The published tool versions (Python 3.10, spaCy 3.4, NLTK 3.7, scikit-learn 1.1 and pandas 1.5) require a compatibility check before reproduction."
           - "No reuse licence for text, figures, video or code was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Direct course overview and full table of contents"
+          - "Direct lesson text: Discover the Power of Word Embeddings (sparse TF-IDF contrast, static vectors, corpus dependence, bias and OOV)"
+          - "Direct lesson text: Train Your First Embedding Models (Shakespeare corpus preparation, Gensim Word2Vec experiment, hyperparameter variation and intrinsic/extrinsic evaluation)"
+          - "Indexed lesson text: Compare Embedding Models (CBOW, Skip-gram, GloVe and fastText)"
+        limitations:
+          - "The simple Bag-of-Words, TF-IDF and tokenization lesson bodies were not directly inspected."
+          - "The Compare Embedding Models page could not be rendered directly; indexed lesson content was used."
+          - "The linked Shakespeare corpus and training code were not downloaded or executed."
+          - "The course's declared Python 3.10 and library versions were not tested in a current environment."
+          - "Video, quiz, figures as image bytes and learner submissions were not inspected."
+          - "No reuse licence for text, figures, video, code or data was established."
     related:
       pages: []
       concepts: []
