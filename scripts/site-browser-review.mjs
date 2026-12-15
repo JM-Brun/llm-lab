@@ -197,6 +197,11 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
   if (changedFiles.includes("scripts/site-browser-review.mjs")) {
     changedPages.add("exercises/sinusoidal-positional-encoding.html");
   }
+  // Changes to the conceptual-route renderer or its audit must exercise the map itself.
+  if (changedFiles.includes("site/tools/build_learning_map.py") ||
+      changedFiles.includes("scripts/site-browser-review.mjs")) {
+    changedPages.add("learning-map.html");
+  }
   // New Quarto pages are not necessarily represented in the fixed site-review
   // matrix yet. Add a bilingual desktop/mobile case for each changed page so
   // new content receives the same math, layout, keyboard and Axe checks.
@@ -2135,6 +2140,7 @@ async function runCase(testCase, caseIndex) {
         };
       });
       await page.emulateMedia({ media: "screen" });
+      item.conceptualRoutePrint = printDisclosure;
       if (!printDisclosure.outerClosed || !printDisclosure.innerClosed ||
           !printDisclosure.outerContentVisible || !printDisclosure.innerContentVisible) {
         throw new Error("closed conceptual disclosures are not fully exposed in print: " + JSON.stringify(printDisclosure));
@@ -3101,7 +3107,10 @@ async function runCase(testCase, caseIndex) {
         report.failures.push(`${pagePath}/${lang}/${label}/${theme}: representation-pipeline diagram failed to render: ${error.message}`);
       }
     }
-    const blockingAxe = (item.axe.violations || []).filter(v => ["aria-allowed-attr", "color-contrast", "nested-interactive"].includes(v.id));
+    const blockingAxeIds = ["aria-allowed-attr", "color-contrast", "nested-interactive"];
+    // Invalid list nesting is a serious semantic defect on the canonical learning map.
+    if (pagePath === "learning-map.html") blockingAxeIds.push("list");
+    const blockingAxe = (item.axe.violations || []).filter(v => blockingAxeIds.includes(v.id));
     item.axe.blockingViolationCount = blockingAxe.length;
     if (blockingAxe.length) {
       const details = blockingAxe.flatMap(violation =>
