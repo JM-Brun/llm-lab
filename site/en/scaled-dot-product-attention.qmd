@@ -124,9 +124,9 @@ Add the scaled scores $S'$ and mask $M$, both of shape $T\times T$. In the outpu
 
 Apply $A=\operatorname{softmax}(S'')$ row by row:
 
-$
+$$
 A_{ij}=\frac{\exp(S''_{ij})}{\sum_{\ell=1}^{T}\exp(S''_{i\ell})}.
-$
+$$
 
 The input $S''$ and output $A$ have shape $T\times T$. For query $i$, exponentiation gives non-negative weights and the denominator normalizes them over the key axis: each non-empty row sums to 1. The weights express a relative allocation across accessible positions, not absolute similarity or semantic relevance.
 
