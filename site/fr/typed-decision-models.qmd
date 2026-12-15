@@ -206,7 +206,49 @@ La génération libre reste mieux adaptée lorsque les questions ou les réponse
 
 La bonne question n'est donc pas « quelle tête est la meilleure ? », mais : **quel contrat de sortie la tâche exige-t-elle, et quel protocole permet de mesurer sa fiabilité, son coût et ses erreurs ?**
 
+## 8. Au-delà de l'étude contrôlée : implémentation et robustesse
+
+Trois sources complémentaires étendent l'analyse : une implémentation ouverte, une évaluation opérationnelle et des tests de robustesse des benchmarks. Elles ne constituent pas trois réplications d'un même protocole.
+
+### Une implémentation ouverte : Kev
+
+[Kev](https://github.com/jaredpalmer/kev) rend inspectable une chaîne de décision typée. La famille documentée utilise Qwen3.5-0.8B/4B/9B et Qwen3.8-27B. Les petits modèles utilisent un adaptateur LoRA de rang 16 et une tête pointer sur une base gelée ; le modèle 27B ajuste le backbone. Le readout compare l'état du dernier token de chaque option à l'état final de sa question, puis applique la softmax sur les seules options de cette question.
+
+Un détail d'implémentation important concerne **l'isolation des questions**. Les backbones hybrides Qwen3.5/3.8 comprennent des couches récurrentes Gated DeltaNet qui ne respectent pas les masques d'attention ordinaires. Kev évalue donc chaque question dans une ligne distincte. Le chemin de service calcule l'état une seule fois et réutilise son cache ; un chemin de benchmark plus simple répète l'état pour chaque question et est annoncé comme équivalent à l'arrondi fp32 près.
+
+L'isolation des questions n'est pas l'**invariance à l'ordre des options**. Kev documente des contrôles facultatifs : un terme d'entraînement permutation-KL symétrique et un mode d'isolation des options. Les deux sont désactivés par défaut ; le second est incompatible avec les backbones hybrides Gated DeltaNet. Leur présence dans le code ne permet pas de les attribuer à un checkpoint publié sans examiner ses arguments d'entraînement enregistrés.
+
+Kev rapporte aussi l'accuracy, le score de Brier, l'erreur de calibration, les erreurs à forte confiance, la couverture sélective à budget d'erreur fixé, la sensibilité à l'ordre des options et l'isolation des questions. La comparaison Jev sur de nouvelles sources mise en avant dans le README utilise des splits de développement, pas les splits de test correspondants. Cette distinction doit rester visible dans la lecture des model cards.
+
+### La confiance ne suffit pas à définir un mécanisme de repli
+
+Sur le test Banking77 (3 080 exemples, 77 intentions couvertes et aucun exemple hors catégorie), Hoang rapporte 81,1 % d'accuracy pour Jev 1.13.0 et 76,4 % pour Qwen3-Coder-Next-80B-A3B. La comparaison reste étroite : un jeu de données anglophone, un prompt par système, aucun test de classe inconnue et des environnements d'exécution différents.
+
+L'erreur de calibration attendue rapportée est de 0,097. Parmi les 1 516 cas avec une confiance exactement égale à 1,00, 97,1 % étaient corrects — pas 100 %. Le groupe de confiance 0,7–0,9 avait une confiance moyenne de 0,81, mais une accuracy de seulement 53 %. La confiance ne constitue donc pas une garantie pour une décision individuelle.
+
+L'expérience de cascade fournit un résultat négatif utile. Envoyer les cas de confiance plus faible vers le modèle Qwen testé réduit l'accuracy totale à tous les seuils rapportés. Au seuil exact de 1,00, Qwen corrige 84 erreurs de Jev, mais introduit 211 erreurs sur des cas auxquels Jev avait correctement répondu. Un mécanisme de filtrage peut identifier les cas difficiles sans identifier un modèle de repli compétent sur ces cas. La prédiction sélective doit être évaluée de bout en bout, routage et modèle de repli compris.
+
+### Robustesse à une formulation logiquement équivalente
+
+Le benchmark Arize rapporte trois tâches distinctes : détection d'hallucinations sur RAGTruth (2 675 lignes), treize suites d'évaluation Phoenix (655 cas) et routage d'outils d'agents (52 décisions). Les dénominateurs et définitions diffèrent ; les accuracies ne doivent pas être agrégées en un score unique. L'échantillon de routage est trop petit pour un classement fin, et la latence locale mesurée sur un MacBook Pro M4 Max n'est pas directement comparable à celle d'API hébergées.
+
+Son test de polarité équivalente est particulièrement instructif. Sur les mêmes 1 338 lignes du test RAGTruth, le benchmark inverse la question : « chaque affirmation est-elle étayée ? » devient « la réponse contient-elle une affirmation non étayée ? ». Jev, Clef et OpenAI restent proches de leurs AUC initiales ; Kev 9B passe de 0,85 à 0,54, tandis que Liquid d1 passe de 0,92 à 0,17. Il s'agit d'un diagnostic de robustesse à la formulation, pas d'un benchmark général de paraphrases. Il révèle un mode d'échec que l'accuracy ordinaire sur données tenues à l'écart peut manquer.
+
+### Quatre propriétés à distinguer
+
+Les éléments complémentaires conduisent à quatre questions d'évaluation distinctes :
+
+1. **Isolation des questions :** le résultat d'une question peut-il dépendre des autres questions présentes dans le même prompt ?
+2. **Robustesse à l'ordre des options :** permuter les options autorisées modifie-t-il la décision ?
+3. **Robustesse à la formulation ou à la polarité :** une formulation logiquement équivalente préserve-t-elle le résultat ?
+4. **Calibration et utilité sélective :** les confiances permettent-elles de définir le seuil, l'abstention, le repli ou l'escalade humaine attendus ?
+
+Ces propriétés ne sont pas interchangeables. Un modèle peut isoler les questions tout en restant sensible à l'ordre des options ; il peut obtenir une bonne accuracy ordinaire et échouer à l'inversion de polarité ; un score calibré ne garantit pas qu'un mécanisme de repli améliore le résultat de bout en bout.
+
+La politique de décision reste à la charge de l'application : coûts d'erreur, seuils, abstention, contrôles déterministes, mécanismes de repli et escalade humaine. Un readout typé est une interface de sortie, pas un système de décision complet.
+
 ## Références et limites documentaires
+
 
 - Rastogi, R. et Saravia, E., [*Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models*](https://arxiv.org/abs/2611.15592), arXiv:2611.15592, version 5, 1 décembre 2026. Source principale pour les définitions, architectures et résultats quantitatifs.
 - Saravia, E., [*Analyzing Architecture Designs in Decision Models*](https://nlp.elvissaravia.com/p/analyzing-architecture-designs-in), DAIR.AI. Source de cadrage complémentaire ; son corps complet n'a pas été directement accessible lors de l'extraction. Les détails expérimentaux de cette page sont donc attribués à l'article de recherche, pas au résumé.
