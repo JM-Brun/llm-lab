@@ -64,7 +64,7 @@ Le calendrier conserve une histoire centrale et autonome ; il ne doit pas absorb
 
 **Repère architectural :** [Comparer les architectures Transformer](transformer-architectures.qmd) — une comparaison transversale des configurations encodeur seul, encodeur-décodeur et décodeur seul. À consulter lorsque la question du rôle de l'encodeur ou du choix d'architecture se pose ; cette lecture n'est pas un prérequis au parcours principal.
 
-- [Décisions typées : réutiliser un backbone de langage pour choisir](typed-decision-models.qmd) — distingue l'espace des tokens de celui des options, les régimes de prompt, les readouts spécialisés et la calibration ; étude de cas avancée, hors du parcours principal.
+- [Décisions typées : un readout spécialisé pour les LLM](typed-decision-models.qmd) — distingue l'espace des tokens de celui des options, les régimes de prompt, les readouts spécialisés et la calibration ; étude de cas avancée, hors du parcours principal.
 
 - [Pourquoi mettre les scores d'attention à l'échelle ?](attention-score-scaling.qmd) — variance des produits scalaires sous hypothèses gaussiennes, concentration du softmax et limites du facteur $\sqrt{d_k}$.
 - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.qmd) — formalisation du contexte accessible, des masques et de l'évolution des états cachés.
