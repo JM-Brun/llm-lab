@@ -29,11 +29,13 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-scaled-dot-p
 For one head and $T$ positions:
 
 $$
-S=QK^\top,\qquad
-S'=\frac{S}{\sqrt{d_k}},\qquad
-S''=S'+M,\qquad
-A=\operatorname{softmax}_{\text{keys}}(S''),\qquad
-O=AV.
+\begin{aligned}
+S &= QK^\top \\
+S' &= \frac{S}{\sqrt{d_k}} \\
+S'' &= S'+M \\
+A &= \operatorname{softmax}_{\text{keys}}(S'') \\
+O &= AV
+\end{aligned}
 $$
 
 **Shapes:** $Q,K\in\mathbb{R}^{T\times d_k}$; $V\in\mathbb{R}^{T\times d_v}$; $S,S',S'',A$ and the optional mask $M$ have shape $T\times T$; $O$ has shape $T\times d_v$.
