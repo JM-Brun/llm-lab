@@ -741,6 +741,49 @@ sources:
       concepts: [token-embedding, contextualized-representation]
       audit_records: [docs/source-reviews/tokenization-embeddings-source-migration-map-2026-11.md, docs/source-reviews/tokenization-embeddings-source-collection.md]
 
+  - id: bengio-et-al-neural-probabilistic-language-model-2003
+    title: "A Neural Probabilistic Language Model"
+    creators: ["Yoshua Bengio", "Réjean Ducharme", "Pascal Vincent", "Christian Jauvin"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://www.jmlr.org/papers/v3/bengio03a.html"
+    publisher: "Journal of Machine Learning Research"
+    publication_date: "2003-02"
+    updated_date: null
+    language: en
+    version: "JMLR volume 3, pages 1137–1155"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training, architectures-mechanisms]
+      tags: [topic:word-embeddings]
+      concept_ids: [token-embedding, next-token-prediction, conditional-distribution, sequence-likelihood]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, architecture, experiment, historical-context]
+      audiences: [learner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tokenization-embeddings]
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Publisher JMLR PDF, all 19 pages of the paper's main text, including the introduction, distributed-representation motivation, model formulation, implementation, experiments, extensions and conclusion"
+          - "Figure 1 inspected in the rendered PDF; Tables 1 and 2, equations and experimental protocol inspected in the PDF text"
+          - "Existing bilingual Deepen page reference and source-collection dossier checked"
+        limitations:
+          - "The historical implementation/code and original data were not retrieved or executed; no experiment was reproduced."
+          - "The paper's figure was inspected but not copied; figure-specific reuse permission was not established."
+          - "Related precursor and follow-up papers cited by the authors were not scanned as part of this source record."
+          - "The model uses a fixed context window and one static feature vector per word type; it is not a Transformer or a contextualized token representation."
+    related:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding, next-token-prediction, conditional-distribution, sequence-likelihood]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-reviews/tokenization-embeddings-source-collection.md]
+
   - id: ethayarajh-contextualized-representations-2019
     title: "How Contextual are Contextualized Word Representations?"
     creators: ["Kawin Ethayarajh"]
