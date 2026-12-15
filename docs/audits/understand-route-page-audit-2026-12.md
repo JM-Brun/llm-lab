@@ -1225,10 +1225,20 @@ This was a **provenance and resource-map gap**, not evidence that the page addit
 
 1. **#2353 validation is complete:** the test suite, Python quality/domain checks, full Quarto render and secret scanning all passed.
 2. **Review and validate [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357):** it proposes eight canonical source records, including the verified v4.55.4 perplexity reference, and updates the FR/EN Likelihood links. After merge, reconcile the destinations in #86 and the evidence contract in #1778.
-3. **Keep the existing editorial queue bounded:** coordinate language-representation section 6 with #2127; check the French Practice link in embedding-space; review the Shaw relative-vector explanation; check the Transformer flow figure/DEV reference and Q/K/V wording; remove or populate empty causal-masking Practice headings; defer the repeated (B,T,V) cleanup to the next logits edit.
+3. **Keep the existing editorial queue bounded:** the token-count dossier discrepancy is already resolved in the current tree, and both embedding-space pages already expose their dedicated Practice link. Coordinate language-representation section 6 with #2127; review the Shaw relative-vector explanation; check the Transformer flow figure/DEV reference and Q/K/V wording; defer the repeated (B,T,V) cleanup to the next logits edit. The empty causal-masking Practice headings are removed in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369) (source-level change; rendered review remains with #1729).
 4. **Generation references:** resolve Brij-link parity and inspect the exact Nishanthan K reference before adding it to the catalogue or changing the lesson.
 5. **Interactive candidates:** continue to defer Nick Gustafson, ScratchLLM and generic temperature/Top-P playgrounds until their exact interactions, numerical correctness, maintenance, licence, accessibility and mobile behavior have been checked.
 6. **Published validation:** #1729 remains the owner of manual FR/EN desktop/tablet/mobile visual review, figure accessibility and the bounded MathJax conclusion. #2127 remains the owner of published representations-chain continuity. #2145 consumes those outcomes and should not duplicate their checklists.
+
+
+### Editorial queue recheck — 2026-12-15
+
+Two queued items were checked against the current `main` source rather than assumed still outstanding:
+
+- The token-count dossier discrepancy was already reconciled: the current tokenization/embeddings source-collection dossier §9.3 contains the French prompt and 15 (`gpt2`) versus 11 (`cl100k_base`) comparison; the former `2 + 2 = 4` example is absent. The bilingual `text-data` pages use intentionally localized running examples (French 15/11; English 9/9), while the bilingual evaluation pages use the French prompt. No content edit is needed.
+- Both `site/fr/embedding-space.qmd` and `site/en/embedding-space.qmd` already contain a visible link to their dedicated Practice page. No further link edit is needed.
+
+The empty Practice/Exercises headings in the causal-masking pages were a real source-level defect: both pages already linked to their exercise hubs near the top, while the trailing headings had no content. Their removal is proposed separately in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369). This PR does not claim rendered validation.
 
 ### Updated completion state
 
