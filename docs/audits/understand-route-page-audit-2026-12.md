@@ -1109,3 +1109,20 @@ The registry check below was made against the current data/sources.yml and data/
 This follow-up is complete when each candidate above has an explicit retain / defer / reject decision, accepted sources have canonical provenance and bounded claim-to-destination evidence, and any justified page change is assigned to its existing owner and validated in FR/EN. It does **not** require a new Understand page, a new resource registry, a new workflow, or a fixed number of external sources.
 
 The guiding rule remains: **compare to discover a concrete learning gain; integrate only that gain; otherwise keep the existing lesson unchanged.**
+
+
+## Provenance follow-up — 2026-12-15
+
+The catalogue-presence gaps identified in the supplemental comparison have now been addressed in [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349), which proposes six records in the existing `data/sources.yml`:
+
+- **Context engineering:** Anthropic (2025), Liu et al. (*Lost in the Middle*), and OWASP (*LLM Prompt Injection Prevention*).
+- **Probabilities:** PyTorch `Softmax`, `LogSoftmax`, and the general *Numerical accuracy* note.
+
+This is a provenance correction only. The cited material was already present in the bilingual page bibliographies; no lesson text or new learning resource was added. The source records remain `partially-scanned`, preserve unknown reuse/licence states, and state their inspection limits.
+
+Two evidence qualifications matter for future use:
+
+- Liu et al. was checked at abstract/metadata level in this pass; the full paper and experimental protocol still need a separate bounded review before using detailed results or model-specific comparisons.
+- PyTorch's `stable` documentation links resolved to different versions during inspection (2.14 for Softmax, 2.13 for LogSoftmax, 2.15 for Numerical accuracy). The Numerical accuracy note has no softmax-specific section; it supports broader floating-point/backend caveats, not the particular stable-softmax algorithm.
+
+The earlier catalogue-presence follow-up for these six references is therefore complete **subject to review and merge of PR #2349**. This does not close the remaining cross-concept resource-map work in #86, nor the published visual validation in #1729 / #2127.
