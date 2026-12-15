@@ -33,7 +33,7 @@ The source set is selected because it was already cited, inspected or used in th
 | Tokenizer construction and encoding | Karpathy video; Raschka Ch. 2; Hugging Face course; Gage; Sennrich; tiktoken; minbpe; HF Tokenizers; SentencePiece | Unicode/bytes distinctions, vocabulary and IDs, BPE training vs encoding, pre-tokenization, algorithm families, special-token handling and practical implementation boundaries | One universal tokenizer pipeline, equivalence between all BPE variants, or complete production compatibility from a toy example |
 | Corpus preparation | Raschka Ch. 2; ByteByteGo resources (historical review); canonical LLM Lab corpus pages | Document-level collection/filtering/deduplication, evaluation-aware partitions, tokenizer fitting, encoding and training-example hand-off | A single fixed order suitable for every corpus or a guarantee that deduplication alone prevents leakage |
 | Multilingual tokenizer evaluation | Ahia; Ali; Wegmann; Arnett 2025; TokLens; Catherine Arnett 2024 | Language-dependent token costs, token premium/fertility/parity measures, tokenizer design trade-offs, experimental effects and evaluation caveats | A universal tokenizer ranking, a causal account of every language disparity, or a guarantee that lower token count improves downstream quality |
-| Token and contextualized embeddings | Mikolov; Ethayarajh; Rushang Chauhan; Raschka Ch. 2 | Static word-type vectors vs token lookup vectors, and why contextual states can vary by context even when the token ID is fixed | Equivalence between Word2Vec and Transformer embeddings, or proof that a particular attention head performs a linguistic task |
+| Token and contextualized embeddings | Bengio et al. (2003); Mikolov; Ethayarajh; Rushang Chauhan; Raschka Ch. 2 | Jointly learned word features in a neural probabilistic language model; static word-type vectors vs token lookup vectors; why contextual states can vary by context even when the token ID is fixed | Equivalence between Bengio's fixed-window model, Word2Vec and Transformer embeddings, or proof that a particular attention head performs a linguistic task |
 | Sentence embeddings and geometry | Li et al.; Steck et al.; Sentence Transformers documentation | Anisotropy, sentence-level pooling/geometry, limits of raw cosine similarity, metric choice and model/API-specific behavior | Universal conclusions about every embedding model or a claim that cosine similarity directly measures semantic similarity |
 | Interactive and visual learning | Hugging Face BPE visualizer; Polo Club Transformer Explainer; Vizuara pedagogical review | Manipulable views, question-led exploration, source-code cross-checks and interactive forward-pass observation | Faithful production-tokenizer execution from every visualizer, generalization from GPT-2 small to all LLMs, or learning outcomes for LLM Lab without a separate study |
 
@@ -116,6 +116,8 @@ The studies do not measure one interchangeable quantity.
 **Project decision.** Keep numerical study details and caveats in the advanced tokenizer-design deep dive. Keep the essential path focused on what tokenization does and why it matters.
 
 ### 3.4 What does “embedding” mean at different stages?
+
+Bengio et al. (2003) provide an earlier neural probabilistic language-model account: a learned vector per word type is trained jointly with a conditional-probability function over a fixed context window. Their generalization argument is that similar learned features allow one observed sentence to inform a neighborhood of related sequences. This is distinct from Mikolov et al.'s CBOW/Skip-gram objectives and from contextual Transformer states. Bengio et al. explicitly note that a single point per word may not serve polysemous words well, but their proposed multiple-vector extension is future work, not an evaluated result.
 
 Mikolov et al. provide historical context for static word-type vectors learned from local context. A Transformer begins with an embedding lookup indexed by token ID, then transforms these vectors through layers into contextualized hidden states.
 
@@ -303,6 +305,16 @@ This contribution should be used with strict boundaries:
 **Evidence boundary.** The full main paper and main figures/tables were inspected. The linked repository, raw evaluation data and API/model snapshots were not independently audited or executed. The source remains partially scanned.
 
 ### Structured extraction progress — static word-vector foundations
+
+#### Bengio et al. (2003)
+
+- [Bengio, Ducharme, Vincent & Jauvin (2003)](../../data/extractions/bengio-et-al-neural-probabilistic-language-model-2003.yml): three atomic items covering distributed-feature generalization, joint representation/predictor learning, and the authors' single-vector polysemy limitation.
+
+**Why this source remains useful.** It supplies an earlier neural probabilistic language-model account of distributed word representations: the word-feature table and conditional predictor are learned jointly, and similar feature vectors support generalization beyond exact n-gram matches. This is distinct from the CBOW/Skip-gram objectives of Word2Vec. The authors' polysemy caveat is explicit, but their proposed multiple-vector extension is not evaluated. The source is already linked in both Deepen pages; no second explanation is added to the Understand preview.
+
+**Evidence boundary.** The full 19-page JMLR PDF was inspected, including the model formulation, experimental protocol, conclusion and references; Figure 1 was inspected in the rendered PDF. No figure was copied, and no code or experiment was reproduced. Related precursor/follow-up papers were not scanned, so the source remains partially scanned.
+
+#### Mikolov et al. (2013)
 
 - [Mikolov et al. (2013)](../../data/extractions/mikolov-word2vec-2013.yml): five atomic items covering the log-linear architecture, CBOW, Skip-gram, hierarchical softmax and the limits of the analogy benchmark.
 

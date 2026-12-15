@@ -69,15 +69,16 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - Proposition française d'insertion Elhage QK/OV rédigée.
 - Précautions de notation, d'hypothèses et de portée scientifique explicitées.
 - Dossiers Q/K/V et extractions Olsson/Conmy déjà présents repérés.
+- Bengio et al. (2003) : absence du catalogue confirmée ; source et trois items atomiques ajoutés dans le draft [PR #2356](https://github.com/JM-Brun/llm-lab/pull/2356), avec statut de scan partiel. Le lien existait déjà dans les deux pages Deepen `embeddings-deep-dive`; aucun doublon n'a été ajouté dans la page Understand `language-representation`.
 
-**Limite de statut :** les deux insertions sont des drafts. Ce compte rendu ne déclare aucune modification des pages, du catalogue, des extractions ou des synthèses canoniques comme intégrée. Il ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
+**Limite de statut :** les insertions Levy–Goldberg et Elhage restent des drafts. L'enregistrement et l'extraction Bengio sont proposés dans le draft PR #2356 ; ils ne sont pas encore intégrés à `main`. Aucun nouveau contenu explicatif n'a été ajouté aux pages. Ce compte rendu ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
 
 ## 4. Travail restant
 
 ### P1 — Sources et extractions
 
 - [ ] Vérifier chaque source dans `data/sources.yml` : identité, URL canonique, version/date, statut de scan, licence et relations explicites vers les pages.
-- [ ] Bengio (2003) : confirmer l'enregistrement canonique ; ajouter seulement s'il manque.
+- [x] Bengio (2003) : absence du catalogue confirmée ; source canonique enregistrée et extraction créée.
 - [ ] Levy–Goldberg (2014) : enregistrer la source et créer une extraction atomique conforme au schéma existant.
 - [ ] Elhage (2021) : enregistrer séparément d'Olsson (2022) et créer une extraction distinguant QK, OV, composition des têtes et limites du cadre.
 - [ ] Shaw (2018) : réutiliser les données existantes ; vérifier équations, locateurs et statuts plutôt que rescanner par défaut.
@@ -89,7 +90,7 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - [ ] Shaw : vérifier le tableau et les équations FR/EN ; ne modifier que si une omission réelle est confirmée.
 - [ ] GPT-2 : arbitrer l'ajout d'un bref cas byte-level BPE dans la page de stratégies de tokenisation.
 - [ ] Jurafsky–Martin : déterminer si la remarque contamination/test set appartient à la page vraisemblance ou à une destination d'évaluation existante.
-- [ ] Bengio : préserver le placement Deepen sans dupliquer l'explication dans la page de prévisualisation.
+- [x] Bengio : placement Deepen confirmé dans les deux langues ; aucun doublon ajouté à la page de prévisualisation.
 
 ### P2 — Validation proportionnée
 

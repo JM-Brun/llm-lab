@@ -1,0 +1,135 @@
+schema_version: 1
+source_id: bengio-et-al-neural-probabilistic-language-model-2003
+items:
+  - id: bengio-et-al-neural-probabilistic-language-model-2003:distributed-features-generalization
+    kind: mechanism
+    summary: "The model assigns each vocabulary word a learned real-valued feature vector and applies a smooth conditional-probability function to context vectors. Similar learned representations let evidence from one observed sentence influence a neighborhood of related sequences, extending generalization beyond exact n-gram matches."
+    locator: {type: section, value: "§1.1, pp. 1139–1140", label: "Fighting the Curse of Dimensionality with Distributed Representations"}
+    evidence:
+      kind: author-described-mechanism
+      confidence: established
+      scope: "The paper's motivation and explanation of how learned distributed word features transfer statistical strength across similar contexts."
+      assumptions:
+        - "The learned feature space places words with useful semantic or grammatical similarities in nearby regions."
+        - "The conditional probability function varies smoothly with its vector-valued inputs."
+      limitations:
+        - "The paper describes a particular neural language model; it does not establish that vector proximity is a universal semantic metric."
+        - "The model assigns one static feature vector per word type, not a context-dependent vector per token occurrence."
+    technical_assessment:
+      status: correct
+      rationale: "Sections 1.1 and 2 explicitly define the learned word-feature mapping and explain generalization through a smooth probability function over those features."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings]
+      concept_ids: [token-embedding, conditional-distribution]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding, conditional-distribution]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can learned word features help a language model generalize beyond the exact n-gram contexts observed in training?"
+      explanatory_lens: "representation and statistical generalization"
+      teaching_form: [historical-case, mechanism-explanation]
+      abstraction_level: advanced
+      prerequisites: [n-gram language models, conditional probability, vector representations]
+      distinctive_value: "Connects shared word parameters to generalization over similar contexts, rather than presenting embeddings only as geometric objects."
+      limitations: ["The historical feed-forward model uses a fixed context window and static word-type vectors; it is not a contextual Transformer."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The existing Deepen page covers Word2Vec and static vectors but does not explain this earlier neural probabilistic model's generalization argument."}
+      complementarity: {level: high, rationale: "It connects learned representations to the language-model objective and smooth generalization, complementing Word2Vec's CBOW and Skip-gram training objectives."}
+      pedagogical_value: {level: moderate, rationale: "It helps explain why distributed representations can share statistical strength across contexts."}
+      applicability: {level: high, rationale: "The existing Deepen page already cites the paper and can preserve it as a concise historical reference without adding a route step."}
+      redundancy: {level: moderate, rationale: "Static embeddings and distributional learning are already covered; only the distinct probabilistic-language-model framing adds value."}
+      evidence_quality: {level: high, rationale: "The primary JMLR paper directly describes the mechanism and its intended generalization behavior."}
+    disposition: defer
+    disposition_rationale: "Retain as a Phase B candidate for the existing Deepen page. Do not duplicate the explanation in the Understand preview."
+
+  - id: bengio-et-al-neural-probabilistic-language-model-2003:joint-representation-and-predictor
+    kind: architecture
+    summary: "The model jointly learns a vocabulary-to-vector mapping C and a conditional probability function g. Context word vectors are concatenated and passed to a neural network that produces a softmax distribution over the next word; both the representation table and predictor parameters are optimized through the penalized log-likelihood objective."
+    locator: {type: section, value: "§1.1 and §2, pp. 1139–1142; Figure 1 and equation (1)", label: "Distributed representations and the neural model"}
+    evidence:
+      kind: mathematical-formulation
+      confidence: established
+      scope: "The model decomposition, embedding matrix C, context-vector construction, neural probability function and training objective."
+      assumptions:
+        - "The vocabulary is finite and each word type indexes one row of C."
+        - "The context is a fixed window of preceding words."
+      limitations:
+        - "This is a fixed-window feed-forward language model, not a modern Transformer architecture."
+        - "The paper also discusses recurrent or other parameterized functions as possible implementations, but the reported model is the specific architecture described in its experiments."
+    technical_assessment:
+      status: correct
+      rationale: "The paper defines f as a composition of the shared word-feature mapping C and the conditional model g, with both parameter sets learned jointly."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training, architectures-mechanisms]
+      tags: [topic:word-embeddings]
+      concept_ids: [token-embedding, next-token-prediction, conditional-distribution, sequence-likelihood]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding, next-token-prediction, conditional-distribution]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How are learned word vectors connected to the probability model that predicts the next word?"
+      explanatory_lens: "joint representation learning and probabilistic modeling"
+      teaching_form: [architecture-walkthrough, historical-case]
+      abstraction_level: advanced
+      prerequisites: [embedding lookup, conditional probability, feed-forward neural networks]
+      distinctive_value: "Makes explicit that the embedding table is trained as part of a language-model objective, rather than as an isolated geometric artifact."
+      limitations: ["The paper's word-level vocabulary and fixed context window differ from subword-tokenized Transformer LLMs."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The current Deepen page covers embedding objectives but does not foreground this historical joint model as an integrated language-model architecture."}
+      complementarity: {level: high, rationale: "It connects the representation table to the prediction function and training objective in one primary-source example."}
+      pedagogical_value: {level: moderate, rationale: "It can help readers connect static vector learning with probabilistic language modeling."}
+      applicability: {level: high, rationale: "A brief historical reference fits the existing Deepen section without expanding the Understand route."}
+      redundancy: {level: moderate, rationale: "The broad embedding-learning connection is already present; the distinctive value is the explicit C-plus-g decomposition."}
+      evidence_quality: {level: high, rationale: "The decomposition and objective are stated formally in the paper."}
+    disposition: defer
+    disposition_rationale: "Keep for Phase B editorial review; a concise citation or sentence may be sufficient."
+
+  - id: bengio-et-al-neural-probabilistic-language-model-2003:single-vector-polysemy-limitation
+    kind: limitation
+    summary: "The authors note that assigning one point in a continuous feature space to each word is probably inadequate for polysemous words, and propose associating multiple points with different senses as future work."
+    locator: {type: section, value: "§5.2, p. 1151", label: "Other Future Work"}
+    evidence:
+      kind: author-acknowledged-limitation
+      confidence: established
+      scope: "The authors' explicit statement about polysemy in the single-vector-per-word model and their proposed future direction."
+      assumptions: []
+      limitations:
+        - "The multiple-vector extension is proposed as future work; it is not implemented or evaluated in this paper."
+        - "This observation concerns the paper's static word-type representation and should not be read as a direct evaluation of Transformer contextualization."
+    technical_assessment:
+      status: qualified
+      rationale: "The paper explicitly identifies the limitation, but the proposed multi-vector remedy is not validated in the reported experiments."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings]
+      concept_ids: [token-embedding]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What does a single static vector per word fail to represent?"
+      explanatory_lens: "representation limitation"
+      teaching_form: [historical-caveat, contrast]
+      abstraction_level: intermediate
+      prerequisites: [static word embeddings, polysemy]
+      distinctive_value: "Provides a primary-source historical statement of the polysemy limitation, rather than retroactively attributing the issue only to later Transformer comparisons."
+      limitations: ["The paper's proposed multi-vector extension is not tested."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The current page distinguishes static and contextual representations, but this explicit author-acknowledged limitation is not currently attributed to the 2003 paper."}
+      complementarity: {level: high, rationale: "It provides a historical bridge from one-vector-per-word models to later context-sensitive representation approaches without claiming equivalence."}
+      pedagogical_value: {level: moderate, rationale: "It clarifies a limitation of static representations while preserving the distinction between the proposed remedy and later architectures."}
+      applicability: {level: high, rationale: "A short caveat can sit beside the historical static-embedding discussion in Deepen."}
+      redundancy: {level: moderate, rationale: "The general static/contextual distinction is already present; the source-specific historical attribution is additional."}
+      evidence_quality: {level: high, rationale: "The limitation is explicitly stated by the authors in §5.2."}
+    disposition: defer
+    disposition_rationale: "Retain as a Phase B candidate; do not turn the authors' untested proposal into an established result."
