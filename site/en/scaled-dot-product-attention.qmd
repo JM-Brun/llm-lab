@@ -151,7 +151,7 @@ $$
 The key dimension is $d_k=2$. For this query, the dot products give the raw scores $(2,0)$. Dividing by $\sqrt{2}$ gives $(\sqrt{2},0)\approx(1.414,0)$. Softmax then produces the weights:
 
 $$
-(a_A,a_B)=\operatorname{softmax}(\sqrt{2},0)
+(a_A,a_B)=\operatorname{softmax}\big((\sqrt{2},0)\big)
 \approx(0.80443,0.19557).
 $$
 
