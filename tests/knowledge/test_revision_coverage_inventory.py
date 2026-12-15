@@ -59,6 +59,7 @@ def test_real_repository_inventory_projects_revision_links_and_assessments() -> 
 
     understand = inventory["counts"]["understand"]
     build = inventory["counts"]["build"]
+    # The bilingual shared-prediction synthesis adds five revision links per language.
     assert understand["revision_aid_links"] == 86
     assert understand["pages_with_revision_aids"] == 42
     assert understand["revision_support_by_status"].get("partial", 0) == 0
