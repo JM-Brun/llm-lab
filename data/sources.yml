@@ -9619,3 +9619,45 @@ sources:
       pages: []
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: ragas-official-evaluation-metrics-docs
+    title: "Ragas — official evaluation metrics and API documentation"
+    creators: ["Ragas maintainers"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/"
+    publisher: "Ragas"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Stable documentation pages for Context Precision, Context Recall and legacy API migration inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:rag, method:rag-evaluation, method:context-precision, method:context-recall]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [documentation, theory]
+      audiences: [practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Official stable documentation for Context Precision"
+          - "Official stable documentation for Context Recall"
+          - "Official stable migration guidance from Ragas v0.3 to v0.4 and legacy metrics API deprecation"
+        limitations:
+          - "Only the pages needed to verify the OpenClassrooms lesson's metric semantics and API status were inspected."
+          - "No Ragas package was installed and no metric was executed."
+          - "No claim is made that every Ragas metric or API page was reviewed."
+    related:
+      pages: [fr/document-retrieval, en/document-retrieval, fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
