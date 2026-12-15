@@ -127,6 +127,29 @@ $$
 
 Si chaque tête produit $d_v$ composantes par position, la concaténation a la forme $T\times(Hd_v)$ ; $W_O$ la projette vers la largeur du flux résiduel, généralement $d_{model}$. Ainsi, l'attention calcule d'abord plusieurs agrégations distinctes, puis la projection de sortie permet leur combinaison. La [visite guidée du bloc](transformer-block-walkthrough.qmd) montre comment ce découpage est réalisé dans le code du projet.
 
+### Le calcul se renouvelle à chaque bloc
+
+Les requêtes, clés et valeurs ne sont pas des vecteurs calculés une seule fois à l'entrée du Transformer. **Chaque bloc les reprojette à partir de son propre état d'entrée**, avec ses propres paramètres appris. Si $X^{(\ell)}$ est l'état qui entre dans le bloc $\ell$, alors, schématiquement :
+
+$$
+Q^{(\ell)}=X^{(\ell)}W_Q^{(\ell)},\quad
+K^{(\ell)}=X^{(\ell)}W_K^{(\ell)},\quad
+V^{(\ell)}=X^{(\ell)}W_V^{(\ell)}.
+$$
+
+Dans un bloc pré-LN, la sortie de l'attention est ajoutée au flux résiduel, puis le MLP transforme chaque position séparément et sa sortie est ajoutée à son tour :
+
+$$
+\begin{aligned}
+X'^{(\ell)}&=X^{(\ell)}+
+\operatorname{MHA}(\operatorname{LN}(X^{(\ell)})),\\
+X^{(\ell+1)}&=X'^{(\ell)}+
+\operatorname{MLP}(\operatorname{LN}(X'^{(\ell)})).
+\end{aligned}
+$$
+
+Le bloc suivant reçoit $X^{(\ell+1)}$ et calcule de **nouvelles** projections Q/K/V. Les poids changent d'un bloc à l'autre ; les représentations évoluent donc par transformations successives, et non par simple répétition du même calcul sur les vecteurs initiaux. Cette écriture illustre l'ordre pré-LN du GPT de référence ; d'autres architectures peuvent organiser différemment normalisation et résidus.
+
 Chaque sous-couche s'insère dans le **flux résiduel** : sa correction est ajoutée à la représentation qui circule, et une normalisation accompagne les transformations. L'ordre précis varie selon les architectures (pré-LN, post-LN, RMSNorm, etc.). Cette leçon en donne le rôle ; la page d'[approfondissement sur les représentations contextualisées](contextualized-representations-advanced.qmd) explique le détail des sous-couches, des connexions résiduelles et de la normalisation. La [visite guidée du bloc](transformer-block-walkthrough.qmd) reste, elle, consacrée à l'implémentation Python.
 
 <span id="transformer-training-generation"></span>
