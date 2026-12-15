@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: ["en/transformer"]
   children: ["en/probabilities"]
-related: ["en/causal-masking", "en/generation", "en/logits-exercises"]
+related: ["en/causal-masking", "en/generation", "en/logits-exercises", "en/typed-decision-models"]
 revision_support:
   status: integrated_sufficient
   evidence:
