@@ -9515,7 +9515,7 @@ sources:
       concept_ids: [calibration, held-out-evaluation, sequential-decision-theory]
     metadata:
       technical_level: intermediate
-      contribution_types: [benchmark, experiment, evaluation]
+      contribution_types: [benchmark, experiment]
       audiences: [practitioner, researcher]
     scan_status: partially-scanned
     integration_status: not-reviewed
