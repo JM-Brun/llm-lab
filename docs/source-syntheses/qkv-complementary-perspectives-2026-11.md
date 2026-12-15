@@ -1,7 +1,7 @@
 # Q/K/V — complementary explanatory perspectives
 
 **Status:** active synthesis dossier  
-**Review date:** 2026-12-15  
+**Review date:** 2026-12-15 (canonical-page reconciliation; source scans unchanged)  
 **Canonical pages:** [Q/K/V (FR)](../../site/fr/queries-keys-values.qmd) · [Q/K/V (EN)](../../site/en/queries-keys-values.qmd) · [Contextualized representations (FR)](../../site/fr/contextualized-representations.qmd) · [Scaled dot-product attention (FR)](../../site/fr/scaled-dot-product-attention.qmd)
 
 ## 1. Learning question and scope
