@@ -176,7 +176,7 @@ The next page decomposes this NLL at one target position and generalizes the one
 ### Further reading
 
 - [Goodfellow, Bengio, and Courville — *Deep Learning*, §5.5: Maximum Likelihood Estimation](https://www.deeplearningbook.org/contents/ml.html): a general mathematical treatment of likelihood, log-likelihood, and maximum-likelihood estimation. The autoregressive factorization above applies that general framework to token sequences.
-- [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.44)](https://huggingface.co/docs/transformers/v4.44.0/en/perplexity) — compares disjoint chunks with sliding windows and a configurable stride when scoring long sequences under a limited context window. The strategy changes the context actually available for each target, not the autoregressive chain rule; the code examples are specific to the documented Transformers version.
+- [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.55.4)](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) — compares disjoint chunks with sliding windows and a configurable stride when scoring long sequences under a limited context window. The v4.55.4 example masks context-only targets and weights each window loss by its number of valid target tokens when aggregating perplexity; these code details are version-specific. Windowing changes the context available to each target, not the autoregressive chain rule.
 
 
 
