@@ -208,6 +208,7 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 
 - Yoo et al. (2022), [*Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations*](https://aclanthology.org/2022.emnlp-main.155/), qui réexamine l'effet des associations entrée-étiquette correctes selon les configurations expérimentales.
 - Xiang et al. (2024), [*Addressing Order Sensitivity of In-Context Demonstration Examples in Causal Language Models*](https://aclanthology.org/2024.findings-acl.386/), sur la sensibilité à l'ordre des démonstrations dans les modèles évalués.
+- [ICLR Blogposts — *Understanding In-Context Learning in Transformers*](https://iclr-blogposts.github.io/2024/blog/understanding-icl/) — visualisation interactive d'un mécanisme de type descente de gradient en contexte pour la régression linéaire avec des Transformers simplifiés. Le modèle étudié est volontairement restreint : ce résultat mécaniste n'explique pas à lui seul l'ICL des LLM entraînés sur le langage naturel.
 
 :::
 
