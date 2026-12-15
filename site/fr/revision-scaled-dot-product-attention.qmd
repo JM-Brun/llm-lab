@@ -1,6 +1,6 @@
 ---
 title: "Révision — Attention par produit scalaire"
-description-meta: "Le calcul d’une ligne de scores, la division par la racine de la dimension de tête, le softmax et la somme pondérée."
+description-meta: "Squelette du calcul d’attention, dimensions des tenseurs, rôle du masque, normalisation ligne par ligne et agrégation pondérée."
 keywords: ["type:concept-bridge", "destination:review", "topic:revision-scaled-dot-product-attention", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
@@ -8,8 +8,8 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/revision-scaled-dot-product-attention"
-scope: "Le calcul d’une ligne de scores, la division par la racine de la dimension de tête, le softmax et la somme pondérée."
-purpose: "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision."
+scope: "Squelette du calcul d’une tête d’attention, dimensions des tenseurs, invariants du softmax et agrégation pondérée."
+purpose: "Reconstruire de mémoire la chaîne de calcul, justifier le rôle de chaque opération et vérifier les dimensions et invariants."
 revision_role: synthesis
 revision_of: ["fr/scaled-dot-product-attention"]
 suggested_route:
@@ -26,10 +26,26 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-scaled-dot-p
 
 ## À retenir {#revision-essentials}
 
-- Pour la requête de la position i, on calcule un produit scalaire avec la clé de chaque position j. On divise ces scores par la racine carrée de la dimension des clés.
-- Après le masque éventuel, le softmax s’applique sur les clés d’une requête. Les poids de la ligne somment à 1.
-- On multiplie les poids par les vecteurs valeurs correspondants et on somme. Ainsi, les poids (0,75, 0,25) combinent les valeurs 2 et 6 en 3 si ces valeurs sont scalaires.
-- À variances comparables des composantes, le produit scalaire tend à prendre de plus grandes amplitudes quand la dimension augmente. La mise à l’échelle limite la saturation du softmax.
+Pour une tête et $T$ positions :
+
+\[
+S=QK^\top,\qquad
+S'=\frac{S}{\sqrt{d_k}},\qquad
+S''=S'+M,\qquad
+A=\operatorname{softmax}_{\text{clés}}(S''),\qquad
+O=AV.
+\]
+
+**Dimensions :** $Q,K\in\mathbb{R}^{T\times d_k}$ ; $V\in\mathbb{R}^{T\times d_v}$ ; $S,S',S'',A$ et le masque éventuel $M$ sont de forme $T\times T$ ; $O$ est de forme $T\times d_v$.
+
+**Pourquoi cet enchaînement ?**
+
+- $QK^\top$ compare chaque requête à chaque clé : une ligne par requête, une colonne par clé.
+- La division par $\sqrt{d_k}$ contrôle l'échelle de la variance des scores sous des hypothèses simplificatrices ; elle ne garantit pas l'absence de saturation avec des projections apprises.
+- Le masque additif place les couples interdits à $-\infty$ **avant** le softmax : leur poids devient nul et les autres sont renormalisés.
+- Le softmax transforme chaque ligne non vide en distribution sur les clés accessibles : poids non négatifs, somme égale à 1.
+- $AV$ combine les vecteurs valeurs selon ces poids. $O$ est la sortie de la tête, pas encore la sortie complète du bloc Transformer.
+
 
 ## Vérifier de mémoire {#revision-check}
 
