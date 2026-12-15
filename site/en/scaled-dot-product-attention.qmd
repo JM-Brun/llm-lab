@@ -46,8 +46,8 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
 **Go deeper:** the derivation of the scaling factor — why divide by $\sqrt{d_k}$ and what the argument does not guarantee — is developed in [Why scale attention scores?](attention-score-scaling.qmd); changing which positions are accessible before softmax is the role of [causal masking](causal-masking.qmd).
 :::
 
-<div class="attention-color-legend" role="list" aria-label="Attention result color key">
-  <span class="attention-color-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
+<div class="attention-object-legend" role="list" aria-label="Attention result color key">
+  <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
   <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
   <span class="attention-color-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
 </div>
