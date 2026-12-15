@@ -23,8 +23,6 @@ related: ["en/logits", "en/probabilities", "en/generation"]
 tags: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:en", "status:published"]
 -->
 
-{{< include ../includes/generated-guided-context-en-typed-decision-models.qmd >}}
-
 # A different output interface for a language model
 
 An LLM does not have to answer every task by generating a sentence. Some systems need a judgement that software can consume directly: checking whether an answer follows a policy, deciding whether a passage supports an answer, choosing a category, or assigning a score on a predefined scale.
