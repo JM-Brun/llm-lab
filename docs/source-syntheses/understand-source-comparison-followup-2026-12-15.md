@@ -11,7 +11,7 @@
 | Bengio, Ducharme, Vincent & Jauvin (2003), [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html) | `language-representation.qmd` → `embeddings-deep-dive.qmd` | Les représentations distribuées permettent de partager l'information entre contextes et de généraliser au-delà des n-grammes observés. | L'apport est déjà mieux placé dans Deepen. Ne pas dupliquer dans la page de prévisualisation. Vérifier la présence de la source dans `data/sources.yml`. |
 | Levy & Goldberg (2014), [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) | `embeddings-deep-dive.qmd` | Pont mathématique entre cooccurrences, objectif SGNS et factorisation implicite de PMI décalé. | Insertion FR préparée, non intégrée. Enregistrer la source et créer une extraction atomique ; intégrer ensuite FR/EN. |
 | Radford et al. (2019), [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) | `tokenization-strategies.qmd`, renvoi depuis `text-data.qmd` | Cas GPT-2 du byte-level BPE : vocabulaire de base, pré-tokenisation et contraintes de fusion influençant fragmentation/compression. | Cas d'étude bref à arbitrer ; distinguer BPE générique des choix propres à GPT-2. |
-| Shaw, Uszkoreit & Vaswani (2018), [Self-Attention with Relative Position Representations](https://aclanthology.org/N18-2074/) | `positional-encoding-mechanisms.qmd` | Les représentations relatives peuvent intervenir à la fois dans la compatibilité Q–K et dans l'agrégation des valeurs ; distances relatives tronquées. | Source déjà citée et partiellement intégrée. Vérifier équations et schéma FR/EN avant tout changement ; ne pas assimiler cette méthode aux seuls biais scalaires T5/ALiBi. |
+| Shaw, Uszkoreit & Vaswani (2018), [Self-Attention with Relative Position Representations](https://aclanthology.org/N18-2074/) | `positional-encoding-mechanisms.qmd` | Les représentations relatives peuvent intervenir à la fois dans la compatibilité Q–K et dans l'agrégation des valeurs ; distances relatives tronquées. | Vérification effectuée le 2026-12-15 : équations (3)–(5), clipping et portée expérimentale comparés au PDF éditeur et aux pages/diagrammes FR/EN. Les deux points d'insertion sont correctement décrits ; aucune correction éditoriale nécessaire. Le statut de scan reste partiel (pas de reproduction du code/expériences). |
 | Elhage et al. (2021), [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/) | `queries-keys-values-advanced.qmd` | Regroupement analytique des projections en chemins QK (motif d'attention) et OV (transformation du contenu transmis) ; composition des têtes. | Insertion FR préparée, non intégrée. Enregistrer la source séparément d'Olsson (2022), créer l'extraction, adapter les équations à la convention vecteur-ligne et expliciter la limite attention-only. |
 | Jurafsky & Martin (2026), [Speech and Language Processing, 3rd ed. draft](https://web.stanford.edu/~jurafsky/slp3/) | `vraisemblance.qmd`, renvois vers `cross-entropy.qmd` | Chaîne règle du produit → log-vraisemblance → NLL/perplexité ; sensibilité au tokenizer ; précautions d'évaluation (contamination, réutilisation du test set). | Le noyau mathématique est déjà présent. Évaluer une remarque courte sur le protocole de test, sans transformer la leçon en chapitre de benchmark. Version consultée : draft du 6 janvier 2026. |
 
@@ -70,6 +70,7 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - Précautions de notation, d'hypothèses et de portée scientifique explicitées.
 - Dossiers Q/K/V et extractions Olsson/Conmy déjà présents repérés.
 - Bengio et al. (2003) : absence du catalogue confirmée ; source et trois items atomiques ajoutés dans le draft [PR #2356](https://github.com/JM-Brun/llm-lab/pull/2356), avec statut de scan partiel. Le lien existait déjà dans les deux pages Deepen `embeddings-deep-dive`; aucun doublon n'a été ajouté dans la page Understand `language-representation`.
+- Shaw et al. (2018) : équations (3)–(5), vecteurs relatifs côté clé/valeur, fonction de clipping et portée des résultats WMT 2014 vérifiés contre le PDF éditeur ; pages et diagrammes FR/EN contrôlés. Les contenus concordent, donc aucune modification de page n'est justifiée. Le scan reste partiel : aucun code ni résultat expérimental n'a été reproduit.
 
 **Limite de statut :** les insertions Levy–Goldberg et Elhage restent des drafts. L'enregistrement et l'extraction Bengio sont proposés dans le draft PR #2356 ; ils ne sont pas encore intégrés à `main`. Aucun nouveau contenu explicatif n'a été ajouté aux pages. Ce compte rendu ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
 
@@ -81,13 +82,13 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - [x] Bengio (2003) : absence du catalogue confirmée ; source canonique enregistrée et extraction créée.
 - [ ] Levy–Goldberg (2014) : enregistrer la source et créer une extraction atomique conforme au schéma existant.
 - [ ] Elhage (2021) : enregistrer séparément d'Olsson (2022) et créer une extraction distinguant QK, OV, composition des têtes et limites du cadre.
-- [ ] Shaw (2018) : réutiliser les données existantes ; vérifier équations, locateurs et statuts plutôt que rescanner par défaut.
+- [x] Shaw (2018) : réutiliser les données existantes ; équations, locateurs et statuts vérifiés sans rescanner inutilement.
 
 ### P1 — Décisions éditoriales
 
 - [ ] Levy–Goldberg : intégrer dans la page Deepen FR/EN avec hypothèses, distinction PMI/MI/SPPMI et distribution négative.
 - [ ] Elhage : intégrer dans la page Deepen FR/EN avec conventions matricielles et limite attention-only.
-- [ ] Shaw : vérifier le tableau et les équations FR/EN ; ne modifier que si une omission réelle est confirmée.
+- [x] Shaw : tableau et équations FR/EN vérifiés ; aucune omission ne justifie une modification de page.
 - [ ] GPT-2 : arbitrer l'ajout d'un bref cas byte-level BPE dans la page de stratégies de tokenisation.
 - [ ] Jurafsky–Martin : déterminer si la remarque contamination/test set appartient à la page vraisemblance ou à une destination d'évaluation existante.
 - [x] Bengio : placement Deepen confirmé dans les deux langues ; aucun doublon ajouté à la page de prévisualisation.
