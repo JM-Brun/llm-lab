@@ -103,6 +103,41 @@ In a common training convention, the output computed at position $i$ is compared
 
 <span id="causal-vs-other-masks"></span>
 
+## Revisit the calculation with a future position
+
+Reuse the vectors from the [worked attention example](scaled-dot-product-attention.qmd#numerical-example), and add a third position $C$ after the query:
+
+$$
+q_B=(1,1),\quad
+k_A=(1,1),\quad k_B=(0,0),\quad k_C=(1,1).
+$$
+
+With $d_k=2$, the raw scores are $(2,0,2)$ and the scaled scores are $(\sqrt{2},0,\sqrt{2})$. But the query is at position $B$: it can access $A$ and $B$, not $C$. The mask therefore changes the row to:
+
+$$
+(\sqrt{2},0,\sqrt{2})
+\quad\longrightarrow\quad
+(\sqrt{2},0,-\infty).
+$$
+
+Softmax is computed only over the allowed positions:
+
+$$
+(a_{BA},a_{BB},a_{BC})
+\approx(0.8044,0.1956,0).
+$$
+
+With $v_A=(2,0)$, $v_B=(0,4)$ and, for example, $v_C=(10,0)$, the output remains:
+
+$$
+o_B=0.8044v_A+0.1956v_B+0v_C
+\approx(1.6089,0.7823).
+$$
+
+The future value $v_C$ contributes nothing: its weight is zero. Without the mask, softmax would distribute weights across all three positions, approximately $(0.4458,0.1084,0.4458)$, and the representation at $B$ would then depend on $C$. The mask therefore does more than change how scores are displayed: it changes the set over which normalization is performed and prevents information leakage.
+
+Reading one row generalizes to the lower-triangular matrix: each row has its own accessible prefix. The example also shows why the current position remains allowed while future positions are blocked.
+
 ## Causal masking and other masks have different roles
 
 - **Causal attention mask:** prevents a query from reading a future key; it enforces the autoregressive constraint.
