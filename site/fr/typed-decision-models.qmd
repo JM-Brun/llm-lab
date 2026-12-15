@@ -1,0 +1,266 @@
+---
+title: "Décisions typées : un readout spécialisé pour les LLM"
+subtitle: "Espace d’options, régime de prompt, tête de sortie et calibration"
+description-meta: "Étudie les modèles de décision typée : espace d'options fini, readouts spécialisés, régimes de prompt, calibration et résultats contrôlés."
+lang: fr
+keywords: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:fr", "status:published"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/typed-decision-models"
+summary: "Étudie comment un backbone de langage peut produire une distribution sur un ensemble d'options défini par une tâche, au moyen d'une tête de décision spécialisée."
+scope: "Approfondissement avancé sur les modèles de décision typée et l'étude contrôlée de Rastogi et Saravia. Ne remplace pas la prédiction autorégressive du parcours principal."
+purpose: "Distinguer backbone, régime de prompt, readout, logits d'options, normalisation, calibration et politique applicative ; interpréter les résultats expérimentaux sans les généraliser."
+suggested_route:
+  previous: null
+  next: null
+domain: "architectures-mechanisms"
+hierarchy:
+  parents: ["fr/deepen"]
+  children: []
+related: ["fr/logits", "fr/probabilites", "fr/generation"]
+tags: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:fr", "status:published"]
+-->
+
+# Une autre interface de sortie pour un modèle de langage
+
+Un LLM n'est pas obligé de répondre à chaque tâche en générant une phrase. Certains systèmes doivent produire un jugement directement exploitable par un logiciel : vérifier si une réponse respecte une politique, déterminer si un passage permet de répondre à une question, choisir une catégorie ou attribuer une note sur une échelle définie.
+
+Un **modèle de décision typée** reçoit un état (souvent un texte), une ou plusieurs questions typées et, pour chacune, un ensemble fini d'options. Il produit une distribution de probabilité sur ces options, plutôt qu'une réponse libre en tokens.
+
+::: {.callout-note}
+**Périmètre.** Cette page étudie une famille d'interfaces de prédiction structurée, à partir de l'étude contrôlée de Rastogi et Saravia. Elle ne propose ni une nouvelle étape du parcours Understand, ni une modification du GPT autorégressif construit dans Build.
+:::
+
+## 1. Définir l'espace de décision
+
+Notons :
+
+- $s$ l'état à examiner ;
+- $q_j$ la question $j$ ;
+- $\mathcal O_j$ l'ensemble des options autorisées pour cette question ;
+- $K_j=|\mathcal O_j|$ le nombre d'options.
+
+L'interface peut couvrir plusieurs types de questions :
+
+| Type | Question | Espace de réponse |
+|---|---|---|
+| *null* | La proposition est-elle vraie ? | Oui / non |
+| *choice* | Quelle catégorie décrit le mieux l'état ? | Liste fermée d'options |
+| *score* | Quel niveau correspond à une grille ? | Niveaux ordonnés d'une échelle |
+
+Pour chaque question, la tête de décision produit un vecteur de scores :
+
+$$
+\mathbf z_j=(z_{j1},\ldots,z_{jK_j})\in\mathbb R^{K_j}.
+$$
+
+Une softmax, éventuellement divisée par une température $T_j$, donne une distribution sur les seules options de cette question :
+
+$$
+p_{jk}=\frac{\exp(z_{jk}/T_j)}
+{\sum_{\ell=1}^{K_j}\exp(z_{j\ell}/T_j)}.
+$$
+
+La décision la plus probable est l'argmax, mais la distribution complète conserve une information que le seul choix final effacerait : l'écart entre les options et la concentration de la distribution.
+
+```{mermaid}
+flowchart LR
+    A["État + question + options"] --> B["Prompt"]
+    B --> C["Backbone de langage"]
+    C --> D["États contextualisés"]
+    D --> E["Readout spécialisé"]
+    E --> F["K_j logits d'options"]
+    F --> G["Softmax / calibration"]
+    G --> H["Distribution structurée"]
+    H --> I["Politique applicative"]
+```
+
+Le diagramme décrit le contrat fonctionnel. Selon le readout, les options sont représentées par des codes de tokens, des états cachés de leurs segments ou des représentations agrégées ; le chemin interne n'est pas identique d'un modèle à l'autre.
+
+## 2. Ne pas confondre deux espaces de sortie
+
+Dans le GPT canonique, la projection finale produit un logit pour **chaque token du vocabulaire**. Pour une position donnée, le vecteur appartient à $\mathbb R^V$ ; la softmax définit la distribution du prochain token.
+
+Un modèle de décision typée produit, lui, un score pour **chaque option de la question**. Son vecteur appartient à $\mathbb R^{K_j}$ ; la softmax est restreinte à cet ensemble fini.
+
+| | GPT autorégressif | Décision typée |
+|---|---|---|
+| Objet classé | Tokens du vocabulaire | Options d'une question |
+| Dimension | $V$ | $K_j$ |
+| Distribution | Prochain token conditionné par le préfixe | Option conditionnée par l'état et la question |
+| Sortie consommée | Token choisi, puis réinjecté dans le contexte | Distribution structurée, puis règle applicative éventuelle |
+
+Le vocabulaire peut contenir des codes comme A, B ou C. Un readout peut donc réutiliser les lignes correspondantes de la tête de langage : c'est le *LM-letter readout* étudié pour Nimble. Dans cette configuration précise, les scores des codes sont les logits du prochain token restreints aux codes autorisés.
+
+Mais ce n'est pas une propriété générale des modèles de décision typée. D'autres readouts construisent leurs scores à partir des états cachés des questions et des options, au moyen de projections apprises ou de modules spécialisés. Il serait donc incorrect de décrire toute décision typée comme une simple softmax partielle de la tête LM.
+
+Un JSON produit par génération contrainte constitue encore une autre interface : le modèle génère une séquence de tokens qui respecte éventuellement un schéma, puis un parseur la transforme en objet. Une tête de décision renvoie directement des scores sur les options. Les deux approches peuvent produire des objets structurés, mais leurs calculs et leurs garanties ne sont pas identiques.
+
+## 3. Deux choix architecturaux indépendants
+
+L'étude distingue deux axes que les comparaisons entre modèles publiés ont tendance à confondre. Jev, le modèle fermé annoncé par TypeSafe, n'entre pas dans cette comparaison contrôlée : son architecture n'est pas publiée.
+
+### Régime de prompt
+
+- **Une question par prompt :** l'état est encodé à nouveau pour chaque question. À l'inférence, un backbone causal peut partager un cache clé-valeur associé à l'état ; à l'entraînement, les copies du préfixe restent un coût.
+- **Toutes les questions dans un prompt :** l'état, les questions et leurs options sont encodés en une seule passe. Cela peut réduire le coût, mais introduit des dépendances possibles entre champs.
+
+Avec une attention causale et un ordre où l'état précède les questions, chaque champ ultérieur peut voir l'état et les champs précédents. Il ne voit pas les champs qui le suivent. Le calcul partagé ne garantit donc pas que chaque question soit évaluée indépendamment des autres.
+
+### Fonction de readout
+
+| Readout étudié | Principe | Paramètres nouveaux dans le port à $H=1024$ |
+|---|---|---:|
+| LM-letter (Nimble) | Lignes pré-entraînées de la tête LM associées aux codes de réponse | 0 |
+| Learned-letter (Decision 3.0) | Lignes de codes apprises, initialisées depuis la tête LM | 0,26 M |
+| Bilinear-MLP (Decision 1.0/2.0) | Compare un état de question et les états terminaux des options | 1,05 M |
+| Joint schema (Clef) | Tête spécialisée qui agrège questions, options et éléments de contexte | 27,3 M |
+| Cosine (étude) | Projette question et options dans un espace commun puis compare leurs vecteurs | 0,53 M |
+
+Ces valeurs sont celles des implémentations comparées dans l'article, pour une dimension cachée $H=1024$ ; elles ne sont pas des constantes universelles. Les trois readouts conçus à l'origine pour une question par prompt ont été adaptés au prompt commun pour isoler l'effet de la tête dans la comparaison contrôlée. Leur coût d'exécution est ensuite comptabilisé dans leur régime natif. Cette distinction est importante pour interpréter les tableaux.
+
+## 4. Exemple : le readout cosinus
+
+Le readout cosinus illustre une tête relativement petite qui exploite les représentations contextualisées du backbone.
+
+Dans la configuration par défaut de l'étude, le modèle récupère l'état du dernier token de la question et celui du dernier token de chaque option. Deux projections apprises les transforment dans un espace de dimension $W$, puis une normalisation RMS est appliquée :
+
+$$
+\hat{\mathbf q}_j=
+\operatorname{RMSNorm}_q(W_q\mathbf u_j),
+\qquad
+\hat{\mathbf o}_{jk}=
+\operatorname{RMSNorm}_o(W_o\mathbf v_{jk}).
+$$
+
+Le score de l'option $k$ est un produit scalaire mis à l'échelle :
+
+$$
+z_{jk}=\min(e^\theta,100)\,
+\frac{1}{\sqrt W}
+\hat{\mathbf q}_j^{\top}\hat{\mathbf o}_{jk}.
+$$
+
+Avec les gains initiaux des normalisations, ce terme correspond à une similarité cosinus mise à l'échelle. La tête ne compare pas directement deux options entre elles : chaque option est comparée à sa question. Dans le modèle causal, les représentations utilisées dépendent néanmoins du contexte déjà visible par le backbone.
+
+Ce mécanisme montre le rôle d'un readout spécialisé : il ne remplace pas le backbone, il transforme certaines de ses représentations en scores adaptés à une tâche définie.
+
+## 5. Normaliser n'est pas calibrer
+
+La softmax garantit que les valeurs sont positives et que leur somme vaut un. Elle ne garantit pas que les probabilités annoncées correspondent aux fréquences observées.
+
+L'étude entraîne les modèles avec une entropie croisée sur les distributions cibles, puis ajuste une température sur des données de calibration séparées. Elle utilise une température globale de tête, puis une température relative par type de question lorsqu'il existe suffisamment d'exemples. La prédiction devient :
+
+$$
+\mathbf p_j=
+\operatorname{softmax}
+\left(
+\frac{\mathbf z_j}
+{T_{\mathrm{head}}T_{\tau(j)}}
+\right).
+$$
+
+Une température positive modifie la concentration de la distribution, mais ne change pas l'argmax. La calibration peut donc améliorer la qualité des confiances sans modifier la précision de classement mesurée par l'accuracy.
+
+Cette correction reste limitée : une température commune à un type ne peut pas corriger deux sources qui seraient mal calibrées en sens opposés. Il faut donc distinguer au moins quatre propriétés :
+
+1. **Validité de type :** la sortie appartient-elle bien à l'espace d'options autorisé ?
+2. **Exactitude :** l'option choisie correspond-elle à la cible ?
+3. **Calibration :** les probabilités annoncées correspondent-elles aux fréquences observées ?
+4. **Politique applicative :** quelle action le logiciel doit-il prendre à partir de cette distribution et de ses coûts d'erreur ?
+
+Une sortie bien formée n'est pas nécessairement exacte ; une distribution normalisée n'est pas nécessairement calibrée ; une distribution calibrée ne définit pas à elle seule le seuil auquel déclencher une action.
+
+## 6. Ce que montre — et ne montre pas — l'étude contrôlée
+
+Rastogi et Saravia réimplémentent cinq readouts sur le même backbone Qwen3-0.6B, avec les mêmes quinze sources publiques anglophones, la même recette et la même graine. Les moyennes sont calculées séparément sur quinze sources *in-domain* et cinq sources *held-out*.
+
+| Readout | Paramètres de tête | Accuracy in-domain | Accuracy held-out |
+|---|---:|---:|---:|
+| Cosine | 0,53 M | 82,0 % | 78,0 % |
+| Joint schema | 27,3 M | 81,9 % | 76,1 % |
+| Bilinear-MLP | 1,05 M | 82,0 % | 76,5 % |
+| Learned-letter | 0,26 M | 81,3 % | 76,4 % |
+| LM-letter | 0 | 81,6 % | 79,4 % |
+
+Deux lectures sont nécessaires :
+
+- **Sur les sources d'entraînement,** les cinq readouts sont proches : 81,3 à 82,0 %. Le readout cosinus atteint une précision comparable au joint schema avec environ 52 fois moins de paramètres de tête.
+- **Sur les sources tenues à l'écart,** les écarts sont plus visibles. Le readout LM-letter arrive en tête, notamment parce que ses codes de réponse en majuscules correspondent à un a priori appris pendant le préentraînement ; remplacer ces codes par des chiffres, des minuscules ou des symboles réduit fortement cet avantage sur Belebele.
+
+L'étude compare aussi les régimes de prompt avec la tête cosinus fixée : l'accuracy *in-domain* est de 82,0 % avec un prompt commun et de 81,9 % avec un prompt par question. Le tableau de coûts rapporte 6,4 ms par ligne et 6,9 heures-GPU pour le readout cosinus en prompt commun ; les trois autres readouts évalués dans leur régime natif « une question par prompt » se situent entre 9,4 et 9,9 ms par ligne et entre 17,4 et 17,8 heures-GPU. Ces mesures proviennent d'un H100 et d'un protocole de lots triés par longueur : elles ne constituent pas des facteurs d'accélération universels. Enfin, la sensibilité à l'ordre rapportée pour le modèle 27B sur JevBench coherence montre qu'un prompt commun causal peut créer des dépendances entre questions ; l'entraînement avec des questions mélangées n'a pas supprimé ce phénomène dans cette configuration.
+
+Enfin, le passage de Qwen3-0.6B à Qwen3-4B améliore l'accuracy d'environ 4 points *in-domain* et 11 points *held-out* dans le protocole étudié. Cela soutient l'idée que le backbone peut peser davantage que la complexité du readout dans cette expérience ; ce n'est pas une loi générale d'échelle. Les résultats du modèle 27B sont rapportés avec un mélange de données et un entraînement différents : ils ne constituent pas une extension directe de la comparaison contrôlée à cinq têtes.
+
+::: {.callout-warning}
+**Limite de comparaison importante.** L'étude ne fournit pas de comparaison contrôlée appariée entre ces readouts et un LLM générant du JSON, suivi d'un parseur, avec le même backbone, les mêmes données, la même recette et le même protocole d'évaluation. La supériorité d'une interface sur l'autre reste donc une question expérimentale ouverte.
+:::
+
+## 7. Quand cette interface est-elle utile ?
+
+Une décision typée est pertinente lorsque la tâche est stable, que l'espace de réponse est connu à l'avance et que le logiciel a besoin d'une distribution directement exploitable. Elle peut éviter de générer puis d'analyser une réponse textuelle complète.
+
+La génération libre reste mieux adaptée lorsque les questions ou les réponses possibles sont ouvertes, lorsque l'explication en langage naturel fait partie du résultat attendu, ou lorsque le schéma évolue fréquemment. Un système peut aussi combiner les deux : un readout décide, puis un modèle génératif explique ou justifie le résultat. Cette séparation doit être évaluée plutôt que présumée bénéfique.
+
+La bonne question n'est donc pas « quelle tête est la meilleure ? », mais : **quel contrat de sortie la tâche exige-t-elle, et quel protocole permet de mesurer sa fiabilité, son coût et ses erreurs ?**
+
+## 8. Au-delà de l'étude contrôlée : implémentation et robustesse
+
+Trois sources complémentaires étendent l'analyse : une implémentation ouverte, une évaluation opérationnelle et des tests de robustesse des benchmarks. Elles ne constituent pas trois réplications d'un même protocole.
+
+### Une implémentation ouverte : Kev
+
+[Kev](https://github.com/jaredpalmer/kev) rend inspectable une chaîne de décision typée. La famille documentée utilise Qwen3.5-0.8B/4B/9B et Qwen3.8-27B. Les petits modèles utilisent un adaptateur LoRA de rang 16 et une tête pointer sur une base gelée ; le modèle 27B ajuste le backbone. Le readout compare l'état du dernier token de chaque option à l'état final de sa question, puis applique la softmax sur les seules options de cette question.
+
+Un détail d'implémentation important concerne **l'isolation des questions**. Les backbones hybrides Qwen3.5/3.8 comprennent des couches récurrentes Gated DeltaNet qui ne respectent pas les masques d'attention ordinaires. Kev évalue donc chaque question dans une ligne distincte. Le chemin de service calcule l'état une seule fois et réutilise son cache ; un chemin de benchmark plus simple répète l'état pour chaque question et est annoncé comme équivalent à l'arrondi fp32 près.
+
+L'isolation des questions n'est pas l'**invariance à l'ordre des options**. Kev documente des contrôles facultatifs : un terme d'entraînement permutation-KL symétrique et un mode d'isolation des options. Les deux sont désactivés par défaut ; le second est incompatible avec les backbones hybrides Gated DeltaNet. Leur présence dans le code ne permet pas de les attribuer à un checkpoint publié sans examiner ses arguments d'entraînement enregistrés.
+
+Kev rapporte aussi l'accuracy, le score de Brier, l'erreur de calibration, les erreurs à forte confiance, la couverture sélective à budget d'erreur fixé, la sensibilité à l'ordre des options et l'isolation des questions. La comparaison Jev sur de nouvelles sources mise en avant dans le README utilise des splits de développement, pas les splits de test correspondants. Cette distinction doit rester visible dans la lecture des model cards.
+
+### La confiance ne suffit pas à définir un mécanisme de repli
+
+Sur le test Banking77 (3 080 exemples, 77 intentions couvertes et aucun exemple hors catégorie), Hoang rapporte 81,1 % d'accuracy pour Jev 1.13.0 et 76,4 % pour Qwen3-Coder-Next-80B-A3B. La comparaison reste étroite : un jeu de données anglophone, un prompt par système, aucun test de classe inconnue et des environnements d'exécution différents.
+
+L'erreur de calibration attendue rapportée est de 0,097. Parmi les 1 516 cas avec une confiance exactement égale à 1,00, 97,1 % étaient corrects — pas 100 %. Le groupe de confiance 0,7–0,9 avait une confiance moyenne de 0,81, mais une accuracy de seulement 53 %. La confiance ne constitue donc pas une garantie pour une décision individuelle.
+
+L'expérience de cascade fournit un résultat négatif utile. Envoyer les cas de confiance plus faible vers le modèle Qwen testé réduit l'accuracy totale à tous les seuils rapportés. Au seuil exact de 1,00, Qwen corrige 84 erreurs de Jev, mais introduit 211 erreurs sur des cas auxquels Jev avait correctement répondu. Un mécanisme de filtrage peut identifier les cas difficiles sans identifier un modèle de repli compétent sur ces cas. La prédiction sélective doit être évaluée de bout en bout, routage et modèle de repli compris.
+
+### Robustesse à une formulation logiquement équivalente
+
+Le benchmark Arize rapporte trois tâches distinctes : détection d'hallucinations sur RAGTruth (2 675 lignes), treize suites d'évaluation Phoenix (655 cas) et routage d'outils d'agents (52 décisions). Les dénominateurs et définitions diffèrent ; les accuracies ne doivent pas être agrégées en un score unique. L'échantillon de routage est trop petit pour un classement fin, et la latence locale mesurée sur un MacBook Pro M4 Max n'est pas directement comparable à celle d'API hébergées.
+
+Son test de polarité équivalente est particulièrement instructif. Sur les mêmes 1 338 lignes du test RAGTruth, le benchmark inverse la question : « chaque affirmation est-elle étayée ? » devient « la réponse contient-elle une affirmation non étayée ? ». Jev, Clef et OpenAI restent proches de leurs AUC initiales ; Kev 9B passe de 0,85 à 0,54, tandis que Liquid d1 passe de 0,92 à 0,17. Il s'agit d'un diagnostic de robustesse à la formulation, pas d'un benchmark général de paraphrases. Il révèle un mode d'échec que l'accuracy ordinaire sur données tenues à l'écart peut manquer.
+
+### Quatre propriétés à distinguer
+
+Les éléments complémentaires conduisent à quatre questions d'évaluation distinctes :
+
+1. **Isolation des questions :** le résultat d'une question peut-il dépendre des autres questions présentes dans le même prompt ?
+2. **Robustesse à l'ordre des options :** permuter les options autorisées modifie-t-il la décision ?
+3. **Robustesse à la formulation ou à la polarité :** une formulation logiquement équivalente préserve-t-elle le résultat ?
+4. **Calibration et utilité sélective :** les confiances permettent-elles de définir le seuil, l'abstention, le repli ou l'escalade humaine attendus ?
+
+Ces propriétés ne sont pas interchangeables. Un modèle peut isoler les questions tout en restant sensible à l'ordre des options ; il peut obtenir une bonne accuracy ordinaire et échouer à l'inversion de polarité ; un score calibré ne garantit pas qu'un mécanisme de repli améliore le résultat de bout en bout.
+
+La politique de décision reste à la charge de l'application : coûts d'erreur, seuils, abstention, contrôles déterministes, mécanismes de repli et escalade humaine. Un readout typé est une interface de sortie, pas un système de décision complet.
+
+## Références et limites documentaires
+
+
+- Rastogi, R. et Saravia, E., [*Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models*](https://arxiv.org/abs/2611.15592), arXiv:2611.15592, version 5, 1 décembre 2026. Source principale pour les définitions, architectures et résultats quantitatifs.
+- Saravia, E., [*Analyzing Architecture Designs in Decision Models*](https://nlp.elvissaravia.com/p/analyzing-architecture-designs-in), DAIR.AI. Source de cadrage complémentaire ; son corps complet n'a pas été directement accessible lors de l'extraction. Les détails expérimentaux de cette page sont donc attribués à l'article de recherche, pas au résumé.
+- Palmer, J., [Kev](https://github.com/jaredpalmer/kev/tree/3293aa87b21a121ea36939f684e740e9d1de9cc6), examiné au commit épinglé `3293aa87b21a121ea36939f684e740e9d1de9cc6`. Éléments issus de l'implémentation ouverte et des model cards ; le code et la chaîne d'évaluation n'ont pas été exécutés ici.
+- Hoang, N., [Jev vs. LLMs: When AI Moves from Generation to Decision-Making](https://towardsdatascience.com/jev-vs-llms-when-ai-moves-from-generation-to-decision-making/). La page canonique était inaccessible ; le corps de l'article a été récupéré depuis des copies syndiquées indexées et l'expérience rapportée n'a pas été reproduite.
+- Bennett, J., [benchmark Arize des modèles de décision](https://arize.com/blog/decision-model-benchmark/). La page canonique était inaccessible ; le texte indexé et les tableaux de résultats ont été examinés, mais le harnais et les résultats bruts au niveau des cas n'ont pas été audités indépendamment.
+- [Cloudflare Workers AI — Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/) — documentation d'usage et de contrat d'interface ; elle ne remplace pas l'évaluation indépendante des modèles.
+
+Les résultats rapportés ici sont ceux des auteurs. Les figures du papier, les artefacts d'entraînement et les expériences n'ont pas été reproduits indépendamment.
+
+Les pages de référence restent [Logits](logits.qmd) et [Probabilités de sortie](probabilites.qmd). Cette lecture approfondit leur interface de sortie sans les remplacer.
+
+::: {.language-switch}
+**Langue :** [Français](typed-decision-models.qmd) · [English](../en/typed-decision-models.qmd)
+:::
