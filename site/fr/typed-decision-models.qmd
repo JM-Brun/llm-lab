@@ -23,8 +23,6 @@ related: ["fr/logits", "fr/probabilites", "fr/generation"]
 tags: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:fr", "status:published"]
 -->
 
-{{< include ../includes/generated-guided-context-fr-typed-decision-models.qmd >}}
-
 # Une autre interface de sortie pour un modèle de langage
 
 Un LLM n'est pas obligé de répondre à chaque tâche en générant une phrase. Certains systèmes doivent produire un jugement directement exploitable par un logiciel : vérifier si une réponse respecte une politique, déterminer si un passage permet de répondre à une question, choisir une catégorie ou attribuer une note sur une échelle définie.
