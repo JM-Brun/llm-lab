@@ -1813,7 +1813,7 @@ def render_global_conceptual_skeleton(
                 output.extend(
                     [
                         f'<li data-transition-id="{escape(transition.id, quote=True)}">',
-                        f"<strong>{arrow} <a href=\"#guided-stage-{target_href}\">{target_title}</a></strong>",
+                        f"<strong> {arrow} <a href=\"#guided-stage-{target_href}\">{target_title}</a></strong>",
                         f"<p>{purpose}</p>",
                         direction_note,
                         f"<p><strong>{labels['resources']}.</strong> {resources}</p>",
