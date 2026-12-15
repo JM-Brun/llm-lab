@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The takeaway separates Q/K (scores and weights) from V (aggregated content), explains what changes when V alone varies and flags interpretation limits; the comprehension questions and associated exercises are collected on the dedicated companion page."
+      note: "The takeaway separates Q/K (scores and weights) from V (aggregated content), explains why comparison and payload use distinct projections, links to the summary sheet with visual-recall card and dedicated exercises, and flags interpretation limits."
 tags: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:en", "status:published"]
 -->
 
@@ -67,8 +67,8 @@ To trace the computation, focus on the position of “They” in “They built r
 ::: {.meta-flow__relation}
 <span class="qkv-q">Q</span> and <span class="qkv-k">K</span> determine the weights; <span class="qkv-v">V</span> provides the content to mix
 :::
-<div class="attention-color-legend" role="list" aria-label="Attention result color key">
-  <span class="attention-color-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
+<div class="attention-object-legend" role="list" aria-label="Attention result color key">
+  <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
   <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
   <span class="attention-color-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
 </div>
@@ -94,7 +94,7 @@ The three projections are easiest to distinguish by following the flow of inform
 
 <span class="qkv-q">Q</span> and <span class="qkv-k">K</span> therefore determine **how attention is distributed**. <span class="qkv-v">V</span> supplies **the content that is aggregated** using that distribution. K and V can represent different features: compatibility supports routing, while the value carries the transmitted content. They are learned numerical vectors, not readable labels or ready-made answers.
 
-::: {.callout-tip title="Another intuition: a recommendation system"}
+::: {.callout-tip title="A functional analogy: a recommendation system"}
 Imagine a system that compares a request with several candidate items, then combines information from those items according to the resulting weights:
 
 - **Q (query)** represents what the current position is trying to match;
@@ -115,7 +115,7 @@ This complementary intuition is developed in [Understanding Transformers (Part 4
 
 <picture>
   <source media="(max-width: 600px)" srcset="../images/attention-matrices-en-mobile.svg">
-  <img src="../images/attention-matrices-en.svg" alt="Three successive matrices: scores S with shape T × T, attention weights A with shape T × T and rows summing to 1, then output O with shape T × d_v. Colours and patterns are schematic; scores are not probabilities." style="width:100%;height:auto">
+  <img src="../images/attention-matrices-en.svg" alt="Three successive matrices: scores S with shape T × T, attention weights A with shape T × T and rows summing to 1, then output O with shape T × d_v. Cell values and patterns are schematic; scores are not probabilities." style="width:100%;height:auto">
 </picture>
 
 The diagram reveals two paths: one determines the weighting, the other supplies the content. **Why are three distinct projections needed to build these two paths from the same input?**
@@ -136,7 +136,12 @@ $$
 \end{aligned}
 $$
 
-The matrices $W_Q$, $W_K$, and $W_V$ are **distinct but learned jointly**. They let the model build, from the same input, representations suited to two different functions: computing compatibility (Q and K) and carrying content (V). This parameterization follows [Vaswani et al. (2017), *Attention Is All You Need*](https://arxiv.org/abs/1706.03762). For a complementary visual introduction, see [How Query, Key, and Value (QKV) Work in Transformers](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a); the equations, dimensions, and interpretive limits are established in this lesson and the [advanced Q/K/V deep dive](queries-keys-values-advanced.qmd).
+The matrices $W_Q$, $W_K$, and $W_V$ are **distinct but learned jointly**. This separation addresses two different questions that attention must answer for each position: **which other positions should contribute, and what information should each one provide?**
+
+- To compare a querying position $i$ with a candidate position $j$, the mechanism uses two learned views: $Q_i$ represents the query and $K_j$ the key. Their dot product gives a compatibility score. Separate projections let the model learn what is useful on the querying side and on the candidate-key side.
+- That score determines the weight assigned to position $j$; it does not provide the content to transmit. $V_j$ is a third learned view of that position. The weight computed from Q and K determines **how much** this value contributes, while V determines **which vector** contributes.
+
+The separation avoids forcing the features useful for being selected to be identical to those useful for enriching the representation. Three independent matrices are the standard parameterization presented here, not a universal mathematical necessity: variants such as GQA and MQA share K/V heads across multiple query heads; they change the number of K/V heads without conflating the distinct roles of K and V (see [attention variants](transformer-block-walkthrough.qmd#attention-variants)). This parameterization follows [Vaswani et al. (2017), *Attention Is All You Need*](https://arxiv.org/abs/1706.03762). For a complementary visual introduction, see [How Query, Key, and Value (QKV) Work in Transformers](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a); the equations, dimensions, and interpretive limits are established in this lesson and the [advanced Q/K/V deep dive](queries-keys-values-advanced.qmd).
 
 With $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ and $W_V\in\mathbb{R}^{d_{model}\times d_v}$, the outputs have these shapes:
 
@@ -154,6 +159,8 @@ The functional distinction is simple but fundamental:
 - <span class="qkv-v"><strong>V</strong></span> supplies the vectors combined using those weights;
 - changing <span class="qkv-v"><strong>V</strong></span> alone therefore leaves the weights unchanged, even though the aggregated content may change.
 
+
+To review this distinction without repeating the full explanation, use the [summary sheet and its visual-recall card](revision-queries-keys-values.qmd).
 
 The weights are not a universal measure of semantic relevance, and attention is not nearest-neighbour search in the initial embedding space: it operates on learned projections. The limits of this interpretation and the gradient paths are developed in the [advanced Q/K/V deep dive](queries-keys-values-advanced.qmd).
 

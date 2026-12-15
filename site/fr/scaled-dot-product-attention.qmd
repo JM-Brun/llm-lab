@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le rappel ordonne scores QKᵀ, mise à l'échelle, masque éventuel, softmax et agrégation de V ; les exercices vérifient les étapes et les limites d'interprétation des poids."
+      note: "La fiche reconstruit la chaîne scores → mise à l'échelle → masque → softmax sur les clés → agrégation, précise les formes des tenseurs et les invariants ; les exercices vérifient calcul, axes et limites d'interprétation des poids."
 tags: ["type:concept-lesson", "destination:understand", "topic:scaled-dot-product-attention", "level:core", "language:fr", "status:published"]
 -->
 
@@ -43,13 +43,15 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
 
 **Première lecture :** suivez le passage des scores aux poids, puis des poids à la sortie. Gardez ces trois objets distincts.
 
+**Pour réviser :** retrouvez le [squelette du calcul, les dimensions et les invariants](revision-scaled-dot-product-attention.qmd#revision-essentials).
+
 **Pour approfondir :** la dérivation du facteur d'échelle — pourquoi diviser par $\sqrt{d_k}$ et ce que cet argument ne garantit pas — est développée dans [Pourquoi mettre les scores à l'échelle ?](attention-score-scaling.qmd) ; la modification des positions accessibles avant le softmax est le rôle du [masque causal](causal-masking.qmd).
 :::
 
-<div class="attention-color-legend" role="list" aria-label="Code couleur des résultats de l’attention">
-  <span class="attention-color-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>compatibilité Q–K</small></span>
-  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
-  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
+<div class="attention-object-legend" role="list" aria-label="Objets du calcul de l’attention">
+  <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>compatibilité Q–K</small></span>
+  <span class="attention-object-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
+  <span class="attention-object-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
 </div>
 
 <div class="pipeline-stepper" role="group" aria-label="Étapes du calcul de l’attention avec masque éventuel">
@@ -82,15 +84,15 @@ Pour une tête, $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\t
 
 $$
 \begin{aligned}
-\textcolor{#4f3d91}{S} &= \textcolor{#075d65}{Q}\textcolor{#29478e}{K}^{\top} \\
-\textcolor{#4f3d91}{S'} &= \frac{\textcolor{#4f3d91}{S}}{\sqrt{d_k}} \\
-\textcolor{#4f3d91}{S''} &= \textcolor{#4f3d91}{S'} + M \\
-\textcolor{#00695c}{A} &= \operatorname{softmax}(\textcolor{#4f3d91}{S''}) \\
-\textcolor{#8f3f0f}{O} &= \textcolor{#00695c}{A}\,\textcolor{#9b4e3c}{V}
+S &= \textcolor{#075d65}{Q}\textcolor{#29478e}{K}^{\top} \\
+S' &= \frac{S}{\sqrt{d_k}} \\
+S'' &= S' + M \\
+A &= \operatorname{softmax}(S'') \\
+O &= A\,\textcolor{#9b4e3c}{V}
 \end{aligned}
 $$
 
-Les scores bruts $\textcolor{#4f3d91}{S}=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, les scores mis à l’échelle $\textcolor{#4f3d91}{S'}=S/\sqrt{d_k}$, les scores masqués $\textcolor{#4f3d91}{S''}=S'+M$ et les poids $\textcolor{#00695c}{A}=\operatorname{softmax}(S'')$ ont tous la forme $T\times T$, comme le masque facultatif $M$. Avec la convention matricielle par lignes adoptée ici, la ligne $i$ correspond à la requête de la position $i$ et la colonne $j$ à la clé de la position $j$ : le softmax est appliqué sur l’axe des clés, indépendamment pour chaque requête. Pour chaque requête, le [softmax](probabilites.qmd#des-logits-à-une-distribution-catégorielle) divise l’exponentielle du score de chaque clé accessible par la somme des exponentielles sur ces clés. Enfin, $\textcolor{#8f3f0f}{O}=\textcolor{#00695c}{A}\textcolor{#9b4e3c}{V}$ est de forme $T\times d_v$.
+Les scores bruts $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, les scores mis à l’échelle $S'=S/\sqrt{d_k}$, les scores masqués $S''=S'+M$ et les poids $A=\operatorname{softmax}(S'')$ ont tous la forme $T\times T$, comme le masque facultatif $M$. Avec la convention matricielle par lignes adoptée ici, la ligne $i$ correspond à la requête de la position $i$ et la colonne $j$ à la clé de la position $j$ : le softmax est appliqué sur l’axe des clés, indépendamment pour chaque requête. Pour chaque requête, le [softmax](probabilites.qmd#des-logits-à-une-distribution-catégorielle) divise l’exponentielle du score de chaque clé accessible par la somme des exponentielles sur ces clés. Enfin, $O=A\textcolor{#9b4e3c}{V}$ est de forme $T\times d_v$.
 
 Ici, $M$ désigne un masque additif strict : $M_{ij}=0$ pour un couple requête-clé autorisé et $M_{ij}=-\infty$ pour un couple interdit. Si aucun masque n'est nécessaire, on omet $M$ (ce qui revient à utiliser une matrice nulle). Dans ce calcul, le masque additif s’applique aux scores mis à l’échelle **avant** le softmax. La leçon suivante, sur le [masque causal](causal-masking.qmd), explique comment construire ce masque et déduire les positions accessibles.
 
@@ -99,35 +101,41 @@ Dans « C'est une bonne situation, ça, scribe ? », suivez la position du token
 <details class="attention-computation-step">
 <summary>1 — Comparer les requêtes aux clés</summary>
 
-Le produit $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ prend deux matrices $\textcolor{#075d65}{Q}$ et $\textcolor{#29478e}{K}$ de forme $T\times d_k$ et donne une matrice $S$ de forme $T\times T$. Une ligne contient les scores d'une requête face aux $T$ clés.
+Le produit $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ prend deux matrices $\textcolor{#075d65}{Q}$ et $\textcolor{#29478e}{K}$ de forme $T\times d_k$ et donne une matrice $S$ de forme $T\times T$. Chaque paire requête-clé devient un score scalaire de compatibilité dans l'espace appris : une ligne contient les scores d'une requête face aux $T$ clés. Ces scores servent à comparer les clés pour une même requête ; ils ne sont ni des probabilités ni une mesure absolue de similarité sémantique.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>2 — Mettre les scores à l'échelle</summary>
 
-On divise chaque score par $\sqrt{d_k}$. L'entrée $S$ et la sortie $S'=S/\sqrt{d_k}$ ont toutes deux la forme $T\times T$.
+On divise chaque score par $\sqrt{d_k}$. Si les composantes $q_i$ et $k_i$ sont centrées, de variance unitaire et indépendantes au sein de chaque paire, et si ces paires sont indépendantes entre dimensions, la variance de $q\cdot k$ croît comme $d_k$ ; la division par $\sqrt{d_k}$ ramène alors cette variance à 1 et limite le risque de scores trop dispersés pour le softmax. Ce facteur ne garantit pas l'absence de saturation avec des projections apprises : la [dérivation complète](attention-score-scaling.qmd#deriver-variance) explicite les hypothèses et les limites. L'entrée $S$ et la sortie $S'=S/\sqrt{d_k}$ ont toutes deux la forme $T\times T$.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>3 — Écarter les clés interdites si un masque s'applique</summary>
 
-On additionne les scores mis à l'échelle $S'$ et le masque $M$, deux matrices $T\times T$. Dans la sortie $S''=S'+M$ de même forme, les positions interdites reçoivent $-\infty$.
+On additionne les scores mis à l'échelle $S'$ et le masque $M$, deux matrices $T\times T$. Dans la sortie $S''=S'+M$ de même forme, les positions interdites reçoivent $-\infty$ : leur exponentielle sera donc nulle au softmax. Le masque intervient avant la normalisation pour que les poids restants soient normalisés uniquement sur les positions accessibles. La construction du masque et le cas d'une ligne entièrement masquée appartiennent à la leçon sur le [masque causal](causal-masking.qmd).
 
 </details>
 
 <details class="attention-computation-step">
 <summary>4 — Transformer les scores d'une requête en poids</summary>
 
-On applique $A=\operatorname{softmax}(S'')$ ligne par ligne. L'entrée $S''$ et la sortie $A$ ont la forme $T\times T$. Chaque ligne non vide donne une distribution de probabilité sur les positions accessibles à sa requête.
+On applique $A=\operatorname{softmax}(S'')$ ligne par ligne :
+
+$$
+A_{ij}=\frac{\exp(S''_{ij})}{\sum_{\ell=1}^{T}\exp(S''_{i\ell})}.
+$$
+
+L'entrée $S''$ et la sortie $A$ ont la forme $T\times T$. Pour une requête $i$, l'exponentielle rend les poids non négatifs et le dénominateur les normalise sur l'axe des clés : chaque ligne non vide somme à 1. Les poids expriment une répartition relative entre les positions accessibles, pas une similarité absolue ni une mesure de pertinence sémantique.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>5 — Combiner les valeurs avec ces poids</summary>
 
-Le produit $O=A\textcolor{#9b4e3c}{V}$ prend les poids $A$ de forme $T\times T$ et les valeurs $\textcolor{#9b4e3c}{V}$ de forme $T\times d_v$. Il donne une sortie $O$ de forme $T\times d_v$, avec une somme pondérée par requête.
+Le produit $O=A\textcolor{#9b4e3c}{V}$ prend les poids $A$ de forme $T\times T$ et les valeurs $\textcolor{#9b4e3c}{V}$ de forme $T\times d_v$. Pour chaque requête $i$, la ligne de sortie est $o_i=\sum_{j=1}^{T}A_{ij}v_j$ : elle combine le contenu des positions accessibles selon les poids calculés à l'étape précédente. Il s'agit d'une agrégation pondérée, pas d'une sélection d'un token. La sortie de cette tête a la forme $T\times d_v$ ; elle n'est pas encore, à elle seule, la sortie complète du bloc Transformer.
 
 </details>
 

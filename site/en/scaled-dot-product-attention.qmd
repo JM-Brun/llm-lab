@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap orders QKᵀ scores, scaling, optional masking, softmax and V aggregation; Practice questions check the steps and limits of interpreting attention weights."
+      note: "The review reconstructs scores → scaling → mask → softmax over keys → aggregation, states tensor shapes and invariants; Practice checks computation, axes and limits of interpreting attention weights."
 tags: ["type:concept-lesson", "destination:understand", "topic:scaled-dot-product-attention", "level:core", "language:en", "status:published"]
 -->
 
@@ -43,13 +43,15 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
 
 **First pass:** follow the transition from scores to weights, then from weights to the output. Keep these three objects distinct.
 
+**Review:** use the [computation spine, tensor shapes and invariants](revision-scaled-dot-product-attention.qmd#revision-essentials).
+
 **Go deeper:** the derivation of the scaling factor — why divide by $\sqrt{d_k}$ and what the argument does not guarantee — is developed in [Why scale attention scores?](attention-score-scaling.qmd); changing which positions are accessible before softmax is the role of [causal masking](causal-masking.qmd).
 :::
 
-<div class="attention-color-legend" role="list" aria-label="Attention result color key">
-  <span class="attention-color-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
-  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
-  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
+<div class="attention-object-legend" role="list" aria-label="Attention result color key">
+  <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
+  <span class="attention-object-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
+  <span class="attention-object-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
 </div>
 
 <div class="pipeline-stepper" role="group" aria-label="Steps in attention computation, including an optional mask">
@@ -82,15 +84,15 @@ For one head, $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\tim
 
 $$
 \begin{aligned}
-\textcolor{#4f3d91}{S} &= \textcolor{#075d65}{Q}\textcolor{#29478e}{K}^{\top} \\
-\textcolor{#4f3d91}{S'} &= \frac{\textcolor{#4f3d91}{S}}{\sqrt{d_k}} \\
-\textcolor{#4f3d91}{S''} &= \textcolor{#4f3d91}{S'} + M \\
-\textcolor{#00695c}{A} &= \operatorname{softmax}(\textcolor{#4f3d91}{S''}) \\
-\textcolor{#8f3f0f}{O} &= \textcolor{#00695c}{A}\,\textcolor{#9b4e3c}{V}
+S &= \textcolor{#075d65}{Q}\textcolor{#29478e}{K}^{\top} \\
+S' &= \frac{S}{\sqrt{d_k}} \\
+S'' &= S' + M \\
+A &= \operatorname{softmax}(S'') \\
+O &= A\,\textcolor{#9b4e3c}{V}
 \end{aligned}
 $$
 
-The raw scores $\textcolor{#4f3d91}{S}=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, the scaled scores $\textcolor{#4f3d91}{S'}=S/\sqrt{d_k}$, the masked scores $\textcolor{#4f3d91}{S''}=S'+M$ and the weights $\textcolor{#00695c}{A}=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $\textcolor{#8f3f0f}{O}=\textcolor{#00695c}{A}\textcolor{#9b4e3c}{V}$ has shape $T\times d_v$.
+The raw scores $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$, the scaled scores $S'=S/\sqrt{d_k}$, the masked scores $S''=S'+M$ and the weights $A=\operatorname{softmax}(S'')$ all have shape $T\times T$, as does the optional mask $M$. With the row-oriented matrix convention used here, row $i$ corresponds to the query at position $i$ and column $j$ to the key at position $j$: softmax is applied along the key axis, independently for each query. For each query, [softmax](probabilities.qmd#from-logits-to-a-categorical-distribution) divides the exponential of each accessible key’s score by the sum of the exponentials over those keys. Finally, $O=A\textcolor{#9b4e3c}{V}$ has shape $T\times d_v$.
 
 Here $M$ denotes an additive hard mask: $M_{ij}=0$ for an allowed query-key pair and $M_{ij}=-\infty$ for a disallowed pair. If no mask is needed, omit $M$ (equivalently, use an all-zero matrix). In this computation, the additive mask is applied to scaled scores **before** softmax. The next lesson, on [causal masking](causal-masking.qmd), explains how to construct the mask and identify accessible positions.
 
@@ -99,35 +101,41 @@ In the illustrative continuation “They built roads” after “What have the R
 <details class="attention-computation-step">
 <summary>1 — Compare queries with keys</summary>
 
-The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matrices $\textcolor{#075d65}{Q}$ and $\textcolor{#29478e}{K}$ of shape $T\times d_k$ and yields a matrix $S$ of shape $T\times T$. Each row contains one query's scores against all $T$ keys.
+The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matrices $\textcolor{#075d65}{Q}$ and $\textcolor{#29478e}{K}$ of shape $T\times d_k$ and yields a matrix $S$ of shape $T\times T$. Each query-key pair becomes one scalar compatibility score in the learned space: each row contains one query's scores against all $T$ keys. These scores compare keys for the same query; they are neither probabilities nor an absolute measure of semantic similarity.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>2 — Scale the scores</summary>
 
-Divide each score by $\sqrt{d_k}$. The input $S$ and the output $S'=S/\sqrt{d_k}$ both have shape $T\times T$.
+Divide each score by $\sqrt{d_k}$. If the components $q_i$ and $k_i$ are centered, unit-variance and independent within each pair, and those pairs are independent across dimensions, the variance of $q\cdot k$ grows proportionally to $d_k; dividing by $\sqrt{d_k}$ brings that variance back to 1 and limits the risk of scores spreading too far for softmax. This factor does not guarantee freedom from saturation with learned projections: the [full derivation](attention-score-scaling.qmd#derive-variance) makes the assumptions and limits explicit. The input $S$ and the output $S'=S/\sqrt{d_k}$ both have shape $T\times T$.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>3 — Exclude inaccessible keys if a mask applies</summary>
 
-Add the scaled scores $S'$ and mask $M$, both of shape $T\times T$. In the output $S''=S'+M$ of the same shape, inaccessible pairs have score $-\infty$ before normalization.
+Add the scaled scores $S'$ and mask $M$, both of shape $T\times T$. In the output $S''=S'+M$ of the same shape, inaccessible pairs have score $-\infty$, so their exponential is zero in softmax. Applying the mask before normalization ensures that the remaining weights are normalized only over accessible positions. Constructing the mask and handling a fully masked row belong to the [causal-masking lesson](causal-masking.qmd).
 
 </details>
 
 <details class="attention-computation-step">
 <summary>4 — Turn one query's scores into weights</summary>
 
-Apply $A=\operatorname{softmax}(S'')$ row by row. The input $S''$ and output $A$ have shape $T\times T$. Each non-empty row is a probability distribution over the positions accessible to its query.
+Apply $A=\operatorname{softmax}(S'')$ row by row:
+
+$$
+A_{ij}=\frac{\exp(S''_{ij})}{\sum_{\ell=1}^{T}\exp(S''_{i\ell})}.
+$$
+
+The input $S''$ and output $A$ have shape $T\times T$. For query $i$, exponentiation gives non-negative weights and the denominator normalizes them over the key axis: each non-empty row sums to 1. The weights express a relative allocation across accessible positions, not absolute similarity or semantic relevance.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>5 — Combine the values with these weights</summary>
 
-The product $O=A\textcolor{#9b4e3c}{V}$ takes weights $A$ of shape $T\times T$ and values $\textcolor{#9b4e3c}{V}$ of shape $T\times d_v$. The output $O$ has shape $T\times d_v$, with one weighted sum per query.
+The product $O=A\textcolor{#9b4e3c}{V}$ takes weights $A$ of shape $T\times T$ and values $\textcolor{#9b4e3c}{V}$ of shape $T\times d_v$. For each query $i$, the output row is $o_i=\sum_{j=1}^{T}A_{ij}v_j$: it combines content from accessible positions according to the weights computed in the previous step. This is a weighted aggregation, not token selection. The head output has shape $T\times d_v$; by itself, it is not the complete output of the Transformer block.
 
 </details>
 

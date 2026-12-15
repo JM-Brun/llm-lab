@@ -36,7 +36,7 @@ Agreement on the standard score → scale → softmax → weighted-sum pipeline 
 
 | Contribution | Versus earlier tutorials | Versus current LLM Lab | Decision |
 |---|---|---|---|
-| Database/library lookup analogy | Similar to DEV and Medium search/database framing | Existing index-card analogy already teaches functional roles | Already covered; no second analogy |
+| Database/library lookup analogy | Similar to DEV and Medium search/database framing | Existing recommendation-system analogy already teaches functional roles | Already covered; no second analogy |
 | Explicit variance derivation | More developed than earlier brief scaling explanations | Dedicated attention-score-scaling lesson owns derivation and simulation | Integrate by reference; do not duplicate |
 | Tensor shapes, including d_k and d_v | More explicit exposition than short tutorials | Q/K/V, attention lessons and NumPy implementation cover shapes and unequal widths | Already covered; alternative reference |
 | “The cat sat” trace | More complete than compact examples in earlier sources | Project already has a hand-worked attention calculation and NumPy projection/shape exercise | Integrate by reference; no second workbench |

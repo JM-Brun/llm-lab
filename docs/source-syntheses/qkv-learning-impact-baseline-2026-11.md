@@ -1,6 +1,6 @@
 # Q/K/V — learning-impact baseline and assessment plan
 
-**Review date:** 2026-11-05  
+**Review date:** 2026-12-15 (content reconciliation only; no learner outcome data added)  
 **Status:** editorial audit and formative protocol prepared; no learner outcome data collected  
 **Source collection:** [Q/K/V source collection](../source-reviews/qkv-source-collection.md)  
 **Related synthesis:** [Complementary perspectives](qkv-complementary-perspectives-2026-11.md)  
@@ -18,13 +18,13 @@ The audit is based on the current canonical EN/FR Q/K/V lesson, scaled-dot-produ
 
 | Learner outcome | Existing location | Current treatment | Baseline judgement |
 |---|---|---|---|
-| Distinguish Q/K from V roles | Q/K/V lesson, essential-idea callout and self-check | Q/K determine weights; V supplies aggregated content; asks what changes if V changes alone | Explicitly covered |
+| Distinguish Q/K from V roles | Q/K/V lesson and dedicated exercise page | Q/K determine weights; V supplies aggregated content; asks what changes if V changes alone | Explicitly covered |
 | Explain why projections are separate | Q/K/V lesson, projection section | Matching views versus content/payload; learned projections from a shared representation | Explicitly covered |
-| Explain how the projections are learned | Q/K/V lesson, optional training note | Loss gradients reach Q/K through the score/normalization path and V through weighted aggregation; local linear-layer gradient identities are shown | Conceptual mechanism clarified; full backpropagation remains in the gradients lesson |
+| Explain how the projections are learned | Advanced Q/K/V deep dive, gradient section | Loss gradients reach Q/K through the score/normalization path and V through weighted aggregation; local linear-layer gradient identities are shown | Conceptual mechanism clarified; full backpropagation remains in the gradients lesson |
 | Infer Q/K/V tensor shapes | Q/K/V lesson and exercise hub | Different output dimensions; NumPy projection exercise with Q/K=(3,2), V=(3,3) | Explicitly practiced |
 | Distinguish self-attention from cross-attention | Q/K/V lesson and cross-attention link | Query stream versus key/value stream | Covered conceptually; not a focus of current exercises |
 | Distinguish coreference from lexical polysemy | Q/K/V optional contextual contrast | Pronoun antecedent versus competing senses of one word | Explicitly illustrated; transfer not assessed |
-| Relate Q/K geometry to compatibility | Q/K/V optional geometric note | Dot-product identity and norm/angle qualification | Explained; no numerical comparison exercise |
+| Relate Q/K geometry to compatibility | Advanced Q/K/V deep dive, geometry section | Dot-product identity and norm/angle qualification | Explained; no numerical comparison exercise |
 | Calculate scores, scaling, softmax and aggregation | Scaled-dot-product-attention lesson | Equations and one-query/two-key worked example | Worked once; exercises are limited |
 | Distinguish soft weighting from hard nearest-neighbour lookup | Q/K/V and attention misconception notes | Explicit prose guardrails | Explained; not directly assessed |
 | Interpret attention weights cautiously | Attention lesson and Q/K/V page | Relative weighting, not semantic relevance or causal explanation | Strongly qualified; no dedicated exercise |
@@ -41,7 +41,7 @@ The most defensible remaining opportunities are **assessment gaps**, not missing
 
 ### A. Dot product versus cosine similarity
 
-The optional geometric note already states
+The advanced Q/K/V deep dive already states
 \[
 q^\top k = \lVert q\rVert\,\lVert k\rVert\cos(\theta).
 \]
@@ -106,7 +106,7 @@ If the project later has access to learner feedback or a small pilot:
 2. Use the same learning outcomes and equivalent, not identical, diagnostic items before and after the lesson.
 3. Score explanations with the rubric above; retain written reasoning, not just correctness.
 4. Inspect item-level error patterns and distractor selections.
-5. Ask learners which explanation (index-card, geometric, linguistic contrast) helped and what remained confusing.
+5. Ask learners which explanation (recommendation-system analogy, geometric treatment, linguistic contrast) helped and what remained confusing.
 6. Report sample size, recruitment context, missing responses and limitations. A small convenience sample is formative feedback, not a generalizable efficacy study.
 
 Without learner data, limit claims to content coverage, assessment design and technical validation.
@@ -136,7 +136,7 @@ This section supersedes the earlier proposed diagnostic bundle in section 4. It 
 
 | Topic | Current project evidence | Decision |
 |---|---|---|
-| Dot product versus cosine | The geometric note gives the norm/angle identity. [PR #489](https://github.com/JM-Brun/llm-lab/pull/489) adds a deterministic regression fixture showing that dot-product and cosine rankings can differ. The existing learner-pilot protocol in [#447](https://github.com/JM-Brun/llm-lab/issues/447), extended by [PR #490](https://github.com/JM-Brun/llm-lab/pull/490), includes an optional geometry probe. | Regression coverage is implemented; a formative probe is prepared but unrun. Do not add a separate exercise page unless learner evidence shows a remaining gap. |
+| Dot product versus cosine | The advanced Q/K/V deep dive gives the norm/angle identity. [PR #489](https://github.com/JM-Brun/llm-lab/pull/489) adds a deterministic regression fixture showing that dot-product and cosine rankings can differ. The existing learner-pilot protocol in [#447](https://github.com/JM-Brun/llm-lab/issues/447), extended by [PR #490](https://github.com/JM-Brun/llm-lab/pull/490), includes an optional geometry probe. | Regression coverage is implemented; a formative probe is prepared but unrun. Do not add a separate exercise page unless learner evidence shows a remaining gap. |
 | Softmax mixture versus hard retrieval | The canonical attention lesson already works through non-degenerate weights (approximately 0.67/0.33) and the resulting weighted output. The source audit and #473 decision record found no need for another generic exercise. | No duplicate exercise. [#480](https://github.com/JM-Brun/llm-lab/issues/480) was closed as not planned; revisit only if pilot observations show that learners still infer argmax retrieval. |
 | Q/K/V role discrimination | The canonical self-check asks which projections determine weights and which vectors are aggregated. The exercise hub includes the W_V-only counterfactual. The #447 protocol now records a pre-reading role baseline and a post-reading V-only counterfactual. | Existing instructional coverage is retained; the protocol adds a way to observe understanding without adding a duplicate quiz. |
 | Contextual transfer | The Q/K/V page contrasts pronoun coreference with lexical polysemy and explicitly limits claims about head specialization. | Explanation is present; no extra exercise is justified before learner evidence. |

@@ -39,7 +39,16 @@ On divise d’abord les scores par $\sqrt{4}=2$, ce qui donne $(1,0)$. Le softma
 
 </details>
 
-2. Une position reçoit un poids d'attention de $0{,}95$. Peut-on conclure qu'elle fournit la plus grande contribution à la sortie ou qu'elle est la cause principale de la prédiction ?
+2. Pour une tête, $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$. Donnez les formes de $S=QK^\top$, de $A=\operatorname{softmax}(S)$ et de $O=AV$. Sur quel axe le softmax est-il appliqué dans la convention de cette leçon ?
+
+<details>
+<summary>Afficher le raisonnement</summary>
+
+$S$ et $A$ ont la forme $T\times T$ ; $O$ a la forme $T\times d_v$. La ligne $i$ représente la requête de la position $i$ et la colonne $j$ la clé de la position $j$. Le softmax est donc appliqué sur l'axe des clés, séparément pour chaque requête (ligne). Avec un masque, seules les clés accessibles participent à la normalisation.
+
+</details>
+
+3. Une position reçoit un poids d'attention de $0{,}95$. Peut-on conclure qu'elle fournit la plus grande contribution à la sortie ou qu'elle est la cause principale de la prédiction ?
 
 <details>
 <summary>Afficher le raisonnement</summary>

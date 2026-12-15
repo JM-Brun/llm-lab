@@ -1,7 +1,7 @@
 # Q/K/V — complementary explanatory perspectives
 
 **Status:** active synthesis dossier  
-**Review date:** 2026-11-05  
+**Review date:** 2026-12-15 (canonical-page reconciliation; source scans unchanged)  
 **Canonical pages:** [Q/K/V (FR)](../../site/fr/queries-keys-values.qmd) · [Q/K/V (EN)](../../site/en/queries-keys-values.qmd) · [Contextualized representations (FR)](../../site/fr/contextualized-representations.qmd) · [Scaled dot-product attention (FR)](../../site/fr/scaled-dot-product-attention.qmd)
 
 ## 1. Learning question and scope
@@ -35,7 +35,7 @@ The contextualized-representations page already used lexical ambiguity (the word
 
 ### 4.1 Functional analogy and vector geometry answer different questions
 
-The index-card analogy answers **what the roles are**: Q asks, K is compared, V carries the content to be combined.
+The current recommendation-system analogy answers **what the roles are**: Q represents the request from the current position, K provides the candidate representation compared with it, and V carries the content to be combined. The earlier index-card/search framing remains a source-derived alternative, not a second canonical analogy to stack onto the lesson.
 
 The geometric perspective answers **what kind of objects are being compared**: Q and K are numerical vectors, and their dot product is influenced by both angle and magnitude:
 

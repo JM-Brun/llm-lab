@@ -39,7 +39,16 @@ First divide the scores by $\sqrt{4}=2$, giving $(1,0)$. Softmax is approximatel
 
 </details>
 
-2. A position receives an attention weight of $0.95$. Can we conclude that it makes the largest contribution to the output or is the primary cause of the prediction?
+2. For one head, $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$. Give the shapes of $S=QK^\top$, $A=\operatorname{softmax}(S)$ and $O=AV$. Along which axis is softmax applied in this lesson's convention?
+
+<details>
+<summary>Show the reasoning</summary>
+
+$S$ and $A$ have shape $T\times T$; $O$ has shape $T\times d_v$. Row $i$ represents the query at position $i$, and column $j$ represents the key at position $j$. Softmax is therefore applied over the key axis, separately for each query (row). With a mask, only accessible keys participate in the normalization.
+
+</details>
+
+3. A position receives an attention weight of $0.95$. Can we conclude that it makes the largest contribution to the output or is the primary cause of the prediction?
 
 <details>
 <summary>Show the reasoning</summary>
