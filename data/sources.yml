@@ -9283,7 +9283,7 @@ sources:
       contribution_types: [implementation, visualization, pedagogy]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
-    integration_status: reviewed
+    integration_status: partially-integrated
     collections: [inference-efficiency]
     scan_history:
       - accessed_at: "2026-12-15"
@@ -9301,6 +9301,6 @@ sources:
           - "No runtime measurements or independent benchmark reproduction were performed."
           - "No figure, code or data asset was copied; reuse rights remain unverified."
     related:
-      pages: [fr/llm-computational-complexity, en/llm-computational-complexity, fr/generation, en/generation, fr/compression-revision, en/compression-revision]
+      pages: [fr/llm-computational-complexity, en/llm-computational-complexity, fr/generation, en/generation, fr/compression-revision, en/compression-revision, fr/hybrid-llm-architectures, en/hybrid-llm-architectures]
       concepts: [kv-cache, prefill, decode-step, quantization, inference-time-compute, grouped-query-attention, multi-head-latent-attention, mixture-of-experts]
       audit_records: [docs/source-reviews/raschka-llm-memory-calculator-2026-12.md]
