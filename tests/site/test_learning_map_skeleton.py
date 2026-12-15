@@ -1,5 +1,7 @@
 """Regression tests for the conceptual revision skeleton projection."""
 
+import re
+
 import pytest
 from build_learning_map import SITE, prepare_build
 
@@ -30,3 +32,18 @@ def test_entropy_stage_exposes_the_surprisal_to_entropy_chain(language: str) -> 
     assert relation in stage
     assert rationale in stage
     assert "revision-entropy.html" in stage
+
+
+@pytest.mark.parametrize("language", ["fr", "en"])
+def test_conceptual_bridge_projection_uses_valid_list_items(language: str) -> None:
+    """Bridge lists must expose list items directly to assistive technology."""
+    artifacts = prepare_build(language)
+    route_path = SITE / "includes" / f"generated-conceptual-route-{language}.qmd"
+    projection = artifacts[route_path]
+    bridge = projection.split(
+        '<section class="conceptual-route-bridges"', maxsplit=1
+    )[1].split("</section>", maxsplit=1)[0]
+
+    assert re.search(r"<ul>\\s*<li>", bridge)
+    assert not re.search(r"<ul>\\s*<ul>", bridge)
+    assert bridge.count("<li>") == bridge.count("</li>")
