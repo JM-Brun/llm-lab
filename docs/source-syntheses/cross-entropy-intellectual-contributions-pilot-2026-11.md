@@ -86,6 +86,16 @@ The FR/EN page-map contracts agree on the page's local purpose, scope and route 
 
 No new concept, graph edge, route step, lesson, visual asset or exercise is justified by this corpus.
 
+## 4.1 Three-level editorial reading (added 2026-12-15)
+
+| Level | Value present in the lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | Cross-entropy compares a target distribution $q$ with a prediction $p$. In the one-hot case it reduces to $-\log p(y)$. The local penalty is distinct from sequence/batch aggregation. | Keep target and prediction separate, and distinguish predictive entropy $H(p)$ from target-weighted surprisal $H(q,p)$. |
+| **Understanding** | Holding $p$ fixed while changing the observed target can change the loss without changing the predictive entropy. Non-target probabilities still affect softmax normalization, the target probability and the gradient. A low probability assigned to an observed token is a model score under a specified context and data convention, not a truth judgement. | The learner can reconstruct why cross-entropy is target-dependent and why a confident error is costly, without interpreting the loss as factual verification or calibrated confidence. |
+| **Perspective** | Cross-entropy is a local, target-conditioned penalty within a larger evaluation/training protocol. Its meaning depends on which target is supplied; its role in learning depends on how valid positions and local penalties are aggregated. The code-length interpretation concerns the cost of using a model-derived code under a target distribution, not a direct measure of intelligence. | **A model's uncertainty and its penalty on an observed outcome are different quantities.** The same predictive distribution can have unchanged entropy but different cross-entropy losses for different targets. Keep the compact boundary in the core lesson; the coding-theory derivation, logarithmic-loss assumptions, soft-target distillation and KL details remain in Deepen. |
+
+**Non-regression:** the current FR/EN core lesson already contains the target/prediction distinction, one-hot reduction, same-prediction/different-target counterfactual, non-target normalization effect, truth boundary and local-penalty/batch-objective boundary. No further core expansion is justified.
+
 ## 5. Metadata traceability issue found and corrected in this pilot
 
 The Wayland extraction item cross-entropy-kl-decomposition had:

@@ -69,6 +69,16 @@ A narrower inconsistency did justify a change: the page-map purpose promised pre
 
 No new concept, page-map field, concept edge, route step, global contribution registry or source extraction is required.
 
+## 4.1 Three-level editorial reading (added 2026-12-15)
+
+| Level | Value present in the lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | An ID indexes a row in a learned embedding table. Position, token ID and vector are different objects. Lookup preserves sequence order and repetition; with a fixed table, repeated IDs select the same row. The tokenizer supplies IDs, while training learns the table values. | Keep the distinction between an address, an occurrence in the sequence and the learned vector. The ID is not a coordinate or semantic measurement, and lookup itself does not read neighbouring tokens. |
+| **Understanding** | The learner can reconstruct the ordered lookup from an ID sequence to a $T \times d$ matrix, explain repeated-ID invariance, and reason about consistent ID renumbering: permuting IDs together with the corresponding vocabulary-indexed rows preserves the selected vectors; renumbering IDs alone does not. | The embedding table is part of the model's learned parameters and is coupled to the tokenizer's vocabulary indexing. The tokenizer and embedding table are not independent components that can be swapped without preserving their interface. |
+| **Perspective** | The initial embedding is only the entry representation. Contextualization occurs later in the network, and similarity between static vectors does not by itself establish semantic equivalence or task relevance. | **An embedding lookup is an address operation, not yet an interpretation of context.** The same initial vector can enter different contextual computations and lead to different hidden states. Preserve this boundary and leave geometric metrics, anisotropy and task-dependent similarity to their existing Deepen destinations. |
+
+**Non-regression:** the bilingual core lesson already contains the row-address correction, ordered lookup, repeated-ID invariant, coordinated-renumbering reference and boundary with contextualization. The pilot's bounded correction repairs the purpose/Practice hand-off; it does not justify adding an analogy, geometry section or new concept.
+
 ## 5. Meta-model fit
 
 The existing model is sufficient:

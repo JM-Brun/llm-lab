@@ -147,4 +147,23 @@ Les récurrences suivantes ne justifient pas de fusionner les pages : elles corr
 - Le contrôle éditorial utile consiste à vérifier que chaque page explicite sa frontière avec la page voisine, sans reprendre tout son contenu. Les points 1–5 ci-dessus servent de critères ciblés pour les prochaines revues rendues.
 - Cette comparaison ne ferme pas les contrôles de rendu FR/EN, mobile, clavier, lecteur d'écran ou compréhension par les apprenants. Elle ne modifie pas le statut de ces contrôles.
 
+
+## 8. Application du cadre information / compréhension / perspective — 2026-12-15
+
+Le cadre éditorial à trois niveaux est maintenant appliqué aux **20 leçons canoniques** dans les dossiers de destination et pilotes existants. Cette synthèse ne crée pas de quatrième catégorie de contribution, de registre ou de champ PAGE-MAP : elle distingue la connaissance factuelle transmise, le mécanisme que le lecteur peut reconstruire et la perspective qui donne sa valeur distinctive à la leçon.
+
+| Lot / leçons couvertes | Dossier de travail | PR de consolidation |
+|---|---|---|
+| Embedding space, Q/K/V, scaled dot-product attention, cross-entropy | Pilotes embeddings, Q/K/V, attention et cross-entropy | [#2335](https://github.com/JM-Brun/llm-lab/pull/2335) |
+| LLM overview, text data, positional encoding, contextualized representations | Destination evidence — batch 2 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
+| Transformer, causal masking | Destination evidence — batch 3 | [#2334](https://github.com/JM-Brun/llm-lab/pull/2334) |
+| Logits, probabilités, entropie | Destination evidence — batch 4 | [#2326](https://github.com/JM-Brun/llm-lab/pull/2326) |
+| Génération autorégressive | Destination evidence — batch 5 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
+| In-context learning, context engineering | Destination evidence — batch 6 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
+| Vraisemblance, loss, gradients, training loop | Destination evidence — batch 7 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
+
+**Statut :** couverture documentaire 20/20 représentée par les changements référencés ci-dessus ; le statut de fusion ou de clôture de chaque PR reste celui affiché sur GitHub. Cette matrice ne déduit pas une fusion de la seule présence d'une référence. Les ajouts n'impliquent pas que chaque leçon doive recevoir un nouvel encadré : lorsque les trois niveaux sont déjà présents, le dossier consigne leur valeur et la règle de non-régression.
+
+**Validation encore distincte :** rendu Quarto final, vérification des ancres déployées, revue visuelle FR/EN et mobile, accessibilité clavier/lecteur d'écran et validation par des apprenants. La couverture des dossiers ne vaut pas preuve de ces résultats.
+
 Aucune modification de PAGE-MAP, du registre de concepts, du parcours ou du graphe computationnel n'est proposée.

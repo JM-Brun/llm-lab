@@ -247,6 +247,16 @@ The source-by-source documentary audit is complete. It does not establish that t
 No source, extraction, scan status, concept, or page relation is changed by this triage. The next safe action is source-by-source verification, not automatic deletion of the 14 non-bibliographic associations.
 
 
+## 7.9 Three-level editorial reading (added 2026-12-15)
+
+| Level | Value present in the lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | Scaled dot-product attention computes compatibility scores $QK^\top$, scales them by $\sqrt{d_k}$, applies an optional additive mask, normalizes each query row over accessible keys, and uses the resulting weights to aggregate $V$. The output is $O=AV$. | Keep the row/column contract explicit: row $i$ is query $i$, column $j$ is key $j$, and softmax is over keys. Distinguish scores, normalized weights and the weighted output. |
+| **Understanding** | The learner can reconstruct the five-step operator and its tensor shapes, explain why scaling precedes softmax, and distinguish attention softmax over positions from output softmax over vocabulary. The weighted sum is a mixture of value vectors; it is not hard selection of one token. | The attention matrix and the vocabulary distribution live on different axes and answer different questions. Similar numerical dimensions do not make attention weights next-token probabilities. |
+| **Perspective** | Attention weights are input-dependent coefficients in a normalized aggregation for each query. They are not, by themselves, mutual information, semantic importance, causal influence or a complete explanation of a model decision. The weighted-sum convex-combination interpretation applies before output projection, residual connections and subsequent block operations. | **Attention is a computation that routes and mixes representations, not an explanation of why a model answered as it did.** Preserve the interpretive boundary alongside the operator, rather than treating visualization of weights as an explanation. |
+
+**Non-regression:** the current FR/EN lesson and Practice hand-off already contain these distinctions. Keep the one-head operator and axis semantics in Understand; keep variance derivation, FlashAttention implementation and numerical work in their existing Deepen/Build/Practice destinations. No new lesson, route step, graph node or exercise collection is justified.
+
 ## 8. Follow-up review — 2026-12-15
 
 This follow-up re-reads the current bilingual lesson, revision companions, dedicated Practice pages, intervention include, stylesheet and project-owned attention diagrams. It supplements the 2026-11 source/claim audit; it does not repeat the 17-record source-relation reconciliation or rescan the external sources.

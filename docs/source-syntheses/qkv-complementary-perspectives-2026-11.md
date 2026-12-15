@@ -109,6 +109,16 @@ The three tutorials' agreement on Q/K matching and V aggregation should not be c
 - The geometric intuition is useful only when connected to the actual dot-product calculation and bounded against cosine-similarity / nearest-neighbour misconceptions.
 - The parent Codefinity course outline places Q/K/V between attention motivation and relevance scoring, then covers self-attention, scaling/softmax, multi-head attention, masking, encoder/decoder placement, cross-attention and interpretability. Only the outline was inspected; the other lesson bodies and assignments were not scanned.
 
+## 6.1 Three-level editorial reading (added 2026-12-15)
+
+| Level | Value present in the core lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | Q and K are learned projections used to compute compatibility scores; V is a learned projection whose vectors are aggregated using the resulting weights. All three are derived from the same incoming representation. | Keep the functional roles distinct: Q asks from the current position, K supplies the compared representation, and V carries the content to combine. |
+| **Understanding** | The learner can reconstruct why matching and payload are represented separately, why Q/K scores do not select a single hard neighbour, and how the weighted aggregation carries information from accessible positions. The dot product depends on vector angle and magnitude, so it is not generally cosine similarity. | The three projections are learned views optimized for different computational roles, not statistically independent channels or literal database fields. The pronoun-coreference and lexical-polysemy examples illustrate different linguistic phenomena and should not be collapsed into one generic ambiguity example. |
+| **Perspective** | Attention separates **where/how strongly to gather information** from **what content is gathered**. This is a functional decomposition of a differentiable weighted aggregation, not symbolic search or a guarantee of human-interpretable semantic relevance. | **The matching representation and transmitted representation need not be the same.** This design rationale explains the three projections without implying that one head performs a clean linguistic lookup. Keep geometric and bank/polysemy deep dives in their existing advanced destination; do not stack multiple near-synonymous analogies on the core page. |
+
+**Non-regression:** the current core page already contains the matching-versus-payload rationale and pronoun example. The geometric treatment and bank/river lexical ambiguity belong to the advanced Q/K/V page. No new concept, route edge, page or quiz is justified.
+
 ## 7. Integration decisions
 
 | Contribution | Destination | Decision |
