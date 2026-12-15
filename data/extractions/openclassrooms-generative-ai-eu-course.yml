@@ -1,0 +1,90 @@
+schema_version: 1
+source_id: openclassrooms-generative-ai-eu-course
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The course overview and full table of contents were inspected on the current OpenClassrooms page, which reports an update date of 2026-01-09."
+      - "The lesson 'Comprenez le fonctionnement de l'IA générative' was inspected through indexed lesson text, including its exercise brief and generated-audio summary."
+      - "The lesson moves from neural-network metaphors to tokenization, embeddings, attention, Transformer families, foundation models and fine-tuning."
+      - "The exercise asks learners to draft a 200–250 word explanation of tokenization/embeddings, attention and Transformers for a non-technical executive audience."
+      - "Other lessons, videos, figures, quizzes and learner submissions were not inspected."
+    inferred_elements:
+      - "The lesson's sequence is a public-facing explanatory scaffold rather than a technically complete model of a GPT forward pass."
+      - "Its best LLM Lab use is as a critical-pedagogy example: preserve accessible analogies while correcting category errors and overgeneralizations."
+  source_graph:
+    nodes:
+      - {id: src-text, kind: data, description: "Human-readable text presented as input to a generative model.", locator: "Comprenez le fonctionnement de l'IA générative — Découvrez l'encodage des données"}
+      - {id: src-tokenization, kind: operation, description: "Segment text into tokenizer-specific token units and map them to discrete identifiers.", locator: "Comprenez le fonctionnement de l'IA générative — Tokenisation"}
+      - {id: src-token-embeddings, kind: representation, description: "Learned vectors selected for token IDs before subsequent contextual transformations.", locator: "Comprenez le fonctionnement de l'IA générative — Représentations (embeddings)"}
+      - {id: src-attention, kind: mechanism, description: "Learned query/key/value interactions that mix information across accessible sequence positions.", locator: "Comprenez le fonctionnement de l'IA générative — Attention"}
+      - {id: src-transformer, kind: architecture, description: "Transformer architecture, with encoder-only, decoder-only and encoder-decoder variants.", locator: "Comprenez le fonctionnement de l'IA générative — Découvrez les Transformeurs"}
+      - {id: src-foundation-model, kind: model, description: "Large pretrained model that can be adapted to downstream tasks.", locator: "Comprenez le fonctionnement de l'IA générative — Modèles de fondation"}
+    edges:
+      - {from: src-text, type: tokenized-by, to: src-tokenization}
+      - {from: src-tokenization, type: indexes, to: src-token-embeddings}
+      - {from: src-token-embeddings, type: transformed-by, to: src-attention}
+      - {from: src-attention, type: implemented-within, to: src-transformer}
+      - {from: src-transformer, type: pretrained-as, to: src-foundation-model}
+    interpretation: "Editorial reconstruction corrected against the canonical LLM computation: IDs select initial embedding rows; contextualization is produced by Transformer layers. Attention is not a literal word-importance selector, and parallel training computation must be distinguished from autoregressive generation."
+  learning_outcomes:
+    - {status: declared, outcome: "Identify the functioning of generative AI and explain its uses and societal transformations.", basis: "Course overview."}
+    - {status: inferred, outcome: "Produce a short accessible explanation of tokenization, embeddings, attention and Transformers for a non-technical audience.", basis: "The lesson exercise brief."}
+  assumed_prerequisites:
+    - {status: declared, topic: "None.", basis: "Course overview."}
+  teaching_route:
+    - {order: 1, section: "Découvrez les notions préliminaires", function: introduce-neural-network-vocabulary, moves: ["Neural-network metaphor", "Deep learning"]}
+    - {order: 2, section: "Découvrez l'encodage des données", function: explain-text-to-representation, moves: ["Tokenization", "Vector representations", "Attention"]}
+    - {order: 3, section: "Découvrez les Transformeurs", function: introduce-transformer-families, moves: ["Encoder-decoder", "BERT encoder-only", "GPT decoder-only", "Foundation models and fine-tuning"]}
+    - {order: 4, section: "À vous de jouer", function: communicate-to-non-specialists, moves: ["Draft a 200–250 word explanation", "Test a prompt", "Compare with the supplied correction"]}
+  pedagogical_strengths:
+    - "The chapter gives absolute beginners a compact vocabulary and a progression from text to model architecture."
+    - "It explicitly distinguishes BERT encoder-only and GPT decoder-only after introducing encoder-decoder Transformers."
+    - "The exercise asks learners to explain the chain to a non-technical decision-maker, which is a useful communication outcome."
+    - "The course connects technical basics to societal uses and ethical/legal implications in its wider structure."
+  pedagogical_limits:
+    - "The analogy that a neural network is like the human brain is likely to encourage an overly literal biological interpretation."
+    - "The lesson says embeddings capture word meaning and relationships, then says the same word gets different vectors by context; it conflates initial token embeddings with contextualized hidden states."
+    - "Its example suggests semantically similar words necessarily have nearby vectors; this is model-, layer-, training- and task-dependent, not a universal geometric guarantee."
+    - "Attention is described as identifying the most important words; this anthropomorphic shorthand hides query/key/value compatibility, weighted aggregation and the fact that attention weights are not by themselves a faithful explanation of importance."
+    - "The claim that Transformers process whole sequences in parallel is incomplete: training can compute positions in parallel under a causal mask, while standard autoregressive GPT generation produces tokens sequentially."
+    - "The generated summary calls encoder-decoder the architecture of Transformers generally, although the lesson itself correctly names encoder-only BERT and decoder-only GPT."
+    - "The description of layers as moving from letters to grammar to global meaning is an unsupported universal layer-wise narrative."
+    - "The exercise's supplied correction, figures, video and learner responses were not independently inspected."
+    - "No reuse licence for text, figures, video, audio or exercise material was established."
+  comparison:
+    dossier: "docs/source-reviews/openclassrooms-course-audit-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as a critical-pedagogy reference, not as technical authority or a source for copied content. The existing LLM Lab route already treats token IDs, embedding lookup, contextualization, attention and Transformer variants separately and more precisely. No new lesson is justified."
+    structures_kept_separate:
+      - "OpenClassrooms public-facing explanation and communication exercise"
+      - "LLM Lab tokenizer-to-embedding-to-contextualization computation"
+      - "Transformer training-time parallelism and autoregressive inference"
+items:
+  - id: openclassrooms-generative-ai-eu-course:accessible-transformer-explanation
+    kind: teaching-pattern
+    summary: "The course offers a short explanatory progression from tokenization and vector representations to attention and Transformer families, followed by a communication task for a non-technical audience."
+    locator: {type: section, value: "Comprenez le fonctionnement de l'IA générative; À vous de jouer; En résumé", label: "Comprenez le fonctionnement de l'IA générative"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Indexed full text of the selected chapter, exercise prompt and generated-audio summary."
+      assumptions: []
+      limitations: ["The generated audio, images, supplied correction and learner submissions were not independently inspected."]
+    technical_assessment: {status: reviewed-with-caveats, rationale: "The accessible sequence is useful for communication but contains conflations between embeddings and contextual states, attention and salience, and Transformer training versus autoregressive generation.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How can a technical explanation remain accessible without collapsing distinct mechanisms?"
+      explanatory_lens: "Compare a public-facing explanation with a computationally precise account and identify where simplification becomes misleading."
+      teaching_form: ["critical-reading", "rewrite-for-audience"]
+      novelty: {level: moderate, rationale: "The communication exercise is a useful pedagogical pattern, distinct from the main technical lessons."}
+      complementarity: {level: moderate, rationale: "It can help learners practice explaining the pipeline after understanding the canonical concepts."}
+      pedagogical_value: {level: moderate, rationale: "The task has value as a communication exercise, but it does not add technical content to the core route."}
+      applicability: {level: low, rationale: "No new exercise is required; the pattern can be reused when revising existing Practice activities."}
+      redundancy: {level: high, rationale: "The technical concepts are already taught in more precise, separate LLM Lab pages."}
+      evidence_quality: {level: moderate, rationale: "The chapter and exercise brief were inspected through indexed text; multimedia and answer key were not verified."}
+    classification: {primary_theme: architectures-mechanisms, tags: [topic:pedagogy, topic:tokenization, topic:embeddings, topic:attention, topic:transformers], concept_ids: []}
+    candidate_destinations: {pages: ["fr/learning-map", "en/learning-map"], concepts: [], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Retain as a critical-pedagogy example and possible communication prompt; do not copy its inaccurate shorthand into canonical explanations."
