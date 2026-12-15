@@ -1,0 +1,177 @@
+schema_version: 1
+source_id: openai-gpt2-byte-level-bpe-encoder-2019
+items:
+  - id: openai-gpt2-byte-level-bpe-encoder-2019:regex-bytes-map-merges-pipeline
+    kind: mechanism
+    summary: "The original GPT-2 encoder applies its regex pre-tokenizer to the Unicode input first. For each resulting piece, it encodes the piece as UTF-8 bytes, maps each byte to a reversible Unicode symbol, applies the learned BPE merge ranks within that piece, and converts the resulting symbols to token IDs."
+    locator: {type: file, value: "src/encoder.py, lines 96–101", label: "Encoder.encode"}
+    evidence:
+      kind: implementation
+      confidence: established
+      scope: "The pinned encoder.py encode path and its call order."
+      assumptions:
+        - "The loaded encoder dictionary and BPE merge ranks correspond to the same pinned GPT-2 tokenizer vocabulary."
+      limitations:
+        - "The sequence describes the pinned GPT-2 encoder implementation, not every tokenizer called BPE or every later GPT-family tokenizer."
+        - "The regex pre-tokenization creates boundaries before byte mapping; the BPE loop is applied independently to each returned piece."
+    technical_assessment:
+      status: correct
+      rationale: "The encode method iterates over re.findall(self.pat, text), converts each piece with token.encode('utf-8'), applies byte_encoder, then BPE and the encoder ID mapping."
+      corroborating_sources: []
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [topic:tokenization, method:bpe]
+      concept_ids: [tokenizer, tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, tokenizer-pipeline, token-encoding]
+    candidate_destinations:
+      pages: [fr/tokenization-strategies, en/tokenization-strategies]
+      concepts: [byte-level-encoding, byte-pair-encoding, pre-tokenization, tokenizer-pipeline]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "In what order does GPT-2 combine regex pre-tokenization, UTF-8 bytes, byte mapping and BPE merges?"
+      explanatory_lens: "implementation pipeline and reversible representation"
+      teaching_form: [code-trace, pipeline-walkthrough]
+      abstraction_level: intermediate
+      prerequisites: [Unicode text, UTF-8, BPE merge ranks, token IDs]
+      distinctive_value: "Provides the exact order of operations behind GPT-2's byte-level BPE, rather than treating byte-level encoding and pre-tokenization as interchangeable labels."
+      limitations: ["The source is an inference encoder with fixed pretrained merge ranks; it does not expose the original tokenizer-training process."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The current page explains byte-level coverage and shows GPT-2 pre-tokenizer output, but does not state the exact code-level order of regex splitting, UTF-8 conversion and byte mapping."}
+      complementarity: {level: high, rationale: "It grounds the page's existing conceptual pipeline in the original GPT-2 implementation."}
+      pedagogical_value: {level: high, rationale: "It explains why GPT-2's byte-level design is a pipeline, not merely BPE with a 256-symbol alphabet."}
+      applicability: {level: high, rationale: "A short case note beside the existing GPT-2 pre-tokenizer example is sufficient."}
+      redundancy: {level: moderate, rationale: "General byte-level BPE is already explained; the distinctive value is the exact GPT-2 implementation order."}
+      evidence_quality: {level: high, rationale: "The pinned official encoder.py directly implements the sequence."}
+    disposition: integrate
+    disposition_rationale: "Add a short GPT-2 case note immediately after the bilingual pre-tokenizer comparison table."
+
+  - id: openai-gpt2-byte-level-bpe-encoder-2019:reversible-byte-unicode-map
+    kind: mechanism
+    summary: "GPT-2 constructs a bijective mapping from all 256 byte values to distinct Unicode symbols. Printable byte values are kept where possible; remaining bytes are assigned code points outside the ordinary byte range to avoid whitespace and control characters that interfere with BPE processing. In this mapping, byte 32 (space) is represented by U+0120, displayed as Ġ."
+    locator: {type: file, value: "src/encoder.py, lines 9–27", label: "bytes_to_unicode"}
+    evidence:
+      kind: implementation-and-derived-mapping
+      confidence: established
+      scope: "The byte-to-Unicode lookup construction and its inverse in the pinned source."
+      assumptions:
+        - "The displayed Ġ mapping follows from the ordered list construction: byte 32 is the 33rd excluded byte and maps to code point 256+32 = U+0120."
+      limitations:
+        - "Ġ is an internal reversible representation of the space byte, not a literal character inserted into the user's original text."
+        - "The mapping is specific to the GPT-2 byte-level encoding convention; visible markers differ across tokenizers."
+    technical_assessment:
+      status: correct
+      rationale: "The function iterates over all 256 byte values, preserves selected printable ranges and assigns unique code points to the remaining values; the inverse byte_decoder is constructed from the same mapping."
+      corroborating_sources: []
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [topic:tokenization, method:bpe]
+      concept_ids: [byte-level-encoding, token-encoding, token-decoding]
+    candidate_destinations:
+      pages: [fr/tokenization-strategies, en/tokenization-strategies]
+      concepts: [byte-level-encoding, token-encoding, token-decoding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What does the visible GPT-2 marker Ġ actually represent?"
+      explanatory_lens: "reversible byte representation"
+      teaching_form: [symbol-decoding, code-inspection]
+      abstraction_level: intermediate
+      prerequisites: [UTF-8 bytes, Unicode code points]
+      distinctive_value: "Connects the visible Ġ marker to the underlying space byte and explains how arbitrary byte sequences avoid an unknown-token fallback."
+      limitations: ["The byte-to-Unicode mapping is an implementation convention, not a semantic or linguistic segmentation."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current page says Ġ marks spaces but does not explain that it is the reversible representation of byte 32."}
+      complementarity: {level: high, rationale: "It adds the missing bridge between the visible pre-tokenizer output and the byte-level alphabet."}
+      pedagogical_value: {level: high, rationale: "It prevents learners from treating Ġ as an ordinary whitespace token or literal source character."}
+      applicability: {level: high, rationale: "One sentence in the GPT-2 case note can explain the marker without adding a separate subsection."}
+      redundancy: {level: low, rationale: "The precise byte-to-Unicode mapping is not currently explained."}
+      evidence_quality: {level: high, rationale: "The mapping is directly implemented in the pinned source and the byte-32 mapping follows deterministically from the code."}
+    disposition: integrate
+    disposition_rationale: "Explain Ġ as the reversible Unicode symbol for the space byte in the existing GPT-2 example."
+
+  - id: openai-gpt2-byte-level-bpe-encoder-2019:regex-boundaries-and-leading-spaces
+    kind: mechanism
+    summary: "The GPT-2 regex splits the original text into pieces before byte encoding. Its alternatives attach an optional leading space to letter, number or punctuation runs and handle trailing/repeated whitespace separately. Since BPE is run on each piece independently, learned merges cannot cross these pre-tokenization boundaries."
+    locator: {type: file, value: "src/encoder.py, lines 53–54 and 96–99", label: "GPT-2 regex and encode loop"}
+    evidence:
+      kind: implementation
+      confidence: established
+      scope: "The compiled GPT-2 regex pattern and the per-piece BPE call in encode."
+      assumptions:
+        - "The pattern is interpreted by the third-party regex module, not Python's standard re module."
+      limitations:
+        - "The exact pattern is specific to the pinned GPT-2 tokenizer; GPT-4 and later encodings use different patterns."
+        - "A regex pre-tokenizer is not a universal requirement of every byte-level BPE design."
+    technical_assessment:
+      status: correct
+      rationale: "The source compiles the regex pattern in Encoder.__init__ and calls BPE separately for each piece returned by re.findall."
+      corroborating_sources: []
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [topic:tokenization, method:bpe]
+      concept_ids: [pre-tokenization, byte-pair-encoding, tokenizer-pipeline]
+    candidate_destinations:
+      pages: [fr/tokenization-strategies, en/tokenization-strategies]
+      concepts: [pre-tokenization, byte-pair-encoding, tokenizer-pipeline]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why can GPT-2's BPE merges not cross every apparent whitespace or punctuation boundary?"
+      explanatory_lens: "pre-tokenization constraints"
+      teaching_form: [regex-inspection, boundary-example]
+      abstraction_level: intermediate
+      prerequisites: [regular expressions, BPE pair merging]
+      distinctive_value: "Explains how the GPT-2 regex constrains the search space before BPE and why leading spaces can be part of a token."
+      limitations: ["The regex pattern is model-specific and should not be generalized to GPT-4, cl100k_base or all byte-level tokenizers."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The page already compares GPT-2 pre-tokenizer outputs, but the exact relationship between regex pieces and merge boundaries is not stated."}
+      complementarity: {level: high, rationale: "It connects the existing pre-tokenizer table to the implementation's actual BPE call boundaries."}
+      pedagogical_value: {level: moderate, rationale: "It makes the visible Ġ and repeated-space examples easier to interpret."}
+      applicability: {level: high, rationale: "A concise note can be placed directly below the current GPT-2 output row."}
+      redundancy: {level: moderate, rationale: "Pre-tokenization is covered generally; the new value is the specific GPT-2 boundary behavior."}
+      evidence_quality: {level: high, rationale: "The pinned source code directly shows the regex and per-piece encode loop."}
+    disposition: integrate
+    disposition_rationale: "Mention that the GPT-2 merge loop operates inside each regex-produced piece, not across the whole raw string."
+
+  - id: openai-gpt2-byte-level-bpe-encoder-2019:inference-code-not-training-pipeline
+    kind: limitation
+    summary: "The public repository code loads a fixed encoder vocabulary and BPE merge list, then performs encoding and decoding. It does not provide the tokenizer-training run that learned the GPT-2 vocabulary and merge ranks."
+    locator: {type: file, value: "src/encoder.py, lines 108–117", label: "get_encoder"}
+    evidence:
+      kind: implementation-scope
+      confidence: established
+      scope: "The repository's loader and the absence of a tokenizer-training routine in the inspected encoder module."
+      assumptions: []
+      limitations:
+        - "The conclusion is limited to the inspected repository and pinned revision; it does not establish that no training code existed elsewhere internally."
+        - "The encoder.json and vocab.bpe assets were not independently inspected in this review."
+    technical_assessment:
+      status: qualified
+      rationale: "get_encoder loads encoder.json and vocab.bpe into the inference Encoder; the inspected repository path does not include the training procedure."
+      corroborating_sources: []
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [topic:tokenization, method:bpe]
+      concept_ids: [tokenizer-training, token-encoding, token-vocabulary]
+    candidate_destinations:
+      pages: [fr/tokenization-strategies, en/tokenization-strategies]
+      concepts: [tokenizer-training, token-encoding, token-vocabulary]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Does the public GPT-2 tokenizer repository show how its merge vocabulary was learned?"
+      explanatory_lens: "training-versus-inference boundary"
+      teaching_form: [scope-caveat]
+      abstraction_level: intermediate
+      prerequisites: [tokenizer training, vocabulary and merge ranks]
+      distinctive_value: "Separates a released inference encoder from the upstream tokenizer-training process."
+      limitations: ["The absence of training code in this repository is not proof that the original training procedure is unrecoverable elsewhere."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The page distinguishes tokenizer training from encoding generally, but not the scope of the original GPT-2 code repository."}
+      complementarity: {level: high, rationale: "It gives a concrete source boundary for the existing training-versus-encoding distinction."}
+      pedagogical_value: {level: moderate, rationale: "It prevents the inference code from being mistaken for a full reproducible tokenizer-training pipeline."}
+      applicability: {level: high, rationale: "A short sentence in the GPT-2 case note is sufficient."}
+      redundancy: {level: moderate, rationale: "The general distinction already exists; the source-specific limitation is the added value."}
+      evidence_quality: {level: high, rationale: "The pinned repository tree and get_encoder loader were inspected."}
+    disposition: integrate
+    disposition_rationale: "State explicitly that the repository exposes encoding/decoding with fixed merge ranks, not the original training run."
