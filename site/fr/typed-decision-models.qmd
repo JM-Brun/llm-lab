@@ -1,6 +1,6 @@
 ---
-title: "Décisions typées : réutiliser un backbone de langage pour choisir"
-subtitle: "Un approfondissement sur les sorties structurées, les têtes de décision et la calibration"
+title: "Décisions typées : un readout spécialisé pour les LLM"
+subtitle: "Espace d’options, régime de prompt, tête de sortie et calibration"
 description-meta: "Étudie les modèles de décision typée : espace d'options fini, readouts spécialisés, régimes de prompt, calibration et résultats contrôlés."
 lang: fr
 keywords: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:fr", "status:published"]
@@ -88,7 +88,7 @@ Un JSON produit par génération contrainte constitue encore une autre interface
 
 ## 3. Deux choix architecturaux indépendants
 
-L'étude distingue deux axes que les comparaisons entre modèles publiés ont tendance à confondre.
+L'étude distingue deux axes que les comparaisons entre modèles publiés ont tendance à confondre. Jev, le modèle fermé annoncé par TypeSafe, n'entre pas dans cette comparaison contrôlée : son architecture n'est pas publiée.
 
 ### Régime de prompt
 
@@ -101,11 +101,11 @@ Avec une attention causale et un ordre où l'état précède les questions, chaq
 
 | Readout étudié | Principe | Paramètres nouveaux dans le port à $H=1024$ |
 |---|---|---:|
-| LM-letter | Lignes pré-entraînées de la tête LM associées aux codes de réponse | 0 |
-| Learned-letter | Lignes de codes apprises, initialisées depuis la tête LM | 0,26 M |
-| Bilinear-MLP | Compare un état de question et les états terminaux des options | 1,05 M |
-| Joint schema | Tête spécialisée qui agrège questions, options et éléments de contexte | 27,3 M |
-| Cosine | Projette question et options dans un espace commun puis compare leurs vecteurs | 0,53 M |
+| LM-letter (Nimble) | Lignes pré-entraînées de la tête LM associées aux codes de réponse | 0 |
+| Learned-letter (Decision 3.0) | Lignes de codes apprises, initialisées depuis la tête LM | 0,26 M |
+| Bilinear-MLP (Decision 1.0/2.0) | Compare un état de question et les états terminaux des options | 1,05 M |
+| Joint schema (Clef) | Tête spécialisée qui agrège questions, options et éléments de contexte | 27,3 M |
+| Cosine (étude) | Projette question et options dans un espace commun puis compare leurs vecteurs | 0,53 M |
 
 Ces valeurs sont celles des implémentations comparées dans l'article, pour une dimension cachée $H=1024$ ; elles ne sont pas des constantes universelles. Les trois readouts conçus à l'origine pour une question par prompt ont été adaptés au prompt commun pour isoler l'effet de la tête dans la comparaison contrôlée. Leur coût d'exécution est ensuite comptabilisé dans leur régime natif. Cette distinction est importante pour interpréter les tableaux.
 
