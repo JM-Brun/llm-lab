@@ -9286,7 +9286,7 @@ sources:
       contribution_types: [architecture, experiment, pedagogy]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: partially-integrated
     collections: []
     scan_history:
       - accessed_at: "2026-12-15"
@@ -9339,7 +9339,7 @@ sources:
       contribution_types: [architecture, mathematical-derivation, experiment, benchmark]
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: partially-integrated
     collections: []
     scan_history:
       - accessed_at: "2026-12-15"
