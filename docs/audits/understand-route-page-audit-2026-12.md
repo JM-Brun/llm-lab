@@ -1051,7 +1051,7 @@ No information should be deleted solely to shorten a page. Every proposed move m
 
 ## Immediate next work
 
-1. Reconcile the stale token-count example in the tokenization source-collection dossier.
+1. **Token-count dossier discrepancy rechecked (2026-12-15): resolved in the current tree.** `docs/source-reviews/tokenization-embeddings-source-collection.md` §9.3 already records the canonical French prompt `C'est une bonne situation, ça, scribe ?` and the verified 15 (`gpt2`) versus 11 (`cl100k_base`) comparison; the old `2 + 2 = 4` example is absent from the current dossier. The bilingual `text-data` pages intentionally use distinct localized running examples (French: 15/11; English: “What have the Romans ever done for us?”: 9/9), while the bilingual evaluation pages use the French prompt for a shared comparison. No content edit is needed; the earlier audit queue item was stale.
 2. Resolve the bounded editorial follow-ups already identified: language-representation section 6 with #2127; the French Practice link in embedding-space; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
 3. Apply the small structural cleanup to causal-masking: remove or populate the empty FR/EN Practice headings. Consider merging the repeated (B,T,V) explanation in logits at its next edit.
 4. **Provenance proposed, pending merge:** seven references already cited by the existing bilingual lessons are registered in the existing source catalogue by [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349): Anthropic, Liu et al., OWASP, PyTorch Softmax, PyTorch LogSoftmax, PyTorch Numerical accuracy, and Cover & Thomas. Records remain `partially-scanned`; see the provenance status below. No duplicate lesson prose is proposed.
@@ -1166,7 +1166,7 @@ The source records remain `partially-scanned`. In particular, Liu et al. was che
 
 1. **Review and validate PR #2349.** Check all seven records against the current source schema and conventions; run the existing source-catalogue validator and normal CI. Check for duplicate source identity/URL, correct concept/page relations, and whether the OWASP URL and PyTorch version strings are represented consistently. Do not promote scan status without a fuller inspection.
 2. **Review and validate PR #2350.** Confirm the token labels match the actual FR/EN tables and that chart geometry/values are unchanged. Build the site and inspect all four SVGs in their real desktop/mobile page contexts, including mobile wrapping, accessible names/alternative text and MathJax/layout regressions. #1729 owns the rendered inspection.
-3. **Continue the bounded editorial queue without reopening the 21-pair source audit:** reconcile the stale token-count example in the tokenization source-collection dossier; coordinate language-representation section 6 with #2127; expose the French Practice link in embedding-space; decide whether Shaw-style relative vectors need a clearer comparison in positional encoding; review the Transformer flow figure and DEV link; reconcile Q/K/V analogy wording and its synthesis; remove or populate empty causal-masking Practice headings; consider consolidating the repeated (B,T,V) explanation in logits at its next edit.
+3. **Continue the bounded editorial queue without reopening the 21-pair source audit:** coordinate language-representation section 6 with #2127; expose the French Practice link in embedding-space; decide whether Shaw-style relative vectors need a clearer comparison in positional encoding; review the Transformer flow figure and DEV link; reconcile Q/K/V analogy wording and its synthesis; remove or populate empty causal-masking Practice headings; consider consolidating the repeated (B,T,V) explanation in logits at its next edit.
 4. **Generation provenance/parity:** resolve the Brij-link parity between FR and EN and inspect the exact Nishanthan K reference before deciding whether it deserves a canonical source record or a page change. Keep prefill/decode performance, roofline and serving/latency material optional Deepen/Build content unless a concrete gap in Understand is demonstrated.
 5. **Fixed-window perplexity:** compare the versioned Hugging Face reference with the current Likelihood lesson and Practice. Record an explicit retain/defer/reject decision and destination; do not expand Understand by default.
 6. **Micrograd:** compare its scalar reverse-mode autodiff example with the existing Gradients lesson and Foundations/Practice. Retain only if it supplies a specific missing learning step; do not describe it as a Transformer training implementation.
@@ -1184,3 +1184,108 @@ The source records remain `partially-scanned`. In particular, Liu et al. was che
 
 The 21 bilingual page pairs remain source-reviewed. The work still open is targeted correction, provenance validation, resource-destination decisions and published-artifact verification—not a restart of the page-by-page audit.
 
+## Follow-up after merged integrations — 2026-12-15
+
+This section supersedes the **open/mergeable** labels in the earlier 18:23 status snapshot. That snapshot remains a historical record of the state at that time; the merged pull requests and their validation evidence are recorded here.
+
+### Merged work and validation evidence
+
+| PR | Integrated scope | Current evidence / remaining boundary |
+|---|---|---|
+| [#2349](https://github.com/JM-Brun/llm-lab/pull/2349) | Seven canonical source records in `data/sources.yml`. | Merged. CI passed, including the source-catalogue validator, extraction-record validation, page metadata, concept/resource checks, lint, type checks and test suite. Quarto full-site render passed. The seven records correctly remain `partially-scanned`; validation of catalogue structure does not deepen source inspection. |
+| [#2350](https://github.com/JM-Brun/llm-lab/pull/2350) | Four entropy SVG variants and the French 60% candidate correction. | Merged. CI, Quarto and secret scanning passed. Manual desktop/tablet/mobile and accessibility inspection remains owned by #1729. |
+| [#2351](https://github.com/JM-Brun/llm-lab/pull/2351) | Consolidated this audit's completed-work and remaining-gates snapshot. | Merged. Its state table is historical and is superseded by this follow-up. |
+| [#2353](https://github.com/JM-Brun/llm-lab/pull/2353) | Six supplementary resources added to six existing topics in both languages (12 page edits): contextualized representations, ICL, entropy, likelihood, RAG evaluation and gradients. | Merged. Quarto and secret scanning passed. At the latest check, the Python quality/domain job had passed and the test-suite job was still running. No new lesson, core-path step, source-catalogue entry, extraction or resource-registry entry was added by this PR. |
+
+### Bounded review of the resources integrated by #2353
+
+- **Hidden-state visualizations:** Alammar's article demonstrates vocabulary projections from intermediate hidden states, including a GPT-2 XL example; Ecco is an open-source interactive visualization library. The page's qualification is important: these projections are diagnostics, not literal thoughts or proof of a layer's causal/semantic role.
+- **In-context learning:** the ICLR explanation studies gradient-descent-like behavior in a deliberately simplified Transformer trained for linear regression. It is a useful mechanistic deep dive, not a general explanation of natural-language LLM in-context learning.
+- **Semantic entropy:** Farquhar et al. (Nature, 2024) target a bounded class of hallucinations they call confabulations, using uncertainty over meaning-equivalent generations. The paper does not establish detection of all systematic errors or every failure grouped under “hallucination”.
+- **RAG evaluation:** ARES distinguishes context relevance, answer faithfulness and answer relevance, and uses a small human-annotated set with prediction-powered inference to mitigate judge error. Automated judge scores remain estimates, not a replacement for end-to-end or human evaluation.
+- **Micrograd:** the repository explicitly describes a scalar-valued reverse-mode autodiff engine over a dynamically built DAG. It is an effective mechanism-level teaching aid, not a tensor-level Transformer training implementation.
+- **Fixed-window perplexity:** the #2353 v4.44.0 and v4.55.4 documentation files were checked at their tagged source revisions. Both explain sliding/strided windows and mask context-only targets, but v4.44.0 averages window-level losses equally, whereas v4.55.4 weights them by valid target-token count. The bilingual Likelihood pages now propose the v4.55.4 link and source record in #2357; the documented GPT-2 perplexity values were not reproduced.
+
+### Newly exposed provenance work
+
+A check of the current `data/sources.yml` found no exact canonical URL matches for the external references introduced by #2353. There are up to eight distinct source identities to reconcile because the Alammar article and Ecco repository, and the Karpathy lecture and micrograd repository, are separate works:
+
+1. Jay Alammar, *Finding the Words to Say: Hidden State Visualizations for Language Models*.
+2. Ecco repository.
+3. ICLR Blogposts, *Understanding In-Context Learning in Transformers*.
+4. Farquhar et al., *Detecting Hallucinations in Large Language Models Using Semantic Entropy*.
+5. Hugging Face, *Perplexity of Fixed-Length Models* (the v4.55.4 page proposed by #2357).
+6. Saad-Falcon et al., *ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems*.
+7. Karpathy's *The Spelled-Out Intro to Neural Networks and Backpropagation: Building micrograd* lecture.
+8. Karpathy's micrograd repository.
+
+This was a **provenance and resource-map gap**, not evidence that the page additions are pedagogically wrong. Eight canonical source records and the v4.55.4 Likelihood link update are now proposed in [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357). The records preserve `partially-scanned` status and explicit limitations; no extraction items are created merely to mirror links. After validation and merge, reconcile the accepted resources with #86 and the extraction → contribution/claim → destination → current-presence contract in #1778 rather than creating a parallel ledger.
+
+### Remaining work after these merges
+
+1. **#2353 validation is complete:** the test suite, Python quality/domain checks, full Quarto render and secret scanning all passed.
+2. **Review and validate [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357):** it proposes eight canonical source records, including the verified v4.55.4 perplexity reference, and updates the FR/EN Likelihood links. After merge, reconcile the destinations in #86 and the evidence contract in #1778.
+3. **Keep the existing editorial queue bounded:** the token-count dossier discrepancy is already resolved in the current tree, and both embedding-space pages already expose their dedicated Practice link. Coordinate language-representation section 6 with #2127; defer the repeated (B,T,V) cleanup to the next logits edit. The Shaw relative-vector and Q/K/V analogy checks found the existing bilingual explanations and source synthesis aligned; no further edit is justified. The Transformer figure/link source-level check is complete; its browser rendering remains with #1729. The empty causal-masking Practice headings are removed in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369) (source-level change; rendered review remains with #1729).
+4. **Generation references:** Brij-link parity is confirmed (same exact reference in FR/EN; canonical source record already exists). Nishanthan K's *Core Elements of Large Language Models* link is also bilingual; its missing source record is proposed in #2357 with partial search-index inspection and explicit limits. No Generation lesson edit is justified.
+5. **Interactive candidates:** continue to defer Nick Gustafson, ScratchLLM and generic temperature/Top-P playgrounds until their exact interactions, numerical correctness, maintenance, licence, accessibility and mobile behavior have been checked.
+6. **Published validation:** #1729 remains the owner of manual FR/EN desktop/tablet/mobile visual review, figure accessibility and the bounded MathJax conclusion. #2127 remains the owner of published representations-chain continuity. #2145 consumes those outcomes and should not duplicate their checklists.
+
+
+### Editorial queue recheck — 2026-12-15
+
+Two queued items were checked against the current `main` source rather than assumed still outstanding:
+
+- The token-count dossier discrepancy was already reconciled: the current tokenization/embeddings source-collection dossier §9.3 contains the French prompt and 15 (`gpt2`) versus 11 (`cl100k_base`) comparison; the former `2 + 2 = 4` example is absent. The bilingual `text-data` pages use intentionally localized running examples (French 15/11; English 9/9), while the bilingual evaluation pages use the French prompt. No content edit is needed.
+- Both `site/fr/embedding-space.qmd` and `site/en/embedding-space.qmd` already contain a visible link to their dedicated Practice page. No further link edit is needed.
+
+The empty Practice/Exercises headings in the causal-masking pages were a real source-level defect: both pages already linked to their exercise hubs near the top, while the trailing headings had no content. Their removal is proposed separately in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369). This PR does not claim rendered validation.
+
+
+### Transformer overview figure and DEV reference — source-level check (2026-12-15)
+
+- The bilingual `transformer.qmd` pages both link to Nishanthan K's *Understanding Transformer: The Architecture Behind Modern AI* as optional introductory reading; `site/references.qmd` also lists it in the author's three-part *AI: Under the Hood* series.
+- The exact article URL was not present in `data/sources.yml`. Its article body was available through search-index content, while direct page retrieval failed. The new source record is proposed in [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357) with `partially-scanned` status, unknown publication year/licence, link-only reuse and explicit access limits. No extraction or lesson claim is attributed to it.
+- The bilingual GPT data-flow SVGs were inspected at source level. Their title/description and page alt text describe the same autoregressive GPT path: text → tokenization → input representations → repeated blocks → logits → softmax → selection → context extension. Both explicitly label the diagram conceptual and note omitted details (including normalization, residual connections and KV cache). The page places it under “Placing the network in the generation process”, so it serves as an orientation diagram rather than a complete Transformer-block specification.
+- **Decision:** retain the existing figure and optional link; no new diagram or lesson text is justified by this check. SVG source inspection does not establish responsive layout, legibility, contrast or browser accessibility; those remain with #1729.
+
+
+### Positional-mechanism and Q/K/V wording recheck — 2026-12-15
+
+- **Shaw relative representations:** the bilingual `positional-encoding-mechanisms` pages explicitly state that Shaw et al.'s learned relative vectors contribute both to query-key compatibility and to value aggregation. The comparison table, figure caption and source reference preserve the distinction from scalar score biases (T5/ALiBi). The existing positional synthesis and the Shaw extraction independently confirm the two insertion paths. **Decision: retain; no additional explanation or new deep-dive page is warranted.**
+- **Q/K/V analogy:** both bilingual `queries-keys-values` pages use one functional recommendation-system analogy, explicitly bound by the difference between continuous learned vectors/weighted aggregation and a discrete catalogue lookup. The Q/K/V coverage matrix already says to keep one canonical analogy; the Nishanthan QKV review rejects adding its search analogy as redundant. The page attributes its additional intuition to the distinct José Parreño source. **Decision: retain; no second analogy or page rewrite.** The current source synthesis remains consistent with the published page.
+
+These are source-level no-change decisions. They do not establish browser rendering or learner outcomes.
+
+
+### Generation references — source-level reconciliation (2026-12-15)
+
+- The Brij Pandey inference-path LinkedIn reference is present in both `site/fr/generation.qmd` and `site/en/generation.qmd`; the canonical source record already exists in `data/sources.yml`. The earlier parity concern is resolved without a page edit.
+- The Nishanthan K *Core Elements of Large Language Models (LLMs): Tokens, Context Windows, Temperature, and Sampling* link is also present in both Generation pages. It was missing from the source catalogue. The search-index result identifies it as part of the author's three-article *AI: Under the Hood* series and gives its broad topic coverage; direct retrieval failed. Its new record is proposed in #2357 as `partially-scanned`, with unknown publication year/licence and link-only reuse. No article claim is used as technical evidence and no lesson text is changed.
+
+### Updated completion state
+
+- [x] #2349 source catalogue batch merged and structurally validated; scan status remains evidence-bounded.
+- [x] #2350 entropy source corrections merged and automated checks passed.
+- [x] #2351 status documentation merged.
+- [x] #2353 supplementary page additions merged.
+- [x] #2353 test-suite job final result confirmed (CI, Quarto and secret scanning all passed).
+- [ ] New #2353 external references reconciled with the canonical source catalogue and #86 resource map.
+- [ ] #1729 and #2127 publish the remaining manual/rendered validation evidence.
+- [ ] #2145 performs final coordination and historical-status reconciliation only.
+
+The page-level source audit is not being restarted. The next meaningful work is provenance reconciliation for the newly integrated references and consumption of the existing visual/continuity owners' evidence.
+
+## Reader-facing resource destinations — source-to-page check
+
+The resources added by #2353 were checked against the current FR/EN page source. Their role is **reader-facing resource**: the page offers an optional next step for the learner. The short descriptions characterize the linked resource; they are not being promoted to new lesson claims or used as evidence for claims in the core lesson. Therefore no extraction items are created merely to mirror these links.
+
+| Source identity / identities | Distinct contribution offered to the reader | French destination | English destination | Presence and decision |
+|---|---|---|---|---|
+| `jay-alammar-hidden-state-visualizations-2021`; `jalammar-ecco-repository` | Inspect vocabulary projections of intermediate hidden states and layer-wise token rankings; retain the explicit warning that these are diagnostics, not literal thoughts or causal explanations. | `site/fr/contextualized-representations-advanced.qmd#pour-continuer` | `site/en/contextualized-representations-advanced.qmd#continue-exploring` | Explicit reader-facing links in #2353. Retain as optional Deepen material. |
+| `rossi-yuan-hannagan-icl-transformers-2024` | Explore gradient-descent-like in-context learning in a simplified Transformer trained for linear regression; preserve the restricted scope. | `site/fr/in-context-learning.qmd#pour-approfondir` | `site/en/in-context-learning.qmd#further-reading` | Explicit reader-facing links in #2353. Retain as an optional mechanistic example, not a general explanation of natural-language ICL. |
+| `farquhar-semantic-entropy-2024` | Explore uncertainty over meaning-equivalent generations and the bounded confabulation target, distinct from token entropy and systematic errors. | `site/fr/entropy.qmd#pour-poursuivre` | `site/en/entropy.qmd#further-reading` | Explicit reader-facing links in #2353. Retain as an optional research application; do not broaden the lesson's definition of entropy. |
+| `saad-falcon-ares-rag-evaluation-2024` | Compare context relevance, answer faithfulness and answer relevance; explain the role and limits of model judges plus a small human-annotated set. | `site/fr/rag-memory-boundaries.qmd`, supplementary details block after `#rag-practice` | `site/en/rag-memory-boundaries.qmd`, supplementary details block after `#rag-practice` | Explicit reader-facing links in #2353. A stable `#ares-evaluation-resource` anchor is proposed in #2357; until that PR merges, cite the details block by its position after the Practice section. |
+| `karpathy-micrograd-lecture-2022`; `karpathy-micrograd-repository` | Follow reverse-mode autodiff over a scalar computation DAG, then inspect the educational implementation; keep the distinction from tensor autodiff and Transformer training explicit. | `site/fr/gradients.qmd#pour-approfondir` | `site/en/gradients.qmd#further-reading` | Explicit reader-facing links in #2353. Retain as an optional mechanism-level tutorial and repository. |
+| `huggingface-fixed-length-perplexity-v4554` | Compare disjoint and strided sliding windows; inspect context-only target masking and valid-token-weighted loss aggregation in the versioned example. | `site/fr/vraisemblance.qmd#pour-approfondir` | `site/en/likelihood.qmd#further-reading` | The current #2353 link is explicit but points to v4.44.0. PR #2357 proposes the corrected v4.55.4 link and source record; treat that version correction as pending until merged. |
+
+**Traceability boundary:** these rows document the exact reader-facing destinations and editorial dispositions. They do not claim that the linked papers were fully ingested, that their experimental results were reproduced, or that their content was integrated as a lesson claim. Source records proposed in #2357 preserve the inspection scope and scan limitations. Manual rendered and accessibility validation remains with #1729; FR/EN continuity remains with #2127.
