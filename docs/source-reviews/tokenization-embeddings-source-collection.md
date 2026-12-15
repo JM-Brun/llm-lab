@@ -117,7 +117,7 @@ The studies do not measure one interchangeable quantity.
 
 ### 3.4 What does “embedding” mean at different stages?
 
-Bengio et al. (2003) provide an earlier neural probabilistic language-model account: a learned vector per word type is trained jointly with a conditional-probability function over a fixed context window. Their generalization argument is that similar learned features allow one observed sentence to inform a neighborhood of related sequences. This is distinct from Mikolov et al.'s CBOW/Skip-gram objectives and from contextual Transformer states. Bengio et al. explicitly note that a single point per word is inadequate for polysemy, but their proposed multiple-vector extension is future work, not an evaluated result.
+Bengio et al. (2003) provide an earlier neural probabilistic language-model account: a learned vector per word type is trained jointly with a conditional-probability function over a fixed context window. Their generalization argument is that similar learned features allow one observed sentence to inform a neighborhood of related sequences. This is distinct from Mikolov et al.'s CBOW/Skip-gram objectives and from contextual Transformer states. Bengio et al. explicitly note that a single point per word may not serve polysemous words well, but their proposed multiple-vector extension is future work, not an evaluated result.
 
 Mikolov et al. provide historical context for static word-type vectors learned from local context. A Transformer begins with an embedding lookup indexed by token ID, then transforms these vectors through layers into contextualized hidden states.
 
@@ -306,7 +306,16 @@ This contribution should be used with strict boundaries:
 
 ### Structured extraction progress — static word-vector foundations
 
+#### Bengio et al. (2003)
+
 - [Bengio, Ducharme, Vincent & Jauvin (2003)](../../data/extractions/bengio-et-al-neural-probabilistic-language-model-2003.yml): three atomic items covering distributed-feature generalization, joint representation/predictor learning, and the authors' single-vector polysemy limitation.
+
+**Why this source remains useful.** It supplies an earlier neural probabilistic language-model account of distributed word representations: the word-feature table and conditional predictor are learned jointly, and similar feature vectors support generalization beyond exact n-gram matches. This is distinct from the CBOW/Skip-gram objectives of Word2Vec. The authors' polysemy caveat is explicit, but their proposed multiple-vector extension is not evaluated. The source is already linked in both Deepen pages; no second explanation is added to the Understand preview.
+
+**Evidence boundary.** The full 19-page JMLR PDF was inspected, including the model formulation, experimental protocol, conclusion and references; Figure 1 was inspected in the rendered PDF. No figure was copied, and no code or experiment was reproduced. Related precursor/follow-up papers were not scanned, so the source remains partially scanned.
+
+#### Mikolov et al. (2013)
+
 - [Mikolov et al. (2013)](../../data/extractions/mikolov-word2vec-2013.yml): five atomic items covering the log-linear architecture, CBOW, Skip-gram, hierarchical softmax and the limits of the analogy benchmark.
 
 **Why this source remains useful despite the existing lesson.** The bilingual embedding-space page already explains the essential static-versus-contextual distinction and gives the CBOW/Skip-gram mental models. The source extraction preserves additional historical details without duplicating that learner-facing explanation:
@@ -318,8 +327,6 @@ This contribution should be used with strict boundaries:
 **Integration decision.** No new page or route step is warranted. The existing historical paragraph in the embedding-space lesson remains the right level for the core path. The extraction provides an evidence-backed source for optional detail and prevents the common conflation of the original CBOW/Skip-gram paper with later word2vec implementation variants.
 
 **Evidence boundary.** The full arXiv v3 PDF and main architecture/evaluation figures and tables were inspected. The historical code and pretrained vectors were not retrieved or executed; the negative-sampling follow-up was not scanned. The source remains partially scanned.
-
-**Bengio evidence boundary.** The full 19-page JMLR PDF was inspected, including the model formulation, experimental protocol, conclusion and references; Figure 1 was inspected in the rendered PDF. No figure was copied, and no code or experiment was reproduced. Related precursor/follow-up papers were not scanned, so the source remains partially scanned.
 
 ### Method-transfer validation
 
