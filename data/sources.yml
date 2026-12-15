@@ -9445,6 +9445,18 @@ sources:
           - "Published results are author-reported; no independent training or benchmark reproduction was performed."
           - "The main branch is mutable; the inspected revision is pinned above."
           - "Dataset-specific licence and provenance details require inspection of the individual manifests and model cards before reuse."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Static inspection of kev/model.py: packed masks, causal row form, Gated DeltaNet detection, pointer head, state-prefix reuse and optional option-isolation path"
+          - "Static inspection of kev/train.py: cross-entropy, optional symmetric permutation-KL objective, option shuffling and training flags"
+          - "Static inspection of kev/metrics.py and scripts/calibrate_checkpoint.py: ECE, Brier, NLL, selective coverage, temperature fitting and held-out-pool safeguards"
+          - "Static inspection of kev/serve.py and tests/test_model.py for serving and parity claims"
+        limitations:
+          - "No repository code or tests were executed; smoke/model parity tests require checkpoints and external model downloads."
+          - "Optional option_isolation is disabled by default and is rejected for hybrid Gated DeltaNet backbones; do not describe it as the default behavior of current Kev checkpoints."
+          - "The optional permutation-KL loss defaults to zero; its use in a specific released checkpoint must be confirmed from that checkpoint's recorded training arguments."
+          - "No training or benchmark result was independently reproduced."
     related:
       pages: []
       concepts: [contextualized-representation, output-projection, logits, softmax, calibration, held-out-evaluation]
