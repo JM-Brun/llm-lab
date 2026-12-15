@@ -1,0 +1,180 @@
+schema_version: 1
+source_id: levy-goldberg-sgns-implicit-matrix-factorization-2014
+items:
+  - id: levy-goldberg-sgns-implicit-matrix-factorization-2014:sgns-shifted-pmi-optimum
+    kind: derivation
+    summary: "Under the paper's unigram negative-sampling distribution and an ideal sufficiently expressive factorization, the unconstrained optimum for a word-context dot product is PMI(w,c) − log k, where k is the number of negative samples. This is an implicit matrix-factorization interpretation of SGNS, not an explicit matrix constructed and optimized directly by the algorithm."
+    locator: {type: section, value: "§3.1, pp. 2179–2180, equations (5)–(7)", label: "Characterizing the implicit matrix"}
+    evidence:
+      kind: mathematical-derivation
+      confidence: established
+      scope: "The local SGNS objective and its optimum when negative contexts follow the empirical unigram distribution and word-context dot products can be optimized independently."
+      assumptions:
+        - "Negative contexts are sampled from the empirical unigram context distribution P(c)."
+        - "The embedding dimension is sufficiently large to permit perfect reconstruction and independent optimization of each word-context dot product."
+      limitations:
+        - "The equality is an ideal unconstrained optimum; finite-dimensional embeddings cannot generally realize every matrix entry independently."
+        - "The simple global shift by log k does not apply unchanged to a different negative-sampling distribution."
+        - "The derivation does not imply that SGNS explicitly constructs a PMI or SPPMI matrix during training."
+    technical_assessment:
+      status: correct
+      rationale: "Equations (5)–(7) derive the local optimum from the logistic negative-sampling objective and identify it as PMI(w,c) − log k under the stated unigram assumption."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings, method:skip-gram, method:negative-sampling]
+      concept_ids: [token-embedding]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What statistical quantity is related to the dot products learned by skip-gram with negative sampling?"
+      explanatory_lens: "probabilistic objective as implicit matrix factorization"
+      teaching_form: [equation-derivation, conceptual-bridge]
+      abstraction_level: advanced
+      prerequisites: [Word2Vec Skip-gram, negative sampling, conditional probability, logarithms]
+      distinctive_value: "Connects a neural embedding objective to a measurable word-context association quantity and explains the role of the negative-sample count."
+      limitations: ["The result depends on the noise distribution and an ideal high-rank assumption; it is not a universal identity for every Word2Vec configuration."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current Deepen page introduces Word2Vec but does not explain the PMI interpretation of SGNS."}
+      complementarity: {level: high, rationale: "It links predictive training to explicit co-occurrence statistics and matrix factorization."}
+      pedagogical_value: {level: high, rationale: "It gives learners a mathematical account of what negative sampling is estimating, while exposing the assumptions behind the shorthand formula."}
+      applicability: {level: high, rationale: "A compact optional subsection fits the existing distributed/static embeddings section in both languages."}
+      redundancy: {level: low, rationale: "The existing page does not cover PMI, PPMI or the implicit factorization result."}
+      evidence_quality: {level: high, rationale: "The primary NeurIPS paper derives the result explicitly in equations (5)–(7)."}
+    disposition: integrate
+    disposition_rationale: "Integrate the equation and its assumptions in the optional Deepen subsection; do not add a new page or route step."
+
+  - id: levy-goldberg-sgns-implicit-matrix-factorization-2014:noise-distribution-boundary
+    kind: assumption
+    summary: "The negative-sampling distribution is part of the mathematical result. The paper's main derivation and reported matrix experiments use unigram context sampling, while the word2vec implementation it discusses samples negative contexts from a frequency distribution proportional to P(c)^(3/4). Keeping a general noise distribution P_n(c) in the same local objective gives the optimum log(P(c|w)/(k P_n(c))); the PMI − log k form follows only when P_n(c)=P(c)."
+    locator: {type: section, value: "§2, pp. 2178–2179; §3.1, equations (5)–(7)", label: "SGNS objective and negative-sampling distribution"}
+    evidence:
+      kind: assumption-and-derivation
+      confidence: established
+      scope: "The paper's statement about the 3/4-power negative-sampling distribution and an algebraic generalization of its local objective with P_n(c) left explicit."
+      assumptions:
+        - "The general expression follows from the same independent-pair logistic optimum, with negative contexts drawn from P_n(c)."
+      limitations:
+        - "The paper notes the 3/4-power adjustment but does not develop or evaluate the generalized expression in detail."
+        - "Do not present the unigram-derived PMI − log k identity as exact for every implementation or noise distribution."
+    technical_assessment:
+      status: correct
+      rationale: "Section 2 explicitly distinguishes the unigram distribution used in the paper's main analysis from the 3/4-power distribution used in the word2vec implementation; retaining P_n in the local optimum gives the stated general form."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings, method:negative-sampling]
+      concept_ids: [token-embedding]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why is the SGNS-to-PMI formula not independent of the negative-sampling implementation?"
+      explanatory_lens: "assumption audit and generalized objective"
+      teaching_form: [caveat, equation-comparison]
+      abstraction_level: advanced
+      prerequisites: [SGNS objective, probability distributions, PMI]
+      distinctive_value: "Prevents the common overgeneralization that every negative-sampling setup factorizes PMI shifted by one global constant."
+      limitations: ["The paper does not report a full empirical study of the 3/4-power-adjusted matrix in this work."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The implementation-specific 3/4-power noise distribution and its effect on the derivation are absent from the current page."}
+      complementarity: {level: high, rationale: "It qualifies the main equation with the exact assumption that makes it valid."}
+      pedagogical_value: {level: high, rationale: "It prevents learners from memorizing a conditional result as a universal identity."}
+      applicability: {level: high, rationale: "A short note directly beside the shifted-PMI equation is sufficient."}
+      redundancy: {level: low, rationale: "The current page does not discuss the negative-sampling distribution."}
+      evidence_quality: {level: high, rationale: "The paper explicitly states the two distributions and their different roles."}
+    disposition: integrate
+    disposition_rationale: "Place the caveat immediately beside the SGNS equation; retain the general P_n form as a clearly labelled derivation."
+
+  - id: levy-goldberg-sgns-implicit-matrix-factorization-2014:pmi-ppmi-sppmi-distinction
+    kind: definition
+    summary: "The paper distinguishes pointwise mutual information PMI(w,c), positive PMI obtained by truncating negative values at zero, and shifted positive PMI SPPMI_k(w,c)=max(PMI(w,c)−log k,0). SPPMI is an explicit sparse word-context matrix proposed as an alternative representation and approximation to the shifted-PMI target; it is not the same object as the implicit weighted objective optimized by SGNS."
+    locator: {type: section, value: "§3.3–§4.1, pp. 2180–2181, equations (9)–(12)", label: "PMI, PPMI and Shifted PPMI"}
+    evidence:
+      kind: definitions-and-method-comparison
+      confidence: established
+      scope: "The paper's definitions of PMI, PPMI and SPPMI and its explanation of unobserved word-context pairs."
+      assumptions: []
+      limitations:
+        - "The paper defines pointwise mutual information; the distinction between PMI and mutual information as the expectation of PMI is a mathematical clarification for the learner, not a separate empirical result of this paper."
+        - "SPPMI truncates shifted values at zero and therefore discards negative association information."
+        - "The paper reports that SPPMI can approximate the SGNS objective closely, but task performance differs by evaluation."
+    technical_assessment:
+      status: correct
+      rationale: "Equations (9)–(12) define PMI, PPMI and SPPMI; the paper explicitly treats SPPMI as a sparse alternative rather than the matrix directly optimized by SGNS."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings, method:matrix-factorization]
+      concept_ids: [token-embedding]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How do PMI, PPMI and SPPMI differ, and why is none of them simply interchangeable with mutual information or SGNS?"
+      explanatory_lens: "measure taxonomy and explicit-versus-implicit representation"
+      teaching_form: [definition-contrast, equation-comparison]
+      abstraction_level: advanced
+      prerequisites: [joint and marginal probability, logarithms, word-context counts]
+      distinctive_value: "Separates a pointwise association score, its positive truncation, a shifted sparse construction and a training objective that implicitly factorizes a related matrix."
+      limitations: ["The page should not imply that zeroing negative PMI values is neutral or information-preserving."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "PMI/PPMI/SPPMI are not currently explained in the bilingual Deepen page."}
+      complementarity: {level: high, rationale: "The distinction connects the co-occurrence view of embeddings with the information-theoretic and matrix-factorization views."}
+      pedagogical_value: {level: high, rationale: "It addresses a likely terminology confusion between PMI and mutual information and between SPPMI and SGNS."}
+      applicability: {level: high, rationale: "A compact optional block can explain the three measures without expanding the main path."}
+      redundancy: {level: low, rationale: "The existing page only mentions co-occurrence at a high level."}
+      evidence_quality: {level: high, rationale: "The definitions and distinctions are explicit in the primary paper."}
+    disposition: integrate
+    disposition_rationale: "Add the definitions in the optional Deepen subsection, with the MI expectation identity labelled as a mathematical clarification."
+
+  - id: levy-goldberg-sgns-implicit-matrix-factorization-2014:weighted-factorization-and-task-boundary
+    kind: result
+    summary: "With finite embedding dimension, SGNS behaves as a weighted matrix-factorization objective: frequent word-context pairs exert more influence than rare pairs. In the paper's English-Wikipedia experiments, SPPMI/SVD were competitive or stronger on word-similarity tasks, while SGNS performed better on syntactic analogy tasks; these outcomes are task- and protocol-specific, not a universal ranking."
+    locator: {type: section, value: "§3.2 and §§5.1–5.2, pp. 2180, 2182–2184; Tables 1–2", label: "Weighted factorization and empirical results"}
+    evidence:
+      kind: experimental-result-and-qualification
+      confidence: established
+      scope: "The finite-dimensional weighting argument and the paper's English-Wikipedia word-similarity and analogy evaluations."
+      assumptions:
+        - "The empirical comparisons use the paper's preprocessing, context window, frequency threshold, dimensions, negative-sample counts and task datasets."
+      limitations:
+        - "The results are limited to the reported English-Wikipedia corpus and historical word-similarity/analogy benchmarks."
+        - "They do not establish that SVD, SPPMI or SGNS is universally superior, nor do they evaluate contextual Transformer embeddings."
+    technical_assessment:
+      status: qualified
+      rationale: "The weighted-objective argument follows from the pair-specific loss; the comparative results vary by task and are explicitly interpreted by the authors as task-dependent."
+      corroborating_sources: []
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings, method:matrix-factorization]
+      concept_ids: [token-embedding]
+    candidate_destinations:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why can two methods that target related matrices produce different low-dimensional embeddings and task results?"
+      explanatory_lens: "objective weighting and task-dependent evaluation"
+      teaching_form: [comparison, experimental-caveat]
+      abstraction_level: advanced
+      prerequisites: [matrix factorization, low-rank approximation, evaluation metrics]
+      distinctive_value: "Explains why the SGNS interpretation does not reduce its behavior to ordinary unweighted SVD."
+      limitations: ["The empirical ranking is tied to historical datasets and task definitions."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The current page does not discuss weighted factorization or the distinction between matrix objective and task performance."}
+      complementarity: {level: high, rationale: "It explains why the implicit-matrix view does not imply equivalence between SGNS and SVD."}
+      pedagogical_value: {level: moderate, rationale: "It prevents a common oversimplification that one matrix factorization method is simply the other in neural form."}
+      applicability: {level: high, rationale: "A short final caveat in the optional block gives the derivation appropriate limits."}
+      redundancy: {level: low, rationale: "No existing page section covers this objective-weighting distinction."}
+      evidence_quality: {level: high, rationale: "The paper provides the derivation and comparative results in sections 3 and 5."}
+    disposition: integrate
+    disposition_rationale: "Include only the finite-dimensional weighting caveat and a brief task-dependence note; do not reproduce the paper's benchmark tables."

@@ -107,6 +107,50 @@ Ces méthodes produisent typiquement un vecteur statique par entrée lexicale. L
 
 **Pour voir ces vecteurs plutôt que seulement les définir :** [The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/) de Jay Alammar montre des composantes numériques et des comparaisons de vecteurs statiques sous forme de visualisations. Les [supports de Stanford CS224N](https://web.stanford.edu/class/cs224n/) complètent cette intuition par des exemples de vecteurs et un schéma de fenêtre de contexte pour Word2Vec ([cours 2018, diapositive sur les vecteurs](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture2.pdf) ; [cours 2024, apprentissage par contexte](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1246/slides/cs224n-spr2024-lecture18-nlp-linguistics-philosophy.pdf)). Ces ressources portent sur des représentations statiques et leur apprentissage : leurs valeurs ne sont pas celles de la table d'entrée d'un GPT moderne.
 
+**Approfondissement — SGNS, PMI et factorisation implicite**
+
+<details class="learning-resources">
+<summary>Ouvrir la relation entre Word2Vec et les statistiques de cooccurrence</summary>
+<div class="learning-resources__content" markdown="1">
+
+Skip-gram with Negative Sampling (SGNS) apprend des vecteurs de mots et de contextes en augmentant le produit scalaire des paires observées et en le diminuant pour des contextes négatifs échantillonnés. Levy et Goldberg (2014) montrent que, **sous un bruit unigramme** \(P_n(c)=P(c)\) et dans le cas idéal où les produits scalaires peuvent être optimisés indépendamment (dimension suffisante), l'optimum vérifie :
+
+\[
+\mathbf w^\top\mathbf c = \operatorname{PMI}(w,c)-\log k,
+\]
+
+où \(k\) est le nombre de contextes négatifs échantillonnés. C'est une interprétation en factorisation implicite, pas la preuve que SGNS construit ou optimise directement une matrice SPPMI.
+
+La distribution de bruit est une hypothèse déterminante. En la conservant explicitement, le même optimum local s'écrit :
+
+\[
+\mathbf w^\top\mathbf c
+=\log\frac{P(c\mid w)}{kP_n(c)}.
+\]
+
+La formule \(\operatorname{PMI}-\log k\) n'en est le cas particulier que lorsque \(P_n(c)=P(c)\). L'implémentation Word2Vec discutée dans l'article utilise aussi une distribution de bruit proportionnelle à \(P(c)^{3/4}\) ; les auteurs signalent cette variante, mais leur dérivation principale et leurs expériences matricielles utilisent le bruit unigramme. Il ne faut donc pas présenter le décalage global \(\log k\) comme une identité indépendante de l'implémentation.
+
+**PMI, information mutuelle et matrices positives ne sont pas synonymes :**
+
+\[
+\operatorname{PMI}(w,c)=\log\frac{P(w,c)}{P(w)P(c)},
+\qquad
+I(W;C)=\mathbb E_{(W,C)\sim P(W,C)}[\operatorname{PMI}(W,C)].
+\]
+
+PMI est une mesure *ponctuelle* pour une paire ; l'information mutuelle est son espérance sous la distribution jointe. PMI peut être négative. On définit alors :
+
+\[
+\operatorname{PPMI}(w,c)=\max(\operatorname{PMI}(w,c),0),
+\quad
+\operatorname{SPPMI}_k(w,c)=\max(\operatorname{PMI}(w,c)-\log k,0).
+\]
+
+SPPMI est une construction explicite et creuse, proposée comme approximation de la cible PMI décalée ; elle n'est pas l'objectif pondéré optimisé par SGNS. Avec une dimension finie, SGNS se comporte comme une factorisation pondérée : les paires mot-contexte fréquentes pèsent davantage que les paires rares. Les résultats de Levy et Goldberg varient selon la tâche : les méthodes matricielles sont compétitives en similarité lexicale, tandis que SGNS est meilleur sur certaines analogies syntaxiques dans leurs expériences sur Wikipédia anglophone. Ce n'est pas un classement universel des méthodes.
+
+</div>
+</details>
+
 ### 2.3 Représentations contextualisées : la position et la phrase comptent
 
 Les modèles comme ELMo, puis les encodeurs de type BERT et les Transformers, produisent des représentations qui dépendent de la séquence et de la position considérées. Une même entrée lexicale peut conduire à des états différents dans deux contextes.
@@ -281,6 +325,7 @@ Des dossiers futurs pourront approfondir séparément les embeddings de phrases 
 
 - Bengio et al. (2003), [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html).
 - Mikolov et al. (2013), [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781).
+- Levy & Goldberg (2014), [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper_files/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html).
 - Pennington et al. (2014), [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/).
 - Bojanowski et al. (2017), [Enriching Word Vectors with Subword Information](https://arxiv.org/abs/1607.04606).
 - Peters et al. (2018), [Deep Contextualized Word Representations](https://arxiv.org/abs/1802.05365).
