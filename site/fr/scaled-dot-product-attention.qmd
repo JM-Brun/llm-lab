@@ -99,7 +99,7 @@ Dans « C'est une bonne situation, ça, scribe ? », suivez la position du token
 <details class="attention-computation-step">
 <summary>1 — Comparer les requêtes aux clés</summary>
 
-Le produit $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ prend deux matrices $\textcolor{#075d65}{Q}$ et $\textcolor{#29478e}{K}$ de forme $T\times d_k$ et donne une matrice $S$ de forme $T\times T$. Une ligne contient les scores d'une requête face aux $T$ clés.
+Le produit $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ prend deux matrices $\textcolor{#075d65}{Q}$ et $\textcolor{#29478e}{K}$ de forme $T\times d_k$ et donne une matrice $S$ de forme $T\times T$. Chaque paire requête-clé devient un score scalaire de compatibilité dans l'espace appris : une ligne contient les scores d'une requête face aux $T$ clés. Ces scores servent à comparer les clés pour une même requête ; ils ne sont ni des probabilités ni une mesure absolue de similarité sémantique.
 
 </details>
 
