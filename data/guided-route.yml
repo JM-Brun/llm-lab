@@ -475,6 +475,17 @@ transitions:
       fr: "Montrer que la même distribution conditionnelle peut servir soit à sélectionner un token à générer, soit à lire la probabilité d’une cible observée pour construire une vraisemblance. Le scoring suit le préfixe de référence : il ne sélectionne aucun token et ne modifie pas les paramètres."
       en: "Show that the same conditional distribution can be used either to select a token for generation or to read the probability of an observed target and build a likelihood. Scoring follows the reference prefix: it selects no token and does not update parameters."
 
+  - id: predictive-distribution-to-training
+    from: prediction
+    to: training
+    direction: directed
+    pages:
+      fr: [fr/cross-entropy, fr/gradients]
+      en: [en/cross-entropy, en/gradients]
+    purpose:
+      fr: "Avec des préfixes et des cibles observés, l'apprentissage réutilise le même calcul prédictif : les probabilités des cibles deviennent des pénalités agrégées en loss, puis différentiées avant la mise à jour des paramètres. Aucun token n'est sélectionné."
+      en: "With observed prefixes and targets, training reuses the same predictive computation: target probabilities become penalties aggregated into a loss, then differentiated before parameters are updated. No token is selected."
+
   - id: observed-target-to-training-objective
     from: scoring
     to: training
