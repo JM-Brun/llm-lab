@@ -21,6 +21,7 @@
 <span id="mode=concepts&amp;concept=query" aria-hidden="true"></span>
 <span id="mode=concepts&amp;concept=scaled-dot-product-attention" aria-hidden="true"></span>
 <span id="mode=concepts&amp;concept=sequence-likelihood" aria-hidden="true"></span>
+<span id="mode=concepts&amp;concept=surprisal" aria-hidden="true"></span>
 <span id="mode=concepts&amp;concept=token" aria-hidden="true"></span>
 <span id="mode=concepts&amp;concept=token-embedding" aria-hidden="true"></span>
 <span id="mode=concepts&amp;concept=token-id" aria-hidden="true"></span>
