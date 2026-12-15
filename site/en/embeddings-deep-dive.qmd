@@ -107,6 +107,50 @@ These methods typically produce a static vector per lexical vocabulary entry. Th
 
 **To see these vectors rather than only define them:** Jay Alammar's [The Illustrated Word2vec](https://jalammar.github.io/illustrated-word2vec/) displays numerical components and comparisons of static vectors. [Stanford CS224N course materials](https://web.stanford.edu/class/cs224n/) complement this with vector examples and a context-window diagram for Word2Vec ([2018 lecture, word-vector slide](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1184/lectures/lecture2.pdf); [2024 lecture, context-based learning](https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1246/slides/cs224n-spr2024-lecture18-nlp-linguistics-philosophy.pdf)). These resources concern static representations and how they are learned; their values are not those of a modern GPT input embedding table.
 
+**Deeper dive — SGNS, PMI, and implicit factorization**
+
+<details class="learning-resources">
+<summary>Open the connection between Word2Vec and co-occurrence statistics</summary>
+<div class="learning-resources__content" markdown="1">
+
+Skip-gram with Negative Sampling (SGNS) learns word and context vectors by increasing the dot product for observed pairs and decreasing it for sampled negative contexts. Levy and Goldberg (2014) show that, **under unigram noise** \(P_n(c)=P(c)\) and in the ideal case where dot products can be optimized independently (sufficient dimensionality), the optimum is:
+
+\[
+\mathbf w^\top\mathbf c = \operatorname{PMI}(w,c)-\log k,
+\]
+
+where \(k\) is the number of sampled negative contexts. This is an implicit matrix-factorization interpretation, not proof that SGNS directly constructs or optimizes an SPPMI matrix.
+
+The noise distribution is a critical assumption. Keeping it explicit, the same local optimum is:
+
+\[
+\mathbf w^\top\mathbf c
+=\log\frac{P(c\mid w)}{kP_n(c)}.
+\]
+
+The \(\operatorname{PMI}-\log k\) expression is only the special case (P_n(c)=P(c)). The Word2Vec implementation discussed in the paper also samples negative contexts from a distribution proportional to \(P(c)^{3/4}\); the authors note this variant, but their main derivation and matrix experiments use unigram noise. The global \(\log k\) shift should therefore not be presented as implementation-independent.
+
+**PMI, mutual information, and positive matrices are not interchangeable:**
+
+\[
+\operatorname{PMI}(w,c)=\log\frac{P(w,c)}{P(w)P(c)},
+\qquad
+I(W;C)=\mathbb E_{(W,C)\sim P(W,C)}[\operatorname{PMI}(W,C)].
+\]
+
+PMI is a *pointwise* measure for one pair; mutual information is its expectation under the joint distribution. PMI can be negative. The positive variants are:
+
+\[
+\operatorname{PPMI}(w,c)=\max(\operatorname{PMI}(w,c),0),
+\quad
+\operatorname{SPPMI}_k(w,c)=\max(\operatorname{PMI}(w,c)-\log k,0).
+\]
+
+SPPMI is an explicit sparse construction proposed as an approximation to the shifted-PMI target; it is not the weighted objective optimized by SGNS. At finite dimensionality, SGNS behaves as weighted factorization: frequent word-context pairs carry more weight than rare ones. Levy and Goldberg's results vary by task: matrix methods are competitive on lexical similarity, while SGNS performs better on some syntactic analogy tasks in their English-Wikipedia experiments. This is not a universal ranking of methods.
+
+</div>
+</details>
+
 ### 2.3 Contextual representations: position and sentence matter
 
 Models such as ELMo, then BERT-like encoders and Transformers, produce representations that depend on the sequence and position being processed. The same lexical input can lead to different states in two contexts.
@@ -281,6 +325,7 @@ Future dossiers could separately explore sentence embeddings and semantic search
 
 - Bengio et al. (2003), [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html).
 - Mikolov et al. (2013), [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781).
+- Levy & Goldberg (2014), [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper_files/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html).
 - Pennington et al. (2014), [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/).
 - Bojanowski et al. (2017), [Enriching Word Vectors with Subword Information](https://arxiv.org/abs/1607.04606).
 - Peters et al. (2018), [Deep Contextualized Word Representations](https://arxiv.org/abs/1802.05365).

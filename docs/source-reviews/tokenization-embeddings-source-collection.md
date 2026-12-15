@@ -314,6 +314,14 @@ This contribution should be used with strict boundaries:
 
 **Evidence boundary.** The full 19-page JMLR PDF was inspected, including the model formulation, experimental protocol, conclusion and references; Figure 1 was inspected in the rendered PDF. No figure was copied, and no code or experiment was reproduced. Related precursor/follow-up papers were not scanned, so the source remains partially scanned.
 
+#### Levy & Goldberg (2014)
+
+- [Levy & Goldberg (2014)](../../data/extractions/levy-goldberg-sgns-implicit-matrix-factorization-2014.yml): four atomic items covering the shifted-PMI derivation, the negative-sampling distribution assumption, PMI/PPMI/SPPMI distinctions, and weighted factorization/task boundaries.
+
+**Why this source remains useful.** It connects the SGNS training objective to explicit word-context association statistics, but only under stated assumptions. The optional Deepen subsection preserves the distinction between PMI and mutual information, between PPMI and SPPMI, and between implicit SGNS factorization and explicit SPPMI construction. The general noise-distribution formula is labelled as an algebraic extension of the paper's local objective; the 3/4-power variant is not presented as fully derived or experimentally validated by this paper.
+
+**Evidence boundary.** The full 9-page NeurIPS PDF text was inspected, including equations (1)–(13), Tables 1–2 and the experimental protocol. The PDF screenshot endpoint did not expose figure/table image bytes, so visuals were not visually inspected. The linked word2vecf implementation was not retrieved or executed and no experiment was reproduced. The source remains partially scanned.
+
 #### Mikolov et al. (2013)
 
 - [Mikolov et al. (2013)](../../data/extractions/mikolov-word2vec-2013.yml): five atomic items covering the log-linear architecture, CBOW, Skip-gram, hierarchical softmax and the limits of the analogy benchmark.

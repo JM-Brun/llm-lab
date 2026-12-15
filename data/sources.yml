@@ -784,6 +784,49 @@ sources:
       concepts: [token-embedding, next-token-prediction, conditional-distribution, sequence-likelihood]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-reviews/tokenization-embeddings-source-collection.md]
 
+  - id: levy-goldberg-sgns-implicit-matrix-factorization-2014
+    title: "Neural Word Embedding as Implicit Matrix Factorization"
+    creators: ["Omer Levy", "Yoav Goldberg"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://proceedings.neurips.cc/paper_files/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html"
+    publisher: "Curran Associates, Inc. (NeurIPS Proceedings)"
+    publication_date: "2014"
+    updated_date: null
+    language: en
+    version: "Advances in Neural Information Processing Systems 27, pages 2177–2185"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:word-embeddings, method:skip-gram, method:negative-sampling, method:matrix-factorization]
+      concept_ids: [token-embedding]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, experiment, historical-context]
+      audiences: [learner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tokenization-embeddings]
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Publisher NeurIPS PDF, all 9 pages of text: abstract, sections 1–6, equations (1)–(13), Tables 1–2, experimental setup, conclusion and references"
+          - "SGNS negative-sampling objective, unigram versus 3/4-power noise distribution, PMI/PPMI/SPPMI definitions, weighted-factorization argument and task comparisons"
+          - "Existing bilingual embeddings-deep-dive section and source-comparison follow-up checked"
+        limitations:
+          - "The PDF screenshot endpoint did not expose figure/table image bytes; visual assets were not visually inspected and no figures were copied."
+          - "The linked word2vecf implementation was not retrieved or executed; no experiment was reproduced."
+          - "The main derivation and reported matrix experiments use unigram negative sampling; the 3/4-power implementation variant is noted but not fully explored in the paper."
+          - "The experiments use English Wikipedia and specific historical word-similarity/analogy benchmarks; they do not establish universal method rankings or contextual-embedding behavior."
+    related:
+      pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
+      concepts: [token-embedding]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-reviews/tokenization-embeddings-source-collection.md]
+
   - id: ethayarajh-contextualized-representations-2019
     title: "How Contextual are Contextualized Word Representations?"
     creators: ["Kawin Ethayarajh"]
