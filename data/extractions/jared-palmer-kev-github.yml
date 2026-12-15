@@ -145,3 +145,28 @@ items:
     candidate_destinations:
       pages: []
       concepts: [held-out-evaluation, calibration]
+
+  - id: jared-palmer-kev-github:option-order-robustness-controls
+    kind: mechanism
+    summary: "Kev separates question isolation from option-order robustness. Its training code can add a symmetric KL penalty between predictions under two option permutations (--perm_kl), but this objective defaults to zero. An optional option_isolation mode makes option spans independent sub-branches with shared position IDs, yielding permutation invariance by construction; it also defaults off and is rejected for hybrid Gated DeltaNet backbones. The released README still warns that option order can change answers."
+    locator:
+      type: section
+      value: "kev/train.py, permuted_copy and permutation_kl; --perm_kl and --option_isolation arguments; kev/model.py, encode and DecisionModel.__init__"
+      label: "Option-order robustness controls"
+    evidence:
+      kind: implementation-description
+      confidence: well-supported
+      scope: "The pinned repository implementation and command-line defaults."
+      assumptions: []
+      limitations:
+        - "The optional modes are not the default configuration."
+        - "The exact flags used to train each released checkpoint must be checked in that checkpoint's recorded training arguments; the README alone does not establish that permutation-KL was used."
+        - "option_isolation is unavailable for the current hybrid Gated DeltaNet backbones."
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:option-order, topic:permutation-invariance, method:symmetric-kl]
+      concept_ids: [held-out-evaluation, logits, calibration]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, logits, calibration]
