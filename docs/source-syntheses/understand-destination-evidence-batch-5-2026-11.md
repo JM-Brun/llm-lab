@@ -21,6 +21,18 @@
 
 **Placement decision:** keep the basic autoregressive loop, fixed-parameter semantics, selection distinction, stopping criteria and prefill/decode explanation in Understand. Keep self-checks and learner-directed traces in Practice. Serving latency, scheduling, batching, cache-memory estimates and speculative decoding remain optional Deepen material; the reference-code walkthrough remains in Build.
 
+## 1.1 Three-level editorial reading (added 2026-12-15)
+
+The destination audit already establishes where the lesson's contributions are present. This section makes their different kinds of value explicit; it does not repeat the scientific source audit or claim a new external-source ingestion.
+
+| Level | Value present in the lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | The model computes a conditional distribution for the next token; a decoding policy selects one candidate; the selected token is appended to the prefix; the loop continues until a stopping condition. Prompt prefill processes known input, while incremental decode advances the generated continuation. | Keep model computation, selection policy, feedback and stopping as separate operations. Do not depict selection as an internal Transformer layer or confuse *decode* (execution phase) with *decoding* (selection policy). |
+| **Understanding** | The selected token changes the next prefix and therefore can change later predictive distributions. Greedy choice maximizes the probability of the next token at the current step, not necessarily the probability of the full continuation. Parameters remain fixed throughout generation. | The learner should reconstruct generation as a path-dependent sequence of conditional decisions, not as one global choice from a completed answer space. The same model and initial prefix can produce different continuations under different selection policies or stochastic draws. |
+| **Perspective** | Generation is an interaction between a fixed predictive model and a stateful, externally governed selection loop: the model supplies conditional possibilities, while the policy and stopping rule determine how one path is traversed. The context evolves even though the parameters do not. | **Inference can change the model's future input without changing the model itself.** This is the key contrast with training: generation updates the prefix, not the weights. It also explains why a locally most probable token need not lead to the most probable complete continuation. |
+
+**Non-regression and placement:** the current FR/EN lesson and Practice companions already carry these contributions. Keep the loop, fixed-parameter boundary, local-versus-sequence choice distinction, stopping semantics and prefill/decode contrast in Understand. Keep latency, scheduling, cache-memory calculations and speculative decoding in their existing Deepen/Build destinations. No additional callout, page, concept or route step is justified.
+
 ## 2. Cross-page decisions and route continuity
 
 - The lesson intentionally revisits generation at a greater depth after the early overview preview. The repetition is pedagogical: first observe a complete black-box loop, then inspect the mechanism and notation. It is not a duplicate concept or an extra mandatory route stage.
