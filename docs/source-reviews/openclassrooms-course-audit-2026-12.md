@@ -456,6 +456,14 @@ The inspected [embedding-space](../../site/fr/embedding-space.qmd) lesson establ
 
 ## 16. Generative AI for citizens and older NLP course
 
+### Objectif IA: overlap with the citizen-facing course
+
+The course [Objectif IA : initiez-vous à l'intelligence artificielle](https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle) was previously inspected at full-outline level and through one selected chapter on general-purpose AI models. Its public-facing sequence introduces foundation models, generative AI, GPT/Transformers, next-word prediction and RLHF.
+
+Its value overlaps strongly with the newer citizen-facing course and with the current LLM Lab overview. The selected chapter also uses simplified next-*word* language and broad descriptions of pretraining and non-determinism that need qualification. No distinct learner outcome or unique technical mechanism was identified that would justify another extraction or page.
+
+**Disposition:** reviewed and retained as a link-only introductory reference; no additional atomic extraction. Prefer the newer citizen-facing course as the critical-pedagogy case because its technical chapter and communication exercise were inspected more directly.
+
 ### Generative AI for a European citizen
 
 The course [Découvrez les enjeux de l'IA générative pour un citoyen européen](https://openclassrooms.com/fr/courses/8531141-decouvrez-les-enjeux-de-l-ia-generative-pour-un-citoyen-europeen) reports an update date of 2026-01-09 and an eight-hour, beginner-level structure. Its wider curriculum includes everyday uses, media, culture, education, health and sustainable AI. The selected technical chapter was rechecked against its current indexed text.
