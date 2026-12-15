@@ -86,3 +86,56 @@ The no-new-page and bounded-subsection alternatives must be compared explicitly.
 - Item locators and evidence boundaries: recorded at section, equation and table level where inspected.
 - Canonical YAML validator, full repository tests, Quarto render and browser/learner review: **not run** in this Phase A pass.
 - No GitHub Actions workflow was triggered.
+
+
+## Phase A validation — completed after the initial hand-off
+
+The initial validation-state paragraph above records what was known when the extraction PR was opened. The completed GitHub checks subsequently established:
+
+- The canonical source-catalogue and extraction validator passed.
+- The full test suite passed.
+- Python quality, domain, page-metadata, concept-registry and resource-registry checks passed.
+- The full Quarto site rendered successfully and the local-link audit passed.
+- Secret scanning passed.
+- The browser review of learner-facing pages was skipped because Phase A changed no learner-facing pages. No learner-facing or usability claim is inferred from that skipped step.
+
+The extraction PR was merged as [#2312](https://github.com/JM-Brun/llm-lab/pull/2312), merge commit `dfd068fcc2b531dec451717e13517ecfe91753ad`. The CI run is [#11010](https://github.com/JM-Brun/llm-lab/actions/runs/49518049922); the Quarto site run is [#9909](https://github.com/JM-Brun/llm-lab/actions/runs/49518049866).
+
+## Phase B — editorial disposition and bilingual integration
+
+### Accepted integration
+
+Create one optional advanced resource in both languages:
+
+- `site/fr/typed-decision-models.qmd`
+- `site/en/typed-decision-models.qmd`
+
+The resource is registered under the existing Deepen architecture/mechanisms domain. It answers a distinct advanced question: how a language-model backbone can score a task-defined finite option set through a specialized readout, and what the resulting probabilities do and do not guarantee.
+
+The integration distinguishes:
+- vocabulary logits in `R^V` from task-option logits in `R^{K_j}`;
+- the LM-letter readout, which reuses selected vocabulary-head rows, from readouts built from contextual hidden states;
+- prompt regime from readout design;
+- softmax normalization from empirical calibration;
+- type validity, accuracy, calibration and downstream application policy.
+
+The cosine readout is the worked architectural example. The controlled comparison is reported separately for in-domain and held-out sources. Its scope, prompt-port caveat, answer-code prior, backbone-scaling result and missing matched generation-plus-JSON baseline are explicit. The 27B benchmark numbers and the detailed attention-direction ablation are not expanded into this resource.
+
+### Cross-links and route boundary
+
+The new resource is discoverable from the FR/EN Deepen maps and is linked as an optional extension from the existing logits and probabilities lessons. Those lessons retain their existing definitions and suggested routes.
+
+No new canonical concept ID, concept relation, computational-graph node or edge, Understand stage, optional core prerequisite, or Build milestone is introduced. The standard GPT next-token computational spine remains unchanged.
+
+### Item dispositions
+
+The source extraction records now carry explicit item-level dispositions and rationales:
+- the two DAIR.AI framing items and the primary paper's definition, readout taxonomy, cosine mechanism, calibration, controlled comparison, prompt-cost comparison, answer-code prior, backbone-scaling component, question-order caveat and missing-baseline finding are retained as a **case study**;
+- the detailed causal-versus-bidirectional attention ablation and the quantitative 27B benchmark results are **deferred** from this bounded resource;
+- the projection-width sweep is deferred while the backbone-scaling result from the same extraction item is retained.
+
+Both source records are marked `partially-integrated`, not `integrated`: their inspection remains partial and not every extracted item is included. The DAIR.AI article remains a framing source, not independent empirical corroboration of the paper.
+
+### Validation still required for Phase B
+
+The bilingual pages and cross-links have been authored on a separate integration branch. Their technical validation, Quarto render, local-link check and learner-facing review are pending the Phase B pull request. The successful Phase A checks do not validate these new pages.
