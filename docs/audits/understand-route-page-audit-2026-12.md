@@ -1225,7 +1225,7 @@ This was a **provenance and resource-map gap**, not evidence that the page addit
 
 1. **#2353 validation is complete:** the test suite, Python quality/domain checks, full Quarto render and secret scanning all passed.
 2. **Review and validate [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357):** it proposes eight canonical source records, including the verified v4.55.4 perplexity reference, and updates the FR/EN Likelihood links. After merge, reconcile the destinations in #86 and the evidence contract in #1778.
-3. **Keep the existing editorial queue bounded:** the token-count dossier discrepancy is already resolved in the current tree, and both embedding-space pages already expose their dedicated Practice link. Coordinate language-representation section 6 with #2127; review the Shaw relative-vector explanation; check the Transformer flow figure/DEV reference and Q/K/V wording; defer the repeated (B,T,V) cleanup to the next logits edit. The empty causal-masking Practice headings are removed in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369) (source-level change; rendered review remains with #1729).
+3. **Keep the existing editorial queue bounded:** the token-count dossier discrepancy is already resolved in the current tree, and both embedding-space pages already expose their dedicated Practice link. Coordinate language-representation section 6 with #2127; review the Shaw relative-vector explanation and Q/K/V wording; defer the repeated (B,T,V) cleanup to the next logits edit. The Transformer figure/link source-level check is complete; its browser rendering remains with #1729. The empty causal-masking Practice headings are removed in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369) (source-level change; rendered review remains with #1729).
 4. **Generation references:** resolve Brij-link parity and inspect the exact Nishanthan K reference before adding it to the catalogue or changing the lesson.
 5. **Interactive candidates:** continue to defer Nick Gustafson, ScratchLLM and generic temperature/Top-P playgrounds until their exact interactions, numerical correctness, maintenance, licence, accessibility and mobile behavior have been checked.
 6. **Published validation:** #1729 remains the owner of manual FR/EN desktop/tablet/mobile visual review, figure accessibility and the bounded MathJax conclusion. #2127 remains the owner of published representations-chain continuity. #2145 consumes those outcomes and should not duplicate their checklists.
@@ -1239,6 +1239,14 @@ Two queued items were checked against the current `main` source rather than assu
 - Both `site/fr/embedding-space.qmd` and `site/en/embedding-space.qmd` already contain a visible link to their dedicated Practice page. No further link edit is needed.
 
 The empty Practice/Exercises headings in the causal-masking pages were a real source-level defect: both pages already linked to their exercise hubs near the top, while the trailing headings had no content. Their removal is proposed separately in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369). This PR does not claim rendered validation.
+
+
+### Transformer overview figure and DEV reference — source-level check (2026-12-15)
+
+- The bilingual `transformer.qmd` pages both link to Nishanthan K's *Understanding Transformer: The Architecture Behind Modern AI* as optional introductory reading; `site/references.qmd` also lists it in the author's three-part *AI: Under the Hood* series.
+- The exact article URL was not present in `data/sources.yml`. Its article body was available through search-index content, while direct page retrieval failed. The new source record is proposed in [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357) with `partially-scanned` status, unknown publication year/licence, link-only reuse and explicit access limits. No extraction or lesson claim is attributed to it.
+- The bilingual GPT data-flow SVGs were inspected at source level. Their title/description and page alt text describe the same autoregressive GPT path: text → tokenization → input representations → repeated blocks → logits → softmax → selection → context extension. Both explicitly label the diagram conceptual and note omitted details (including normalization, residual connections and KV cache). The page places it under “Placing the network in the generation process”, so it serves as an orientation diagram rather than a complete Transformer-block specification.
+- **Decision:** retain the existing figure and optional link; no new diagram or lesson text is justified by this check. SVG source inspection does not establish responsive layout, legibility, contrast or browser accessibility; those remain with #1729.
 
 ### Updated completion state
 
