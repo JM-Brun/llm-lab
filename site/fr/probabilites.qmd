@@ -155,6 +155,8 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 - [Entropie croisée](cross-entropy.qmd) — calcul de la pénalité à une position.
 - [Exercices de fondations mathématiques](exercises-foundations.qmd#fondations) — exercices corrigés sur la softmax, la perte et des notions associées ; d'autres thèmes restent prévus.
 
+**Approfondissement facultatif :** [Décisions typées](typed-decision-models.qmd) — la softmax peut aussi normaliser des scores sur un ensemble d'options propre à une tâche. La normalisation reste distincte de la calibration.
+
 ### Autre exemple à deux candidats
 
 Avec deux logits $z=(0;\log 3)$, la softmax donne $p=(0{,}25;0{,}75)$. Le second token est plus probable, mais cette distribution ne signifie pas qu'il est trois fois plus vrai : elle reflète les scores du modèle dans ce contexte.
