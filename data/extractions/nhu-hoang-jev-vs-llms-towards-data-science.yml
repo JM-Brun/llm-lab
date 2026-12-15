@@ -1,0 +1,233 @@
+schema_version: 1
+source_id: nhu-hoang-jev-vs-llms-towards-data-science
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "Section headings and article text recovered through indexed syndication copies and search results while the canonical Towards Data Science page was inaccessible."
+      - "The reported Banking77 tables and confidence/cascade findings were cross-checked across more than one indexed copy."
+    inferred_elements:
+      - "The source's progression from interface contrast to calibration and then a task-specific experiment is reconstructed from the retrieved article structure."
+      - "Learning outcomes are inferred from the article's comparison and evaluation sections."
+  source_graph:
+    nodes:
+      - id: src-open-ended-generation
+        kind: interface
+        description: "An LLM generates a textual answer that an application may need to constrain and parse."
+        locator: "Sections 1–4"
+      - id: src-typed-decision
+        kind: interface
+        description: "Jev receives a state and typed questions and returns option probabilities or a binary probability."
+        locator: "Sections 1–5"
+      - id: src-confidence
+        kind: output
+        description: "A confidence field and option probabilities are returned for downstream use."
+        locator: "Sections 3, 5–6"
+      - id: src-calibration-evaluation
+        kind: evaluation
+        description: "Confidence is compared with empirical correctness over groups of predictions."
+        locator: "Section 6"
+      - id: src-selective-routing
+        kind: application
+        description: "A confidence threshold routes uncertain decisions to another model or a fallback process."
+        locator: "Sections 7–8"
+      - id: src-banking77-experiment
+        kind: experiment
+        description: "Jev and Qwen3-Coder-Next-80B-A3B are compared on the 3,080-message Banking77 test set."
+        locator: "Section 8"
+  source_graph:
+    edges:
+      - from: src-open-ended-generation
+        type: contrasted-with
+        to: src-typed-decision
+        inferred: false
+      - from: src-typed-decision
+        type: returns
+        to: src-confidence
+        inferred: false
+      - from: src-confidence
+        type: evaluated-by
+        to: src-calibration-evaluation
+        inferred: false
+      - from: src-calibration-evaluation
+        type: informs
+        to: src-selective-routing
+        inferred: true
+      - from: src-selective-routing
+        type: evaluated-in
+        to: src-banking77-experiment
+        inferred: false
+    interpretation: "Partial source-local reconstruction from syndicated copies. It represents the article's explanatory progression, not a canonical decision-model architecture or an independently validated causal graph."
+  learning_outcomes:
+    - status: inferred
+      outcome: "Distinguish a generated text interface from a typed decision interface over a finite option set."
+      basis: "Sections 1–5."
+    - status: inferred
+      outcome: "Distinguish the maximum option probability from a separate confidence field and assess calibration empirically."
+      basis: "Sections 5–6."
+    - status: inferred
+      outcome: "Evaluate whether a confidence-based cascade improves end-to-end accuracy rather than assuming it does."
+      basis: "Sections 7–8."
+  assumed_prerequisites:
+    - status: inferred
+      topic: "Basic classification metrics, probability distributions and model inference."
+      basis: "The article uses accuracy, ECE, confidence thresholds and latency without a full mathematical introduction."
+  teaching_route:
+    - order: 1
+      section: "Sections 1–4: Before the LLM writes anything; what Jev returns and how it differs"
+      function: problem-framing
+      moves: ["Introduce bounded decisions as a distinct application need.", "Contrast generation and typed decision outputs while acknowledging Jev's undisclosed internals."]
+    - order: 2
+      section: "Sections 5–6: Question types and confidence"
+      function: conceptual-explanation
+      moves: ["Explain Choice, Noul and Score outputs.", "Separate option probabilities from confidence and introduce empirical calibration."]
+    - order: 3
+      section: "Section 7: Using Jev efficiently"
+      function: operational-guidance
+      moves: ["Discuss multiple questions, LLM-plus-decision combinations and confidence-based routing."]
+    - order: 4
+      section: "Section 8: Banking77 experiment"
+      function: empirical-evaluation
+      moves: ["Compare Jev with one Qwen model on a fixed labelled dataset.", "Inspect uncertainty, confidence bins and the failed fallback cascade."]
+    - order: 5
+      section: "Sections 9–10: Summary and references"
+      function: synthesis
+      moves: ["State when generation, decision models or deterministic code are more appropriate.", "Expose methodological limits and references."]
+  pedagogical_strengths:
+    - "Moves from interface semantics to measurable operational consequences."
+    - "Uses one concrete labelled dataset and exposes confidence failures rather than presenting a uniformly positive result."
+    - "Shows that a selective gate and a fallback model must be evaluated as a complete cascade."
+  pedagogical_limits:
+    - "The canonical publisher page was inaccessible and the article text was reconstructed from syndication copies."
+    - "The architecture of Jev remains undisclosed; the Laya encoder example is an analogy, not evidence about Jev internals."
+    - "The experiment covers one English dataset with all examples belonging to one of 77 known classes."
+  comparison:
+    dossier: "docs/source-reviews/typed-decision-models-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: ["data/guided-route.yml"]
+    decision: "Retain as an empirical case study for calibration and selective prediction. It does not justify changing the canonical next-token path or treating Jev's architecture as known."
+    structures_kept_separate:
+      - "Article's empirical comparison"
+      - "Canonical decision-model concept"
+      - "Canonical probability-calibration concept"
+      - "Canonical learner routes and computational graph"
+
+items:
+  - id: nhu-hoang-jev-vs-llms-towards-data-science:typed-interface-and-black-box-boundary
+    kind: definition
+    summary: "The article distinguishes a generative LLM interface, which emits text that may need parsing, from Jev's typed interface, which returns probabilities over a predefined set of answers. It explicitly notes that Jev's internal architecture, model size and training data are not publicly disclosed; a ModernBERT-based Laya example is used only to illustrate one possible encoder-style design."
+    locator:
+      type: section
+      value: "Sections 1–5, What we know—and what we do not"
+      label: "Typed interface and limits of architectural knowledge"
+    evidence:
+      kind: source-comparison
+      confidence: well-supported
+      scope: "The article's description of Jev's API and its explicit disclosure boundary."
+      assumptions: []
+      limitations:
+        - "Do not infer that Jev uses Laya's ModernBERT architecture."
+        - "The publisher page was not directly accessible; the text was recovered from syndicated copies."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:decision-models, topic:typed-interfaces, topic:jev]
+      concept_ids: [output-projection, logits, softmax]
+    candidate_destinations:
+      pages: [fr/logits, en/logits]
+      concepts: [output-projection, logits, softmax]
+
+  - id: nhu-hoang-jev-vs-llms-towards-data-science:banking77-comparison
+    kind: benchmark
+    summary: "On the 3,080-message Banking77 test split, the author reports 81.1% accuracy for Jev 1.13.0 and 76.4% for Qwen3-Coder-Next-80B-A3B, a paired difference of 4.7 percentage points with a 95% interval of 3.7–5.7 points. The comparison used one Choice question with 77 intents for Jev and a constrained textual category response for Qwen."
+    locator:
+      type: section
+      value: "Section 8.1–8.2; Figures 13–15"
+      label: "Banking77 setup and accuracy comparison"
+    evidence:
+      kind: author-run-experiment
+      confidence: context-dependent
+      scope: "One English Banking77 test set with 77 exhaustive intent classes, one Jev version and one Qwen model."
+      assumptions: ["The reported paired bootstrap interval is taken from the article."]
+      limitations:
+        - "No out-of-category or 'other' examples are present in the test split."
+        - "The comparison covers one LLM, one prompt and one inference configuration; it does not establish general superiority over LLMs."
+        - "Jev was remote and Qwen local, so their latency measurements are not a controlled deployment comparison."
+        - "Qwen generated 53 invalid labels (1.72%); the article reports this as an output-constraint difference."
+        - "The result was not independently reproduced."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:benchmark, topic:banking77, topic:accuracy, topic:decision-models]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation]
+
+  - id: nhu-hoang-jev-vs-llms-towards-data-science:confidence-calibration-findings
+    kind: result
+    summary: "The article reports an expected calibration error of 0.097 for Jev on Banking77. Although 1,516 predictions carried a confidence of exactly 1.00, their accuracy was 97.1%, not 100%. The 0.7–0.9 confidence group averaged 0.81 confidence but only 53% accuracy, showing that calibration varied substantially across confidence ranges."
+    locator:
+      type: section
+      value: "Sections 6 and 8.3; Figures 11, 12 and 16"
+      label: "Confidence bins and empirical accuracy"
+    evidence:
+      kind: author-run-experiment
+      confidence: context-dependent
+      scope: "Confidence grouping and calibration analysis on the same 3,080 Banking77 examples."
+      assumptions: []
+      limitations:
+        - "ECE depends on binning and the evaluated dataset; the reported value is not a universal property of Jev."
+        - "The separate confidence field and maximum option probability are distinct outputs and should not be silently substituted for one another."
+        - "The exact-1.00 group still contains errors."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:probability-calibration, topic:confidence, method:expected-calibration-error]
+      concept_ids: [calibration, softmax]
+    candidate_destinations:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: [calibration, softmax]
+
+  - id: nhu-hoang-jev-vs-llms-towards-data-science:fallback-cascade-result
+    kind: result
+    summary: "The tested cascade sent lower-confidence Jev predictions to Qwen, but every reported threshold reduced end-to-end accuracy relative to using Jev alone. At the exact-1.00 threshold, Qwen corrected 84 Jev errors but introduced 211 errors on cases Jev had answered correctly. A confidence gate can identify harder cases without ensuring that a chosen fallback is better on those cases."
+    locator:
+      type: section
+      value: "Section 8.4; Figure 17"
+      label: "Fallback model and cascade evaluation"
+    evidence:
+      kind: author-run-experiment
+      confidence: context-dependent
+      scope: "A cascade using Jev confidence thresholds and Qwen3-Coder-Next-80B-A3B on Banking77."
+      assumptions: []
+      limitations:
+        - "The result concerns this fallback model and this dataset; it does not show that all cascades are harmful."
+        - "The threshold and fallback must be evaluated jointly on the target workload."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:selective-prediction, topic:cascade, topic:fallback-routing]
+      concept_ids: [calibration, held-out-evaluation, sequential-decision-theory]
+    candidate_destinations:
+      pages: []
+      concepts: [calibration, held-out-evaluation, sequential-decision-theory]
+
+  - id: nhu-hoang-jev-vs-llms-towards-data-science:scope-limitations
+    kind: limitation
+    summary: "The article's experiment is bounded to one English 77-class dataset whose test examples all have a valid in-scope label, one Jev release and one Qwen comparator. It cannot establish performance on unknown classes, other languages, other tasks or all general-purpose LLMs. The article also states that Jev's architecture and training data are undisclosed."
+    locator:
+      type: section
+      value: "Sections 2, 8.1 and 9"
+      label: "What the experiment does and does not establish"
+    evidence:
+      kind: author-stated-limitation
+      confidence: well-supported
+      scope: "The article's own experiment design and explicit limitations."
+      assumptions: []
+      limitations:
+        - "The source was reconstructed from syndication copies, not the live publisher page."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:external-validity, topic:decision-models, topic:benchmark]
+      concept_ids: [held-out-evaluation, calibration]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, calibration]
