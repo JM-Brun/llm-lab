@@ -11,6 +11,7 @@ from build_learning_map import (
     load_navigation,
     load_pages,
     load_sidebar_page_neighbors,
+    prepare_build,
     prepare_suggested_route_fragments,
     render_suggested_route_markdown,
 )
@@ -187,3 +188,27 @@ def test_every_core_guided_route_page_keeps_contextual_navigation_cards(language
                 else "Path complete · optional companion path: build a GPT →"
             )
             assert continuation_label in rendered, page_id
+
+
+@pytest.mark.parametrize("language", ["fr", "en"])
+def test_predictive_distribution_has_three_sibling_uses(language: str) -> None:
+    """Generation, scoring, and training branch from prediction without nesting convergence."""
+    artifacts = prepare_build(language)
+    route_path = SITE / "includes" / f"generated-conceptual-route-{language}.qmd"
+    rendered = artifacts[route_path]
+    branch = rendered.split(
+        '<section class="conceptual-route-branches"', maxsplit=1
+    )[1].split("</section>", maxsplit=1)[0]
+
+    expected_edges = [
+        "predictive-distribution-to-generation",
+        "predictive-distribution-to-observed-scoring",
+        "predictive-distribution-to-training",
+        "observed-target-to-training-objective",
+    ]
+    positions = [branch.index(f'data-transition-id="{edge}"') for edge in expected_edges]
+    assert positions == sorted(positions)
+    assert branch.count("<ul>") == 1
+    assert 'href="#guided-stage-inference"' in branch
+    assert 'href="#guided-stage-scoring"' in branch
+    assert 'href="#guided-stage-training"' in branch
