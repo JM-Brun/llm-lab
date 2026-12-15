@@ -64,10 +64,10 @@ Ces étapes suivent le curriculum canonique. Elles détaillent l’ordre de lect
 
 **Passerelles Build**
 
-- **Étape 02 · Texte et tokens** — [Parcours Build](build-path.html) : repérer la frontière d'entrée ; le modèle de référence reçoit des IDs après tokenisation.
-- **Étape 04 · Calcul du Transformer** — [Visite guidée du bloc Transformer](transformer-block-walkthrough.html) : relier les opérations conceptuelles au code et aux formes testées.
-- **Étape 06 · Génération** — [Boucle de génération dans le code de référence](gpt-generation-walkthrough.html) : suivre le décodage token par token.
-- **Étape 09 · Apprentissage** — [Périmètre du code de référence](build-path.html#revision-summary) : distinguer l'inférence disponible du pipeline d'entraînement encore à construire.
+- **[Étape 02 · Texte et tokens](#guided-stage-text-input)** — [Parcours Build](build-path.html) : repérer la frontière d'entrée ; le modèle de référence reçoit des IDs après tokenisation.
+- **[Étape 04 · Calcul du Transformer](#guided-stage-computation)** — [Visite guidée du bloc Transformer](transformer-block-walkthrough.html) : relier les opérations conceptuelles au code et aux formes testées.
+- **[Étape 06 · Génération](#guided-stage-inference)** — [Boucle de génération dans le code de référence](gpt-generation-walkthrough.html) : suivre le décodage token par token.
+- **[Étape 09 · Apprentissage](#guided-stage-training)** — [Périmètre du code de référence](build-path.html#revision-summary) : distinguer l'inférence disponible du pipeline d'entraînement encore à construire.
 
 
 :::
