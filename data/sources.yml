@@ -9291,10 +9291,13 @@ sources:
         inspected_scope:
           - "LinkedIn announcement and author-controlled calculator description"
           - "Indexed calculator methodology, formulas, assumptions, limitations and Qwen3 8B worked example"
+          - "Dedicated KV Cache / Token derivation page: per-layer MHA/GQA/MQA, sliding-window retention, cross-layer sharing, unified K=V, MLA latent formula and hybrid layer accounting"
+          - "Published architecture configuration cross-checks for Qwen3 8B, DeepSeek V3 and Qwen3-Next 80B-A3B"
+          - "Existing bilingual complexity, generation and compression revision pages, plus prior Raschka full-to-hybrid-attention review"
           - "Independent arithmetic check of the Qwen3 8B 32K/batch-1 and batch-8 KV-cache example"
         limitations:
-          - "Live interactive controls and full model catalogue were not inspected directly; direct page opening was unavailable."
-          - "Architecture-specific formulas and behavior for GQA, MLA, shared caches, sliding-window/chunked attention and recurrent hybrids require follow-up."
+          - "Live JavaScript controls and every model-specific card/formula in the full gallery were not independently exercised."
+          - "Runtime-specific memory layouts and measured peak memory were not verified; estimates remain logical payloads and do not establish actual GPU fit."
           - "Estimates are logical payloads and exclude runtime overhead; they do not establish actual GPU fit."
           - "No runtime measurements or independent benchmark reproduction were performed."
           - "No figure, code or data asset was copied; reuse rights remain unverified."
