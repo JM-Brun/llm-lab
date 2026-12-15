@@ -21,6 +21,18 @@
 
 **Existing-value assessment:** the page has at least three substantial contributions: network versus generation boundary; attention/MLP complementarity; and the asymmetry between parallel training computation and sequential generation. The depth/width and architecture-variant caveats reinforce scope without requiring a new page or concept.
 
+### Three-level editorial reading (added 2026-12-15)
+
+The existing audit predates the explicit information / understanding / perspective rule. Re-reading the inspected FR/EN lesson under that rule does not reveal a missing concept or justify a lesson rewrite; it makes the different kinds of value more explicit:
+
+| Level | Value actually present in the lesson | Evidence and editorial consequence |
+|---|---|---|
+| **Information** | A decoder-only GPT maps input representations through repeated blocks, final normalization and vocabulary projection to logits; a block combines self-attention, an MLP, residual paths and normalization. | These are the architectural facts and named roles. Keep the compact network map and block anatomy in the main lesson; delegate equations, tensor details and implementation to their existing destinations. |
+| **Understanding** | Attention mixes information across permitted positions, while the MLP transforms each position independently; the residual stream carries representations through the stack. The same causal architecture permits parallel computation over a known training sequence, while free-running generation remains sequential. | These contrasts explain *how* the architecture computes and *why* training and generation have different execution dependencies. Preserve them as paired explanations rather than presenting attention and MLP as interchangeable layers or causal masking as a requirement for sequential training. |
+| **Perspective** | The Transformer is best understood here as a **sequence-to-sequence computation with two complementary interaction scales**: cross-position communication through attention and position-wise nonlinear transformation through the MLP. Causality constrains which information may flow; it does not, by itself, dictate whether positions can be computed in parallel when the full input sequence is already known. | This is the lesson's strongest reframing: it replaces the vague image of a stack of generic “layers” with a model of *where information can mix* and *when dependencies force sequential execution*. Preserve this synthesis across the block diagram and the training/generation comparison. It is an editorial perspective derived from the page's computational decomposition, not a separate empirical claim or a new external-source contribution. |
+
+**Non-regression check:** the inspected FR and EN pages both express these contrasts. No missing perspective warrants adding another callout, a new page, a concept, or a route step. The existing summary and diagrams already carry the relevant content; the audit records the interpretation so a future shortening or redesign does not erase it.
+
 **Placement decision:** retain all four contributions in the core overview. Keep tensor shapes, sublayer equations, normalization variants and implementation details in their existing Deepen/Build destinations. The historical encoder–decoder diagram remains in the history page rather than being reintroduced into the current decoder-only computation path.
 
 ## 2. Causal masking — `causal-masking` {#causal-masking}
