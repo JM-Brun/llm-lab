@@ -4,6 +4,8 @@ source_id: arize-decision-model-benchmark
 items:
   - id: arize-decision-model-benchmark:benchmark-design
     kind: benchmark
+    disposition: case-study
+    disposition_rationale: "The three task definitions and denominators establish why benchmark results must remain task-specific."
     summary: "Arize compares eight decision models across three tasks: hallucination detection on 2,675 RAGTruth rows, 13 Phoenix evaluator suites with 655 labelled cases, and 52 agent tool/skill routing decisions. Cloud APIs and local models are separated into different conferences; accuracy, latency and cost per 1,000 decisions determine progression, with model-specific cutoffs tuned on one data half and scored on the other."
     locator:
       type: section
@@ -29,6 +31,8 @@ items:
 
   - id: arize-decision-model-benchmark:cross-model-results
     kind: result
+    disposition: defer
+    disposition_rationale: "The detailed accuracy, cost and latency table is not reproduced; its heterogeneous metrics would overburden the bounded robustness discussion."
     summary: "The article reports Jev 1.13 at 85.5% balanced accuracy on RAGTruth, 91.1% on Phoenix evaluators and 49/52 routing decisions; Kev 9B at 76.8%, 88.7% and 48/52; and Clef 27B at 85.2%, 91.5% and 50/52. On the RAGTruth task Jev's p50 latency is 0.08 seconds and listed cost is $0.045 per 1,000 decisions; Kev's local p50 is 1.03 seconds and no incremental API charge is reported. The metrics come from different tasks and deployment settings and must not be collapsed into one global ranking."
     locator:
       type: section
@@ -54,6 +58,8 @@ items:
 
   - id: arize-decision-model-benchmark:wording-polarity-sensitivity
     kind: result
+    disposition: case-study
+    disposition_rationale: "The equivalent-polarity test supplies the central example of wording robustness beyond ordinary held-out accuracy."
     summary: "On 1,338 RAGTruth test rows, Arize asks equivalent questions with opposite polarity: whether every claim is supported, and whether a response contains an unsupported claim. Jev, Clef and OpenAI remain near the same ROC AUC, while Kev 9B falls from 0.85 to 0.54; Liquid d1 falls from 0.92 to 0.17. This indicates severe sensitivity to question formulation for several tested systems."
     locator:
       type: section
@@ -78,6 +84,8 @@ items:
 
   - id: arize-decision-model-benchmark:comparison-caveats
     kind: limitation
+    disposition: case-study
+    disposition_rationale: "Request-format asymmetry, small routing sample and deployment differences are retained as benchmark limitations."
     summary: "The article notes that OpenAI Decisions received labelled text sections rather than the named-field request format used by most other models, which may affect its result. The routing test contains only 52 cases, and local latency is measured on one MacBook Pro M4 Max while cloud latency includes network calls. The benchmark's tournament framing also selects winners by pairwise rules, so the complete tables and task-specific results are more informative than the bracket outcome."
     locator:
       type: section
@@ -100,6 +108,8 @@ items:
 
   - id: arize-decision-model-benchmark:deployment-conclusion
     kind: claim
+    disposition: defer
+    disposition_rationale: "Vendor and deployment recommendations are time-sensitive and not needed to explain the readout's evaluation properties."
     summary: "Arize's practical conclusion is conditional rather than a universal model ranking: Jev is preferred when the user wants a hosted API, while Kev is a self-hosting option. The article's strongest general warning is to test both equivalent phrasings of a decision question before trusting a model as a judge or agent router."
     locator:
       type: section
