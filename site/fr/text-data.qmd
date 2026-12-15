@@ -40,7 +40,9 @@ Un **tokenizer** découpe le texte en unités appelées **tokens**. Un token n'e
 ::: {#tokenizer-output}
 Pour examiner précisément les IDs produits par GPT-2, prenons maintenant un autre préfixe, dont le découpage peut être vérifié token par token.
 
-Préfixe exact à copier (apostrophe droite `'`, U+0027, et non apostrophe typographique `’`, U+2019) : Les deux caractères ne s’encodent pas avec les mêmes octets en UTF-8 et le découpage peut s’en trouver modifié. `C'est une bonne situation, ça, scribe ?`. Le tokenizer GPT-2 produit 15 tokens. Le dernier contient **l’espace et le point d’interrogation** (`" ?"`) et son ID est `5633`.
+**Préfixe exact à copier :** `C'est une bonne situation, ça, scribe ?` (avec une apostrophe droite, U+0027).
+
+Pour reproduire exactement les IDs ci-dessous, conservez cette apostrophe : l’apostrophe typographique `’` (U+2019) est un caractère distinct, encodé différemment en UTF-8, et peut modifier la segmentation. Le tokenizer GPT-2 produit 15 tokens. Le dernier contient **l’espace et le point d’interrogation** (`" ?"`) et son ID est `5633`.
 
 Le tokenizer GPT-2 montre immédiatement pourquoi il est utile de garder cet exemple. Dans ce préfixe précis, `situation` forme un token, tandis que `scribe` est découpé en deux. Les fragments incluent parfois l'espace qui précède le mot :
 
