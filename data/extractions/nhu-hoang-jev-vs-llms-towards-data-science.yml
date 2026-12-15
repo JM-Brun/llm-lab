@@ -115,6 +115,8 @@ pedagogical_model:
 items:
   - id: nhu-hoang-jev-vs-llms-towards-data-science:typed-interface-and-black-box-boundary
     kind: definition
+    disposition: case-study
+    disposition_rationale: "The interface contrast and explicit unknown-architecture boundary frame the decision-model comparison."
     summary: "The article distinguishes a generative LLM interface, which emits text that may need parsing, from Jev's typed interface, which returns probabilities over a predefined set of answers. It explicitly notes that Jev's internal architecture, model size and training data are not publicly disclosed; a ModernBERT-based Laya example is used only to illustrate one possible encoder-style design."
     locator:
       type: section
@@ -138,6 +140,8 @@ items:
 
   - id: nhu-hoang-jev-vs-llms-towards-data-science:banking77-comparison
     kind: benchmark
+    disposition: case-study
+    disposition_rationale: "The bounded Banking77 comparison illustrates the scope limits of a single-dataset benchmark."
     summary: "On the 3,080-message Banking77 test split, the author reports 81.1% accuracy for Jev 1.13.0 and 76.4% for Qwen3-Coder-Next-80B-A3B, a paired difference of 4.7 percentage points with a 95% interval of 3.7–5.7 points. The comparison used one Choice question with 77 intents for Jev and a constrained textual category response for Qwen."
     locator:
       type: section
@@ -164,6 +168,8 @@ items:
 
   - id: nhu-hoang-jev-vs-llms-towards-data-science:confidence-calibration-findings
     kind: result
+    disposition: case-study
+    disposition_rationale: "The confidence bins and ECE illustrate why normalized or maximal confidence is not a guarantee of correctness."
     summary: "The article reports an expected calibration error of 0.097 for Jev on Banking77. Although 1,516 predictions carried a confidence of exactly 1.00, their accuracy was 97.1%, not 100%. The 0.7–0.9 confidence group averaged 0.81 confidence but only 53% accuracy, showing that calibration varied substantially across confidence ranges."
     locator:
       type: section
@@ -188,6 +194,8 @@ items:
 
   - id: nhu-hoang-jev-vs-llms-towards-data-science:fallback-cascade-result
     kind: result
+    disposition: case-study
+    disposition_rationale: "The negative cascade result demonstrates that selective routing must be evaluated end-to-end."
     summary: "The tested cascade sent lower-confidence Jev predictions to Qwen, but every reported threshold reduced end-to-end accuracy relative to using Jev alone. At the exact-1.00 threshold, Qwen corrected 84 Jev errors but introduced 211 errors on cases Jev had answered correctly. A confidence gate can identify harder cases without ensuring that a chosen fallback is better on those cases."
     locator:
       type: section
@@ -211,6 +219,8 @@ items:
 
   - id: nhu-hoang-jev-vs-llms-towards-data-science:scope-limitations
     kind: limitation
+    disposition: case-study
+    disposition_rationale: "The page retains the single-language, single-dataset, no-unknown-class and black-box limitations as explicit evidence boundaries."
     summary: "The article's experiment is bounded to one English 77-class dataset whose test examples all have a valid in-scope label, one Jev release and one Qwen comparator. It cannot establish performance on unknown classes, other languages, other tasks or all general-purpose LLMs. The article also states that Jev's architecture and training data are undisclosed."
     locator:
       type: section

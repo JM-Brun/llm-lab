@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/logits"]
   children: ["fr/entropy"]
-related: ["fr/generation", "fr/decoding-strategies", "fr/vraisemblance", "fr/probabilites-exercises"]
+related: ["fr/generation", "fr/decoding-strategies", "fr/vraisemblance", "fr/probabilites-exercises", "fr/typed-decision-models"]
 revision_support:
   status: integrated_sufficient
   evidence:
@@ -154,6 +154,8 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 
 - [Entropie croisée](cross-entropy.qmd) — calcul de la pénalité à une position.
 - [Exercices de fondations mathématiques](exercises-foundations.qmd#fondations) — exercices corrigés sur la softmax, la perte et des notions associées ; d'autres thèmes restent prévus.
+
+**Approfondissement facultatif :** [Décisions typées](typed-decision-models.qmd) — la softmax peut aussi normaliser des scores sur un ensemble d'options propre à une tâche. La normalisation reste distincte de la calibration.
 
 ### Autre exemple à deux candidats
 

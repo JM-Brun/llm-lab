@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: ["en/logits"]
   children: ["en/entropy"]
-related: ["en/generation", "en/decoding-strategies", "en/likelihood", "en/probabilities-exercises"]
+related: ["en/generation", "en/decoding-strategies", "en/likelihood", "en/probabilities-exercises", "en/typed-decision-models"]
 revision_support:
   status: integrated_sufficient
   evidence:
@@ -154,6 +154,8 @@ The questions and exercises for this lesson are collected on its [dedicated prac
 
 - [Cross-entropy](cross-entropy.qmd) — computing the penalty at one position.
 - [Mathematical foundations exercises](exercises-foundations.qmd#foundations) — worked exercises on softmax, loss and related topics; further topics remain planned.
+
+**Optional deep dive:** [Typed decisions](typed-decision-models.qmd) — softmax can also normalize scores over a task-specific option set. Normalization remains distinct from calibration.
 
 ### Another example with two candidates
 

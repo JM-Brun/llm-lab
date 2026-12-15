@@ -13,7 +13,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["en/next-concept-modeling", "en/contextualized-representations-advanced", "en/embeddings-deep-dive", "en/rag-memory-boundaries", "en/document-retrieval", "en/advent-calendar-story-day-01", "en/surprisal-information-content", "en/tokenization-and-tokenizers", "en/compression-revision", "en/forward-pass", "en/causal-inference"]
+  children: ["en/next-concept-modeling", "en/contextualized-representations-advanced", "en/embeddings-deep-dive", "en/typed-decision-models", "en/rag-memory-boundaries", "en/document-retrieval", "en/advent-calendar-story-day-01", "en/surprisal-information-content", "en/tokenization-and-tokenizers", "en/compression-revision", "en/forward-pass", "en/causal-inference"]
 related: []
 tags:
   - "type:entry-point"
@@ -63,6 +63,7 @@ The calendar keeps one central, self-contained story; it should not absorb long 
 
 **Architectural reference:** [Compare Transformer architectures](transformer-architectures.qmd) — a cross-cutting comparison of encoder-only, encoder–decoder, and decoder-only configurations. Consult it when the role of an encoder or the choice of architecture becomes relevant; it is not a prerequisite for the main learning path.
 
+- [Typed decisions: specialized readouts for LLMs](typed-decision-models.qmd) — distinguishes vocabulary-token and task-option spaces, prompt regimes, specialized readouts, and calibration; an advanced case study outside the main learning path.
 - [Why scale attention scores?](attention-score-scaling.qmd) — dot-product variance under Gaussian assumptions, softmax concentration, and the limits of the $\sqrt{d_k}$ factor.
 - [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.qmd) — formalizing accessible context, masks, and hidden-state evolution.
 - [Q/K/V: mathematical formulation and variants](queries-keys-values-advanced.qmd) — per-position equations, batched dimensions, compatibility geometry, gradient paths, and head/projection sharing.
