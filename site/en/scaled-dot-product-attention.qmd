@@ -152,7 +152,7 @@ The key dimension is $d_k=2$. For this query, the dot products give the raw scor
 
 $$
 (a_A,a_B)=\operatorname{softmax}(\sqrt{2},0)
-\approx(0.804,0.196).
+\approx(0.80443,0.19557).
 $$
 
 The output for this row is the weighted sum of the two values:
@@ -160,7 +160,7 @@ The output for this row is the weighted sum of the two values:
 $$
 \begin{aligned}
 o
-&=0.804(2,0)+0.196(0,4)\\
+&=0.80443(2,0)+0.19557(0,4)\\
 &\approx(1.609,0.782).
 \end{aligned}
 $$
