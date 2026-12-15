@@ -34,12 +34,13 @@ def test_unsafe_yaml_constructors_remain_disabled() -> None:
 
 
 def test_duplicate_yaml_keys_are_reported_by_registry_cli(tmp_path, monkeypatch, capsys) -> None:
+    import check_computational_graph
     import check_concept_registry
     import check_resource_registry
 
     invalid = tmp_path / "duplicate.yml"
     invalid.write_text("schema_version: 1\nschema_version: 1\n", encoding="utf-8")
-    for module in (check_concept_registry, check_resource_registry):
+    for module in (check_concept_registry, check_resource_registry, check_computational_graph):
         monkeypatch.setattr(module, "REGISTRY", invalid)
         assert module.main() == 1
         output = capsys.readouterr().err
