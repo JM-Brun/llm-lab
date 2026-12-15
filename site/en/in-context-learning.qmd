@@ -208,6 +208,7 @@ The questions and exercises for this lesson are collected on its [dedicated prac
 
 - Yoo et al. (2022), [*Ground-Truth Labels Matter: A Deeper Look into Input-Label Demonstrations*](https://aclanthology.org/2022.emnlp-main.155/), which revisits the effect of correct input-label mappings across experimental configurations.
 - Xiang et al. (2024), [*Addressing Order Sensitivity of In-Context Demonstration Examples in Causal Language Models*](https://aclanthology.org/2024.findings-acl.386/), on demonstration-order sensitivity in the evaluated models.
+- [ICLR Blogposts — *Understanding In-Context Learning in Transformers*](https://iclr-blogposts.github.io/2024/blog/understanding-icl/) — an interactive explanation of gradient-descent-like in-context learning for linear regression in simplified Transformers. The model is deliberately restricted: this mechanistic result does not, by itself, explain ICL in natural-language LLMs.
 
 :::
 
