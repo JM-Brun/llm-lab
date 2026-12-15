@@ -36,23 +36,23 @@ Un modèle attribue une probabilité au prochain token. Une prédiction élevée
 
 | Notion | Formule | Lecture |
 |---|---|---|
-| Surprise (surprisal) | \(I(x)=-\log_2 p(x)\) | Information d'un événement observé, en bits |
-| Entropie | \(H(X)=\mathbb E[-\log p(X)]\) | Incertitude moyenne d'une distribution |
-| Cross-entropie | \(H(q,p)=\mathbb E_{x\sim q}[-\log p(x)]\) | Coût moyen de la distribution prédite p sur la cible q |
-| Divergence KL | \(D_{KL}(q\|p)=\mathbb E_q[\log(q/p)]\) | Écart entre q et p, non négatif |
-| Perplexité | \(\mathrm{PPL}=e^{\mathrm{NLL}}\) | Exponentielle de la NLL moyenne en nats |
+| Surprise (surprisal) | $I(x)=-\log_2 p(x)$ | Information d'un événement observé, en bits |
+| Entropie | $H(X)=\mathbb E[-\log p(X)]$ | Incertitude moyenne d'une distribution |
+| Cross-entropie | $H(q,p)=\mathbb E_{x\sim q}[-\log p(x)]$ | Coût moyen de la distribution prédite p sur la cible q |
+| Divergence KL | $D_{KL}(q\|p)=\mathbb E_q[\log(q/p)]$ | Écart entre q et p, non négatif |
+| Perplexité | $\mathrm{PPL}=e^{\mathrm{NLL}}$ | Exponentielle de la NLL moyenne en nats |
 
 La base du logarithme fixe l'unité : base 2 = bits ; logarithme naturel = nats.
 
 ## L'identité fondamentale
 
-\[
+$
 \underbrace{H(q,p)}_{\text{coût moyen avec le modèle }p}
 =
 \underbrace{H(q)}_{\text{incertitude de la cible }q}
 +
 \underbrace{D_{\mathrm{KL}}(q\|p)}_{\text{écart entre cible et modèle}}
-\]
+$
 
 À cible q et contexte fixés, H(q) ne dépend pas des paramètres du modèle. Minimiser la cross-entropie revient donc à minimiser D_KL(q || p). Pour une cible one-hot, H(q)=0 : la cross-entropie devient exactement la NLL du token observé.
 
@@ -81,15 +81,15 @@ Une probabilité p(x) correspond à une longueur idéale de code proche de -log�
 
 L'information mutuelle n'est pas la KL d'une ligne d'attention vers l'uniforme. Pour une vraie distribution jointe :
 
-\[
+$
 I(X;Y)=\mathbb E_X[D_{KL}(P(Y\mid X)\|P(Y))].
-\]
+$
 
-La référence est la marginale \(P(Y)\). Une ligne identique pour tous les contextes peut être très concentrée (KL vers l'uniforme positive) tout en donnant \(I(X;Y)=0\). Les poids d'attention ne sont pas automatiquement des probabilités conditionnelles ; ne les interprète pas comme telles sans modèle probabiliste explicite.
+La référence est la marginale $P(Y)$. Une ligne identique pour tous les contextes peut être très concentrée (KL vers l'uniforme positive) tout en donnant $I(X;Y)=0$. Les poids d'attention ne sont pas automatiquement des probabilités conditionnelles ; ne les interprète pas comme telles sans modèle probabiliste explicite.
 
-## Approfondissement — information prédictive \(\mathcal V\)
+## Approfondissement — information prédictive $\mathcal V$
 
-L'information prédictive \(I_{\mathcal V}(X\to Y)\) mesure le gain de prédiction permis par une famille \(\mathcal V\) donnée, sous perte logarithmique. Elle dépend donc des modèles autorisés. Si la famille est assez expressive pour contenir tous les prédicteurs, elle retrouve l'information mutuelle de Shannon ; avec une famille restreinte, elle peut être plus faible.
+L'information prédictive $I_{\mathcal V}(X\to Y)$ mesure le gain de prédiction permis par une famille $\mathcal V$ donnée, sous perte logarithmique. Elle dépend donc des modèles autorisés. Si la famille est assez expressive pour contenir tous les prédicteurs, elle retrouve l'information mutuelle de Shannon ; avec une famille restreinte, elle peut être plus faible.
 
 Ne pas la confondre avec une nouvelle quantité indépendante des hypothèses : il faut toujours préciser la famille, la cible, l'information fournie et la perte. Voir [l'expérience contrôlée dédiée](experience-information-theory.qmd).
 
