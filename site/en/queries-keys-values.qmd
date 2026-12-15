@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The takeaway separates Q/K (scores and weights) from V (aggregated content), explains what changes when V alone varies and flags interpretation limits; the comprehension questions and associated exercises are collected on the dedicated companion page."
+      note: "The takeaway separates Q/K (scores and weights) from V (aggregated content), explains why comparison and payload use distinct projections, links to the summary sheet with visual-recall card and dedicated exercises, and flags interpretation limits."
 tags: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:en", "status:published"]
 -->
 
