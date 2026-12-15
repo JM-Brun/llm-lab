@@ -164,7 +164,7 @@ Pour réviser cette distinction sans reprendre toute la démonstration, utilisez
 
 Les poids ne sont pas une mesure universelle de pertinence sémantique et l'attention n'est pas une recherche du plus proche voisin dans les embeddings initiaux : elle opère sur des projections apprises. Les limites de cette interprétation et les chemins de gradient sont détaillés dans l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
 
-La page suivante, [Attention à produit scalaire mise à l'échelle](scaled-dot-product-attention.qmd), explique comment les scores deviennent des poids et comment ceux-ci agrègent V. Son [atelier facultatif](scaled-dot-product-attention.qmd#attention-intervention) permet de vérifier l’effet de changer une clé ou une valeur.
+La page suivante, [Attention à produit scalaire mise à l'échelle](scaled-dot-product-attention.qmd), déroule le calcul sur une ligne : un [exemple numérique sur deux positions](scaled-dot-product-attention.qmd#exemple-numerique) permet de suivre les scores, les poids et la sortie, puis un [atelier facultatif](scaled-dot-product-attention.qmd#attention-intervention) permet d'intervenir séparément sur Q, K, V ou le masque.
 
 
 

@@ -2,7 +2,7 @@
 <details data-attention-intervention lang="fr">
   <summary>Atelier facultatif · Que se passe-t-il si on change Q, K, V ou l'accès à une position ?</summary>
   <div class="mt-3">
-    <p id="attention-intervention">On suit une requête <span class="qkv-q">q</span> = (1 ; 1) dans une tête jouet. Les deux positions A et B sont accessibles dans l'exemple de départ. Les vecteurs sont choisis pour l’exercice. L’intervention sur q modifie directement ce vecteur, sans réentraîner W_Q. Les décimales sont arrondies à trois chiffres.</p>
+    <p id="attention-intervention">On reprend les deux positions et les vecteurs du calcul guidé ci-dessus. L’atelier permet de modifier une seule entrée à la fois. L’intervention sur q modifie directement ce vecteur, sans réentraîner W_Q. Les décimales sont arrondies à trois chiffres.</p>
     <div class="mb-3" data-attention-controls hidden>
       <p>Avant de modifier q ou B, prédisez ce qui changera dans les scores, les poids et les contributions à la sortie.</p>
       <label for="attention-intervention-choice-fr">Intervention</label>
@@ -25,6 +25,7 @@
         </tbody>
       </table>
     </div>
+    <p>Le tableau ci-dessous est recalculé après chaque intervention. Sans JavaScript, il conserve les valeurs du cas de départ.</p>
     <div class="table-responsive">
       <table class="table table-sm">
         <caption>Calcul pour une requête et deux positions</caption>
@@ -40,8 +41,6 @@
         </tbody>
       </table>
     </div>
-    <p data-attention-static-summary><strong>Sortie (somme des contributions)</strong> (1,609 ; 0,782)</p>
-    <p data-attention-static-summary>Exemple de départ : poids ≈ (0,804 ; 0,196), sortie ≈ (1,609 ; 0,782).</p>
     <details>
       <summary>Afficher le raisonnement</summary>
       <p>Si seule v<sub>B</sub> double, les poids restent identiques et la deuxième composante de la sortie double. Si les clés deviennent identiques, les deux poids valent 0,5 et la sortie devient (1 ; 2).</p>

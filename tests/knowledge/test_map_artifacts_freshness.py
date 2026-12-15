@@ -57,6 +57,7 @@ def test_tracked_interactive_map_script_matches_renderer() -> None:
 def test_tracked_interactive_map_matches_renderer(language: str) -> None:
     """The interactive shell and its inline data match the production build."""
     artifacts = GENERATOR["prepare_build"](language)
+    # Section headings are map data; source-page edits must refresh both tracked fragments.
     for name in ("territories", "data"):
         fragment = ROOT / "site" / "includes" / f"generated-map-{name}-{language}.qmd"
         assert fragment.is_file(), f"Missing tracked map artifact: {fragment}"

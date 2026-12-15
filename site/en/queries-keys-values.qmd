@@ -164,7 +164,7 @@ To review this distinction without repeating the full explanation, use the [summ
 
 The weights are not a universal measure of semantic relevance, and attention is not nearest-neighbour search in the initial embedding space: it operates on learned projections. The limits of this interpretation and the gradient paths are developed in the [advanced Q/K/V deep dive](queries-keys-values-advanced.qmd).
 
-The next lesson, [Scaled dot-product attention](scaled-dot-product-attention.qmd), explains how scores become weights and how those weights aggregate V. Its [optional lab](scaled-dot-product-attention.qmd#attention-intervention) lets you check what happens when you change a key or a value.
+The next lesson, [Scaled dot-product attention](scaled-dot-product-attention.qmd), works through one attention row: a [two-position numerical example](scaled-dot-product-attention.qmd#numerical-example) traces the scores, weights, and output, followed by an [optional lab](scaled-dot-product-attention.qmd#attention-intervention) where you can intervene separately on Q, K, V, or the mask.
 
 
 

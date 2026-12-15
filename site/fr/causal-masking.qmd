@@ -103,6 +103,41 @@ Dans la convention d'entraînement courante, la sortie calculée à la position 
 
 <span id="causal-vs-other-masks"></span>
 
+## Reprendre le calcul avec une position future
+
+Reprenons les vecteurs de l'[exemple numérique de l'attention](scaled-dot-product-attention.qmd#exemple-numerique), en ajoutant une troisième position $C$ située après la requête :
+
+$$
+q_B=(1,1),\quad
+k_A=(1,1),\quad k_B=(0,0),\quad k_C=(1,1).
+$$
+
+Avec $d_k=2$, les scores bruts sont $(2,0,2)$ et les scores mis à l'échelle sont $(\sqrt{2},0,\sqrt{2})$. Mais la requête est à la position $B$ : elle peut consulter $A$ et $B$, pas $C$. Le masque transforme donc la ligne en :
+
+$$
+(\sqrt{2},0,\sqrt{2})
+\quad\longrightarrow\quad
+(\sqrt{2},0,-\infty).
+$$
+
+Le softmax est calculé uniquement sur les positions autorisées :
+
+$$
+(a_{BA},a_{BB},a_{BC})
+\approx(0{,}8044,0{,}1956,0).
+$$
+
+Avec $v_A=(2,0)$, $v_B=(0,4)$ et, par exemple, $v_C=(10,0)$, la sortie reste :
+
+$$
+o_B=0{,}8044v_A+0{,}1956v_B+0v_C
+\approx(1{,}6089,0{,}7823).
+$$
+
+La valeur future $v_C$ n'a aucune contribution : son poids est nul. Sans masque, le softmax répartirait les poids entre les trois positions, environ $(0{,}4458,0{,}1084,0{,}4458)$, et la représentation de $B$ dépendrait alors de $C$. Le masque ne change donc pas seulement l'affichage des scores : il change l'ensemble sur lequel la normalisation est effectuée, et empêche une fuite d'information.
+
+Cette lecture d'une seule ligne généralise à la matrice triangulaire : chaque ligne possède son propre préfixe accessible. L'exemple montre aussi pourquoi la position courante reste autorisée alors que les positions futures sont bloquées.
+
 ## Masque causal et autres masques : des rôles distincts
 
 - **Masque causal (attention)** : interdit à une requête de lire une clé située dans le futur ; il impose la contrainte autorégressive.

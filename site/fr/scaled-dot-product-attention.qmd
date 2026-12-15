@@ -139,6 +139,34 @@ Le produit $O=A\textcolor{#9b4e3c}{V}$ prend les poids $A$ de forme $T\times T$ 
 
 </details>
 
+## Un calcul complet sur deux positions {#exemple-numerique}
+
+Prenons une seule requête $q=(1,1)$ et deux positions accessibles, $A$ et $B$, avec :
+
+$$
+k_A=(1,1),\quad k_B=(0,0),\qquad
+v_A=(2,0),\quad v_B=(0,4).
+$$
+
+La dimension des clés est $d_k=2$. Pour cette requête, les produits scalaires donnent les scores bruts $(2,0)$. Après division par $\sqrt{2}$, on obtient $(\sqrt{2},0)\approx(1{,}414,0)$. Le softmax donne alors les poids :
+
+$$
+(a_A,a_B)=\operatorname{softmax}\big((\sqrt{2},0)\big)
+\approx(0{,}80443,0{,}19557).
+$$
+
+La sortie de cette ligne est la somme pondérée des deux valeurs :
+
+$$
+\begin{aligned}
+o
+&=0{,}80443(2,0)+0{,}19557(0,4)\\
+&\approx(1{,}609,0{,}782).
+\end{aligned}
+$$
+
+On peut ainsi distinguer concrètement les trois objets : les **scores** comparent la requête aux clés, les **poids** répartissent la contribution entre les positions, et la **sortie** combine leurs valeurs. Il ne s'agit pas de choisir le token A : la valeur de B contribue encore à la seconde composante. Cet exemple numérique est le point de départ de l'[atelier d'intervention](#attention-intervention), qui permet ensuite de modifier séparément la requête, une clé, une valeur ou l'accès à B.
+
 ## Passer du mécanisme au calcul
 
 Suivez la dernière position du préfixe. Son état d'entrée fournit la requête de cette ligne ; les positions de la séquence fournissent les clés et les valeurs. Le softmax de l'attention pondère ces **positions**. Le [softmax appliqué plus tard aux logits de sortie](exercises/logits.qmd#ex-attention-vocabulary-softmax) normalise les scores des **tokens du vocabulaire**. Dans l'atelier, essayez le cas où la cible suivante figure dans la séquence d'entraînement et où le [masque causal](causal-masking.qmd) bloque son accès.
@@ -177,6 +205,7 @@ $$
 Elle mesure la réduction d'incertitude sur $X$ apportée par l'observation de $Y$. Les poids d'attention, eux, sont des coefficients de compatibilité normalisés par softmax sur les positions accessibles ; ils dépendent de l'entrée, des requêtes, des clés et du masque, et servent à agréger les vecteurs $V$. Ils ne mesurent donc pas directement, en bits, l'information qu'un token apporte à un autre. Une ligne de poids d'attention n'est donc ni une distribution jointe sur $(X,Y)$, ni un estimateur automatique de $I(X;Y)$.
 
 L'analogie peut aider à poser une question — quelles positions sont utiles au calcul d'une représentation contextualisée ? — mais elle ne constitue pas une équivalence mathématique. Un poids élevé ne quantifie pas « la quantité d'information » fournie par un token et ne démontre pas une dépendance statistique ou une importance causale. Une carte d'attention ne suffit pas à établir une explication causale ou sémantique.
+
 
 ## Liens avec les autres concepts
 

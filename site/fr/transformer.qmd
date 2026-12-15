@@ -103,6 +103,53 @@ La pile est composée de blocs de même type, répétés en profondeur. Chaque b
 - **Auto-attention multi-têtes :** chaque position agrège de l'information provenant des positions autorisées par le masque. Dans un GPT, le [masque causal](causal-masking.qmd) interdit l'accès aux tokens futurs. Les projections qui alimentent ce calcul sont étudiées dans la leçon [Q/K/V](queries-keys-values.qmd), puis le calcul des scores et de l'agrégation dans [l'attention à produit scalaire mise à l'échelle](scaled-dot-product-attention.qmd).
 - **MLP (feed-forward network) :** transforme chaque position séparément, avec des paramètres partagés entre positions. Il apporte une transformation non linéaire locale, sans mélanger directement les positions.
 
+### Que signifie « multi-têtes » ?
+
+Une tête est une instance du calcul d'attention avec ses propres projections apprises. À partir du même état d'entrée $X$, chaque tête $h$ construit ses requêtes, clés et valeurs, puis calcule sa propre agrégation :
+
+$$
+Z_h=
+\operatorname{softmax}
+\left(
+\frac{Q_hK_h^\top}{\sqrt{d_k}}+M
+\right)V_h.
+$$
+
+Les $H$ têtes travaillent **en parallèle** sur les mêmes positions accessibles, mais dans des espaces de représentation appris distincts. Elles ne correspondent ni à des groupes successifs de tokens, ni à des étapes exécutées l'une après l'autre. Elles peuvent apprendre des compatibilités différentes ; leur spécialisation n'est toutefois pas garantie par la seule architecture.
+
+Leurs sorties sont concaténées sur la dimension des caractéristiques, puis une projection de sortie les mélange :
+
+$$
+\operatorname{MHA}(X)
+=
+\operatorname{Concat}(Z_1,\ldots,Z_H)W_O.
+$$
+
+Si chaque tête produit $d_v$ composantes par position, la concaténation a la forme $T\times(Hd_v)$ ; $W_O$ la projette vers la largeur du flux résiduel, généralement $d_{model}$. Ainsi, l'attention calcule d'abord plusieurs agrégations distinctes, puis la projection de sortie permet leur combinaison. La [visite guidée du bloc](transformer-block-walkthrough.qmd) montre comment ce découpage est réalisé dans le code du projet.
+
+### Le calcul se renouvelle à chaque bloc
+
+Les requêtes, clés et valeurs ne sont pas des vecteurs calculés une seule fois à l'entrée du Transformer. **Chaque bloc les reprojette à partir de son propre état d'entrée**, avec ses propres paramètres appris. Si $X^{(\ell)}$ est l'état qui entre dans le bloc $\ell$, alors, schématiquement :
+
+$$
+Q^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_Q^{(\ell)},\quad
+K^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_K^{(\ell)},\quad
+V^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_V^{(\ell)}.
+$$
+
+Dans un bloc pré-LN, la sortie de l'attention est ajoutée au flux résiduel, puis le MLP transforme chaque position séparément et sa sortie est ajoutée à son tour :
+
+$$
+\begin{aligned}
+X'^{(\ell)}&=X^{(\ell)}+
+\operatorname{MHA}(\operatorname{LN}(X^{(\ell)})),\\
+X^{(\ell+1)}&=X'^{(\ell)}+
+\operatorname{MLP}(\operatorname{LN}(X'^{(\ell)})).
+\end{aligned}
+$$
+
+Le bloc suivant reçoit $X^{(\ell+1)}$ et calcule de **nouvelles** projections Q/K/V. Les poids changent d'un bloc à l'autre ; les représentations évoluent donc par transformations successives, et non par simple répétition du même calcul sur les vecteurs initiaux. Cette écriture illustre l'ordre pré-LN du GPT de référence ; d'autres architectures peuvent organiser différemment normalisation et résidus.
+
 Chaque sous-couche s'insère dans le **flux résiduel** : sa correction est ajoutée à la représentation qui circule, et une normalisation accompagne les transformations. L'ordre précis varie selon les architectures (pré-LN, post-LN, RMSNorm, etc.). Cette leçon en donne le rôle ; la page d'[approfondissement sur les représentations contextualisées](contextualized-representations-advanced.qmd) explique le détail des sous-couches, des connexions résiduelles et de la normalisation. La [visite guidée du bloc](transformer-block-walkthrough.qmd) reste, elle, consacrée à l'implémentation Python.
 
 <span id="transformer-training-generation"></span>
@@ -147,7 +194,7 @@ La sortie du dernier bloc est l'**état final** du réseau. La normalisation fin
 
 En aval, hors du réseau : `logits → softmax → probabilités → token choisi`.
 
-Pour notre préfixe d'exemple avec les dimensions de GPT-2 : chaque position ressort du dernier bloc comme un vecteur de 768 nombres, qui devient 50 257 scores. Pour prolonger un préfixe sans padding, la génération utilise les **logits de sa dernière position** ; le masque causal garantit qu'ils ne dépendent que des tokens déjà connus. La [leçon consacrée aux logits](logits.qmd) explique ce que ces scores représentent ; celle sur les [probabilités de sortie](probabilites.qmd) montre comment *softmax* les convertit en distribution. Le réseau s'arrête à ces scores : choisir un token, l'ajouter au contexte et relancer le calcul relève de la [génération autorégressive](generation.qmd).
+Pour notre préfixe d'exemple avec les dimensions de GPT-2 : chaque position ressort du dernier bloc comme un vecteur de 768 nombres, qui devient 50 257 scores. Pour prolonger un préfixe sans padding, la génération utilise les **logits de sa dernière position** ; le masque causal garantit qu'ils ne dépendent que des tokens déjà connus. La [leçon consacrée aux logits](logits.qmd) explique ce que ces scores représentent ; celle sur les [probabilités de sortie](probabilites.qmd) montre comment *softmax* les convertit en distribution. La [visite guidée du GPT complet](gpt-model-walkthrough.qmd) suit cette dernière transformation dans le code et vérifie les formes $(B,T,d_{model})\rightarrow(B,T,V)$. Le réseau s'arrête à ces scores : choisir un token, l'ajouter au contexte et relancer le calcul relève de la [génération autorégressive](generation.qmd).
 
 <!-- Legacy section anchors: see the linked companion page. -->
 <span id="une-expérience-guidée-en-quatre-observations"></span>
