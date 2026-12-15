@@ -9531,7 +9531,7 @@ sources:
     publication_date: null
     updated_date: null
     language: fr
-    version: "Selected chapter page and exercise summary inspected 2026-12-15"
+    version: "Course overview and selected technical chapter/exercise inspected 2026-12-15; course overview reports update 2026-01-09"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
@@ -9545,21 +9545,30 @@ sources:
       contribution_types: [pedagogy, other]
       audiences: [beginner, learner, educator]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
         inspected_scope:
           - "Chapter 'Comprenez le fonctionnement de l'IA générative' and its exercise/instructor summary as exposed by indexed lesson content"
         limitations:
-          - "The full course overview and other chapters were not inspected."
-          - "The chapter page could not be rendered normally by the browser tool; the indexed lesson text was inspected."
+          - "Other course chapters, quizzes and learner activities were not inspected."
           - "No videos, figures, quizzes or learner submissions were inspected."
           - "No reuse licence was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Current course overview, full table of contents, audience, objectives and update date (2026-01-09)."
+          - "Rechecked the selected technical chapter's tokenization, embedding, attention and Transformer explanations."
+          - "Compared the chapter's explanation and 200–250 word communication exercise with the canonical LLM Lab route."
+        limitations:
+          - "Selected lesson text was retrieved through indexed content; audiovisual assets, figures and the supplied correction were not independently inspected."
+          - "No learner submissions were inspected."
+          - "No reuse licence was established."
     related:
-      pages: []
+      pages: [fr/embedding-space, en/embedding-space, fr/contextualized-representations, en/contextualized-representations, fr/transformer, en/transformer]
       concepts: []
-      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-generative-ai-eu-course.yml]
 
   - id: openclassrooms-text-data-analysis-course
     title: "Analysez vos données textuelles"
@@ -9571,7 +9580,7 @@ sources:
     publication_date: null
     updated_date: null
     language: fr
-    version: "Course metadata and programme inspected through MOOC Francophone catalogue 2026-12-15; official course page did not render"
+    version: "Course metadata and programme inspected through MOOC Francophone catalogue 2026-12-15; official page rechecked 2026-12-15 but only browser-compatibility fallback rendered"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
