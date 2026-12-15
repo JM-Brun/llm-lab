@@ -2135,6 +2135,7 @@ async function runCase(testCase, caseIndex) {
         };
       });
       await page.emulateMedia({ media: "screen" });
+      item.conceptualRoutePrint = printDisclosure;
       if (!printDisclosure.outerClosed || !printDisclosure.innerClosed ||
           !printDisclosure.outerContentVisible || !printDisclosure.innerContentVisible) {
         throw new Error("closed conceptual disclosures are not fully exposed in print: " + JSON.stringify(printDisclosure));
@@ -3101,7 +3102,10 @@ async function runCase(testCase, caseIndex) {
         report.failures.push(`${pagePath}/${lang}/${label}/${theme}: representation-pipeline diagram failed to render: ${error.message}`);
       }
     }
-    const blockingAxe = (item.axe.violations || []).filter(v => ["aria-allowed-attr", "color-contrast", "nested-interactive"].includes(v.id));
+    const blockingAxeIds = ["aria-allowed-attr", "color-contrast", "nested-interactive"];
+    // Invalid list nesting is a serious semantic defect on the canonical learning map.
+    if (pagePath === "learning-map.html") blockingAxeIds.push("list");
+    const blockingAxe = (item.axe.violations || []).filter(v => blockingAxeIds.includes(v.id));
     item.axe.blockingViolationCount = blockingAxe.length;
     if (blockingAxe.length) {
       const details = blockingAxe.flatMap(violation =>
