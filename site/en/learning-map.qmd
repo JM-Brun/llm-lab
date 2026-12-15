@@ -31,7 +31,7 @@ tags: ["type:entry-point", "destination:orient", "topic:learning-map", "level:ov
 
 We first observe what an LLM predicts, then reconstruct the computation that produces its predictive distribution. The route next follows the generation loop, then examines how the application assembles the context for each call. It finally returns to the distribution’s other two uses: scoring an observed target and learning the parameters. This is a pedagogical order: context design acts upstream of each call, even though the route studies it after generation. The nine stages provide a first-reading order, not a strict prerequisite chain.
 
-**Intended audience.** Software engineers, mathematicians, and data scientists who hold only a vague prior picture of LLMs; every technical term is defined and explained at first use, so a complete beginner can also follow the progression. The mathematical ramp is graduated stage by stage: each lesson uses only the tools introduced before it, and complete derivations live in the deep-dive pages.
+**Intended audience.** The path is primarily for software engineers, mathematicians, and data scientists who are new to LLMs but have the necessary foundations in linear algebra (vectors and matrices) and elementary probability. Technical terms are defined at first use: this lowers the entry barrier without removing the mathematical and computing prerequisites. The progression introduces mathematical tools before they are used; full derivations remain in the deep-dive pages. Derivatives and the chain rule are used in stage 09, which focuses on gradients.
 
 ### Learning path skeleton {#conceptual-route}
 
@@ -60,7 +60,15 @@ These stages follow the canonical curriculum. They show the study order and opti
 
 ::: {.guided-route-companion}
 
-**Other primary path — Build:** To build a small GPT, follow the [independent Build path](build-path.html). It has its own implementation milestones and prerequisites; it is not a required continuation of the Theory path. Corpus preparation and training-example construction form a dedicated model-learning branch, not a prerequisite for inference. Targeted bridges connect each Understand stage to the corresponding Build walkthroughs (tokens, Transformer block, generation, training): they ease back-and-forth between the two paths without creating a dependency.
+**Other primary path — Build:** To build a small GPT, follow the [independent Build path](build-path.html). It has its own implementation milestones and prerequisites; it is not a required continuation of the Theory path. Corpus preparation and training-example construction form a dedicated model-learning branch, not a prerequisite for inference. Four targeted bridges connect stages 02, 04, 06, and 09 to relevant Build resources: they make it easier to move between the two paths without creating a dependency.
+
+**Build bridges**
+
+- **Stage 02 · Text and tokens** — [Build path](build-path.html): identify the input boundary; the reference model receives IDs after tokenization.
+- **Stage 04 · Transformer computation** — [Guided Transformer-block walkthrough](transformer-block-walkthrough.html): connect the conceptual operations to tested code and tensor shapes.
+- **Stage 06 · Generation** — [Generation loop in the reference code](gpt-generation-walkthrough.html): follow decoding one token at a time.
+- **Stage 09 · Learning** — [Scope of the reference code](build-path.html#revision-summary): distinguish available inference from the training pipeline that remains to be built.
+
 
 :::
 
