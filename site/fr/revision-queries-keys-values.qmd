@@ -24,6 +24,17 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-queries-keys
 
 [Revenir à la leçon](queries-keys-values.qmd) · [Plan du parcours](review-path.qmd#computation)
 
+## Squelette du mécanisme
+
+\[
+X \xrightarrow{W_Q,W_K,W_V} (Q,K,V),\qquad
+S=\frac{QK^\top}{\sqrt{d_k}}+M,\qquad
+A=\operatorname{softmax}(S),\qquad
+O=AV.
+\]
+
+$M$ représente un masque éventuel. Le point à retenir ici est la séparation des fonctions : Q et K déterminent les poids ; V fournit le contenu agrégé. Le calcul détaillé est repris dans la leçon sur l'[attention à produit scalaire mise à l’échelle](scaled-dot-product-attention.qmd).
+
 ## À retenir {#revision-essentials}
 
 - Une tête d’auto-attention projette chaque état en requête Q, clé K et valeur V au moyen de matrices apprises.
