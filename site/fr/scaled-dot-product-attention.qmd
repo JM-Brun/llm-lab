@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le rappel ordonne scores QKᵀ, mise à l'échelle, masque éventuel, softmax et agrégation de V ; les exercices vérifient les étapes et les limites d'interprétation des poids."
+      note: "La fiche reconstruit la chaîne scores → mise à l'échelle → masque → softmax sur les clés → agrégation, précise les formes des tenseurs et les invariants ; les exercices vérifient calcul, axes et limites d'interprétation des poids."
 tags: ["type:concept-lesson", "destination:understand", "topic:scaled-dot-product-attention", "level:core", "language:fr", "status:published"]
 -->
 
@@ -106,7 +106,7 @@ Le produit $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ prend deux matr
 <details class="attention-computation-step">
 <summary>2 — Mettre les scores à l'échelle</summary>
 
-On divise chaque score par $\sqrt{d_k}$. Sous les hypothèses simplificatrices de composantes centrées, indépendantes et de variance unitaire, la variance de $q\cdot k$ croît comme $d_k$ ; la division par $\sqrt{d_k}$ ramène alors cette variance à 1 et limite le risque de scores trop dispersés pour le softmax. Ce facteur ne garantit pas l'absence de saturation avec des projections apprises : la [dérivation complète](attention-score-scaling.qmd#deriver-variance) explicite les hypothèses et les limites. L'entrée $S$ et la sortie $S'=S/\sqrt{d_k}$ ont toutes deux la forme $T\times T$.
+On divise chaque score par $\sqrt{d_k}$. Si les composantes $q_i$ et $k_i$ sont centrées, de variance unitaire et indépendantes au sein de chaque paire, et si ces paires sont indépendantes entre dimensions, la variance de $q\cdot k$ croît comme $d_k$ ; la division par $\sqrt{d_k}$ ramène alors cette variance à 1 et limite le risque de scores trop dispersés pour le softmax. Ce facteur ne garantit pas l'absence de saturation avec des projections apprises : la [dérivation complète](attention-score-scaling.qmd#deriver-variance) explicite les hypothèses et les limites. L'entrée $S$ et la sortie $S'=S/\sqrt{d_k}$ ont toutes deux la forme $T\times T$.
 
 </details>
 
