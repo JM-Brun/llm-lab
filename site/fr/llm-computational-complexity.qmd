@@ -178,6 +178,43 @@ où $L$ est le nombre de couches, $B$ le nombre de séquences dans le batch, $T$
 
 Cette formule décrit la mémoire du cache, pas le coût total de l'inférence. Le cache évite de recalculer les clés et valeurs passées ; il ne supprime ni le parcours du contexte à chaque nouveau token ni les dépendances séquentielles du décodage.
 
+#### Adapter le calcul à l'architecture
+
+La formule précédente suppose que chaque couche conserve une paire de tenseurs K/V de même structure et le même nombre de positions. Pour comparer des architectures différentes, il faut sommer les contributions des couches qui ajoutent effectivement des données à un cache croissant.
+
+Pour une couche GQA standard en BF16 :
+
+\[
+m_{\text{token,couche}}=2\,n_{KV}\,d_{head}\times 2\ \text{octets}.
+\]
+
+Le premier facteur 2 compte K et V ; le second correspond aux deux octets par élément BF16. GQA réduit donc le coût en diminuant le nombre de têtes KV, sans réduire le nombre de têtes de requête.
+
+Avec *Multi-head Latent Attention* (MLA), la représentation conservée est différente : un latent KV compressé et une composante de clé rotative. Pour la représentation compacte décrite par Raschka :
+
+\[
+m_{\text{token,couche}}=
+(r_{KV}+d_{\text{rope}})\times 2\ \text{octets}.
+\]
+
+Le nombre de têtes de requête n'apparaît plus dans cette formule. Une implémentation qui développe le latent en tenseurs K et V complets peut toutefois avoir une empreinte différente.
+
+Pour une architecture hybride, on additionne uniquement les couches qui alimentent un cache croissant, chacune avec sa propre règle de rétention :
+
+\[
+M_{KV}=B\sum_{l\in\mathcal C}
+m_{l,\text{token}}\,T_l,
+\]
+
+où \(\mathcal C\) est l'ensemble des couches productrices de cache et \(T_l\) le nombre de tokens conservés par la couche \(l\). Une fenêtre glissante modifie \(T_l\), pas le coût par token de la couche. Le partage inter-couches peut réduire le nombre de couches qui ajoutent des tenseurs ; des clés et valeurs unifiées changent le nombre de tenseurs stockés.
+
+**Attention :** une couche récurrente ou linéaire qui ajoute 0 octet par token à un KV cache croissant conserve tout de même un état d'inférence. « 0 B/token » ne signifie pas « 0 mémoire ». De même, ces formules décrivent une représentation logique ; l'implémentation peut développer les tenseurs ou ajouter des buffers.
+
+Exemples BF16 publiés dans la galerie : Qwen3 8B (GQA) : 144 KiB/token ; DeepSeek V3 (MLA) : environ 68,6 KiB/token ; Qwen3-Next 80B-A3B : 24 KiB/token pour ses 12 couches d'attention complète sur 48 couches de décodeur.
+
+[Calculateur interactif de mémoire de Raschka](https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/) — à lire comme une comparaison de charges utiles logiques, et non comme une garantie de dimensionnement GPU.
+
+
 Ce tableau donne des tendances, pas un benchmark. Constantes, dimensions, bande passante, qualité, batch et matériel peuvent inverser un classement pratique.
 
 ## 10. Règles de lecture à retenir
