@@ -47,8 +47,6 @@ Un modèle attribue une probabilité au prochain token. Une prédiction élevée
 Sur petit écran, faites défiler horizontalement pour comparer les cinq notions.
 :::
 
-
-
 La base du logarithme fixe l'unité : base 2 = bits ; logarithme naturel = nats.
 
 ## L'identité fondamentale
