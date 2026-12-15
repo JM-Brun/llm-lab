@@ -1815,7 +1815,7 @@ def render_global_conceptual_skeleton(
                         f'<li data-transition-id="{escape(transition.id, quote=True)}">',
                         (
                             f'<strong> {arrow} '
-                            f'<a href="#guided-stage-{target_href}">{target_title}</a></strong>'
+                            f"<a href=\"#guided-stage-{target_href}\">{target_title}</a></strong>"
                         ),
                         f"<p>{purpose}</p>",
                         direction_note,
