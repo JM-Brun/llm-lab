@@ -162,7 +162,7 @@ Le cadre éditorial à trois niveaux est maintenant appliqué aux **20 leçons c
 | In-context learning, context engineering | Destination evidence — batch 6 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
 | Vraisemblance, loss, gradients, training loop | Destination evidence — batch 7 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
 
-**Statut :** couverture documentaire 20/20 préparée dans des PR ouvertes ; aucune de ces PR n'est réputée fusionnée par cette mention. Les ajouts n'impliquent pas que chaque leçon doive recevoir un nouvel encadré : lorsque les trois niveaux sont déjà présents, le dossier consigne leur valeur et la règle de non-régression.
+**Statut :** couverture documentaire 20/20 représentée par les changements référencés ci-dessus ; le statut de fusion ou de clôture de chaque PR reste celui affiché sur GitHub. Cette matrice ne déduit pas une fusion de la seule présence d'une référence. Les ajouts n'impliquent pas que chaque leçon doive recevoir un nouvel encadré : lorsque les trois niveaux sont déjà présents, le dossier consigne leur valeur et la règle de non-régression.
 
 **Validation encore distincte :** rendu Quarto final, vérification des ancres déployées, revue visuelle FR/EN et mobile, accessibilité clavier/lecteur d'écran et validation par des apprenants. La couverture des dossiers ne vaut pas preuve de ces résultats.
 
