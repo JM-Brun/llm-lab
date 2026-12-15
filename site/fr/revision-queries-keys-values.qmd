@@ -27,6 +27,7 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-queries-keys
 ## À retenir {#revision-essentials}
 
 - Une tête d’auto-attention projette chaque état en requête Q, clé K et valeur V au moyen de matrices apprises.
+- **Pourquoi trois projections ?** Q et K apprennent les deux vues comparées pour déterminer les poids ; V apprend séparément le contenu transmis. Le poids dit **combien** une position contribue, V dit **quel vecteur** elle apporte.
 - Pour une position donnée, la requête est comparée aux clés des positions accessibles. Le score contribue au poids attribué à chaque position.
 - La sortie est obtenue en combinant les valeurs avec ces poids. Les clés interviennent dans la comparaison, les valeurs dans le contenu agrégé.
 
