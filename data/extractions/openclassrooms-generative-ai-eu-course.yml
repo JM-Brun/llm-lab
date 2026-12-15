@@ -64,7 +64,7 @@ pedagogical_model:
       - "Transformer training-time parallelism and autoregressive inference"
 items:
   - id: openclassrooms-generative-ai-eu-course:accessible-transformer-explanation
-    kind: teaching-pattern
+    kind: teaching-sequence
     summary: "The course offers a short explanatory progression from tokenization and vector representations to attention and Transformer families, followed by a communication task for a non-technical audience."
     locator: {type: section, value: "Comprenez le fonctionnement de l'IA générative; À vous de jouer; En résumé", label: "Comprenez le fonctionnement de l'IA générative"}
     evidence:
