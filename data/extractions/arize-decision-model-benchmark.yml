@@ -1,0 +1,122 @@
+schema_version: 1
+source_id: arize-decision-model-benchmark
+
+items:
+  - id: arize-decision-model-benchmark:benchmark-design
+    kind: benchmark
+    summary: "Arize compares eight decision models across three tasks: hallucination detection on 2,675 RAGTruth rows, 13 Phoenix evaluator suites with 655 labelled cases, and 52 agent tool/skill routing decisions. Cloud APIs and local models are separated into different conferences; accuracy, latency and cost per 1,000 decisions determine progression, with model-specific cutoffs tuned on one data half and scored on the other."
+    locator:
+      type: section
+      value: "The decision models we benchmarked; The rules of the house"
+      label: "Model roster and evaluation protocol"
+    evidence:
+      kind: benchmark-methodology
+      confidence: context-dependent
+      scope: "The October 2026 Arize article and its stated benchmark protocol."
+      assumptions: []
+      limitations:
+        - "The complete harness and case-level result files were not independently inspected."
+        - "The benchmark is an industry evaluation, not a peer-reviewed controlled study."
+        - "The local-versus-cloud split avoids a direct latency comparison across deployment modes but does not make all other system differences disappear."
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [inference-efficiency, probabilistic-foundations-training]
+      tags: [topic:decision-model-benchmark, topic:ragtruth, topic:phoenix-evaluators, topic:agent-routing]
+      concept_ids: [held-out-evaluation, calibration, sequential-decision-theory]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, calibration, sequential-decision-theory]
+
+  - id: arize-decision-model-benchmark:cross-model-results
+    kind: result
+    summary: "The article reports Jev 1.13 at 85.5% balanced accuracy on RAGTruth, 91.1% on Phoenix evaluators and 49/52 routing decisions; Kev 9B at 76.8%, 88.7% and 48/52; and Clef 27B at 85.2%, 91.5% and 50/52. On the RAGTruth task Jev's p50 latency is 0.08 seconds and listed cost is $0.045 per 1,000 decisions; Kev's local p50 is 1.03 seconds and no incremental API charge is reported. The metrics come from different tasks and deployment settings and must not be collapsed into one global ranking."
+    locator:
+      type: section
+      value: "Full benchmark results: The case for Clef 27B"
+      label: "Consolidated model results table"
+    evidence:
+      kind: reported-benchmark-results
+      confidence: context-dependent
+      scope: "The article's held-out RAGTruth half, 655 Phoenix evaluator cases and 52 routing decisions."
+      assumptions: []
+      limitations:
+        - "Balanced accuracy, Phoenix evaluator accuracy and routing counts have different denominators and task definitions."
+        - "The 52-case routing set is small; one case changes accuracy by about two percentage points."
+        - "Local latency values are measured on one MacBook Pro M4 Max and are not directly comparable with hosted API latencies."
+        - "The local 'zero cost' figures exclude hardware acquisition, depreciation, electricity and operational overhead."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:benchmark-results, topic:latency, topic:inference-cost]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation]
+
+  - id: arize-decision-model-benchmark:wording-polarity-sensitivity
+    kind: result
+    summary: "On 1,338 RAGTruth test rows, Arize asks equivalent questions with opposite polarity: whether every claim is supported, and whether a response contains an unsupported claim. Jev, Clef and OpenAI remain near the same ROC AUC, while Kev 9B falls from 0.85 to 0.54; Liquid d1 falls from 0.92 to 0.17. This indicates severe sensitivity to question formulation for several tested systems."
+    locator:
+      type: section
+      value: "The twist: ask the question the wrong way and most models flip"
+      label: "Equivalent-polarity robustness test"
+    evidence:
+      kind: counterfactual-prompt-test
+      confidence: context-dependent
+      scope: "The same 1,338 RAGTruth rows under two logically equivalent question formulations."
+      assumptions: []
+      limitations:
+        - "The test probes one specific polarity transformation and does not exhaust semantic paraphrase robustness."
+        - "The results are author-reported and were not independently reproduced."
+        - "AUC values near 0.5 or below indicate loss or inversion of ranking behavior for this test; they are not overall benchmark accuracy."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:prompt-robustness, topic:polarity-invariance, topic:hallucination-detection]
+      concept_ids: [held-out-evaluation, calibration]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, calibration]
+
+  - id: arize-decision-model-benchmark:comparison-caveats
+    kind: limitation
+    summary: "The article notes that OpenAI Decisions received labelled text sections rather than the named-field request format used by most other models, which may affect its result. The routing test contains only 52 cases, and local latency is measured on one MacBook Pro M4 Max while cloud latency includes network calls. The benchmark's tournament framing also selects winners by pairwise rules, so the complete tables and task-specific results are more informative than the bracket outcome."
+    locator:
+      type: section
+      value: "The rules of the house; Grand final; Which decision model should you choose?"
+      label: "Methodological qualifications"
+    evidence:
+      kind: author-stated-limitation
+      confidence: well-supported
+      scope: "The benchmark's own description of its request formats, sampling and deployment environments."
+      assumptions: []
+      limitations:
+        - "No independent access to the full evaluation harness or raw item-level outputs was available."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:benchmark-methodology, topic:external-validity, topic:deployment-comparison]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation]
+
+  - id: arize-decision-model-benchmark:deployment-conclusion
+    kind: claim
+    summary: "Arize's practical conclusion is conditional rather than a universal model ranking: Jev is preferred when the user wants a hosted API, while Kev is a self-hosting option. The article's strongest general warning is to test both equivalent phrasings of a decision question before trusting a model as a judge or agent router."
+    locator:
+      type: section
+      value: "Which decision model should you choose?; Your turn on the runway"
+      label: "Operational recommendation"
+    evidence:
+      kind: author-interpretation
+      confidence: context-dependent
+      scope: "The article's conclusion based on its three benchmark tasks and deployment conditions."
+      assumptions: []
+      limitations:
+        - "The recommendation is tied to the models, prices, versions and hardware in the October 2026 snapshot."
+        - "The phrasing-robustness check is a useful diagnostic, not a complete safety or reliability evaluation."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:deployment-choice, topic:prompt-robustness, topic:decision-models]
+      concept_ids: [held-out-evaluation, calibration, sequential-decision-theory]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, calibration, sequential-decision-theory]
