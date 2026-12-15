@@ -4,6 +4,8 @@ source_id: jared-palmer-kev-github
 items:
   - id: jared-palmer-kev-github:pointer-readout-architecture
     kind: architecture
+    disposition: case-study
+    disposition_rationale: "The pointer head is used as the concrete open implementation of a task-specific option readout."
     summary: "Kev reuses a causal Qwen language-model backbone in a prefill-only decision path. A pointer head scores each option's closing-token hidden state against the question's final-token hidden state; softmax normalizes the option scores."
     locator:
       type: section
@@ -27,6 +29,8 @@ items:
 
   - id: jared-palmer-kev-github:question-isolation-and-state-reuse
     kind: mechanism
+    disposition: case-study
+    disposition_rationale: "The row-based question-isolation mechanism is used to contrast hybrid Gated DeltaNet backbones with joint causal prompts."
     summary: "Kev represents each question as an independent row containing the shared state and that question. On Qwen3.5/3.8, whose Gated DeltaNet layers do not obey attention masks, this row-based execution enforces exact question isolation while the server reuses the computed state cache across questions. The benchmark forward path repeats the state per question and is reported to match the cached path to fp32 rounding."
     locator:
       type: section
@@ -53,6 +57,8 @@ items:
 
   - id: jared-palmer-kev-github:training-recipe-and-data
     kind: method
+    disposition: defer
+    disposition_rationale: "Training-data composition and recipe details are outside the bounded output-interface and robustness question."
     summary: "Kev-0.8B, 4B and 9B are trained from Qwen3.5 base models with rank-16 LoRA adapters and a pointer head, using cross-entropy over typed options. The documented base set combines public datasets with generated policy and rule examples, followed by task-specific document/skill stages. Kev-27B uses a post-trained Qwen3.8 base and full-weight fine-tuning instead of the adapter recipe."
     locator:
       type: section
@@ -77,6 +83,8 @@ items:
 
   - id: jared-palmer-kev-github:benchmark-design-and-transfer-results
     kind: benchmark
+    disposition: case-study
+    disposition_rationale: "The evaluation metrics and development-versus-test caveat support the discussion of evidence scope and selective utility."
     summary: "Kev publishes frozen evaluation suites with manifests and checksums, separates held-out examples from trained source families from transfer to never-trained sources, and reports accuracy, Brier score, calibration error, confident-error rate, selective coverage at a fixed error budget, option-order sensitivity and question isolation. Its README reports Jev only on development splits for the headline new-source comparison, not on the corresponding test split."
     locator:
       type: section
@@ -102,6 +110,8 @@ items:
 
   - id: jared-palmer-kev-github:temperature-calibration-and-selective-use
     kind: mechanism
+    disposition: case-study
+    disposition_rationale: "Temperature scaling and workload-specific threshold validation support the distinction between calibration and application policy."
     summary: "Each Kev checkpoint stores a fitted temperature that is applied to its option scores at load time. Temperature scaling changes probability sharpness but not the winning option. The README reports different calibration procedures across model sizes and recommends validating thresholds on the user's own workload; even the stronger Kev checkpoints automate a smaller share of new-source decisions at a 5% error budget than Jev."
     locator:
       type: section
@@ -126,6 +136,8 @@ items:
 
   - id: jared-palmer-kev-github:document-length-and-order-limitations
     kind: limitation
+    disposition: defer
+    disposition_rationale: "Context-length and knowledge-transfer limitations are retained for a later implementation-focused comparison."
     summary: "Kev's serving limit of 65,536 state tokens is not the same as a validated context length or a training-length guarantee. The model cards distinguish trained lengths from measured accuracy retention. The repository also reports option-order sensitivity and weaker transfer on knowledge-heavy tasks, illustrating that structural question isolation does not guarantee semantic robustness."
     locator:
       type: section
@@ -149,6 +161,8 @@ items:
 
   - id: jared-palmer-kev-github:option-order-robustness-controls
     kind: mechanism
+    disposition: case-study
+    disposition_rationale: "The optional permutation-KL and option-isolation controls are used to distinguish option-order robustness from question isolation."
     summary: "Kev separates question isolation from option-order robustness. Its training code can add a symmetric KL penalty between predictions under two option permutations (--perm_kl), but this objective defaults to zero. An optional option_isolation mode makes option spans independent sub-branches with shared position IDs, yielding permutation invariance by construction; it also defaults off and is rejected for hybrid Gated DeltaNet backbones. The released README still warns that option order can change answers."
     locator:
       type: section
