@@ -45,10 +45,15 @@ flowchart TB
   D --> G["Génération : sélectionner un token"]
   G --> R["Réinjecter dans le contexte"]
   R --> C
-  D --> T["Scoring : lire la probabilité d'une cible observée"]
-  T --> L["Log-vraisemblance / NLL"]
-  L --> E["Évaluation : agréger sur un jeu tenu à l'écart"]
-  L --> O["Apprentissage : loss agrégée"]
+  D --> T["Cible observée : lire sa probabilité"]
+  T --> LP["Log-probabilité par token"]
+  LP --> SL["Somme : log-vraisemblance de séquence"]
+  SL --> SC["Score de la séquence"]
+  LP --> NLL["Opposé : NLL par token"]
+  NLL --> ER["Agrégation sur données tenues à l'écart"]
+  ER --> E["Métriques : NLL moyenne, perplexité"]
+  NLL --> TR["Agrégation sur lot d'entraînement"]
+  TR --> O["Loss d'entraînement"]
   O --> B["Rétropropagation : gradients"]
   B --> U["Optimiseur : mise à jour de θ"]
   U --> P
@@ -78,7 +83,7 @@ $$
 =\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t}).
 $$
 
-Le score dépend du modèle, du tokenizer, du préfixe et de la continuation évaluée. Il ne s'agit pas de demander au modèle de choisir le token : on mesure la probabilité qu'il attribue à un token déjà donné.
+Le score dépend du modèle, du tokenizer, du préfixe et de la continuation évaluée. Le diagramme distingue maintenant deux agrégations : la somme des log-probabilités donne la log-vraisemblance d'une séquence ; l'opposé de chaque log-probabilité donne la NLL par token, agrégée séparément pour l'évaluation et pour l'apprentissage. Il ne s'agit pas de demander au modèle de choisir le token : on mesure la probabilité qu'il attribue à un token déjà donné.
 
 ### 3. Évaluer : agréger des scores sans apprendre
 
