@@ -452,7 +452,7 @@ The inspected [embedding-space](../../site/fr/embedding-space.qmd) lesson establ
 - high retained variance does not prove semantic faithfulness;
 - distances in the projection need not preserve all original-space distances.
 
-**Disposition:** candidate optional Practice experiment only; no new core lesson or prerequisite. The extraction is recorded in `data/extractions/openclassrooms-iot-data-science-course.yml`. The notebook, dataset, video and figures remain uninspected and the experiment has not been executed.
+**Disposition:** candidate optional Practice experiment only; no new core lesson or prerequisite. The extraction is recorded in `data/extractions/openclassrooms-data-science-iot-course.yml`. The notebook, dataset, video and figures remain uninspected and the experiment has not been executed.
 
 ## 16. Generative AI for citizens and older NLP course
 
@@ -519,3 +519,11 @@ This is a bounded comparison against the existing project-level evidence, not a 
 ### Crosswalk disposition
 
 The OpenClassrooms tranche contributes source-local teaching models and a bounded RAG Practice extension, not a new core route. The remaining differentiating candidates are PCA visualization and the Word2Vec experiment; both remain deferred until a specific learner task, reproducible data and a maintainable bilingual activity are established. Revisit only when those conditions or the upstream course evidence materially change.
+
+
+### Synchronisation et correction du contrôle — 2026-12-15
+
+- Synchronisation de la branche avec les trois commits récents de `main`, en conservant les neuf nouveaux enregistrements du PR et les trois enregistrements ajoutés sur `main` (`data/sources.yml` contient désormais 208 sources, sans identifiant dupliqué).
+- Correction du nom du fichier d'extraction PCA pour respecter le contrat du validateur : `data/extractions/openclassrooms-data-science-iot-course.yml` correspond à `source_id: openclassrooms-data-science-iot-course`.
+- Le premier passage CI a révélé cette incohérence de nommage. Le fichier a été renommé ; une nouvelle exécution CI et Quarto est en cours sur le commit `e3bb29eab9397767d36abc66780ba0bce650da40`.
+- Le PR est désormais synchronisé avec `main` et GitHub le déclare fusionnable. Ne pas considérer les contrôles comme réussis avant la fin des nouveaux runs.
