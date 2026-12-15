@@ -12,7 +12,7 @@
 | Levy & Goldberg (2014), [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper_files/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) | `embeddings-deep-dive.qmd` | Pont mathématique entre cooccurrences, objectif SGNS et factorisation implicite de PMI décalé ; distinction PMI/MI/PPMI/SPPMI et poids des paires fréquentes. | Source canonique, quatre items atomiques et bloc optionnel FR/EN intégrés ; hypothèses du décalage PMI explicitées. Scan partiel : figures non inspectées visuellement, code non exécuté, aucune expérience reproduite. |
 | Radford et al. (2019), [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) | `tokenization-strategies.qmd`, renvoi depuis `text-data.qmd` | Cas GPT-2 du byte-level BPE : vocabulaire de base, pré-tokenisation et contraintes de fusion influençant fragmentation/compression. | Cas d'étude bref à arbitrer ; distinguer BPE générique des choix propres à GPT-2. |
 | Shaw, Uszkoreit & Vaswani (2018), [Self-Attention with Relative Position Representations](https://aclanthology.org/N18-2074/) | `positional-encoding-mechanisms.qmd` | Les représentations relatives peuvent intervenir à la fois dans la compatibilité Q–K et dans l'agrégation des valeurs ; distances relatives tronquées. | Vérification effectuée le 2026-12-15 : équations (3)–(5), clipping et portée expérimentale comparés au PDF éditeur et aux pages/diagrammes FR/EN. Les deux points d'insertion sont correctement décrits ; aucune correction éditoriale nécessaire. Le statut de scan reste partiel (pas de reproduction du code/expériences). |
-| Elhage et al. (2021), [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/) | `queries-keys-values-advanced.qmd` | Regroupement analytique des projections en chemins QK (motif d'attention) et OV (transformation du contenu transmis) ; composition des têtes. | Insertion FR préparée, non intégrée. Enregistrer la source séparément d'Olsson (2022), créer l'extraction, adapter les équations à la convention vecteur-ligne et expliciter la limite attention-only. |
+| Elhage et al. (2021), [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html) | `queries-keys-values-advanced.qmd` | Regroupement analytique des projections en circuits QK (compatibilité pré-softmax) et OV (transfert du contenu) ; composition Q/K/V entre têtes. | Source distincte d'Olsson (2022), quatre items extraits et bloc bilingue proposés dans le draft [PR #2363](https://github.com/JM-Brun/llm-lab/pull/2363). Équations adaptées à la convention vecteur-ligne ; périmètre attention-only et limites explicités. Scan partiel : pas de reproduction du code/expériences. |
 | Jurafsky & Martin (2026), [Speech and Language Processing, 3rd ed. draft](https://web.stanford.edu/~jurafsky/slp3/) | `vraisemblance.qmd`, renvois vers `cross-entropy.qmd` | Chaîne règle du produit → log-vraisemblance → NLL/perplexité ; sensibilité au tokenizer ; précautions d'évaluation (contamination, réutilisation du test set). | Le noyau mathématique est déjà présent. Évaluer une remarque courte sur le protocole de test, sans transformer la leçon en chapitre de benchmark. Version consultée : draft du 6 janvier 2026. |
 
 ## 2. Précisions scientifiques à préserver
@@ -66,13 +66,13 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - Six sources ciblées comparées à leurs destinations pédagogiques.
 - Contributions nouvelles, éléments déjà couverts et frontières Understand/Deepen distingués.
 - Bloc optionnel Levy–Goldberg intégré en FR/EN dans le Deepen ; hypothèses du décalage PMI, bruit et distinctions PMI/MI/PPMI/SPPMI explicités.
-- Proposition française d'insertion Elhage QK/OV rédigée.
+- Bloc QK/OV, composition et limites du cadre intégré en FR/EN dans le PR #2363 ; la source 2021 est enregistrée séparément d'Olsson 2022.
 - Précautions de notation, d'hypothèses et de portée scientifique explicitées.
 - Dossiers Q/K/V et extractions Olsson/Conmy déjà présents repérés.
 - Bengio et al. (2003) : absence du catalogue confirmée ; source et trois items atomiques ajoutés dans le draft [PR #2356](https://github.com/JM-Brun/llm-lab/pull/2356), avec statut de scan partiel. Le lien existait déjà dans les deux pages Deepen `embeddings-deep-dive`; aucun doublon n'a été ajouté dans la page Understand `language-representation`.
 - Shaw et al. (2018) : équations (3)–(5), vecteurs relatifs côté clé/valeur, fonction de clipping et portée des résultats WMT 2014 vérifiés contre le PDF éditeur ; pages et diagrammes FR/EN contrôlés. Les contenus concordent, donc aucune modification de page n'est justifiée. Le scan reste partiel : aucun code ni résultat expérimental n'a été reproduit.
 
-**Limite de statut :** les insertions Levy–Goldberg et Elhage restent des drafts. L'enregistrement et l'extraction Bengio sont déjà intégrés à `main` via le PR #2356. Le présent changement intègre également la source et l'extraction Levy–Goldberg ainsi que son bloc optionnel bilingue. Elhage reste à préparer. Ce compte rendu ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
+**Limite de statut :** les insertions Levy–Goldberg et Elhage restent des drafts. L'enregistrement et l'extraction Bengio sont déjà intégrés à `main` via le PR #2356. Le présent changement intègre également la source et l'extraction Levy–Goldberg ainsi que son bloc optionnel bilingue. La source et l'extraction Elhage ainsi que les pages QK/OV bilingues sont intégrées dans le PR #2363 ; validation build/merge à effectuer. Ce compte rendu ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
 
 ## 4. Travail restant
 
@@ -81,13 +81,13 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - [ ] Vérifier chaque source dans `data/sources.yml` : identité, URL canonique, version/date, statut de scan, licence et relations explicites vers les pages.
 - [x] Bengio (2003) : absence du catalogue confirmée ; source canonique enregistrée et extraction créée.
 - [x] Levy–Goldberg (2014) : source canonique et quatre items atomiques enregistrés ; scan partiel explicite.
-- [ ] Elhage (2021) : enregistrer séparément d'Olsson (2022) et créer une extraction distinguant QK, OV, composition des têtes et limites du cadre.
+- [x] Elhage (2021) : source distincte d'Olsson (2022) et quatre items atomiques enregistrés ; scan partiel explicite.
 - [x] Shaw (2018) : réutiliser les données existantes ; équations, locateurs et statuts vérifiés sans rescanner inutilement.
 
 ### P1 — Décisions éditoriales
 
 - [x] Levy–Goldberg : bloc optionnel intégré dans les pages Deepen FR/EN avec hypothèses, distinction PMI/MI/PPMI/SPPMI et distribution négative.
-- [ ] Elhage : intégrer dans la page Deepen FR/EN avec conventions matricielles et limite attention-only.
+- [x] Elhage : bloc QK/OV et composition intégré en FR/EN avec convention vecteur-ligne et limite attention-only ; build/merge à valider.
 - [x] Shaw : tableau et équations FR/EN vérifiés ; aucune omission ne justifie une modification de page.
 - [ ] GPT-2 : arbitrer l'ajout d'un bref cas byte-level BPE dans la page de stratégies de tokenisation.
 - [ ] Jurafsky–Martin : déterminer si la remarque contamination/test set appartient à la page vraisemblance ou à une destination d'évaluation existante.
