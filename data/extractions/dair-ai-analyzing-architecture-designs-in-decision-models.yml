@@ -32,6 +32,14 @@ pedagogical_model:
         kind: model-component
         description: "Task-specific readout that scores the available options."
         locator: "Indexed opening summary"
+      - id: src-option-logits
+        kind: intermediate-output
+        description: "Unnormalized scores associated with the allowed options."
+        locator: "Indexed opening summary; technical detail cross-checked against the primary paper"
+      - id: src-option-normalization
+        kind: operation
+        description: "Normalization that converts option scores into a probability distribution."
+        locator: "Primary-paper cross-check; inferred in this partial article reconstruction"
       - id: src-option-distribution
         kind: output
         description: "Probability distribution over the options of each question."
@@ -54,8 +62,20 @@ pedagogical_model:
         to: src-readout
         inferred: true
       - from: src-readout
-        type: produces-scores-over
-        to: src-closed-options
+        type: produces
+        to: src-option-logits
+        inferred: true
+      - from: src-closed-options
+        type: constrains
+        to: src-option-logits
+        inferred: true
+      - from: src-option-logits
+        type: normalized-by
+        to: src-option-normalization
+        inferred: true
+      - from: src-option-normalization
+        type: produces
+        to: src-option-distribution
         inferred: true
       - from: src-option-distribution
         type: consumed-by
