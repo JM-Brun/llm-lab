@@ -1,0 +1,221 @@
+---
+title: "Typed decisions: specialized readouts for LLMs"
+subtitle: "Option spaces, prompt regimes, output heads, and calibration"
+description-meta: "Studies typed-decision models: finite option spaces, specialized readouts, prompt regimes, calibration, and controlled experimental results."
+lang: en
+keywords: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:en", "status:published"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/typed-decision-models"
+summary: "Studies how a language-model backbone can produce a distribution over a task-defined option set through a specialized decision readout."
+scope: "Advanced deep dive into typed-decision models and the controlled study by Rastogi and Saravia. It does not replace the autoregressive prediction path of the main learning route."
+purpose: "Distinguish backbone, prompt regime, readout, option logits, normalization, calibration, and application policy; interpret experimental results without overgeneralizing them."
+suggested_route:
+  previous: null
+  next: null
+domain: "architectures-mechanisms"
+hierarchy:
+  parents: ["en/deepen"]
+  children: []
+related: ["en/logits", "en/probabilities", "en/generation"]
+tags: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:en", "status:published"]
+-->
+
+# A different output interface for a language model
+
+An LLM does not have to answer every task by generating a sentence. Some systems need a judgement that software can consume directly: checking whether an answer follows a policy, deciding whether a passage supports an answer, choosing a category, or assigning a score on a predefined scale.
+
+A **typed-decision model** receives a state (often text), one or more typed questions, and a finite set of options for each question. It returns a probability distribution over those options rather than a free-form answer in tokens.
+
+::: {.callout-note}
+**Scope.** This page studies a family of structured-prediction interfaces through the controlled study by Rastogi and Saravia. It is not a new stage in the Understand route and does not modify the autoregressive GPT built in Build.
+:::
+
+## 1. Define the decision space
+
+Let:
+
+- $s$ be the state to evaluate;
+- $q_j$ be question $j$;
+- $\mathcal O_j$ be the set of options allowed for that question;
+- $K_j=|\mathcal O_j|$ be the number of options.
+
+The interface can support several question types:
+
+| Type | Question | Answer space |
+|---|---|---|
+| *null* | Is the proposition true? | Yes / no |
+| *choice* | Which category best describes the state? | A closed list of options |
+| *score* | Which level matches a rubric? | Ordered scale levels |
+
+For each question, the decision head produces a score vector:
+
+$$
+\mathbf z_j=(z_{j1},\ldots,z_{jK_j})\in\mathbb R^{K_j}.
+$$
+
+A softmax, optionally divided by a temperature $T_j$, gives a distribution over only that question's options:
+
+$$
+p_{jk}=\frac{\exp(z_{jk}/T_j)}
+{\sum_{\ell=1}^{K_j}\exp(z_{j\ell}/T_j)}.
+$$
+
+The most likely decision is the argmax, but the full distribution preserves information that the final choice alone would discard: the gaps between options and the distribution's concentration.
+
+```{mermaid}
+flowchart LR
+    A["State + question + options"] --> B["Prompt"]
+    B --> C["Language-model backbone"]
+    C --> D["Contextual hidden states"]
+    D --> E["Specialized readout"]
+    E --> F["K_j option logits"]
+    F --> G["Softmax / calibration"]
+    G --> H["Structured distribution"]
+    H --> I["Application policy"]
+```
+
+The diagram describes the functional contract. Depending on the readout, options are represented by token codes, hidden states of their spans, or pooled representations; the internal path is not identical across models.
+
+## 2. Do not conflate two output spaces
+
+In canonical GPT, the final projection produces a logit for **every token in the vocabulary**. At a given position, the vector belongs to $\mathbb R^V$; softmax defines the next-token distribution.
+
+A typed-decision model instead produces a score for **every option in the question**. Its vector belongs to $\mathbb R^{K_j}$; softmax is restricted to that finite set.
+
+| | Autoregressive GPT | Typed decision |
+|---|---|---|
+| Ranked objects | Vocabulary tokens | Options in a question |
+| Dimension | $V$ | $K_j$ |
+| Distribution | Next token conditioned on the prefix | Option conditioned on the state and question |
+| Consumed output | A selected token, then fed back into context | A structured distribution, then an optional application rule |
+
+The vocabulary may contain codes such as A, B, or C. A readout can therefore reuse the corresponding rows of the language-model head: this is the **LM-letter readout** studied for Nimble. In this specific configuration, the code scores are next-token logits restricted to the allowed answer codes.
+
+That is not a general property of typed-decision models. Other readouts construct scores from the hidden states of questions and options, using learned projections or specialized modules. It would therefore be incorrect to describe every typed decision as a partial softmax over the LM head.
+
+Constrained JSON generation is yet another interface: the model generates a token sequence that may obey a schema, and a parser turns it into an object. A decision head directly returns scores over the options. Both approaches can produce structured objects, but their computations and guarantees are not the same.
+
+## 3. Two independent architectural choices
+
+The study separates two axes that comparisons between published models often confound. Jev, the closed model announced by TypeSafe, is not part of this controlled comparison: its architecture is unpublished.
+
+### Prompt regime
+
+- **One question per prompt:** the state is encoded again for each question. At inference, a causal backbone can share the state's key–value cache; during training, the repeated prefixes still incur a cost.
+- **All questions in one prompt:** the state, questions, and options are encoded in one pass. This can reduce cost, but it can also introduce dependencies between fields.
+
+With causal attention and an ordering in which the state comes before the questions, each later field can see the state and earlier fields. It cannot see fields that come after it. Shared computation therefore does not guarantee that each question is evaluated independently of the others.
+
+### Readout function
+
+| Readout studied | Principle | New parameters in the port at $H=1024$ |
+|---|---|---:|
+| LM-letter (Nimble) | Pretrained LM-head rows associated with answer codes | 0 |
+| Learned-letter (Decision 3.0) | Learned code rows, initialized from the LM head | 0.26 M |
+| Bilinear-MLP (Decision 1.0/2.0) | Compares a question state with option endpoint states | 1.05 M |
+| Joint schema (Clef) | Specialized head aggregating questions, options, and contextual evidence | 27.3 M |
+| Cosine (study) | Projects questions and options into a shared space, then compares their vectors | 0.53 M |
+
+These values belong to the implementations compared in the paper at hidden size $H=1024$; they are not universal constants. The three readouts originally designed for one question per prompt were adapted to the shared prompt for the controlled head comparison. Their execution cost was then charged in their native regime. This distinction matters when interpreting the tables.
+
+## 4. Example: the cosine readout
+
+The cosine readout illustrates a relatively small head that uses the backbone's contextual representations.
+
+In the study's default configuration, the model retrieves the final-token state of the question and the final-token state of each option. Two learned projections map them into a space of width $W$, followed by RMS normalization:
+
+$$
+\hat{\mathbf q}_j=
+\operatorname{RMSNorm}_q(W_q\mathbf u_j),
+\qquad
+\hat{\mathbf o}_{jk}=
+\operatorname{RMSNorm}_o(W_o\mathbf v_{jk}).
+$$
+
+The score for option $k$ is a scaled dot product:
+
+$$
+z_{jk}=\min(e^\theta,100)\,
+\frac{1}{\sqrt W}
+\hat{\mathbf q}_j^{\top}\hat{\mathbf o}_{jk}.
+$$
+
+With the initial normalization gains, this term corresponds to a scaled cosine similarity. The head does not directly compare two options with each other: each option is compared with its question. In a causal model, however, the representations still depend on the context already visible to the backbone.
+
+This mechanism illustrates the role of a specialized readout: it does not replace the backbone; it converts selected representations into scores suited to a defined task.
+
+## 5. Normalization is not calibration
+
+Softmax guarantees positive values that sum to one. It does not guarantee that the reported probabilities match observed frequencies.
+
+The study trains models with cross-entropy against target distributions, then fits a temperature on separate calibration data. It uses a global head temperature followed by a relative temperature per question type when enough examples are available. The prediction becomes:
+
+$$
+\mathbf p_j=
+\operatorname{softmax}
+\left(
+\frac{\mathbf z_j}
+{T_{\mathrm{head}}T_{\tau(j)}}
+\right).
+$$
+
+A positive temperature changes the distribution's concentration but leaves the argmax unchanged. Calibration can therefore improve confidence estimates without changing the ranking accuracy measured by accuracy.
+
+This correction has limits: one temperature shared by a question type cannot correct two sources that are miscalibrated in opposite directions. At least four properties should therefore remain distinct:
+
+1. **Type validity:** does the output belong to the allowed option space?
+2. **Accuracy:** does the selected option match the target?
+3. **Calibration:** do reported probabilities match observed frequencies?
+4. **Application policy:** what action should software take given the distribution and its error costs?
+
+A well-formed output is not necessarily accurate; a normalized distribution is not necessarily calibrated; a calibrated distribution does not by itself define the threshold for taking action.
+
+## 6. What the controlled study does—and does not—show
+
+Rastogi and Saravia re-implement five readouts on the same Qwen3-0.6B backbone, with the same fifteen public English sources, training recipe, and seed. Means are reported separately over fifteen *in-domain* sources and five *held-out* sources.
+
+| Readout | Head parameters | In-domain accuracy | Held-out accuracy |
+|---|---:|---:|---:|
+| Cosine | 0.53 M | 82.0% | 78.0% |
+| Joint schema | 27.3 M | 81.9% | 76.1% |
+| Bilinear-MLP | 1.05 M | 82.0% | 76.5% |
+| Learned-letter | 0.26 M | 81.3% | 76.4% |
+| LM-letter | 0 | 81.6% | 79.4% |
+
+Two readings are necessary:
+
+- **On the training-domain sources,** the five readouts are close: 81.3–82.0%. The cosine readout reaches accuracy comparable to the joint schema head with about 52 times fewer head parameters.
+- **On held-out sources,** the gaps are more visible. The LM-letter readout leads, largely because its uppercase answer codes match a prior learned during pretraining; replacing those codes with number words, lowercase letters, or symbols sharply reduces its advantage on Belebele.
+
+The study also compares prompt regimes while keeping the cosine head fixed: in-domain accuracy is 82.0% with one joint prompt and 81.9% with one prompt per question. The cost table reports 6.4 ms per row and 6.9 GPU-hours for the cosine readout with a joint prompt; the three other readouts evaluated in their native one-question-per-prompt regime range from 9.4 to 9.9 ms per row and from 17.4 to 17.8 GPU-hours. These measurements use one H100 and length-sorted batches; they are not universal speedup factors. Finally, the question-order sensitivity reported for the 27B model on coherence JevBench shows that a joint causal prompt can create dependencies between questions; training with shuffled questions did not remove the effect in that configuration.
+
+Finally, moving from Qwen3-0.6B to Qwen3-4B improves accuracy by about 4 points *in-domain* and 11 points *held-out* in the studied protocol. This supports the idea that the backbone can matter more than readout complexity in this experiment; it is not a universal scaling law. The 27B model's results use a different data mix and training setup, so they are not a direct extension of the controlled five-head comparison.
+
+::: {.callout-warning}
+**Important comparison limit.** The study does not provide a matched controlled comparison between these readouts and an LLM generating JSON followed by a parser, using the same backbone, data, training recipe, and evaluation protocol. The superiority of one interface over the other therefore remains an open experimental question.
+:::
+
+## 7. When is this interface useful?
+
+A typed decision is relevant when the task is stable, the answer space is known in advance, and software needs a distribution it can consume directly. It may avoid generating and parsing a complete textual answer.
+
+Free-form generation remains better suited when questions or possible answers are open-ended, when a natural-language explanation is part of the expected result, or when the schema changes frequently. A system can also combine both: a readout makes a decision, then a generative model explains or justifies it. That separation should be evaluated rather than assumed to be beneficial.
+
+The right question is therefore not “which head is best?” but: **what output contract does the task require, and what protocol can measure its reliability, cost, and errors?**
+
+## References and documentation limits
+
+- Rastogi, R. and Saravia, E., [*Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models*](https://arxiv.org/abs/2611.15592), arXiv:2611.15592, version 5, 1 December 2026. Primary source for definitions, architectures, and quantitative results.
+- Saravia, E., [*Analyzing Architecture Designs in Decision Models*](https://nlp.elvissaravia.com/p/analyzing-architecture-designs-in), DAIR.AI. Complementary framing source; its full body was not directly accessible during extraction. Experimental details on this page are therefore attributed to the research paper, not the summary.
+- [Cloudflare Workers AI — Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/) — documentation of use and interface contracts; it does not replace independent model evaluation.
+
+The reported results are the authors' results. The paper's figures, training artifacts, and experiments have not been independently reproduced.
+
+The reference lessons remain [Logits](logits.qmd) and [Output probabilities](probabilities.qmd). This deep dive extends their discussion of output interfaces without replacing them.
+
+::: {.language-switch}
+**Language:** [Français](../fr/typed-decision-models.qmd) · [English](typed-decision-models.qmd)
+:::
