@@ -255,7 +255,7 @@ def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarch
     assert "counter-increment: conceptual-stage" in styles
     assert ".conceptual-route-stage > summary:focus-visible" in styles
     assert re.search(
-        r"\\.conceptual-route-stage > summary\\s*\\{[^}]*\\bdisplay:\\s*block\\s*;",
+        r"\.conceptual-route-stage > summary\s*\{[^}]*\bdisplay:\s*block\s*;",
         styles,
         re.DOTALL,
     )
