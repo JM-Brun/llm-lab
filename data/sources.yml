@@ -9256,3 +9256,107 @@ sources:
       concepts: [optimizer, gradient, training-loop]
       audit_records:
         - docs/source-reviews/vincent-granville-minitwins-2026-12.md
+
+
+  - id: dair-ai-analyzing-architecture-designs-in-decision-models
+    title: "Analyzing Architecture Designs in Decision Models"
+    creators: ["Ritvik Rastogi", "Elvis Saravia"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.linkedin.com/pulse/analyzing-architecture-designs-decision-models-dair-ai-no5ie/"
+    publisher: "DAIR.AI / LinkedIn Pulse"
+    publication_date: "2026-12-09"
+    updated_date: null
+    language: en
+    version: "Author-controlled expanded mirror indexed; LinkedIn post itself not directly retrieved"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training, inference-efficiency]
+      tags:
+        - topic:typed-decision-models
+        - topic:structured-prediction
+        - topic:readout-head
+        - method:controlled-comparison
+      concept_ids: [output-projection, logits, softmax, next-token-prediction, contextualized-representation, calibration, cross-entropy, held-out-evaluation]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, experiment, pedagogy]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "User-provided LinkedIn Pulse URL and title."
+          - "DAIR.AI author-controlled Substack mirror search-index excerpt and newsletter archive entry; the archive lists the article on 2026-12-09."
+          - "Opening summary and framing cross-checked against the separate primary-study record for arXiv:2611.15592 v5."
+        limitations:
+          - "The LinkedIn article body was not directly accessible; its full text, figures, comments and linked references were not inspected."
+          - "The author-controlled mirror could not be opened directly in the current reader; only indexed content was available."
+          - "The 2026-12-09 date is verified on the DAIR.AI newsletter archive, not as the exact LinkedIn publication timestamp."
+          - "The article summarizes the same study as the arXiv paper and is not independent empirical corroboration."
+          - "No licence or permission to reproduce text or figures was established."
+    related:
+      pages: []
+      concepts: [output-projection, logits, softmax, next-token-prediction, contextualized-representation, calibration, cross-entropy, held-out-evaluation]
+      audit_records:
+        - docs/source-reviews/typed-decision-models-2026-12.md
+        - data/extractions/dair-ai-analyzing-architecture-designs-in-decision-models.yml
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592
+    title: "Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models"
+    creators: ["Ritvik Rastogi", "Elvis Saravia"]
+    source_type: paper
+    identifiers: {arxiv: "2611.15592", doi: "10.48550/arXiv.2611.15592"}
+    canonical_url: "https://arxiv.org/abs/2611.15592"
+    publisher: "arXiv"
+    publication_date: "2026-11-11"
+    updated_date: "2026-12-01"
+    language: en
+    version: "arXiv v5"
+    revision: "v5"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training, scale-research, inference-efficiency]
+      tags:
+        - topic:typed-decision-models
+        - topic:structured-prediction
+        - topic:readout-head
+        - topic:backbone-scaling
+        - topic:question-order-sensitivity
+        - method:controlled-comparison
+        - method:temperature-scaling
+      concept_ids: [output-projection, logits, softmax, next-token-prediction, contextualized-representation, calibration, cross-entropy, held-out-evaluation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, mathematical-derivation, experiment, benchmark]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv metadata and version history; v5 is dated 2026-12-01."
+          - "Text extracted from the v5 PDF mirror: abstract, sections 1–3.5, 4.1–4.4, 5.1–5.3, 6.1–6.3, and 7–9."
+          - "Selected equations, tables and text-extracted figure descriptions, including Tables 1, 3–8 and 12; calibration and question-order results."
+        limitations:
+          - "The canonical arXiv landing page was used for identity and version metadata; the PDF text was retrieved through a third-party mirror because direct PDF access was unavailable in the current reader."
+          - "Figures were not visually inspected as image assets; text-extracted captions and diagram descriptions are not a visual audit."
+          - "Appendices, supplementary files, source code, model artifacts and datasets were not exhaustively inspected or independently reproduced."
+          - "The paper is a preprint; its empirical results are reported by the authors and have not been independently replicated here."
+          - "No licence or permission to reproduce paper figures was established; retain link-only handling."
+    related:
+      pages: []
+      concepts: [output-projection, logits, softmax, next-token-prediction, contextualized-representation, calibration, cross-entropy, held-out-evaluation]
+      audit_records:
+        - docs/source-reviews/typed-decision-models-2026-12.md
+        - data/extractions/rastogi-saravia-small-heads-strong-decisions-2611-15592.yml

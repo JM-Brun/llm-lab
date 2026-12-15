@@ -1,0 +1,88 @@
+# Typed-decision models — source extraction report
+
+**Date:** 2026-12-15  
+**Phase:** A — source registration and extraction only  
+**Tracking issue:** [LLM Lab #2310](https://github.com/JM-Brun/llm-lab/issues/2310)
+
+## Scope and status
+
+Two distinct works have been registered: the DAIR.AI article requested through LinkedIn, and the primary research paper to which it refers. They are linked by provenance but are not treated as independent empirical evidence.
+
+No learner-facing page, canonical concept, concept relation, guided route, Build path, or computational-graph record is changed in this phase.
+
+## Source inspection
+
+| Source | Identity/version | Inspected | Status |
+|---|---|---|---|
+| DAIR.AI, *Analyzing Architecture Designs in Decision Models* | LinkedIn Pulse post; author-controlled Substack mirror | LinkedIn title/URL, indexed opening summary and DAIR.AI newsletter archive; opening framing cross-checked against the paper | Partial |
+| Rastogi & Saravia, *Small Heads, Strong Decisions* | arXiv:2611.15592 v5, 2026-12-01 | arXiv metadata and selected PDF text sections, equations and tables through a third-party PDF mirror | Partial |
+
+### Access and rights limitations
+
+- The LinkedIn article body was not directly retrievable. The DAIR.AI mirror could not be opened directly in the current reader; only indexed content was available. Its archive lists the article on 9 December 2026, but the exact LinkedIn timestamp was not independently verified.
+- The paper's canonical arXiv record identifies the work and version. The inspected PDF text came from a third-party mirror because direct PDF access was unavailable. The paper's figures were not visually audited; text-extracted captions and diagram descriptions do not count as visual inspection.
+- Appendices and supplementary material, code, model artifacts and datasets were not exhaustively inspected or independently reproduced.
+- No text, figure, code or data reuse licence was established. Keep text and figures link-only unless rights are verified separately.
+
+## Extraction inventory
+
+### DAIR.AI article
+
+Two source-grounded items were retained from the accessible opening summary:
+
+1. Definition and problem framing for typed-decision models.
+2. The motivating design question: how to allocate effort between backbone, prompt regime and readout complexity.
+
+A partial source-local graph and route are recorded in the extraction YAML. They describe only the accessible opening summary; they must not be mistaken for a reconstruction of the complete article.
+
+### Primary paper
+
+Twelve items were extracted with section/table/equation locators:
+
+1. Typed-decision problem formulation.
+2. Independent axes: prompt regime and readout taxonomy.
+3. Cosine-head scoring mechanism.
+4. Post-hoc temperature calibration.
+5. Controlled five-readout comparison on Qwen3-0.6B.
+6. Joint-prompt accuracy and compute trade-off.
+7. Pretraining prior induced by answer-code labels.
+8. Causal versus bidirectional attention ablation.
+9. Projection-width and backbone-scaling results.
+10. Question-order sensitivity in the joint causal prompt.
+11. 27B benchmark results and their distinct training scope.
+12. Absence of a matched generation-plus-JSON-parsing baseline in the controlled comparison.
+
+The empirical results remain scoped to the paper's models, data, recipes, hardware and benchmark versions. The 25.8 question-order result is a subscore of coherence JevBench, not the overall score. The 27B results use a larger training mix and are not the same experiment as the controlled Qwen3-0.6B readout comparison.
+
+## Cross-source evidence boundary
+
+The DAIR.AI article is an author-authored explanatory summary of the same study. It can provide framing and an accessible entry point, but it does not independently corroborate the paper's measurements. Technical and quantitative claims should cite the primary paper.
+
+The paper's controlled comparison evaluates readout designs and prompt regimes under a shared protocol. Its §7 leaderboard comparison includes external systems that generate text before answering, but those systems are not a matched baseline with the same backbone, data, training recipe and evaluation protocol. A direct comparison against generation followed by JSON/tool-call parsing therefore remains an open experiment.
+
+## Architectural interpretation for Phase B
+
+The typed-decision readout reuses a language-model backbone and its contextual representations, then scores a finite task-specific option set. This is an alternate output interface, not a replacement for the autoregressive next-token distribution and not a modification to the canonical shared computational spine.
+
+The relevant distinctions to preserve are:
+
+- backbone representations versus task-specific readout;
+- vocabulary logits versus option logits;
+- softmax normalization versus empirical calibration;
+- probability distribution versus downstream decision rule;
+- joint prompt efficiency versus causal question-order dependence.
+
+The extraction does not authorize a new canonical concept, a computational-graph edge, a guided-route stage or a Build prerequisite.
+
+## Phase B hand-off
+
+Compare the extracted contributions with the current bilingual logits lesson and its adjacent probability/softmax and calibration explanations. Test the smallest useful option first: a bounded, clearly optional contrast in the existing output-head lesson. Create a separate Deepen resource only if the comparison identifies a durable learner question that cannot be handled cleanly in that subsection.
+
+The no-new-page and bounded-subsection alternatives must be compared explicitly. The main Understand and Build routes remain unchanged unless later evidence justifies otherwise.
+
+## Validation state
+
+- Source identity and extraction-to-source references: authored against the current v1 catalogue contract.
+- Item locators and evidence boundaries: recorded at section, equation and table level where inspected.
+- Canonical YAML validator, full repository tests, Quarto render and browser/learner review: **not run** in this Phase A pass.
+- No GitHub Actions workflow was triggered.
