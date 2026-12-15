@@ -80,6 +80,8 @@ Deux parcours principaux et indépendants sont proposés : **comprendre théoriq
 </div>
 </div>
 
+<p class="learning-review-link"><strong>À tout moment · Réviser :</strong> <a href="fr/review-path.qmd">Fiches de révision</a>, pour retrouver les synthèses et reconstruire les notions.</p>
+
 ## Lire une leçon
 
 Les leçons utilisent trois repères pour distinguer les types de contenu :

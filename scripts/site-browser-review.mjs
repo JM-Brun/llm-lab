@@ -947,6 +947,7 @@ async function runCase(testCase, caseIndex) {
           practiceLinks: readLinks(".learning-practice a"),
           practiceContainerPresent: Boolean(document.querySelector(".learning-practice")),
           practiceAnchorCount: document.querySelectorAll(".learning-practice a").length,
+          reviewLinks: readLinks(".learning-review-link a"),
           heroLinks: readLinks(".hero-actions a"),
           nextLinks: readLinks(".page-navigation .nav-page-next a"),
           nextAccessibleName: document.querySelector(".page-navigation .nav-page-next a")?.getAttribute("aria-label"),
@@ -963,11 +964,15 @@ async function runCase(testCase, caseIndex) {
           "llm-overview.html", "build-path.html", "deepen.html", "foundations.html",
         ]);
       const practiceOk = endsWith(item.homepageOrientation.practiceLinks, expectedPractice);
+      const reviewOk = endsWith(item.homepageOrientation.reviewLinks, ["review-path.html"]);
       const heroOk = item.homepageOrientation.heroLinks.length === 2
         && endsWith(item.homepageOrientation.heroLinks, ["llm-overview.html", "learning-map.html"]);
       if (!cardsOk) throw new Error("homepage must expose the four expected Understand / Build / Deepen / Foundations entry cards");
       if (!practiceOk) throw new Error(
         `homepage transversal Practice links are missing or misrouted (container present: ${item.homepageOrientation.practiceContainerPresent}; anchors: ${item.homepageOrientation.practiceAnchorCount}; observed: ${JSON.stringify(item.homepageOrientation.practiceLinks)})`,
+      );
+      if (!reviewOk) throw new Error(
+        `homepage Review link is missing or misrouted (observed: ${JSON.stringify(item.homepageOrientation.reviewLinks)})`,
       );
       if (!heroOk) throw new Error("homepage hero actions are missing or misrouted");
       const { nextLinks, nextAccessibleName } = item.homepageOrientation;
