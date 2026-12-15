@@ -178,6 +178,43 @@ where $L$ is the number of layers, $B$ the number of sequences in the batch, $T$
 
 This formula describes cache memory, not total inference cost. The cache avoids recomputing past keys and values; it does not remove either context traversal for each new token or the sequential dependencies of decoding.
 
+#### Adapt the estimate to the architecture
+
+The previous formula assumes that every layer stores one K/V tensor pair with the same structure and retention length. To compare architectures, sum the contributions of layers that actually append to a growing cache.
+
+For a standard GQA layer in BF16:
+
+\[
+m_{\text{token,layer}}=2\,n_{KV}\,d_{head}\times 2\ \text{bytes}.
+\]
+
+The first factor 2 counts K and V; the second is the two bytes per BF16 element. GQA therefore reduces cache size by reducing the number of KV heads, without reducing the number of query heads.
+
+With *Multi-head Latent Attention* (MLA), the retained representation is different: a compressed KV latent and a separate rotary-key component. For the compact representation described by Raschka:
+
+\[
+m_{\text{token,layer}}=
+(r_{KV}+d_{\text{rope}})\times 2\ \text{bytes}.
+\]
+
+The query-head count no longer appears in this formula. A serving implementation that expands the latent into full K and V tensors may have a different memory footprint.
+
+For a hybrid architecture, sum only the layers that contribute to a growing cache, each with its own retention rule:
+
+\[
+M_{KV}=B\sum_{l\in\mathcal C}
+m_{l,\text{token}}\,T_l,
+\]
+
+where \(\mathcal C\) is the set of cache-producing layers and \(T_l\) is the number of tokens retained by layer \(l\). A sliding window changes \(T_l\), not the per-token cost of the layer. Cross-layer sharing can reduce the number of layers that append tensors; unified keys and values change the number of stored tensors.
+
+**Important:** a recurrent or linear-attention layer that adds 0 bytes per token to a growing KV cache still retains inference state. “0 B/token” does not mean “0 memory”. These formulas also describe a logical representation; an implementation may expand tensors or add buffers.
+
+BF16 examples published in the gallery: Qwen3 8B (GQA): 144 KiB/token; DeepSeek V3 (MLA): about 68.6 KiB/token; Qwen3-Next 80B-A3B: 24 KiB/token for its 12 full-attention layers out of 48 decoder layers.
+
+[Raschka's interactive memory calculator](https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/) is best read as a comparison of logical payloads, not a GPU-sizing guarantee.
+
+
 This table gives trends, not a benchmark. Constants, dimensions, bandwidth, quality, batch size, and hardware can reverse practical rankings.
 
 ## 10. Rules of thumb
