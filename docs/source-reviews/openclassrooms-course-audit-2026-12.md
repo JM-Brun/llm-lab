@@ -213,3 +213,100 @@ Several formulations need critical handling:
 | Generative AI for European citizens | P2 pedagogy | Public explanation and exercise; one misleading Transformer summary identified |
 
 The next efficient tranche is to inspect the **actual NLP lesson content and current environment** for the two NLP courses, then compare their distinctive contributions. Do not spend time on further generic AI introductions before this is resolved.
+
+
+## 10. Second-stage lesson inspection and extraction — 2026-12-15
+
+The next tranche directly inspected course pages and selected lesson texts, rather than relying only on course summaries.
+
+### 10.1 Deep Learning: layer equations and chain-rule backpropagation
+
+Direct lesson: [Explorez les réseaux de neurones en couches](https://openclassrooms.com/fr/courses/5801891-initiez-vous-au-deep-learning/5814616-explorez-les-reseaux-de-neurones-en-couches).
+
+The lesson moves from a single neuron's inability to solve non-linearly separable problems to a multilayer perceptron. For one layer it writes:
+- weighted sum: S_j = sum_i w_ji x_i;
+- activation: y_j = f(S_j);
+- parameter gradient: dL/dw_ji = (dL/dy_j) f'(S_j) x_i.
+
+It then explains that the gradient with respect to a layer's input sums contributions over downstream paths and is passed to the preceding layer. This is a clear, compact teaching sequence from parameterized forward computation to reverse-mode chain-rule propagation.
+
+**Comparison with canonical LLM Lab:** the current French language-representation page already explains learned vectors and their relation to parameters; the embedding-space lesson explains that the lookup table is learned and that gradients can update its rows; and the gradients lesson already connects loss, chain rule, parameters and numerical verification. The OpenClassrooms derivation therefore reinforces an existing core rather than exposing a missing concept. It may still be useful as an alternative worked example, but adding another derivation to the main route would duplicate the current explanation.
+
+### 10.2 Deep Learning: BPTT and recurrent gradient pathologies
+
+Direct lesson: [Maîtrisez les algorithmes d'apprentissage des réseaux récurrents](https://openclassrooms.com/fr/courses/5801891-initiez-vous-au-deep-learning/6151786-maitrisez-les-algorithmes-d-apprentissage-des-reseaux-recurrents).
+
+The lesson's sequence is:
+1. identify why a recurrent cycle cannot be handled by the ordinary feedforward layer-by-layer account as drawn;
+2. unroll the recurrence over a finite number of time steps;
+3. apply backpropagation to the unrolled graph, with recurrent weights shared across time;
+4. discuss vanishing and exploding gradients;
+5. introduce gradient clipping as a practical control for exploding gradients;
+6. identify the long-range dependency limits of a simple/vanilla RNN and motivate gated memory cells such as LSTM/GRU.
+
+The finite unrolling described for training is a practical truncation choice; it should not be confused with the conceptual act of representing recurrent computation as a time-unrolled graph. The course's statement that RNNs are the current reference for sequence processing is time-sensitive and is not adopted as a present-day general claim.
+
+**Comparison with canonical LLM Lab:** the existing computational spine already treats the Transformer as a differentiable composition whose parameters are updated through backpropagation. The RNN lesson adds a useful historical/architectural contrast for how a recurrent graph is unrolled, but it does not warrant an RNN prerequisite in the main learning route.
+
+### 10.3 Deep Learning: modular architecture — useful intuition, bounded claim
+
+Direct lesson: [Construisez des architectures neuronales modulaires](https://openclassrooms.com/fr/courses/5801891-initiez-vous-au-deep-learning/5814661-construisez-des-architectures-neuronales-modulaires).
+
+The lesson emphasizes composing dense, convolutional and recurrent layer families and training the resulting network through a shared gradient-based learning procedure. Its LEGO-like architectural composition is a useful teaching move.
+
+Its sentence that these layer types are all made of weighted sums and nonlinear activations is a simplification for the layer families treated in that course, not a universal definition of modern neural-network operations. A Transformer also includes attention, masking, residual paths, normalization and other operations that should not be collapsed into that description.
+
+### 10.4 NLP: static embeddings and the sparse/dense contrast
+
+Direct lesson: [Discover the Power of Word Embeddings](https://openclassrooms.com/fr/courses/6532301-introduction-to-natural-language-processing/8082110-discover-the-power-of-word-embeddings).
+
+The lesson contrasts TF-IDF document-term matrices (large and sparse) with dense, fixed-dimensional lexical vectors from Word2Vec, GloVe and fastText. It demonstrates retrieval of a word vector, nearest neighbours and cosine similarity through Gensim. It also discusses corpus bias, finite vocabularies and out-of-vocabulary words.
+
+A technical qualification is required: the course calls pretrained vectors "universal" and "absolute" and says their representation is independent of the corpus being used. The accurate scope is narrower: once a particular pretrained model is fixed, its vector for a vocabulary item is fixed; the learned space itself depends on the training corpus, objective, preprocessing, architecture and hyperparameters. The lesson later acknowledges corpus-specific bias, and its own comparison of glove-twitter, glove-wiki and word2vec-google-news makes corpus dependence visible.
+
+### 10.5 NLP: compare and train Word2Vec, GloVe and fastText
+
+Direct lesson: [Train Your First Embedding Models](https://openclassrooms.com/fr/courses/6532301-introduction-to-natural-language-processing/8082403-train-your-first-embedding-models); indexed lesson text for [Compare Embedding Models](https://openclassrooms.com/fr/courses/6532301-introduction-to-natural-language-processing/8082220-compare-embedding-models).
+
+The course presents:
+- Word2Vec CBOW: predict a target from context;
+- Word2Vec Skip-gram: predict context from a target;
+- GloVe: use global co-occurrence statistics;
+- fastText: compose word representations from character n-grams, which helps with unseen word forms.
+
+The practical experiment preprocesses Shakespeare lines with a simple regex tokenizer, then trains Gensim Word2Vec with vector_size=50, window=7, min_count=3, sg=1 and epochs=40. It changes sg, window and epochs and compares nearest-neighbour results. The course then distinguishes intrinsic evaluation (comparison to lexical references or human annotation) from extrinsic evaluation on downstream tasks.
+
+This is a useful experiment because it makes corpus and hyperparameter dependence observable. It is not, however, an experiment on GPT's subword tokenizer or on the token embedding table used in a decoder-only language model. Word-level regex tokenization in this exercise is a corpus-preparation decision for the Word2Vec experiment.
+
+### 10.6 Exact comparison with current LLM Lab content
+
+The current LLM Lab Deepen page already contains:
+- a historical transition from static Word2Vec vectors to contextualized representations;
+- the CBOW/Skip-gram distinction;
+- the same Otis example to contrast static and contextualized representations;
+- a warning that the transition is not a single linear replacement story;
+- links to Mikolov et al. (2013), Bengio et al. (2003) and Peters et al. (2018);
+- a separate dossier on embedding families, cosine similarity and geometric interpretation.
+
+The current embedding-space page already explains the lookup table, the fixed vector for a given ID at fixed parameters, the difference between initial and contextualized representations, and the fact that gradients update the learned table. The current gradients page already covers the chain rule and backpropagation.
+
+Therefore:
+- **No new core explanation is justified** from these OpenClassrooms chapters.
+- The Deep Learning derivation is already covered for the main route; it can remain an alternative source for maintainers.
+- The BPTT chapter is a case-study candidate for an optional contrast, not a mandatory prerequisite.
+- The static-embedding distinction is already present in the Deepen route; the course's Word2Vec practical exercise is a possible optional lab, but it would add a second training objective and environment outside the main GPT Build. Defer until a learner task demonstrates demand.
+- Intrinsic/extrinsic evaluation of lexical embeddings must remain separate from next-token scoring, held-out cross-entropy and perplexity in LLM Lab.
+
+### 10.7 Structured extraction files
+
+Two source-level extraction records have now been created:
+- data/extractions/openclassrooms-deep-learning-course.yml
+- data/extractions/openclassrooms-nlp-course.yml
+
+They contain source-local pedagogical reconstructions, typed source-local graphs, declared versus inferred outcomes/prerequisites, exact lesson locators, technical caveats and item-level dispositions. They are not new canonical concept or computational registries.
+
+The corresponding source records remain partially-scanned; only their integration status is advanced to reviewed. The uninspected course components remain explicitly outside the claim of coverage.
+
+## 11. Updated decision
+
+The best value of these two courses is now established as reinforcement and contrast, not missing core coverage. No learner-facing page edit is proposed. The remaining high-value OpenClassrooms work is to inspect the RAG implementation/evaluation lessons and determine whether they add a genuinely distinct application-evaluation perspective. The older NLP course (4470541) remains conditional on direct access and maintenance verification.
