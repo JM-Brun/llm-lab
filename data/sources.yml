@@ -9431,7 +9431,7 @@ sources:
       contribution_types: [architecture, implementation, experiment, benchmark]
       audiences: [learner, practitioner, researcher, maintainer]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: partially-integrated
     collections: []
     scan_history:
       - accessed_at: "2026-12-15"
@@ -9486,7 +9486,7 @@ sources:
       contribution_types: [experiment, benchmark, pedagogy]
       audiences: [learner, practitioner]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: partially-integrated
     collections: []
     scan_history:
       - accessed_at: "2026-12-15"
@@ -9530,7 +9530,7 @@ sources:
       contribution_types: [benchmark, experiment]
       audiences: [practitioner, researcher]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: partially-integrated
     collections: []
     scan_history:
       - accessed_at: "2026-12-15"
