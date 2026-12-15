@@ -43,6 +43,8 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
 
 **Première lecture :** suivez le passage des scores aux poids, puis des poids à la sortie. Gardez ces trois objets distincts.
 
+**Pour réviser :** retrouvez le [squelette du calcul, les dimensions et les invariants](revision-scaled-dot-product-attention.qmd#revision-essentials).
+
 **Pour approfondir :** la dérivation du facteur d'échelle — pourquoi diviser par $\sqrt{d_k}$ et ce que cet argument ne garantit pas — est développée dans [Pourquoi mettre les scores à l'échelle ?](attention-score-scaling.qmd) ; la modification des positions accessibles avant le softmax est le rôle du [masque causal](causal-masking.qmd).
 :::
 
