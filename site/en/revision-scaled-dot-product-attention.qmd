@@ -1,6 +1,6 @@
 ---
 title: "Review — Scaled dot-product attention"
-description-meta: "One row of scores, scaling by the square root of key dimension, softmax and the weighted sum."
+description-meta: "Attention computation spine, tensor shapes, mask role, row-wise normalization and weighted aggregation."
 keywords: ["type:concept-bridge", "destination:review", "topic:revision-scaled-dot-product-attention", "level:core", "language:en", "status:published"]
 lang: en
 ---
@@ -8,8 +8,8 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/revision-scaled-dot-product-attention"
-scope: "One row of scores, scaling by the square root of key dimension, softmax and the weighted sum."
-purpose: "Recall the key ideas from this lesson and apply them to the review question."
+scope: "One attention head computation spine, tensor shapes, softmax invariants and weighted aggregation."
+purpose: "Reconstruct the computation chain from memory, justify each operation, and check tensor shapes and invariants."
 revision_role: synthesis
 revision_of: ["en/scaled-dot-product-attention"]
 suggested_route:
@@ -26,10 +26,26 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-scaled-dot-p
 
 ## What to remember {#revision-essentials}
 
-- For the query at position i, take a dot product with the key at each position j. Divide these scores by the square root of the key dimension.
-- After applying any mask, apply softmax over the keys for that query. The weights in the row sum to 1.
-- Weight the corresponding value vectors and sum them. For scalar values 2 and 6, weights (0.75, 0.25) give an output of 3.
-- With comparable component variances, dot products tend to grow in magnitude as the dimension grows. Scaling helps avoid softmax saturation.
+For one head and $T$ positions:
+
+\[
+S=QK^\top,\qquad
+S'=\frac{S}{\sqrt{d_k}},\qquad
+S''=S'+M,\qquad
+A=\operatorname{softmax}_{\text{keys}}(S''),\qquad
+O=AV.
+\]
+
+**Shapes:** $Q,K\in\mathbb{R}^{T\times d_k}$; $V\in\mathbb{R}^{T\times d_v}$; $S,S',S'',A$ and the optional mask $M$ have shape $T\times T$; $O$ has shape $T\times d_v$.
+
+**Why this sequence?**
+
+- $QK^\top$ compares every query with every key: one row per query, one column per key.
+- Dividing by $\sqrt{d_k}$ controls the score-variance scale under simplifying assumptions; it does not guarantee freedom from saturation with learned projections.
+- The additive mask sets disallowed pairs to $-\infty$ **before** softmax: their weight becomes zero and the remaining positions are renormalized.
+- Softmax turns each non-empty row into a distribution over accessible keys: non-negative weights summing to 1.
+- $AV$ combines value vectors according to those weights. $O$ is the head output, not yet the complete Transformer-block output.
+
 
 ## Recall from memory {#revision-check}
 
