@@ -1,0 +1,123 @@
+schema_version: 1
+source_id: openclassrooms-machine-learning-course
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The course overview, prerequisites and full table of contents were inspected."
+      - "The lessons 'Abordez le domaine d'application du Machine Learning', 'Améliorez le modèle' and 'Augmentez la robustesse de vos modèles' were inspected at page-text level."
+      - "The selected material covers train/test evaluation, supervised versus unsupervised learning, bias and overfitting, hyperparameter selection, L1/L2 regularization and K-fold cross-validation."
+      - "The course uses a Paris tree-development classification example with a decision tree and a polynomial-regression illustration for regularization."
+      - "Other lessons, quizzes and notebooks were not exhaustively inspected or executed."
+    inferred_elements:
+      - "The selected route reconstructs a classical supervised-learning workflow; it is not a full reconstruction of the course's pedagogy."
+      - "The principal LLM Lab value is contrast and reinforcement of generalization/evaluation concepts, not a new technical mechanism."
+  source_graph:
+    nodes:
+      - {id: src-labelled-dataset, kind: data, description: "Labelled examples available for model development and evaluation.", locator: "Abordez le domaine d'application du Machine Learning; Améliorez le modèle"}
+      - {id: src-training-subset, kind: data, description: "Training observations used to fit model parameters.", locator: "Améliorez le modèle"}
+      - {id: src-held-out-subset, kind: data, description: "Held-out observations used to estimate performance beyond the training sample.", locator: "Abordez le domaine d'application du Machine Learning; Améliorez le modèle"}
+      - {id: src-predictive-model, kind: model, description: "A selected predictive model, illustrated by a decision-tree classifier.", locator: "Découvrez les notions de modèle et d'algorithme; Améliorez le modèle"}
+      - {id: src-training-fit, kind: operation, description: "Fit model parameters on training observations.", locator: "Améliorez le modèle"}
+      - {id: src-generalization-gap, kind: diagnostic, description: "Compare training and test performance to identify underfitting and overfitting.", locator: "Améliorez le modèle"}
+      - {id: src-hyperparameter-selection, kind: operation, description: "Vary model hyperparameters and compare validation performance.", locator: "Améliorez le modèle"}
+      - {id: src-regularization, kind: method, description: "Constrain model complexity through L1/L2 penalties or model-specific controls.", locator: "Augmentez la robustesse de vos modèles"}
+      - {id: src-cross-validation, kind: method, description: "Rotate held-out folds to estimate performance and support hyperparameter selection.", locator: "Augmentez la robustesse de vos modèles"}
+    edges:
+      - {from: src-labelled-dataset, type: partitioned-into, to: src-training-subset}
+      - {from: src-labelled-dataset, type: partitioned-into, to: src-held-out-subset}
+      - {from: src-training-subset, type: supplies-data-to, to: src-training-fit}
+      - {from: src-training-fit, type: fits, to: src-predictive-model}
+      - {from: src-predictive-model, type: evaluated-on, to: src-held-out-subset}
+      - {from: src-predictive-model, type: compared-across-splits-by, to: src-generalization-gap}
+      - {from: src-hyperparameter-selection, type: selects, to: src-predictive-model}
+      - {from: src-regularization, type: constrains, to: src-predictive-model}
+      - {from: src-cross-validation, type: estimates, to: src-hyperparameter-selection}
+    interpretation: "Editorial reconstruction. The source teaches a standard classical-ML workflow; its train/test and cross-validation claims need to be interpreted relative to the sampling design and the separation between model selection and final evaluation."
+  learning_outcomes:
+    - {status: declared, outcome: "Understand basic machine-learning principles, transform datasets and optimize model performance.", basis: "Course overview."}
+    - {status: inferred, outcome: "Diagnose underfitting and overfitting from training/held-out scores.", basis: "Améliorez le modèle."}
+    - {status: inferred, outcome: "Explain L1/L2 regularization and K-fold cross-validation as tools for model selection.", basis: "Augmentez la robustesse de vos modèles."}
+  assumed_prerequisites:
+    - {status: declared, topic: "Vectors, matrix multiplication and norms.", basis: "Course prerequisites."}
+    - {status: declared, topic: "Probability distributions and variance.", basis: "Course prerequisites."}
+    - {status: declared, topic: "Python, scikit-learn and Jupyter/Colab.", basis: "Course requirements."}
+  teaching_route:
+    - {order: 1, section: "Découvrez les grands principes du Machine Learning", function: frame-predictive-learning, moves: ["Problem framing", "Model versus algorithm", "Supervised versus unsupervised"]}
+    - {order: 2, section: "Manipulez les fonctions de base d'un modèle prédictif", function: introduce-predictive-models, moves: ["Regression", "Classification", "Clustering", "Performance metrics"]}
+    - {order: 3, section: "Transformez vos jeux de données", function: prepare-features, moves: ["Dataset quality", "Feature transformations"]}
+    - {order: 4, section: "Optimisez les performances d'un modèle", function: select-and-regularize-model, moves: ["Train/test comparison", "Bias and overfitting", "Hyperparameter variation", "L1/L2 regularization", "K-fold cross-validation"]}
+  pedagogical_strengths:
+    - "The decision-tree example makes model capacity and overfitting observable through a concrete hyperparameter."
+    - "The polynomial-regression example gives an intuitive visual account of L2 regularization."
+    - "The course connects validation to the practical cost of searching many hyperparameter configurations."
+    - "It provides a compact classical-ML entry point for learners who need vocabulary before studying neural-network training."
+  pedagogical_limits:
+    - "The claim that training, test and production distributions are statistically similar is a simplifying assumption, not a universal condition; distribution shift and changing data-generating processes require separate treatment."
+    - "The text loosely describes overfitting as inability to extrapolate; generalization concerns performance on the target population, not only extrapolation beyond the training range."
+    - "The K-fold explanation does not discuss grouped, temporal or nested cross-validation; random folds can be invalid when observations are dependent or deployment is temporal."
+    - "The example uses test performance repeatedly while varying model complexity, then reports a cross-validation-selected model; a final untouched test set is needed for an unbiased final assessment after selection."
+    - "The statement that linear regression has no parameters is incorrect in ordinary terminology: regression coefficients are fitted parameters. The text appears to use 'parameters' when it means tunable hyperparameters."
+    - "The code and notebooks were not executed; the selected page reports inconsistent multiclass AUC and accuracy figures in its prose/table."
+  comparison:
+    dossier: "docs/source-reviews/openclassrooms-course-audit-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: ["training"]
+    decision: "No new lesson or route. The existing training-loop lesson already distinguishes training, validation and final test, explains generalization gap and data leakage; evaluation-experimentale treats grouped dependence and selection bias more rigorously. Retain the course as an introductory external reference and as a source of examples, not as the technical authority."
+    structures_kept_separate:
+      - "OpenClassrooms classical supervised-learning workflow"
+      - "LLM Lab next-token training objective and autoregressive data construction"
+      - "LLM Lab validation/test protocol and experimental evaluation"
+items:
+  - id: openclassrooms-machine-learning-course:train-test-generalization
+    kind: method
+    summary: "The course diagnoses underfitting and overfitting by comparing model performance on training and held-out data, then varies model complexity to make the generalization gap visible."
+    locator: {type: section, value: "Part 4 — Améliorez les performances d'un modèle; Améliorez le modèle", label: "Reconnaissez un modèle qui sous-performe; Identifiez et compensez l'overfit"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Accessible lesson text, including the decision-tree example, train/test scores and depth sweep."
+      assumptions: ["The train and test samples represent the same target population under the intended deployment conditions."]
+      limitations: ["The course states this as a similarity-of-distributions assumption but does not develop distribution shift or dependence structures in the selected lesson."]
+    technical_assessment: {status: reviewed-with-caveats, rationale: "The bias/overfitting contrast is useful; the extrapolation wording and simplified distribution assumption need qualification.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "Why can training loss keep improving while performance on unseen examples deteriorates?"
+      explanatory_lens: "Compare training and held-out curves while varying model capacity."
+      teaching_form: ["worked-example", "learning-curve"]
+      novelty: {level: low, rationale: "The LLM Lab training-loop lesson already teaches the generalization gap for next-token training."}
+      complementarity: {level: moderate, rationale: "The tree-depth example is a useful classical contrast, but does not add a missing LLM mechanism."}
+      pedagogical_value: {level: moderate, rationale: "Useful for learners unfamiliar with generalization and validation terminology."}
+      applicability: {level: low, rationale: "No new learner-facing content is needed in the current route."}
+      redundancy: {level: high, rationale: "The existing training-loop and double-descent lessons cover the relevant conceptual ground."}
+      evidence_quality: {level: high, rationale: "The complete accessible lesson text was inspected; notebook execution was not performed."}
+    classification: {primary_theme: probabilistic-foundations-training, tags: [topic:generalization, topic:overfitting, method:train-test-split], concept_ids: []}
+    candidate_destinations: {pages: ["fr/training-loop", "en/training-loop"], concepts: [], route_ids: ["training"]}
+    disposition: clarify
+    disposition_rationale: "Retain as an external introductory example. Prefer the LLM Lab treatment for the precise distinction between training, validation and untouched test data."
+
+  - id: openclassrooms-machine-learning-course:regularization-and-cross-validation
+    kind: method
+    summary: "The course introduces L1/L2 regularization as constraints on model coefficients and K-fold cross-validation as a repeated train/validation procedure used to compare hyperparameters."
+    locator: {type: section, value: "Part 4 — Augmentez la robustesse de vos modèles", label: "Compensez l'overfit avec la régularisation; Implémentez la validation croisée"}
+    evidence:
+      kind: code-example
+      confidence: well-supported
+      scope: "Accessible lesson text includes Ridge, polynomial features, increasing regularization, K-fold folds and GridSearchCV."
+      assumptions: ["The folds reflect the intended deployment sampling design and preserve independence where required."]
+      limitations: ["The lesson does not explain nested CV, group/time split strategies or the need for an untouched final test after extensive selection."]
+    technical_assessment: {status: reviewed-with-caveats, rationale: "The broad concepts are sound, but the evaluation protocol is incomplete for dependent or repeatedly tuned data.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do regularization and validation constrain model selection rather than merely reduce training loss?"
+      explanatory_lens: "Contrast a complexity penalty with a data-resampling procedure for selecting hyperparameters."
+      teaching_form: ["comparison", "code-experiment"]
+      novelty: {level: low, rationale: "LLM Lab already discusses regularization, validation and model selection in its training and evaluation material."}
+      complementarity: {level: moderate, rationale: "Classical Ridge and GridSearchCV examples can serve as external contrasts to neural-network weight decay and validation."}
+      pedagogical_value: {level: moderate, rationale: "The example helps distinguish fitted parameters from hyperparameters and validation from optimization."}
+      applicability: {level: low, rationale: "No new lesson is justified; the existing LLM-specific examples are more directly relevant."}
+      redundancy: {level: high, rationale: "The canonical training/evaluation pages already cover the learner outcomes at greater precision."}
+      evidence_quality: {level: high, rationale: "The full accessible lesson text was inspected; the notebook and execution results were not reproduced."}
+    classification: {primary_theme: probabilistic-foundations-training, tags: [method:regularization, method:cross-validation, method:hyperparameter-search], concept_ids: []}
+    candidate_destinations: {pages: ["fr/training-loop", "fr/evaluation-experimentale", "en/training-loop", "en/experimental-evaluation"], concepts: [], route_ids: ["training"]}
+    disposition: link
+    disposition_rationale: "Keep as an external classical-ML reference; do not merge its K-fold recipe with the LLM Lab evaluation protocol without respecting document/group/time dependencies and a final untouched test set."

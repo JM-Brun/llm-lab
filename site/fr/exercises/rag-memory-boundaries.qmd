@@ -119,6 +119,43 @@ Le rappel de récupération est élevé, mais la présence du passage ne suffit 
 
 **Critère de réussite :** interpréter les deux taux conditionnellement, ne pas assimiler rappel de récupération et fidélité de la réponse, et proposer un contrôle séparant qualité de recherche et qualité d'exploitation.
 
+
+### Instrumenter le diagnostic avec des métriques {#rag-metric-diagnostic}
+
+Pour chaque question test, conservez au minimum :
+
+| Champ | Contenu |
+|---|---|
+| Question | Requête réellement posée |
+| Contextes récupérés et transmis | Passages exacts fournis au modèle après filtrage et assemblage |
+| Réponse | Réponse effectivement générée |
+| Référence | Réponse ou faits attendus, vérifiés à partir des sources |
+
+Il est utile de distinguer les candidats renvoyés par le moteur de recherche des passages effectivement transmis : un filtre, un reranker, une limite de contexte ou une troncature peut modifier la sélection finale.
+
+Les métriques ne portent pas toutes sur le même objet :
+
+| Étape | Mesure possible | Ce qu'elle examine |
+|---|---|---|
+| Recherche | Recall@k | Part des passages pertinents retrouvés parmi les k premiers candidats |
+| Contexte | Context precision | Les passages pertinents sont-ils placés avant les passages inutiles ? |
+| Contexte | Context recall | Les informations nécessaires de la référence sont-elles présentes dans les passages récupérés ? |
+| Génération | Faithfulness | Les affirmations de la réponse sont-elles étayées par les contextes transmis ? |
+| Génération | Answer relevancy | La réponse traite-t-elle effectivement la question ? |
+
+Dans Ragas, [Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) est sensible à l'ordre des passages ; elle ne se réduit pas à une proportion brute de texte pertinent. [Context Recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/) mesure la couverture des informations de référence. Les métriques de génération évaluent la réponse par rapport aux contextes ou à la question, pas la probabilité du prochain token.
+
+**À vous de diagnostiquer :**
+
+1. Context recall faible : quelles informations manquent dans les passages retrouvés ? Examinez l'indexation, le découpage, la requête et le nombre de candidats.
+2. Context precision faible : pourquoi des passages inutiles remontent-ils trop haut ? Examinez le retriever, les filtres et le reranking.
+3. Faithfulness faible alors que les bons passages sont transmis : examinez l'assemblage du contexte, les instructions, les contradictions et l'utilisation effective des preuves par le modèle.
+4. Answer relevancy faible alors que la réponse est fidèle : vérifiez si le contexte ou la réponse traite bien la question posée.
+
+Les scores restent des signaux de diagnostic. Leur seuil d'acceptation doit être déterminé sur un jeu de test représentatif, selon le risque et le coût d'une erreur ; aucune valeur universelle telle que 0,8 ne convient à toutes les métriques et applications. Les évaluations assistées par LLM doivent elles-mêmes être contrôlées sur des exemples annotés.
+
+**Critère de réussite :** associer chaque métrique à son objet, conserver les contextes réellement transmis, interpréter un échec sans confondre recherche et génération, et proposer une modification ciblée à réévaluer sur le même jeu de test.
+
 ## 6. Gouverner une mémoire {#govern-a-memory}
 
 Une mémoire contient deux préférences contradictoires, l'une datée d'il y a deux ans et l'autre de la semaine dernière. Décrivez comment le système devrait décider quoi rappeler et comment conserver la provenance.

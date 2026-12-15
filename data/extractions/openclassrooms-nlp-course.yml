@@ -1,0 +1,213 @@
+schema_version: 1
+source_id: openclassrooms-nlp-course
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The course overview and full table of contents were inspected, together with the complete accessible lesson text for Discover the Power of Word Embeddings and Train Your First Embedding Models."
+      - "The Compare Embedding Models lesson was inspected through indexed search content; direct page rendering was unavailable."
+      - "The course declares three parts: text preprocessing; Bag-of-Words/TF-IDF for classification; word embeddings for exploration."
+      - "The extraction covers selected lexical-representation lessons, not all course lessons, quizzes, videos or practical work."
+    inferred_elements:
+      - "The source-local graph below reconstructs dependencies among the selected chapters; it is not an author-provided formal graph."
+      - "The inferred learner outcome is to distinguish sparse document representations from static word vectors and to train/evaluate a basic Word2Vec model."
+  source_graph:
+    nodes:
+      - {id: src-corpus, kind: data, description: "Text corpus used to construct or train lexical representations.", locator: "Course overview; Train Your First Embedding Models"}
+      - {id: src-preprocessing, kind: operation, description: "Cleaning and simple tokenization of corpus lines before training.", locator: "Train Your First Embedding Models — Set Up Your Environment"}
+      - {id: src-bow-tfidf, kind: representation, description: "Sparse document-term representations used for classification.", locator: "Course overview; Discover the Power of Word Embeddings"}
+      - {id: src-word2vec, kind: model, description: "Predictive neural approach for learning word vectors from local context.", locator: "Compare Embedding Models"}
+      - {id: src-cbow, kind: method, description: "Predict a target word from its surrounding context.", locator: "Compare Embedding Models"}
+      - {id: src-skipgram, kind: method, description: "Predict context words from a target word.", locator: "Compare Embedding Models"}
+      - {id: src-glove, kind: model, description: "Word-vector method based on global word co-occurrence statistics.", locator: "Compare Embedding Models"}
+      - {id: src-fasttext, kind: model, description: "Word-vector method using character n-gram representations to help handle unseen words.", locator: "Compare Embedding Models"}
+      - {id: src-word-vectors, kind: representation, description: "Dense, fixed-dimensional lexical vectors for a given trained model and vocabulary.", locator: "Discover the Power of Word Embeddings"}
+      - {id: src-context-window, kind: parameter, description: "Window defining which surrounding tokens form context for Word2Vec training.", locator: "Compare Embedding Models; Train Your First Embedding Models"}
+      - {id: src-training-hyperparameters, kind: parameter-set, description: "min_count, vector_size, sg, window and epochs in the Gensim experiment.", locator: "Train Your First Embedding Models"}
+      - {id: src-intrinsic-evaluation, kind: method, description: "Compare vector relationships against a lexical reference or human annotations.", locator: "Train Your First Embedding Models — Evaluate Your Embedding"}
+      - {id: src-extrinsic-evaluation, kind: method, description: "Assess embedding usefulness on a downstream NLP task.", locator: "Train Your First Embedding Models — Evaluate Your Embedding"}
+      - {id: src-contextual-states, kind: contrast, description: "Context-dependent representations referenced as a later NLP development, not taught in depth by this course.", locator: "Discover the Power of Word Embeddings — conclusion"}
+    edges:
+      - {from: src-corpus, type: processed-by, to: src-preprocessing}
+      - {from: src-preprocessing, type: supplies-tokens-to, to: src-word2vec}
+      - {from: src-corpus, type: represented-by, to: src-bow-tfidf}
+      - {from: src-word2vec, type: trained-as, to: src-cbow}
+      - {from: src-word2vec, type: trained-as, to: src-skipgram}
+      - {from: src-word2vec, type: produces, to: src-word-vectors}
+      - {from: src-context-window, type: configures, to: src-word2vec}
+      - {from: src-training-hyperparameters, type: configures, to: src-word2vec}
+      - {from: src-glove, type: produces, to: src-word-vectors}
+      - {from: src-fasttext, type: produces, to: src-word-vectors}
+      - {from: src-word-vectors, type: assessed-by, to: src-intrinsic-evaluation}
+      - {from: src-word-vectors, type: assessed-by, to: src-extrinsic-evaluation}
+      - {from: src-contextual-states, type: contrasted-with, to: src-word-vectors}
+    interpretation: "Editorial reconstruction from course structure and selected lesson text. It keeps document-level sparse vectors, static lexical vectors and contextual model states as distinct representations."
+  learning_outcomes:
+    - {status: declared, outcome: "Preprocess text data.", basis: "Course overview, Part 1."}
+    - {status: declared, outcome: "Vectorize text for classification using Bag-of-Words.", basis: "Course overview, Part 2."}
+    - {status: declared, outcome: "Vectorize text for exploration using word embeddings.", basis: "Course overview, Part 3."}
+    - {status: inferred, outcome: "Train a Word2Vec model and inspect nearest-neighbour results.", basis: "Train Your First Embedding Models includes a Gensim training experiment and most_similar calls."}
+    - {status: inferred, outcome: "Distinguish intrinsic from extrinsic embedding evaluation.", basis: "Train Your First Embedding Models — Evaluate Your Embedding."}
+  assumed_prerequisites:
+    - {status: declared, topic: "Python 3.10 and Python data-manipulation libraries.", basis: "Course requirements."}
+    - {status: declared, topic: "Basic linear algebra and statistics.", basis: "Course requirements."}
+    - {status: declared, topic: "Basic machine learning, including scoring and training.", basis: "Course requirements."}
+  teaching_route:
+    - {order: 1, section: "Preprocess Text Data", function: prepare-corpus, moves: ["Word cloud", "Stopword removal", "Tokenization", "spaCy word forms"]}
+    - {order: 2, section: "Vectorize Text for Classification Using Bag-of-Words", function: introduce-sparse-document-representations, moves: ["Bag-of-Words", "TF-IDF", "Sentiment classification"]}
+    - {order: 3, section: "Discover the Power of Word Embeddings", function: motivate-dense-static-word-vectors, moves: ["Contrast with sparse TF-IDF", "Semantic-neighbour examples", "Dense fixed-size vectors", "Pretrained model lookup"]}
+    - {order: 4, section: "Compare Embedding Models", function: explain-training-families, moves: ["Word2Vec CBOW and Skip-gram", "GloVe co-occurrence", "fastText character n-grams"]}
+    - {order: 5, section: "Train Your First Embedding Models", function: experiment-and-evaluate, moves: ["Shakespeare corpus preprocessing", "Train Word2Vec with Gensim", "Vary hyperparameters", "Inspect nearest neighbours", "Intrinsic/extrinsic evaluation"]}
+  pedagogical_strengths:
+    - "The course progresses from corpus preparation to sparse document vectors and then dense lexical vectors."
+    - "It includes an actual Word2Vec training exercise on a corpus that differs from the pretrained examples discussed earlier."
+    - "Changing CBOW/Skip-gram, context window and epochs makes model dependence on training choices observable."
+    - "It introduces both intrinsic and downstream-task evaluation."
+    - "The chapter on word embeddings discusses corpus bias and out-of-vocabulary limitations."
+  pedagogical_limits:
+    - "The phrase 'universal numerical representation' and the claim that word vectors are independent of corpus are overgeneralized; later passages in the same lesson acknowledge dependence on training data and corpus-specific bias."
+    - "Static word vectors do not represent context-dependent meanings for each token occurrence."
+    - "The course does not teach subword tokenization for GPT-style tokenizers; its regex word splitting is a simple corpus-preparation choice."
+    - "The Word2Vec explanation is conceptual and does not fully derive the negative-sampling/softmax objective or distinguish input and output embedding matrices."
+    - "The reported similarity examples are model- and corpus-specific, not universal semantic facts."
+    - "The required Python and library versions are dated; the exercise has not been executed in this audit."
+  comparison:
+    dossier: "docs/source-reviews/openclassrooms-course-audit-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as a contrastive optional experiment only if the existing language-representation page does not already explain static lexical embeddings, corpus dependence and intrinsic/extrinsic evaluation. Do not insert this course's word-level preprocessing into the tokenizer pipeline or computational spine."
+    structures_kept_separate:
+      - "OpenClassrooms source-local NLP route"
+      - "LLM Lab canonical concepts and language-representation explanation"
+      - "LLM Lab tokenizer pipeline and computational graph"
+items:
+  - id: openclassrooms-nlp-course:bow-tfidf-document-vectors
+    kind: definition
+    summary: "The course presents Bag-of-Words and TF-IDF as document-level vectorization methods for text classification; their document-term matrices are sparse and corpus-dependent."
+    locator: {type: section, value: "Part 2 — Apply a Simple Bag-of-Words Approach; Apply the TF-IDF Vectorization Approach", label: "Vectorize Text for Classification Using Bag-of-Words"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Course overview and the word-embedding lesson's retrospective comparison with TF-IDF."
+      assumptions: []
+      limitations: ["The individual Bag-of-Words and TF-IDF lesson bodies were not captured in this extraction."]
+    technical_assessment: {status: partially-reviewed, rationale: "The distinction is supported by the course's own description; a full lesson-level assessment remains open.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do document-level sparse text vectors differ from the discrete IDs consumed by a language model?"
+      explanatory_lens: "A contrast between document-term feature vectors and token-sequence encodings."
+      teaching_form: ["contrast-table"]
+      novelty: {level: moderate, rationale: "The distinction is not novel, but the course gives a concrete conventional NLP baseline."}
+      complementarity: {level: moderate, rationale: "Could help prevent conflating TF-IDF with tokenizer IDs; current language-representation pages already make the latter distinction."}
+      pedagogical_value: {level: moderate, rationale: "Useful for learners arriving from classical NLP."}
+      applicability: {level: moderate, rationale: "Best as a short optional contrast, not a required step."}
+      redundancy: {level: high, rationale: "The core token-ID versus vector distinction is already explained in LLM Lab."}
+      evidence_quality: {level: moderate, rationale: "Course overview and one selected lesson were inspected; the dedicated BoW/TF-IDF lesson bodies were not."}
+    classification: {primary_theme: text-tokenization, tags: [topic:nlp, method:bag-of-words, method:tf-idf], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: [], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Retain as a contrast against token IDs and token embeddings, not as an equivalent representation stage."
+
+  - id: openclassrooms-nlp-course:static-word-embeddings
+    kind: mechanism
+    summary: "Word2Vec, GloVe and fastText provide dense, fixed-dimensional lexical vectors for words in a trained vocabulary; nearest-neighbour and cosine-similarity operations can be used to inspect relationships in that model's vector space."
+    locator: {type: section, value: "Discover the Power of Word Embeddings — Identify the Benefits; The Functionalities of Gensim", label: "Discover the Power of Word Embeddings"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Accessible lesson text lines 201–266 and subsequent Gensim examples."
+      assumptions: ["The exact vector space and vocabulary depend on the trained model."]
+      limitations: ["Similarity is not a universal measure of meaning; interpretation depends on model, corpus and task."]
+    technical_assessment: {status: partially-reviewed, rationale: "The general distinction is sound; claims of universality and corpus independence in the lesson are overgeneralized and recorded separately.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "Why is a static word vector not the same object as a Transformer contextualized state?"
+      explanatory_lens: "Historical and representational contrast between lexical vectors and contextual states."
+      teaching_form: ["comparison", "worked-neighbour-examples"]
+      novelty: {level: low, rationale: "The static/contextual distinction is already present in the LLM Lab Deepen material."}
+      complementarity: {level: moderate, rationale: "The course supplies concrete Gensim examples and corpus caveats, but the canonical page already covers the conceptual distinction."}
+      pedagogical_value: {level: moderate, rationale: "Can reinforce the distinction for learners with classical NLP background."}
+      applicability: {level: moderate, rationale: "Optional reference or source link; no new core lesson needed."}
+      redundancy: {level: high, rationale: "The existing Deepen page already covers static vectors, CBOW/Skip-gram and contextualization."}
+      evidence_quality: {level: moderate, rationale: "Direct lesson text inspected; technical claims about universality require correction."}
+    classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, method:word2vec, method:glove, method:fasttext], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: [], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Potentially useful optional contrast with token-embedding lookup and contextualized hidden states; verify existing page coverage before any edit."
+
+  - id: openclassrooms-nlp-course:word2vec-training-experiment
+    kind: experiment
+    summary: "The course trains a Gensim Word2Vec model on Shakespeare text, then varies the context window, CBOW/Skip-gram choice and epoch count and compares nearest-neighbour outputs."
+    locator: {type: section, value: "Train Your First Embedding Models — Set Up Your Environment; Train a word2vec Model", label: "Train Your First Embedding Models"}
+    evidence:
+      kind: code-example
+      confidence: well-supported
+      scope: "The accessible lesson includes corpus loading/tokenization and a Word2Vec configuration using vector_size=50, window=7, min_count=3, sg=1, epochs=40; it then changes sg, window and epochs."
+      assumptions: ["The results depend on corpus preprocessing, model initialization, library version and training configuration."]
+      limitations: ["The linked dataset and code were not downloaded or executed; reproducibility and current Gensim compatibility are unverified."]
+    technical_assessment: {status: partially-reviewed, rationale: "The experiment is inspectable at lesson-text level but has not been reproduced.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do corpus choice and Word2Vec hyperparameters change learned lexical neighbourhoods?"
+      explanatory_lens: "A small reproducible training experiment with visible hyperparameter changes."
+      teaching_form: ["code-experiment", "parameter-variation", "nearest-neighbour-inspection"]
+      novelty: {level: high, rationale: "The Shakespeare/Gensim exercise is a concrete training experiment not currently in the main GPT Build."}
+      complementarity: {level: moderate, rationale: "It illustrates a different objective and static lexical representations, but does not directly build a GPT."}
+      pedagogical_value: {level: moderate, rationale: "Could make corpus and objective dependence tangible for an optional NLP lab."}
+      applicability: {level: low, rationale: "Would add a separate environment and objective; no learner demand has been demonstrated."}
+      redundancy: {level: moderate, rationale: "Some Build ideas about parameter learning and embedding tables overlap, but Word2Vec training is a distinct task."}
+      evidence_quality: {level: moderate, rationale: "Code and parameters are visible in lesson text but the dataset and experiment were not executed."}
+    classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, method:word2vec, ecosystem:gensim], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: [], route_ids: []}
+    disposition: experiment
+    disposition_rationale: "Strong candidate for an optional contrastive lab, but defer implementation until dependency and dataset checks and comparison with current Build exercises."
+
+  - id: openclassrooms-nlp-course:embedding-evaluation
+    kind: method
+    summary: "The course distinguishes intrinsic evaluation against lexical references or human annotations from extrinsic evaluation on downstream tasks such as classification, translation or summarization."
+    locator: {type: section, value: "Train Your First Embedding Models — Evaluate Your Embedding", label: "Evaluate Your Embedding"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Accessible lesson text lines 431–447."
+      assumptions: []
+      limitations: ["The course does not provide a complete evaluation protocol, uncertainty analysis or benchmark design."]
+    technical_assessment: {status: partially-reviewed, rationale: "The distinction is useful but would need more rigorous operationalization before teaching it as an evaluation framework.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How should one evaluate whether a lexical embedding space is useful?"
+      explanatory_lens: "Contrast intrinsic geometric/lexical checks with downstream-task evaluation."
+      teaching_form: ["conceptual-distinction"]
+      novelty: {level: moderate, rationale: "This evaluation distinction is specific to lexical embeddings and differs from language-model likelihood."}
+      complementarity: {level: moderate, rationale: "Could enrich evaluation literacy, but the current LLM evaluation route addresses a different object."}
+      pedagogical_value: {level: moderate, rationale: "Useful if the project adds an optional comparison of representation evaluation methods."}
+      applicability: {level: low, rationale: "No immediate destination is justified in the core LLM route."}
+      redundancy: {level: moderate, rationale: "General evaluation principles exist, but this exact lexical-embedding framing is not currently a core lesson."}
+      evidence_quality: {level: moderate, rationale: "Direct lesson text inspected; no full evaluation protocol or benchmark is supplied."}
+    classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, method:intrinsic-evaluation, method:extrinsic-evaluation], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: [], route_ids: []}
+    disposition: link
+    disposition_rationale: "Potential link to evaluation material; do not merge with next-token likelihood/perplexity evaluation."
+
+  - id: openclassrooms-nlp-course:corpus-dependence-and-oov
+    kind: limitation
+    summary: "The course identifies training-corpus bias and finite-vocabulary out-of-vocabulary words as limitations of static word embeddings, while fastText character n-grams are presented as one strategy for deriving vectors for unseen forms."
+    locator: {type: section, value: "Discover the Power of Word Embeddings — Shortcomings; Compare Embedding Models — Get to Know fastText", label: "Shortcomings of Word Embeddings"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Accessible lesson text and indexed content for the model-comparison chapter."
+      assumptions: []
+      limitations: ["The lesson's phrase 'universal' is inconsistent with its own corpus-bias discussion."]
+    technical_assessment: {status: partially-reviewed, rationale: "The limitation is useful; fastText's n-gram mechanism is summarized at a high level.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "What do static word embeddings fail to represent, and how do corpus and vocabulary choices matter?"
+      explanatory_lens: "Limits of fixed lexical vectors: corpus bias and OOV handling."
+      teaching_form: ["limitations", "concrete-examples"]
+      novelty: {level: low, rationale: "Corpus dependence and static-vector limitations are already treated in the LLM Lab Deepen material."}
+      complementarity: {level: moderate, rationale: "The Alexis/corpus and OOV examples offer a concrete teaching lens."}
+      pedagogical_value: {level: moderate, rationale: "Useful as an example or source note, but not a missing core concept."}
+      applicability: {level: moderate, rationale: "Could be linked from the static-embedding discussion if a specific example is desired."}
+      redundancy: {level: high, rationale: "The canonical Deepen discussion already explains corpus dependence and the limits of static vectors."}
+      evidence_quality: {level: moderate, rationale: "Direct lesson text inspected; fastText details came from indexed chapter text."}
+    classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, topic:oov, method:character-ngrams], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: [], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Useful to contrast word-level static embeddings with subword tokenization; they solve different OOV/segmentation problems and must not be conflated."

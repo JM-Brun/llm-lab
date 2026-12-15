@@ -86,3 +86,82 @@ The no-new-page and bounded-subsection alternatives must be compared explicitly.
 - Item locators and evidence boundaries: recorded at section, equation and table level where inspected.
 - Canonical YAML validator, full repository tests, Quarto render and browser/learner review: **not run** in this Phase A pass.
 - No GitHub Actions workflow was triggered.
+
+## Additional sources captured — 15 December 2026
+
+Three further sources extend the dossier from an architectural proof-of-concept to implementation, operational evaluation and benchmark robustness. They are complementary, not three independent replications of one protocol.
+
+| Source | Contribution | Inspection boundary |
+|---|---|---|
+| Jared Palmer, [Kev](https://github.com/jaredpalmer/kev) | Open implementation, Qwen3.5/3.8 backbone, pointer head, question isolation, training recipe, frozen evaluation suites and model cards | README and Kev-9B model card inspected at pinned commit `3293aa87b21a121ea36939f684e740e9d1de9cc6`; implementation and evaluation code not executed |
+| Nhu Hoang, [Jev vs. LLMs](https://towardsdatascience.com/jev-vs-llms-when-ai-moves-from-generation-to-decision-making/) | Single-dataset Jev-versus-Qwen comparison, confidence-bin analysis and a negative result for a confidence-based fallback cascade | Canonical TDS page inaccessible; body recovered from indexed syndication copies; reported experiment not reproduced |
+| Jim Bennett, [Arize decision-model benchmark](https://arize.com/blog/decision-model-benchmark/) | Cross-vendor comparison on RAGTruth, Phoenix evaluators and agent routing; equivalent-polarity wording stress test | Canonical page inaccessible to direct retrieval; indexed article body and result tables inspected; harness and raw case-level outputs not independently audited |
+
+### 1. Kev: a concrete open implementation
+
+Kev turns the typed-decision interface into a reproducible open implementation. Its current family uses Qwen3.5-0.8B/4B/9B and Qwen3.8-27B. The smaller models use a rank-16 LoRA adapter and a pointer head on a frozen base; the 27B model instead fine-tunes all backbone weights from a post-trained Qwen3.8 release.
+
+The documented readout is not a vocabulary projection. It scores the closing-token hidden state of each option against the final hidden state of the corresponding question, then applies softmax over that question's options. This is a useful concrete bridge from the generic notion of a task-specific readout to an implementable tensor-level design.
+
+A particularly important distinction from the earlier joint-prompt experiments concerns question isolation. The current Qwen3.5/3.8 backbones contain Gated DeltaNet recurrent layers that do not obey ordinary attention masks. Kev therefore evaluates each question as a separate row containing the state and that question. The serving path computes the state once and reuses its cache; the benchmark's simpler forward path repeats the state per question and is reported to match to fp32 rounding. This gives exact question isolation at the row level, but it does not establish invariance to option ordering within a question.
+
+Static code inspection at the pinned Kev revision adds an important qualification to the README summary. Kev distinguishes question isolation from option-order robustness. The current Qwen3.5/3.8 hybrid backbones use independent question rows because their Gated DeltaNet layers cannot honour the packed attention mask; the state prefix is reused by the serving path. Separately, the code offers optional option-order controls: a symmetric permutation-KL training term (`--perm_kl`, default 0) and an `option_isolation` mode that makes option spans permutation-invariant by construction. The latter is disabled by default and is rejected for hybrid Gated DeltaNet backbones. Do not attribute either optional mode to a released checkpoint without inspecting its recorded training arguments.
+
+Kev also makes the training and evaluation pipeline inspectable: cross-entropy over typed options; public datasets plus generated policies and rule structures; separate held-out and transfer suites; manifests and checksums; and reporting of accuracy, Brier score, calibration error, confident errors, selective coverage at a fixed error budget, option-order sensitivity and question isolation. Its README explicitly states that Jev was evaluated only on development splits for the headline new-source comparison, not on the corresponding test split. That distinction must remain visible in any comparison table.
+
+The model cards also show why one should not collapse all performance into a single accuracy figure. Results vary by model size, source family, knowledge burden, context length and calibration procedure. A temperature fitted on held-out data can reduce calibration error and confident errors, but it cannot change the winning option or repair all distribution shifts.
+
+### 2. Towards Data Science: confidence and cascades on Banking77
+
+Nhu Hoang's article reports a comparison on all 3,080 examples in the Banking77 test split, with 77 in-scope intents and no out-of-category examples. Jev 1.13.0 obtains 81.1% accuracy; Qwen3-Coder-Next-80B-A3B obtains 76.4%, with a paired difference of 4.7 percentage points and a reported 95% interval of 3.7–5.7 points.
+
+The comparison is informative but narrow: one English dataset, one Jev version, one Qwen model, one prompt per system, and no unknown-class test. The remote Jev API and locally run Qwen also make the reported latency comparison unsuitable as a clean deployment benchmark. The author reports 245 ms median for Jev and 249 ms for Qwen, but the network and execution environments differ.
+
+The article's most useful contribution is its confidence analysis. It reports ECE 0.097. Of 1,516 cases with a confidence field exactly equal to 1.00, 97.1% were correct—not 100%. The 0.7–0.9 confidence group averaged 0.81 confidence but only 53% accuracy. Confidence therefore cannot be treated as a uniformly reliable ranking or as a guarantee for individual cases.
+
+The cascade experiment is a useful negative result. Routing lower-confidence cases to the tested Qwen fallback reduced total accuracy at every reported threshold. At the exact-1.00 threshold, Qwen fixed 84 Jev errors but introduced 211 errors on cases Jev had answered correctly. A gate can identify a harder subset without identifying a fallback that is competent on that subset. Selective prediction must be evaluated end-to-end, including the fallback and its routing policy.
+
+### 3. Arize: benchmark breadth and wording robustness
+
+Arize compares eight decision models on three distinct tasks:
+- RAGTruth hallucination detection: 2,675 rows;
+- 13 Phoenix evaluator suites: 655 labelled cases;
+- agent tool/skill routing: 52 decisions.
+
+The article separates hosted APIs from local models for latency comparisons and reports accuracy, latency and cost per 1,000 decisions. In its consolidated table, Jev 1.13 obtains 85.5% on RAGTruth, 91.1% on Phoenix and 49/52 routing; Kev 9B obtains 76.8%, 88.7% and 48/52; Clef 27B obtains 85.2%, 91.5% and 50/52. These values are not one common benchmark score: task definitions and denominators differ. Local latency is measured on one MacBook Pro M4 Max and should not be compared directly with hosted API latency. The 52-case routing set is too small to support fine-grained ranking.
+
+The most generalizable diagnostic is the equivalent-polarity test. Arize asks whether every claim is supported, then asks whether a response contains an unsupported claim, using the same 1,338 RAGTruth test rows. A semantically competent model should preserve its ranking under this polarity reversal. Jev, Clef and OpenAI remain close to their original AUCs; Kev 9B falls from 0.85 to 0.54, while Liquid d1 falls from 0.92 to 0.17. This is not a general paraphrase benchmark, but it exposes a serious failure mode: a decision model can be highly accurate under one wording and collapse or invert under a logically equivalent formulation.
+
+The article also discloses a request-format asymmetry for OpenAI Decisions: its API accepted a plain text block with questions, while most other systems received named fields. The authors acknowledge that the chosen serialization could affect the result. The benchmark's tournament structure is useful for communication, but the complete task-specific tables and methodological qualifications are more informative than the bracket outcome.
+
+## Cross-source synthesis and revised evidence boundaries
+
+These sources now support a richer set of claims, with different evidence roles:
+
+1. **Architecture:** Rastogi and Saravia provide the controlled comparison of readout and prompt regimes; Kev provides a public implementation example. The two should not be conflated: the paper's joint-prompt experiments and Kev's row-based question isolation address related but distinct implementations.
+2. **Operational comparison:** Hoang and Arize report different task-specific benchmarks. Their accuracy values must not be pooled or treated as replications because datasets, models, prompts, versions, deployment modes and evaluation protocols differ.
+3. **Calibration:** Softmax normalization, temperature scaling, confidence ranking, empirical calibration and selective coverage are separate properties. Hoang's Banking77 results show confidence bins can be badly miscalibrated even when a model's top-line accuracy is useful. Kev's model cards show temperature fitting improves selected calibration metrics, but coverage at a fixed error budget remains workload-dependent.
+4. **Robustness:** Arize's polarity reversal reveals a failure mode not captured by ordinary held-out accuracy. Kev separately reports option-order sensitivity. These are different invariance tests and should be evaluated separately.
+5. **System utility:** A decision model is not a complete decision policy. The application still chooses thresholds, error costs, abstention rules, fallback behavior, human escalation and deterministic checks. Hoang's failed cascade demonstrates that a selective gate can reduce end-to-end performance when the fallback is weaker on the selected cases.
+6. **Architecture transparency:** Kev is inspectable as an open repository; Jev remains a black box in Hoang's account. Laya's ModernBERT design is an explanatory example only and must not be attributed to Jev.
+
+### Pedagogical decision
+
+The optional Deepen resource proposed in PR #2314 remains the right destination, but its eventual content should be expanded after this source batch is reviewed. The resource should explain:
+- a task-specific option readout using the Kev pointer-head example;
+- how question isolation differs between joint causal prompts and independent rows on hybrid attention/DeltaNet backbones;
+- how to read accuracy, Brier score, ECE, confident-error rate and selective coverage without conflating them;
+- why confidence-based cascades need end-to-end validation;
+- why question polarity and option order are separate robustness dimensions;
+- why decision-model benchmarks need matched prompts, pinned model versions, explicit OOD/unknown-class cases and comparable execution environments.
+
+Do not turn this source batch into a new core Understand stage or a new branch in the canonical computational spine. The canonical next-token path remains intact; typed decisions are an alternate task-specific readout and application interface. The Build path remains unchanged. The earlier open question about a matched generation-plus-JSON-parsing baseline is still open: none of these three new sources supplies a controlled same-backbone, same-data, same-inference comparison that resolves it.
+
+## Updated validation state
+
+- Three source identities and three extraction files have been added to the Phase A branch.
+- Kev is pinned to commit `3293aa87b21a121ea36939f684e740e9d1de9cc6`; the two article records preserve their canonical publisher URLs and explicitly record retrieval limitations.
+- No source code, article text, figure or dataset has been copied into the repository.
+- The source catalogue validator, full test suite and Quarto render have not yet been run on this new batch.
+- No workflow was manually dispatched or rerun.
+
