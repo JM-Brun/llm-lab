@@ -29,8 +29,8 @@ tags: ["type:concept-bridge", "destination:review", "topic:shared-prediction-bra
 For a given context and fixed parameters θ, the model computes:
 
 $$
-x_{\leq t}\xrightarrow{f_\theta}\text{logits }z_t
-\xrightarrow{\operatorname{softmax}}p_\theta(\cdot\mid x_{<t}).
+x_{\leq t}\xrightarrow{f_\theta}\text{logits }z_{t+1}
+\xrightarrow{\operatorname{softmax}}p_\theta(\cdot\mid x_{\leq t}).
 $$
 
 The forward pass maps the context to vocabulary logits. Softmax defines a conditional distribution over the next token. **This distribution is the common starting point**; by itself, it does not determine whether the system should generate, score a target or learn.
