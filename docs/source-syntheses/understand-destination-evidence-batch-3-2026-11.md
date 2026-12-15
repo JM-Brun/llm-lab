@@ -21,6 +21,8 @@
 
 **Existing-value assessment:** the page has at least three substantial contributions: network versus generation boundary; attention/MLP complementarity; and the asymmetry between parallel training computation and sequential generation. The depth/width and architecture-variant caveats reinforce scope without requiring a new page or concept.
 
+**Three-level editorial reading (added 2026-12-15):** the information is the decoder-only network path and the roles of attention, MLP, residual connections and normalization. The understanding comes from two contrasts: attention mixes information across permitted positions while the MLP transforms each position independently; causal masking allows parallel computation over a known training sequence while free-running generation remains sequential. The distinctive perspective is that a Transformer block combines **cross-position communication with position-wise transformation**, and that causality constrains information flow rather than prescribing sequential training execution. Preserve this framing across the block diagram and training/generation comparison.
+
 **Placement decision:** retain all four contributions in the core overview. Keep tensor shapes, sublayer equations, normalization variants and implementation details in their existing Deepen/Build destinations. The historical encoder–decoder diagram remains in the history page rather than being reintroduced into the current decoder-only computation path.
 
 ## 2. Causal masking — `causal-masking` {#causal-masking}
@@ -41,6 +43,18 @@
 **Implementation/API qualification:** the supplementary note names the exact project implementation and its tests, and explicitly limits what they establish. The PyTorch 2.15 boolean-mask polarity and fully-masked-row behavior are API-specific conventions, not part of the mathematical definition of causal masking. Keep these details in the collapsed advanced resource and verify them against the installed API version when implementation changes.
 
 **Existing-value assessment:** the lesson already contains more than the minimum useful contributions: the shifted-target explanation of the diagonal, the pre-softmax normalization argument, a typed distinction among masks, and a model-level prefix-invariance test. No new concept, route step or page is warranted.
+
+## 2.1 Three-level editorial reading of causal masking (added 2026-12-15)
+
+The existing destination audit records five distinct contributions. Re-reading them through the information / understanding / perspective lens shows why the page's value is not merely the triangular diagram or the mask formula.
+
+| Level | Value present in the lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | At query position $i$, causal attention permits keys at $j \leq i$ and blocks keys at $j > i$. The additive mask is applied to scores before softmax. Causal, padding, document-boundary and loss masks serve different purposes. | Preserve the exact indexing and the distinction between attention visibility and target inclusion. The diagonal is allowed because the input at position $i$ is available to predict the shifted target at $i+1$; it is not target leakage. |
+| **Understanding** | Masking before softmax excludes future positions from the normalized distribution. Zeroing weights after softmax without renormalization is not equivalent. A causal query can use every earlier position, not only the immediately previous token. Under fixed parameters and prefix, future-token changes must not affect already computed prefix outputs. | The learner can reconstruct causality as a constraint on information flow through the full computation, not merely as a triangular visual pattern. The prefix-invariance test is stronger than inspecting the attention mask alone because another path could otherwise leak future information. |
+| **Perspective** | The causal mask defines *what information is available to each prediction*, while the loss mask defines *which predictions contribute to the objective*. These are independent controls: an input token can remain visible to later positions even when its own target is ignored by the loss. | **Causality is an information-flow invariant, not a synonym for sequential computation or a generic “masking” operation.** Known training positions can still be computed in parallel; the mask constrains dependencies, while free-running generation is sequential because each selected token becomes part of the next prefix. Preserve this distinction across the causal-mask, Transformer, loss and generation lessons. |
+
+**Non-regression and placement:** the current FR/EN lesson and Practice companion already contain these distinctions, including the implementation/API qualification. Keep the mathematical definition, mask-type separation, prefix-invariance property and shifted-target explanation in Understand. Keep API-specific boolean-mask polarity and fully-masked-row behavior in the existing advanced implementation note. No new callout, page, concept or route edge is justified.
 
 ## 3. Cross-page decisions and boundaries
 
