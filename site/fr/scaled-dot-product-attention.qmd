@@ -46,8 +46,8 @@ L'attention n'est pas une opération unique : elle enchaîne **scores → mise �
 **Pour approfondir :** la dérivation du facteur d'échelle — pourquoi diviser par $\sqrt{d_k}$ et ce que cet argument ne garantit pas — est développée dans [Pourquoi mettre les scores à l'échelle ?](attention-score-scaling.qmd) ; la modification des positions accessibles avant le softmax est le rôle du [masque causal](causal-masking.qmd).
 :::
 
-<div class="attention-color-legend" role="list" aria-label="Code couleur des résultats de l’attention">
-  <span class="attention-color-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>compatibilité Q–K</small></span>
+<div class="attention-object-legend" role="list" aria-label="Objets du calcul de l’attention">
+  <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>compatibilité Q–K</small></span>
   <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
   <span class="attention-color-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
 </div>
