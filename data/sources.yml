@@ -9987,7 +9987,7 @@ sources:
 
   - id: anthropic-effective-context-engineering-agents-2025
     title: "Effective context engineering for AI agents"
-    creators: ["Prithvi Rajasekaran", "Ethan Dixon", "Carly Ryan", "Jeremy Hadfield", "Anthropic Applied AI team contributors"]
+    creators: ["Prithvi Rajasekaran", "Ethan Dixon", "Carly Ryan", "Jeremy Hadfield", "Rafi Ayub", "Hannah Moran", "Cal Rueb", "Connor Jennings"]
     source_type: blog
     identifiers: {}
     canonical_url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
@@ -10033,10 +10033,10 @@ sources:
     identifiers: {arxiv: "2307.03172"}
     canonical_url: "https://arxiv.org/abs/2307.03172"
     publisher: "Transactions of the Association for Computational Linguistics (TACL)"
-    publication_date: "2024"
+    publication_date: null
     updated_date: null
     language: en
-    version: "TACL publication; arXiv v3 dated 2023-11-20"
+    version: "TACL publication (2024); arXiv v3 dated 2023-11-20"
     revision: "arXiv v3"
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
