@@ -9307,7 +9307,7 @@ sources:
           - "The course's simplified claims about layer composition and RNNs as a reference sequence method were not generalized beyond their source context."
           - "No reuse licence for text, figures, video or code was established."
     related:
-      pages: []
+      pages: ["fr/gradients", "en/gradients", "fr/transformer-block-walkthrough", "en/transformer-block-walkthrough"]
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
 
@@ -9360,7 +9360,7 @@ sources:
           - "Video, quiz, figures as image bytes and learner submissions were not inspected."
           - "No reuse licence for text, figures, video, code or data was established."
     related:
-      pages: []
+      pages: ["fr/text-data", "en/text-data", "fr/embedding-space", "en/embedding-space", "fr/embeddings-deep-dive", "en/embeddings-deep-dive"]
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
 
@@ -9517,7 +9517,7 @@ sources:
           - "The .edu and .com course snapshots report different update dates; the currently authoritative revision remains unresolved."
           - "No reuse licence for text, figures, video, code or data was established."
     related:
-      pages: []
+      pages: ["fr/document-retrieval", "en/document-retrieval", "fr/rag-memory-boundaries", "en/rag-memory-boundaries"]
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
 
