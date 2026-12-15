@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
 <title id="title">Causal attention mask</title>
-<desc id="desc">Four token positions. Each row can attend to itself and earlier positions, but not to future positions shown in pale coral.</desc>
+<desc id="desc">Four token positions. Each row can attend to itself and earlier positions, but not to future positions marked as blocked.</desc>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient></defs>
 <rect width="1000" height="460" rx="24" fill="url(#bg)"/>
 <text x="52" y="54" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2.5" fill="#64748b">CAUSAL ATTENTION / ATTENTION CAUSALE</text>
