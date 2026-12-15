@@ -34,6 +34,16 @@ Link the structured extraction. Summarize the strongest items and their disposit
 
 Include redundant, rejected and deferred contributions; do not report only the items integrated into the project.
 
+### Three-level editorial reading
+
+| Level | Review question | Source-grounded contribution to retain |
+|---|---|---|
+| Information | What does the source teach us? | Facts, definitions, results, mechanisms and evidence. |
+| Understanding | What does it help us explain or reconstruct better? | Causal/dependency links, mathematical intuition, intermediate steps, examples and conceptual bridges. |
+| Perspective | What does it make us see differently or notice for the first time? | Alternative framing, hidden assumption, counter-intuition, high-level connection or concise observation. |
+
+Record the strongest contribution(s) and their exact locators. A level may legitimately have no distinct contribution. A perspective does not need a new page: it may be integrated as a sentence, contrast, optional note or link in an existing lesson. Distinguish a source's own claim from reviewer interpretation and retain its limitations.
+
 ## 3. Technical assessment
 
 ### Correct and useful
