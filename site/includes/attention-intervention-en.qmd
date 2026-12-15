@@ -25,23 +25,6 @@
         </tbody>
       </table>
     </div>
-    <div class="table-responsive">
-      <table class="table table-sm">
-        <caption>Computation for one query and two positions</caption>
-        <thead><tr><th scope="col">Step</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><span class="qkv-k">Key k</span></th><td data-a="key">(1, 1)</td><td data-b="key">(0, 0)</td></tr>
-          <tr><th scope="row">Raw score <span class="qkv-q">q</span> · <span class="qkv-k">k</span></th><td data-a="raw">2</td><td data-b="raw">0</td></tr>
-          <tr><th scope="row">Scaled score (÷ √2)</th><td data-a="scaled">1.414</td><td data-b="scaled">0</td></tr>
-          <tr><th scope="row">Score after masking</th><td data-a="masked">1.414</td><td data-b="masked">0</td></tr>
-          <tr><th scope="row">Weight a (softmax)</th><td data-a="weight">0.804</td><td data-b="weight">0.196</td></tr>
-          <tr><th scope="row"><span class="qkv-v">Value v</span></th><td data-a="value">(2, 0)</td><td data-b="value">(0, 4)</td></tr>
-          <tr><th scope="row">Contribution a × <span class="qkv-v">v</span></th><td data-a="term">(1.609, 0)</td><td data-b="term">(0, 0.782)</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p data-attention-static-summary><strong>Output (sum of contributions)</strong> (1.609, 0.782)</p>
-    <p data-attention-static-summary>Starting example: weights ≈ (0.804, 0.196), output ≈ (1.609, 0.782).</p>
     <details>
       <summary>Show the reasoning</summary>
       <p>If only v<sub>B</sub> doubles, the weights stay the same and the second output component doubles. If the keys become identical, both weights are 0.5 and the output becomes (1, 2).</p>
