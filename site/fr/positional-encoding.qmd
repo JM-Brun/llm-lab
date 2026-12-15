@@ -37,7 +37,7 @@ Un Transformer reçoit une séquence de tokens, mais le vecteur récupéré dans
 
 Le lookup associe un identifiant de token à un vecteur. Deux occurrences du même token récupèrent donc le même vecteur initial, même si l'une apparaît au début et l'autre à la fin d'une phrase. Le contenu lexical est représenté ; le rang de l'occurrence ne l'est pas encore.
 
-Une auto-attention qui ne reçoit que le contenu, sans aucun signal dépendant de l'ordre, traite les positions de façon symétrique. Si l'on permute les tokens en entrée, les sorties sont permutées de la même façon : le calcul suit la permutation, mais ne sait pas quelle occurrence était la première. Il faut donc lui fournir une information supplémentaire.
+Une auto-attention sans masque ni mécanisme positionnel, qui ne reçoit que le contenu, traite les positions de façon symétrique. Si l'on permute les tokens en entrée, les sorties sont permutées de la même façon : le calcul suit la permutation, mais ne sait pas quelle occurrence était la première. Dans un GPT causal, le masque triangulaire fournit déjà une contrainte d'ordre en limitant les positions visibles ; il ne donne toutefois pas, à lui seul, un repère de position absolue. Les mécanismes positionnels apportent une information complémentaire sur la position ou la distance.
 
 Dans « Le chat a poursuivi le chien parce qu'il était rapide », les positions des tokens qui encodent « chat », « chien » et « il » sont distinctes. Le réseau doit pouvoir exploiter leur ordre ; le lookup lexical seul ne le fournit pas.
 
