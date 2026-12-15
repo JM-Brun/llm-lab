@@ -230,7 +230,7 @@ stages:
         objects: ["concept:conditional-distribution"]
         outcome: {fr: "Normaliser les scores sur le vocabulaire", en: "Normalize scores over the vocabulary"}
       entropy:
-        mobilizes: ["concept:conditional-distribution"]
+        mobilizes: ["concept:conditional-distribution", "concept:surprisal"]
         objects: ["concept:entropy"]
         outcome: {fr: "Distinguer l’incertitude de la distribution et la surprise d’un token", en: "Distinguish distribution uncertainty from one token’s surprisal"}
     optional_pages:
