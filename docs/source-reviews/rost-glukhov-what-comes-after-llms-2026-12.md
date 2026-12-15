@@ -154,6 +154,93 @@ The article should be linked as a landscape overview; the primary papers should 
 
 **Follow-up status (2026-12-03):** the seven academic primary papers used for the architecture comparison (Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2) are now separately registered in `data/sources.yml` and covered by the [primary-source evidence dossier](post-llm-architectures-primary-evidence-2026-12.md). Official vendor/model pages used for additional model-specific checks remain link-only verification references in this review; they are not promoted to separate source records because no independent learner-facing claim currently depends on them.
 
+## Distinctive explanatory perspectives worth preserving
+
+The article contains several useful teaching intuitions that were not explicit in the initial seven-item extraction. They are not all new scientific results; their value is in making architectural differences visible and memorable. The formulations below are editorial paraphrases, not quotations.
+
+### 1. Attention and selective recurrence both filter information, but they do not filter it in the same way
+
+**Source locator:** “State space models”, paragraph beginning “The mechanism behind that efficiency is worth understanding”.
+
+The author compares Mamba's input-selective state updates to the way attention's softmax decides what to emphasize. This is a productive bridge for a learner who already understands Q/K/V attention:
+
+- In standard attention, query–key compatibility scores are normalized by softmax into weights. Those weights determine how much each position's value vector contributes to the current output.
+- In a selective SSM, the current input controls parts of the recurrent state update: information can be written, propagated or forgotten as the sequence advances.
+- Both mechanisms make information processing content-dependent. But attention forms a query-conditioned, position-addressable weighted read; a selective SSM updates a compressed recurrent memory. The analogy is about *selectivity*, not mathematical or operational equivalence.
+
+**Pedagogical value:** connect a familiar attention intuition to a genuinely different sequence mechanism without suggesting that Mamba secretly computes ordinary softmax attention.
+
+**Placement:** short comparative remark in the existing bilingual hybrid-architecture case study, adjacent to the Mamba explanation. Keep the full recurrence and derivation in the existing Deepen/Build material, not in the mandatory first-pass route.
+
+### 2. The central SSM trade-off is not simply “fast versus slow”; it is compressed memory versus addressable history
+
+**Source locator:** “State space models”, paragraph beginning “The tradeoff is structural, not just a training artifact”.
+
+The article makes a concrete task-level distinction: a recurrent state summarizes the past, whereas attention-based KV representations can preserve individual past positions as addressable entries. This reframes the comparison from a headline complexity result to an information-access question.
+
+The useful question is not whether an SSM can *ever* reproduce a detail. It is whether the information needed later survives the state update with enough fidelity for the task. Exact copying, quotation and citation impose different retrieval demands from summarization or extracting the gist of a long document. This is a tendency to evaluate, not a categorical ranking: actual performance depends on model, training, context, retrieval setup and implementation.
+
+**Pedagogical value:** make the memory representation—not just asymptotic complexity—the explanatory center of the architecture comparison. It also gives learners a practical test for choosing evaluation tasks: include exact-retrieval and gist-oriented tasks separately.
+
+**Placement:** integrate as a compact design trade-off in the existing hybrid-architecture page; link to the relevant retrieval/context evaluation material if a verified destination exists. Do not claim that all Transformers always win exact retrieval or that all SSMs lose it.
+
+### 3. “Parallel tokens per pass” is not the same kind of parallelism as speculative decoding
+
+**Source locator:** “Diffusion language models”, final paragraph beginning “It is worth separating this from inference-time tricks”.
+
+This is one of the article's clearest distinctions. Speculative decoding is an inference-time acceleration strategy around an autoregressive target model: a draft is proposed and verified, with the target distribution preserved under the method's assumptions. Diffusion language modelling instead makes iterative denoising/refinement part of the generative model and its sampling procedure.
+
+The shared surface description—several tokens can be processed in a forward pass—hides a different location in the system:
+- speculative decoding changes how inference work is scheduled;
+- diffusion changes the generative formulation and uses a reverse refinement process.
+
+Neither should be described as “one-pass generation” merely because multiple positions are processed together.
+
+**Pedagogical value:** teach learners to ask *where* parallelism enters: architecture/objective, sequence algorithm, expert activation, or inference optimization. This distinction prevents a common category error when comparing throughput claims.
+
+**Placement:** concise contrast in an optional architecture-comparison resource or Deepen material. The full diffusion objective remains deferred until a dedicated learning objective and lesson scope are approved.
+
+### 4. Latent prediction can avoid spending capacity on details that the task does not need
+
+**Source locator:** “World models and JEPA”, paragraph beginning “The architectural difference from both transformers and diffusion models”.
+
+The article's strongest JEPA intuition is not simply “predict meaning instead of words”. It is that a representation-prediction objective can focus learning on selected structure in a learned latent space rather than requiring reconstruction of every surface-level pixel or token. In principle, this can make prediction useful for downstream tasks such as planning without rendering every hypothetical future into a complete observation.
+
+This intuition needs three qualifications:
+- “meaning” is not guaranteed by the word *embedding*: the target representation and training objective determine what information is retained;
+- ignoring surface detail is beneficial only when that detail is irrelevant to the downstream task; it can be harmful when exact reconstruction or fine-grained evidence matters;
+- latent prediction alone does not establish a causal world model, planning competence or continual learning. Those require a specified action-conditioned model and task-level evidence.
+
+The article's “missing decoder” contrast is also too categorical: the existing primary-source review records that VL-JEPA has an optional lightweight text decoder for producing text when needed.
+
+**Pedagogical value:** expose the modelling choice hidden inside a prediction target: what information should the representation preserve, and what can safely be treated as nuisance variation?
+
+**Placement:** a bounded extension to the existing JEPA/representation discussion, not a new general JEPA lesson. Preserve the distinction between representation prediction and action-conditioned world modelling.
+
+### 5. Hybrid design is a workload-allocation problem, not merely a transitional compromise
+
+**Source locator:** “What production systems are doing: hybrid architectures”, especially the paragraphs beginning “Different tasks have different requirements” and “A single architecture will not solve everything”.
+
+The article's most durable systems-level perspective is that architectural components can be allocated according to the computation a workload needs: attention for addressable dependencies, recurrent mechanisms for efficient state evolution, sparse expert routing for conditional capacity, or iterative refinement for a different generation objective. The relevant unit of comparison is therefore not always “which model family wins?” but “which operation is expensive or valuable for this workload, and which mechanism implements it?”
+
+This is a design hypothesis, not proof that any named hybrid is superior. A hybrid can also add routing, synchronization, memory and implementation costs. Every claimed benefit needs a task, baseline, hardware setup and evaluation protocol.
+
+**Pedagogical value:** shift from a winner-takes-all architecture narrative to a decomposition of workload requirements and computational mechanisms.
+
+**Placement:** synthesis point in the existing hybrid-architecture Deepen page. Avoid adding vendor-specific claims unless their model cards or primary evaluations are checked.
+
+### Editorial disposition summary
+
+| Insight | Keep as the learner-facing contribution | Destination decision |
+|---|---|---|
+| Attention selectivity vs recurrent selectivity | Shared intuition, different memory/read operations | Short remark in hybrid-architecture page |
+| Compressed state vs addressable history | Retrieval fidelity is part of the architecture trade-off | Hybrid-architecture page; link to verified evaluation material |
+| Diffusion vs speculative decoding | Same surface parallelism, different system layer and semantics | Optional comparison / Deepen; diffusion lesson remains deferred |
+| Latent prediction vs surface reconstruction | Prediction target determines which information the model is trained to retain | Bounded JEPA extension |
+| Hybrid design as workload allocation | Compare mechanisms against workload requirements, not only model labels | Hybrid-architecture synthesis |
+
+These five points are **editorial syntheses of the inspected article**, not five additional primary-source claims. The technical boundaries above remain governed by the primary-evidence dossier. The article's forecasts about a three-year cycle, inevitable data exhaustion, or a categorical transition from pattern matching to understanding are not promoted as teaching facts.
+
 ## Next steps
 
 - Audit the existing FR/EN Transformer and hybrid-architecture pages before proposing any page additions.
