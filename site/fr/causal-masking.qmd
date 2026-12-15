@@ -194,10 +194,6 @@ Une conséquence utile de la règle causale est **l'invariance de préfixe** : �
 **Langue :** [Français](causal-masking.qmd) · [English](../en/causal-masking.qmd)
 :::
 
-## Exercices
-
-
-
 ## Approfondir
 
 :::: {.supplementary-resources}
