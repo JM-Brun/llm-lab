@@ -180,9 +180,11 @@ The companion exercises help diagnose transmission boundaries and design a contr
 
 <details class="learning-resources">
 <summary>Supplementary research resource</summary>
+<div class="learning-resources__content" markdown="1">
 
 - Saad-Falcon et al. (2024), [*ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems*](https://aclanthology.org/2024.naacl-long.20/) — separates retrieved-context relevance, answer faithfulness to context, and answer relevance. The framework combines model-based judges with a small human-annotated set and prediction-powered inference. Automated scores remain estimates dependent on the judges and domain; they do not replace human annotation or end-to-end evaluation.
 
+</div>
 </details>
 
 {{< include ../includes/generated-guided-context-en-rag-memory-boundaries.qmd >}}
