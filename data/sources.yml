@@ -9275,8 +9275,8 @@ sources:
     reuse: {text: link-only, figures: link-only, code: unknown, data: link-only}
     classification:
       primary_theme: inference-efficiency
-      secondary_themes: [architectures-mechanisms, model-compression]
-      tags: [topic:model-memory, topic:inference, topic:long-context, method:memory-estimation, modality:interactive-tool]
+      secondary_themes: [architectures-mechanisms]
+      tags: [topic:model-memory, topic:inference, topic:long-context, topic:grouped-query-attention, topic:multi-head-latent-attention, topic:mixture-of-experts, method:memory-estimation, modality:interactive-tool]
       concept_ids: [kv-cache, prefill, decode-step, quantization, inference-time-compute]
     metadata:
       technical_level: intermediate
@@ -9284,7 +9284,6 @@ sources:
       audiences: [learner, practitioner, researcher]
     scan_status: partially-scanned
     integration_status: partially-integrated
-    collections: [inference-efficiency]
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
@@ -9302,5 +9301,5 @@ sources:
           - "No figure, code or data asset was copied; reuse rights remain unverified."
     related:
       pages: [fr/llm-computational-complexity, en/llm-computational-complexity, fr/generation, en/generation, fr/compression-revision, en/compression-revision, fr/hybrid-llm-architectures, en/hybrid-llm-architectures]
-      concepts: [kv-cache, prefill, decode-step, quantization, inference-time-compute, grouped-query-attention, multi-head-latent-attention, mixture-of-experts]
+      concepts: [kv-cache, prefill, decode-step, quantization, inference-time-compute]
       audit_records: [docs/source-reviews/raschka-llm-memory-calculator-2026-12.md]
