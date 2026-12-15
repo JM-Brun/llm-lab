@@ -252,6 +252,9 @@ The application still owns the decision policy: error costs, thresholds, abstent
 
 - Rastogi, R. and Saravia, E., [*Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models*](https://arxiv.org/abs/2611.15592), arXiv:2611.15592, version 5, 1 December 2026. Primary source for definitions, architectures, and quantitative results.
 - Saravia, E., [*Analyzing Architecture Designs in Decision Models*](https://nlp.elvissaravia.com/p/analyzing-architecture-designs-in), DAIR.AI. Complementary framing source; its full body was not directly accessible during extraction. Experimental details on this page are therefore attributed to the research paper, not the summary.
+- Palmer, J., [Kev](https://github.com/jaredpalmer/kev/tree/3293aa87b21a121ea36939f684e740e9d1de9cc6), inspected at pinned commit `3293aa87b21a121ea36939f684e740e9d1de9cc6`. Open implementation and model-card evidence; the code and evaluation pipeline were not executed here.
+- Hoang, N., [Jev vs. LLMs: When AI Moves from Generation to Decision-Making](https://towardsdatascience.com/jev-vs-llms-when-ai-moves-from-generation-to-decision-making/). The canonical page was inaccessible; the article body was recovered from indexed syndication copies, and the reported experiment was not reproduced.
+- Bennett, J., [Arize decision-model benchmark](https://arize.com/blog/decision-model-benchmark/). The canonical page was inaccessible; indexed article text and result tables were inspected, but the harness and raw case-level outputs were not independently audited.
 - [Cloudflare Workers AI — Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/) — documentation of use and interface contracts; it does not replace independent model evaluation.
 
 The reported results are the authors' results. The paper's figures, training artifacts, and experiments have not been independently reproduced.
