@@ -1813,7 +1813,7 @@ def render_global_conceptual_skeleton(
                 output.extend(
                     [
                         f'<li data-transition-id="{escape(transition.id, quote=True)}">',
-                        f"<strong> {arrow} <a href=\"#guided-stage-{target_href}\">{target_title}</a></strong>",
+                        f'<strong> {arrow} <a href="#guided-stage-{target_href}">{target_title}</a></strong>',
                         f"<p>{purpose}</p>",
                         direction_note,
                         f"<p><strong>{labels['resources']}.</strong> {resources}</p>",
@@ -1831,9 +1831,7 @@ def render_global_conceptual_skeleton(
         output.append("</li>")
         return output
 
-    root_ids = [
-        stage_id for stage_id in transitions_by_source if stage_id not in target_ids
-    ]
+    root_ids = [stage_id for stage_id in transitions_by_source if stage_id not in target_ids]
     if not root_ids:
         root_ids = list(transitions_by_source)
     for root_id in root_ids:
