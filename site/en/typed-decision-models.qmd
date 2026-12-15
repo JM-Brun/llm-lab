@@ -201,3 +201,9 @@ The right question is therefore not “which head is best?” but: **what output
 - [Cloudflare Workers AI — Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/) — documentation of use and interface contracts; it does not replace independent model evaluation.
 
 The reported results are the authors' results. The paper's figures, training artifacts, and experiments have not been independently reproduced.
+
+The reference lessons remain [Logits](logits.qmd) and [Output probabilities](probabilities.qmd). This deep dive extends their discussion of output interfaces without replacing them.
+
+::: {.language-switch}
+**Language:** [Français](../fr/typed-decision-models.qmd) · [English](typed-decision-models.qmd)
+:::
