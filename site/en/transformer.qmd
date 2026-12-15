@@ -127,6 +127,29 @@ $$
 
 If each head produces $d_v$ components per position, concatenation has shape $T\times(Hd_v)$; $W_O$ projects it to the residual-stream width, usually $d_{model}$. Attention therefore first computes several distinct aggregations, and the output projection then allows them to be combined. The [block walkthrough](transformer-block-walkthrough.qmd) shows how this split is implemented in the project's code.
 
+### The computation is renewed in every block
+
+Queries, keys, and values are not computed once at the Transformer's input and then carried unchanged through the stack. **Each block projects them again from its own input state**, using its own learned parameters. If $X^{(\ell)}$ is the state entering block $\ell$, then schematically:
+
+$$
+Q^{(\ell)}=X^{(\ell)}W_Q^{(\ell)},\quad
+K^{(\ell)}=X^{(\ell)}W_K^{(\ell)},\quad
+V^{(\ell)}=X^{(\ell)}W_V^{(\ell)}.
+$$
+
+In a pre-LN block, the attention output is added to the residual stream; the MLP then transforms each position independently, and its output is added in turn:
+
+$$
+\begin{aligned}
+X'^{(\ell)}&=X^{(\ell)}+
+\operatorname{MHA}(\operatorname{LN}(X^{(\ell)})),\\
+X^{(\ell+1)}&=X'^{(\ell)}+
+\operatorname{MLP}(\operatorname{LN}(X'^{(\ell)})).
+\end{aligned}
+$$
+
+The next block receives $X^{(\ell+1)}$ and computes **new** Q/K/V projections. The weights differ from block to block, so representations evolve through successive transformations rather than repeatedly applying the same computation to the initial vectors. This notation illustrates the pre-LN order used by the reference GPT; other architectures may arrange normalization and residual connections differently.
+
 Each sublayer is integrated into the **residual stream**: its correction is added to the flowing representation, and normalization accompanies the transformations. The exact order varies across architectures (pre-LN, post-LN, RMSNorm, and others). This lesson introduces their role; the [deep dive on contextualized representations](contextualized-representations-advanced.qmd) explains the sublayers, residual connections, and normalization in detail. The [block walkthrough](transformer-block-walkthrough.qmd), by contrast, focuses on the Python implementation.
 
 <span id="transformer-training-generation"></span>
