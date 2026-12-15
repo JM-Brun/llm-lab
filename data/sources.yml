@@ -10564,3 +10564,46 @@ sources:
       pages: [fr/gradients, en/gradients]
       concepts: [gradient]
       audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: huggingface-fixed-length-perplexity-v4554
+    title: "Perplexity of fixed-length models"
+    creators: ["Hugging Face contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://huggingface.co/docs/transformers/v4.55.4/en/perplexity"
+    publisher: "Hugging Face"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Transformers v4.55.4 documentation; release tag dated 2025-08-22"
+    revision: "d79b2d981f28b2730d402244ac3c2e9a8c054eee"
+    licence: {identifier: "Apache-2.0", url: "https://github.com/huggingface/transformers/blob/d79b2d981f28b2730d402244ac3c2e9a8c054eee/LICENSE", status: declared}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [inference-efficiency]
+      tags: [topic:perplexity, topic:likelihood, method:sliding-window, ecosystem:huggingface]
+      concept_ids: [sequence-likelihood, negative-log-likelihood]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, pedagogy]
+      audiences: [learner, practitioner, educator, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Transformers v4.44.0 and v4.55.4 version tags and their versioned perplexity documentation source files"
+          - "Definition and tokenization caveat, fixed context-window limitation, disjoint chunks versus sliding/strided windows, and masking of context-only targets"
+          - "Compared the v4.44.0 and v4.55.4 code examples and their aggregation of window losses"
+          - "Compared the documented evaluation procedure with the bilingual Likelihood pages"
+        limitations:
+          - "The v4.55.4 example weights window losses by valid target-token counts; the v4.44.0 example averages window-level losses equally. The page link is therefore pinned to v4.55.4."
+          - "No code was executed and the documentation's reported GPT-2 perplexity values were not reproduced."
+          - "Perplexity comparisons remain dependent on tokenizer, corpus and available context; do not compare scores across tokenizations without an appropriate normalization."
+          - "The example is version-specific and should not be treated as a timeless API contract."
+    related:
+      pages: [fr/vraisemblance, en/likelihood]
+      concepts: [sequence-likelihood, negative-log-likelihood]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
