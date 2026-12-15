@@ -1777,33 +1777,68 @@ def render_global_conceptual_skeleton(
             "<ul>",
         ]
     )
+    transitions_by_source: dict[str, list[ResolvedGuidedRouteTransition]] = {}
+    stage_titles: dict[str, str] = {}
+    target_ids = {transition.to_stage_id for transition in transitions}
     for transition in transitions:
-        arrow = "→" if transition.direction == "directed" else "↔"
-        source = escape(transition.from_stage_title)
-        target = escape(transition.to_stage_title)
-        source_id = escape(transition.from_stage_id, quote=True)
-        target_id = escape(transition.to_stage_id, quote=True)
-        purpose = escape(transition.purpose)
-        resources = " · ".join(
-            f'<a href="{escape(page.href, quote=True)}">{escape(page.title)}</a>'
-            for page in transition.pages
-        )
-        direction_note = (
-            f"<p><em>{labels['symmetric']}</em></p>" if transition.direction == "symmetric" else ""
-        )
-        lines.extend(
-            [
-                f'<li data-transition-id="{escape(transition.id, quote=True)}">',
-                (
-                    f'<strong><a href="#guided-stage-{source_id}">{source}</a> '
-                    f'{arrow} <a href="#guided-stage-{target_id}">{target}</a></strong>'
-                ),
-                f"<p>{purpose}</p>",
-                direction_note,
-                f"<p><strong>{labels['resources']}.</strong> {resources}</p>",
-                "</li>",
-            ]
-        )
+        transitions_by_source.setdefault(transition.from_stage_id, []).append(transition)
+        stage_titles[transition.from_stage_id] = transition.from_stage_title
+        stage_titles[transition.to_stage_id] = transition.to_stage_title
+
+    def render_transition_node(stage_id: str, ancestors: frozenset[str]) -> list[str]:
+        """Render explicit transition edges as a nested branch tree, not a prerequisite chain."""
+        stage_title = escape(stage_titles[stage_id])
+        stage_href = escape(stage_id, quote=True)
+        output = [
+            "<li>",
+            f'<strong><a href="#guided-stage-{stage_href}">{stage_title}</a></strong>',
+        ]
+        outgoing = transitions_by_source.get(stage_id, [])
+        if outgoing:
+            output.append("<ul>")
+            for transition in outgoing:
+                arrow = "→" if transition.direction == "directed" else "↔"
+                target_title = escape(transition.to_stage_title)
+                target_href = escape(transition.to_stage_id, quote=True)
+                purpose = escape(transition.purpose)
+                resources = " · ".join(
+                    f'<a href="{escape(page.href, quote=True)}">{escape(page.title)}</a>'
+                    for page in transition.pages
+                )
+                direction_note = (
+                    f"<p><em>{labels['symmetric']}</em></p>"
+                    if transition.direction == "symmetric"
+                    else ""
+                )
+                output.extend(
+                    [
+                        f'<li data-transition-id="{escape(transition.id, quote=True)}">',
+                        (
+                            f"<strong> {arrow} "
+                            f'<a href="#guided-stage-{target_href}">{target_title}</a></strong>'
+                        ),
+                        f"<p>{purpose}</p>",
+                        direction_note,
+                        f"<p><strong>{labels['resources']}.</strong> {resources}</p>",
+                    ]
+                )
+                if transition.to_stage_id not in ancestors:
+                    descendants = render_transition_node(
+                        transition.to_stage_id, ancestors | {transition.to_stage_id}
+                    )
+                    # The target node is already represented by this edge heading.
+                    if len(descendants) > 2:
+                        output.extend(descendants[2:-1])
+                output.append("</li>")
+            output.append("</ul>")
+        output.append("</li>")
+        return output
+
+    root_ids = [stage_id for stage_id in transitions_by_source if stage_id not in target_ids]
+    if not root_ids:
+        root_ids = list(transitions_by_source)
+    for root_id in root_ids:
+        lines.extend(render_transition_node(root_id, frozenset({root_id})))
     lines.extend(["</ul>", "</section>", ""])
 
     # Project only canonical core-concept relations that bridge distinct route stages.

@@ -1468,9 +1468,7 @@ a.concept-link:focus-visible {
   line-height: 1.5;
 }
 .conceptual-route-branches > ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .65rem;
+  display: block;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1483,17 +1481,33 @@ a.concept-link:focus-visible {
   background: #FFFFFF;
   overflow-wrap: anywhere;
 }
-.conceptual-route-branches > ul > li > strong {
+.conceptual-route-branches ul ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .65rem;
+  margin: .65rem 0 0;
+  padding-left: 1.1rem;
+  list-style: none;
+}
+.conceptual-route-branches ul ul > li {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid #E4DCEF;
+  border-radius: .45rem;
+  background: #FDFCFF;
+  overflow-wrap: anywhere;
+}
+.conceptual-route-branches li > strong {
   display: block;
   margin-bottom: .45rem;
   color: #59427F;
   line-height: 1.45;
 }
-.conceptual-route-branches > ul > li > p {
+.conceptual-route-branches li > p {
   font-size: .86rem;
   line-height: 1.5;
 }
-.conceptual-route-branches > ul > li > p:last-child { margin-bottom: 0; }
+.conceptual-route-branches li > p:last-child { margin-bottom: 0; }
 
 .conceptual-route-bridges {
   margin: 1.25rem 0 1.5rem;
@@ -1524,7 +1538,7 @@ a.concept-link:focus-visible {
 
 @media (max-width: 900px) {
   .conceptual-route-spine > ol,
-  .conceptual-route-branches > ul {
+  .conceptual-route-branches ul ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1532,7 +1546,7 @@ a.concept-link:focus-visible {
   .conceptual-route-spine,
   .conceptual-route-branches { padding: .8rem; }
   .conceptual-route-spine > ol,
-  .conceptual-route-branches > ul { grid-template-columns: 1fr; }
+  .conceptual-route-branches ul ul { grid-template-columns: 1fr; }
   .conceptual-route-stage > summary { padding: .7rem; }
 }
 
@@ -1545,7 +1559,7 @@ a.concept-link:focus-visible {
     box-shadow: none;
   }
   .conceptual-route-spine > ol,
-  .conceptual-route-branches > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .conceptual-route-branches ul ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .conceptual-route-stage,
   .conceptual-route-branches > ul > li { break-inside: avoid; }
   /* Native details hide closed content on screen; expose it in the printed skeleton. */
