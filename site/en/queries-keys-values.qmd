@@ -94,7 +94,7 @@ The three projections are easiest to distinguish by following the flow of inform
 
 <span class="qkv-q">Q</span> and <span class="qkv-k">K</span> therefore determine **how attention is distributed**. <span class="qkv-v">V</span> supplies **the content that is aggregated** using that distribution. K and V can represent different features: compatibility supports routing, while the value carries the transmitted content. They are learned numerical vectors, not readable labels or ready-made answers.
 
-::: {.callout-tip title="Another intuition: a recommendation system"}
+::: {.callout-tip title="A functional analogy: a recommendation system"}
 Imagine a system that compares a request with several candidate items, then combines information from those items according to the resulting weights:
 
 - **Q (query)** represents what the current position is trying to match;
