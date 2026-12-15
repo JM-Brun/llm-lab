@@ -177,6 +177,14 @@ Cette page décrit des principes d'architecture, pas une implémentation RAG uni
 ## Pour pratiquer {#rag-practice}
 
 Les exercices associés permettent de diagnostiquer les frontières de transmission et de concevoir une expérience contrôlée : [Exercices — RAG, mémoire et récupération documentaire](exercises/rag-memory-boundaries.qmd).
+Les exercices associés permettent de diagnostiquer les frontières de transmission et de concevoir une expérience contrôlée : [Exercices — RAG, mémoire et récupération documentaire](exercises/rag-memory-boundaries.qmd).
+
+<details class="learning-resources">
+<summary>Ressource de recherche complémentaire</summary>
+
+- Saad-Falcon et al. (2024), [*ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems*](https://aclanthology.org/2024.naacl-long.20/) — distingue la pertinence du contexte récupéré, la fidélité de la réponse au contexte et la pertinence de la réponse. Le cadre combine des juges fondés sur des modèles avec un petit jeu de données annoté par des humains et une inférence *prediction-powered*. Les scores automatisés restent des estimations dépendantes des juges et du domaine ; ils ne remplacent pas l'annotation ni l'évaluation de bout en bout.
+
+</details>
 
 {{< include ../includes/generated-guided-context-fr-rag-memory-boundaries.qmd >}}
 
