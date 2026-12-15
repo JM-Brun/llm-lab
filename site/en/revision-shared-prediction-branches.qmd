@@ -11,14 +11,14 @@ id: "en/revision-shared-prediction-branches"
 scope: "Compare the uses of the shared predictive distribution: generation, scoring, evaluation and training."
 purpose: "Reconstruct what is shared up to pθ(· | context), then distinguish the operations specific to each branch."
 revision_role: synthesis
-revision_of: ["en/generation", "en/likelihood", "en/experimental-evaluation", "en/loss", "en/gradients", "en/training-loop"]
+revision_of: ["en/generation", "en/likelihood", "en/loss", "en/gradients", "en/training-loop"]
 suggested_route:
   previous: null
   next: null
 hierarchy:
   parents: []
   children: []
-related: []
+related: ["en/experimental-evaluation"]
 tags: ["type:concept-bridge", "destination:review", "topic:shared-prediction-branches", "level:core", "language:en", "status:published"]
 -->
 
