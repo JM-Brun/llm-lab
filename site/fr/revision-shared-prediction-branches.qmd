@@ -79,8 +79,8 @@ Le modèle fournit une distribution ; la politique de décodage choisit le token
 La cible est déjà connue. À chaque position, on lit dans la distribution la probabilité du token observé, conditionnellement au préfixe qui le précède :
 
 $$
-\log P_\theta(x_{1:T})
-=\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t}).
+\log P_\theta(x_{1:T}\mid c)
+=\sum_{t=1}^{T}\log p_\theta(x_t\mid c,x_{<t}).
 $$
 
 Le score dépend du modèle, du tokenizer, du préfixe et de la continuation évaluée. Le diagramme distingue maintenant deux agrégations : la somme des log-probabilités donne la log-vraisemblance d'une séquence ; l'opposé de chaque log-probabilité donne la NLL par token, agrégée séparément pour l'évaluation et pour l'apprentissage. Il ne s'agit pas de demander au modèle de choisir le token : on mesure la probabilité qu'il attribue à un token déjà donné.
