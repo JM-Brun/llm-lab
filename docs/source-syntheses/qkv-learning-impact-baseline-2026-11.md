@@ -1,6 +1,6 @@
 # Q/K/V — learning-impact baseline and assessment plan
 
-**Review date:** 2026-11-05  
+**Review date:** 2026-12-15  
 **Status:** editorial audit and formative protocol prepared; no learner outcome data collected  
 **Source collection:** [Q/K/V source collection](../source-reviews/qkv-source-collection.md)  
 **Related synthesis:** [Complementary perspectives](qkv-complementary-perspectives-2026-11.md)  
