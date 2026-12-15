@@ -1,0 +1,117 @@
+# Complément d'audit des sources pédagogiques — parcours Understand
+
+**Date :** 2026-12-15  
+**Statut :** six comparaisons source/page réalisées ; décisions éditoriales et intégrations à finaliser.  
+**Périmètre :** pages Understand et destinations Deepen associées. Ce document complète les dossiers existants ; il ne crée ni registre ni workflow parallèle.
+
+## 1. Synthèse des six comparaisons
+
+| Source | Destination | Apport distinctif | Décision / état |
+|---|---|---|---|
+| Bengio, Ducharme, Vincent & Jauvin (2003), [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html) | `language-representation.qmd` → `embeddings-deep-dive.qmd` | Les représentations distribuées permettent de partager l'information entre contextes et de généraliser au-delà des n-grammes observés. | L'apport est déjà mieux placé dans Deepen. Ne pas dupliquer dans la page de prévisualisation. Vérifier la présence de la source dans `data/sources.yml`. |
+| Levy & Goldberg (2014), [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) | `embeddings-deep-dive.qmd` | Pont mathématique entre cooccurrences, objectif SGNS et factorisation implicite de PMI décalé. | Insertion FR préparée, non intégrée. Enregistrer la source et créer une extraction atomique ; intégrer ensuite FR/EN. |
+| Radford et al. (2019), [Language Models are Unsupervised Multitask Learners](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) | `tokenization-strategies.qmd`, renvoi depuis `text-data.qmd` | Cas GPT-2 du byte-level BPE : vocabulaire de base, pré-tokenisation et contraintes de fusion influençant fragmentation/compression. | Cas d'étude bref à arbitrer ; distinguer BPE générique des choix propres à GPT-2. |
+| Shaw, Uszkoreit & Vaswani (2018), [Self-Attention with Relative Position Representations](https://aclanthology.org/N18-2074/) | `positional-encoding-mechanisms.qmd` | Les représentations relatives peuvent intervenir à la fois dans la compatibilité Q–K et dans l'agrégation des valeurs ; distances relatives tronquées. | Source déjà citée et partiellement intégrée. Vérifier équations et schéma FR/EN avant tout changement ; ne pas assimiler cette méthode aux seuls biais scalaires T5/ALiBi. |
+| Elhage et al. (2021), [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/) | `queries-keys-values-advanced.qmd` | Regroupement analytique des projections en chemins QK (motif d'attention) et OV (transformation du contenu transmis) ; composition des têtes. | Insertion FR préparée, non intégrée. Enregistrer la source séparément d'Olsson (2022), créer l'extraction, adapter les équations à la convention vecteur-ligne et expliciter la limite attention-only. |
+| Jurafsky & Martin (2026), [Speech and Language Processing, 3rd ed. draft](https://web.stanford.edu/~jurafsky/slp3/) | `vraisemblance.qmd`, renvois vers `cross-entropy.qmd` | Chaîne règle du produit → log-vraisemblance → NLL/perplexité ; sensibilité au tokenizer ; précautions d'évaluation (contamination, réutilisation du test set). | Le noyau mathématique est déjà présent. Évaluer une remarque courte sur le protocole de test, sans transformer la leçon en chapitre de benchmark. Version consultée : draft du 6 janvier 2026. |
+
+## 2. Précisions scientifiques à préserver
+
+### 2.1 Bengio et Levy–Goldberg : deux contributions distinctes
+
+Bengio et al. éclairent la raison représentationnelle du partage statistique entre contextes. Levy et Goldberg caractérisent mathématiquement l'objectif SGNS. Sous l'hypothèse de bruit (P_n(c)=P(c)) et dans le cas idéal sans contrainte de rang :
+
+[
+w^\top c = PMI(w,c)-\log k.
+]
+
+Plus généralement, avec une distribution de bruit (P_n) :
+
+[
+w^\top c = \log\frac{P(c\mid w)}{P_n(c)}-\log k.
+]
+
+Ne pas dire que SGNS optimise directement une matrice SPPMI : SPPMI est une construction explicite apparentée, avec troncature à zéro. Distinguer PMI ponctuel (potentiellement négatif) et information mutuelle (espérance du PMI sous la distribution jointe). La distribution de bruit Word2Vec usuelle (P_n(c)\propto P(c)^{3/4}) ne correspond pas à l'hypothèse unigramme simple de la formule historique.
+
+### 2.2 Shaw : les deux points d'insertion relatifs
+
+Shaw et al. ne proposent pas seulement un biais scalaire sur les scores. Des vecteurs relatifs peuvent intervenir dans la compatibilité avec les clés et dans les représentations agrégées. Les résultats empiriques restent bornés aux expériences WMT 2014 de l'article ; ils ne démontrent pas une supériorité universelle.
+
+### 2.3 Elhage : chemins QK et OV
+
+Avec la convention vecteur-ligne du site :
+
+[
+Q=XW_Q,\quad K=XW_K,\quad V=XW_V.
+]
+
+On peut regrouper les paramètres :
+
+[
+W_{QK}=W_QW_K^\top,\qquad W_{OV}=W_VW_O.
+]
+
+Ainsi :
+
+[
+QK^\top=XW_{QK}X^\top,\qquad O=AVW_O=AXW_{OV}.
+]
+
+QK regroupe le chemin qui contribue au motif d'attention ; OV regroupe la transformation du contenu agrégé. C'est une réécriture analytique de paramètres existants, pas une opération supplémentaire du graphe computationnel. La source utilise une convention vecteur-colonne : ne pas recopier ses produits sans transposition. Son cadre repose largement sur des Transformers simplifiés attention-only ; ne pas généraliser sans réserve aux grands modèles avec MLP.
+
+Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : cadre mathématique des circuits d'un côté, étude des induction heads de l'autre.
+
+## 3. Travail déjà effectué
+
+- Six sources ciblées comparées à leurs destinations pédagogiques.
+- Contributions nouvelles, éléments déjà couverts et frontières Understand/Deepen distingués.
+- Proposition française d'insertion Levy–Goldberg rédigée.
+- Proposition française d'insertion Elhage QK/OV rédigée.
+- Précautions de notation, d'hypothèses et de portée scientifique explicitées.
+- Dossiers Q/K/V et extractions Olsson/Conmy déjà présents repérés.
+
+**Limite de statut :** les deux insertions sont des drafts. Ce compte rendu ne déclare aucune modification des pages, du catalogue, des extractions ou des synthèses canoniques comme intégrée. Il ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
+
+## 4. Travail restant
+
+### P1 — Sources et extractions
+
+- [ ] Vérifier chaque source dans `data/sources.yml` : identité, URL canonique, version/date, statut de scan, licence et relations explicites vers les pages.
+- [ ] Bengio (2003) : confirmer l'enregistrement canonique ; ajouter seulement s'il manque.
+- [ ] Levy–Goldberg (2014) : enregistrer la source et créer une extraction atomique conforme au schéma existant.
+- [ ] Elhage (2021) : enregistrer séparément d'Olsson (2022) et créer une extraction distinguant QK, OV, composition des têtes et limites du cadre.
+- [ ] Shaw (2018) : réutiliser les données existantes ; vérifier équations, locateurs et statuts plutôt que rescanner par défaut.
+
+### P1 — Décisions éditoriales
+
+- [ ] Levy–Goldberg : intégrer dans la page Deepen FR/EN avec hypothèses, distinction PMI/MI/SPPMI et distribution négative.
+- [ ] Elhage : intégrer dans la page Deepen FR/EN avec conventions matricielles et limite attention-only.
+- [ ] Shaw : vérifier le tableau et les équations FR/EN ; ne modifier que si une omission réelle est confirmée.
+- [ ] GPT-2 : arbitrer l'ajout d'un bref cas byte-level BPE dans la page de stratégies de tokenisation.
+- [ ] Jurafsky–Martin : déterminer si la remarque contamination/test set appartient à la page vraisemblance ou à une destination d'évaluation existante.
+- [ ] Bengio : préserver le placement Deepen sans dupliquer l'explication dans la page de prévisualisation.
+
+### P2 — Validation proportionnée
+
+- [ ] Vérifier ancres, liens et destinations dans les sources Quarto FR/EN.
+- [ ] Vérifier cohérence des équations, dimensions et conventions locales.
+- [ ] Après intégration seulement, rendre les pages concernées et inspecter formules, figures, liens et affichage responsive.
+- [ ] Enregistrer séparément revue de source, correction scientifique, tests automatisés, rendu navigateur et accessibilité.
+
+## 5. Garde-fous
+
+- Pas de nouvelle étape Understand pour chaque source ou approfondissement.
+- Pas de nouveau graphe ou registre : réutiliser sources, extractions, synthèses et métadonnées existantes.
+- Pas de nouveaux nœuds computationnels QK/OV : ce sont des regroupements analytiques de paramètres.
+- Ne pas confondre citation, source enregistrée, source scannée, extraction créée et contenu intégré.
+- Ne pas prendre le nombre de sources ou d'idées comme mesure de qualité.
+- Ne pas déclarer une intégration ou une validation visuelle sans vérification de la destination réelle.
+
+## 6. Coordination et propriétaires
+
+- Audit page par page Understand : [#2145](https://github.com/JM-Brun/llm-lab/issues/2145).
+- Matrice de contributions intellectuelles : [#1739](https://github.com/JM-Brun/llm-lab/issues/1739) ; validation éditoriale différée : [#1905](https://github.com/JM-Brun/llm-lab/issues/1905).
+- Dossiers Q/K/V : [perspectives complémentaires](qkv-complementary-perspectives-2026-11.md), [comparaison quatre sources](qkv-four-source-comparison-2026-11.md), [collection QKV](../source-reviews/qkv-source-collection.md).
+- Synthèse positionnelle : [positional encoding](positional-encoding-source-synthesis-2026-11-26.md).
+
+Ce complément daté est une preuve de comparaison et un plan de suite, pas un nouveau workflow ni un backlog concurrent. Les tâches concrètes restent dans leurs artefacts propriétaires.
