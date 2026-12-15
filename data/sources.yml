@@ -9635,7 +9635,7 @@ sources:
       contribution_types: [theory, pedagogy, other]
       audiences: [beginner, learner, educator]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
@@ -9647,7 +9647,7 @@ sources:
           - "The lesson contains time-sensitive examples and terminology that may be stale."
           - "No reuse licence for text, figures, video or code was established."
     related:
-      pages: []
+      pages: [fr/llm-overview, en/llm-overview, fr/transformer, en/transformer]
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
 
