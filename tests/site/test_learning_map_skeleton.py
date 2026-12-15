@@ -44,6 +44,6 @@ def test_conceptual_bridge_projection_uses_valid_list_items(language: str) -> No
         '<section class="conceptual-route-bridges"', maxsplit=1
     )[1].split("</section>", maxsplit=1)[0]
 
-    assert re.search(r"<ul>\\s*<li>", bridge)
-    assert not re.search(r"<ul>\\s*<ul>", bridge)
+    assert re.search(r"<ul>\s*<li>", bridge)
+    assert not re.search(r"<ul>\s*<ul>", bridge)
     assert bridge.count("<li>") == bridge.count("</li>")
