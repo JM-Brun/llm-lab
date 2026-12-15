@@ -221,6 +221,7 @@ Pour pratiquer, utilisez la [fiche d'enquête](exercises/contextualized-represen
 - [Revenir à la leçon sur les représentations contextualisées](contextualized-representations.qmd) — le modèle mental essentiel.
 - [Approfondir Q/K/V](queries-keys-values-advanced.qmd) — les projections et le calcul de l'attention.
 - [Revenir à la carte des approfondissements](deepen.qmd).
+- [Jay Alammar — *Finding the Words to Say: Hidden State Visualizations for Language Models*](https://jalammar.github.io/hidden-states/) et [Ecco](https://github.com/jalammar/ecco) — explorer les classements de tokens candidats projetés depuis les états intermédiaires, couche par couche. Cette projection de type *logit lens* est un outil de diagnostic : elle ne révèle pas une « pensée » littérale du modèle et ne prouve pas qu'une couche réalise une fonction sémantique ou causale précise. L'article illustre notamment GPT-2 XL ; traitez-le comme une exploration, non comme une caractérisation générale des LLM.
 
 ::: {.language-switch}
 **Langue :** [Français](contextualized-representations-advanced.qmd) · [English](../en/contextualized-representations-advanced.qmd)
