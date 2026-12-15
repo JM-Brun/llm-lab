@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: []
   children: []
-related: ["fr/evaluation-experimentale"]
+related: []
 tags: ["type:concept-bridge", "destination:review", "topic:shared-prediction-branches", "level:core", "language:fr", "status:published"]
 -->
 
