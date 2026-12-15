@@ -177,7 +177,7 @@ items:
       scope: "Direct lesson text defines the four metric families and describes their role in diagnosing retrieval versus generation."
       assumptions: ["Ragas metric implementations and field requirements vary by version."]
       limitations: ["The lesson's simplified description of context precision omits its ranking-sensitive average-precision formulation; context relevancy is discussed but not included in the final metric list."]
-    technical_assessment: {status: partially-reviewed, rationale: "Current official Ragas documentation supports the four-way distinction but updates metric definitions and APIs; context precision is ranking-sensitive.", corroborating_sources: ["https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/", "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/"]}
+    technical_assessment: {status: partially-reviewed, rationale: "Current official Ragas documentation supports the four-way distinction but updates metric definitions and APIs; context precision is ranking-sensitive.", corroborating_sources: [ragas-official-evaluation-metrics-docs]}
     pedagogical_assessment:
       learner_question: "How can one tell whether a RAG failure originates in retrieval or in response generation?"
       explanatory_lens: "A two-part diagnostic split between retrieved-context quality and answer grounding/relevance."
