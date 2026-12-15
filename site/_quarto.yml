@@ -141,6 +141,8 @@ project:
     - en/logits.qmd
     - fr/probabilites.qmd
     - en/probabilities.qmd
+    - fr/typed-decision-models.qmd
+    - en/typed-decision-models.qmd
     - fr/vraisemblance.qmd
     - en/likelihood.qmd
     - fr/entropy.qmd
@@ -389,6 +391,8 @@ project:
     - en/revision-queries-keys-values.qmd
     - fr/revision-scaled-dot-product-attention.qmd
     - en/revision-scaled-dot-product-attention.qmd
+    - fr/revision-shared-prediction-branches.qmd
+    - en/revision-shared-prediction-branches.qmd
     - fr/revision-causal-masking.qmd
     - en/revision-causal-masking.qmd
     - fr/revision-logits.qmd
@@ -423,8 +427,6 @@ project:
     - en/lexical-richness-deep-dive.qmd
     - fr/tokenizer-multilingual-evaluation.qmd
     - en/tokenizer-multilingual-evaluation.qmd
-    - fr/revision-shared-prediction-branches.qmd
-    - en/revision-shared-prediction-branches.qmd
 website:
   title: "LLM Lab"
   description: "A bilingual learning lab to understand, build, and investigate language models."
