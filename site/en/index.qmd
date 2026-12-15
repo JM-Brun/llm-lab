@@ -38,7 +38,11 @@ Large language models (LLMs) are a family of neural models trained on large amou
 
 ## Where to start
 
-Choose between two independent primary paths: **understand LLMs theoretically** or **build a small GPT**. They share canonical concepts, but have distinct goals, progressions, and prerequisites. Neither is a required continuation of the other. The cross-cutting **Foundations** destination provides general mathematical tools without becoming a third primary path or a prerequisite. The [resource and concept map](learning-map.qmd) lets you navigate freely between them. The Understand path assumes comfort with vectors and matrices and basic probability; derivatives and the chain rule appear in the loss and gradients lessons, and the code examples use basic Python and NumPy.
+Choose between two independent primary paths: **understand LLMs theoretically** or **build a small GPT**. They share canonical concepts, but have distinct goals, progressions, and prerequisites. Neither is a required continuation of the other.
+
+The Understand path is primarily for software engineers, mathematicians, and data scientists who are new to LLMs but have foundations in vectors, matrices, and elementary probability. Technical terms are defined at first use: this lowers the entry barrier without removing the mathematical and computing prerequisites. The progression builds on these prerequisites; derivatives and the chain rule are introduced with gradients. Detailed derivations remain in the deep-dive pages. Code examples use basic Python and NumPy.
+
+The cross-cutting **Foundations** destination provides general mathematical tools without becoming a third primary path or a prerequisite. At four selected stages (tokens, Transformer computation, generation, and learning), the learning map offers bridges to the corresponding Build resources; neither path becomes a prerequisite for the other. The [resource and concept map](learning-map.qmd) lets you navigate freely between them.
 
 <div class="learning-entry-grid">
   <article class="learning-entry learning-entry-primary">
