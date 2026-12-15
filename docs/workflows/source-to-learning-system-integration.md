@@ -106,7 +106,9 @@ A source may remain `partially-scanned` while selected items are integrated. An 
 
 Learning outcomes, prerequisites, graph edges and teaching intent not explicitly stated by the author must be marked **inferred**.
 
-**Gate:** all meaningful source contributions are represented, including redundant and rejected items. Do not extract only the items that are convenient to integrate.
+**Required three-level editorial reading:** assess the source for (1) **information** — what it teaches us; (2) **understanding** — what it helps explain, connect or reconstruct; and (3) **perspective** — what it makes newly visible, reframes or connects at a higher level. The third level is not synonymous with novelty, speculation or opinion: it may be a short, well-grounded observation that changes how a mechanism is understood. Record useful contributions as atomic items with locators; for instructional items, use the existing `pedagogical_profile` (`learner_question`, `explanatory_lens`, `teaching_form`, `distinctive_value`, `limitations`) and `pedagogical_assessment` fields. Do not force every source to contribute at all three levels, and do not create a new page or concept for every perspective. An explicit 'no distinct contribution found' is acceptable when the comparison supports it.
+
+**Gate:** all meaningful source contributions are represented, including redundant and rejected items. Do not extract only the items that are convenient to integrate. The review must make visible which information, explanatory gains and distinctive perspectives were considered, including concise contributions that may not warrant a separate page.
 
 ### Stage 3 — Reconstruct the source's pedagogical model
 

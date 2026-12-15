@@ -57,6 +57,10 @@ pedagogical_model:
       - "Project learner route"
 
 # One item per atomic contribution. Include useful, redundant, rejected and deferred items.
+# For every source, perform a three-level editorial reading: information (what it teaches),
+# understanding (what it helps explain/reconstruct), perspective (what it makes newly visible
+# or reframes). Do not force a contribution at every level; preserve concise perspectives
+# in existing items/pages rather than creating a page for each one.
 items:
   - id: "stable-source-id:atomic-contribution-id"
     kind: claim # choose an exact value from data/source-taxonomy.yml extraction_kinds
@@ -80,6 +84,19 @@ items:
       status: not-reviewed
       rationale: ""
       corroborating_sources: []
+    # Optional source-grounded profile for pedagogical contributions. `distinctive_value`
+    # records the perspective or explanatory gain that should survive compilation/revision.
+    # The profile is not required for every factual item; use it when the contribution
+    # offers a meaningful lens, bridge, mental model or teaching move.
+    # Optional: uncomment and complete for a pedagogical contribution or useful perspective.
+    # pedagogical_profile:
+    #   learner_question: "What difficulty or question does this contribution address?"
+    #   explanatory_lens: "What explanatory angle or mental model does it use?"
+    #   teaching_form: ["analogy", "worked-example"]
+    #   abstraction_level: "introductory"
+    #   prerequisites: []
+    #   distinctive_value: "What becomes newly understandable or visible, beyond the information itself?"
+    #   limitations: []
     # Mandatory complementarity check before classifying an item as already-covered,
     # reinforcement or reject: compare learner question, explanatory lens, mental model,
     # example phenomenon, teaching move, abstraction level and hidden assumptions.
