@@ -48,8 +48,8 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
 
 <div class="attention-object-legend" role="list" aria-label="Attention result color key">
   <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
-  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
-  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
+  <span class="attention-object-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
+  <span class="attention-object-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
 </div>
 
 <div class="pipeline-stepper" role="group" aria-label="Steps in attention computation, including an optional mask">
@@ -106,28 +106,34 @@ The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matr
 <details class="attention-computation-step">
 <summary>2 — Scale the scores</summary>
 
-Divide each score by $\sqrt{d_k}$. The input $S$ and the output $S'=S/\sqrt{d_k}$ both have shape $T\times T$.
+Divide each score by $\sqrt{d_k}$. Under the simplifying assumptions of centered, independent, unit-variance components, the variance of $q\cdot k$ grows proportionally to $d_k$; dividing by $\sqrt{d_k}$ brings that variance back to 1 and limits the risk of scores spreading too far for softmax. This factor does not guarantee freedom from saturation with learned projections: the [full derivation](attention-score-scaling.qmd#derive-variance) makes the assumptions and limits explicit. The input $S$ and the output $S'=S/\sqrt{d_k}$ both have shape $T\times T$.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>3 — Exclude inaccessible keys if a mask applies</summary>
 
-Add the scaled scores $S'$ and mask $M$, both of shape $T\times T$. In the output $S''=S'+M$ of the same shape, inaccessible pairs have score $-\infty$ before normalization.
+Add the scaled scores $S'$ and mask $M$, both of shape $T\times T$. In the output $S''=S'+M$ of the same shape, inaccessible pairs have score $-\infty$, so their exponential is zero in softmax. Applying the mask before normalization ensures that the remaining weights are normalized only over accessible positions. Constructing the mask and handling a fully masked row belong to the [causal-masking lesson](causal-masking.qmd).
 
 </details>
 
 <details class="attention-computation-step">
 <summary>4 — Turn one query's scores into weights</summary>
 
-Apply $A=\operatorname{softmax}(S'')$ row by row. The input $S''$ and output $A$ have shape $T\times T$. Each non-empty row is a probability distribution over the positions accessible to its query.
+Apply $A=\operatorname{softmax}(S'')$ row by row:
+
+$
+A_{ij}=\frac{\exp(S''_{ij})}{\sum_{\ell=1}^{T}\exp(S''_{i\ell})}.
+$
+
+The input $S''$ and output $A$ have shape $T\times T$. For query $i$, exponentiation gives non-negative weights and the denominator normalizes them over the key axis: each non-empty row sums to 1. The weights express a relative allocation across accessible positions, not absolute similarity or semantic relevance.
 
 </details>
 
 <details class="attention-computation-step">
 <summary>5 — Combine the values with these weights</summary>
 
-The product $O=A\textcolor{#9b4e3c}{V}$ takes weights $A$ of shape $T\times T$ and values $\textcolor{#9b4e3c}{V}$ of shape $T\times d_v$. The output $O$ has shape $T\times d_v$, with one weighted sum per query.
+The product $O=A\textcolor{#9b4e3c}{V}$ takes weights $A$ of shape $T\times T$ and values $\textcolor{#9b4e3c}{V}$ of shape $T\times d_v$. For each query $i$, the output row is $o_i=\sum_{j=1}^{T}A_{ij}v_j$: it combines content from accessible positions according to the weights computed in the previous step. This is a weighted aggregation, not token selection. The head output has shape $T\times d_v$; by itself, it is not the complete output of the Transformer block.
 
 </details>
 
