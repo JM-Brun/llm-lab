@@ -37,7 +37,7 @@ This matrix captures the *teaching move* that makes a source useful, even when t
 |---|---|---|---|---|---|
 | Nishanthan K | Functional / visual / retrieval | Walks from role definitions into the attention flow; names common misreadings | First-pass orientation and misconception checking | Search language may imply hard retrieval; visual asset not inspected | Integrate by reference; retain misconception checks |
 | Neha KK | Architectural design rationale / linguistic coreference | Asks why matching and payload should use separate learned projections; gives a pronoun-context scenario | Understanding why Q/K and V have distinct roles; contextual information flow | Compact computation is less complete than project derivation; example is illustrative | Integrated in canonical explanation |
-| Codefinity | Geometric / lexical polysemy / three-question formative check | Relates Q/K to vector alignment; uses bank/river; checks mechanism purpose, attention versus pooling, and contextual aggregation | Optional bridge from conceptual roles to vector geometry; transfer to a second language phenomenon | Qualitative geometry can be mistaken for cosine-only similarity; quiz feedback untested; media not inspected | Geometric note and contrast integrated; three question patterns retained as design references |
+| Codefinity | Geometric / lexical polysemy / three-question formative check | Relates Q/K to vector alignment; uses bank/river; checks mechanism purpose, attention versus pooling, and contextual aggregation | Optional bridge from conceptual roles to vector geometry; transfer to a second language phenomenon | Qualitative geometry can be mistaken for cosine-only similarity; quiz feedback untested; media not inspected | Advanced geometry section and contextual contrast integrated; three question patterns retained as design references |
 
 ## 3. Coverage status and genuine gaps
 
@@ -53,7 +53,7 @@ This matrix captures the *teaching move* that makes a source useful, even when t
 
 ### Candidate improvements: current decisions
 
-- **Dot product versus cosine similarity:** the geometric note states the norm/angle identity; [#489](https://github.com/JM-Brun/llm-lab/pull/489) adds a deterministic regression counterexample, and the optional geometry probe is in the #447 pilot protocol. No new learner-facing exercise page is justified before pilot evidence.
+- **Dot product versus cosine similarity:** the advanced Q/K/V deep dive states the norm/angle identity; [#489](https://github.com/JM-Brun/llm-lab/pull/489) adds a deterministic regression counterexample, and the optional geometry probe is in the #447 pilot protocol. No new learner-facing exercise page is justified before pilot evidence.
 - **Q/K/V role discrimination:** the existing self-check and W_V-only exercise already cover the roles; the #447 protocol now records a pre-reading baseline and post-reading V-only counterfactual. Do not add another role quiz.
 - **Soft versus hard retrieval:** the canonical worked attention example already shows non-degenerate softmax weights and a weighted output. [#480](https://github.com/JM-Brun/llm-lab/issues/480) was closed as not planned to avoid duplicating this treatment.
 
