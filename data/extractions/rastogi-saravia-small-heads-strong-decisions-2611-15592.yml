@@ -1,0 +1,330 @@
+schema_version: 1
+source_id: rastogi-saravia-small-heads-strong-decisions-2611-15592
+
+items:
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:typed-decision-problem
+    kind: definition
+    summary: "Formulates a typed-decision model as a system that receives a text state and one or more typed questions, each with a closed option set, and returns a probability distribution over the options without generating text."
+    locator:
+      type: section
+      value: "§1 Introduction; §3.1 Problem formulation"
+      label: "Input/output definition and formal problem"
+    evidence:
+      kind: problem-formulation
+      confidence: well-supported
+      scope: "The paper's formal task definition for null, choice and score questions."
+      assumptions: ["The state and questions are represented in the model prompt."]
+      limitations: ["The paper studies a defined family of typed-decision systems, not every supervised classifier or structured-output interface."]
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The definition and notation were checked against the paper; independent reproduction is outside this extraction."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:typed-decision-models, topic:structured-prediction]
+      concept_ids: [contextualized-representation, logits, softmax]
+    candidate_destinations:
+      pages: [fr/logits, en/logits, fr/probabilites, en/probabilities]
+      concepts: [contextualized-representation, logits, softmax]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:prompt-regime-readout-taxonomy
+    kind: architecture
+    summary: "Separates two architectural axes: whether each question receives its own prompt or all questions share one prompt, and how the readout maps final hidden states to one logit per option. The paper compares LM-letter, learned-letter, bilinear-MLP, joint-schema and cosine readouts."
+    locator:
+      type: section
+      value: "§2 Related Work; Table 1"
+      label: "Prompt regimes and readout taxonomy"
+    evidence:
+      kind: architecture-description
+      confidence: well-supported
+      scope: "The documented models and their controlled ports at hidden size H=1024."
+      assumptions: []
+      limitations:
+        - "Parameter counts are for the paper's ports at H=1024 and exclude LoRA adapters."
+        - "The controlled ports do not make every released architecture natively support the joint-prompt regime."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The taxonomy and parameter-count convention were checked against Table 1 and the accompanying text."
+    pedagogical_profile:
+      learner_question: "What exactly changes when a language-model backbone is reused for structured decisions?"
+      explanatory_lens: "Separate the organisation of inputs (prompt regime) from the function that converts hidden states into option scores (readout)."
+      teaching_form: [architecture-taxonomy, comparison-table]
+      abstraction_level: advanced
+      prerequisites: [Transformer-backbone, hidden-state, logits, attention-mask]
+      distinctive_value: "Prevents prompt layout and output-head design from being treated as one architectural variable."
+      limitations:
+        - "The taxonomy covers the five readouts and variants selected by the study, not all possible structured prediction heads."
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The backbone/readout distinction is relevant to the existing output-projection lesson, while the independent prompt-regime axis adds a separate design dimension."}
+      complementarity: {level: moderate, rationale: "It offers a useful decomposition for comparing alternate readouts without replacing the canonical next-token path."}
+      pedagogical_value: {level: high, rationale: "The two-axis taxonomy clarifies what is held fixed and what varies in architecture comparisons."}
+      applicability: {level: moderate, rationale: "A compact optional comparison could extend the existing logits lesson or a Deepen case study."}
+      redundancy: {level: moderate, rationale: "Some output-head concepts are already taught; prompt regime and typed option spaces are not the same learner question."}
+      evidence_quality: {level: high, rationale: "The paper explicitly defines both axes and tabulates the studied implementations."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:readout-head, topic:prompt-regime, topic:structured-prediction]
+      concept_ids: [output-projection, logits, contextualized-representation]
+    candidate_destinations:
+      pages: [fr/logits, en/logits]
+      concepts: [output-projection, logits, contextualized-representation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:cosine-head-scoring
+    kind: mechanism
+    summary: "The cosine readout normalizes the final hidden states, takes the last-token representations for each question and option span, projects them into a shared lower-dimensional space, normalizes the projections, and uses a scaled dot product as the option logit. The learned scalar is capped through the exponential scale."
+    locator:
+      type: section
+      value: "§3.3 The cosine head; equations (1)–(4); Figure 5"
+      label: "Cosine-head scoring operation"
+    evidence:
+      kind: formal-equation
+      confidence: well-supported
+      scope: "The cosine head used in the paper's controlled comparison, with projection width W=256 by default."
+      assumptions: ["Question and option spans are identified in the joint prompt and pooled at their last tokens in the default configuration."]
+      limitations: ["This is one task-specific readout; it is not the standard vocabulary projection used for autoregressive next-token prediction."]
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The equations and tensor roles were inspected; the implementation was not independently executed."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:cosine-head, topic:readout-head, method:cosine-similarity]
+      concept_ids: [output-projection, contextualized-representation, logits]
+    candidate_destinations:
+      pages: [fr/logits, en/logits]
+      concepts: [output-projection, contextualized-representation, logits]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:post-hoc-temperature-calibration
+    kind: mechanism
+    summary: "After training, the authors fit a global head temperature on held-out calibration questions by minimizing cross-entropy against the gold distributions, then fit a relative temperature per question type when at least ten calibration questions are available. The calibration data are excluded from training and reported evaluation."
+    locator:
+      type: section
+      value: "§3.5 Calibration; equations (7) and accompanying text"
+      label: "Post-hoc temperature fitting"
+    evidence:
+      kind: calibration-procedure
+      confidence: well-supported
+      scope: "The two-level temperature-scaling procedure used for the reported typed-decision models."
+      assumptions: ["Calibration rows are sampled from validation splits or held-out training rows according to the paper's stated procedure."]
+      limitations:
+        - "A fitted temperature does not establish calibration under arbitrary distribution shift."
+        - "The paper's type-level temperatures cannot correct source-specific miscalibration in opposite directions within the same type."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The calibration split and objective were checked in §3.5; calibration quality was not independently reproduced."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [method:temperature-scaling, topic:probability-calibration]
+      concept_ids: [softmax, calibration, cross-entropy]
+    candidate_destinations:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: [softmax, calibration, cross-entropy]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:controlled-readout-comparison
+    kind: result
+    summary: "On Qwen3-0.6B, the five readouts reach 81.3–82.0% mean in-domain accuracy over 15 public English sources. The 0.53M-parameter cosine head matches the 27.3M-parameter joint-schema head in-domain; the latter is 52 times larger. Held-out accuracy differs more, so the in-domain tie must not be generalized to all sources."
+    locator:
+      type: section
+      value: "§5.1; Table 3"
+      label: "Controlled comparison of five readouts"
+    evidence:
+      kind: controlled-experiment
+      confidence: context-dependent
+      scope: "Qwen3-0.6B, 15 in-domain English sources and five held-out English sources; accuracy is an unweighted mean over sources."
+      assumptions: ["The study's paired comparison uses a predeclared one-percentage-point non-inferiority margin."]
+      limitations:
+        - "The 95% bootstrap intervals capture test-set resampling, not seed-to-seed variation."
+        - "The results depend on the selected tasks, data mix, recipe and implementation ports."
+        - "The held-out results are not all tied: the cosine head is ahead of the joint-schema head by 1.91 points in the reported mean."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "Reported values and scope were checked against Table 3; no independent rerun was performed."
+    classification:
+      primary_theme: scale-research
+      tags: [method:controlled-comparison, topic:readout-head, topic:held-out-evaluation]
+      concept_ids: [output-projection, logits, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [output-projection, logits, held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:joint-prompt-compute-tradeoff
+    kind: result
+    summary: "With the cosine head fixed, one joint prompt per text gives 81.9% in-domain accuracy versus 82.0% with one prompt per question. The abstract reports 1.6 times faster inference and 2.5 times faster training on one H100; the cost table reports the concrete Qwen3-0.6B setup and per-row timings."
+    locator:
+      type: section
+      value: "§5.1 Table 3; §5.2 Table 4; Abstract"
+      label: "Joint versus per-question prompt cost"
+    evidence:
+      kind: runtime-measurement
+      confidence: context-dependent
+      scope: "The paper's Qwen3-0.6B benchmark, one H100 and its length-sorted batched inference/training setup."
+      assumptions: ["The reported throughput depends on batch composition, hardware utilisation, sequence lengths and the study's implementation."]
+      limitations:
+        - "The latency ratios are not universal hardware-independent speedups."
+        - "The comparison changes prompt regime while holding the cosine readout fixed; it is not a general claim about every readout."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The accuracy and cost values were checked against Tables 3 and 4; no hardware benchmark was rerun."
+    classification:
+      primary_theme: inference-efficiency
+      tags: [topic:prompt-regime, topic:inference-latency, topic:training-cost]
+      concept_ids: [contextualized-representation, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [contextualized-representation, held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:answer-code-pretraining-prior
+    kind: result
+    summary: "The LM-letter readout's held-out advantage is concentrated on Belebele, whose options use uppercase A–D labels. Replacing the codes at evaluation with number words, lowercase letters or symbols reduces the advantage substantially; the authors attribute this to a pretraining prior over answer-code tokens rather than a generally superior readout."
+    locator:
+      type: section
+      value: "§5.3; Table 5"
+      label: "Answer-code label sensitivity"
+    evidence:
+      kind: controlled-ablation
+      confidence: context-dependent
+      scope: "Qwen3-0.6B and the selected Belebele/Kev held-out subsets."
+      assumptions: ["The code-label substitution leaves the underlying options and question semantics unchanged."]
+      limitations:
+        - "The result concerns the tested label conventions and model checkpoint."
+        - "It does not establish that all letter-coded classification heads have the same bias."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The substitution experiment and reported accuracies were checked against Table 5; no independent replication was performed."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:answer-code-bias, topic:pretraining-prior, method:label-permutation]
+      concept_ids: [next-token-prediction, logits, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [next-token-prediction, logits, held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:attention-direction-ablation
+    kind: result
+    summary: "Under the study's Qwen3-0.6B LoRA recipe, replacing causal attention with bidirectional attention reduces cosine-head accuracy by 3.5–6.0 points in-domain and 5.4–11.8 points on held-out sources across the tested pooling combinations. The authors do not isolate the cause of the reduction."
+    locator:
+      type: section
+      value: "§6.1; Table 6"
+      label: "Causal versus bidirectional attention ablation"
+    evidence:
+      kind: ablation
+      confidence: context-dependent
+      scope: "Cosine head on Qwen3-0.6B, rank-32 LoRA, two epochs and four question/option pooling combinations."
+      assumptions: []
+      limitations:
+        - "The ablation does not reproduce the complete Decision 3.0 training procedure."
+        - "The cause of the observed accuracy reduction is not isolated."
+        - "The result is specific to the adaptation recipe and task mix."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The ablation values and authors' causal caveat were checked against §6.1 and Table 6."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:causal-attention, topic:bidirectional-attention, method:ablation]
+      concept_ids: [contextualized-representation, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [contextualized-representation, held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:projection-width-and-backbone-scaling
+    kind: result
+    summary: "For the cosine head, increasing projection width from 64 to 512 changes in-domain accuracy little in the tested setup; W=256 is within 0.1 point of W=512 on held-out accuracy at half the parameters. Separately, scaling Qwen3 from 0.6B to 4B raises cosine-head accuracy from 82.0% to 85.9% in-domain and from 78.0% to 88.9% on held-out sources."
+    locator:
+      type: section
+      value: "§6.2 Table 7; §6.3 Table 8"
+      label: "Projection width and backbone scaling"
+    evidence:
+      kind: empirical-result
+      confidence: context-dependent
+      scope: "Projection-width sweep and Qwen3 backbone scaling under the paper's task mix and training recipes."
+      assumptions: ["The 8B and larger models use one epoch rather than two; the 4B bridge row is also reported separately."]
+      limitations:
+        - "Projection width and backbone scale are distinct experiments and should not be collapsed into one causal claim."
+        - "The Qwen3 scaling result does not establish a universal scaling law for typed-decision models."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The values and training caveats were checked against Tables 7 and 8."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:backbone-scaling, topic:projection-width, method:scaling-comparison]
+      concept_ids: [contextualized-representation, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [contextualized-representation, held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:question-order-sensitivity
+    kind: result
+    summary: "The 27B model reaches 81.5 overall on coherence JevBench but only 25.8 on its question-order subscore. Under a joint prompt with causal attention, later questions can attend to earlier question fields; shuffling question order during training did not remove the dependence."
+    locator:
+      type: section
+      value: "§7 Results; §8 Conclusion; §9 Future Work"
+      label: "Question-order consistency"
+    evidence:
+      kind: benchmark-result
+      confidence: context-dependent
+      scope: "decide-anything-27b on the public coherence JevBench cases reported in the paper."
+      assumptions: ["The order subscore tests whether reordering questions leaves each answer unchanged."]
+      limitations:
+        - "The 25.8 value is a subscore for question-order consistency, not the overall coherence score."
+        - "The finding applies to the joint causal prompt configuration studied."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The benchmark values and explanation of causal visibility were checked against §7–9."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:question-order-sensitivity, topic:causal-attention, topic:coherence]
+      concept_ids: [contextualized-representation, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [contextualized-representation, held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:large-scale-benchmark-results
+    kind: result
+    summary: "The 27B decide-anything model reports 90.0% accuracy on DecideBench v2, 75.7% on the JevBench hard tier and 65.39 on the public Decision Index 0.3. These results use a larger training mix and a two-stage training setup, so they are not the same controlled experiment as the Qwen3-0.6B readout comparison."
+    locator:
+      type: section
+      value: "§7 Scaling Up; Table 12; Results"
+      label: "27B benchmark evaluation"
+    evidence:
+      kind: benchmark-result
+      confidence: context-dependent
+      scope: "One 27B model evaluated on the specified public benchmark versions and subsets."
+      assumptions: ["The benchmark versions and data partitions are those stated in the paper."]
+      limitations:
+        - "The data mix and training setup differ from the controlled five-readout comparison."
+        - "Some Decision Index benchmarks have training splits included in the second training stage; the paper reports the split and scores separately."
+        - "Leaderboard comparisons are not a controlled matched-backbone experiment."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The reported benchmark values and data-scope caveats were checked against §7 and Table 12."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:typed-decision-benchmarks, topic:large-models, method:benchmark-evaluation]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation]
+
+  - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:no-matched-generation-json-baseline
+    kind: limitation
+    summary: "The controlled readout comparison does not include a matched baseline that generates JSON or tool-call text and then parses it, using the same backbone, data, training recipe and evaluation protocol. Section 7 does compare the 27B model with public leaderboard systems, including systems described as generating text before answering, but those are not controlled matched-baseline comparisons."
+    locator:
+      type: section
+      value: "§2 taxonomy and comparison design; §§5–7 comparator sets"
+      label: "Boundary of the baseline comparison"
+    evidence:
+      kind: experimental-design
+      confidence: well-supported
+      scope: "The baselines and experimental comparisons actually reported in the paper."
+      assumptions: ["A matched baseline would require the same backbone, data, recipe and evaluation conditions."]
+      limitations:
+        - "This is an inspection-based statement about the paper's reported experimental design, not a claim that the authors deny the value of generation-and-parsing systems."
+        - "The leaderboard comparisons in §7 are informative context but do not isolate output-interface choice."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The controlled comparator set in §§2 and 5 and the distinct leaderboard comparison in §7 were checked; no separate JSON-generation baseline experiment was found in the inspected sections."
+    classification:
+      primary_theme: scale-research
+      tags: [method:baseline-comparison, topic:structured-output, topic:json-parsing]
+      concept_ids: [output-projection, logits, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [output-projection, logits, held-out-evaluation]
