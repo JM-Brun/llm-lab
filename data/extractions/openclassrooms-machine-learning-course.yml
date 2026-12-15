@@ -118,6 +118,6 @@ items:
       redundancy: {level: high, rationale: "The canonical training/evaluation pages already cover the learner outcomes at greater precision."}
       evidence_quality: {level: high, rationale: "The full accessible lesson text was inspected; the notebook and execution results were not reproduced."}
     classification: {primary_theme: probabilistic-foundations-training, tags: [method:regularization, method:cross-validation, method:hyperparameter-search], concept_ids: []}
-    candidate_destinations: {pages: ["fr/training-loop", "fr/evaluation-experimentale", "en/training-loop", "en/evaluation-experimentale"], concepts: [], route_ids: ["training"]}
+    candidate_destinations: {pages: ["fr/training-loop", "fr/evaluation-experimentale", "en/training-loop", "en/experimental-evaluation"], concepts: [], route_ids: ["training"]}
     disposition: link
     disposition_rationale: "Keep as an external classical-ML reference; do not merge its K-fold recipe with the LLM Lab evaluation protocol without respecting document/group/time dependencies and a final untouched test set."
