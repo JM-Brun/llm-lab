@@ -292,6 +292,18 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
       && changedFiles.includes("site/styles.scss");
     const reviewScriptOnly = changedFiles.length === 1
       && changedFiles[0] === "scripts/site-browser-review.mjs";
+    // The revision sheet is not part of the fixed browser matrix yet.
+    // Add explicit bilingual desktop/mobile cases when the audit itself changes,
+    // so the equation-bearing assertion below is actually exercised.
+    if (reviewScriptOnly) {
+      const page = "revision-information-theory.html";
+      changedPages.add(page);
+      for (const language of ["en", "fr"]) {
+        cases.push(...visualCases
+          .filter(testCase => testCase.lang === language)
+          .map(testCase => ({ ...testCase, page, kind: "revision-sheet-math-regression" })));
+      }
+    }
     const selectedPages = new Set([
       ...smokePages,
       ...((reviewScriptOnly && !day02SkeletonAuditOnly) || hasSharedChromeChange ? targetedReviewPages : []),
