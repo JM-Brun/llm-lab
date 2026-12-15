@@ -2,7 +2,7 @@
 
 **Status:** cumulative record of bounded, dated audits. It is neither a complete site-wide certification nor a live operational status board.  
 **Started:** 2026-10-28  
-**Latest dated audit entry in this file:** 2026-11-30. Later Raschka chapter and appendix audits are recorded in [the full curriculum plan](../full-curriculum-plan.md). The separate author-approval ledger was added on 2026-12-02; it records explicit owner approvals and is not a page-content audit.  
+**Latest dated audit entry in this file:** 2026-12-14. Later Raschka chapter and appendix audits are recorded in [the full curriculum plan](../full-curriculum-plan.md). The separate author-approval ledger was added on 2026-12-02; it records explicit owner approvals and is not a page-content audit.  
 **Scope:** selected bilingual pages, page groups, source contributions, scientific claims, implementation evidence, and rendered/visual observations. Each entry states its own scope and evidence boundary.  
 **Method:** [Reader experience and editorial method](../reader-experience-and-editorial-method.md).
 
@@ -2356,3 +2356,27 @@ When the owner explicitly approves a page, add one row with:
 An approval applies only to the named page and stated scope. A subsequent substantive content change does not inherit approval automatically; record a new approval only after the owner explicitly approves the revised page. Never backfill approval from PR status, CI evidence, issue closure, or ambiguous positive feedback.
 
 This ledger is a trace of author decisions, not a second page registry, review queue, or quality score. Page identity and roles remain owned by PAGE-MAP metadata; technical evidence remains in the dated audit entries and specialist issues.
+
+
+
+## 2026-12-14: cross-destination archetype and metadata audit
+
+**Scope.** This bounded follow-up reuses the existing page inventory and earlier page-level evidence. It does not repeat the five-page pilot in #282, the 20-lesson destination audit in #1739, or the subject-level synthesis decisions in #1109. The source findings and decisions are recorded in [issue #280, cross-destination audit comment](https://github.com/JM-Brun/llm-lab/issues/280#issuecomment-7710990780).
+
+### Confirmed architectural distinctions
+
+- **Review resources:** the revision graph is separate from the page hierarchy. The canonical aid → lesson relation and the lesson-side coverage projection remain governed by the revision-resource contract and `ProjectIndex`; generated review navigation must not be reverse-engineered into `hierarchy` edges.
+- **Build:** a build path may own its implementation walkthroughs through reciprocal hierarchy relations, while `suggested_route` expresses their order. Conceptual lessons used by a walkthrough remain linked resources, not children of the Build path.
+- **Deepen:** a page's single primary `domain` is a discovery classification, not a parent node, prerequisite, or exclusive statement about cross-domain relevance. Use typed concept relations and page `related` links for those distinct purposes.
+- **Exercise hubs:** a lesson and its dedicated exercise hub are editorial companions connected through `related`; return links, sidebar placement and reading sequence do not establish structural parent/child ownership. The clarification is proposed in [PR #2296](https://github.com/JM-Brun/llm-lab/pull/2296).
+- **Transformer exercise collection:** the localized duplication between the Transformer hub and TF-D is addressed in [PR #2294](https://github.com/JM-Brun/llm-lab/pull/2294). The hub remains an orientation layer; TF-D owns the detailed self-check, hints and worked answer. The correction preserves the substantive checks and the public anchor.
+
+### Documentation reconciliation
+
+The audit also identified a stale statement in section 14 of `docs/page-metadata-schema.md`: it described all revision relationships as a proposal and said validators did not yet validate them. The page-based subset is already semantically validated by `ProjectIndex` and consumed by the coverage audit; `check_page_metadata.py` does not independently duplicate those checks, and non-page revision aids remain out of scope. The targeted correction is included in [PR #2296](https://github.com/JM-Brun/llm-lab/pull/2296). No metadata migration or validator behavior change is proposed.
+
+### Evidence boundary and remaining checks
+
+This entry records source/contract-level findings and the corresponding proposed source edits. It does **not** certify Quarto rendering, deployed navigation, responsive behavior, keyboard or screen-reader accessibility, or learner outcomes. No CI or browser validation is claimed here. The rendered/manual acceptance gates remain with their existing owners; do not infer completion from these source-level decisions or from PR status.
+
+**Ownership:** #280 remains the owner of broad page-archetype convergence; #1109 owns subject-level synthesis decisions; #1739 owns intellectual-value assessment; #368 owns shared bilingual lesson conventions. This entry is an archival evidence update, not a new inventory, checklist, template, or task queue.
