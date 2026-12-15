@@ -155,12 +155,12 @@ Le cadre éditorial à trois niveaux est maintenant appliqué aux **20 leçons c
 | Lot / leçons couvertes | Dossier de travail | PR de consolidation |
 |---|---|---|
 | Embedding space, Q/K/V, scaled dot-product attention, cross-entropy | Pilotes embeddings, Q/K/V, attention et cross-entropy | [#2335](https://github.com/JM-Brun/llm-lab/pull/2335) |
-| LLM overview, text data, positional encoding, contextualized representations | Destination evidence — batch 2 | [#2333](https://github.com/JM-Brun/llm-lab/pull/2333) |
+| LLM overview, text data, positional encoding, contextualized representations | Destination evidence — batch 2 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
 | Transformer, causal masking | Destination evidence — batch 3 | [#2334](https://github.com/JM-Brun/llm-lab/pull/2334) |
 | Logits, probabilités, entropie | Destination evidence — batch 4 | [#2326](https://github.com/JM-Brun/llm-lab/pull/2326) |
-| Génération autorégressive | Destination evidence — batch 5 | [#2332](https://github.com/JM-Brun/llm-lab/pull/2332) |
-| In-context learning, context engineering | Destination evidence — batch 6 | [#2332](https://github.com/JM-Brun/llm-lab/pull/2332) |
-| Vraisemblance, loss, gradients, training loop | Destination evidence — batch 7 | [#2327](https://github.com/JM-Brun/llm-lab/pull/2327) |
+| Génération autorégressive | Destination evidence — batch 5 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
+| In-context learning, context engineering | Destination evidence — batch 6 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
+| Vraisemblance, loss, gradients, training loop | Destination evidence — batch 7 | [#2336](https://github.com/JM-Brun/llm-lab/pull/2336) |
 
 **Statut :** couverture documentaire 20/20 préparée dans des PR ouvertes ; aucune de ces PR n'est réputée fusionnée par cette mention. Les ajouts n'impliquent pas que chaque leçon doive recevoir un nouvel encadré : lorsque les trois niveaux sont déjà présents, le dossier consigne leur valeur et la règle de non-régression.
 
