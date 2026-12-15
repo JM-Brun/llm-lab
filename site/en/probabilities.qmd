@@ -155,6 +155,8 @@ The questions and exercises for this lesson are collected on its [dedicated prac
 - [Cross-entropy](cross-entropy.qmd) — computing the penalty at one position.
 - [Mathematical foundations exercises](exercises-foundations.qmd#foundations) — worked exercises on softmax, loss and related topics; further topics remain planned.
 
+**Optional deep dive:** [Typed decisions](typed-decision-models.qmd) — softmax can also normalize scores over a task-specific option set. Normalization remains distinct from calibration.
+
 ### Another example with two candidates
 
 With two logits $z=(0,\log 3)$, softmax gives $p=(0.25,0.75)$. The second token is more probable, but this distribution does not mean that it is three times more true: it reflects the model's scores in this context.
