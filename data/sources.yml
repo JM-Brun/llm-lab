@@ -9499,3 +9499,84 @@ sources:
       pages: []
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-text-data-analysis-course
+    title: "Analysez vos données textuelles"
+    creators: ["Yannis Chaouche", "OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "4470541"}
+    canonical_url: "https://openclassrooms.com/en/courses/4470541-analysez-vos-donnees-textuelles"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Course metadata and programme inspected through MOOC Francophone catalogue 2026-12-15; official course page did not render"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:nlp, method:bag-of-words, topic:word-embeddings, method:topic-modeling, method:text-classification]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, implementation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "MOOC Francophone catalogue record: course description, learning outcomes, prerequisites, duration and programme"
+          - "Official OpenClassrooms course link and redirect target"
+        limitations:
+          - "Official course page and lesson bodies were not accessible in this pass; the third-party catalogue is not the course author."
+          - "No course videos, exercises, notebooks, code or datasets were inspected."
+          - "A 2021 forum complaint about data availability and a deprecated dependency is a separate community report, not independently verified course evidence."
+          - "Current maintenance state, version and reuse licence remain unknown."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-objectif-ia-course
+    title: "Objectif IA : initiez-vous à l'intelligence artificielle"
+    creators: ["OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "6417031"}
+    canonical_url: "https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Full course outline and selected general-purpose AI / generative AI chapter inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [text-tokenization, probabilistic-foundations-training]
+      tags: [topic:generative-ai, topic:foundation-models, topic:next-token-prediction, topic:pedagogy]
+      concept_ids: []
+    metadata:
+      technical_level: introductory
+      contribution_types: [theory, pedagogy, other]
+      audiences: [beginner, learner, educator]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Full course table of contents and selected chapter 'Appréhendez les modèles d'IA à usage général'"
+          - "Text describing foundation models, generative modalities, GPT, Transformer, next-word prediction and RLHF"
+        limitations:
+          - "Other course chapters, quizzes, figures, video and learner activities were not inspected."
+          - "The lesson contains time-sensitive examples and terminology that may be stale."
+          - "No reuse licence for text, figures, video or code was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
