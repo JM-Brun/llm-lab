@@ -201,3 +201,9 @@ La bonne question n'est donc pas « quelle tête est la meilleure ? », mais : *
 - [Cloudflare Workers AI — Decision models](https://developers.cloudflare.com/workers-ai/concepts/decision-models/) — documentation d'usage et de contrat d'interface ; elle ne remplace pas l'évaluation indépendante des modèles.
 
 Les résultats rapportés ici sont ceux des auteurs. Les figures du papier, les artefacts d'entraînement et les expériences n'ont pas été reproduits indépendamment.
+
+Les pages de référence restent [Logits](logits.qmd) et [Probabilités de sortie](probabilites.qmd). Cette lecture approfondit leur interface de sortie sans les remplacer.
+
+::: {.language-switch}
+**Langue :** [Français](typed-decision-models.qmd) · [English](../en/typed-decision-models.qmd)
+:::
