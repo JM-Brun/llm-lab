@@ -383,13 +383,13 @@ The existing LLM Lab pages already cover much of the course's application archit
 - [RAG, memory and context transmission](../../site/fr/rag-memory-boundaries.qmd) distinguishes available, stored, indexed, retrieved, transmitted and used information, and explains why retrieval alone does not make evidence available to the model.
 - The central computational spine keeps this application pipeline distinct from token-level next-token scoring, cross-entropy and parameter learning.
 
-The most promising complement is narrower: a concise application-level evaluation perspective connecting retrieved contexts to generated answer grounding and question relevance, supported by a small evaluation-record schema and per-case error-analysis loop. This is not the same as next-token likelihood/perplexity and must not be inserted into the model's training/scoring branch.
+The most promising complement is narrower: a concise application-level evaluation perspective connecting retrieved contexts to generated answer grounding and question relevance. The existing Practice exercise already asks learners to separate retrieval quality from use quality, so the metric mapping and per-case diagnostic loop have been added there in both languages, consistent with the boundary recorded in issue #1688. This is not the same as next-token likelihood/perplexity and is not added to the Deepen or model-training/scoring route.
 
 ### 12.6 Integration decision
 
 - Document extraction, chunking, FAISS and retrieval-family content: **already covered or link by reference**; do not duplicate the existing document-retrieval page.
 - Sentence embedding versus contextual token-state distinction: **clarify only if a concrete ambiguity remains**; the current LLM Lab representation pages already separate these objects.
-- RAG evaluation dataset, faithfulness and answer relevancy: **candidate for a bounded addition** to the RAG/memory deep dive or an optional applied exercise. Preserve the retrieval/generation distinction and qualify Ragas version/API.
+- RAG evaluation dataset, faithfulness and answer relevancy: **integrated into the existing bilingual Practice exercise** for RAG/memory. Preserve the retrieval/generation distinction and qualify Ragas version/API.
 - The course's code examples: **do not reproduce without repair and current dependency verification**.
 
 A structured extraction has been created at `data/extractions/openclassrooms-rag-course.yml`. The OpenClassrooms RAG source remains `partially-scanned`, with integration status `reviewed`. The official Ragas documentation used to verify metric semantics/API status is registered separately as `ragas-official-evaluation-metrics-docs`.
@@ -400,4 +400,4 @@ A structured extraction has been created at `data/extractions/openclassrooms-rag
 - 3 structured OpenClassrooms course extractions: Deep Learning, NLP and RAG.
 - 1 separate official Ragas documentation source used for technical verification.
 - No course is claimed fully scanned; media, full code execution, quizzes and all lessons remain outside the inspection boundary unless explicitly recorded.
-- No learner-facing page has been changed in this audit branch yet.
+- The existing bilingual Practice exercise has been extended; no new lesson or route has been created.
