@@ -401,3 +401,88 @@ A structured extraction has been created at `data/extractions/openclassrooms-rag
 - 1 separate official Ragas documentation source used for technical verification.
 - No course is claimed fully scanned; media, full code execution, quizzes and all lessons remain outside the inspection boundary unless explicitly recorded.
 - The existing bilingual Practice exercise has been extended; no new lesson or route has been created.
+
+
+## 14. Machine Learning course: generalization and model selection
+
+The course [Initiez-vous au Machine Learning](https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning) reports an update date of 2025-09-30. Its overview describes a four-part, 10-hour introduction: model and algorithm, predictive functions, data transformation, and performance optimization.
+
+Three representative lessons were inspected:
+- [Abordez le domaine d'application du Machine Learning](https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning/8296925-abordez-le-domaine-d-application-du-machine-learning);
+- [Améliorez le modèle](https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning/8299917-ameliorez-le-modele);
+- [Augmentez la robustesse de vos modèles](https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning/8300129-augmentez-la-robustesse-de-vos-modeles).
+
+The selected material uses a decision-tree classifier on Paris tree data to show the difference between underfitting and overfitting as tree depth changes. A second example introduces Ridge/L2 regularization through polynomial regression. The final chapter introduces K-fold cross-validation and GridSearchCV for hyperparameter selection.
+
+### Technical assessment
+
+The broad concepts are useful, but the treatment is introductory and several points need qualification:
+- The assumption that train, test and production distributions are statistically similar is a simplifying i.i.d.-style assumption, not a universal property. Distribution shift and changing data-generating processes need separate treatment.
+- Overfitting is described as failure to extrapolate. More generally, it is poor generalization to the target population; it is not restricted to extrapolation outside the training range.
+- The chapter says linear and logistic regressions have no parameters, apparently using *parameters* to mean tunable hyperparameters. Regression coefficients are fitted model parameters.
+- Random K-fold splits are not appropriate for every sampling design. Grouped, temporal or otherwise dependent observations require a split strategy that respects the deployment target.
+- The GridSearchCV example selects hyperparameters using cross-validation, but does not make an untouched final test protocol explicit. Reusing the test set while comparing configurations can bias the final performance estimate.
+
+### Comparison with LLM Lab
+
+The existing [training loop](../../site/fr/training-loop.qmd) already explains training/validation/test roles, generalization gap, data leakage and validation-based decisions for next-token training. [Experimental evaluation](../../site/fr/evaluation-experimentale.qmd) treats grouped dependence and selection bias in more depth; [double descent](../../site/fr/double-descent.qmd) provides a more nuanced account of generalization in overparameterized neural networks.
+
+**Disposition:** no new lesson or route. Keep the course as an introductory external reference and as a classical-ML contrast. Its two inspected contributions are registered in `data/extractions/openclassrooms-machine-learning-course.yml`.
+
+## 15. Data science / IoT course: PCA as an optional geometric bridge
+
+The course [Découvrez la science des données pour les objets connectés](https://openclassrooms.com/fr/courses/5919236-decouvrez-la-science-des-donnees-pour-les-objets-connectes) reports an update date of 2025-01-23. Its use case is activity recognition from smartphone accelerometer and gyroscope signals. The course moves from derived features and multivariate exploration to supervised statistical learning, then compares this with deep learning on raw signals.
+
+The lesson [Comprenez l'analyse en composantes principales](https://openclassrooms.com/fr/courses/5919236-decouvrez-la-science-des-donnees-pour-les-objets-connectes/6068921-comprenez-l-analyse-en-composantes-principales) was inspected through indexed lesson text. Direct page rendering was unavailable. The text covers:
+- univariate and pairwise exploration before multivariate analysis;
+- covariance and correlation matrices;
+- eigenvalues and eigenvectors as principal directions and variances;
+- explained variance and cumulative explained variance;
+- individual and variable factor maps;
+- centred-only versus standardized PCA;
+- geometric projection onto a lower-dimensional subspace.
+
+The mathematical distinction matters: retaining the complete orthonormal basis is a change of basis; retaining only the first (k) components is a lossy projection. PCA preserves directions of high variance, not necessarily task-relevant information or semantic relations. Variable scaling also changes the analysis, hence the covariance-versus-correlation distinction.
+
+### Comparison with LLM Lab
+
+The inspected [embedding-space](../../site/fr/embedding-space.qmd) lesson establishes the lookup table and vector geometry but does not teach PCA. PCA could support an optional experiment that projects a collection of token embeddings into two dimensions, provided the learner is told explicitly that:
+- the 2D coordinates are an external visualization, not the model's native embedding dimensions;
+- the projection discards information;
+- high retained variance does not prove semantic faithfulness;
+- distances in the projection need not preserve all original-space distances.
+
+**Disposition:** candidate optional Practice experiment only; no new core lesson or prerequisite. The extraction is recorded in `data/extractions/openclassrooms-iot-data-science-course.yml`. The notebook, dataset, video and figures remain uninspected and the experiment has not been executed.
+
+## 16. Generative AI for citizens and older NLP course
+
+### Generative AI for a European citizen
+
+The course [Découvrez les enjeux de l'IA générative pour un citoyen européen](https://openclassrooms.com/fr/courses/8531141-decouvrez-les-enjeux-de-l-ia-generative-pour-un-citoyen-europeen) reports an update date of 2026-01-09 and an eight-hour, beginner-level structure. Its wider curriculum includes everyday uses, media, culture, education, health and sustainable AI. The selected technical chapter was rechecked against its current indexed text.
+
+The chapter has a useful communication exercise: produce a 200–250 word explanation of tokenization/embeddings, attention and Transformers for a non-technical executive audience. Its pedagogical value is distinct from its technical precision.
+
+Corrections required when using it as a technical source:
+- It conflates the initial token embedding selected by an ID with contextualized hidden states when it says the same word receives different embeddings depending on context.
+- It describes attention as identifying the most important words. This is a useful first metaphor but not a literal mechanism: attention computes learned, query/key-dependent weights and weighted value aggregation; weights alone are not a complete explanation of feature importance.
+- It says Transformers process whole sequences in parallel. Training can compute sequence positions in parallel under a causal mask, but standard autoregressive GPT generation is sequential across newly generated tokens.
+- Its generated summary describes encoder-decoder as the general Transformer architecture, although the chapter itself later distinguishes encoder-only BERT and decoder-only GPT.
+- Its narrative that early layers recognize letters, middle layers grammar and deep layers global meaning is not a universal layer-by-layer account.
+
+**Disposition:** critical-pedagogy reference and optional communication pattern only. The canonical LLM Lab route already treats token IDs, embedding lookup, contextualization, attention and Transformer variants separately. No new lesson is justified. Extraction: `data/extractions/openclassrooms-generative-ai-eu-course.yml`.
+
+### Older course: Analysez vos données textuelles
+
+The official URL was rechecked directly on 2026-12-15. It returned only an OpenClassrooms browser-compatibility fallback asking for a modern browser with JavaScript; no course metadata or lesson body was available. The course description and programme therefore remain based on the third-party MOOC Francophone catalogue record, not on direct inspection of the course. Its current maintenance state, version, notebooks, dependencies and reuse status remain unknown.
+
+**Disposition:** deferred. The newer NLP course (6532301) already supplies a more accessible source for word embeddings; do not spend further audit time on the older course unless direct course content or a distinct learner question becomes available.
+
+## 17. Updated inventory and next boundary
+
+- 8 OpenClassrooms course records; 4 selected course extractions now exist for Deep Learning, NLP, RAG and Machine Learning, plus the new IoT/PCA and generative-AI-for-citizens extractions (6 OpenClassrooms extractions total).
+- 1 separate official Ragas verification source.
+- The Machine Learning and citizen-facing courses have been reviewed at selected lesson level; the IoT course has one selected mathematical lesson inspected through indexed text.
+- The older NLP course remains metadata-only because its official page exposes no usable course content.
+- No course is claimed fully scanned. Notebooks, code, figures, video, quizzes and learner work are uninspected unless a scan record explicitly says otherwise.
+- No new core lesson or route has been introduced. The only learner-facing integration remains the bounded RAG evaluation extension in the existing bilingual Practice exercise.
+- The PCA visualization experiment remains a candidate, not an implementation commitment. It should be accepted only if an actual learner task and a reproducible embedding dataset justify it.
