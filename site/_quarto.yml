@@ -423,6 +423,8 @@ project:
     - en/lexical-richness-deep-dive.qmd
     - fr/tokenizer-multilingual-evaluation.qmd
     - en/tokenizer-multilingual-evaluation.qmd
+    - fr/revision-shared-prediction-branches.qmd
+    - en/revision-shared-prediction-branches.qmd
 website:
   title: "LLM Lab"
   description: "A bilingual learning lab to understand, build, and investigate language models."
