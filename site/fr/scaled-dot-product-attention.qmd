@@ -151,7 +151,7 @@ $$
 La dimension des clés est $d_k=2$. Pour cette requête, les produits scalaires donnent les scores bruts $(2,0)$. Après division par $\sqrt{2}$, on obtient $(\sqrt{2},0)\approx(1{,}414,0)$. Le softmax donne alors les poids :
 
 $$
-(a_A,a_B)=\operatorname{softmax}(\sqrt{2},0)
+(a_A,a_B)=\operatorname{softmax}\big((\sqrt{2},0)\big)
 \approx(0{,}80443,0{,}19557).
 $$
 
