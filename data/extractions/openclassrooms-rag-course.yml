@@ -163,7 +163,7 @@ items:
       redundancy: {level: moderate, rationale: "The existing retrieval page has ranking metrics, but not this exact end-to-end evaluation row schema."}
       evidence_quality: {level: high, rationale: "The lesson text and example fields were directly accessible."}
     classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:rag-evaluation, method:evaluation-dataset], concept_ids: []}
-    candidate_destinations: {pages: [fr/rag-memory-boundaries-exercises, en/rag-memory-boundaries-exercises], concepts: [], route_ids: []}
+    candidate_destinations: {pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries], concepts: [], route_ids: []}
     disposition: integrate
     disposition_rationale: "Integrated into the existing bilingual Practice exercise as a metric-to-failure diagnostic; keep separate from token-level scoring."
 
@@ -189,7 +189,7 @@ items:
       redundancy: {level: moderate, rationale: "Retrieval ranking metrics are already covered; generation faithfulness and answer relevance are a distinct evaluation target."}
       evidence_quality: {level: high, rationale: "Direct lesson text was inspected and metric semantics were cross-checked against current Ragas documentation."}
     classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:rag-evaluation, method:faithfulness, method:context-precision, method:context-recall], concept_ids: []}
-    candidate_destinations: {pages: [fr/rag-memory-boundaries-exercises, en/rag-memory-boundaries-exercises], concepts: [], route_ids: []}
+    candidate_destinations: {pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries], concepts: [], route_ids: []}
     disposition: integrate
     disposition_rationale: "Candidate for a concise RAG-system evaluation subsection or linked optional exercise, preserving the distinction from next-token scoring and training loss."
 
@@ -215,6 +215,6 @@ items:
       redundancy: {level: moderate, rationale: "Existing retrieval material covers metrics but not this full RAG iteration loop."}
       evidence_quality: {level: moderate, rationale: "The loop is explicit; suggested thresholds and temperature heuristics are not independently validated."}
     classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:error-analysis, method:iterative-evaluation], concept_ids: []}
-    candidate_destinations: {pages: [fr/rag-memory-boundaries-exercises, en/rag-memory-boundaries-exercises], concepts: [], route_ids: []}
+    candidate_destinations: {pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries], concepts: [], route_ids: []}
     disposition: integrate
     disposition_rationale: "Integrated into the existing bilingual Practice exercise as a per-case diagnostic loop, with explicit rejection of universal score thresholds."
