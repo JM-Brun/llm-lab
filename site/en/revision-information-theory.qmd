@@ -46,13 +46,13 @@ The logarithm base sets the unit: base 2 gives bits; the natural logarithm gives
 
 ## The key identity
 
-$
+$$
 \underbrace{H(q,p)}_{\text{average cost under model }p}
 =
 \underbrace{H(q)}_{\text{uncertainty in target }q}
 +
 \underbrace{D_{\mathrm{KL}}(q\|p)}_{\text{discrepancy between target and model}}
-$
+$$
 
 For a fixed target q and context, H(q) does not depend on model parameters. Minimizing cross-entropy therefore minimizes D_KL(q || p). For a one-hot target, H(q)=0, so cross-entropy is exactly the NLL of the observed token.
 
@@ -81,9 +81,9 @@ A probability p(x) corresponds to an ideal code length close to -log₂ p(x) bit
 
 Mutual information is not the KL divergence of an attention row from uniform. For a genuine joint distribution:
 
-$
+$$
 I(X;Y)=\mathbb E_X[D_{KL}(P(Y\mid X)\|P(Y))].
-$
+$$
 
 The reference is the marginal $P(Y)$. A row repeated for every context can be highly concentrated (positive KL to uniform) while still giving $I(X;Y)=0$. Attention weights are not automatically conditional probabilities; do not interpret them as such without an explicit probabilistic model.
 
