@@ -139,3 +139,7 @@ Both source records are marked `partially-integrated`, not `integrated`: their i
 ### Validation still required for Phase B
 
 The bilingual pages and cross-links have been authored on a separate integration branch. Their technical validation, Quarto render, local-link check and learner-facing review are pending the Phase B pull request. The successful Phase A checks do not validate these new pages.
+
+### Phase B validation incident — generated learning-map ranks
+
+The first Phase B test run exposed two FR/EN generated-map consistency failures. The typed-decision page had been inserted at rank 165, but the subsequent page ranks in the generated fragments had not all been shifted. The two committed fragments now place the new page at rank 165 and shift the following page records by one position. This is a generated-data alignment correction only; the page ordering and guided route are otherwise unchanged. A fresh CI run on the corrected branch head is required before merge. The earlier full-site render and browser audit apply to the preceding head and are not represented as validation of this correction.
