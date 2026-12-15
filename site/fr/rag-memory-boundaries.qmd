@@ -178,7 +178,7 @@ Cette page décrit des principes d'architecture, pas une implémentation RAG uni
 
 Les exercices associés permettent de diagnostiquer les frontières de transmission et de concevoir une expérience contrôlée : [Exercices — RAG, mémoire et récupération documentaire](exercises/rag-memory-boundaries.qmd).
 
-<details class="learning-resources">
+<details id="ares-evaluation-resource" class="learning-resources">
 <summary>Ressource de recherche complémentaire</summary>
 <div class="learning-resources__content" markdown="1">
 
