@@ -9985,3 +9985,292 @@ sources:
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
 
+  - id: anthropic-effective-context-engineering-agents-2025
+    title: "Effective context engineering for AI agents"
+    creators: ["Prithvi Rajasekaran", "Ethan Dixon", "Carly Ryan", "Jeremy Hadfield", "Rafi Ayub", "Hannah Moran", "Cal Rueb", "Connor Jennings"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    publisher: "Anthropic"
+    publication_date: "2025-09-29"
+    updated_date: null
+    language: en
+    version: "Article published 2025-09-29"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:context-engineering, topic:agentic-systems]
+      concept_ids: [context-engineering]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, implementation, pedagogy]
+      audiences: [learner, practitioner, educator, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Full article body: context engineering versus prompt engineering, context anatomy, retrieval and agentic search, long-horizon tasks, compaction, structured note-taking, sub-agent architectures, conclusion and acknowledgments"
+          - "Publication metadata and named author/contributor attribution"
+          - "Compared the source's scope and claims with the bilingual context-engineering lessons"
+        limitations:
+          - "The article presents Anthropic's engineering perspective and product examples; its recommendations are not a universal standard or independent experimental validation."
+          - "The attention-budget metaphor and broad n-squared explanation are not treated as universal laws of model capability."
+          - "Linked papers, benchmarks, product documentation and figures were not independently audited or reproduced; no asset reuse rights were established."
+    related:
+      pages: [fr/context-engineering, en/context-engineering]
+      concepts: [context-engineering]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: liu-lost-in-the-middle-2024
+    title: "Lost in the Middle: How Language Models Use Long Contexts"
+    creators: ["Nelson F. Liu", "Kevin Lin", "John Hewitt", "Ashwin Paranjape", "Michele Bevilacqua", "Fabio Petroni", "Percy Liang"]
+    source_type: paper
+    identifiers: {arxiv: "2307.03172"}
+    canonical_url: "https://arxiv.org/abs/2307.03172"
+    publisher: "Transactions of the Association for Computational Linguistics (TACL)"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "TACL publication (2024); arXiv v3 dated 2023-11-20"
+    revision: "arXiv v3"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:context-engineering, topic:long-context, method:multi-document-question-answering, method:key-value-retrieval]
+      concept_ids: [context-engineering]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, benchmark]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv title, authors, abstract, submission/revision history and TACL publication statement"
+          - "Compared the reported task scope and abstract-level finding with the bilingual context-engineering lessons"
+        limitations:
+          - "The full paper, experimental tables, model-by-model results and evaluation protocol were not re-audited in this pass."
+          - "The source supports position sensitivity in the studied multi-document question-answering and key-value retrieval tasks; do not generalize it into a universal law for all tasks, models or context lengths."
+          - "No experiments were reproduced and no figure or text reuse rights were established."
+    related:
+      pages: [fr/context-engineering, en/context-engineering]
+      concepts: [context-engineering]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: owasp-llm-prompt-injection-prevention-cheat-sheet
+    title: "LLM Prompt Injection Prevention"
+    creators: ["OWASP Cheat Sheet Series"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+    publisher: "OWASP Cheat Sheet Series"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Living OWASP Cheat Sheet Series document"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:prompt-injection, topic:context-engineering, application:agentic-systems]
+      concept_ids: [context-engineering]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [security, implementation]
+      audiences: [practitioner, maintainer, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Current page title and structure"
+          - "Introduction, prompt-injection anatomy, direct and indirect attack taxonomy, RAG and agent-specific attack sections"
+          - "Primary-defense section and relevant guidance on untrusted retrieved content and tool permissions"
+          - "Compared the guidance with the security-boundary discussion in the bilingual context-engineering lessons"
+        limitations:
+          - "The cheat sheet is living operational guidance; no immutable commit or release was pinned."
+          - "The full document, framework-specific implementation sections and cited external studies were not exhaustively audited."
+          - "Recommendations are not a guarantee of prevention and must be validated against the application's threat model and controls."
+          - "No code was executed and no reuse rights for embedded material were independently established."
+    related:
+      pages: [fr/context-engineering, en/context-engineering]
+      concepts: [context-engineering]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: pytorch-softmax-api
+    title: "Softmax"
+    creators: ["PyTorch contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html"
+    publisher: "PyTorch"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "PyTorch 2.14 documentation; stable alias resolved to 2.14 at inspection on 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:softmax, ecosystem:pytorch]
+      concept_ids: [softmax]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "API definition, output range and normalization equation"
+          - "Input/output shape and dim parameter semantics"
+          - "Documentation note recommending LogSoftmax for better numerical properties with NLLLoss"
+          - "Compared API semantics with the bilingual Probabilities lessons"
+        limitations:
+          - "The stable documentation URL resolved to the PyTorch 2.14 page in this inspection; no immutable source commit was pinned."
+          - "The implementation source, backend-specific kernels and runtime behavior were not inspected or executed."
+          - "No licence or figure reuse assessment was performed."
+    related:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: [softmax]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: pytorch-logsoftmax-api
+    title: "LogSoftmax"
+    creators: ["PyTorch contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.pytorch.org/docs/stable/generated/torch.nn.LogSoftmax.html"
+    publisher: "PyTorch"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "PyTorch 2.13 documentation; stable alias resolved to 2.13 at inspection on 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:log-softmax, topic:softmax, ecosystem:pytorch]
+      concept_ids: [softmax]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, theory]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "API definition as log of softmax and equivalent formula"
+          - "Input/output shape, dim parameter and output range"
+          - "Compared the documented operation with the bilingual Probabilities lessons"
+        limitations:
+          - "The stable documentation URL resolved to the PyTorch 2.13 page in this inspection; no immutable source commit was pinned."
+          - "The implementation source, backend-specific kernels and runtime behavior were not inspected or executed."
+          - "The page documents the mathematical/API contract, not a full derivation of the numerically stable implementation."
+          - "No licence or figure reuse assessment was performed."
+    related:
+      pages: [fr/probabilites, en/probabilities, fr/cross-entropy, en/cross-entropy]
+      concepts: [softmax]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: pytorch-numerical-accuracy-note
+    title: "Numerical accuracy"
+    creators: ["PyTorch contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html"
+    publisher: "PyTorch"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "PyTorch 2.15 documentation; stable alias resolved to 2.15 at inspection on 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:numerical-accuracy, topic:floating-point, ecosystem:pytorch]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, implementation]
+      audiences: [practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Numerical-accuracy note structure and sections on floating-point behavior, TF32, reduced-precision GEMMs and scaled-dot-product attention"
+          - "Compared the note's actual scope with its use as a supplementary reference on the bilingual Probabilities lessons"
+        limitations:
+          - "The stable documentation URL resolved to the PyTorch 2.15 page in this inspection; no immutable source commit was pinned."
+          - "The note is broad numerical guidance and contains no direct softmax-specific section; it does not by itself establish the details of a stable softmax algorithm."
+          - "The full note and all device/backend-specific behavior were not exhaustively audited or reproduced."
+          - "No licence or figure reuse assessment was performed."
+    related:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: []
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: cover-thomas-elements-information-theory-2e
+    title: "Elements of Information Theory"
+    creators: ["Thomas M. Cover", "Joy A. Thomas"]
+    source_type: book
+    identifiers: {doi: "10.1002/047174882X", isbn: "9780471241959"}
+    canonical_url: "https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X"
+    publisher: "Wiley-Interscience"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Second edition (print publication 2006; Wiley Online Books first published 2005)"
+    revision: "Second edition"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:entropy, topic:information-theory, topic:data-compression]
+      concept_ids: [entropy, kl-divergence, entropy-coding]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, pedagogy]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Wiley bibliographic metadata: title, authors, DOI, second-edition identity, publisher and ISBN"
+          - "Wiley table of contents, especially Chapter 2 (Entropy, Relative Entropy, and Mutual Information) and Chapter 5 (Data Compression)"
+          - "Compared the declared coverage with the existing bilingual Entropy and Cross-entropy bibliographies"
+        limitations:
+          - "The full book and the cited chapters were not read or audited in this pass; no detailed theorem, proof or worked example is attributed to the book."
+          - "Wiley's online metadata gives a first-publication date in 2005 while the print second edition is dated 2006; the catalogue preserves both rather than inventing a single precise publication date."
+          - "No extraction items were created and no book text, figures or exercises were reproduced; reuse rights remain unknown."
+    related:
+      pages: [fr/entropy, en/entropy, fr/cross-entropy, en/cross-entropy]
+      concepts: [entropy, kl-divergence, entropy-coding]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
