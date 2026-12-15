@@ -32,7 +32,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 ### Exercice — Lire le Transformer original et le comparer à GPT (TF-D) {#ex-transformer-original-diagram}
 
-**Préparation :** la [lecture guidée du schéma fondateur](transformer.qmd#lire-le-schema-fondateur-de-2017) et la [comparaison des architectures](transformer-architectures.qmd). Cet exercice vérifie la lecture du Transformer encodeur-décodeur de 2017 et sa distinction avec GPT décodeur seul.
+**Préparation :** la [lecture guidée du schéma fondateur](transformer-history.qmd#historical-transformer-diagram) et la [comparaison des architectures](transformer-architectures.qmd). Cet exercice vérifie la lecture du Transformer encodeur-décodeur de 2017 et sa distinction avec GPT décodeur seul.
 
 1. Décrivez les piles encodeur et décodeur, identifiez les trois sous-couches d'attention et indiquez où sont produits les scores de sortie.
 2. Pour l'attention encodeur-décodeur, indiquez la provenance de Q, K et V.
