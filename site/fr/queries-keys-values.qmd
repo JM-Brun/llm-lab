@@ -136,7 +136,12 @@ $$
 \end{aligned}
 $$
 
-Les matrices $W_Q$, $W_K$ et $W_V$ sont **distinctes, mais apprises conjointement**. Elles donnent au modèle la possibilité de construire, à partir de la même entrée, des représentations adaptées à deux fonctions différentes : calculer les compatibilités (Q et K) et transporter le contenu (V). Cette paramétrisation suit la formulation de [Vaswani et al. (2017), *Attention Is All You Need*](https://arxiv.org/abs/1706.03762). Pour une explication visuelle complémentaire, voir [How Query, Key, and Value (QKV) Work in Transformers](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a) ; les équations, dimensions et limites d'interprétation de référence restent celles de cette leçon et de l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
+Les matrices $W_Q$, $W_K$ et $W_V$ sont **distinctes, mais apprises conjointement**. Cette séparation répond à deux questions différentes que l’attention doit traiter pour chaque position : **quelles autres positions doivent contribuer, et quelle information chacune doit-elle apporter ?**
+
+- Pour comparer une position qui consulte $i$ à une position candidate $j$, le mécanisme utilise deux vues apprises : $Q_i$ représente la requête et $K_j$ la clé. Leur produit scalaire fournit un score de compatibilité. Les projections distinctes permettent au modèle d’apprendre ce qui est utile du côté de la requête et du côté de la clé.
+- Ce score indique le poids attribué à la position $j$ ; il ne fournit pas le contenu à transmettre. $V_j$ est une troisième vue apprise de cette position. Le poids calculé à partir de Q et K détermine **combien** cette valeur contribue, tandis que V détermine **quel vecteur** contribue.
+
+La séparation évite donc de contraindre les caractéristiques utiles pour être sélectionné à être identiques à celles utiles pour enrichir la représentation. Les trois matrices indépendantes constituent la paramétrisation standard présentée ici, pas une nécessité mathématique universelle : certaines architectures partagent ou réduisent des projections entre têtes. Cette paramétrisation suit la formulation de [Vaswani et al. (2017), *Attention Is All You Need*](https://arxiv.org/abs/1706.03762). Pour une explication visuelle complémentaire, voir [How Query, Key, and Value (QKV) Work in Transformers](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a) ; les équations, dimensions et limites d'interprétation de référence restent celles de cette leçon et de l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
 
 Avec $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ et $W_V\in\mathbb{R}^{d_{model}\times d_v}$, les sorties ont les formes suivantes :
 
@@ -154,6 +159,8 @@ La distinction fonctionnelle est simple, mais fondamentale :
 - <span class="qkv-v"><strong>V</strong></span> fournit les vecteurs combinés à l’aide de ces poids ;
 - changer <span class="qkv-v"><strong>V</strong></span> seul ne change donc pas les poids, même si le contenu agrégé peut changer.
 
+
+Pour réviser cette distinction sans reprendre toute la démonstration, utilisez la [fiche de synthèse et sa carte de rappel visuel](revision-queries-keys-values.qmd).
 
 Les poids ne sont pas une mesure universelle de pertinence sémantique et l'attention n'est pas une recherche du plus proche voisin dans les embeddings initiaux : elle opère sur des projections apprises. Les limites de cette interprétation et les chemins de gradient sont détaillés dans l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
 
