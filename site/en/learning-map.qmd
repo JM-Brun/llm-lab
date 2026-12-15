@@ -31,6 +31,8 @@ tags: ["type:entry-point", "destination:orient", "topic:learning-map", "level:ov
 
 We first observe what an LLM predicts, then reconstruct the computation that produces its predictive distribution. The route next follows the generation loop, then examines how the application assembles the context for each call. It finally returns to the distribution’s other two uses: scoring an observed target and learning the parameters. This is a pedagogical order: context design acts upstream of each call, even though the route studies it after generation. The nine stages provide a first-reading order, not a strict prerequisite chain.
 
+**Intended audience.** Software engineers, mathematicians, and data scientists who hold only a vague prior picture of LLMs; every technical term is defined and explained at first use, so a complete beginner can also follow the progression. The mathematical ramp is graduated stage by stage: each lesson uses only the tools introduced before it, and complete derivations live in the deep-dive pages.
+
 ### Learning path skeleton {#conceptual-route}
 
 The details of each lesson follow the form **ideas used → object studied · intended outcome**.
@@ -58,7 +60,7 @@ These stages follow the canonical curriculum. They show the study order and opti
 
 ::: {.guided-route-companion}
 
-**Other primary path — Build:** To build a small GPT, follow the [independent Build path](build-path.html). It has its own implementation milestones and prerequisites; it is not a required continuation of the Theory path. Corpus preparation and training-example construction form a dedicated model-learning branch, not a prerequisite for inference.
+**Other primary path — Build:** To build a small GPT, follow the [independent Build path](build-path.html). It has its own implementation milestones and prerequisites; it is not a required continuation of the Theory path. Corpus preparation and training-example construction form a dedicated model-learning branch, not a prerequisite for inference. Targeted bridges connect each Understand stage to the corresponding Build walkthroughs (tokens, Transformer block, generation, training): they ease back-and-forth between the two paths without creating a dependency.
 
 :::
 
