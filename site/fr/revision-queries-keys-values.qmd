@@ -33,6 +33,8 @@ A=\operatorname{softmax}(S),\qquad
 O=AV.
 \]
 
+Pour une tête et $T$ positions : $X\in\mathbb{R}^{T\times d_{model}}$ ; $Q,K\in\mathbb{R}^{T\times d_k}$ ; $V,O\in\mathbb{R}^{T\times d_v}$ ; $S,A$ et le masque $M$ éventuel sont de forme $T\times T$.
+
 $M$ représente un masque éventuel. Le point à retenir ici est la séparation des fonctions : Q et K déterminent les poids ; V fournit le contenu agrégé. Le calcul détaillé est repris dans la leçon sur l'[attention à produit scalaire mise à l’échelle](scaled-dot-product-attention.qmd).
 
 ## À retenir {#revision-essentials}
