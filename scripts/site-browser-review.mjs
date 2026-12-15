@@ -197,6 +197,11 @@ if (process.env.SITE_BROWSER_PROFILE === "targeted") {
   if (changedFiles.includes("scripts/site-browser-review.mjs")) {
     changedPages.add("exercises/sinusoidal-positional-encoding.html");
   }
+  // Changes to the conceptual-route renderer or its audit must exercise the map itself.
+  if (changedFiles.includes("site/tools/build_learning_map.py") ||
+      changedFiles.includes("scripts/site-browser-review.mjs")) {
+    changedPages.add("learning-map.html");
+  }
   // New Quarto pages are not necessarily represented in the fixed site-review
   // matrix yet. Add a bilingual desktop/mobile case for each changed page so
   // new content receives the same math, layout, keyboard and Axe checks.
