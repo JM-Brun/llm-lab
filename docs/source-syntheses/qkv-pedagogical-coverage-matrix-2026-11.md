@@ -1,7 +1,7 @@
 # Q/K/V — pedagogical coverage matrix
 
 **Status:** living decision artifact  
-**Review date:** 2026-12-03  
+**Review date:** 2026-12-15  
 **Scope:** six tutorial sources — Nishanthan K (DEV), Neha KK (Medium), Codefinity, Michael Brenndoerfer, Zsombor Veres-Lakos and Sebastian Raschka — plus the current LLM Lab learning system. The original four-source comparison remains the baseline; subsequent source additions are recorded in dated addenda.  
 **Purpose:** decide which source contributions improve learner understanding, where they belong, and what remains genuinely uncovered. This is a coverage and integration tool, not a vote on technical truth.
 
