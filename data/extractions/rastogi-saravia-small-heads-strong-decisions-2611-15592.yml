@@ -4,6 +4,10 @@ source_id: rastogi-saravia-small-heads-strong-decisions-2611-15592
 items:
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:typed-decision-problem
     kind: definition
+    disposition: case-study
+    disposition_rationale: "Defines the input/output contract and the finite option space used by the new bilingual Deepen resource."
+
+
     summary: "Formulates a typed-decision model as a system that receives a text state and one or more typed questions, each with a closed option set, and returns a probability distribution over the options without generating text."
     locator:
       type: section
@@ -28,6 +32,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:prompt-regime-readout-taxonomy
     kind: architecture
+    disposition: case-study
+    disposition_rationale: "Forms the central two-axis comparison in the bilingual resource; porting caveats are retained."
+
+
     summary: "Separates two architectural axes: whether each question receives its own prompt or all questions share one prompt, and how the readout maps final hidden states to one logit per option. The paper compares LM-letter, learned-letter, bilinear-MLP, joint-schema and cosine readouts."
     locator:
       type: section
@@ -70,6 +78,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:cosine-head-scoring
     kind: mechanism
+    disposition: case-study
+    disposition_rationale: "Used as the worked architectural example, with the paper's projections, normalization and scaled score."
+
+
     summary: "The cosine readout normalizes the final hidden states, takes the last-token representations for each question and option span, projects them into a shared lower-dimensional space, normalizes the projections, and uses a scaled dot product as the option logit. The learned scalar is capped through the exponential scale."
     locator:
       type: section
@@ -94,6 +106,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:post-hoc-temperature-calibration
     kind: mechanism
+    disposition: case-study
+    disposition_rationale: "Used to distinguish normalized probabilities from empirical calibration and downstream policy."
+
+
     summary: "After training, the authors fit a global head temperature on held-out calibration questions by minimizing cross-entropy against the gold distributions, then fit a relative temperature per question type when at least ten calibration questions are available. The calibration data are excluded from training and reported evaluation."
     locator:
       type: section
@@ -120,6 +136,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:controlled-readout-comparison
     kind: result
+    disposition: case-study
+    disposition_rationale: "Reported in a bounded table with separate in-domain and held-out means and their experimental scope."
+
+
     summary: "On Qwen3-0.6B, the five readouts reach 81.3–82.0% mean in-domain accuracy over 15 public English sources. The 0.53M-parameter cosine head matches the 27.3M-parameter joint-schema head in-domain; the latter is 52 times larger. Held-out accuracy differs more, so the in-domain tie must not be generalized to all sources."
     locator:
       type: section
@@ -147,6 +167,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:joint-prompt-compute-tradeoff
     kind: result
+    disposition: case-study
+    disposition_rationale: "Summarized with the one-H100 and prompt-regime limitation; no universal speedup is claimed."
+
+
     summary: "With the cosine head fixed, one joint prompt per text gives 81.9% in-domain accuracy versus 82.0% with one prompt per question. The abstract reports 1.6 times faster inference and 2.5 times faster training on one H100; the cost table reports the concrete Qwen3-0.6B setup and per-row timings."
     locator:
       type: section
@@ -173,6 +197,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:answer-code-pretraining-prior
     kind: result
+    disposition: case-study
+    disposition_rationale: "Used to show that answer-code priors can affect held-out performance and are not a general readout advantage."
+
+
     summary: "The LM-letter readout's held-out advantage is concentrated on Belebele, whose options use uppercase A–D labels. Replacing the codes at evaluation with number words, lowercase letters or symbols reduces the advantage substantially; the authors attribute this to a pretraining prior over answer-code tokens rather than a generally superior readout."
     locator:
       type: section
@@ -199,6 +227,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:attention-direction-ablation
     kind: result
+    disposition: defer
+    disposition_rationale: "The detailed causal-versus-bidirectional ablation is not needed for the bounded learner question; retain for a later architecture comparison."
+
+
     summary: "Under the study's Qwen3-0.6B LoRA recipe, replacing causal attention with bidirectional attention reduces cosine-head accuracy by 3.5–6.0 points in-domain and 5.4–11.8 points on held-out sources across the tested pooling combinations. The authors do not isolate the cause of the reduction."
     locator:
       type: section
@@ -226,6 +258,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:projection-width-and-backbone-scaling
     kind: result
+    disposition: case-study
+    disposition_rationale: "The backbone-scaling result is included; the projection-width sweep is deferred to avoid overloading this case study."
+
+
     summary: "For the cosine head, increasing projection width from 64 to 512 changes in-domain accuracy little in the tested setup; W=256 is within 0.1 point of W=512 on held-out accuracy at half the parameters. Separately, scaling Qwen3 from 0.6B to 4B raises cosine-head accuracy from 82.0% to 85.9% in-domain and from 78.0% to 88.9% on held-out sources."
     locator:
       type: section
@@ -252,6 +288,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:question-order-sensitivity
     kind: result
+    disposition: case-study
+    disposition_rationale: "The qualitative order-dependence caveat is included; detailed benchmark subscores are not reproduced."
+
+
     summary: "The 27B model reaches 81.5 overall on coherence JevBench but only 25.8 on its question-order subscore. Under a joint prompt with causal attention, later questions can attend to earlier question fields; shuffling question order during training did not remove the dependence."
     locator:
       type: section
@@ -278,6 +318,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:large-scale-benchmark-results
     kind: result
+    disposition: defer
+    disposition_rationale: "The 27B benchmark numbers use a different data mix and training setup; only that scope distinction is noted."
+
+
     summary: "The 27B decide-anything model reports 90.0% accuracy on DecideBench v2, 75.7% on the JevBench hard tier and 65.39 on the public Decision Index 0.3. These results use a larger training mix and a two-stage training setup, so they are not the same controlled experiment as the Qwen3-0.6B readout comparison."
     locator:
       type: section
@@ -305,6 +349,10 @@ items:
 
   - id: rastogi-saravia-small-heads-strong-decisions-2611-15592:no-matched-generation-json-baseline
     kind: limitation
+    disposition: case-study
+    disposition_rationale: "Explicitly retained as an open experimental question; the paper does not establish superiority over matched generation-plus-parsing."
+
+
     summary: "The controlled readout comparison does not include a matched baseline that generates JSON or tool-call text and then parses it, using the same backbone, data, training recipe and evaluation protocol. Section 7 does compare the 27B model with public leaderboard systems, including systems described as generating text before answering, but those are not controlled matched-baseline comparisons."
     locator:
       type: section
