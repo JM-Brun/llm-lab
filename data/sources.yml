@@ -9256,3 +9256,246 @@ sources:
       concepts: [optimizer, gradient, training-loop]
       audit_records:
         - docs/source-reviews/vincent-granville-minitwins-2026-12.md
+
+  - id: openclassrooms-deep-learning-course
+    title: "Initiez-vous au Deep Learning"
+    creators: ["Clément Chatelain", "Romain Herault", "Groupe INSA"]
+    source_type: course
+    identifiers: {course_id: "5801891"}
+    canonical_url: "https://openclassrooms.com/fr/courses/5801891-initiez-vous-au-deep-learning"
+    publisher: "OpenClassrooms / Groupe INSA"
+    publication_date: null
+    updated_date: "2026-05-11"
+    language: fr
+    version: "Course overview and selected chapter pages inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:deep-learning, topic:rnn, topic:lstm, topic:backpropagation]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, mathematical-derivation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisite and full table of contents"
+          - "Text of the MLP/layer equations and backpropagation chapter from indexed lesson content"
+          - "Text of the BPTT chapter from indexed lesson content"
+          - "Text of the modular-neural-architecture chapter"
+        limitations:
+          - "No course video was watched."
+          - "Figures and interactive assets were not inspected as image bytes."
+          - "Exercises, quizzes, notebooks and code were not executed or exhaustively inspected."
+          - "No reuse licence for text, figures, video or code was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-nlp-course
+    title: "Introduction to Natural Language Processing"
+    creators: ["Alexis Perrier", "OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "6532301"}
+    canonical_url: "https://openclassrooms.com/fr/courses/6532301-introduction-to-natural-language-processing"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: "2025-01-23"
+    language: en
+    version: "Course overview and table of contents inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:nlp, method:bag-of-words, method:tf-idf, topic:word-embeddings]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, implementation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisites, required Python/library versions and full table of contents"
+        limitations:
+          - "Individual lesson bodies, notebooks, quizzes, videos and exercises were not inspected in this pass."
+          - "The published tool versions (Python 3.10, spaCy 3.4, NLTK 3.7, scikit-learn 1.1 and pandas 1.5) require a compatibility check before reproduction."
+          - "No reuse licence for text, figures, video or code was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-machine-learning-course
+    title: "Initiez-vous au Machine Learning"
+    creators: ["OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "8063076"}
+    canonical_url: "https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Course overview and prerequisites inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:machine-learning, method:model-optimization, method:model-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, pedagogy]
+      audiences: [beginner, learner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisites and required tools"
+        limitations:
+          - "Individual chapters, exercises, quizzes, notebooks and videos were not inspected."
+          - "No reuse licence was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-data-science-iot-course
+    title: "Découvrez la science des données pour les objets connectés"
+    creators: ["Philippe Besse", "Groupe INSA"]
+    source_type: course
+    identifiers: {course_id: "5919236"}
+    canonical_url: "https://openclassrooms.com/fr/courses/5919236-decouvrez-la-science-des-donnees-pour-les-objets-connectes"
+    publisher: "OpenClassrooms / Groupe INSA"
+    publication_date: null
+    updated_date: "2025-01-23"
+    language: fr
+    version: "Course overview and full table of contents inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training, architectures-mechanisms]
+      tags: [topic:pca, topic:statistical-learning, application:iot]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, mathematical-derivation, implementation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisites and full table of contents"
+          - "Course-level description of PCA, discriminant analysis, feature engineering and raw-signal deep learning"
+          - "Course-level description of interactive Jupyter notebooks and final embedded-activity prototype"
+        limitations:
+          - "Individual lesson bodies, notebooks, quizzes, figures, videos and datasets were not inspected or executed."
+          - "No reuse licence for text, figures, video, code or data was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-rag-course
+    title: "Mettez en place un RAG pour un LLM"
+    creators: ["Alan Entem", "OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "8532116"}
+    canonical_url: "https://openclassrooms.edu/fr/courses/8532116-mettez-en-place-un-rag-pour-un-llm"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Course page and selected chapters inspected 2026-12-15; .com page reports 2025-05-14 and .edu search snapshot reports 2026-11-02"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [text-tokenization, inference-efficiency]
+      tags: [topic:rag, topic:retrieval, topic:sentence-embeddings, method:vector-search, method:rag-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, implementation, experiment, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, prerequisites, declared outcomes and full table of contents"
+          - "Full accessible text of the text-vectorization/embedding lesson"
+          - "Evaluation lesson through Ragas dataset preparation and initial metric definitions"
+        limitations:
+          - "Remaining Ragas metric definitions and code were not fully inspected."
+          - "Other lessons, videos, quizzes, project files and code were not exhaustively inspected or executed."
+          - "No image assets were inspected as image bytes."
+          - "No reuse licence for text, figures, video, code or data was established."
+          - "The .com and .edu page snapshots report different update dates; the current course revision is unresolved."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-generative-ai-eu-course
+    title: "Découvrez les enjeux de l'IA générative pour un citoyen européen"
+    creators: ["OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "8531141"}
+    canonical_url: "https://openclassrooms.com/fr/courses/8531141-decouvrez-les-enjeux-de-l-ia-generative-pour-un-citoyen-europeen"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Selected chapter page and exercise summary inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [text-tokenization]
+      tags: [topic:generative-ai, topic:transformers, topic:pedagogy]
+      concept_ids: []
+    metadata:
+      technical_level: introductory
+      contribution_types: [pedagogy, other]
+      audiences: [beginner, learner, educator]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Chapter 'Comprenez le fonctionnement de l'IA générative' and its exercise/instructor summary as exposed by indexed lesson content"
+        limitations:
+          - "The full course overview and other chapters were not inspected."
+          - "The chapter page could not be rendered normally by the browser tool; the indexed lesson text was inspected."
+          - "No videos, figures, quizzes or learner submissions were inspected."
+          - "No reuse licence was established."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
