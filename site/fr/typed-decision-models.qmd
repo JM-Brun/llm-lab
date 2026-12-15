@@ -67,6 +67,20 @@ $$
 
 La décision la plus probable est l'argmax, mais la distribution complète conserve une information que le seul choix final effacerait : l'écart entre les options et l'incertitude du modèle.
 
+```{mermaid}
+flowchart LR
+    A["État + question + options"] --> B["Prompt"]
+    B --> C["Backbone de langage"]
+    C --> D["États contextualisés"]
+    D --> E["Readout spécialisé"]
+    E --> F["K_j logits d'options"]
+    F --> G["Softmax / calibration"]
+    G --> H["Distribution structurée"]
+    H --> I["Politique applicative"]
+```
+
+Le diagramme décrit le contrat fonctionnel. Selon le readout, les options sont représentées par des codes de tokens, des états cachés de leurs segments ou des représentations agrégées ; le chemin interne n'est pas identique d'un modèle à l'autre.
+
 ## 2. Ne pas confondre deux espaces de sortie
 
 Dans le GPT canonique, la projection finale produit un logit pour **chaque token du vocabulaire**. Pour une position donnée, le vecteur appartient à $\mathbb R^V$ ; la softmax définit la distribution du prochain token.
@@ -178,7 +192,7 @@ Deux lectures sont nécessaires :
 - **Sur les sources d'entraînement,** les cinq readouts sont proches : 81,3 à 82,0 %. Le readout cosinus atteint une précision comparable au joint schema avec environ 52 fois moins de paramètres de tête.
 - **Sur les sources tenues à l'écart,** les écarts sont plus visibles. Le readout LM-letter arrive en tête, notamment parce que ses codes de réponse en majuscules correspondent à un a priori appris pendant le préentraînement ; remplacer ces codes par des chiffres, des minuscules ou des symboles réduit fortement cet avantage sur Belebele.
 
-L'étude compare aussi les régimes de prompt avec la tête cosinus fixée : dans ce protocole, le prompt commun conserve une accuracy *in-domain* proche de celle d'un prompt par question, avec un gain de coût mesuré sur un H100. Ce gain ne doit pas être transposé sans précaution à d'autres matériels ou distributions de longueurs. La dépendance à l'ordre des questions observée avec le prompt commun rappelle qu'une passe partagée peut introduire des interactions non souhaitées.
+L'étude compare aussi les régimes de prompt avec la tête cosinus fixée : dans ce protocole, le prompt commun conserve une accuracy *in-domain* proche de celle d'un prompt par question. Le tableau de coûts rapporte 6,4 ms par ligne et 6,9 heures-GPU pour le readout cosinus en prompt commun ; les trois readouts évalués dans leur régime natif « une question par prompt » se situent entre 9,4 et 9,9 ms par ligne et entre 17,4 et 17,8 heures-GPU. Ces mesures proviennent d'un H100 et d'un protocole de lots triés par longueur : elles ne constituent pas des facteurs d'accélération universels. La dépendance à l'ordre des questions observée avec le prompt commun rappelle qu'une passe partagée peut introduire des interactions non souhaitées.
 
 Enfin, le passage de Qwen3-0.6B à Qwen3-4B améliore l'accuracy d'environ 4 points *in-domain* et 11 points *held-out* dans le protocole étudié. Cela soutient l'idée que le backbone peut peser davantage que la complexité du readout dans cette expérience ; ce n'est pas une loi générale d'échelle. Les résultats du modèle 27B sont rapportés avec un mélange de données et un entraînement différents : ils ne constituent pas une extension directe de la comparaison contrôlée à cinq têtes.
 
