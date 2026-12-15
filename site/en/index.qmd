@@ -76,9 +76,10 @@ Choose between two independent primary paths: **understand LLMs theoretically** 
 <div class="learning-practice-links">
 <a href="exercises.qmd">Exercises</a>
 <a href="experimental-evaluation.qmd">Experimental evaluation</a>
-<a href="review-path.qmd">Revision sheets</a>
 </div>
 </div>
+
+<p class="learning-review-link"><strong>At any time · Review:</strong> <a href="review-path.qmd">Revision sheets</a>, to revisit the summaries and reconstruct the concepts.</p>
 
 ## How to read a lesson
 
