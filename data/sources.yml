@@ -9302,7 +9302,7 @@ sources:
           - "The article summarizes the same study as the arXiv paper and is not independent empirical corroboration."
           - "No licence or permission to reproduce text or figures was established."
     related:
-      pages: []
+      pages: [fr/typed-decision-models, en/typed-decision-models]
       concepts: [output-projection, logits, softmax, next-token-prediction, contextualized-representation, calibration, cross-entropy, held-out-evaluation]
       audit_records:
         - docs/source-reviews/typed-decision-models-2026-12.md
@@ -9355,7 +9355,7 @@ sources:
           - "The paper is a preprint; its empirical results are reported by the authors and have not been independently replicated here."
           - "No licence or permission to reproduce paper figures was established; retain link-only handling."
     related:
-      pages: []
+      pages: [fr/typed-decision-models, en/typed-decision-models]
       concepts: [output-projection, logits, softmax, next-token-prediction, contextualized-representation, calibration, cross-entropy, held-out-evaluation]
       audit_records:
         - docs/source-reviews/typed-decision-models-2026-12.md
@@ -9458,7 +9458,7 @@ sources:
           - "The optional permutation-KL loss defaults to zero; its use in a specific released checkpoint must be confirmed from that checkpoint's recorded training arguments."
           - "No training or benchmark result was independently reproduced."
     related:
-      pages: []
+      pages: [fr/typed-decision-models, en/typed-decision-models]
       concepts: [contextualized-representation, output-projection, logits, softmax, calibration, held-out-evaluation]
       audit_records: []
 
@@ -9502,7 +9502,7 @@ sources:
           - "Syndication copies are retrieval aids, not independent sources or proof of the publisher's full live page."
           - "No article figures, code or data files were copied; reuse rights remain unknown."
     related:
-      pages: []
+      pages: [fr/typed-decision-models, en/typed-decision-models]
       concepts: [calibration, held-out-evaluation, sequential-decision-theory]
       audit_records: []
 
@@ -9547,7 +9547,7 @@ sources:
           - "The OpenAI Decisions request representation differed from the other vendors' System One-style interfaces and may affect results."
           - "No independent benchmark rerun was performed; all scores are reported by the article."
     related:
-      pages: []
+      pages: [fr/typed-decision-models, en/typed-decision-models]
       concepts: [calibration, held-out-evaluation, sequential-decision-theory]
       audit_records: []
   - id: openclassrooms-deep-learning-course
