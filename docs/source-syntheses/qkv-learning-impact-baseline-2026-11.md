@@ -106,7 +106,7 @@ If the project later has access to learner feedback or a small pilot:
 2. Use the same learning outcomes and equivalent, not identical, diagnostic items before and after the lesson.
 3. Score explanations with the rubric above; retain written reasoning, not just correctness.
 4. Inspect item-level error patterns and distractor selections.
-5. Ask learners which explanation (index-card, geometric, linguistic contrast) helped and what remained confusing.
+5. Ask learners which explanation (recommendation-system analogy, geometric treatment, linguistic contrast) helped and what remained confusing.
 6. Report sample size, recruitment context, missing responses and limitations. A small convenience sample is formative feedback, not a generalizable efficacy study.
 
 Without learner data, limit claims to content coverage, assessment design and technical validation.
