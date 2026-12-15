@@ -36,23 +36,23 @@ A model assigns a probability to the next token. A highly probable observation i
 
 | Quantity | Formula | Interpretation |
 |---|---|---|
-| Surprisal | \(I(x)=-\log_2 p(x)\) | Information content of an observed event, in bits |
-| Entropy | \(H(X)=\mathbb E[-\log p(X)]\) | Average uncertainty of a distribution |
-| Cross-entropy | \(H(q,p)=\mathbb E_{x\sim q}[-\log p(x)]\) | Average cost of predicted distribution p on target q |
-| KL divergence | \(D_{KL}(q\|p)=\mathbb E_q[\log(q/p)]\) | Non-negative discrepancy between q and p |
-| Perplexity | \(\mathrm{PPL}=e^{\mathrm{NLL}}\) | Exponential of mean NLL in nats |
+| Surprisal | $I(x)=-\log_2 p(x)$ | Information content of an observed event, in bits |
+| Entropy | $H(X)=\mathbb E[-\log p(X)]$ | Average uncertainty of a distribution |
+| Cross-entropy | $H(q,p)=\mathbb E_{x\sim q}[-\log p(x)]$ | Average cost of predicted distribution p on target q |
+| KL divergence | $D_{KL}(q\|p)=\mathbb E_q[\log(q/p)]$ | Non-negative discrepancy between q and p |
+| Perplexity | $\mathrm{PPL}=e^{\mathrm{NLL}}$ | Exponential of mean NLL in nats |
 
 The logarithm base sets the unit: base 2 gives bits; the natural logarithm gives nats.
 
 ## The key identity
 
-\[
+$$
 \underbrace{H(q,p)}_{\text{average cost under model }p}
 =
 \underbrace{H(q)}_{\text{uncertainty in target }q}
 +
 \underbrace{D_{\mathrm{KL}}(q\|p)}_{\text{discrepancy between target and model}}
-\]
+$$
 
 For a fixed target q and context, H(q) does not depend on model parameters. Minimizing cross-entropy therefore minimizes D_KL(q || p). For a one-hot target, H(q)=0, so cross-entropy is exactly the NLL of the observed token.
 
@@ -81,15 +81,15 @@ A probability p(x) corresponds to an ideal code length close to -log₂ p(x) bit
 
 Mutual information is not the KL divergence of an attention row from uniform. For a genuine joint distribution:
 
-\[
+$$
 I(X;Y)=\mathbb E_X[D_{KL}(P(Y\mid X)\|P(Y))].
-\]
+$$
 
-The reference is the marginal \(P(Y)\). A row repeated for every context can be highly concentrated (positive KL to uniform) while still giving \(I(X;Y)=0\). Attention weights are not automatically conditional probabilities; do not interpret them as such without an explicit probabilistic model.
+The reference is the marginal $P(Y)$. A row repeated for every context can be highly concentrated (positive KL to uniform) while still giving $I(X;Y)=0$. Attention weights are not automatically conditional probabilities; do not interpret them as such without an explicit probabilistic model.
 
-## Further study — predictive \(\mathcal V\)-information
+## Further study — predictive $\mathcal V$-information
 
-Predictive \(I_{\mathcal V}(X\to Y)\) measures the prediction gain available to a specified family \(\mathcal V\) under logarithmic loss. It therefore depends on the allowed models. If the family is expressive enough to contain all predictors, it recovers Shannon mutual information; with a restricted family, it may be smaller.
+Predictive $I_{\mathcal V}(X\to Y)$ measures the prediction gain available to a specified family $\mathcal V$ under logarithmic loss. It therefore depends on the allowed models. If the family is expressive enough to contain all predictors, it recovers Shannon mutual information; with a restricted family, it may be smaller.
 
 Do not treat it as a new assumption-free quantity: always specify the family, target, side information and loss. See the [dedicated controlled experiment](experience-information-theory.qmd).
 
