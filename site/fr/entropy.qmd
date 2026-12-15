@@ -198,6 +198,7 @@ Pour approfondir la compression prédictive, les conditions du codage sans perte
 - Claude E. Shannon (1948), [*A Mathematical Theory of Communication*](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf) — fondement de l'entropie informationnelle.
 - Cover & Thomas, [*Elements of Information Theory*](https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X) — entropie et codage.
 - [3Blue1Brown — Reinventing Entropy](https://www.youtube.com/watch?v=l6DKRf-fAAM) — intuition visuelle complémentaire.
+- Farquhar et al. (2024), [*Detecting Hallucinations in Large Language Models Using Semantic Entropy*](https://www.nature.com/articles/s41586-024-07421-0) — estime l'incertitude sur des groupes de réponses de sens équivalent plutôt que sur les seules séquences de tokens. La méthode nécessite plusieurs générations et un regroupement sémantique ; elle vise notamment les confabulations variables, pas toutes les erreurs systématiques ni toutes les formes d'hallucination.
 
 
 
