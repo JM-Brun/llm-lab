@@ -1226,7 +1226,7 @@ This was a **provenance and resource-map gap**, not evidence that the page addit
 1. **#2353 validation is complete:** the test suite, Python quality/domain checks, full Quarto render and secret scanning all passed.
 2. **Review and validate [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357):** it proposes eight canonical source records, including the verified v4.55.4 perplexity reference, and updates the FR/EN Likelihood links. After merge, reconcile the destinations in #86 and the evidence contract in #1778.
 3. **Keep the existing editorial queue bounded:** the token-count dossier discrepancy is already resolved in the current tree, and both embedding-space pages already expose their dedicated Practice link. Coordinate language-representation section 6 with #2127; defer the repeated (B,T,V) cleanup to the next logits edit. The Shaw relative-vector and Q/K/V analogy checks found the existing bilingual explanations and source synthesis aligned; no further edit is justified. The Transformer figure/link source-level check is complete; its browser rendering remains with #1729. The empty causal-masking Practice headings are removed in [PR #2369](https://github.com/JM-Brun/llm-lab/pull/2369) (source-level change; rendered review remains with #1729).
-4. **Generation references:** resolve Brij-link parity and inspect the exact Nishanthan K reference before adding it to the catalogue or changing the lesson.
+4. **Generation references:** Brij-link parity is confirmed (same exact reference in FR/EN; canonical source record already exists). Nishanthan K's *Core Elements of Large Language Models* link is also bilingual; its missing source record is proposed in #2357 with partial search-index inspection and explicit limits. No Generation lesson edit is justified.
 5. **Interactive candidates:** continue to defer Nick Gustafson, ScratchLLM and generic temperature/Top-P playgrounds until their exact interactions, numerical correctness, maintenance, licence, accessibility and mobile behavior have been checked.
 6. **Published validation:** #1729 remains the owner of manual FR/EN desktop/tablet/mobile visual review, figure accessibility and the bounded MathJax conclusion. #2127 remains the owner of published representations-chain continuity. #2145 consumes those outcomes and should not duplicate their checklists.
 
@@ -1255,6 +1255,12 @@ The empty Practice/Exercises headings in the causal-masking pages were a real so
 - **Q/K/V analogy:** both bilingual `queries-keys-values` pages use one functional recommendation-system analogy, explicitly bound by the difference between continuous learned vectors/weighted aggregation and a discrete catalogue lookup. The Q/K/V coverage matrix already says to keep one canonical analogy; the Nishanthan QKV review rejects adding its search analogy as redundant. The page attributes its additional intuition to the distinct José Parreño source. **Decision: retain; no second analogy or page rewrite.** The current source synthesis remains consistent with the published page.
 
 These are source-level no-change decisions. They do not establish browser rendering or learner outcomes.
+
+
+### Generation references — source-level reconciliation (2026-12-15)
+
+- The Brij Pandey inference-path LinkedIn reference is present in both `site/fr/generation.qmd` and `site/en/generation.qmd`; the canonical source record already exists in `data/sources.yml`. The earlier parity concern is resolved without a page edit.
+- The Nishanthan K *Core Elements of Large Language Models (LLMs): Tokens, Context Windows, Temperature, and Sampling* link is also present in both Generation pages. It was missing from the source catalogue. The search-index result identifies it as part of the author's three-article *AI: Under the Hood* series and gives its broad topic coverage; direct retrieval failed. Its new record is proposed in #2357 as `partially-scanned`, with unknown publication year/licence and link-only reuse. No article claim is used as technical evidence and no lesson text is changed.
 
 ### Updated completion state
 
