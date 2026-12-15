@@ -3500,18 +3500,18 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 }
 
 
-/* Attention-result colors extend (but never replace) the stable Q/K/V identities.
-   Scores, normalized weights and the aggregated output are different data objects. */
+/* Q/K/V carry the stable semantic colors. Scores, weights and outputs stay neutral:
+   they are successive data objects, not additional semantic roles. */
 :root {
-  --llm-attn-score-accent: #6555A5;
-  --llm-attn-score: #4F3D91;
-  --llm-attn-score-tint: #D9D4F5;
-  --llm-attn-weight-accent: #087F70;
-  --llm-attn-weight: #00695C;
-  --llm-attn-weight-tint: #C9EEE5;
-  --llm-attn-output-accent: #DF8B67;
-  --llm-attn-output: #8F3F0F;
-  --llm-attn-output-tint: #FFE0CE;
+  --llm-attn-score-accent: #64748B;
+  --llm-attn-score: #334155;
+  --llm-attn-score-tint: #F1F5F9;
+  --llm-attn-weight-accent: #64748B;
+  --llm-attn-weight: #334155;
+  --llm-attn-weight-tint: #F1F5F9;
+  --llm-attn-output-accent: #64748B;
+  --llm-attn-output: #334155;
+  --llm-attn-output-tint: #F1F5F9;
 }
 
 .attn-score { color: var(--llm-attn-score); }
