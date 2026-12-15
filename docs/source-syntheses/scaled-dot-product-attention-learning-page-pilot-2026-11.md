@@ -62,10 +62,12 @@ Convergence on the standard operator is explanatory convergence, not independent
 
 ## 6. Remaining work
 
-- Run the repository's relevant CI and Quarto render against the final PR head; inspect both rendered language versions and verify the new anchors.
-- Complete the live-host keyboard, touch and screen-reader checks tracked in #483; the source-review browser checks are not a substitute for a project-site accessibility audit.
-- Run the learner pilot in #447 only after the accessibility/deployment gate; test transfer from Q/K/V to the full attention operator and distinguish score, weight and output matrices.
-- Revisit the worked-example strategy only if learners cannot reconstruct the five operations from the symbolic page plus the existing Practice calculation.
+- Run the repository's relevant CI and Quarto render against the final PR head; inspect both rendered language versions and verify the changed anchors and equations.
+- Inspect the deployed FR/EN attention lesson and its intervention at desktop and mobile widths; check equation rendering, disclosures, links, language switching, SVG descriptions and interaction fallback.
+- Route the cross-page visual review through the existing [Understand visual audit #1729](https://github.com/JM-Brun/llm-lab/issues/1729), not a duplicate page-specific workflow.
+- Keep manual keyboard, touch and screen-reader evidence distinct from source inspection and automated build checks. The closed #483 follow-up concerns Q/K/V rendered review and is not evidence that this attention page has been manually reviewed.
+- The independent learner pilot #447 was closed as not planned on 2026-12-03. Do not treat learner testing as pending acceptance or claim learning outcomes.
+- Revisit the worked-example strategy only if evidence shows learners cannot reconstruct the five operations from the symbolic page plus the existing Practice calculation.
 - Keep third-party visual asset rights and uninspected source modalities explicit.
 
 This second pilot tests a mathematical/computational page archetype. It does not establish that the seven-stage workflow is effective for all page types; an implementation-heavy Build page would be a distinct future test.
@@ -243,3 +245,22 @@ The 14 non-bibliographic associations were checked against their existing source
 The source-by-source documentary audit is complete. It does not establish that the lesson has been visually inspected at all responsive breakpoints or validated with learners. Those remain separate human-validation gates.
 
 No source, extraction, scan status, concept, or page relation is changed by this triage. The next safe action is source-by-source verification, not automatic deletion of the 14 non-bibliographic associations.
+
+
+## 8. Follow-up review — 2026-12-15
+
+This follow-up re-reads the current bilingual lesson, revision companions, dedicated Practice pages, intervention include, stylesheet and project-owned attention diagrams. It supplements the 2026-11 source/claim audit; it does not repeat the 17-record source-relation reconciliation or rescan the external sources.
+
+### Findings and bounded decisions
+
+1. **Why of the five operations:** the previous page stated the order and dimensions, but the rationale for scaling, pre-softmax masking, row-wise normalization and weighted aggregation was distributed across short descriptions and companion pages. The bilingual step disclosures now state each role. The scaling explanation remains a concise summary; its assumptions and full variance derivation remain owned by the Deepen page.
+2. **Softmax definition and axis:** the lesson now gives the row formula explicitly. Row $i$ is a query, column $j$ is a key, and normalization is over keys. The formula makes the positive/non-negative weights, row normalization and zero weight for masked $-\infty$ scores inspectable.
+3. **Output boundary:** the row formula $o_i=\sum_j A_{ij}v_j$ makes the weighted aggregation explicit and states that $O$ is a head output, not the complete Transformer-block output.
+4. **Tensor contract:** the FR/EN revision sheets now preserve the whole operator and the shape contract: $Q,K:T\times d_k$, $V:T\times d_v$, $S,S',S'',A,M:T\times T$, and $O:T\times d_v$. The Practice page now checks the output shapes and softmax axis; it reuses the existing numerical and interpretation exercises rather than duplicating the full worked calculation.
+5. **Color semantics:** Q remains turquoise, K blue and V terracotta. Scores, weights and output are neutral result objects, not a second color taxonomy. The lesson legend, equations, stepper, intervention labels and shared stylesheet now follow that distinction. The project-owned attention-flow and matrix diagrams are already neutral in the companion review branch; their Q/K/V identity colors remain distinct.
+6. **Méta-conception and route:** no new concept, graph edge, route stage, exercise collection or source relation is introduced. Q/K/V remains the prerequisite; scaled attention owns the one-head operator; causal masking owns mask construction and fully masked rows; score scaling owns the full variance derivation; Practice owns numerical work; Build and FlashAttention remain optional companions.
+7. **Source boundary:** the existing primary and secondary source audit remains valid. No additional source scan was needed to justify these bounded explanatory and visual corrections. The source-catalogue relations and extraction records are unchanged.
+
+### Validation boundary
+
+Source-level FR/EN parity, page links, metadata, equation strings, CSS selectors and diagram color tokens must be checked on the final PR head. Quarto render and browser review remain required before claiming rendered correctness. Manual accessibility checks belong to the existing Understand visual audit; no learner-outcome claim is made.
