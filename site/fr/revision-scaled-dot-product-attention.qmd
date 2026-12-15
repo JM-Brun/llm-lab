@@ -28,13 +28,13 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-scaled-dot-p
 
 Pour une tête et $T$ positions :
 
-\[
+$$
 S=QK^\top,\qquad
 S'=\frac{S}{\sqrt{d_k}},\qquad
 S''=S'+M,\qquad
 A=\operatorname{softmax}_{\text{clés}}(S''),\qquad
 O=AV.
-\]
+$$
 
 **Dimensions :** $Q,K\in\mathbb{R}^{T\times d_k}$ ; $V\in\mathbb{R}^{T\times d_v}$ ; $S,S',S'',A$ et le masque éventuel $M$ sont de forme $T\times T$ ; $O$ est de forme $T\times d_v$.
 
