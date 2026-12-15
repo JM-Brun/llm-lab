@@ -24,6 +24,17 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-queries-keys
 
 [Back to the lesson](queries-keys-values.qmd) · [Learning path plan](review-path.qmd#computation)
 
+## The mechanism at a glance
+
+\[
+X \xrightarrow{W_Q,W_K,W_V} (Q,K,V),\qquad
+S=\frac{QK^\top}{\sqrt{d_k}}+M,\qquad
+A=\operatorname{softmax}(S),\qquad
+O=AV.
+\]
+
+$M$ denotes an optional mask. The key distinction is functional: Q and K determine the weights; V supplies the aggregated content. The full derivation is in the lesson on [scaled dot-product attention](scaled-dot-product-attention.qmd).
+
 ## What to remember {#revision-essentials}
 
 - A self-attention head projects each state into a query Q, key K and value V using learned matrices.
