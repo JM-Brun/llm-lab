@@ -9550,3 +9550,438 @@ sources:
       pages: []
       concepts: [calibration, held-out-evaluation, sequential-decision-theory]
       audit_records: []
+  - id: openclassrooms-deep-learning-course
+    title: "Initiez-vous au Deep Learning"
+    creators: ["Clément Chatelain", "Romain Herault", "Groupe INSA"]
+    source_type: course
+    identifiers: {course_id: "5801891"}
+    canonical_url: "https://openclassrooms.com/fr/courses/5801891-initiez-vous-au-deep-learning"
+    publisher: "OpenClassrooms / Groupe INSA"
+    publication_date: null
+    updated_date: "2026-05-11"
+    language: fr
+    version: "Course overview and selected chapter pages inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:deep-learning, topic:rnn, topic:lstm, topic:backpropagation]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, mathematical-derivation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisite and full table of contents"
+          - "Text of the MLP/layer equations and backpropagation chapter from indexed lesson content"
+          - "Text of the BPTT chapter from indexed lesson content"
+          - "Text of the modular-neural-architecture chapter"
+        limitations:
+          - "No course video was watched."
+          - "Figures and interactive assets were not inspected as image bytes."
+          - "Exercises, quizzes, notebooks and code were not executed or exhaustively inspected."
+          - "No reuse licence for text, figures, video or code was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Direct lesson text: Explorez les réseaux de neurones en couches (layer equations, parameter matrix and chain-rule gradients)"
+          - "Direct lesson text: Maîtrisez les algorithmes d'apprentissage des réseaux récurrents (unrolling, BPTT, shared weights, vanishing/exploding gradients and clipping)"
+          - "Direct lesson text: Construisez des architectures neuronales modulaires (composition of layer families)"
+        limitations:
+          - "The main course page and selected lesson text were inspected; all remaining lesson bodies were not exhaustively reviewed."
+          - "Video, animation, quiz, figures as image bytes, code and learner exercises were not inspected or executed."
+          - "The course's simplified claims about layer composition and RNNs as a reference sequence method were not generalized beyond their source context."
+          - "No reuse licence for text, figures, video or code was established."
+    related:
+      pages: ["fr/gradients", "en/gradients", "fr/transformer-block-walkthrough", "en/transformer-block-walkthrough"]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-nlp-course
+    title: "Introduction to Natural Language Processing"
+    creators: ["Alexis Perrier", "OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "6532301"}
+    canonical_url: "https://openclassrooms.com/fr/courses/6532301-introduction-to-natural-language-processing"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: "2025-01-23"
+    language: en
+    version: "Course overview and table of contents inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:nlp, method:bag-of-words, method:tf-idf, topic:word-embeddings]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, implementation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisites, required Python/library versions and full table of contents"
+        limitations:
+          - "Individual lesson bodies, notebooks, quizzes, videos and exercises were not inspected in this pass."
+          - "The published tool versions (Python 3.10, spaCy 3.4, NLTK 3.7, scikit-learn 1.1 and pandas 1.5) require a compatibility check before reproduction."
+          - "No reuse licence for text, figures, video or code was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Direct course overview and full table of contents"
+          - "Direct lesson text: Discover the Power of Word Embeddings (sparse TF-IDF contrast, static vectors, corpus dependence, bias and OOV)"
+          - "Direct lesson text: Train Your First Embedding Models (Shakespeare corpus preparation, Gensim Word2Vec experiment, hyperparameter variation and intrinsic/extrinsic evaluation)"
+          - "Indexed lesson text: Compare Embedding Models (CBOW, Skip-gram, GloVe and fastText)"
+        limitations:
+          - "The simple Bag-of-Words, TF-IDF and tokenization lesson bodies were not directly inspected."
+          - "The Compare Embedding Models page could not be rendered directly; indexed lesson content was used."
+          - "The linked Shakespeare corpus and training code were not downloaded or executed."
+          - "The course's declared Python 3.10 and library versions were not tested in a current environment."
+          - "Video, quiz, figures as image bytes and learner submissions were not inspected."
+          - "No reuse licence for text, figures, video, code or data was established."
+    related:
+      pages: ["fr/text-data", "en/text-data", "fr/embedding-space", "en/embedding-space", "fr/embeddings-deep-dive", "en/embeddings-deep-dive"]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-machine-learning-course
+    title: "Initiez-vous au Machine Learning"
+    creators: ["OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "8063076"}
+    canonical_url: "https://openclassrooms.com/fr/courses/8063076-initiez-vous-au-machine-learning"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Course overview plus selected generalization, regularization and cross-validation lessons inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:machine-learning, method:model-optimization, method:model-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, pedagogy]
+      audiences: [beginner, learner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisites and required tools"
+        limitations:
+          - "Other lessons, quizzes and notebooks were not exhaustively inspected or executed."
+          - "The selected notebook/code examples were not reproduced."
+          - "No reuse licence was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Lesson 'Abordez le domaine d'application du Machine Learning': model/algorithm distinction, supervised/unsupervised learning and train/test evaluation."
+          - "Lesson 'Améliorez le modèle': bias, overfitting, decision-tree depth sweep and training/test scores."
+          - "Lesson 'Augmentez la robustesse de vos modèles': Ridge/Lasso regularization, K-fold cross-validation and GridSearchCV."
+        limitations:
+          - "The other course lessons and the notebooks were not exhaustively inspected or executed."
+          - "The lesson uses an oversimplified distribution-similarity assumption and does not develop grouped, temporal or nested cross-validation."
+          - "The final untouched test-set protocol after hyperparameter selection is not made explicit."
+          - "No reuse licence was established."
+    related:
+      pages: [fr/training-loop, en/training-loop, fr/evaluation-experimentale, en/experimental-evaluation]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-machine-learning-course.yml]
+
+  - id: openclassrooms-data-science-iot-course
+    title: "Découvrez la science des données pour les objets connectés"
+    creators: ["Philippe Besse", "Groupe INSA"]
+    source_type: course
+    identifiers: {course_id: "5919236"}
+    canonical_url: "https://openclassrooms.com/fr/courses/5919236-decouvrez-la-science-des-donnees-pour-les-objets-connectes"
+    publisher: "OpenClassrooms / Groupe INSA"
+    publication_date: null
+    updated_date: "2025-01-23"
+    language: fr
+    version: "Course overview, full table of contents and selected PCA lesson inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training, architectures-mechanisms]
+      tags: [topic:pca, topic:statistical-learning, application:iot]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, mathematical-derivation, implementation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, declared outcomes, prerequisites and full table of contents"
+          - "Course-level description of PCA, discriminant analysis, feature engineering and raw-signal deep learning"
+          - "Course-level description of interactive Jupyter notebooks and final embedded-activity prototype"
+        limitations:
+          - "Other individual lesson bodies, notebooks, quizzes, figures, videos and datasets were not inspected or executed."
+          - "No reuse licence for text, figures, video, code or data was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Accessible indexed lesson text for 'Comprenez l'analyse en composantes principales': covariance/correlation matrices, eigenvalues/eigenvectors, explained variance, factor maps and standardization."
+          - "Compared the selected lesson against LLM Lab embedding-space, contextualized-representations and training/evaluation pages."
+        limitations:
+          - "Direct lesson-page rendering was unavailable; the review used indexed lesson text."
+          - "Some mathematical symbols in the indexed text are missing or malformed."
+          - "The video, figures, notebook and dataset were not inspected or executed."
+          - "No reuse licence for text, figures, video, code or data was established."
+    related:
+      pages: [fr/embedding-space, en/embedding-space]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-iot-data-science-course.yml]
+
+  - id: openclassrooms-rag-course
+    title: "Mettez en place un RAG pour un LLM"
+    creators: ["Alan Entem", "OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "8532116"}
+    canonical_url: "https://openclassrooms.edu/fr/courses/8532116-mettez-en-place-un-rag-pour-un-llm"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Course page and selected chapters inspected 2026-12-15; .com page reports 2025-05-14 and .edu search snapshot reports 2026-11-02"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [text-tokenization, inference-efficiency]
+      tags: [topic:rag, topic:retrieval, topic:sentence-embeddings, method:vector-search, method:rag-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, implementation, experiment, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Course overview, prerequisites, declared outcomes and full table of contents"
+          - "Full accessible text of the text-vectorization/embedding lesson"
+          - "Evaluation lesson through Ragas dataset preparation and initial metric definitions"
+        limitations:
+          - "Remaining Ragas metric definitions and code were not fully inspected."
+          - "Other lessons, videos, quizzes, project files and code were not exhaustively inspected or executed."
+          - "No image assets were inspected as image bytes."
+          - "No reuse licence for text, figures, video, code or data was established."
+          - "The .com and .edu page snapshots report different update dates; the current course revision is unresolved."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Direct course overview and full table of contents; compared .edu snapshot dated 2026-11-02 with .com snapshot dated 2025-05-14"
+          - "Direct lesson text: Préparez vos données (PDF parsing, OCR, ASR, data lifecycle and governance)"
+          - "Direct lesson text: Transformez vos données textuelles en vecteur (Word2Vec/static versus sentence embeddings, model selection, MTEB, SBERT and cosine similarity)"
+          - "Direct lesson text: Créez votre base de données vectorielle (vector DB selection, chunking, FAISS indexing and query example)"
+          - "Direct lesson text: Evaluez et améliorez votre système RAG (evaluation dataset, Ragas metrics, diagnostics and iteration)"
+        limitations:
+          - "Other lessons on model choice, system prompt, chat application and deployment were not inspected."
+          - "Videos, images, exercises, linked archive and code were not downloaded or executed."
+          - "The RAG code uses version-sensitive APIs and contains apparent issues recorded in the extraction; no end-to-end reproduction was performed."
+          - "The .edu and .com course snapshots report different update dates; the currently authoritative revision remains unresolved."
+          - "No reuse licence for text, figures, video, code or data was established."
+    related:
+      pages: ["fr/document-retrieval", "en/document-retrieval", "fr/rag-memory-boundaries", "en/rag-memory-boundaries"]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-generative-ai-eu-course
+    title: "Découvrez les enjeux de l'IA générative pour un citoyen européen"
+    creators: ["OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "8531141"}
+    canonical_url: "https://openclassrooms.com/fr/courses/8531141-decouvrez-les-enjeux-de-l-ia-generative-pour-un-citoyen-europeen"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: "2026-01-09"
+    language: fr
+    version: "Course overview and selected technical chapter/exercise inspected 2026-12-15; course overview reports update 2026-01-09"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [text-tokenization]
+      tags: [topic:generative-ai, topic:transformers, topic:pedagogy]
+      concept_ids: []
+    metadata:
+      technical_level: introductory
+      contribution_types: [pedagogy, other]
+      audiences: [beginner, learner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Chapter 'Comprenez le fonctionnement de l'IA générative' and its exercise/instructor summary as exposed by indexed lesson content"
+        limitations:
+          - "Other course chapters, quizzes and learner activities were not inspected."
+          - "No videos, figures, quizzes or learner submissions were inspected."
+          - "No reuse licence was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Current course overview, full table of contents, audience, objectives and update date (2026-01-09)."
+          - "Rechecked the selected technical chapter's tokenization, embedding, attention and Transformer explanations."
+          - "Compared the chapter's explanation and 200–250 word communication exercise with the canonical LLM Lab route."
+        limitations:
+          - "Selected lesson text was retrieved through indexed content; audiovisual assets, figures and the supplied correction were not independently inspected."
+          - "No learner submissions were inspected."
+          - "No reuse licence was established."
+    related:
+      pages: [fr/embedding-space, en/embedding-space, fr/contextualized-representations, en/contextualized-representations, fr/transformer, en/transformer]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-generative-ai-eu-course.yml]
+
+  - id: openclassrooms-text-data-analysis-course
+    title: "Analysez vos données textuelles"
+    creators: ["Yannis Chaouche", "OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "4470541"}
+    canonical_url: "https://openclassrooms.com/en/courses/4470541-analysez-vos-donnees-textuelles"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Course metadata and programme inspected through MOOC Francophone catalogue 2026-12-15; official page rechecked 2026-12-15 but only browser-compatibility fallback rendered"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:nlp, method:bag-of-words, topic:word-embeddings, method:topic-modeling, method:text-classification]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, implementation, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "MOOC Francophone catalogue record: course description, learning outcomes, prerequisites, duration and programme"
+          - "Official OpenClassrooms course link and redirect target"
+        limitations:
+          - "Official course page and lesson bodies were not accessible in this pass; the third-party catalogue is not the course author."
+          - "No course videos, exercises, notebooks, code or datasets were inspected."
+          - "A 2021 forum complaint about data availability and a deprecated dependency is a separate community report, not independently verified course evidence."
+          - "Current maintenance state, version and reuse licence remain unknown."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: openclassrooms-objectif-ia-course
+    title: "Objectif IA : initiez-vous à l'intelligence artificielle"
+    creators: ["OpenClassrooms"]
+    source_type: course
+    identifiers: {course_id: "6417031"}
+    canonical_url: "https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle"
+    publisher: "OpenClassrooms"
+    publication_date: null
+    updated_date: null
+    language: fr
+    version: "Full course outline and selected general-purpose AI / generative AI chapter inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [text-tokenization, probabilistic-foundations-training]
+      tags: [topic:generative-ai, topic:foundation-models, topic:next-token-prediction, topic:pedagogy]
+      concept_ids: []
+    metadata:
+      technical_level: introductory
+      contribution_types: [theory, pedagogy, other]
+      audiences: [beginner, learner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Full course table of contents and selected chapter 'Appréhendez les modèles d'IA à usage général'"
+          - "Text describing foundation models, generative modalities, GPT, Transformer, next-word prediction and RLHF"
+        limitations:
+          - "Other course chapters, quizzes, figures, video and learner activities were not inspected."
+          - "The lesson contains time-sensitive examples and terminology that may be stale."
+          - "No reuse licence for text, figures, video or code was established."
+    related:
+      pages: [fr/llm-overview, en/llm-overview, fr/transformer, en/transformer]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+
+  - id: ragas-official-evaluation-metrics-docs
+    title: "Ragas — official evaluation metrics and API documentation"
+    creators: ["Ragas maintainers"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/"
+    publisher: "Ragas"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Stable documentation pages for Context Precision, Context Recall and legacy API migration inspected 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:rag, method:rag-evaluation, method:context-precision, method:context-recall]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [documentation, theory]
+      audiences: [practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Official stable documentation for Context Precision"
+          - "Official stable documentation for Context Recall"
+          - "Official stable migration guidance from Ragas v0.3 to v0.4 and legacy metrics API deprecation"
+        limitations:
+          - "Only the pages needed to verify the OpenClassrooms lesson's metric semantics and API status were inspected."
+          - "No Ragas package was installed and no metric was executed."
+          - "No claim is made that every Ragas metric or API page was reviewed."
+    related:
+      pages: [fr/document-retrieval, en/document-retrieval, fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: []
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+

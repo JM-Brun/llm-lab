@@ -1,0 +1,155 @@
+schema_version: 1
+source_id: openclassrooms-deep-learning-course
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The course overview and full table of contents were inspected, along with accessible text for the multilayer-network, recurrent-network training and modular-architecture lessons."
+      - "The selected chapters cover MLP layer equations and backpropagation, RNN unrolling/BPTT, gradient pathologies, and composition of different layer types."
+      - "Videos, animations, quizzes, code, figures as image bytes and learner exercises were not inspected or executed."
+    inferred_elements:
+      - "The source-local graph reconstructs the relation between layer operations, parameters and gradient computation; it is not author-provided."
+      - "A learner outcome connecting these foundations to Transformer blocks is an LLM Lab comparison, not a declared outcome of this course."
+  source_graph:
+    nodes:
+      - {id: src-layer-input, kind: activation, description: "Input vector supplied to a neural layer.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-layer-weights, kind: parameter, description: "Weight matrix containing trainable connection weights and bias representation.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-weighted-sum, kind: operation, description: "Weighted sum of layer inputs.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-activation, kind: operation, description: "Nonlinear activation applied to each weighted sum.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-layer-output, kind: activation, description: "Vector output passed to the next layer.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-loss, kind: objective, description: "Loss differentiated with respect to layer outputs and parameters.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-backpropagation, kind: algorithm, description: "Reverse propagation of gradients through successive layers using the chain rule.", locator: "Explorez les réseaux de neurones en couches"}
+      - {id: src-rnn-state, kind: activation, description: "Recurrent hidden state propagated from one sequence step to the next.", locator: "Découvrez le fonctionnement des réseaux de neurones récurrents"}
+      - {id: src-unrolled-rnn, kind: computational-graph, description: "Finite unrolled representation of recurrent computation over sequence steps.", locator: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents"}
+      - {id: src-bptt, kind: algorithm, description: "Backpropagation through the unrolled recurrent computation.", locator: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents"}
+      - {id: src-gradient-instability, kind: limitation, description: "Vanishing and exploding gradients in deep unrolled recurrent computation.", locator: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents"}
+      - {id: src-gradient-clipping, kind: method, description: "Limit gradient norm to reduce exploding-gradient effects.", locator: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents"}
+      - {id: src-layer-composition, kind: architecture, description: "Composition of different layer types into one neural architecture.", locator: "Construisez des architectures neuronales modulaires"}
+    edges:
+      - {from: src-layer-input, type: transformed-by, to: src-weighted-sum}
+      - {from: src-layer-weights, type: parameterizes, to: src-weighted-sum}
+      - {from: src-weighted-sum, type: transformed-by, to: src-activation}
+      - {from: src-activation, type: produces, to: src-layer-output}
+      - {from: src-layer-output, type: supplied-to, to: src-layer-input}
+      - {from: src-loss, type: differentiated-through, to: src-backpropagation}
+      - {from: src-backpropagation, type: computes-gradients-for, to: src-layer-weights}
+      - {from: src-rnn-state, type: unrolled-into, to: src-unrolled-rnn}
+      - {from: src-unrolled-rnn, type: trained-by, to: src-bptt}
+      - {from: src-bptt, type: subject-to, to: src-gradient-instability}
+      - {from: src-gradient-clipping, type: mitigates, to: src-gradient-instability}
+      - {from: src-layer-composition, type: trained-through, to: src-backpropagation}
+    interpretation: "Editorial source-local computational reconstruction; it is not the canonical LLM Lab computational graph and does not assert that every modern layer is only a weighted sum followed by an activation."
+  learning_outcomes:
+    - {status: declared, outcome: "Explain the basic principles of artificial neural networks.", basis: "Course overview."}
+    - {status: declared, outcome: "Set up a deep-learning model and adjust its parameters to improve it.", basis: "Course overview."}
+    - {status: inferred, outcome: "Derive a layer's parameter gradient with the chain rule.", basis: "Explorez les réseaux de neurones en couches gives the layer-gradient expression."}
+    - {status: inferred, outcome: "Explain why recurrent networks are unrolled through time for BPTT.", basis: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents."}
+  assumed_prerequisites:
+    - {status: declared, topic: "Basic machine learning knowledge.", basis: "Course overview."}
+    - {status: inferred, topic: "Vector/matrix operations, derivatives and gradient descent.", basis: "Layer equations and gradient derivations are used; prior knowledge is not separately specified in the course page."}
+  teaching_route:
+    - {order: 1, section: "Découvrez le neurone formel", function: introduce-neuron, moves: ["Formal neuron"]}
+    - {order: 2, section: "Explorez les réseaux de neurones en couches", function: compose-layers-and-derive-backpropagation, moves: ["Nonlinear separability motivation", "Layer equations", "Matrix of weights", "Chain-rule gradients", "Multilayer example"]}
+    - {order: 3, section: "Initiez-vous aux autoencodeurs; Construisez des réseaux profonds grâce aux couches convolutionnelles; Construisez des modèles génératifs", function: broaden-layer-families, moves: ["Autoencoders", "CNN", "Generative networks"]}
+    - {order: 4, section: "Initiez-vous aux problématiques liées au traitement de séquences; Découvrez le fonctionnement des réseaux de neurones récurrents", function: introduce-sequence-models, moves: ["Why feedforward layers are insufficient for variable-length sequence modelling", "Recurrent state"]}
+    - {order: 5, section: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents", function: derive-bptt-and-training-limits, moves: ["Unroll recurrence", "Backpropagate through time", "Vanishing/exploding gradients", "Gradient clipping", "CTC mention"]}
+    - {order: 6, section: "Découvrez les cellules à mémoire interne : les LSTM; Construisez des architectures neuronales modulaires", function: extend-and-compose-architectures, moves: ["Gated memory cells", "Compose layer types", "Reuse gradient-based learning"]}
+  pedagogical_strengths:
+    - "The MLP chapter makes the parameter matrix and layer computation explicit and derives gradients by the chain rule."
+    - "The BPTT chapter links a recurrent dependency to an unrolled computational graph and identifies gradient instability."
+    - "The modularity chapter provides an architectural-composition perspective and reuses a shared learning mechanism."
+  pedagogical_limits:
+    - "The course does not teach Transformer attention, causal masking, token embeddings, logits or autoregressive decoding."
+    - "The modularity lesson's statement that all dense/CNN/RNN layers are only weighted sums and activations is a useful simplification for the discussed layer families, not a universal description of modern layers (e.g. normalization, attention, residual paths and pooling)."
+    - "The statement that recurrent networks are the current reference for sequence processing is time-sensitive and should not be carried into current LLM Lab explanations."
+    - "The BPTT chapter uses finite unrolling/truncation as a practical approximation; distinguish this from conceptual unrolling of the recurrent computation."
+    - "No figures, animation, notebooks or exercises were reproduced or executed in this audit."
+  comparison:
+    dossier: "docs/source-reviews/openclassrooms-course-audit-2026-12.md"
+    canonical_graph: "data/computational-graph.yml"
+    canonical_routes: []
+    decision: "Use as optional mathematical bridge for parameterized layers, chain-rule backpropagation and recurrent-vs-attention contrast. Do not add RNNs as mandatory prerequisites and do not transplant its simplified layer model into the canonical Transformer block."
+    structures_kept_separate:
+      - "OpenClassrooms source-local neural-network graph and teaching route"
+      - "LLM Lab canonical concept graph"
+      - "LLM Lab canonical computational graph"
+      - "LLM Lab learner route and Build route"
+items:
+  - id: openclassrooms-deep-learning-course:layer-parameterization-and-backpropagation
+    kind: derivation
+    summary: "A layer computes weighted sums from an input vector, applies an activation, and stores its trainable connection weights in a matrix; the chapter derives parameter and input gradients by the chain rule."
+    locator: {type: section, value: "Explorez les réseaux de neurones en couches — Organisation en une couche; Rétropropagation du gradient", label: "Explorez les réseaux de neurones en couches"}
+    evidence:
+      kind: mathematical-derivation
+      confidence: well-supported
+      scope: "Accessible lesson text includes S_j=sum_i w_ji x_i, y_j=f(S_j), and the corresponding derivatives with respect to w_ji and layer inputs."
+      assumptions: ["The displayed derivation concerns the layer formulation presented in this chapter."]
+      limitations: ["No tensor-shape convention or numerical worked example is provided in the inspected text."]
+    technical_assessment: {status: partially-reviewed, rationale: "The chain-rule derivation is internally consistent for the stated layer model.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do parameterized layer computations connect to the gradients used to train a network?"
+      explanatory_lens: "A scalar/vector layer example with explicit chain-rule derivatives."
+      teaching_form: ["equation", "worked-derivation"]
+      novelty: {level: low, rationale: "LLM Lab already teaches the chain rule, parameter gradients and embedding updates."}
+      complementarity: {level: moderate, rationale: "The source provides an alternative layer-level derivation that can be used by maintainers or as optional reinforcement."}
+      pedagogical_value: {level: moderate, rationale: "The equations are compact and make the weight matrix explicit."}
+      applicability: {level: low, rationale: "Adding it to the core path would duplicate the existing gradient lesson."}
+      redundancy: {level: high, rationale: "The current gradient lesson already covers the intended learning outcome."}
+      evidence_quality: {level: high, rationale: "The lesson text and equations were directly accessible."}
+    classification: {primary_theme: probabilistic-foundations-training, tags: [topic:neural-networks, method:backpropagation, method:chain-rule], concept_ids: [gradient]}
+    candidate_destinations: {pages: [], concepts: [gradient], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Candidate optional bridge from scalar chain rule to gradients through a composed Transformer block; inspect existing gradient lesson before deciding whether any addition is useful."
+
+  - id: openclassrooms-deep-learning-course:bptt-unrolling-and-gradient-instability
+    kind: mechanism
+    summary: "The course explains BPTT by unrolling a recurrent network over sequence steps, applying backpropagation to the resulting finite graph, and identifying vanishing/exploding gradients; gradient clipping is presented as a practical mitigation for exploding gradients."
+    locator: {type: section, value: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents — La solution; Les dangers de la rétropropagation à travers le temps", label: "Maîtrisez les algorithmes d'apprentissage des réseaux récurrents"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Accessible lesson text describes recurrent unrolling, shared recurrent weights, truncated sequence length, gradient disappearance/explosion and clipping."
+      assumptions: ["The chapter discusses the simple RNN and its BPTT training procedure."]
+      limitations: ["Its practical sequence-length discussion should not be generalized to all recurrent training implementations."]
+    technical_assessment: {status: partially-reviewed, rationale: "The core BPTT description is useful; distinctions between full and truncated BPTT and architecture-specific sequence modeling should be made explicit.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "Why does recurrent computation need to be unrolled for gradient propagation, and what training difficulties follow?"
+      explanatory_lens: "A contrasting sequence architecture that makes temporal recurrence and shared weights explicit."
+      teaching_form: ["computational-graph", "architecture-comparison", "limitations"]
+      novelty: {level: moderate, rationale: "BPTT is not part of the central decoder-only Transformer computation explanation."}
+      complementarity: {level: high, rationale: "It provides a useful contrast with attention-based sequence interactions without changing the Transformer explanation."}
+      pedagogical_value: {level: moderate, rationale: "Could deepen architectural intuition for learners interested in sequence-model history."}
+      applicability: {level: moderate, rationale: "Suitable for optional deepening only, not a prerequisite."}
+      redundancy: {level: moderate, rationale: "Gradient propagation is already covered; the recurrent unrolling context is distinct."}
+      evidence_quality: {level: high, rationale: "The BPTT lesson text was directly accessible."}
+    classification: {primary_theme: probabilistic-foundations-training, tags: [topic:rnn, method:bptt, method:gradient-clipping], concept_ids: [gradient]}
+    candidate_destinations: {pages: [], concepts: [gradient], route_ids: []}
+    disposition: case-study
+    disposition_rationale: "Useful as an optional contrast case for gradient propagation through depth/time; do not add a required RNN stage to the LLM route."
+
+  - id: openclassrooms-deep-learning-course:modular-architecture-claim
+    kind: limitation
+    summary: "The course emphasizes composing dense, convolutional and recurrent layers and training the resulting architecture through backpropagation; its statement that all such layers reduce to weighted sums and activations is scoped to the simplified layer families discussed."
+    locator: {type: section, value: "Construisez des architectures neuronales modulaires — Jouez aux LEGO avec des réseaux de neurones", label: "Construisez des architectures neuronales modulaires"}
+    evidence:
+      kind: direct-statement
+      confidence: context-dependent
+      scope: "Accessible lesson text names dense, CNN and RNN layers and describes modular composition."
+      assumptions: ["The statement is interpreted as a teaching simplification for the layer families in the course."]
+      limitations: ["It is not a general specification of every modern neural-network operation."]
+    technical_assessment: {status: partially-reviewed, rationale: "Preserve the useful compositional intuition but qualify the universal wording.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How can different layer families be composed into a larger neural architecture?"
+      explanatory_lens: "Modular composition and reuse of gradient-based training."
+      teaching_form: ["architecture-examples", "analogy"]
+      novelty: {level: low, rationale: "The LLM Lab Transformer block already presents a composition of specialized operations."}
+      complementarity: {level: moderate, rationale: "The LEGO analogy is a useful teaching move, but the layer simplification must be bounded."}
+      pedagogical_value: {level: moderate, rationale: "Useful as an intuitive explanation of architecture composition."}
+      applicability: {level: low, rationale: "No new page is needed; the canonical computational spine is more precise for Transformers."}
+      redundancy: {level: high, rationale: "The computational spine already expresses the composition of Transformer operations."}
+      evidence_quality: {level: high, rationale: "The lesson text was directly accessible; the universal phrasing is explicitly qualified."}
+    classification: {primary_theme: architectures-mechanisms, tags: [topic:neural-networks, topic:architecture-composition], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: [], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "May help explain the shared computational and optimization pattern, but do not transplant the simplified layer definition into the canonical Transformer computation."
