@@ -79,8 +79,8 @@ The model provides a distribution; the decoding policy selects the next token (g
 The target is already known. At each position, read the probability of the observed token from the distribution, conditioned on the preceding prefix:
 
 $$
-\log P_\theta(x_{1:T})
-=\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t}).
+\log P_\theta(x_{1:T}\mid c)
+=\sum_{t=1}^{T}\log p_\theta(x_t\mid c,x_{<t}).
 $$
 
 The score depends on the model, tokenizer, prefix and evaluated continuation. The diagram now distinguishes two aggregations: summing log-probabilities gives sequence log-likelihood; negating each log-probability gives per-token NLL, aggregated separately for evaluation and training. This is not asking the model to choose a token; it measures the probability assigned to a token that is already given.
