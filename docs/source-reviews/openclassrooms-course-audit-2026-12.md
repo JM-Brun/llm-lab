@@ -167,3 +167,49 @@ No canonical page, concept, route or computational-graph change is proposed from
 - [ ] Render and inspect the site only if learner-facing content is changed.
 
 **Revisit trigger:** a selected lesson, notebook or exercise yields a concrete learner-question improvement that is not already covered by LLM Lab, or a version/technical correction materially changes one of the recorded findings.
+
+
+## 8. Additional course candidates discovered in the second catalogue pass
+
+### 8.1 Analysez vos données textuelles — high relevance, uncertain maintenance
+
+[Official OpenClassrooms course link](https://openclassrooms.com/en/courses/4470541-analysez-vos-donnees-textuelles) (course ID 4470541; official page did not render in this pass). The [MOOC Francophone catalogue entry](https://mooc-francophone.com/cours/analysez-vos-donnees-textuelles/) identifies an 8-hour French NLP course by Yannis Chaouche and describes three parts:
+1. corpus exploration, cleaning and normalization;
+2. Bag-of-Words, word embeddings and unsupervised topic modelling (LDA);
+3. sentiment classification, including neural-network approaches.
+
+It also advertises practical activities: preprocess a corpus for a summarization engine and classify text. This could be more complementary than the newer English-titled NLP course because it explicitly includes topic modelling and neural text classification.
+
+However, this is currently **catalogue-level evidence**, not direct inspection of the OpenClassrooms course. A 2021 forum thread reports problems obtaining a dataset and an allegedly deprecated dependency. These are historical community reports, not independently verified facts about the current course. The official page could not be rendered, so its current maintenance state, code and datasets remain unknown.
+
+**Disposition:** retain as a high-relevance but access/maintenance-uncertain candidate. Do not reproduce its environment or exercises until the actual course files and dependencies are inspected.
+
+### 8.2 Objectif IA — useful public explanation, not a technical reference
+
+[Objectif IA : initiez-vous à l'intelligence artificielle](https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle) has a four-part route: AI overview, opportunities and risks, AI project foundations (ML, DL and general-purpose models), then conclusion. The selected chapter [Appréhendez les modèles d'IA à usage général](https://openclassrooms.com/fr/courses/6417031-objectif-ia-initiez-vous-a-l-intelligence-artificielle/8240121-apprehendez-les-modeles-d-ia-a-usage-general) was inspected in full text.
+
+It offers a useful public-facing progression from foundation models and generative modalities to GPT, next-token prediction, RLHF and societal implications. It also explicitly says GPT does not have a truth objective, which is a useful corrective.
+
+Several formulations need critical handling:
+- It repeatedly says **next word** rather than next token. This is an introductory simplification that becomes technically wrong if reused in a computational explanation.
+- It presents a single next-word probability example with a highly specific percentage; without the model, tokenizer, context and decoding/evaluation conditions, this is not a reusable general fact.
+- It says GPT is non-deterministic and implies identical questions will probably produce different answers. This depends on sampling/decoding configuration; greedy decoding with fixed inputs and deterministic execution can be repeatable.
+- It describes pretraining as reading “millions” of books and websites and says the model's knowledge stops at a training date. This is a loose metaphor, not a faithful account of corpus composition, parameterized learning or deployed-system updates.
+- The RLHF explanation is intentionally broad and should not be used as a complete account of post-training.
+
+**Disposition:** use as a pedagogical comparison and misconception inventory. Its sequence from general AI → model family → generative use → next-token prediction → post-training/safety is worth comparing with LLM Lab's orientation page, but its technical simplifications should not be copied.
+
+## 9. Updated priorities
+
+| Candidate | Priority | Reason |
+|---|---|---|
+| Deep Learning | P1 | Strong foundations in layers, gradients, BPTT and modular computation |
+| Introduction to NLP | P1 | Clear contrast between preprocessing, sparse vectors and static word embeddings |
+| Analysez vos données textuelles | P1, conditional | Richer NLP route with LDA and neural classification; direct access and maintenance unverified |
+| Machine Learning | P2 | General optimization/model foundations; inspect only against a demonstrated gap |
+| Data science for IoT | P2 | Mathematical/experimental case for PCA, features and resource constraints |
+| RAG for an LLM | P1 applied branch | Retrieval/generation separation and practical RAG evaluation |
+| Objectif IA | P2 pedagogy | Useful high-level teaching route and explicit simplifications |
+| Generative AI for European citizens | P2 pedagogy | Public explanation and exercise; one misleading Transformer summary identified |
+
+The next efficient tranche is to inspect the **actual NLP lesson content and current environment** for the two NLP courses, then compare their distinctive contributions. Do not spend time on further generic AI introductions before this is resolved.
