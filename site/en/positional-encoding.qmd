@@ -37,7 +37,7 @@ A Transformer receives a sequence of tokens, but the vector retrieved from the e
 
 The lookup maps a token ID to a vector. Two occurrences of the same token therefore retrieve the same initial vector, even if one appears near the beginning and the other near the end of a sentence. Lexical content is represented; the occurrence's rank is not.
 
-Self-attention that receives only content, with no order-dependent signal, treats positions symmetrically. If the input tokens are permuted, the outputs are permuted in the same way: the computation follows the permutation but does not know which occurrence was first. It therefore needs additional information.
+Self-attention with neither a mask nor a positional mechanism, receiving only token content, treats positions symmetrically. If the input tokens are permuted, the outputs are permuted in the same way: the computation follows the permutation but does not know which occurrence came first. In a causal GPT, the triangular mask already imposes an ordering constraint by limiting which positions are visible; however, it does not by itself provide an absolute position reference. Positional mechanisms add complementary information about position or distance.
 
 In “The cat chased the dog because it was fast,” the positions of the tokens encoding “cat”, “dog”, and “it” are distinct. The network must be able to use their order; lexical lookup alone does not provide it.
 
