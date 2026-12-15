@@ -59,6 +59,10 @@ Comprendre pourquoi le réseau a besoin de représentations numériques, puis di
 - [Unicode, UTF-8 et normalisation du texte](unicode-text.html)
 - [Concevoir et évaluer un tokenizer](tokenizer-design-evaluation.html)
 
+**Passerelle Build**
+
+- [Connecter un prompt au modèle : du texte aux IDs](build-path.html) — inspecter l'adaptateur qui fournit des IDs au code de référence.
+
 :::
 
 ::: {.guided-route-stage #guided-stage-representations}
@@ -104,6 +108,10 @@ Relier les projections Q/K/V, les scores et poids d'attention, l'agrégation des
 - [Architectures multimodales : comprendre et générer](multimodal-architectures.html)
 - [Architectures hybrides : Nemotron 3 et 3.5](hybrid-llm-architectures.html)
 
+**Passerelle Build**
+
+- [Visite guidée du bloc Transformer, du code testé aux formes vérifiées](transformer-block-walkthrough.html)
+
 :::
 
 ::: {.guided-route-stage #guided-stage-prediction}
@@ -140,6 +148,10 @@ Distinguer le prefill du prompt du decode itératif, sélectionner un token selo
 
 - [Stratégies avancées de décodage](decoding-strategies.html)
 - [Complexité et parallélisme dans les LLM](llm-computational-complexity.html)
+
+**Passerelle Build**
+
+- [La boucle de génération pas à pas dans le code de référence](gpt-generation-walkthrough.html)
 
 :::
 
@@ -198,6 +210,10 @@ Relier les cibles observées à la loss agrégée, aux gradients et aux mises à
 - [D'un modèle de base à un assistant : le post-entraînement](post-training.html)
 - [La chaîne mathématique de l’entraînement d’un LLM](mathematical-foundations.html) *(rappel)*
 - [Centrage du score en apprentissage par renforcement hors politique](score-centering.html)
+
+**Passerelle Build**
+
+- [Ce que le code de référence couvre déjà et ce qui reste à implémenter](build-path.html) : l'inférence fonctionne à paramètres fixes ; le pipeline complet de données, d'entraînement et d'évaluation reste à réaliser.
 
 :::
 
