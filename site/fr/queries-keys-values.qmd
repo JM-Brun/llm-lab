@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le récapitulatif distingue Q/K (scores et poids) de V (contenu agrégé), précise ce qui change si V varie seul et renvoie aux limites d'interprétation ; les questions de compréhension et les exercices associés sont regroupés sur la page compagne dédiée."
+      note: "Le récapitulatif distingue Q/K (scores et poids) de V (contenu agrégé), explicite pourquoi les projections séparent comparaison et contenu, renvoie à la fiche de synthèse avec carte de rappel visuel et aux exercices dédiés, et précise les limites d’interprétation."
 tags: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:fr", "status:published"]
 -->
 
