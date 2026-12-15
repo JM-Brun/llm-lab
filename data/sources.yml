@@ -9466,7 +9466,7 @@ sources:
       contribution_types: [architecture, implementation, experiment, pedagogy]
       audiences: [learner, practitioner]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
@@ -9480,6 +9480,20 @@ sources:
           - "No image assets were inspected as image bytes."
           - "No reuse licence for text, figures, video, code or data was established."
           - "The .com and .edu page snapshots report different update dates; the current course revision is unresolved."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Direct course overview and full table of contents; compared .edu snapshot dated 2026-11-02 with .com snapshot dated 2025-05-14"
+          - "Direct lesson text: Préparez vos données (PDF parsing, OCR, ASR, data lifecycle and governance)"
+          - "Direct lesson text: Transformez vos données textuelles en vecteur (Word2Vec/static versus sentence embeddings, model selection, MTEB, SBERT and cosine similarity)"
+          - "Direct lesson text: Créez votre base de données vectorielle (vector DB selection, chunking, FAISS indexing and query example)"
+          - "Direct lesson text: Evaluez et améliorez votre système RAG (evaluation dataset, Ragas metrics, diagnostics and iteration)"
+        limitations:
+          - "Other lessons on model choice, system prompt, chat application and deployment were not inspected."
+          - "Videos, images, exercises, linked archive and code were not downloaded or executed."
+          - "The RAG code uses version-sensitive APIs and contains apparent issues recorded in the extraction; no end-to-end reproduction was performed."
+          - "The .edu and .com course snapshots report different update dates; the currently authoritative revision remains unresolved."
+          - "No reuse licence for text, figures, video, code or data was established."
     related:
       pages: []
       concepts: []
