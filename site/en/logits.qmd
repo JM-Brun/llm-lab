@@ -166,7 +166,7 @@ The [PyTorch — CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generate
 
 The vocabulary-sized vector describes the output contract of autoregressive GPT. Some models reuse a language-model backbone but replace this vocabulary projection with a head that scores a question's options in a space of dimension $K_j$. This interface does not modify the canonical next-token logit computation.
 
-- [Typed decisions: reusing a language-model backbone to choose](typed-decision-models.qmd) — an optional deep dive into decision readouts and their experimental results.
+- [Typed decisions: specialized readouts for LLMs](typed-decision-models.qmd) — an optional deep dive into decision readouts and their experimental results.
 
 :::
 
