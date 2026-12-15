@@ -10189,7 +10189,7 @@ sources:
           - "The page documents the mathematical/API contract, not a full derivation of the numerically stable implementation."
           - "No licence or figure reuse assessment was performed."
     related:
-      pages: [fr/probabilites, en/probabilities]
+      pages: [fr/probabilites, en/probabilities, fr/cross-entropy, en/cross-entropy]
       concepts: [softmax]
       audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
 
@@ -10232,4 +10232,45 @@ sources:
     related:
       pages: [fr/probabilites, en/probabilities]
       concepts: []
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: cover-thomas-elements-information-theory-2e
+    title: "Elements of Information Theory"
+    creators: ["Thomas M. Cover", "Joy A. Thomas"]
+    source_type: book
+    identifiers: {doi: "10.1002/047174882X", isbn: "9780471241959"}
+    canonical_url: "https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X"
+    publisher: "Wiley-Interscience"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Second edition (print publication 2006; Wiley Online Books first published 2005)"
+    revision: "Second edition"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:entropy, topic:information-theory, topic:data-compression]
+      concept_ids: [entropy, kl-divergence, entropy-coding]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, pedagogy]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Wiley bibliographic metadata: title, authors, DOI, second-edition identity, publisher and ISBN"
+          - "Wiley table of contents, especially Chapter 2 (Entropy, Relative Entropy, and Mutual Information) and Chapter 5 (Data Compression)"
+          - "Compared the declared coverage with the existing bilingual Entropy and Cross-entropy bibliographies"
+        limitations:
+          - "The full book and the cited chapters were not read or audited in this pass; no detailed theorem, proof or worked example is attributed to the book."
+          - "Wiley's online metadata gives a first-publication date in 2005 while the print second edition is dated 2006; the catalogue preserves both rather than inventing a single precise publication date."
+          - "No extraction items were created and no book text, figures or exercises were reproduced; reuse rights remain unknown."
+    related:
+      pages: [fr/entropy, en/entropy, fr/cross-entropy, en/cross-entropy]
+      concepts: [entropy, kl-divergence, entropy-coding]
       audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
