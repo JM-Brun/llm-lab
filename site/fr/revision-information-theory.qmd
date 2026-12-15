@@ -34,6 +34,7 @@ Un modèle attribue une probabilité au prochain token. Une prédiction élevée
 
 ## Les cinq formules à connaître
 
+::: {.table-responsive .information-theory-formulas role="region" tabindex="0" aria-label="Tableau défilant des cinq notions et de leurs formules"}
 | Notion | Formule | Lecture |
 |---|---|---|
 | Surprise (surprisal) | $I(x)=-\log_2 p(x)$ | Information d'un événement observé, en bits |
@@ -41,6 +42,10 @@ Un modèle attribue une probabilité au prochain token. Une prédiction élevée
 | Cross-entropie | $H(q,p)=\mathbb E_{x\sim q}[-\log p(x)]$ | Coût moyen de la distribution prédite p sur la cible q |
 | Divergence KL | $D_{KL}(q\|p)=\mathbb E_q[\log(q/p)]$ | Écart entre q et p, non négatif |
 | Perplexité | $\mathrm{PPL}=e^{\mathrm{NLL}}$ | Exponentielle de la NLL moyenne en nats |
+:::
+::: {.table-scroll-hint}
+Sur petit écran, faites défiler horizontalement pour comparer les cinq notions.
+:::
 
 La base du logarithme fixe l'unité : base 2 = bits ; logarithme naturel = nats.
 

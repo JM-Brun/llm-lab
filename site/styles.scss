@@ -274,6 +274,16 @@ main.content .review-use-comparison {
 main.content .review-use-comparison[tabindex="0"] > table {
   min-width: 44rem;
 }
+/* Keep the five-formula revision comparison readable instead of compressing
+   its notation and interpretation into narrow mobile columns. */
+main.content .information-theory-formulas {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+main.content .information-theory-formulas[tabindex="0"] > table {
+  min-width: 44rem;
+}
 .table-scroll-hint {
   display: none;
   margin: .35rem 0 .9rem;

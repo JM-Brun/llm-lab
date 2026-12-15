@@ -34,6 +34,7 @@ A model assigns a probability to the next token. A highly probable observation i
 
 ## Five formulas to remember
 
+::: {.table-responsive .information-theory-formulas role="region" tabindex="0" aria-label="Scrollable table of the five quantities and their formulas"}
 | Quantity | Formula | Interpretation |
 |---|---|---|
 | Surprisal | $I(x)=-\log_2 p(x)$ | Information content of an observed event, in bits |
@@ -41,6 +42,10 @@ A model assigns a probability to the next token. A highly probable observation i
 | Cross-entropy | $H(q,p)=\mathbb E_{x\sim q}[-\log p(x)]$ | Average cost of predicted distribution p on target q |
 | KL divergence | $D_{KL}(q\|p)=\mathbb E_q[\log(q/p)]$ | Non-negative discrepancy between q and p |
 | Perplexity | $\mathrm{PPL}=e^{\mathrm{NLL}}$ | Exponential of mean NLL in nats |
+:::
+::: {.table-scroll-hint}
+On a small screen, scroll horizontally to compare all five quantities.
+:::
 
 The logarithm base sets the unit: base 2 gives bits; the natural logarithm gives nats.
 
