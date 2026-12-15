@@ -94,7 +94,7 @@ On peut distinguer les trois projections en suivant le trajet de l'information :
 
 <span class="qkv-q">Q</span> et <span class="qkv-k">K</span> servent donc à déterminer **la répartition de l'attention**. <span class="qkv-v">V</span> fournit **le contenu agrégé** à l'aide de cette répartition. K et V peuvent représenter des caractéristiques différentes : la compatibilité sert au routage, tandis que la valeur porte le contenu transmis. Ce sont des vecteurs numériques appris, pas des étiquettes lisibles ni des réponses toutes faites.
 
-::: {.callout-tip title="Une autre intuition : un moteur de recommandation"}
+::: {.callout-tip title="Une analogie fonctionnelle : un moteur de recommandation"}
 Imaginez un système qui compare une demande à plusieurs éléments proposés, puis combine des informations issues des éléments selon les poids calculés :
 
 - **Q (requête)** représente ce que la position courante cherche à faire correspondre ;
