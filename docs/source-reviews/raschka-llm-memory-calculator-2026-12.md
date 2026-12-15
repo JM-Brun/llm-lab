@@ -121,3 +121,62 @@ No code or figure was copied. No runtime experiment or independent benchmark rep
 ## 8. Proposed next action
 
 Compare the existing bilingual complexity, generation and compression pages against sections 2–5 above. Record only concrete omissions or misleading simplifications. Prefer reusing the calculator as an optional external interactive reference, with a precise warning that its payload estimate is not a GPU-fit guarantee.
+
+
+## 9. Architecture-specific audit — 2026-12-15 addendum
+
+The author's dedicated [KV Cache / Token (bf16)](https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/) page was opened and inspected. This resolves the earlier gap about architecture-specific formulas at the documentation level. The calculator's indexed page and its linked per-token derivation now support the following distinctions.
+
+### Per-layer accounting
+
+General logical estimate:
+
+```text
+bytes_per_layer_per_token =
+    cached_tensor_count × num_kv_heads × head_dim × bytes_per_element
+```
+
+- **MHA:** one KV head per query head.
+- **GQA:** fewer KV heads than query heads; cache falls with KV-head count, not query-head count.
+- **MQA:** one KV head.
+- **Sliding-window attention:** same bytes per retained token as its underlying attention type; the window changes the number of retained tokens.
+- **Cross-layer KV sharing:** a layer reusing an earlier layer's K/V does not append another pair.
+- **Unified K=V:** one tensor rather than two, changing the tensor-count factor.
+- **MLA:** compact latent plus rotary-key component; for the author's DeepSeek-style representation, per layer the BF16 cache is `(kv_lora_rank + qk_rope_head_dim) × 2 bytes`. A runtime that expands the latent can use a different footprint.
+- **Hybrid stacks:** sum only the layers that append to a growing KV cache, with each layer's own retained-token count. Recurrent/linear-attention layers can add 0 B/token to this growing-cache metric while still retaining fixed inference state.
+
+### Published cross-checks
+
+| Model / architecture | Gallery BF16 cache growth |
+|---|---:|
+| Qwen3 8B, 36 GQA layers, 8 KV heads, head dim 128 | 147,456 bytes = 144 KiB/token |
+| DeepSeek V3, 61 MLA layers, KV latent rank 512, rotary-key dimension 64 | 70,272 bytes ≈ 68.6 KiB/token |
+| Qwen3-Next 80B-A3B, 12 full-attention layers among 48 decoder layers | 24,576 bytes = 24 KiB/token |
+
+For Qwen3 8B, 144 KiB/token × 32,768 tokens = 4.5 GiB for one BF16 sequence. Batch 8 yields 36 GiB if all sequences retain 32,768 tokens. The calculator's 14.90 GiB weight figure uses its rounded 8-billion parameter count at 16 bits; it is an estimate, not a byte-exact checkpoint size. The resulting 19.40 GiB remains a logical payload sum before activations, prefill workspace, allocator reserves and serving buffers.
+
+### Consequence for LLM Lab
+
+The original generic formula in the bilingual complexity pages was correct for standard uniform K/V caches but insufficient as a universal formula for MLA, shared caches, unified K=V, and hybrid layer schedules. The source review therefore led to a targeted bilingual clarification in `site/fr/llm-computational-complexity.qmd` and `site/en/llm-computational-complexity.qmd`:
+
+- retain the existing generic GQA-compatible formula;
+- add a per-layer architecture-aware accounting model;
+- distinguish cache growth from fixed recurrent inference state;
+- add representative GQA / MLA / hybrid examples;
+- link the calculator as an optional reference and state its payload-vs-runtime boundary.
+
+### Updated scan boundary
+
+Inspected directly:
+- calculator's indexed explanatory page and worked Qwen3 8B example;
+- dedicated per-token derivation page, including MHA/GQA/MQA, sliding windows, cross-layer sharing, unified K=V, MLA and hybrid stacks;
+- published architecture configuration cross-checks on that page;
+- existing bilingual complexity, generation and compression revision pages;
+- existing Raschka full-to-hybrid-attention source review.
+
+Still not verified:
+- live JavaScript controls and every model-specific card/formula in the full gallery;
+- runtime-specific memory layouts or measured peak memory;
+- independent reproduction on hardware or with an inference backend.
+
+The source remains `partially-scanned`, but the architecture-specific formula audit is complete at the source-documentation level. No new lesson is warranted; the bilingual complexity-page clarification is the only learner-facing change justified by this comparison.
