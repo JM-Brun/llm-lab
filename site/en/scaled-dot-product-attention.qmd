@@ -99,7 +99,7 @@ In the illustrative continuation “They built roads” after “What have the R
 <details class="attention-computation-step">
 <summary>1 — Compare queries with keys</summary>
 
-The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matrices $\textcolor{#075d65}{Q}$ and $\textcolor{#29478e}{K}$ of shape $T\times d_k$ and yields a matrix $S$ of shape $T\times T$. Each row contains one query's scores against all $T$ keys.
+The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matrices $\textcolor{#075d65}{Q}$ and $\textcolor{#29478e}{K}$ of shape $T\times d_k$ and yields a matrix $S$ of shape $T\times T$. Each query-key pair becomes one scalar compatibility score in the learned space: each row contains one query's scores against all $T$ keys. These scores compare keys for the same query; they are neither probabilities nor an absolute measure of semantic similarity.
 
 </details>
 
