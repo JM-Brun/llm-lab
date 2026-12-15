@@ -1204,7 +1204,7 @@ This section supersedes the **open/mergeable** labels in the earlier 18:23 statu
 - **Semantic entropy:** Farquhar et al. (Nature, 2024) target a bounded class of hallucinations they call confabulations, using uncertainty over meaning-equivalent generations. The paper does not establish detection of all systematic errors or every failure grouped under “hallucination”.
 - **RAG evaluation:** ARES distinguishes context relevance, answer faithfulness and answer relevance, and uses a small human-annotated set with prediction-powered inference to mitigate judge error. Automated judge scores remain estimates, not a replacement for end-to-end or human evaluation.
 - **Micrograd:** the repository explicitly describes a scalar-valued reverse-mode autodiff engine over a dynamically built DAG. It is an effective mechanism-level teaching aid, not a tensor-level Transformer training implementation.
-- **Fixed-window perplexity:** the added Hugging Face link is pinned to Transformers **v4.44.0**, whereas the earlier candidate comparison cited **v4.55.4**. The concept-level recommendation (overlapping/strided windows rather than disjoint chunks) is consistent, but the exact versioned URL and code/API details still need a link/version check before treating the reference as fully reconciled.
+- **Fixed-window perplexity:** the #2353 v4.44.0 and v4.55.4 documentation files were checked at their tagged source revisions. Both explain sliding/strided windows and mask context-only targets, but v4.44.0 averages window-level losses equally, whereas v4.55.4 weights them by valid target-token count. The bilingual Likelihood pages now propose the v4.55.4 link and source record in #2357; the documented GPT-2 perplexity values were not reproduced.
 
 ### Newly exposed provenance work
 
@@ -1214,17 +1214,17 @@ A check of the current `data/sources.yml` found no exact canonical URL matches f
 2. Ecco repository.
 3. ICLR Blogposts, *Understanding In-Context Learning in Transformers*.
 4. Farquhar et al., *Detecting Hallucinations in Large Language Models Using Semantic Entropy*.
-5. Hugging Face, *Perplexity of Fixed-Length Models* (the v4.44.0 page linked by #2353).
+5. Hugging Face, *Perplexity of Fixed-Length Models* (the v4.55.4 page proposed by #2357).
 6. Saad-Falcon et al., *ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems*.
 7. Karpathy's *The Spelled-Out Intro to Neural Networks and Backpropagation: Building micrograd* lecture.
 8. Karpathy's micrograd repository.
 
-This is a **provenance and resource-map gap**, not evidence that the page additions are pedagogically wrong. Resolve the exact Hugging Face version/link first, then add only the canonical source records justified by the existing catalogue schema. Preserve evidence-appropriate `partially-scanned` status and explicit limitations; do not create extraction items merely to mirror a link. Reconcile the accepted resources with #86 and the extraction → contribution/claim → destination → current-presence contract in #1778 rather than creating a parallel ledger.
+This was a **provenance and resource-map gap**, not evidence that the page additions are pedagogically wrong. Eight canonical source records and the v4.55.4 Likelihood link update are now proposed in [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357). The records preserve `partially-scanned` status and explicit limitations; no extraction items are created merely to mirror links. After validation and merge, reconcile the accepted resources with #86 and the extraction → contribution/claim → destination → current-presence contract in #1778 rather than creating a parallel ledger.
 
 ### Remaining work after these merges
 
-1. **Finish #2353 validation:** confirm the test-suite job's final result. The Quarto and secret-scanning jobs already passed; the latest quality/domain job passed.
-2. **Close the new provenance gap:** verify the v4.44.0 Hugging Face link and version-specific code claims; register the missing canonical identities in `data/sources.yml` with bounded scan records; reconcile the destination/resource map in #86 and the evidence contract in #1778.
+1. **#2353 validation is complete:** the test suite, Python quality/domain checks, full Quarto render and secret scanning all passed.
+2. **Review and validate [PR #2357](https://github.com/JM-Brun/llm-lab/pull/2357):** it proposes eight canonical source records, including the verified v4.55.4 perplexity reference, and updates the FR/EN Likelihood links. After merge, reconcile the destinations in #86 and the evidence contract in #1778.
 3. **Keep the existing editorial queue bounded:** resolve the stale token-count example; coordinate language-representation section 6 with #2127; check the French Practice link in embedding-space; review the Shaw relative-vector explanation; check the Transformer flow figure/DEV reference and Q/K/V wording; remove or populate empty causal-masking Practice headings; defer the repeated (B,T,V) cleanup to the next logits edit.
 4. **Generation references:** resolve Brij-link parity and inspect the exact Nishanthan K reference before adding it to the catalogue or changing the lesson.
 5. **Interactive candidates:** continue to defer Nick Gustafson, ScratchLLM and generic temperature/Top-P playgrounds until their exact interactions, numerical correctness, maintenance, licence, accessibility and mobile behavior have been checked.
@@ -1236,7 +1236,7 @@ This is a **provenance and resource-map gap**, not evidence that the page additi
 - [x] #2350 entropy source corrections merged and automated checks passed.
 - [x] #2351 status documentation merged.
 - [x] #2353 supplementary page additions merged.
-- [ ] #2353 test-suite job final result confirmed.
+- [x] #2353 test-suite job final result confirmed (CI, Quarto and secret scanning all passed).
 - [ ] New #2353 external references reconciled with the canonical source catalogue and #86 resource map.
 - [ ] #1729 and #2127 publish the remaining manual/rendered validation evidence.
 - [ ] #2145 performs final coordination and historical-status reconciliation only.
