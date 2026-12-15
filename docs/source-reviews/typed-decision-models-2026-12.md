@@ -165,3 +165,41 @@ Do not turn this source batch into a new core Understand stage or a new branch i
 - The source catalogue validator, full test suite and Quarto render have not yet been run on this new batch.
 - No workflow was manually dispatched or rerun.
 
+## Phase B — bilingual Deepen integration (updated after the 15 December source batch)
+
+The bilingual optional resource is now authored at:
+
+- `site/fr/typed-decision-models.qmd`
+- `site/en/typed-decision-models.qmd`
+
+It is discoverable from the Deepen hub and linked from the existing logits and probabilities lessons. The resource preserves the boundary established above: it does not add a canonical concept, computational-graph node or edge, Understand stage, optional core prerequisite, or Build milestone. The GPT next-token computational spine remains unchanged.
+
+### Evidence incorporated
+
+The resource retains the controlled five-readout comparison from Rastogi and Saravia and the framing boundary of the DAIR.AI article. It now also integrates selected evidence from the three sources captured later on 15 December:
+
+- **Kev** supplies an inspectable pointer-head implementation and a concrete distinction between question isolation on hybrid Gated DeltaNet backbones and optional option-order controls. The page records that option isolation and permutation-KL are disabled by default and does not attribute them to a released checkpoint without its training arguments.
+- **Hoang's Banking77 comparison** supplies a bounded confidence and cascade example. The page preserves the single-dataset scope, the absence of unknown-class examples, the author-reported calibration figures and the negative end-to-end cascade result.
+- **Arize's benchmark** supplies task-specific evidence on equivalent-polarity wording. The page keeps the three task denominators separate and treats the polarity reversal as a diagnostic, not as a general paraphrase benchmark.
+
+The synthesis distinguishes four evaluation properties: question isolation, option-order robustness, wording/polarity robustness, and calibration/selective utility. They are not collapsed into a single notion of reliability. Application thresholds, abstention, fallback and escalation remain policy decisions outside the readout itself.
+
+### Source status and limitations
+
+The five source records used by the resource are marked `partially-integrated`, not `integrated`. The source inspection remains partial; the article bodies for Towards Data Science and Arize were recovered from indexed copies, Kev was inspected statically at a pinned commit, and none of the reported experiments was independently reproduced. The DAIR.AI article remains framing, not independent empirical corroboration of the paper.
+
+The page links to source records without copying article text, figures, code or datasets. The page's quantitative claims remain scoped to the protocols and limitations stated by each source.
+
+### Phase B validation still required
+
+The current integration branch is based on the latest `main`, rather than the older divergent history of the original Phase B branch. It preserves the expanded Phase A source review already present on `main` and applies the Phase B dispositions and bilingual learner-facing content selectively.
+
+Required before merge:
+
+- source-catalogue and extraction validation;
+- full test suite, including generated learning-map freshness;
+- full Quarto render and local-link audit;
+- language-switch and browser checks for both new pages;
+- learner-facing review of the advanced resource and its links from the core lessons.
+
+No validation claim from the earlier Phase A run is carried forward to this expanded Phase B state.
