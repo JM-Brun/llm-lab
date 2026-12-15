@@ -1395,9 +1395,8 @@ a.concept-link:focus-visible {
   background: #FFFFFF;
 }
 .conceptual-route-stage > summary {
-  display: flex;
-  align-items: flex-start;
-  gap: .6rem;
+  /* Keep the title and concept summary in one readable text flow per card. */
+  display: block;
   padding: .75rem;
   color: var(--llm-brand-dark);
   font-weight: 650;

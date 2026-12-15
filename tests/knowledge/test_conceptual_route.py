@@ -254,6 +254,11 @@ def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarch
     assert "counter-reset: conceptual-stage" in styles
     assert "counter-increment: conceptual-stage" in styles
     assert ".conceptual-route-stage > summary:focus-visible" in styles
+    assert re.search(
+        r"\.conceptual-route-stage > summary\s*\{[^}]*\bdisplay:\s*block\s*;",
+        styles,
+        re.DOTALL,
+    )
     assert ".conceptual-route-input" in styles
     assert ".conceptual-route-branches > ul" in styles
     assert "@media (max-width: 900px)" in styles
