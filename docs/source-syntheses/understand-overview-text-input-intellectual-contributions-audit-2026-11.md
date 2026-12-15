@@ -1,4 +1,4 @@
-# Issue #1739 — contributions intellectuelles du panorama et de l'entrée texte
+# Issue #1739 — contributions intellectuelles du panorama, de l'entrée texte et de la représentation
 
 **Date initiale :** 2026-11-27 · **Complément :** 2026-12-15  
 **Périmètre :** audit source FR/EN du panorama `llm-overview`, de l'entrée texte `text-data` et de la page-pont `language-representation`, avec les exercices dédiés à `text-data`. Le pilote #1739 `embedding-space` est déjà documenté séparément et n'est pas répété ici. `language-representation` est une page de prévisualisation conceptuelle dans le parcours, pas une nouvelle étape autonome.  
@@ -6,7 +6,7 @@
 
 ## Résultat de synthèse
 
-Ces deux pages jouent des rôles distincts et complémentaires :
+Le panorama et l'entrée texte jouent des rôles distincts et complémentaires ; la page-pont de représentation relie leurs objets au calcul appris :
 
 - Le **panorama** donne le modèle mental global : une distribution conditionnelle du prochain token, trois usages, et trois axes indépendants (architecture, apprentissage, utilisation).
 - **Texte et données** construit le contrat d'entrée symbolique : texte → tokens → IDs → vecteurs initiaux, en insistant sur le fait que les IDs ne sont pas des nombres sémantiques et que tokenizer et poids doivent rester associés.
@@ -72,6 +72,7 @@ Le nombre de tokens est utile pour estimer l'occupation d'une fenêtre et, avec 
 - La collection plus large d'exercices contient une trace reproductible avec `tiktoken==0.14.0`, des vérifications de séquences/IDs et un transfert vers le lookup. Cette preuve concerne la version et les exemples déclarés, pas tous les tokenizers ou toutes les langues.
 - Le panorama renvoie ses questions et exercices vers une page dédiée ; la leçon conserve le modèle mental et le parcours principal.
 - Le pilote #1739 `embedding-space` complète cette chaîne sur l'égalité des lookups et les invariances de table ; il reste une unité d'audit séparée.
+- `language-representation` ne possède pas de Practice autonome : elle oriente vers les exercices `text-data` pour le lookup et vers `contextualized-representations` pour la causalité et les états dépendant du contexte. Cette séparation évite de dupliquer les exercices.
 
 ## Cohérence avec les modèles canoniques
 
@@ -81,11 +82,12 @@ Le nombre de tokens est utile pour estimer l'occupation d'une fenêtre et, avec 
 
 ## Décisions
 
-1. **Aucune modification des deux leçons n'est justifiée par ce passage source.** Les contributions sont présentes, structurantes et déjà reliées à des pages dédiées.
+1. **Aucune modification des trois pages n'est justifiée par cet audit.** Les contributions observées sont présentes, structurantes et déjà reliées aux leçons détaillées ; la page-pont remplit son rôle de prévisualisation.
 2. Préserver dans le panorama : distribution prédictive commune, trois usages distincts, axes architecture/apprentissage/utilisation, et limites du transfert.
 3. Préserver dans `text-data` : ID local au vocabulaire, contrat tokenizer–poids, exemple concret de segmentation, coût sans surinterprétation, et frontière prompt-inference / préparation-corpus-Build.
-4. Garder les détails Unicode, familles d'algorithmes et benchmarks multilingues dans les destinations spécialisées.
-5. **Validation restante :** rendu FR/EN, figure de génération, blocs d'exemple, tableaux, navigation, mobile, clavier et accessibilité manuelle.
+4. Préserver dans `language-representation` : distinction ID / vecteur / état contextualisé ; modélisation distributionnelle sans définition de dictionnaire ; axe vocabulaire aux deux extrémités ; dépendances d'interface ; invariance sous renumérotation cohérente versus changement de segmentation.
+5. Garder les détails Unicode, familles d'algorithmes et benchmarks multilingues dans les destinations spécialisées. Ne pas ajouter de concept, de registre de contributions ou d'étape de parcours pour cette page-pont.
+6. **Validation restante :** rendu FR/EN, figure de génération, blocs d'exemple, tableaux, navigation, mobile, clavier et accessibilité manuelle.
 
 ## Sources internes inspectées
 
