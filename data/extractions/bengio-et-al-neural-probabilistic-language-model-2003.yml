@@ -111,10 +111,10 @@ items:
       primary_theme: mathematical-tools-geometry
       secondary_themes: [probabilistic-foundations-training]
       tags: [topic:word-embeddings]
-      concept_ids: [token-embedding, contextualized-representation]
+      concept_ids: [token-embedding]
     candidate_destinations:
       pages: [fr/embeddings-deep-dive, en/embeddings-deep-dive]
-      concepts: [token-embedding, contextualized-representation]
+      concepts: [token-embedding]
       route_ids: []
     pedagogical_profile:
       learner_question: "What does a single static vector per word fail to represent?"
