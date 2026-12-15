@@ -9256,3 +9256,49 @@ sources:
       concepts: [optimizer, gradient, training-loop]
       audit_records:
         - docs/source-reviews/vincent-granville-minitwins-2026-12.md
+
+  - id: sebastian-raschka-llm-memory-calculator-2026
+    title: "LLM Memory Calculator"
+    creators: ["Sebastian Raschka"]
+    source_type: interactive-tool
+    identifiers: {}
+    canonical_url: "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
+    related_urls:
+      - "https://www.linkedin.com/posts/sebastianraschka_want-to-know-how-much-memory-an-open-weight-share-7538250591874031616-qv90/"
+    publisher: "Sebastian Raschka"
+    publication_date: null
+    updated_date: "2026-12-14"
+    language: en
+    version: "Live calculator; accessed 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: link-only}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: [architectures-mechanisms, model-compression]
+      tags: [topic:model-memory, topic:kv-cache, topic:inference, topic:quantization, topic:long-context, modality:interactive-visualization]
+      concept_ids: [kv-cache, prefill, decode-step, quantization, inference-time-compute, grouped-query-attention, multi-head-latent-attention, mixture-of-experts]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, visualization, pedagogy]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [inference-efficiency]
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "LinkedIn announcement and author-controlled calculator description"
+          - "Indexed calculator methodology, formulas, assumptions, limitations and Qwen3 8B worked example"
+          - "Independent arithmetic check of the Qwen3 8B 32K/batch-1 and batch-8 KV-cache example"
+        limitations:
+          - "Live interactive controls and full model catalogue were not inspected directly; direct page opening was unavailable."
+          - "Architecture-specific formulas and behavior for GQA, MLA, shared caches, sliding-window/chunked attention and recurrent hybrids require follow-up."
+          - "Estimates are logical payloads and exclude runtime overhead; they do not establish actual GPU fit."
+          - "No runtime measurements or independent benchmark reproduction were performed."
+          - "No figure, code or data asset was copied; reuse rights remain unverified."
+    related:
+      pages: [fr/llm-computational-complexity, en/llm-computational-complexity, fr/generation, en/generation, fr/compression-revision, en/compression-revision]
+      concepts: [kv-cache, prefill, decode-step, quantization, inference-time-compute, grouped-query-attention, multi-head-latent-attention, mixture-of-experts]
+      audit_records: [docs/source-reviews/raschka-llm-memory-calculator-2026-12.md]
