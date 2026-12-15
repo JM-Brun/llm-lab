@@ -9985,3 +9985,126 @@ sources:
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
 
+  - id: anthropic-effective-context-engineering-agents-2025
+    title: "Effective context engineering for AI agents"
+    creators: ["Prithvi Rajasekaran", "Ethan Dixon", "Carly Ryan", "Jeremy Hadfield", "Anthropic Applied AI team contributors"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    publisher: "Anthropic"
+    publication_date: "2025-09-29"
+    updated_date: null
+    language: en
+    version: "Article published 2025-09-29"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:context-engineering, topic:agentic-systems]
+      concept_ids: [context-engineering]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, implementation, pedagogy]
+      audiences: [learner, practitioner, educator, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Full article body: context engineering versus prompt engineering, context anatomy, retrieval and agentic search, long-horizon tasks, compaction, structured note-taking, sub-agent architectures, conclusion and acknowledgments"
+          - "Publication metadata and named author/contributor attribution"
+          - "Compared the source's scope and claims with the bilingual context-engineering lessons"
+        limitations:
+          - "The article presents Anthropic's engineering perspective and product examples; its recommendations are not a universal standard or independent experimental validation."
+          - "The attention-budget metaphor and broad n-squared explanation are not treated as universal laws of model capability."
+          - "Linked papers, benchmarks, product documentation and figures were not independently audited or reproduced; no asset reuse rights were established."
+    related:
+      pages: [fr/context-engineering, en/context-engineering]
+      concepts: [context-engineering]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: liu-lost-in-the-middle-2024
+    title: "Lost in the Middle: How Language Models Use Long Contexts"
+    creators: ["Nelson F. Liu", "Kevin Lin", "John Hewitt", "Ashwin Paranjape", "Michele Bevilacqua", "Fabio Petroni", "Percy Liang"]
+    source_type: paper
+    identifiers: {arxiv: "2307.03172"}
+    canonical_url: "https://arxiv.org/abs/2307.03172"
+    publisher: "Transactions of the Association for Computational Linguistics (TACL)"
+    publication_date: "2024"
+    updated_date: null
+    language: en
+    version: "TACL publication; arXiv v3 dated 2023-11-20"
+    revision: "arXiv v3"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:context-engineering, topic:long-context, method:multi-document-question-answering, method:key-value-retrieval]
+      concept_ids: [context-engineering]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, benchmark]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv title, authors, abstract, submission/revision history and TACL publication statement"
+          - "Compared the reported task scope and abstract-level finding with the bilingual context-engineering lessons"
+        limitations:
+          - "The full paper, experimental tables, model-by-model results and evaluation protocol were not re-audited in this pass."
+          - "The source supports position sensitivity in the studied multi-document question-answering and key-value retrieval tasks; do not generalize it into a universal law for all tasks, models or context lengths."
+          - "No experiments were reproduced and no figure or text reuse rights were established."
+    related:
+      pages: [fr/context-engineering, en/context-engineering]
+      concepts: [context-engineering]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: owasp-llm-prompt-injection-prevention-cheat-sheet
+    title: "LLM Prompt Injection Prevention"
+    creators: ["OWASP Cheat Sheet Series"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+    publisher: "OWASP Cheat Sheet Series"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Living OWASP Cheat Sheet Series document"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: []
+      tags: [topic:prompt-injection, topic:context-engineering, application:agentic-systems]
+      concept_ids: [context-engineering]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [security, implementation]
+      audiences: [practitioner, maintainer, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Current page title and structure"
+          - "Introduction, prompt-injection anatomy, direct and indirect attack taxonomy, RAG and agent-specific attack sections"
+          - "Primary-defense section and relevant guidance on untrusted retrieved content and tool permissions"
+          - "Compared the guidance with the security-boundary discussion in the bilingual context-engineering lessons"
+        limitations:
+          - "The cheat sheet is living operational guidance; no immutable commit or release was pinned."
+          - "The full document, framework-specific implementation sections and cited external studies were not exhaustively audited."
+          - "Recommendations are not a guarantee of prevention and must be validated against the application's threat model and controls."
+          - "No code was executed and no reuse rights for embedded material were independently established."
+    related:
+      pages: [fr/context-engineering, en/context-engineering]
+      concepts: [context-engineering]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
