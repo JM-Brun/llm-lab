@@ -119,6 +119,43 @@ Retrieval recall is high, but passage presence does not guarantee use. Examine a
 
 **Success criterion:** interpret both rates conditionally, avoid equating retrieval recall with answer faithfulness, and propose a control that separates retrieval quality from use quality.
 
+
+### Instrument the diagnosis with metrics {#rag-metric-diagnostic}
+
+For each test question, retain at least:
+
+| Field | Content |
+|---|---|
+| Question | The query that was actually asked |
+| Retrieved and supplied contexts | The exact passages supplied to the model after filtering and assembly |
+| Response | The answer actually generated |
+| Reference | The expected answer or facts, checked against the source documents |
+
+It is useful to distinguish candidates returned by the search engine from passages actually supplied: filtering, reranking, context limits, or truncation can change the final selection.
+
+The metrics do not all evaluate the same object:
+
+| Stage | Possible measure | What it examines |
+|---|---|---|
+| Search | Recall@k | The share of relevant passages found among the first k candidates |
+| Context | Context precision | Are relevant passages ranked ahead of irrelevant passages? |
+| Context | Context recall | Are the necessary reference facts present in the retrieved passages? |
+| Generation | Faithfulness | Are the response's claims supported by the supplied contexts? |
+| Generation | Answer relevancy | Does the response actually address the question? |
+
+In Ragas, [Context Precision](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) is rank-sensitive; it is not merely the raw proportion of relevant text. [Context Recall](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_recall/) measures coverage of reference information. Generation metrics assess the response against the contexts or the question, not the model's next-token probability.
+
+**Diagnose the following:**
+
+1. Low context recall: which information is missing from the retrieved passages? Inspect indexing, chunking, the query, and the number of candidates.
+2. Low context precision: why are irrelevant passages ranked too highly? Inspect the retriever, filters, and reranking.
+3. Low faithfulness even though the correct passages were supplied: inspect context assembly, instructions, contradictions, and whether the model actually uses the evidence.
+4. Low answer relevancy despite high faithfulness: check whether the context or response addresses the question.
+
+Scores remain diagnostic signals. Acceptance thresholds should be determined on a representative test set, according to the risk and cost of errors; no universal value such as 0.8 applies to every metric and application. LLM-assisted evaluations should themselves be checked against annotated examples.
+
+**Success criterion:** match each metric to the object it evaluates, retain the contexts actually supplied, interpret failures without conflating retrieval and generation, and propose a targeted change to re-evaluate on the same test set.
+
 ## 6. Govern a memory {#govern-a-memory}
 
 A memory contains two contradictory preferences, one dated two years ago and the other from last week. Describe how the system should decide what to recall and preserve provenance.

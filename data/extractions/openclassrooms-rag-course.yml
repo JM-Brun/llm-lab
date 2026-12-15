@@ -1,0 +1,220 @@
+schema_version: 1
+source_id: openclassrooms-rag-course
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The course overview and full table of contents were inspected, together with the direct lesson text for data preparation, text vectorization, vector-database construction and RAG evaluation."
+      - "The selected lessons follow a municipal-assistant case from unstructured source documents through extraction, chunking, embeddings, vector indexing, LLM application and evaluation."
+      - "The lessons on model choice, system prompting, chat application and deployment were not inspected in this pass."
+      - "Code, videos, figures, linked archive and exercises were not downloaded or executed."
+    inferred_elements:
+      - "The source-local graph below reconstructs the course's RAG pipeline; it is not an author-provided formal graph."
+      - "The inferred learner outcome is to diagnose retrieval and generation failures separately using a small labelled test set."
+  source_graph:
+    nodes:
+      - {id: src-unstructured-sources, kind: data, description: "Municipal documents and media including PDFs, scans, email, images and audio/video.", locator: "Préparez vos données — Découvrez les différents types de données non structurées"}
+      - {id: src-document-extraction, kind: operation, description: "Parse PDFs and extract text, structure or metadata from source files.", locator: "Préparez vos données — PyPDF2, PyMuPDF4LLM and MarkItDown"}
+      - {id: src-ocr-asr, kind: operation-family, description: "OCR for scanned documents and speech-to-text for audio/video.", locator: "Préparez vos données — EasyOCR, GOT OCR and Whisper"}
+      - {id: src-data-governance, kind: process, description: "Manage acquisition, storage, processing, privacy, security and retention through the data lifecycle.", locator: "Préparez vos données — Gérez le cycle de vie des données"}
+      - {id: src-chunking, kind: operation, description: "Split structured text into retrievable units using recursive overlap, markup boundaries or semantic segmentation.", locator: "Créez votre base de données vectorielle — Découpez vos données en petits bouts"}
+      - {id: src-document-embeddings, kind: representation, description: "Dense vectors produced by an embedding model for documents or text chunks.", locator: "Transformez vos données textuelles en vecteur"}
+      - {id: src-query-embedding, kind: representation, description: "Vector representation of the user query in the embedding model's space.", locator: "Créez votre base de données vectorielle — Interrogation de l'index"}
+      - {id: src-vector-index, kind: data-structure, description: "FAISS index storing document vectors and supporting nearest-neighbour search.", locator: "Créez votre base de données vectorielle — Création de l'index Faiss"}
+      - {id: src-retrieved-contexts, kind: data, description: "Top-k document chunks retrieved for a user query.", locator: "Créez votre base de données vectorielle; Evaluez et améliorez votre système RAG"}
+      - {id: src-rag-answer, kind: output, description: "LLM response generated from the question and retrieved contexts.", locator: "Evaluez et améliorez votre système RAG"}
+      - {id: src-evaluation-set, kind: dataset, description: "Question, answer, contexts and reference answer for each evaluation case.", locator: "Evaluez et améliorez votre système RAG — Préparez vos données pour l'évaluation Ragas"}
+      - {id: src-retrieval-metrics, kind: metric-family, description: "Context precision and context recall assess relevance and coverage of retrieved context.", locator: "Evaluez et améliorez votre système RAG — Métriques clés"}
+      - {id: src-generation-metrics, kind: metric-family, description: "Faithfulness and answer relevancy assess grounding in retrieved contexts and relation to the question.", locator: "Evaluez et améliorez votre système RAG — Métriques clés"}
+      - {id: src-iteration, kind: process, description: "Use metric-level and per-question results to hypothesize, change one component and re-evaluate.", locator: "Evaluez et améliorez votre système RAG — Le cycle d'itération"}
+    edges:
+      - {from: src-unstructured-sources, type: extracted-by, to: src-document-extraction}
+      - {from: src-unstructured-sources, type: transcribed-or-recognized-by, to: src-ocr-asr}
+      - {from: src-document-extraction, type: prepared-under, to: src-data-governance}
+      - {from: src-ocr-asr, type: prepared-under, to: src-data-governance}
+      - {from: src-document-extraction, type: segmented-by, to: src-chunking}
+      - {from: src-chunking, type: encoded-by, to: src-document-embeddings}
+      - {from: src-document-embeddings, type: indexed-in, to: src-vector-index}
+      - {from: src-query-embedding, type: searched-against, to: src-vector-index}
+      - {from: src-vector-index, type: retrieves, to: src-retrieved-contexts}
+      - {from: src-retrieved-contexts, type: supplied-to, to: src-rag-answer}
+      - {from: src-rag-answer, type: recorded-in, to: src-evaluation-set}
+      - {from: src-retrieved-contexts, type: recorded-in, to: src-evaluation-set}
+      - {from: src-evaluation-set, type: assessed-by, to: src-retrieval-metrics}
+      - {from: src-evaluation-set, type: assessed-by, to: src-generation-metrics}
+      - {from: src-retrieval-metrics, type: informs, to: src-iteration}
+      - {from: src-generation-metrics, type: informs, to: src-iteration}
+      - {from: src-iteration, type: changes-and-retests, to: src-vector-index}
+    interpretation: "Editorial reconstruction from selected course chapters. It describes an application pipeline, not the LLM's internal token-by-token computational graph."
+  learning_outcomes:
+    - {status: declared, outcome: "Prepare a vector database for a RAG application.", basis: "Course overview."}
+    - {status: declared, outcome: "Specialize an LLM to a use case and build a discussion application.", basis: "Course overview."}
+    - {status: inferred, outcome: "Prepare mixed-format source documents for retrieval.", basis: "Préparez vos données covers parsing, OCR, ASR and governance."}
+    - {status: inferred, outcome: "Compare chunking strategies and construct a FAISS vector index.", basis: "Créez votre base de données vectorielle."}
+    - {status: inferred, outcome: "Separate retrieval quality from response grounding and relevance.", basis: "Evaluez et améliorez votre système RAG."}
+  assumed_prerequisites:
+    - {status: declared, topic: "Basic predictive models, data transformation and model optimization.", basis: "Course prerequisites."}
+    - {status: declared, topic: "Deep learning and basic supervised/unsupervised NLP, including word embeddings and topic modelling.", basis: "Course prerequisites."}
+    - {status: inferred, topic: "Python data handling and API usage.", basis: "The lessons provide Python examples using PDF parsers, embedding APIs, FAISS and Ragas."}
+  teaching_route:
+    - {order: 1, section: "Préparez vos données", function: extract-and-govern-source-data, moves: ["Parse PDFs", "OCR scanned documents", "Transcribe audio/video", "Describe data lifecycle and governance"]}
+    - {order: 2, section: "Transformez vos données textuelles en vecteur", function: choose-and-use-embedding-models, moves: ["Contrast static word vectors and sentence representations", "Use MTEB as a model-selection resource", "Generate embeddings with Sentence Transformers or Mistral"]}
+    - {order: 3, section: "Créez votre base de données vectorielle", function: chunk-index-and-retrieve, moves: ["Compare vector databases", "Compare chunking methods", "Build and query a FAISS index"]}
+    - {order: 4, section: "Evaluez et améliorez votre système RAG", function: evaluate-retrieval-and-generation, moves: ["Build a test dataset", "Compute retrieval metrics", "Compute generation metrics", "Inspect per-question failures", "Iterate and re-evaluate"]}
+  pedagogical_strengths:
+    - "A single municipal-assistant case connects document preparation, embeddings, indexing, retrieval, generation and evaluation."
+    - "The data-preparation chapter acknowledges mixed formats, including scanned PDFs and audio/video, rather than assuming clean text."
+    - "The chunking chapter compares recursive overlap, markup-based and semantic approaches and identifies their trade-offs."
+    - "The evaluation chapter explicitly separates retrieval metrics from generation metrics and recommends inspecting individual failures, not only averages."
+    - "The exercise-based structure asks learners to justify a chunking strategy and implement a document conversion pipeline."
+  pedagogical_limits:
+    - "The course sometimes describes embedding vectors as if their dimensions directly correspond to interpretable properties; dense embedding dimensions are generally learned latent coordinates, not one named feature per axis."
+    - "It groups BERT, GPT and Sentence-BERT as contextual or sentence embedding models; contextual token states and sentence-level embeddings are distinct interfaces, and GPT hidden states are not automatically sentence embeddings."
+    - "The claim that cosine similarity near 1 means semantic similarity and near 0 means dissimilarity is not a universal semantic calibration rule; interpretation depends on model, normalization, task and score distribution."
+    - "The FAISS example uses IndexFlatL2 but does not explain that it ranks by squared L2 distance; cosine similarity requires an appropriate normalization/index setup if that is the intended metric."
+    - "The displayed query example assigns query_embedding = embed_text rather than calling embed_text(query), so the code as printed does not create a query vector."
+    - "The semantic chunking pseudocode appears to append segments inside the sentence loop without a correct flush/reset structure; it requires correction before reproduction."
+    - "The Ragas code uses the legacy-style metric imports and evaluation API; current Ragas documentation marks the legacy metrics API for deprecation/removal and recommends the collections API."
+    - "The course's suggested generic target scores above 0.8 or 0.9 are not universal acceptance thresholds; metric calibration and application risk must determine thresholds."
+    - "No linked code, datasets, videos or notebooks were executed, and the course revision date differs between .edu and .com snapshots."
+  comparison:
+    dossier: "docs/source-reviews/openclassrooms-course-audit-2026-12.md"
+    canonical_graph: "data/computational-graph.yml"
+    canonical_routes: []
+    decision: "Use as a practical application-system case and a candidate source for a concise RAG evaluation perspective. The existing document-retrieval and RAG/memory pages already cover retrieval architecture and context transmission; the strongest remaining complement is response grounding/relevance evaluation and a concrete failure-diagnosis loop. Do not mix RAG evaluation with next-token scoring or the LLM's training loss."
+    structures_kept_separate:
+      - "OpenClassrooms RAG application pipeline"
+      - "LLM Lab document-retrieval model"
+      - "LLM Lab RAG/memory/context-transmission model"
+      - "LLM Lab token-level prediction, scoring and training computational spine"
+items:
+  - id: openclassrooms-rag-course:document-preparation-and-governance
+    kind: method
+    summary: "The course prepares mixed-format municipal documents for retrieval using PDF parsing, OCR for scans and speech-to-text for audio/video, then places acquisition, storage, processing and governance within a data lifecycle."
+    locator: {type: section, value: "Préparez vos données — Découvrez les différents types de données non structurées; Prenez en main les outils; Gérez le cycle de vie des données", label: "Préparez vos données"}
+    evidence:
+      kind: code-example
+      confidence: well-supported
+      scope: "Direct lesson text includes PyPDF2, PyMuPDF4LLM, MarkItDown, EasyOCR, GOT OCR, Whisper and a four-stage data lifecycle."
+      assumptions: ["The examples are illustrative course patterns, not validated recommendations for a production ingestion stack."]
+      limitations: ["The code and linked document archive were not downloaded or executed."]
+    technical_assessment: {status: partially-reviewed, rationale: "The source-preparation stages are clear; specific package/API versions and extraction quality were not validated.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do heterogeneous source files become structured, governable inputs for retrieval?"
+      explanatory_lens: "A municipal case moving from PDFs, scans and recordings to structured text."
+      teaching_form: ["pipeline", "tool-examples", "exercise"]
+      novelty: {level: moderate, rationale: "LLM Lab's RAG page focuses on the lifecycle after retrieval; this offers concrete multimodal ingestion examples."}
+      complementarity: {level: moderate, rationale: "It broadens the source side of the RAG pipeline but is application engineering rather than model internals."}
+      pedagogical_value: {level: moderate, rationale: "Useful for an optional end-to-end application example."}
+      applicability: {level: moderate, rationale: "Potential cross-link from the RAG application branch, not the main Transformer route."}
+      redundancy: {level: moderate, rationale: "The canonical retrieval lesson already describes parsing and chunking at a higher level."}
+      evidence_quality: {level: moderate, rationale: "Lesson text inspected; code, data and assets not executed."}
+    classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:document-parsing, method:ocr, method:speech-to-text, topic:data-governance], concept_ids: []}
+    candidate_destinations: {pages: [fr/document-retrieval, fr/rag-memory-boundaries], concepts: [], route_ids: []}
+    disposition: integrate-by-reference
+    disposition_rationale: "Retain as a practical source for ingestion examples; the existing retrieval page already owns the general pipeline and does not need to duplicate tool-by-tool instructions."
+
+  - id: openclassrooms-rag-course:chunking-and-vector-index
+    kind: implementation-pattern
+    summary: "The course compares recursive chunking with overlap, markup-based chunking and semantic chunking, then demonstrates embedding documents and searching a FAISS IndexFlatL2 index."
+    locator: {type: section, value: "Créez votre base de données vectorielle — Découpez vos données en petits bouts; Créez et interrogez l'index Faiss", label: "Créez votre base de données vectorielle"}
+    evidence:
+      kind: code-example
+      confidence: well-supported
+      scope: "Direct lesson text includes a 1000-character chunk with 200-character overlap, markup-based splitting, spaCy sentence-based splitting, Mistral embeddings and FAISS IndexFlatL2."
+      assumptions: ["The examples assume a compatible embedding model for both document and query vectors."]
+      limitations: ["The query example does not call embed_text(query); the semantic chunking pseudocode appears defective; no code was run."]
+    technical_assessment: {status: partially-reviewed, rationale: "The broad strategies are recognizable, but the code examples contain issues and version-sensitive dependencies.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do chunk boundaries and index choices affect which evidence a RAG system can retrieve?"
+      explanatory_lens: "Compare several chunking strategies and observe a simple dense vector index."
+      teaching_form: ["comparison-table", "code-example", "exercise"]
+      novelty: {level: moderate, rationale: "The current LLM Lab retrieval page covers chunking and retrieval families; the source adds a compact implementation exercise."}
+      complementarity: {level: moderate, rationale: "The course gives practical parameter values and trade-offs, but the examples need repair before reuse."}
+      pedagogical_value: {level: moderate, rationale: "Could help connect conceptual retrieval stages to a working application."}
+      applicability: {level: low, rationale: "No implementation should be copied until code and current APIs are verified."}
+      redundancy: {level: high, rationale: "The current document-retrieval page already explains the pipeline and retrieval evaluation at a more rigorous level."}
+      evidence_quality: {level: moderate, rationale: "Lesson code inspected as text, not executed."}
+    classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:chunking, ecosystem:faiss, method:dense-retrieval], concept_ids: []}
+    candidate_destinations: {pages: [fr/document-retrieval], concepts: [], route_ids: []}
+    disposition: clarify
+    disposition_rationale: "Use as a practical comparison reference only; correct the query embedding call, chunking routine and metric assumptions before any code reuse."
+
+  - id: openclassrooms-rag-course:rag-evaluation-dataset
+    kind: method
+    summary: "The course proposes an evaluation set that records each question, generated answer, retrieved contexts and a reference answer, with varied in-domain and out-of-scope questions."
+    locator: {type: section, value: "Evaluez et améliorez votre système RAG — Préparez vos données pour l'évaluation Ragas", label: "Préparez vos données pour l'évaluation Ragas"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Direct lesson text describes question, answer, contexts and ground_truth fields and recommends representative, complex and out-of-scope questions."
+      assumptions: ["The reference answers are authored and checked against the source documents."]
+      limitations: ["The example dataset is small and illustrative; no validation protocol or sampling strategy is fully specified."]
+    technical_assessment: {status: partially-reviewed, rationale: "The evaluation data model is a useful practical pattern; dataset coverage and reference quality need explicit governance.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "What evidence must be retained to diagnose whether a RAG pipeline retrieved the right material and generated a grounded answer?"
+      explanatory_lens: "A row-level evaluation record connecting question, answer, retrieved contexts and reference."
+      teaching_form: ["data-schema", "worked-example"]
+      novelty: {level: moderate, rationale: "The exact row schema is a practical addition to LLM Lab's existing conceptual separation of retrieval and transmission."}
+      complementarity: {level: high, rationale: "It connects the retrieval and generation stages to an inspectable evaluation artifact."}
+      pedagogical_value: {level: high, rationale: "It makes failure diagnosis concrete and reproducible in principle."}
+      applicability: {level: moderate, rationale: "Could support an optional applied RAG evaluation exercise."}
+      redundancy: {level: moderate, rationale: "The existing retrieval page has ranking metrics, but not this exact end-to-end evaluation row schema."}
+      evidence_quality: {level: high, rationale: "The lesson text and example fields were directly accessible."}
+    classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:rag-evaluation, method:evaluation-dataset], concept_ids: []}
+    candidate_destinations: {pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries], concepts: [], route_ids: []}
+    disposition: integrate
+    disposition_rationale: "Integrated into the existing bilingual Practice exercise as a metric-to-failure diagnostic; keep separate from token-level scoring."
+
+  - id: openclassrooms-rag-course:retrieval-and-generation-metrics
+    kind: method
+    summary: "The course separates retrieval-oriented context precision/recall from generation-oriented faithfulness and answer relevancy, using the same evaluation records to diagnose distinct failure modes."
+    locator: {type: section, value: "Evaluez et améliorez votre système RAG — Les métriques clés de Ragas", label: "Les métriques clés de Ragas"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Direct lesson text defines the four metric families and describes their role in diagnosing retrieval versus generation."
+      assumptions: ["Ragas metric implementations and field requirements vary by version."]
+      limitations: ["The lesson's simplified description of context precision omits its ranking-sensitive average-precision formulation; context relevancy is discussed but not included in the final metric list."]
+    technical_assessment: {status: partially-reviewed, rationale: "Current official Ragas documentation supports the four-way distinction but updates metric definitions and APIs; context precision is ranking-sensitive.", corroborating_sources: [ragas-official-evaluation-metrics-docs]}
+    pedagogical_assessment:
+      learner_question: "How can one tell whether a RAG failure originates in retrieval or in response generation?"
+      explanatory_lens: "A two-part diagnostic split between retrieved-context quality and answer grounding/relevance."
+      teaching_form: ["metric-table", "failure-diagnosis"]
+      novelty: {level: moderate, rationale: "LLM Lab already distinguishes retrieval and context transmission, but response-grounding metrics are not prominent in the inspected canonical pages."}
+      complementarity: {level: high, rationale: "The metrics connect retrieved evidence to the generated answer and provide a concrete diagnostic loop."}
+      pedagogical_value: {level: high, rationale: "This addresses a distinct application-level learner question without changing the model's internal computation."}
+      applicability: {level: high, rationale: "A short optional section in the RAG/memory deep dive is a plausible bounded integration."}
+      redundancy: {level: moderate, rationale: "Retrieval ranking metrics are already covered; generation faithfulness and answer relevance are a distinct evaluation target."}
+      evidence_quality: {level: high, rationale: "Direct lesson text was inspected and metric semantics were cross-checked against current Ragas documentation."}
+    classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:rag-evaluation, method:faithfulness, method:context-precision, method:context-recall], concept_ids: []}
+    candidate_destinations: {pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries], concepts: [], route_ids: []}
+    disposition: integrate
+    disposition_rationale: "Candidate for a concise RAG-system evaluation subsection or linked optional exercise, preserving the distinction from next-token scoring and training loss."
+
+  - id: openclassrooms-rag-course:rag-iteration-and-thresholds
+    kind: limitation
+    summary: "The course recommends comparing aggregate and per-question metric results, forming a targeted hypothesis, changing a component such as chunking, embedding model or prompt, and re-evaluating on the same test set."
+    locator: {type: section, value: "Evaluez et améliorez votre système RAG — Analysez les résultats; Le cycle d'itération", label: "Le cycle d'itération"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Direct lesson text gives a five-step evaluate/analyze/hypothesize/implement/re-evaluate loop and suggests generic scores above 0.8 or 0.9."
+      assumptions: []
+      limitations: ["The suggested generic thresholds are not justified as universal acceptance criteria; thresholds must be calibrated to metric, dataset, risk and task."]
+    technical_assessment: {status: partially-reviewed, rationale: "The iterative diagnostic method is sound as a teaching pattern; generic score thresholds and temperature advice are context-dependent.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How should evaluation results drive controlled improvements rather than one-off tuning?"
+      explanatory_lens: "A repeated diagnostic loop with per-question error inspection."
+      teaching_form: ["iteration-loop", "error-analysis"]
+      novelty: {level: moderate, rationale: "The loop is broadly familiar but the course applies it to retrieval and generation as separate components."}
+      complementarity: {level: high, rationale: "The exact diagnostic cycle can connect existing retrieval evaluation to end-to-end RAG application quality."}
+      pedagogical_value: {level: high, rationale: "It encourages controlled changes and inspection beyond average scores."}
+      applicability: {level: high, rationale: "Could accompany the proposed RAG evaluation subsection."}
+      redundancy: {level: moderate, rationale: "Existing retrieval material covers metrics but not this full RAG iteration loop."}
+      evidence_quality: {level: moderate, rationale: "The loop is explicit; suggested thresholds and temperature heuristics are not independently validated."}
+    classification: {primary_theme: inference-efficiency, tags: [topic:rag, method:error-analysis, method:iterative-evaluation], concept_ids: []}
+    candidate_destinations: {pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries], concepts: [], route_ids: []}
+    disposition: integrate
+    disposition_rationale: "Integrated into the existing bilingual Practice exercise as a per-case diagnostic loop, with explicit rejection of universal score thresholds."
