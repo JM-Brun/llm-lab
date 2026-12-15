@@ -10108,3 +10108,128 @@ sources:
       pages: [fr/context-engineering, en/context-engineering]
       concepts: [context-engineering]
       audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: pytorch-softmax-api
+    title: "Softmax"
+    creators: ["PyTorch contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html"
+    publisher: "PyTorch"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "PyTorch 2.14 documentation; stable alias resolved to 2.14 at inspection on 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:softmax, ecosystem:pytorch]
+      concept_ids: [softmax]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "API definition, output range and normalization equation"
+          - "Input/output shape and dim parameter semantics"
+          - "Documentation note recommending LogSoftmax for better numerical properties with NLLLoss"
+          - "Compared API semantics with the bilingual Probabilities lessons"
+        limitations:
+          - "The stable documentation URL resolved to the PyTorch 2.14 page in this inspection; no immutable source commit was pinned."
+          - "The implementation source, backend-specific kernels and runtime behavior were not inspected or executed."
+          - "No licence or figure reuse assessment was performed."
+    related:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: [softmax]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: pytorch-logsoftmax-api
+    title: "LogSoftmax"
+    creators: ["PyTorch contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.pytorch.org/docs/stable/generated/torch.nn.LogSoftmax.html"
+    publisher: "PyTorch"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "PyTorch 2.13 documentation; stable alias resolved to 2.13 at inspection on 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [mathematical-tools-geometry]
+      tags: [topic:log-softmax, topic:softmax, ecosystem:pytorch]
+      concept_ids: [softmax]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, theory]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "API definition as log of softmax and equivalent formula"
+          - "Input/output shape, dim parameter and output range"
+          - "Compared the documented operation with the bilingual Probabilities lessons"
+        limitations:
+          - "The stable documentation URL resolved to the PyTorch 2.13 page in this inspection; no immutable source commit was pinned."
+          - "The implementation source, backend-specific kernels and runtime behavior were not inspected or executed."
+          - "The page documents the mathematical/API contract, not a full derivation of the numerically stable implementation."
+          - "No licence or figure reuse assessment was performed."
+    related:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: [softmax]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: pytorch-numerical-accuracy-note
+    title: "Numerical accuracy"
+    creators: ["PyTorch contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html"
+    publisher: "PyTorch"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "PyTorch 2.15 documentation; stable alias resolved to 2.15 at inspection on 2026-12-15"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: mathematical-tools-geometry
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:numerical-accuracy, topic:floating-point, ecosystem:pytorch]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, implementation]
+      audiences: [practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Numerical-accuracy note structure and sections on floating-point behavior, TF32, reduced-precision GEMMs and scaled-dot-product attention"
+          - "Compared the note's actual scope with its use as a supplementary reference on the bilingual Probabilities lessons"
+        limitations:
+          - "The stable documentation URL resolved to the PyTorch 2.15 page in this inspection; no immutable source commit was pinned."
+          - "The note is broad numerical guidance and contains no direct softmax-specific section; it does not by itself establish the details of a stable softmax algorithm."
+          - "The full note and all device/backend-specific behavior were not exhaustively audited or reproduced."
+          - "No licence or figure reuse assessment was performed."
+    related:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: []
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
