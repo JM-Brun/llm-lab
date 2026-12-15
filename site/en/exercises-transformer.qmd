@@ -32,7 +32,7 @@ tags: ["type:exercise-collection", "destination:practice", "topic:exercise-trans
 
 ### Exercise — Read the original Transformer and compare it with GPT (TF-D) {#ex-transformer-original-diagram}
 
-**Preparation:** the [guided reading of the original diagram](transformer.qmd#read-the-original-transformer-diagram) and the [architecture comparison](transformer-architectures.qmd). This exercise checks your reading of the 2017 encoder–decoder Transformer and distinguishes it from decoder-only GPT.
+**Preparation:** the [guided reading of the original diagram](transformer-history.qmd#historical-transformer-diagram) and the [architecture comparison](transformer-architectures.qmd). This exercise checks your reading of the 2017 encoder–decoder Transformer and distinguishes it from decoder-only GPT.
 
 1. Describe the encoder and decoder stacks, identify the three attention sublayers, and indicate where the output scores are produced.
 2. For encoder–decoder attention, state where Q, K and V come from.
