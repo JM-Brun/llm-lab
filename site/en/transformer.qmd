@@ -103,6 +103,30 @@ The stack consists of blocks of the same general type, repeated in depth. Each b
 - **Multi-head self-attention:** each position aggregates information from positions permitted by the mask. In GPT, [causal masking](causal-masking.qmd) prevents access to future tokens. The projections that feed this computation are covered in [Q/K/V](queries-keys-values.qmd), followed by score computation and aggregation in [scaled dot-product attention](scaled-dot-product-attention.qmd).
 - **MLP (feed-forward network):** transforms each position independently, using parameters shared across positions. It provides a local nonlinear transformation without directly mixing positions.
 
+### What does “multi-head” mean?
+
+A head is one instance of the attention computation with its own learned projections. Starting from the same input states $X$, each head $h$ builds its queries, keys, and values, then computes its own aggregation:
+
+$$
+Z_h=
+\operatorname{softmax}
+\left(
+\frac{Q_hK_h^\top}{\sqrt{d_k}}+M
+\right)V_h.
+$$
+
+The $H$ heads work **in parallel** over the same accessible positions, but in distinct learned representation spaces. They are neither successive groups of tokens nor steps executed one after another. They can learn different compatibility patterns, although specialization is not guaranteed by the architecture alone.
+
+Their outputs are concatenated along the feature dimension, then an output projection mixes them:
+
+$$
+\operatorname{MHA}(X)
+=
+\operatorname{Concat}(Z_1,\ldots,Z_H)W_O.
+$$
+
+If each head produces $d_v$ components per position, concatenation has shape $T\times(Hd_v)$; $W_O$ projects it to the residual-stream width, usually $d_{model}$. Attention therefore first computes several distinct aggregations, and the output projection then allows them to be combined. The [block walkthrough](transformer-block-walkthrough.qmd) shows how this split is implemented in the project's code.
+
 Each sublayer is integrated into the **residual stream**: its correction is added to the flowing representation, and normalization accompanies the transformations. The exact order varies across architectures (pre-LN, post-LN, RMSNorm, and others). This lesson introduces their role; the [deep dive on contextualized representations](contextualized-representations-advanced.qmd) explains the sublayers, residual connections, and normalization in detail. The [block walkthrough](transformer-block-walkthrough.qmd), by contrast, focuses on the Python implementation.
 
 <span id="transformer-training-generation"></span>
