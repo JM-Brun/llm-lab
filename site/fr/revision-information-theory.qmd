@@ -46,9 +46,13 @@ La base du logarithme fixe l'unité : base 2 = bits ; logarithme naturel = nats.
 
 ## L'identité fondamentale
 
-```text
-H(q,p) = H(q) + D_KL(q || p)
-```
+\[
+\underbrace{H(q,p)}_{\text{coût moyen avec le modèle }p}
+=
+\underbrace{H(q)}_{\text{incertitude de la cible }q}
++
+\underbrace{D_{\mathrm{KL}}(q\|p)}_{\text{écart entre cible et modèle}}
+\]
 
 À cible q et contexte fixés, H(q) ne dépend pas des paramètres du modèle. Minimiser la cross-entropie revient donc à minimiser D_KL(q || p). Pour une cible one-hot, H(q)=0 : la cross-entropie devient exactement la NLL du token observé.
 
