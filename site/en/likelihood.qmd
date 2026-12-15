@@ -145,6 +145,12 @@ The same empirical mean cross-entropy can also be denoted by $\widehat H_{\mathr
 
 For a meaningful comparison, also fix the exact evaluated text and its normalization (spaces, punctuation, Unicode), tokenizer, included positions, and reduction convention. Two tokenizers may split the same text into different numbers and units of prediction: dividing by token count is therefore not enough to make their perplexities directly comparable. Bits per character or bits per byte can complement a per-token score when the text and counting convention are identical; they change the normalization, not the underlying distributions.
 
+::: {.callout-warning title="Test-set contamination"}
+Perplexity is informative about generalization only when the evaluated text was genuinely held out from training. If test sentences also occur in the training corpus, the model may assign them artificially high probabilities: measured test likelihood is inflated and perplexity is artificially low.
+
+Even without direct overlap, repeatedly checking the same test set while making changes can implicitly tune decisions to its characteristics. Use a development set for iteration and reserve the final test set for final evaluation. For public benchmarks that may have appeared in pretraining, and the broader overlap-checking protocol, see [Experimental evaluation](experimental-evaluation.qmd).
+:::
+
 ::: {.callout-warning title="Misconceptions"}
 - **“High likelihood proves the model is true.”** No: it indicates probabilistic fit to selected observations relative to a model, tokenizer, and data distribution.
 - **“Token probabilities are independent.”** They are conditional on the prefix; the product follows from the chain rule, not independence.
@@ -177,6 +183,7 @@ The next page decomposes this NLL at one target position and generalizes the one
 
 - [Goodfellow, Bengio, and Courville — *Deep Learning*, §5.5: Maximum Likelihood Estimation](https://www.deeplearningbook.org/contents/ml.html): a general mathematical treatment of likelihood, log-likelihood, and maximum-likelihood estimation. The autoregressive factorization above applies that general framework to token sequences.
 - [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.55.4)](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) — compares disjoint chunks with sliding windows and a configurable stride when scoring long sequences under a limited context window. The v4.55.4 example masks context-only targets and weights each window loss by its number of valid target tokens when aggregating perplexity; these code details are version-specific. Windowing changes the context available to each target, not the autoregressive chain rule.
+- [Jurafsky & Martin — *Speech and Language Processing*, 3rd edition (draft dated 19 August 2026), §§1.9.1 and 3.2](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — public-benchmark contamination, training/test overlap, perplexity bias, and the role of a development set.
 
 
 

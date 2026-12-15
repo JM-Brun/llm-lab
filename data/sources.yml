@@ -10952,3 +10952,46 @@ sources:
       pages: [en/tokenization-strategies, fr/tokenization-strategies]
       concepts: [token, tokenizer, tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, token-decoding, token-encoding, token-id, token-vocabulary, tokenizer-pipeline]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-reviews/tokenization-embeddings-source-collection.md, docs/source-reviews/tokenization-implementations-huggingface-tiktoken-minbpe-2026-11.md]
+
+  - id: jurafsky-martin-speech-language-processing-3e-draft-2026
+    title: "Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition with Language Models"
+    creators: ["Daniel Jurafsky", "James H. Martin"]
+    source_type: book
+    identifiers: {}
+    canonical_url: "https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf"
+    publisher: "Authors' online third-edition draft (Stanford University)"
+    publication_date: null
+    updated_date: "2026-08-19"
+    language: en
+    version: "Third edition draft dated 19 August 2026"
+    revision: null
+    licence: {identifier: "All rights reserved", url: "https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf", status: declared}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:language-modeling, topic:perplexity, topic:evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, pedagogy]
+      audiences: [learner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Official third-edition draft PDF, chapter 1 §1.9.1, pp. 26–27: public LLM benchmark contamination and reporting training overlap"
+          - "Chapter 3 §3.2, pp. 75–76: training/test separation, probability inflation, perplexity bias, repeated test use and development set"
+          - "Chapter 3 §3.3, pp. 76–77: relation between test-set probability and perplexity"
+          - "Existing bilingual likelihood pages and experimental-evaluation exercise checked"
+        limitations:
+          - "Only the cited sections were inspected; this is not a full-book scan."
+          - "The source is explicitly a third-edition draft dated 19 August 2026 and may change."
+          - "The contamination discussion is conceptual; it does not provide a complete method for detecting overlap with opaque modern pretraining corpora."
+          - "No text or figures were copied from the copyrighted draft."
+    related:
+      pages: [fr/vraisemblance, en/likelihood, fr/evaluation-experimentale, en/experimental-evaluation]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
