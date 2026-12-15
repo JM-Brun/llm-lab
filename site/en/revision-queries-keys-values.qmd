@@ -33,6 +33,8 @@ A=\operatorname{softmax}(S),\qquad
 O=AV.
 \]
 
+For one head and $T$ positions: $X\in\mathbb{R}^{T\times d_{model}}$; $Q,K\in\mathbb{R}^{T\times d_k}$; $V,O\in\mathbb{R}^{T\times d_v}$; $S$, $A$, and the optional mask $M$ have shape $T\times T$.
+
 $M$ denotes an optional mask. The key distinction is functional: Q and K determine the weights; V supplies the aggregated content. The full derivation is in the lesson on [scaled dot-product attention](scaled-dot-product-attention.qmd).
 
 ## What to remember {#revision-essentials}
