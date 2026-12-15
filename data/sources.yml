@@ -10734,3 +10734,91 @@ sources:
       pages: [fr/generation, en/generation]
       concepts: [token, autoregressive-generation]
       audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: andrej-karpathy-reproduce-gpt2-124m-video
+    title: "Let's reproduce GPT-2 (124M)"
+    creators: ["Andrej Karpathy"]
+    source_type: video
+    identifiers: {youtube: "l8pRSuU81PU"}
+    canonical_url: "https://www.youtube.com/watch?v=l8pRSuU81PU"
+    publisher: "YouTube"
+    publication_date: "2024-06-09"
+    updated_date: null
+    language: en
+    version: "Public video published 2024-06-09; approximately 4 h 01 min"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [architectures-mechanisms, inference-efficiency]
+      tags: [topic:pretraining, topic:training-loop, topic:gradient-accumulation, topic:mixed-precision, topic:flash-attention, topic:distributed-training, modality:video]
+      concept_ids: [pretraining, gradient, optimizer, training-loop]
+    metadata:
+      technical_level: advanced
+      contribution_types: [implementation, pedagogy, experiment]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Canonical YouTube URL resolved to Andrej Karpathy's video 'Let's reproduce GPT-2 (124M)', published 2024-06-09; this corrects the attribution in the original #86 mandatory-starting-point label ('Raschka video')."
+          - "Third-party timestamped English auto-transcript metadata and selected transcript passages sampled across the approximately 241-minute recording: checkpoint inspection, GPT implementation, single-batch overfit, training loop, mixed precision, FlashAttention, learning-rate scheduling, gradient accumulation, DDP and evaluation."
+          - "Compared the video contribution with the bilingual Gradients and Training loop lessons and Build G8/G9/A1 milestones."
+        limitations:
+          - "The audiovisual recording was not watched end-to-end; transcript text is third-party and automatically generated, so exact wording, completeness, slides, code demonstrations and visual teaching moves are not verified."
+          - "The transcript snapshot is hosted by a third-party GitHub repository; it is not an official transcript or a licence grant."
+          - "No linked code repository, training run, checkpoint, benchmark, hardware configuration or reported result was independently reproduced."
+          - "The source-reported FineWeb-Edu and HellaSwag results are not generalized; the speaker notes a distribution mismatch for the FineWeb-Edu comparison."
+          - "No licence or permission to reproduce video, transcript, figures, slides or code was established; link-only handling."
+    related:
+      pages: [fr/training-loop, en/training-loop, fr/gradients, en/gradients, fr/build-path, en/build-path]
+      concepts: [pretraining, gradient, optimizer, training-loop]
+      audit_records: [docs/source-reviews/karpathy-reproduce-gpt2-2026-12.md]
+
+  - id: rasbt-gpt2-from-scratch-pytorch-hf
+    title: "GPT-2 PyTorch — converted GPT-2 checkpoints"
+    creators: ["Sebastian Raschka"]
+    source_type: repository
+    identifiers: {huggingface: "rasbt/gpt2-from-scratch-pytorch"}
+    canonical_url: "https://huggingface.co/rasbt/gpt2-from-scratch-pytorch"
+    publisher: "Hugging Face"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "main branch; visible latest commit abbreviated 402728f at inspection (2026-12-15)"
+    revision: null
+    licence: {identifier: "MIT", url: null, status: declared}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:gpt-2, topic:pretrained-checkpoint, ecosystem:huggingface, modality:repository]
+      concept_ids: [pretraining]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, reproducibility]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Hugging Face model card and README: provenance statement, model configuration examples, checkpoint loading and generation usage"
+          - "Visible main-branch file inventory: four GPT-2 sizes (124M, 355M, 774M and 1,558M), each with .pth and .safetensors files; repository reports 25.4 GB total"
+          - "Visible model metadata declares MIT; file browser identifies pickle imports in .pth files and provides safetensors alternatives"
+          - "Compared the repository's stated usage with LLM Lab Build G9 and the still-partial A1 published-checkpoint validation"
+        limitations:
+          - "No checkpoint was downloaded, loaded or executed; no parameter-parity, tokenizer-compatibility or generation result was reproduced."
+          - "The visible revision is a moving main branch; the abbreviated commit identifier was not resolved to a full immutable revision."
+          - "The Hugging Face MIT metadata was recorded as declared, not independently verified against a repository licence file or the upstream model-weight terms."
+          - "The .pth pickle-import warning was observed, not subjected to a security audit; safetensors is available as an alternative."
+          - "The full repository is large; no model files, code, figures or README text are copied into LLM Lab."
+    related:
+      pages: [fr/build-path, en/build-path]
+      concepts: [pretraining]
+      audit_records: [docs/source-reviews/rasbt-gpt2-checkpoint-repository-2026-12.md]
+
