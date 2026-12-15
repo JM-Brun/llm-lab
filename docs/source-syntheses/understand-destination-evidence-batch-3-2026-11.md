@@ -54,6 +54,18 @@ The existing audit predates the explicit information / understanding / perspecti
 
 **Existing-value assessment:** the lesson already contains more than the minimum useful contributions: the shifted-target explanation of the diagonal, the pre-softmax normalization argument, a typed distinction among masks, and a model-level prefix-invariance test. No new concept, route step or page is warranted.
 
+## 2.1 Three-level editorial reading of causal masking (added 2026-12-15)
+
+The existing destination audit records five distinct contributions. Re-reading them through the information / understanding / perspective lens shows why the page's value is not merely the triangular diagram or the mask formula.
+
+| Level | Value present in the lesson | Perspective to preserve |
+|---|---|---|
+| **Information** | At query position $i$, causal attention permits keys at $j \leq i$ and blocks keys at $j > i$. The additive mask is applied to scores before softmax. Causal, padding, document-boundary and loss masks serve different purposes. | Preserve the exact indexing and the distinction between attention visibility and target inclusion. The diagonal is allowed because the input at position $i$ is available to predict the shifted target at $i+1$; it is not target leakage. |
+| **Understanding** | Masking before softmax excludes future positions from the normalized distribution. Zeroing weights after softmax without renormalization is not equivalent. A causal query can use every earlier position, not only the immediately previous token. Under fixed parameters and prefix, future-token changes must not affect already computed prefix outputs. | The learner can reconstruct causality as a constraint on information flow through the full computation, not merely as a triangular visual pattern. The prefix-invariance test is stronger than inspecting the attention mask alone because another path could otherwise leak future information. |
+| **Perspective** | The causal mask defines *what information is available to each prediction*, while the loss mask defines *which predictions contribute to the objective*. These are independent controls: an input token can remain visible to later positions even when its own target is ignored by the loss. | **Causality is an information-flow invariant, not a synonym for sequential computation or a generic “masking” operation.** Known training positions can still be computed in parallel; the mask constrains dependencies, while free-running generation is sequential because each selected token becomes part of the next prefix. Preserve this distinction across the causal-mask, Transformer, loss and generation lessons. |
+
+**Non-regression and placement:** the current FR/EN lesson and Practice companion already contain these distinctions, including the implementation/API qualification. Keep the mathematical definition, mask-type separation, prefix-invariance property and shifted-target explanation in Understand. Keep API-specific boolean-mask polarity and fully-masked-row behavior in the existing advanced implementation note. No new callout, page, concept or route edge is justified.
+
 ## 3. Cross-page decisions and boundaries
 
 - The Transformer overview owns the system-level path from input representations through blocks to logits. The Q/K/V and scaled-attention lessons own the detailed attention calculation; the causal-mask lesson owns the visibility constraint.
