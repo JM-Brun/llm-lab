@@ -206,7 +206,49 @@ Free-form generation remains better suited when questions or possible answers ar
 
 The right question is therefore not “which head is best?” but: **what output contract does the task require, and what protocol can measure its reliability, cost, and errors?**
 
+## 8. Beyond the controlled study: implementation and robustness
+
+Three later sources extend the picture from a controlled readout comparison to open implementation, operational evaluation, and benchmark robustness. Their results are complementary, not replications of one protocol.
+
+### An open implementation: Kev
+
+[Kev](https://github.com/jaredpalmer/kev) makes a typed-decision pipeline inspectable. Its documented family uses Qwen3.5-0.8B/4B/9B and Qwen3.8-27B. Smaller models use a rank-16 LoRA adapter and a pointer head on a frozen base; the 27B model fine-tunes the backbone. The readout scores the closing-token hidden state of each option against the final hidden state of its question, then applies softmax over that question's options.
+
+A key implementation detail is **question isolation**. The Qwen3.5/3.8 hybrid backbones include Gated DeltaNet recurrent layers that do not obey ordinary attention masks. Kev therefore evaluates each question as a separate row. The serving path computes the state once and reuses its cache; a simpler benchmark path repeats the state per question and is reported to match to fp32 rounding.
+
+Question isolation is not the same as **option-order invariance**. Kev documents optional controls: a symmetric permutation-KL training term and an option-isolation mode. Both are disabled by default; the latter is incompatible with the hybrid Gated DeltaNet backbones. Their availability in the code must not be attributed to a released checkpoint without checking its recorded training arguments.
+
+Kev also reports accuracy, Brier score, calibration error, confident errors, selective coverage at a fixed error budget, option-order sensitivity, and question isolation. Its headline new-source Jev comparison uses development splits, not the corresponding test splits. These distinctions matter when interpreting model cards.
+
+### Confidence is not a reliable fallback policy
+
+On the Banking77 test split (3,080 examples, 77 in-scope intents and no out-of-category examples), Hoang reports 81.1% accuracy for Jev 1.13.0 and 76.4% for Qwen3-Coder-Next-80B-A3B. This is a narrow comparison: one English dataset, one prompt per system, no unknown-class test, and different execution environments.
+
+The reported expected calibration error is 0.097. Among 1,516 cases with confidence exactly 1.00, 97.1% were correct—not 100%. The 0.7–0.9 confidence group averaged 0.81 confidence but only 53% accuracy. Confidence therefore cannot be read as a guarantee for an individual decision.
+
+The cascade experiment is a useful negative result. Routing lower-confidence cases to the tested Qwen fallback reduced total accuracy at every reported threshold. At the exact-1.00 threshold, Qwen fixed 84 Jev errors but introduced 211 errors on cases Jev had answered correctly. A gate may identify difficult cases without identifying a fallback that handles those cases well. Selective prediction must be evaluated end-to-end, including routing and fallback behavior.
+
+### Robustness to equivalent wording
+
+The Arize benchmark reports three different tasks: RAGTruth hallucination detection (2,675 rows), thirteen Phoenix evaluator suites (655 cases), and agent routing (52 decisions). These denominators and task definitions are different; their accuracy values must not be pooled into one score. The routing sample is too small for fine-grained ranking, and local latency measured on one MacBook Pro M4 Max is not directly comparable with hosted API latency.
+
+Its equivalent-polarity test is particularly informative. On the same 1,338 RAGTruth test rows, the benchmark reverses the question from “is every claim supported?” to “does the response contain an unsupported claim?”. Jev, Clef and OpenAI remain close to their original AUCs; Kev 9B falls from 0.85 to 0.54, while Liquid d1 falls from 0.92 to 0.17. This is a wording-robustness diagnostic, not a general paraphrase benchmark. It reveals a failure mode that ordinary held-out accuracy may miss.
+
+### Four properties that must remain separate
+
+The expanded evidence points to four distinct evaluation questions:
+
+1. **Question isolation:** can one question's result depend on other questions in the same prompt?
+2. **Option-order robustness:** does permuting the allowed options change the decision?
+3. **Wording or polarity robustness:** does a logically equivalent formulation preserve the result?
+4. **Calibration and selective utility:** do confidence estimates support the intended threshold, abstention, fallback, or human-escalation policy?
+
+These properties are not interchangeable. A model can isolate questions yet remain sensitive to option order; it can score well on ordinary accuracy yet fail under polarity reversal; and a calibrated score does not guarantee that a fallback improves end-to-end outcomes.
+
+The application still owns the decision policy: error costs, thresholds, abstention, deterministic checks, fallback behavior, and human escalation. A typed readout is an output interface, not a complete decision system.
+
 ## References and documentation limits
+
 
 - Rastogi, R. and Saravia, E., [*Small Heads, Strong Decisions: A Controlled Study of Typed-Decision Models*](https://arxiv.org/abs/2611.15592), arXiv:2611.15592, version 5, 1 December 2026. Primary source for definitions, architectures, and quantitative results.
 - Saravia, E., [*Analyzing Architecture Designs in Decision Models*](https://nlp.elvissaravia.com/p/analyzing-architecture-designs-in), DAIR.AI. Complementary framing source; its full body was not directly accessible during extraction. Experimental details on this page are therefore attributed to the research paper, not the summary.
