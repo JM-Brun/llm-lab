@@ -3503,20 +3503,14 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 /* Q/K/V carry the stable semantic colors. Scores, weights and outputs stay neutral:
    they are successive data objects, not additional semantic roles. */
 :root {
-  --llm-attn-score-accent: #64748B;
-  --llm-attn-score: #334155;
-  --llm-attn-score-tint: #F1F5F9;
-  --llm-attn-weight-accent: #64748B;
-  --llm-attn-weight: #334155;
-  --llm-attn-weight-tint: #F1F5F9;
-  --llm-attn-output-accent: #64748B;
-  --llm-attn-output: #334155;
-  --llm-attn-output-tint: #F1F5F9;
+  --llm-attn-result-accent: #64748b;
+  --llm-attn-result: #334155;
+  --llm-attn-result-tint: #f1f5f9;
 }
 
-.attn-score { color: var(--llm-attn-score); }
-.attn-weights { color: var(--llm-attn-weight); }
-.attn-output { color: var(--llm-attn-output); }
+.attn-score,
+.attn-weights,
+.attn-output { color: var(--llm-attn-result); }
 
 .attention-object-legend {
   display: flex;
@@ -3524,40 +3518,46 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
   gap: .55rem;
   margin: .8rem 0 1rem;
 }
-.attention-color-legend__item {
+.attention-object-legend__item {
   display: grid;
   gap: .12rem;
   min-width: 8.5rem;
   padding: .45rem .7rem;
-  border: 1px solid currentColor;
+  border: 1px solid var(--llm-attn-result-accent);
   border-left-width: 4px;
   border-radius: .45rem;
-  background: #fff;
+  background: var(--llm-attn-result-tint);
+  color: var(--llm-attn-result);
   line-height: 1.35;
 }
-.attention-color-legend__item small {
+.attention-object-legend__item small {
   color: #475569;
   font-size: .76rem;
 }
-.attention-color-legend__item.attn-score { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); }
-.attention-color-legend__item.attn-weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); }
-.attention-color-legend__item.attn-output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); }
 
-.meta-flow__result.attn-result--scores { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); }
-.meta-flow__result.attn-result--scores strong { color: #334155; }
-.meta-flow__result.attn-result--weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); }
-.meta-flow__result.attn-result--weights strong { color: #334155; }
-.meta-flow__result.attn-result--output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); }
-.meta-flow__result.attn-result--output strong { color: #334155; }
+.meta-flow__result.attn-result--scores,
+.meta-flow__result.attn-result--weights,
+.meta-flow__result.attn-result--output {
+  border-color: var(--llm-attn-result-accent);
+  background: var(--llm-attn-result-tint);
+  color: var(--llm-attn-result);
+}
+.meta-flow__result.attn-result--scores strong,
+.meta-flow__result.attn-result--weights strong,
+.meta-flow__result.attn-result--output strong { color: var(--llm-attn-result); }
 
-.pipeline-stepper .step-item.attn-step--scores { border-color: var(--llm-attn-score-accent); background: var(--llm-attn-score-tint); color: #334155; }
-.pipeline-stepper .step-item.attn-step--weights { border-color: var(--llm-attn-weight-accent); background: var(--llm-attn-weight-tint); color: #334155; }
-.pipeline-stepper .step-item.attn-step--output { border-color: var(--llm-attn-output-accent); background: var(--llm-attn-output-tint); color: #334155; }
+.pipeline-stepper .step-item.attn-step--scores,
+.pipeline-stepper .step-item.attn-step--weights,
+.pipeline-stepper .step-item.attn-step--output {
+  border-color: var(--llm-attn-result-accent);
+  background: var(--llm-attn-result-tint);
+  color: var(--llm-attn-result);
+}
 
 @media (max-width: 600px) {
-  .attention-color-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
-  .attention-color-legend__item { min-width: 0; padding: .4rem; font-size: .82rem; }
-  .attention-color-legend__item small { font-size: .68rem; }
+  .attention-object-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; }
+  .attention-object-legend__item { min-width: 0; padding: .4rem; font-size: .82rem; }
+  .attention-object-legend__item small { font-size: .68rem; }
 }
 
 
