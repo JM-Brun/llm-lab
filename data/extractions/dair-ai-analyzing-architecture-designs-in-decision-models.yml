@@ -1,0 +1,183 @@
+schema_version: 1
+source_id: dair-ai-analyzing-architecture-designs-in-decision-models
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "Title, subtitle and indexed opening summary of the DAIR.AI author-controlled mirror."
+      - "The indexed framing was cross-checked against the separate primary-study record, arXiv:2611.15592 v5."
+    inferred_elements:
+      - "The learner-facing progression is reconstructed only from the available opening summary; the full article structure and teaching sequence were not accessible."
+      - "Learning outcomes are inferred from the problem framing and the design dimensions named in the summary."
+  source_graph:
+    nodes:
+      - id: src-text-state
+        kind: input
+        description: "Unstructured text or state to be evaluated."
+        locator: "Title, subtitle and indexed opening summary"
+      - id: src-structured-question
+        kind: input
+        description: "One or more typed questions about the state."
+        locator: "Indexed opening summary"
+      - id: src-closed-options
+        kind: output-space
+        description: "Finite set of allowed answers associated with each question."
+        locator: "Indexed opening summary"
+      - id: src-language-model-backbone
+        kind: model-component
+        description: "Language-model backbone that encodes the state and structured questions."
+        locator: "Indexed opening summary"
+      - id: src-readout
+        kind: model-component
+        description: "Task-specific readout that scores the available options."
+        locator: "Indexed opening summary"
+      - id: src-option-distribution
+        kind: output
+        description: "Probability distribution over the options of each question."
+        locator: "Indexed opening summary"
+      - id: src-downstream-rule
+        kind: application
+        description: "Software rule or threshold that consumes a structured decision."
+        locator: "Indexed opening summary"
+    edges:
+      - from: src-text-state
+        type: encoded-with
+        to: src-language-model-backbone
+        inferred: true
+      - from: src-structured-question
+        type: encoded-with
+        to: src-language-model-backbone
+        inferred: true
+      - from: src-language-model-backbone
+        type: provides-representations-to
+        to: src-readout
+        inferred: true
+      - from: src-readout
+        type: produces-scores-over
+        to: src-closed-options
+        inferred: true
+      - from: src-option-distribution
+        type: consumed-by
+        to: src-downstream-rule
+        inferred: false
+    interpretation: "Partial editorial reconstruction from an indexed opening summary. The relations are source-local interpretations, not a formal graph supplied by the authors and not the canonical LLM Lab computational graph."
+  learning_outcomes:
+    - status: inferred
+      outcome: "Explain how a model can return a distribution over a finite answer space without generating a natural-language answer."
+      basis: "Inferred from the article's opening definition of typed-decision models."
+    - status: inferred
+      outcome: "Distinguish backbone choice, prompt regime and readout design as separate experimental variables."
+      basis: "Inferred from the study question stated in the indexed summary."
+  assumed_prerequisites:
+    - status: inferred
+      topic: "Basic understanding of language-model hidden states, output scores and probability distributions."
+      basis: "The summary uses backbone, readout and calibrated distribution without introductory definitions."
+  teaching_route:
+    - order: 1
+      section: "Title, subtitle and indexed opening summary"
+      function: problem-framing
+      moves:
+        - "Introduce software tasks that require structured judgements rather than free-form generation."
+        - "Frame the controlled comparison around backbone, prompt regime and readout choices."
+  pedagogical_strengths:
+    - "The available summary connects an architectural distinction to concrete software decisions and operational use cases."
+    - "It separates three design variables that are otherwise confounded when published systems are compared."
+  pedagogical_limits:
+    - "The full article body and its section sequence were not directly inspected."
+    - "The article summarizes the same empirical study as the primary paper and is not independent corroboration."
+    - "Figures, comments, linked resources and the complete author explanation remain uninspected."
+  comparison:
+    dossier: "docs/source-reviews/typed-decision-models-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: ["data/guided-route.yml"]
+    decision: "Phase A extraction only. This partial source model is a proposal for Phase B comparison; it does not authorize page, concept, route or computational-graph changes."
+    structures_kept_separate:
+      - "Partial source-local problem model"
+      - "Canonical concept graph"
+      - "Canonical computational graph"
+      - "Canonical learner routes and page navigation"
+
+items:
+  - id: dair-ai-analyzing-architecture-designs-in-decision-models:typed-decision-problem
+    kind: definition
+    summary: "Defines typed-decision models as systems that read unstructured text together with structured questions and return probability distributions over closed answer options, instead of generating a free-form textual answer."
+    locator:
+      type: section
+      value: "Title, subtitle and indexed opening summary"
+      label: "Typed-decision problem framing"
+    evidence:
+      kind: direct-statement
+      confidence: context-dependent
+      scope: "The available DAIR.AI opening summary and its description of structured decisions for software systems."
+      assumptions: []
+      limitations:
+        - "The LinkedIn article body and complete author-controlled mirror were not directly retrievable in this pass."
+        - "The primary paper is the stronger source for technical definitions and experimental details."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "The available summary was checked against the primary paper's introduction; no independent implementation or empirical verification was performed."
+    pedagogical_profile:
+      learner_question: "How can a language-model system answer a constrained question without generating a natural-language response?"
+      explanatory_lens: "Contrast a generative text interface with a task-specific distribution over a finite answer space."
+      teaching_form: [definition, architectural-contrast]
+      abstraction_level: intermediate
+      prerequisites: [language-model-backbone, hidden-state, logits, softmax]
+      distinctive_value: "Makes the output-interface distinction explicit and ties it to software that consumes structured decisions."
+      limitations:
+        - "The available excerpt is too short to assess the full article's explanation or examples."
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The distinction is explicit in the source but its status in the current bilingual logits lesson remains for Phase B comparison."}
+      complementarity: {level: uncertain, rationale: "The exact canonical lesson sections have not yet been compared in the integration phase."}
+      pedagogical_value: {level: moderate, rationale: "The contrast can help learners distinguish vocabulary prediction from task-specific option scoring."}
+      applicability: {level: moderate, rationale: "A bounded optional contrast in the output-head lesson is a candidate, not an accepted edit."}
+      redundancy: {level: uncertain, rationale: "The full current lesson comparison has not yet been performed."}
+      evidence_quality: {level: moderate, rationale: "The statement is present in the indexed author summary and is consistent with the primary paper, but direct article access was incomplete."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:typed-decision-models, topic:structured-prediction, topic:readout-head]
+      concept_ids: [output-projection, logits, softmax, next-token-prediction, contextualized-representation]
+    candidate_destinations:
+      pages: [fr/logits, en/logits, fr/probabilites, en/probabilities]
+      concepts: [output-projection, logits, softmax, next-token-prediction, contextualized-representation]
+
+  - id: dair-ai-analyzing-architecture-designs-in-decision-models:design-question
+    kind: question
+    summary: "Frames a practical design question: when structured judgements are required, how much effort should go into readout complexity and prompt layout, compared with the underlying language-model backbone?"
+    locator:
+      type: section
+      value: "Indexed opening summary"
+      label: "Question motivating the controlled comparison"
+    evidence:
+      kind: direct-statement
+      confidence: context-dependent
+      scope: "The study motivation as presented in the indexed DAIR.AI summary."
+      assumptions: []
+      limitations:
+        - "The article's complete narrative and any further pedagogical elaboration were not accessible."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "This records the source's framing question; the empirical answer belongs to the primary paper extraction."
+    pedagogical_profile:
+      learner_question: "Which design choice is responsible for a typed-decision model's observed performance and cost?"
+      explanatory_lens: "Treat backbone, prompt regime and readout as separate variables rather than comparing end-to-end systems with several simultaneous differences."
+      teaching_form: [research-question, controlled-comparison]
+      abstraction_level: intermediate
+      prerequisites: [backbone, prompt, readout-head]
+      distinctive_value: "Turns an architecture catalogue into a question about experimental identifiability and practical trade-offs."
+      limitations:
+        - "The indexed summary does not expose the complete article's teaching sequence."
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The framing isolates variables that are often confounded in cross-model comparisons."}
+      complementarity: {level: uncertain, rationale: "The exact overlap with existing LLM Lab explanations will be assessed in Phase B."}
+      pedagogical_value: {level: high, rationale: "It motivates why controlled experiments are needed before attributing gains to a particular head or prompt design."}
+      applicability: {level: moderate, rationale: "Could inform an optional case-study or experimental-design note without changing the core route."}
+      redundancy: {level: uncertain, rationale: "No canonical-page comparison has yet been completed."}
+      evidence_quality: {level: moderate, rationale: "The question is visible in the indexed author summary; the full article is only partially inspected."}
+    classification:
+      primary_theme: scale-research
+      tags: [method:controlled-comparison, topic:backbone-scaling, topic:readout-head]
+      concept_ids: [contextualized-representation, output-projection, held-out-evaluation]
+    candidate_destinations:
+      pages: []
+      concepts: [contextualized-representation, output-projection, held-out-evaluation]
