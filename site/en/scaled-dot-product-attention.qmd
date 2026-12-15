@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap orders QKᵀ scores, scaling, optional masking, softmax and V aggregation; Practice questions check the steps and limits of interpreting attention weights."
+      note: "The review reconstructs scores → scaling → mask → softmax over keys → aggregation, states tensor shapes and invariants; Practice checks computation, axes and limits of interpreting attention weights."
 tags: ["type:concept-lesson", "destination:understand", "topic:scaled-dot-product-attention", "level:core", "language:en", "status:published"]
 -->
 
@@ -106,7 +106,7 @@ The product $S=\textcolor{#075d65}{Q}\textcolor{#29478e}{K}^\top$ takes two matr
 <details class="attention-computation-step">
 <summary>2 — Scale the scores</summary>
 
-Divide each score by $\sqrt{d_k}$. Under the simplifying assumptions of centered, independent, unit-variance components, the variance of $q\cdot k$ grows proportionally to $d_k$; dividing by $\sqrt{d_k}$ brings that variance back to 1 and limits the risk of scores spreading too far for softmax. This factor does not guarantee freedom from saturation with learned projections: the [full derivation](attention-score-scaling.qmd#derive-variance) makes the assumptions and limits explicit. The input $S$ and the output $S'=S/\sqrt{d_k}$ both have shape $T\times T$.
+Divide each score by $\sqrt{d_k}$. If the components $q_i$ and $k_i$ are centered, unit-variance and independent within each pair, and those pairs are independent across dimensions, the variance of $q\cdot k$ grows proportionally to $d_k; dividing by $\sqrt{d_k}$ brings that variance back to 1 and limits the risk of scores spreading too far for softmax. This factor does not guarantee freedom from saturation with learned projections: the [full derivation](attention-score-scaling.qmd#derive-variance) makes the assumptions and limits explicit. The input $S$ and the output $S'=S/\sqrt{d_k}$ both have shape $T\times T$.
 
 </details>
 
