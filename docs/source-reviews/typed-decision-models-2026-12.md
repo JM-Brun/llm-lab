@@ -184,6 +184,17 @@ The resource retains the controlled five-readout comparison from Rastogi and Sar
 
 The synthesis distinguishes four evaluation properties: question isolation, option-order robustness, wording/polarity robustness, and calibration/selective utility. They are not collapsed into a single notion of reliability. Application thresholds, abstention, fallback and escalation remain policy decisions outside the readout itself.
 
+### Item-level editorial dispositions
+
+The extraction records distinguish what the page actually uses from material retained for later work:
+
+- **Kev:** pointer-head architecture, question isolation, evaluation metrics, calibration/selective coverage and option-order controls are retained as case-study evidence. Training-recipe details and long-document limitations are deferred.
+- **Hoang:** the typed-interface boundary, Banking77 comparison, confidence calibration, fallback-cascade result and experiment scope limitations are retained.
+- **Arize:** benchmark design, equivalent-polarity sensitivity and methodological caveats are retained. The detailed cross-model accuracy/cost/latency table and deployment recommendation are deferred.
+- **Rastogi–Saravia and DAIR.AI:** the opening framing, controlled readout comparison, cosine head, calibration, prompt-cost comparison, answer-code prior, backbone scaling, question-order caveat and missing matched generation baseline retain their previously recorded case-study/defer dispositions.
+
+The source catalogue links all five records to both language versions of the Deepen resource. Their integration status remains `partially-integrated`: this is a selected synthesis, not an exhaustive integration of every extracted item.
+
 ### Source status and limitations
 
 The five source records used by the resource are marked `partially-integrated`, not `integrated`. The source inspection remains partial; the article bodies for Towards Data Science and Arize were recovered from indexed copies, Kev was inspected statically at a pinned commit, and none of the reported experiments was independently reproduced. The DAIR.AI article remains framing, not independent empirical corroboration of the paper.
