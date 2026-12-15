@@ -1,0 +1,173 @@
+schema_version: 1
+source_id: jared-palmer-kev-github
+
+items:
+  - id: jared-palmer-kev-github:pointer-readout-architecture
+    kind: architecture
+    summary: "Kev reuses a causal Qwen language-model backbone in a prefill-only decision path. A pointer head scores each option's closing-token hidden state against the question's final-token hidden state; softmax normalizes the option scores."
+    locator:
+      type: section
+      value: "README.md, How It Works; docs/model-cards/kev-9b.md, Model details"
+      label: "Backbone and pointer-head architecture"
+    evidence:
+      kind: architecture-description
+      confidence: well-supported
+      scope: "Kev 1.0 documentation and the Kev-9B v2 model card at the inspected repository revision."
+      assumptions: []
+      limitations:
+        - "The documentation was inspected, but the model implementation and tensor-level execution were not independently audited."
+        - "The described pointer head is a task-specific readout; it is not the standard vocabulary LM head used for next-token generation."
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:decision-models, topic:pointer-head, topic:readout-head, ecosystem:qwen]
+      concept_ids: [contextualized-representation, output-projection, logits, softmax]
+    candidate_destinations:
+      pages: [fr/logits, en/logits]
+      concepts: [contextualized-representation, output-projection, logits, softmax]
+
+  - id: jared-palmer-kev-github:question-isolation-and-state-reuse
+    kind: mechanism
+    summary: "Kev represents each question as an independent row containing the shared state and that question. On Qwen3.5/3.8, whose Gated DeltaNet layers do not obey attention masks, this row-based execution enforces exact question isolation while the server reuses the computed state cache across questions. The benchmark forward path repeats the state per question and is reported to match the cached path to fp32 rounding."
+    locator:
+      type: section
+      value: "README.md, How It Works; tests/test_model.py"
+      label: "Question isolation on hybrid attention/DeltaNet backbones"
+    evidence:
+      kind: implementation-description
+      confidence: well-supported
+      scope: "The current Qwen3.5/3.8 Kev implementation as described by its README and parity-test reference."
+      assumptions: []
+      limitations:
+        - "The implementation and parity tests were not executed during this source scan."
+        - "Question isolation does not imply invariance to the order of options within an individual question."
+        - "The repository has an optional option_isolation mode for packed attention-only backbones, but it is disabled by default and rejected for hybrid Gated DeltaNet backbones."
+        - "The implementation differs from joint-prompt causal-attention approaches studied in earlier typed-decision work."
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [inference-efficiency]
+      tags: [topic:question-isolation, topic:state-reuse, topic:gated-deltanet]
+      concept_ids: [contextualized-representation]
+    candidate_destinations:
+      pages: [fr/logits, en/logits]
+      concepts: [contextualized-representation]
+
+  - id: jared-palmer-kev-github:training-recipe-and-data
+    kind: method
+    summary: "Kev-0.8B, 4B and 9B are trained from Qwen3.5 base models with rank-16 LoRA adapters and a pointer head, using cross-entropy over typed options. The documented base set combines public datasets with generated policy and rule examples, followed by task-specific document/skill stages. Kev-27B uses a post-trained Qwen3.8 base and full-weight fine-tuning instead of the adapter recipe."
+    locator:
+      type: section
+      value: "README.md, Training; docs/model-cards/kev-9b.md, Training procedure"
+      label: "Training data and model-family differences"
+    evidence:
+      kind: training-procedure
+      confidence: well-supported
+      scope: "The public training recipe and Kev-9B v2 model card."
+      assumptions: []
+      limitations:
+        - "The exact contents and licensing of every training dataset require per-manifest inspection."
+        - "Kev-27B starts from a post-trained base whose prior training data are not known to the repository author."
+        - "Reported training outcomes are not independently reproduced."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [method:lora, method:cross-entropy, topic:synthetic-data, topic:decision-models]
+      concept_ids: [cross-entropy, logits]
+    candidate_destinations:
+      pages: []
+      concepts: [cross-entropy, logits]
+
+  - id: jared-palmer-kev-github:benchmark-design-and-transfer-results
+    kind: benchmark
+    summary: "Kev publishes frozen evaluation suites with manifests and checksums, separates held-out examples from trained source families from transfer to never-trained sources, and reports accuracy, Brier score, calibration error, confident-error rate, selective coverage at a fixed error budget, option-order sensitivity and question isolation. Its README reports Jev only on development splits for the headline new-source comparison, not on the corresponding test split."
+    locator:
+      type: section
+      value: "README.md, Benchmarks and Models; docs/model-cards/kev-9b.md, Evaluation"
+      label: "Evaluation protocol and reported comparisons"
+    evidence:
+      kind: benchmark-methodology
+      confidence: context-dependent
+      scope: "The public Kev 1.0 benchmark descriptions and Kev-9B v2 model card."
+      assumptions: []
+      limitations:
+        - "The published scores are author-reported; no independent benchmark rerun was performed."
+        - "A Jev development score is not a matched Jev test result and must not be presented as one."
+        - "In-distribution held-out examples, held-out templates and genuinely new source families are different generalization regimes."
+        - "Accuracy, Brier score, ECE and coverage at a fixed error budget measure different properties."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:benchmark, topic:held-out-evaluation, topic:distribution-shift]
+      concept_ids: [held-out-evaluation, calibration]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, calibration]
+
+  - id: jared-palmer-kev-github:temperature-calibration-and-selective-use
+    kind: mechanism
+    summary: "Each Kev checkpoint stores a fitted temperature that is applied to its option scores at load time. Temperature scaling changes probability sharpness but not the winning option. The README reports different calibration procedures across model sizes and recommends validating thresholds on the user's own workload; even the stronger Kev checkpoints automate a smaller share of new-source decisions at a 5% error budget than Jev."
+    locator:
+      type: section
+      value: "README.md, Kev 1.0 and What to Expect; docs/model-cards/kev-9b.md, Calibration"
+      label: "Post-hoc temperature and selective decision coverage"
+    evidence:
+      kind: calibration-procedure
+      confidence: well-supported
+      scope: "The checkpoint temperatures and reported held-out calibration/coverage results."
+      assumptions: []
+      limitations:
+        - "A single temperature cannot repair all forms of miscalibration or change the ranking of options."
+        - "Calibration on selected held-out sources does not guarantee calibration after task or distribution shift."
+        - "A probability threshold must be validated for the target workload and its error costs."
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [method:temperature-scaling, topic:probability-calibration, topic:selective-prediction]
+      concept_ids: [calibration, softmax, sequential-decision-theory]
+    candidate_destinations:
+      pages: [fr/probabilites, en/probabilities]
+      concepts: [calibration, softmax, sequential-decision-theory]
+
+  - id: jared-palmer-kev-github:document-length-and-order-limitations
+    kind: limitation
+    summary: "Kev's serving limit of 65,536 state tokens is not the same as a validated context length or a training-length guarantee. The model cards distinguish trained lengths from measured accuracy retention. The repository also reports option-order sensitivity and weaker transfer on knowledge-heavy tasks, illustrating that structural question isolation does not guarantee semantic robustness."
+    locator:
+      type: section
+      value: "README.md, What to Expect and Limitations; docs/model-cards/kev-9b.md, Long documents and Limitations"
+      label: "Context, knowledge and order-sensitivity limits"
+    evidence:
+      kind: documented-limitation
+      confidence: well-supported
+      scope: "The model-family documentation and Kev-9B v2 model card."
+      assumptions: []
+      limitations:
+        - "The context-length measurements are model- and dataset-specific."
+        - "The documentation does not establish performance in languages other than English for the evaluated checkpoints."
+    classification:
+      primary_theme: scale-research
+      tags: [topic:context-length, topic:option-order, topic:distribution-shift]
+      concept_ids: [held-out-evaluation, calibration]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, calibration]
+
+  - id: jared-palmer-kev-github:option-order-robustness-controls
+    kind: mechanism
+    summary: "Kev separates question isolation from option-order robustness. Its training code can add a symmetric KL penalty between predictions under two option permutations (--perm_kl), but this objective defaults to zero. An optional option_isolation mode makes option spans independent sub-branches with shared position IDs, yielding permutation invariance by construction; it also defaults off and is rejected for hybrid Gated DeltaNet backbones. The released README still warns that option order can change answers."
+    locator:
+      type: section
+      value: "kev/train.py, permuted_copy and permutation_kl; --perm_kl and --option_isolation arguments; kev/model.py, encode and DecisionModel.__init__"
+      label: "Option-order robustness controls"
+    evidence:
+      kind: implementation-description
+      confidence: well-supported
+      scope: "The pinned repository implementation and command-line defaults."
+      assumptions: []
+      limitations:
+        - "The optional modes are not the default configuration."
+        - "The exact flags used to train each released checkpoint must be checked in that checkpoint's recorded training arguments; the README alone does not establish that permutation-KL was used."
+        - "option_isolation is unavailable for the current hybrid Gated DeltaNet backbones."
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:option-order, topic:permutation-invariance, method:symmetric-kl]
+      concept_ids: [held-out-evaluation, logits, calibration]
+    candidate_destinations:
+      pages: []
+      concepts: [held-out-evaluation, logits, calibration]

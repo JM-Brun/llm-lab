@@ -9407,3 +9407,146 @@ sources:
       concepts: [kv-cache, prefill, decode-step, quantization, inference-time-compute]
       audit_records: [docs/source-reviews/raschka-llm-memory-calculator-2026-12.md]
 
+  - id: jared-palmer-kev-github
+    title: "Kev: Small Jev-like decision models you can train and run yourself"
+    creators: ["Jared Palmer"]
+    source_type: repository
+    identifiers: {}
+    canonical_url: "https://github.com/jaredpalmer/kev"
+    publisher: "GitHub"
+    publication_date: null
+    updated_date: "2026-12-13"
+    language: en
+    version: "Kev 1.0 README and model cards"
+    revision: "3293aa87b21a121ea36939f684e740e9d1de9cc6"
+    licence: {identifier: "Apache-2.0", url: "https://github.com/jaredpalmer/kev/blob/3293aa87b21a121ea36939f684e740e9d1de9cc6/LICENSE", status: verified}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [inference-efficiency, probabilistic-foundations-training]
+      tags: [topic:decision-models, topic:typed-decisions, topic:pointer-head, topic:question-isolation, method:lora, ecosystem:qwen]
+      concept_ids: [contextualized-representation, output-projection, logits, softmax, calibration, held-out-evaluation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, implementation, experiment, benchmark]
+      audiences: [learner, practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "README at commit 3293aa87b21a121ea36939f684e740e9d1de9cc6"
+          - "Kev-9B model card and published model-family metrics"
+          - "Repository tree, source/evaluation directory structure, release and training documentation references"
+        limitations:
+          - "Static documentation inspection only; model code, training scripts, evaluation harness and serving paths were not exhaustively audited or executed."
+          - "Published results are author-reported; no independent training or benchmark reproduction was performed."
+          - "The main branch is mutable; the inspected revision is pinned above."
+          - "Dataset-specific licence and provenance details require inspection of the individual manifests and model cards before reuse."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Static inspection of kev/model.py: packed masks, causal row form, Gated DeltaNet detection, pointer head, state-prefix reuse and optional option-isolation path"
+          - "Static inspection of kev/train.py: cross-entropy, optional symmetric permutation-KL objective, option shuffling and training flags"
+          - "Static inspection of kev/metrics.py and scripts/calibrate_checkpoint.py: ECE, Brier, NLL, selective coverage, temperature fitting and held-out-pool safeguards"
+          - "Static inspection of kev/serve.py and tests/test_model.py for serving and parity claims"
+        limitations:
+          - "No repository code or tests were executed; smoke/model parity tests require checkpoints and external model downloads."
+          - "Optional option_isolation is disabled by default and is rejected for hybrid Gated DeltaNet backbones; do not describe it as the default behavior of current Kev checkpoints."
+          - "The optional permutation-KL loss defaults to zero; its use in a specific released checkpoint must be confirmed from that checkpoint's recorded training arguments."
+          - "No training or benchmark result was independently reproduced."
+    related:
+      pages: []
+      concepts: [contextualized-representation, output-projection, logits, softmax, calibration, held-out-evaluation]
+      audit_records: []
+
+  - id: nhu-hoang-jev-vs-llms-towards-data-science
+    title: "Jev vs. LLMs: When AI Moves from Generation to Decision-Making"
+    creators: ["Nhu Hoang"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://towardsdatascience.com/jev-vs-llms-when-ai-moves-from-generation-to-decision-making/"
+    publisher: "Towards Data Science"
+    publication_date: "2026-09-25"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training, architectures-mechanisms]
+      tags: [topic:decision-models, topic:jev, topic:banking77, topic:confidence-calibration, method:selective-prediction]
+      concept_ids: [calibration, held-out-evaluation, logits, softmax, sequential-decision-theory]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [experiment, benchmark, pedagogy]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Indexed article body and section structure, including the Banking77 experiment, confidence analysis and cascade experiment"
+          - "Search-indexed syndication copies used to recover the article text while the canonical Towards Data Science page was inaccessible"
+        limitations:
+          - "The canonical publisher page could not be retrieved directly; the text was reconstructed from indexed syndication copies and search excerpts."
+          - "The experiment is a single-author evaluation on one English dataset with no out-of-category examples, one Jev version and one Qwen comparator."
+          - "The remote Jev and locally run Qwen latency measurements are not a controlled hardware/network comparison."
+          - "No independent reproduction of the reported results was performed; figures remain author-reported."
+          - "Syndication copies are retrieval aids, not independent sources or proof of the publisher's full live page."
+          - "No article figures, code or data files were copied; reuse rights remain unknown."
+    related:
+      pages: []
+      concepts: [calibration, held-out-evaluation, sequential-decision-theory]
+      audit_records: []
+
+  - id: arize-decision-model-benchmark
+    title: "Decision model benchmark: Jev, Kev, Liquid d1, and more"
+    creators: ["Jim Bennett"]
+    source_type: benchmark
+    identifiers: {}
+    canonical_url: "https://arize.com/blog/decision-model-benchmark/"
+    publisher: "Arize"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "October 2026 article"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [inference-efficiency, probabilistic-foundations-training, architectures-mechanisms]
+      tags: [topic:decision-models, topic:benchmark, topic:hallucination-detection, topic:agent-routing, topic:prompt-robustness, topic:confidence-calibration]
+      concept_ids: [calibration, held-out-evaluation, sequential-decision-theory]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [benchmark, experiment]
+      audiences: [practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Indexed article body, model roster, evaluation protocol and reported result tables"
+          - "Three benchmark tasks: RAGTruth hallucination detection, Phoenix evaluator suites and agent tool/skill routing"
+          - "Counterfactual wording/polarity test on 1,338 RAGTruth cases"
+        limitations:
+          - "The canonical Arize page could not be opened directly; extraction relies on the indexed article result."
+          - "The benchmark is an industry evaluation, not a peer-reviewed controlled study; the full harness and raw case-level results were not independently inspected."
+          - "The local-versus-cloud latency comparison is intentionally split into conferences; local latency figures are specific to one MacBook Pro M4 Max."
+          - "The routing sample contains only 52 decisions, so one case changes accuracy by about two percentage points."
+          - "The OpenAI Decisions request representation differed from the other vendors' System One-style interfaces and may affect results."
+          - "No independent benchmark rerun was performed; all scores are reported by the article."
+    related:
+      pages: []
+      concepts: [calibration, held-out-evaluation, sequential-decision-theory]
+      audit_records: []
