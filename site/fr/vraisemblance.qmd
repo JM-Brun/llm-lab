@@ -177,7 +177,7 @@ La page suivante décompose cette NLL au niveau d'une position et généralise l
 ### Pour approfondir
 
 - [Goodfellow, Bengio et Courville — *Deep Learning*, §5.5 : Maximum Likelihood Estimation](https://www.deeplearningbook.org/contents/ml.html) : traitement mathématique général de la vraisemblance, de la log-vraisemblance et de l'estimation par maximum de vraisemblance. La factorisation autorégressive présentée ici applique ce cadre aux séquences de tokens.
-- [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.44)](https://huggingface.co/docs/transformers/v4.44.0/en/perplexity) — compare les fenêtres disjointes et les fenêtres glissantes à pas (*stride*) pour scorer de longues séquences avec une fenêtre de contexte limitée. La stratégie modifie le contexte effectivement disponible pour chaque cible, pas la règle de factorisation autorégressive ; les exemples de code sont liés à la version de Transformers documentée.
+- [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.55.4)](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) — compare les fenêtres disjointes et les fenêtres glissantes à pas (*stride*) pour scorer de longues séquences avec une fenêtre de contexte limitée. L'exemple v4.55.4 masque les cibles utilisées uniquement comme contexte et pondère les pertes de fenêtre par le nombre de tokens cibles valides lors de l'agrégation de la perplexité ; ces détails de code sont liés à la version documentée. Le fenêtrage modifie le contexte disponible pour chaque cible, pas la règle de factorisation autorégressive.
 
 
 

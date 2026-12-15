@@ -178,7 +178,7 @@ This page describes architectural principles, not one RAG implementation or a un
 
 The companion exercises help diagnose transmission boundaries and design a controlled experiment: [Exercises — RAG, memory, and document retrieval](exercises/rag-memory-boundaries.qmd).
 
-<details class="learning-resources">
+<details id="ares-evaluation-resource" class="learning-resources">
 <summary>Supplementary research resource</summary>
 <div class="learning-resources__content" markdown="1">
 
