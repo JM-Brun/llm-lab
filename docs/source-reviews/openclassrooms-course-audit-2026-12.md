@@ -310,3 +310,94 @@ The corresponding source records remain partially-scanned; only their integratio
 ## 11. Updated decision
 
 The best value of these two courses is now established as reinforcement and contrast, not missing core coverage. No learner-facing page edit is proposed. The remaining high-value OpenClassrooms work is to inspect the RAG implementation/evaluation lessons and determine whether they add a genuinely distinct application-evaluation perspective. The older NLP course (4470541) remains conditional on direct access and maintenance verification.
+
+
+## 12. RAG course: application pipeline and evaluation
+
+The RAG course has now been inspected beyond its overview. Direct lesson text was accessed for:
+- [Préparez vos données](https://openclassrooms.com/fr/courses/8532116-mettez-en-place-un-rag-pour-un-llm/8617513-preparez-vos-donnees);
+- [Transformez vos données textuelles en vecteur](https://openclassrooms.com/fr/courses/8532116-mettez-en-place-un-rag-pour-un-llm/8617514-transformez-vos-donnees-textuelles-en-vecteur);
+- [Créez votre base de données vectorielle](https://openclassrooms.com/fr/courses/8532116-mettez-en-place-un-rag-pour-un-llm/8617515-creez-votre-base-de-donnees-vectorielle);
+- [Evaluez et améliorez votre système RAG](https://openclassrooms.com/fr/courses/8532116-mettez-en-place-un-rag-pour-un-llm/8619049-evaluez-et-ameliorez-votre-systeme-rag).
+
+### 12.1 Document preparation: useful application breadth
+
+The data-preparation chapter includes PDF text extraction (PyPDF2, PyMuPDF4LLM, MarkItDown), OCR for scans (EasyOCR and GOT OCR), and speech-to-text transcription (Whisper). It then places acquisition, storage, processing and governance in a data lifecycle, explicitly mentioning privacy, security and GDPR.
+
+This is useful for showing that a RAG pipeline begins before embeddings: source format, extraction quality, structure, metadata and governance condition what can later be retrieved. It is an applied data-engineering perspective, not a new LLM-internal mechanism.
+
+### 12.2 Embeddings: an important interface distinction
+
+The vectorization lesson contrasts static word embeddings (Word2Vec/GloVe/FastText) with contextualized representations and sentence embeddings. It then demonstrates Sentence Transformers and Mistral embeddings, cosine similarity, MTEB model selection and a document-similarity exercise.
+
+Several statements need qualification:
+- BERT/GPT contextual token representations are not automatically sentence embeddings. Sentence-level embeddings require an explicit pooling/model/training contract; Sentence-BERT is designed for this use.
+- Embedding dimensions are not generally individually interpretable features corresponding one-to-one to properties of the original text.
+- A cosine score near 1 or near 0 is not a universal semantic threshold; interpretation depends on model, normalization, task and empirical score distribution.
+- A benchmark such as MTEB can narrow model choices, but it does not replace evaluation on the target corpus and query distribution.
+
+### 12.3 Chunking and vector index: practical material, code needs repair
+
+The vector-database chapter compares:
+- recursive character chunking with overlap (example: 1,000 characters, 200 overlap);
+- markup-based chunking for Markdown/HTML structure;
+- semantic chunking using NLP sentence boundaries.
+
+It then chooses FAISS, demonstrates Mistral document embeddings and a FAISS IndexFlatL2 index, and searches the top-k nearest documents. The exercise asks learners to justify and implement a chunking strategy.
+
+The chapter has useful implementation-level teaching material, but the inspected code should not be copied as-is:
+- the query example assigns the function itself (`query_embedding = embed_text`) rather than calling it with the query, so the printed code does not produce a query vector;
+- the semantic chunking snippet appears to append segments without correctly resetting/flushing its current buffer; verify and repair before reuse;
+- IndexFlatL2 ranks by L2 distance, not cosine similarity. If cosine is intended, the vector normalization and index metric must be made explicit;
+- the listed Mistral SDK version and imports are historical and require current compatibility checks.
+
+These are findings from the published lesson text, not from executing the code.
+
+### 12.4 RAG evaluation: the strongest contribution
+
+The Ragas lesson proposes one record per test case with:
+- question;
+- generated answer;
+- exact retrieved contexts supplied to the model;
+- reference answer / ground truth.
+
+It recommends representative and difficult questions, including out-of-scope queries. It then separates:
+- **retrieval:** context precision and context recall;
+- **generation:** faithfulness and answer relevancy.
+
+This makes the failure boundary visible: a system can retrieve poor evidence, or retrieve useful evidence but generate an answer that is ungrounded or irrelevant. The lesson also recommends inspecting per-question failures, not only average scores, and using a repeated evaluate → analyze → hypothesize → change → re-evaluate loop.
+
+The metric distinction is useful, but the lesson's definitions are simplified:
+- Current official Ragas documentation defines Context Precision as ranking relevant chunks above irrelevant ones, using a ranking-sensitive average-precision formulation; it is not merely the raw proportion of relevant information.
+- Context Recall evaluates whether relevant information from the reference is present in retrieved contexts.
+- Faithfulness measures whether response claims are supported by the supplied context; it is not a guarantee of truth outside that context.
+- Answer Relevancy measures the relation between answer and question; it is not factual correctness.
+- The course's suggested generic thresholds above 0.8 or 0.9 are not universal acceptance criteria.
+
+The code imports the older Ragas metrics API. The current official migration guidance recommends the collections-based API for new projects and documents deprecation/removal of the legacy API. The course code was not executed. The official verification pages are registered as [Ragas official evaluation metrics documentation](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/context_precision/) and its [legacy API migration guide](https://docs.ragas.io/en/stable/howtos/migrations/migrate_from_v03_to_v04/).
+
+### 12.5 Comparison with current LLM Lab
+
+The existing LLM Lab pages already cover much of the course's application architecture:
+- [Document retrieval](../../site/fr/document-retrieval.qmd) covers ingestion/parsing, chunking, lexical/dense/hybrid retrieval, reranking, candidate recall, ranking metrics (MRR/nDCG), latency and cost. It also explicitly states that RAG does not always require a vector database or embeddings.
+- [RAG, memory and context transmission](../../site/fr/rag-memory-boundaries.qmd) distinguishes available, stored, indexed, retrieved, transmitted and used information, and explains why retrieval alone does not make evidence available to the model.
+- The central computational spine keeps this application pipeline distinct from token-level next-token scoring, cross-entropy and parameter learning.
+
+The most promising complement is narrower: a concise application-level evaluation perspective connecting retrieved contexts to generated answer grounding and question relevance, supported by a small evaluation-record schema and per-case error-analysis loop. This is not the same as next-token likelihood/perplexity and must not be inserted into the model's training/scoring branch.
+
+### 12.6 Integration decision
+
+- Document extraction, chunking, FAISS and retrieval-family content: **already covered or link by reference**; do not duplicate the existing document-retrieval page.
+- Sentence embedding versus contextual token-state distinction: **clarify only if a concrete ambiguity remains**; the current LLM Lab representation pages already separate these objects.
+- RAG evaluation dataset, faithfulness and answer relevancy: **candidate for a bounded addition** to the RAG/memory deep dive or an optional applied exercise. Preserve the retrieval/generation distinction and qualify Ragas version/API.
+- The course's code examples: **do not reproduce without repair and current dependency verification**.
+
+A structured extraction has been created at `data/extractions/openclassrooms-rag-course.yml`. The OpenClassrooms RAG source remains `partially-scanned`, with integration status `reviewed`. The official Ragas documentation used to verify metric semantics/API status is registered separately as `ragas-official-evaluation-metrics-docs`.
+
+## 13. Current audit inventory
+
+- 8 OpenClassrooms course records from the discovery phase, with the RAG course now deeply inspected at selected lesson level.
+- 3 structured OpenClassrooms course extractions: Deep Learning, NLP and RAG.
+- 1 separate official Ragas documentation source used for technical verification.
+- No course is claimed fully scanned; media, full code execution, quizzes and all lessons remain outside the inspection boundary unless explicitly recorded.
+- No learner-facing page has been changed in this audit branch yet.
