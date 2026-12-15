@@ -87,6 +87,16 @@ items:
       assumptions: ["The displayed derivation concerns the layer formulation presented in this chapter."]
       limitations: ["No tensor-shape convention or numerical worked example is provided in the inspected text."]
     technical_assessment: {status: partially-reviewed, rationale: "The chain-rule derivation is internally consistent for the stated layer model.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do parameterized layer computations connect to the gradients used to train a network?"
+      explanatory_lens: "A scalar/vector layer example with explicit chain-rule derivatives."
+      teaching_form: ["equation", "worked-derivation"]
+      novelty: {level: low, rationale: "LLM Lab already teaches the chain rule, parameter gradients and embedding updates."}
+      complementarity: {level: moderate, rationale: "The source provides an alternative layer-level derivation that can be used by maintainers or as optional reinforcement."}
+      pedagogical_value: {level: moderate, rationale: "The equations are compact and make the weight matrix explicit."}
+      applicability: {level: low, rationale: "Adding it to the core path would duplicate the existing gradient lesson."}
+      redundancy: {level: high, rationale: "The current gradient lesson already covers the intended learning outcome."}
+      evidence_quality: {level: high, rationale: "The lesson text and equations were directly accessible."}
     classification: {primary_theme: probabilistic-foundations-training, tags: [topic:neural-networks, method:backpropagation, method:chain-rule], concept_ids: [gradient]}
     candidate_destinations: {pages: [], concepts: [gradient], route_ids: []}
     disposition: clarify
@@ -103,6 +113,16 @@ items:
       assumptions: ["The chapter discusses the simple RNN and its BPTT training procedure."]
       limitations: ["Its practical sequence-length discussion should not be generalized to all recurrent training implementations."]
     technical_assessment: {status: partially-reviewed, rationale: "The core BPTT description is useful; distinctions between full and truncated BPTT and architecture-specific sequence modeling should be made explicit.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "Why does recurrent computation need to be unrolled for gradient propagation, and what training difficulties follow?"
+      explanatory_lens: "A contrasting sequence architecture that makes temporal recurrence and shared weights explicit."
+      teaching_form: ["computational-graph", "architecture-comparison", "limitations"]
+      novelty: {level: moderate, rationale: "BPTT is not part of the central decoder-only Transformer computation explanation."}
+      complementarity: {level: high, rationale: "It provides a useful contrast with attention-based sequence interactions without changing the Transformer explanation."}
+      pedagogical_value: {level: moderate, rationale: "Could deepen architectural intuition for learners interested in sequence-model history."}
+      applicability: {level: moderate, rationale: "Suitable for optional deepening only, not a prerequisite."}
+      redundancy: {level: moderate, rationale: "Gradient propagation is already covered; the recurrent unrolling context is distinct."}
+      evidence_quality: {level: high, rationale: "The BPTT lesson text was directly accessible."}
     classification: {primary_theme: probabilistic-foundations-training, tags: [topic:rnn, method:bptt, method:gradient-clipping], concept_ids: [gradient]}
     candidate_destinations: {pages: [], concepts: [gradient], route_ids: []}
     disposition: case-study
@@ -119,6 +139,16 @@ items:
       assumptions: ["The statement is interpreted as a teaching simplification for the layer families in the course."]
       limitations: ["It is not a general specification of every modern neural-network operation."]
     technical_assessment: {status: partially-reviewed, rationale: "Preserve the useful compositional intuition but qualify the universal wording.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How can different layer families be composed into a larger neural architecture?"
+      explanatory_lens: "Modular composition and reuse of gradient-based training."
+      teaching_form: ["architecture-examples", "analogy"]
+      novelty: {level: low, rationale: "The LLM Lab Transformer block already presents a composition of specialized operations."}
+      complementarity: {level: moderate, rationale: "The LEGO analogy is a useful teaching move, but the layer simplification must be bounded."}
+      pedagogical_value: {level: moderate, rationale: "Useful as an intuitive explanation of architecture composition."}
+      applicability: {level: low, rationale: "No new page is needed; the canonical computational spine is more precise for Transformers."}
+      redundancy: {level: high, rationale: "The computational spine already expresses the composition of Transformer operations."}
+      evidence_quality: {level: high, rationale: "The lesson text was directly accessible; the universal phrasing is explicitly qualified."}
     classification: {primary_theme: architectures-mechanisms, tags: [topic:neural-networks, topic:architecture-composition], concept_ids: []}
     candidate_destinations: {pages: [], concepts: [], route_ids: []}
     disposition: clarify
