@@ -1878,23 +1878,19 @@ def render_global_conceptual_skeleton(
         if relation_type is None:
             continue
         arrow = "↔" if relation_type["direction"] == "symmetric" else "→"
-        source_link = (
-            f"[{escape_markdown_text(source['label'])}]"
-            f"(learning-map.html#{concept_fragment(source_id)})"
-        )
-        target_link = (
-            f"[{escape_markdown_text(target['label'])}]"
-            f"(learning-map.html#{concept_fragment(target_id)})"
-        )
+        source_href = escape(f"learning-map.html#{concept_fragment(source_id)}", quote=True)
+        target_href = escape(f"learning-map.html#{concept_fragment(target_id)}", quote=True)
+        source_link = f'<a href="{source_href}">{escape(source["label"])}</a>'
+        target_link = f'<a href="{target_href}">{escape(target["label"])}</a>'
         source_stage = escape(stages[source_index].compact_title or stages[source_index].title)
         target_stage_title = stages[target_index].compact_title or stages[target_index].title
         target_stage = escape(target_stage_title)
         rationale = relation.get("rationale") or relation_type["description"]
         bridge_lines.append(
-            f"- **{source_stage} · {source_link}** "
-            f"{escape_markdown_text(relation_type['label'])} {arrow} "
-            f"**{target_stage} · {target_link}** — "
-            f"{escape_markdown_text(rationale)}"
+            f"<li><strong>{source_stage} · {source_link}</strong> "
+            f"<em>{escape(relation_type['label'])}</em> {arrow} "
+            f"<strong>{target_stage} · {target_link}</strong> — "
+            f"{escape(rationale)}</li>"
         )
 
     if bridge_lines:
