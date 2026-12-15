@@ -162,6 +162,13 @@ Dans le GPT pédagogique NumPy de LLM Lab, la sortie du dernier bloc passe d’a
 
 La documentation [PyTorch — CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) précise que l'entrée attendue correspond à des logits non normalisés.
 
+### Cas avancé : un readout sur un ensemble d'options
+
+Le vecteur de taille vocabulaire décrit le contrat de sortie du GPT autorégressif. Certains modèles réutilisent un backbone de langage mais remplacent cette projection vocabulaire par une tête qui score les options d'une question, dans un espace de dimension $K_j$. Cette interface ne modifie pas le calcul canonique des logits du prochain token.
+
+- [Décisions typées : un readout spécialisé pour les LLM](typed-decision-models.qmd) — approfondissement facultatif sur les readouts de décision et leurs résultats expérimentaux.
+
+
 :::
 
 </details>
