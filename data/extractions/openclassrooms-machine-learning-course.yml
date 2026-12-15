@@ -15,7 +15,9 @@ pedagogical_model:
       - "The principal LLM Lab value is contrast and reinforcement of generalization/evaluation concepts, not a new technical mechanism."
   source_graph:
     nodes:
-      - {id: src-labelled-dataset, kind: data, description: "Labelled examples split into training and held-out evaluation subsets.", locator: "Abordez le domaine d'application du Machine Learning; Améliorez le modèle"}
+      - {id: src-labelled-dataset, kind: data, description: "Labelled examples available for model development and evaluation.", locator: "Abordez le domaine d'application du Machine Learning; Améliorez le modèle"}
+      - {id: src-training-subset, kind: data, description: "Training observations used to fit model parameters.", locator: "Améliorez le modèle"}
+      - {id: src-held-out-subset, kind: data, description: "Held-out observations used to estimate performance beyond the training sample.", locator: "Abordez le domaine d'application du Machine Learning; Améliorez le modèle"}
       - {id: src-predictive-model, kind: model, description: "A selected predictive model, illustrated by a decision-tree classifier.", locator: "Découvrez les notions de modèle et d'algorithme; Améliorez le modèle"}
       - {id: src-training-fit, kind: operation, description: "Fit model parameters on training observations.", locator: "Améliorez le modèle"}
       - {id: src-generalization-gap, kind: diagnostic, description: "Compare training and test performance to identify underfitting and overfitting.", locator: "Améliorez le modèle"}
@@ -23,9 +25,12 @@ pedagogical_model:
       - {id: src-regularization, kind: method, description: "Constrain model complexity through L1/L2 penalties or model-specific controls.", locator: "Augmentez la robustesse de vos modèles"}
       - {id: src-cross-validation, kind: method, description: "Rotate held-out folds to estimate performance and support hyperparameter selection.", locator: "Augmentez la robustesse de vos modèles"}
     edges:
-      - {from: src-labelled-dataset, type: split-into, to: src-training-fit}
+      - {from: src-labelled-dataset, type: partitioned-into, to: src-training-subset}
+      - {from: src-labelled-dataset, type: partitioned-into, to: src-held-out-subset}
+      - {from: src-training-subset, type: supplies-data-to, to: src-training-fit}
       - {from: src-training-fit, type: fits, to: src-predictive-model}
-      - {from: src-predictive-model, type: evaluated-by, to: src-generalization-gap}
+      - {from: src-predictive-model, type: evaluated-on, to: src-held-out-subset}
+      - {from: src-predictive-model, type: compared-across-splits-by, to: src-generalization-gap}
       - {from: src-hyperparameter-selection, type: selects, to: src-predictive-model}
       - {from: src-regularization, type: constrains, to: src-predictive-model}
       - {from: src-cross-validation, type: estimates, to: src-hyperparameter-selection}
