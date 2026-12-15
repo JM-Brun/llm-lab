@@ -43,6 +43,8 @@ Attention is not one indivisible operation: it is the sequence **scores → scal
 
 **First pass:** follow the transition from scores to weights, then from weights to the output. Keep these three objects distinct.
 
+**Review:** use the [computation spine, tensor shapes and invariants](revision-scaled-dot-product-attention.qmd#revision-essentials).
+
 **Go deeper:** the derivation of the scaling factor — why divide by $\sqrt{d_k}$ and what the argument does not guarantee — is developed in [Why scale attention scores?](attention-score-scaling.qmd); changing which positions are accessible before softmax is the role of [causal masking](causal-masking.qmd).
 :::
 
