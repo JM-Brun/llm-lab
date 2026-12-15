@@ -29,4 +29,4 @@ def test_entropy_stage_exposes_the_surprisal_to_entropy_chain(language: str) -> 
     assert entropy in stage
     assert relation in stage
     assert rationale in stage
-    assert f"revision-entropy.html" in stage
+    assert "revision-entropy.html" in stage
