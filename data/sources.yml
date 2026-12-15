@@ -9260,7 +9260,7 @@ sources:
   - id: sebastian-raschka-llm-memory-calculator-2026
     title: "LLM Memory Calculator"
     creators: ["Sebastian Raschka"]
-    source_type: interactive-tool
+    source_type: other
     identifiers: {}
     canonical_url: "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/"
     related_urls:
@@ -9269,15 +9269,15 @@ sources:
     publication_date: null
     updated_date: "2026-12-14"
     language: en
-    version: "Live calculator; accessed 2026-12-15"
+    version: "Live interactive calculator; accessed 2026-12-15"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: link-only, code: unknown, data: link-only}
     classification:
       primary_theme: inference-efficiency
       secondary_themes: [architectures-mechanisms, model-compression]
-      tags: [topic:model-memory, topic:kv-cache, topic:inference, topic:quantization, topic:long-context, modality:interactive-visualization]
-      concept_ids: [kv-cache, prefill, decode-step, quantization, inference-time-compute, grouped-query-attention, multi-head-latent-attention, mixture-of-experts]
+      tags: [topic:model-memory, topic:inference, topic:long-context, method:memory-estimation, modality:interactive-tool]
+      concept_ids: [kv-cache, prefill, decode-step, quantization, inference-time-compute]
     metadata:
       technical_level: intermediate
       contribution_types: [implementation, visualization, pedagogy]
