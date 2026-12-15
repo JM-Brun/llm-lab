@@ -178,6 +178,34 @@ Elle mesure la réduction d'incertitude sur $X$ apportée par l'observation de $
 
 L'analogie peut aider à poser une question — quelles positions sont utiles au calcul d'une représentation contextualisée ? — mais elle ne constitue pas une équivalence mathématique. Un poids élevé ne quantifie pas « la quantité d'information » fournie par un token et ne démontre pas une dépendance statistique ou une importance causale. Une carte d'attention ne suffit pas à établir une explication causale ou sémantique.
 
+## Un calcul complet sur deux positions {#exemple-numerique}
+
+Prenons une seule requête $q=(1,1)$ et deux positions accessibles, $A$ et $B$, avec :
+
+$$
+k_A=(1,1),\quad k_B=(0,0),\qquad
+v_A=(2,0),\quad v_B=(0,4).
+$$
+
+La dimension des clés est $d_k=2$. Pour cette requête, les produits scalaires donnent les scores bruts $(2,0)$. Après division par $\sqrt{2}$, on obtient $(\sqrt{2},0)\approx(1{,}414,0)$. Le softmax donne alors les poids :
+
+$$
+(a_A,a_B)=\operatorname{softmax}(\sqrt{2},0)
+\approx(0{,}804,0{,}196).
+$$
+
+La sortie de cette ligne est la somme pondérée des deux valeurs :
+
+$$
+\begin{aligned}
+o
+&=0{,}804(2,0)+0{,}196(0,4)\\
+&\approx(1{,}609,0{,}782).
+\end{aligned}
+$$
+
+On peut ainsi distinguer concrètement les trois objets : les **scores** comparent la requête aux clés, les **poids** répartissent la contribution entre les positions, et la **sortie** combine leurs valeurs. Il ne s'agit pas de choisir le token A : la valeur de B contribue encore à la seconde composante. Cet exemple numérique est le point de départ de l'[atelier d'intervention](#attention-intervention), qui permet ensuite de modifier séparément la requête, une clé, une valeur ou l'accès à B.
+
 ## Liens avec les autres concepts
 
 - La dérivation du facteur d'échelle et la simulation numérique de variance sont développées dans [Pourquoi mettre les scores à l'échelle ?](attention-score-scaling.qmd).
