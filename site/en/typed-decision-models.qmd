@@ -67,6 +67,20 @@ $$
 
 The most likely decision is the argmax, but the full distribution preserves information that the final choice alone would discard: the gaps between options and the model's uncertainty.
 
+```{mermaid}
+flowchart LR
+    A["State + question + options"] --> B["Prompt"]
+    B --> C["Language-model backbone"]
+    C --> D["Contextual hidden states"]
+    D --> E["Specialized readout"]
+    E --> F["K_j option logits"]
+    F --> G["Softmax / calibration"]
+    G --> H["Structured distribution"]
+    H --> I["Application policy"]
+```
+
+The diagram describes the functional contract. Depending on the readout, options are represented by token codes, hidden states of their spans, or pooled representations; the internal path is not identical across models.
+
 ## 2. Do not conflate two output spaces
 
 In canonical GPT, the final projection produces a logit for **every token in the vocabulary**. At a given position, the vector belongs to $\mathbb R^V$; softmax defines the next-token distribution.
@@ -178,7 +192,7 @@ Two readings are necessary:
 - **On the training-domain sources,** the five readouts are close: 81.3–82.0%. The cosine readout reaches accuracy comparable to the joint schema head with about 52 times fewer head parameters.
 - **On held-out sources,** the gaps are more visible. The LM-letter readout leads, largely because its uppercase answer codes match a prior learned during pretraining; replacing those codes with number words, lowercase letters, or symbols sharply reduces its advantage on Belebele.
 
-The study also compares prompt regimes while keeping the cosine head fixed: in this protocol, one joint prompt retains similar in-domain accuracy to one prompt per question, with a measured cost reduction on one H100. That gain should not be transferred uncritically to other hardware or sequence-length distributions. The observed question-order dependence under the joint prompt is a reminder that a shared pass can introduce unwanted interactions.
+The study also compares prompt regimes while keeping the cosine head fixed: in this protocol, one joint prompt retains similar in-domain accuracy to one prompt per question. The cost table reports 6.4 ms per row and 6.9 GPU-hours for the cosine readout with a joint prompt; the three readouts evaluated in their native one-question-per-prompt regime range from 9.4 to 9.9 ms per row and from 17.4 to 17.8 GPU-hours. These measurements use one H100 and length-sorted batches; they are not universal speedup factors. The observed question-order dependence under the joint prompt is a reminder that a shared pass can introduce unwanted interactions.
 
 Finally, moving from Qwen3-0.6B to Qwen3-4B improves accuracy by about 4 points *in-domain* and 11 points *held-out* in the studied protocol. This supports the idea that the backbone can matter more than readout complexity in this experiment; it is not a universal scaling law. The 27B model's results use a different data mix and training setup, so they are not a direct extension of the controlled five-head comparison.
 
