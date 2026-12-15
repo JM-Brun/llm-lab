@@ -93,6 +93,16 @@ items:
       assumptions: []
       limitations: ["The individual Bag-of-Words and TF-IDF lesson bodies were not captured in this extraction."]
     technical_assessment: {status: partially-reviewed, rationale: "The distinction is supported by the course's own description; a full lesson-level assessment remains open.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do document-level sparse text vectors differ from the discrete IDs consumed by a language model?"
+      explanatory_lens: "A contrast between document-term feature vectors and token-sequence encodings."
+      teaching_form: ["contrast-table"]
+      novelty: {level: moderate, rationale: "The distinction is not novel, but the course gives a concrete conventional NLP baseline."}
+      complementarity: {level: moderate, rationale: "Could help prevent conflating TF-IDF with tokenizer IDs; current language-representation pages already make the latter distinction."}
+      pedagogical_value: {level: moderate, rationale: "Useful for learners arriving from classical NLP."}
+      applicability: {level: moderate, rationale: "Best as a short optional contrast, not a required step."}
+      redundancy: {level: high, rationale: "The core token-ID versus vector distinction is already explained in LLM Lab."}
+      evidence_quality: {level: moderate, rationale: "Course overview and one selected lesson were inspected; the dedicated BoW/TF-IDF lesson bodies were not."}
     classification: {primary_theme: text-tokenization, tags: [topic:nlp, method:bag-of-words, method:tf-idf], concept_ids: []}
     candidate_destinations: {pages: [], concepts: [], route_ids: []}
     disposition: clarify
@@ -109,6 +119,16 @@ items:
       assumptions: ["The exact vector space and vocabulary depend on the trained model."]
       limitations: ["Similarity is not a universal measure of meaning; interpretation depends on model, corpus and task."]
     technical_assessment: {status: partially-reviewed, rationale: "The general distinction is sound; claims of universality and corpus independence in the lesson are overgeneralized and recorded separately.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "Why is a static word vector not the same object as a Transformer contextualized state?"
+      explanatory_lens: "Historical and representational contrast between lexical vectors and contextual states."
+      teaching_form: ["comparison", "worked-neighbour-examples"]
+      novelty: {level: low, rationale: "The static/contextual distinction is already present in the LLM Lab Deepen material."}
+      complementarity: {level: moderate, rationale: "The course supplies concrete Gensim examples and corpus caveats, but the canonical page already covers the conceptual distinction."}
+      pedagogical_value: {level: moderate, rationale: "Can reinforce the distinction for learners with classical NLP background."}
+      applicability: {level: moderate, rationale: "Optional reference or source link; no new core lesson needed."}
+      redundancy: {level: high, rationale: "The existing Deepen page already covers static vectors, CBOW/Skip-gram and contextualization."}
+      evidence_quality: {level: moderate, rationale: "Direct lesson text inspected; technical claims about universality require correction."}
     classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, method:word2vec, method:glove, method:fasttext], concept_ids: []}
     candidate_destinations: {pages: [], concepts: [], route_ids: []}
     disposition: clarify
@@ -125,6 +145,16 @@ items:
       assumptions: ["The results depend on corpus preprocessing, model initialization, library version and training configuration."]
       limitations: ["The linked dataset and code were not downloaded or executed; reproducibility and current Gensim compatibility are unverified."]
     technical_assessment: {status: partially-reviewed, rationale: "The experiment is inspectable at lesson-text level but has not been reproduced.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How do corpus choice and Word2Vec hyperparameters change learned lexical neighbourhoods?"
+      explanatory_lens: "A small reproducible training experiment with visible hyperparameter changes."
+      teaching_form: ["code-experiment", "parameter-variation", "nearest-neighbour-inspection"]
+      novelty: {level: high, rationale: "The Shakespeare/Gensim exercise is a concrete training experiment not currently in the main GPT Build."}
+      complementarity: {level: moderate, rationale: "It illustrates a different objective and static lexical representations, but does not directly build a GPT."}
+      pedagogical_value: {level: moderate, rationale: "Could make corpus and objective dependence tangible for an optional NLP lab."}
+      applicability: {level: low, rationale: "Would add a separate environment and objective; no learner demand has been demonstrated."}
+      redundancy: {level: moderate, rationale: "Some Build ideas about parameter learning and embedding tables overlap, but Word2Vec training is a distinct task."}
+      evidence_quality: {level: moderate, rationale: "Code and parameters are visible in lesson text but the dataset and experiment were not executed."}
     classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, method:word2vec, ecosystem:gensim], concept_ids: []}
     candidate_destinations: {pages: [], concepts: [], route_ids: []}
     disposition: experiment
@@ -141,6 +171,16 @@ items:
       assumptions: []
       limitations: ["The course does not provide a complete evaluation protocol, uncertainty analysis or benchmark design."]
     technical_assessment: {status: partially-reviewed, rationale: "The distinction is useful but would need more rigorous operationalization before teaching it as an evaluation framework.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "How should one evaluate whether a lexical embedding space is useful?"
+      explanatory_lens: "Contrast intrinsic geometric/lexical checks with downstream-task evaluation."
+      teaching_form: ["conceptual-distinction"]
+      novelty: {level: moderate, rationale: "This evaluation distinction is specific to lexical embeddings and differs from language-model likelihood."}
+      complementarity: {level: moderate, rationale: "Could enrich evaluation literacy, but the current LLM evaluation route addresses a different object."}
+      pedagogical_value: {level: moderate, rationale: "Useful if the project adds an optional comparison of representation evaluation methods."}
+      applicability: {level: low, rationale: "No immediate destination is justified in the core LLM route."}
+      redundancy: {level: moderate, rationale: "General evaluation principles exist, but this exact lexical-embedding framing is not currently a core lesson."}
+      evidence_quality: {level: moderate, rationale: "Direct lesson text inspected; no full evaluation protocol or benchmark is supplied."}
     classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, method:intrinsic-evaluation, method:extrinsic-evaluation], concept_ids: []}
     candidate_destinations: {pages: [], concepts: [], route_ids: []}
     disposition: link
@@ -157,6 +197,16 @@ items:
       assumptions: []
       limitations: ["The lesson's phrase 'universal' is inconsistent with its own corpus-bias discussion."]
     technical_assessment: {status: partially-reviewed, rationale: "The limitation is useful; fastText's n-gram mechanism is summarized at a high level.", corroborating_sources: []}
+    pedagogical_assessment:
+      learner_question: "What do static word embeddings fail to represent, and how do corpus and vocabulary choices matter?"
+      explanatory_lens: "Limits of fixed lexical vectors: corpus bias and OOV handling."
+      teaching_form: ["limitations", "concrete-examples"]
+      novelty: {level: low, rationale: "Corpus dependence and static-vector limitations are already treated in the LLM Lab Deepen material."}
+      complementarity: {level: moderate, rationale: "The Alexis/corpus and OOV examples offer a concrete teaching lens."}
+      pedagogical_value: {level: moderate, rationale: "Useful as an example or source note, but not a missing core concept."}
+      applicability: {level: moderate, rationale: "Could be linked from the static-embedding discussion if a specific example is desired."}
+      redundancy: {level: high, rationale: "The canonical Deepen discussion already explains corpus dependence and the limits of static vectors."}
+      evidence_quality: {level: moderate, rationale: "Direct lesson text inspected; fastText details came from indexed chapter text."}
     classification: {primary_theme: text-tokenization, tags: [topic:word-embeddings, topic:oov, method:character-ngrams], concept_ids: []}
     candidate_destinations: {pages: [], concepts: [], route_ids: []}
     disposition: clarify
