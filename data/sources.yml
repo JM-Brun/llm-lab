@@ -9374,7 +9374,7 @@ sources:
     publication_date: null
     updated_date: null
     language: fr
-    version: "Course overview and prerequisites inspected 2026-12-15"
+    version: "Course overview plus selected generalization, regularization and cross-validation lessons inspected 2026-12-15"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
@@ -9388,19 +9388,31 @@ sources:
       contribution_types: [theory, pedagogy]
       audiences: [beginner, learner]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
         inspected_scope:
           - "Course overview, declared outcomes, prerequisites and required tools"
         limitations:
-          - "Individual chapters, exercises, quizzes, notebooks and videos were not inspected."
+          - "Other lessons, quizzes and notebooks were not exhaustively inspected or executed."
+          - "The selected notebook/code examples were not reproduced."
+          - "No reuse licence was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Lesson 'Abordez le domaine d'application du Machine Learning': model/algorithm distinction, supervised/unsupervised learning and train/test evaluation."
+          - "Lesson 'Améliorez le modèle': bias, overfitting, decision-tree depth sweep and training/test scores."
+          - "Lesson 'Augmentez la robustesse de vos modèles': Ridge/Lasso regularization, K-fold cross-validation and GridSearchCV."
+        limitations:
+          - "The other course lessons and the notebooks were not exhaustively inspected or executed."
+          - "The lesson uses an oversimplified distribution-similarity assumption and does not develop grouped, temporal or nested cross-validation."
+          - "The final untouched test-set protocol after hyperparameter selection is not made explicit."
           - "No reuse licence was established."
     related:
-      pages: []
+      pages: [fr/training-loop, en/training-loop, fr/evaluation-experimentale, en/evaluation-experimentale]
       concepts: []
-      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-machine-learning-course.yml]
 
   - id: openclassrooms-data-science-iot-course
     title: "Découvrez la science des données pour les objets connectés"
@@ -9412,7 +9424,7 @@ sources:
     publication_date: null
     updated_date: "2025-01-23"
     language: fr
-    version: "Course overview and full table of contents inspected 2026-12-15"
+    version: "Course overview, full table of contents and selected PCA lesson inspected 2026-12-15"
     revision: null
     licence: {identifier: null, url: null, status: unknown}
     reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
@@ -9426,7 +9438,7 @@ sources:
       contribution_types: [theory, mathematical-derivation, implementation, pedagogy]
       audiences: [learner, practitioner]
     scan_status: partially-scanned
-    integration_status: not-reviewed
+    integration_status: reviewed
     scan_history:
       - accessed_at: "2026-12-15"
         status: partially-scanned
@@ -9435,12 +9447,22 @@ sources:
           - "Course-level description of PCA, discriminant analysis, feature engineering and raw-signal deep learning"
           - "Course-level description of interactive Jupyter notebooks and final embedded-activity prototype"
         limitations:
-          - "Individual lesson bodies, notebooks, quizzes, figures, videos and datasets were not inspected or executed."
+          - "Other individual lesson bodies, notebooks, quizzes, figures, videos and datasets were not inspected or executed."
+          - "No reuse licence for text, figures, video, code or data was established."
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Accessible indexed lesson text for 'Comprenez l'analyse en composantes principales': covariance/correlation matrices, eigenvalues/eigenvectors, explained variance, factor maps and standardization."
+          - "Compared the selected lesson against LLM Lab embedding-space, contextualized-representations and training/evaluation pages."
+        limitations:
+          - "Direct lesson-page rendering was unavailable; the review used indexed lesson text."
+          - "Some mathematical symbols in the indexed text are missing or malformed."
+          - "The video, figures, notebook and dataset were not inspected or executed."
           - "No reuse licence for text, figures, video, code or data was established."
     related:
-      pages: []
+      pages: [fr/embedding-space, en/embedding-space]
       concepts: []
-      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md]
+      audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-iot-data-science-course.yml]
 
   - id: openclassrooms-rag-course
     title: "Mettez en place un RAG pour un LLM"
