@@ -270,6 +270,7 @@ def test_conceptual_route_skeleton_has_responsive_and_accessible_visual_hierarch
     )
     assert ".conceptual-route-input" in styles
     assert ".conceptual-route-branches > ul" in styles
+    assert ".conceptual-route-branches ul ul" in styles
     assert "@media (max-width: 900px)" in styles
     assert "@media (max-width: 600px)" in styles
     assert "grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));" in styles
