@@ -946,6 +946,50 @@ sources:
       concepts: [contextualized-representation]
       audit_records: [docs/source-reviews/tokenization-embeddings-source-migration-map-2026-11.md, docs/source-reviews/tokenization-embeddings-source-collection.md, docs/source-reviews/sentence-transformers-similarity-api-2026-11-19.md]
 
+  - id: openai-gpt2-byte-level-bpe-encoder-2019
+    title: "GPT-2 byte-level BPE encoder"
+    creators: ["OpenAI"]
+    source_type: repository
+    identifiers: {}
+    canonical_url: "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/encoder.py"
+    publisher: "OpenAI / GitHub"
+    publication_date: null
+    updated_date: "2024-01-26"
+    language: en
+    version: "Pinned repository revision 9b63575ef42771a015060c964af2c3da4cf7c8ab"
+    revision: 9b63575ef42771a015060c964af2c3da4cf7c8ab
+    licence: {identifier: "Modified MIT", url: "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/LICENSE", status: verified}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [topic:tokenization, method:bpe]
+      concept_ids: [token, tokenizer, tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, token-decoding, token-encoding, token-id, token-vocabulary, tokenizer-pipeline]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tokenization-embeddings]
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Pinned revision 9b63575ef42771a015060c964af2c3da4cf7c8ab, src/encoder.py: bytes_to_unicode, regex pre-tokenization, encode/decode and loading of encoder.json/vocab.bpe"
+          - "Pinned repository LICENSE: Modified MIT terms"
+          - "Existing bilingual tokenization-strategies examples and source-collection audit checked"
+        limitations:
+          - "Static source inspection only; encoder.py was not executed and no upstream tests were run."
+          - "The encoder.json vocabulary and vocab.bpe merge file were not independently inspected; only their loading interface was reviewed."
+          - "The repository exposes encoding/decoding with fixed pretrained vocabulary and merge ranks, not the original tokenizer-training run."
+          - "The repository is archived; this record describes the pinned GPT-2 implementation, not every later GPT tokenizer."
+          - "The code licence is verified at repository level; separate data/model-file rights were not independently audited."
+    related:
+      pages: [en/tokenization-strategies, fr/tokenization-strategies]
+      concepts: [token, tokenizer, tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, token-decoding, token-encoding, token-id, token-vocabulary, tokenizer-pipeline]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-reviews/tokenization-embeddings-source-collection.md, docs/source-reviews/tokenization-implementations-huggingface-tiktoken-minbpe-2026-11.md]
+
   - id: openai-tiktoken-educational-bpe
     title: "tiktoken educational BPE module"
     creators: ["OpenAI"]
