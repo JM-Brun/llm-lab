@@ -30,6 +30,44 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-transformer"
 - L’auto-attention combine de l’information entre positions. Le MLP transforme séparément l’état de chaque position. Les connexions résiduelles et la normalisation accompagnent ces transformations.
 - La tête de sortie projette les états finaux en logits sur le vocabulaire. La règle de décodage intervient après ce calcul.
 
+## Reconstruire le calcul {#reconstruct-computation}
+
+La chaîne complète tient en deux niveaux : le trajet des représentations dans le modèle, puis le calcul répété à l'intérieur de chaque bloc.
+
+### Du contexte aux logits
+
+```text
+IDs (B,T)
+  → lookup dans E (V,d_model)
+  → embeddings + information positionnelle
+  → états initiaux H⁽⁰⁾ (B,T,d_model)
+  → L blocs Transformer
+  → états finaux H⁽ᴸ⁾ (B,T,d_model)
+  → normalisation finale
+  → tête de sortie (d_model → V)
+  → logits (B,T,V)
+  → softmax : distribution du prochain token
+```
+
+Le vocabulaire fixe la dimension $V$ : chaque position produit un score pour chacun des $V$ tokens candidats. La sélection du token vient ensuite, dans la politique de décodage ; elle ne fait pas partie du calcul des logits.
+
+### À l'intérieur d'un bloc
+
+Pour un bloc pré-LN, la structure simplifiée est :
+
+$$
+\begin{aligned}
+Q,K,V &= \operatorname{Proj}_{Q,K,V}(\operatorname{LN}(H^{(\ell)})),\\
+A &= \operatorname{MHA}(Q,K,V),\\
+H' &= H^{(\ell)} + A,\\
+H^{(\ell+1)} &= H' + \operatorname{MLP}(\operatorname{LN}(H')).
+\end{aligned}
+$$
+
+L'attention permet l'échange d'information entre positions accessibles ; le MLP transforme chaque position indépendamment. Les projections Q/K/V sont recalculées dans chaque bloc avec des paramètres propres à ce bloc. Le bloc suivant reçoit donc un nouvel état, pas les vecteurs initiaux. L'ordre exact des normalisations et des résidus dépend de l'architecture.
+
+Pour reconstruire les matrices et leurs dimensions, consultez la [carte des paramètres et activations](revision-parameter-matrices.qmd). Pour la dernière projection et la différence entre logits et probabilités, consultez la [fiche sur les logits](revision-logits.qmd).
+
 ## Vérifier de mémoire {#revision-check}
 
 Dans un bloc GPT, quelle sous-couche permet directement à une position d’utiliser le contenu d’une autre position ?
