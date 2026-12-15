@@ -121,6 +121,10 @@ pedagogical_model:
 items:
   - id: dair-ai-analyzing-architecture-designs-in-decision-models:typed-decision-problem
     kind: definition
+    disposition: case-study
+    disposition_rationale: "The opening definition is used as the framing of the bilingual optional Deepen case study; the full article remains partially inspected."
+
+
     summary: "Defines typed-decision models as systems that read unstructured text together with structured questions and return probability distributions over closed answer options, instead of generating a free-form textual answer."
     locator:
       type: section
@@ -163,6 +167,10 @@ items:
 
   - id: dair-ai-analyzing-architecture-designs-in-decision-models:design-question
     kind: question
+    disposition: case-study
+    disposition_rationale: "The backbone/prompt/readout comparison motivates the case study; the complete article route is not reconstructed."
+
+
     summary: "Frames a practical design question: when structured judgements are required, how much effort should go into readout complexity and prompt layout, compared with the underlying language-model backbone?"
     locator:
       type: section
