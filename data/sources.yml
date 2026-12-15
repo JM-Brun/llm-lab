@@ -10607,3 +10607,45 @@ sources:
       pages: [fr/vraisemblance, en/likelihood]
       concepts: [sequence-likelihood, negative-log-likelihood]
       audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
+
+  - id: nishanthan-k-transformer-overview-devto
+    title: "Understanding Transformer: The Architecture Behind Modern AI"
+    creators: ["Nishanthan K"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://dev.to/nishanthan-k/understanding-transformer-the-architecture-behind-modern-ai-55o8"
+    publisher: "DEV Community"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: []
+      tags: [topic:transformer-architecture, topic:self-attention, topic:multi-head-attention, ecosystem:dev-community]
+      concept_ids: [self-attention, multi-head-attention, positional-encoding, causal-mask]
+    metadata:
+      technical_level: introductory
+      contribution_types: [architecture, pedagogy]
+      audiences: [beginner, learner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Search-index result for the canonical DEV article: visible title/author/date header, introduction, RNN/LSTM motivation, original Transformer framing, self-attention, multi-head attention, feed-forward network, residual connections, layer normalization, application overview and conclusion"
+          - "Compared the source's stated scope with the existing bilingual Transformer overview and its optional-resource placement"
+        limitations:
+          - "Direct page retrieval failed; inspection is based on search-index content, not a complete direct-page scan."
+          - "The visible header gives October 15 but not a verifiable publication year; publication_date remains unknown."
+          - "Figures, comments, linked resources and any interactive/code material were not independently inspected."
+          - "No licence or reuse permission was established; keep text and figures link-only."
+          - "The article is a broad introductory overview, not primary evidence for architectural or mathematical claims in LLM Lab."
+    related:
+      pages: [fr/transformer, en/transformer]
+      concepts: [self-attention, multi-head-attention, positional-encoding, causal-mask]
+      audit_records: [docs/audits/understand-route-page-audit-2026-12.md]
