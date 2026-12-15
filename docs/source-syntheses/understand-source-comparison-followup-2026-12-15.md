@@ -69,9 +69,9 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - Proposition française d'insertion Elhage QK/OV rédigée.
 - Précautions de notation, d'hypothèses et de portée scientifique explicitées.
 - Dossiers Q/K/V et extractions Olsson/Conmy déjà présents repérés.
-- Bengio et al. (2003) : absence du catalogue confirmée, source enregistrée avec statut de scan partiel et trois items atomiques extraits. Le lien existait déjà dans les deux pages Deepen `embeddings-deep-dive`; aucun doublon n'a été ajouté dans la page Understand `language-representation`.
+- Bengio et al. (2003) : absence du catalogue confirmée ; source et trois items atomiques ajoutés dans le draft [PR #2356](https://github.com/JM-Brun/llm-lab/pull/2356), avec statut de scan partiel. Le lien existait déjà dans les deux pages Deepen `embeddings-deep-dive`; aucun doublon n'a été ajouté dans la page Understand `language-representation`.
 
-**Limite de statut :** les deux insertions sont des drafts. Ce compte rendu ne déclare aucune modification des pages, du catalogue, des extractions ou des synthèses canoniques comme intégrée. Il ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
+**Limite de statut :** les insertions Levy–Goldberg et Elhage restent des drafts. L'enregistrement et l'extraction Bengio sont proposés dans le draft PR #2356 ; ils ne sont pas encore intégrés à `main`. Aucun nouveau contenu explicatif n'a été ajouté aux pages. Ce compte rendu ne vaut pas validation navigateur, accessibilité ou parité publiée FR/EN.
 
 ## 4. Travail restant
 
