@@ -65,7 +65,7 @@ p_{jk}=\frac{\exp(z_{jk}/T_j)}
 {\sum_{\ell=1}^{K_j}\exp(z_{j\ell}/T_j)}.
 $$
 
-La décision la plus probable est l'argmax, mais la distribution complète conserve une information que le seul choix final effacerait : l'écart entre les options et l'incertitude du modèle.
+La décision la plus probable est l'argmax, mais la distribution complète conserve une information que le seul choix final effacerait : l'écart entre les options et la concentration de la distribution.
 
 ```{mermaid}
 flowchart LR
