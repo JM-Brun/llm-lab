@@ -30,6 +30,44 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-transformer"
 - Self-attention combines information across positions. The MLP transforms the state at each position independently. Residual connections and normalization accompany these transformations.
 - The output head projects final states into vocabulary logits. The decoding rule acts after this computation.
 
+## Reconstruct the computation {#reconstruct-computation}
+
+The full computation has two levels: the path of representations through the model, and the computation repeated inside each block.
+
+### From context to logits
+
+```text
+Token IDs (B,T)
+  → lookup in E (V,d_model)
+  → embeddings + positional information
+  → initial states H⁽⁰⁾ (B,T,d_model)
+  → L Transformer blocks
+  → final states H⁽ᴸ⁾ (B,T,d_model)
+  → final normalization
+  → output head (d_model → V)
+  → logits (B,T,V)
+  → softmax: next-token distribution
+```
+
+The vocabulary fixes dimension $V$: each position produces one score for each of the $V$ candidate tokens. Token selection comes afterwards, as part of the decoding policy; it is not part of the computation of logits.
+
+### Inside one block
+
+For a pre-LN block, the simplified structure is:
+
+$$
+\begin{aligned}
+Q,K,V &= \operatorname{Proj}_{Q,K,V}(\operatorname{LN}(H^{(\ell)})),\\
+A &= \operatorname{MHA}(Q,K,V),\\
+H' &= H^{(\ell)} + A,\\
+H^{(\ell+1)} &= H' + \operatorname{MLP}(\operatorname{LN}(H')).
+\end{aligned}
+$$
+
+Attention allows information exchange between accessible positions; the MLP transforms each position independently. Q/K/V projections are recomputed in every block using that block's own parameters. The next block therefore receives a new state, not the initial vectors. The exact placement of normalization and residual connections depends on the architecture.
+
+To reconstruct the matrices and their dimensions, see the [parameter and activation map](revision-parameter-matrices.qmd). For the final projection and the distinction between logits and probabilities, see the [logits revision sheet](revision-logits.qmd).
+
 ## Recall from memory {#revision-check}
 
 Which part of a GPT block directly lets one position use another position’s content?
