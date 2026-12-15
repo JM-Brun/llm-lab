@@ -103,6 +103,53 @@ The stack consists of blocks of the same general type, repeated in depth. Each b
 - **Multi-head self-attention:** each position aggregates information from positions permitted by the mask. In GPT, [causal masking](causal-masking.qmd) prevents access to future tokens. The projections that feed this computation are covered in [Q/K/V](queries-keys-values.qmd), followed by score computation and aggregation in [scaled dot-product attention](scaled-dot-product-attention.qmd).
 - **MLP (feed-forward network):** transforms each position independently, using parameters shared across positions. It provides a local nonlinear transformation without directly mixing positions.
 
+### What does “multi-head” mean?
+
+A head is one instance of the attention computation with its own learned projections. Starting from the same input states $X$, each head $h$ builds its queries, keys, and values, then computes its own aggregation:
+
+$$
+Z_h=
+\operatorname{softmax}
+\left(
+\frac{Q_hK_h^\top}{\sqrt{d_k}}+M
+\right)V_h.
+$$
+
+The $H$ heads work **in parallel** over the same accessible positions, but in distinct learned representation spaces. They are neither successive groups of tokens nor steps executed one after another. They can learn different compatibility patterns, although specialization is not guaranteed by the architecture alone.
+
+Their outputs are concatenated along the feature dimension, then an output projection mixes them:
+
+$$
+\operatorname{MHA}(X)
+=
+\operatorname{Concat}(Z_1,\ldots,Z_H)W_O.
+$$
+
+If each head produces $d_v$ components per position, concatenation has shape $T\times(Hd_v)$; $W_O$ projects it to the residual-stream width, usually $d_{model}$. Attention therefore first computes several distinct aggregations, and the output projection then allows them to be combined. The [block walkthrough](transformer-block-walkthrough.qmd) shows how this split is implemented in the project's code.
+
+### The computation is renewed in every block
+
+Queries, keys, and values are not computed once at the Transformer's input and then carried unchanged through the stack. **Each block projects them again from its own input state**, using its own learned parameters. If $X^{(\ell)}$ is the state entering block $\ell$, then schematically:
+
+$$
+Q^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_Q^{(\ell)},\quad
+K^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_K^{(\ell)},\quad
+V^{(\ell)}=\operatorname{LN}(X^{(\ell)})W_V^{(\ell)}.
+$$
+
+In a pre-LN block, the attention output is added to the residual stream; the MLP then transforms each position independently, and its output is added in turn:
+
+$$
+\begin{aligned}
+X'^{(\ell)}&=X^{(\ell)}+
+\operatorname{MHA}(\operatorname{LN}(X^{(\ell)})),\\
+X^{(\ell+1)}&=X'^{(\ell)}+
+\operatorname{MLP}(\operatorname{LN}(X'^{(\ell)})).
+\end{aligned}
+$$
+
+The next block receives $X^{(\ell+1)}$ and computes **new** Q/K/V projections. The weights differ from block to block, so representations evolve through successive transformations rather than repeatedly applying the same computation to the initial vectors. This notation illustrates the pre-LN order used by the reference GPT; other architectures may arrange normalization and residual connections differently.
+
 Each sublayer is integrated into the **residual stream**: its correction is added to the flowing representation, and normalization accompanies the transformations. The exact order varies across architectures (pre-LN, post-LN, RMSNorm, and others). This lesson introduces their role; the [deep dive on contextualized representations](contextualized-representations-advanced.qmd) explains the sublayers, residual connections, and normalization in detail. The [block walkthrough](transformer-block-walkthrough.qmd), by contrast, focuses on the Python implementation.
 
 <span id="transformer-training-generation"></span>
@@ -147,7 +194,7 @@ The output of the final block is the network's **final state**. The final normal
 
 Downstream, outside the network: `logits → softmax → probabilities → chosen token`.
 
-For our example prefix with GPT-2's dimensions: each position leaves the final block as a vector of 768 numbers, which becomes 50,257 scores. To extend an unpadded prefix, generation uses the **logits at its last position**; the causal mask guarantees that they depend only on the tokens already known. The [logits lesson](logits.qmd) explains what these scores represent; the [output probabilities lesson](probabilities.qmd) shows how *softmax* converts them into a distribution. The network stops at these scores: choosing a token, appending it to the context, and running the model again belong to [autoregressive generation](generation.qmd).
+For our example prefix with GPT-2's dimensions: each position leaves the final block as a vector of 768 numbers, which becomes 50,257 scores. To extend an unpadded prefix, generation uses the **logits at its last position**; the causal mask guarantees that they depend only on the tokens already known. The [logits lesson](logits.qmd) explains what these scores represent; the [output probabilities lesson](probabilities.qmd) shows how *softmax* converts them into a distribution. The [guided tour of the complete GPT](gpt-model-walkthrough.qmd) traces this final transformation in code and checks the shapes $(B,T,d_{model})\rightarrow(B,T,V)$. The network stops at these scores: choosing a token, appending it to the context, and running the model again belong to [autoregressive generation](generation.qmd).
 
 <!-- Legacy section anchors: see the linked companion page. -->
 <span id="a-guided-four-part-exploration"></span>

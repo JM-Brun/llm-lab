@@ -86,7 +86,7 @@ Do not collapse a paper's observation into a universal fact. Do not copy substan
 
 A source can cover a concept already present and still improve the project through a different explanatory route. Do not use topical overlap as a proxy for redundancy, and do not decide that an item is uninteresting merely because its destination page already exists.
 
-For each potentially useful item, assess these dimensions independently (qualitatively, with a short rationale; never collapse them into one score):
+For each potentially useful item, assess these dimensions independently (qualitatively, with a short rationale; never collapse them into one score). First read the source through three distinct lenses: information (what it tells us), understanding (what it helps us explain or reconstruct), and perspective (what it makes newly visible or reframes). The perspective pass is required even when it yields only a short observation or no publishable item; it must not be skipped merely because the topic is already covered.
 
 | Dimension | Question |
 |---|---|
@@ -101,7 +101,7 @@ Use `low`, `moderate`, `high` or `uncertain` for each pedagogical-assessment lev
 
 When comparing with LLM Lab, identify the exact existing page/section and compare the explanatory function: learner question, mental model, example, sequence, level, caveats and likely misconceptions. A new analogy on an already-covered topic is not automatically redundant; nor is it automatically valuable. Record what it illuminates that the existing explanation does not, and where it may mislead.
 
-Keep useful alternative perspectives in the extraction record even when Phase B decides not to publish them. Phase A should preserve options, not prematurely filter for novelty.
+Keep useful alternative perspectives in the extraction record even when Phase B decides not to publish them. Phase A should preserve options, not prematurely filter for novelty. Do not inflate a perspective into a separate concept/page unless it has a durable learner question and a clear maintenance case. A concise perspective can enrich an existing explanation without changing its structure.
 
 ### Extract for compilation across sources
 
@@ -207,6 +207,7 @@ Candidate graph nodes/edges must be marked as proposals. Reuse known IDs and rel
 - Each scanned source has stable identity, provenance, scope, status and limitations.
 - Items originating in comments or embedded community discussion preserve a distinct voice, parent-source locator and independent verification status; they are never silently attributed to the primary author.
 - Each retained item is atomic, traceable and scoped.
+- The source has been reviewed for information, explanatory gains and distinctive perspectives; useful perspectives are preserved with provenance, or their absence is justified.
 - For instructional sources, the local concept/process graph and pedagogical route are reconstructed, or explicitly marked not applicable; inferred outcomes and edges are labelled.
 - Analogies, visuals, experiments, datasets and code have relevant metadata and rights/reproducibility status.
 - Scanned, partial, linked-only, inaccessible and rejected sources are distinguished.

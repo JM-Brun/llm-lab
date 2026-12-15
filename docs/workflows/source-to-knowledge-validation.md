@@ -69,6 +69,7 @@ Evaluate dimensions independently. Use existing evidence-confidence and pedagogi
 | Evidence independence | Are repeated claims independent corroboration or copied consensus? | Citation lineage, source type, primary-source chain |
 | Pedagogical reconstruction | Does the source model/route reflect its instructional design? | Source-local graph, ordered route, declared/inferred outcomes and prerequisites |
 | Complementarity | Does a contribution illuminate a distinct learner difficulty or explanatory aspect? | Comparison with exact canonical section and other contributions |
+| Perspective value | Does it reveal a less visible mechanism, alternative framing, useful bridge or higher-level implication? | A source-grounded explanation of what becomes newly visible, with scope and limitations |
 | Synthesis coherence | Does the compiled explanation preserve distinctions without becoming a collage? | Core narrative, optional depth, disagreement/caveat handling, attribution |
 | Integration value | Does the change improve learning enough to justify its cost? | Before/after rationale, bounded diff, no-op alternatives tested |
 | Resource quality | Is the lesson accurate, teachable, navigable and bilingual? | Content/formal review, EN/FR comparison, exercises, links, page checks |
@@ -105,7 +106,7 @@ Pass when relevant items are atomic, source-grounded, precisely located, voice-a
 
 ### Gate C — synthesis is genuinely comparative
 
-Pass when the dossier compares contributions with the existing canonical treatment by learner question, explanatory lens, mental model, example phenomenon, abstraction level, assumptions, teaching move and caveats. It records convergence, complementarity, disagreement and source independence.
+Pass when the dossier compares contributions with the existing canonical treatment by learner question, explanatory lens, mental model, example phenomenon, abstraction level, assumptions, teaching move and caveats. It explicitly distinguishes information gained, improvement in explanatory reconstruction, and perspective gained. It records convergence, complementarity, disagreement and source independence. A perspective may be concise and remain inside an existing lesson; it need not become a new page.
 
 **Fail:** do not publish a composite claim. Return to extraction, consult primary evidence, preserve disagreement or defer the unresolved point.
 
@@ -144,7 +145,7 @@ A strong synthesis normally has one stable core explanation; complementary persp
 
 ### Non-regression rule
 
-Every integration diff identifies the existing knowledge it preserves. A move or deletion requires a destination and rationale. A new source must not erase a prior source's unique useful contribution or silently strengthen a claim by blending it with a weaker source.
+Every integration or lesson-revision diff identifies the existing knowledge and distinctive perspectives it preserves. Before restructuring, identify the previous lesson's explanatory lenses, useful bridges, counter-intuitions and high-level observations; map each retained contribution to its new location. A move or deletion requires a destination and rationale. A new source must not erase a prior source's unique useful contribution or silently strengthen a claim by blending it with a weaker source.
 
 ## 7. Incremental source-addition protocol
 

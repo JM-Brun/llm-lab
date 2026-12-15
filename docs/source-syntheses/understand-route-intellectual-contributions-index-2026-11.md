@@ -28,6 +28,12 @@
 | Apprentissage | `gradients` | Gradient logits p−y ; règle de chaîne ; gradient ≠ update ; après update, nouvelle passe avant ; position exclue comme cible peut encore transmettre un gradient indirect via clés/valeurs d'une position supervisée. | [Audit génération, scoring et apprentissage](understand-generation-scoring-training-contributions-audit-2026-11.md), 2026-11-27 ; [preuves de destination — lot 7](understand-destination-evidence-batch-7-2026-11.md#gradients). |
 | Apprentissage | `training-loop` | Seule l'étape de l'optimiseur modifie les paramètres ; distinguer gradient, optimiseur et taux d'apprentissage ; validation à paramètres fixes sans update ; une étape stochastique ne garantit pas une baisse de loss. | [Audit génération, scoring et apprentissage](understand-generation-scoring-training-contributions-audit-2026-11.md), 2026-11-27 ; [preuves de destination — lot 7](understand-destination-evidence-batch-7-2026-11.md#training-loop). |
 
+## Page-pont de représentation — hors décompte des leçons canoniques
+
+`language-representation` est référencée dans `data/guided-route.yml` comme page de prévisualisation (`visit: preview`) pour les concepts token, token ID, token embedding et contextualized representation. Elle relie le contrat d'entrée symbolique aux représentations apprises, mais ne constitue pas une étape autonome supplémentaire parmi les 20 leçons requises.
+
+Ses apports distinctifs sont documentés dans l'[audit du panorama, de l'entrée texte et de la représentation](understand-overview-text-input-intellectual-contributions-audit-2026-11.md#23-page-pont-de-representation-du-langage--fren). Ils doivent être conservés lors d'une refonte sans modifier artificiellement le décompte 20/20 ni créer un nouveau concept ou une nouvelle étape de route.
+
 ## 2. Ce que cette matrice signifie — et ne signifie pas
 
 - **Couverture source :** chaque sujet canonique du parcours Understand est associé à une contribution identifiée et à une preuve d'audit ou un pilote. Pour les lots 2026-11-27, les sources FR/EN ont été relues individuellement ; pour les lots antérieurs, les dossiers datés cités sont la preuve de référence.
@@ -72,7 +78,7 @@ La limite actuelle est plutôt documentaire : l'identité des apports propres à
 - [Issue #1739 — valeur ajoutée intellectuelle distinctive](https://github.com/JM-Brun/llm-lab/issues/1739)
 - [Contrat des métadonnées de page](../page-metadata-schema.md)
 - [Méthode de synthèse des sources](../source-synthesis-method.md)
-- [Audit des contributions du panorama et de l'entrée texte](understand-overview-text-input-intellectual-contributions-audit-2026-11.md)
+- [Audit des contributions du panorama, de l'entrée texte et de la page-pont de représentation](understand-overview-text-input-intellectual-contributions-audit-2026-11.md)
 - [Audit des contributions des représentations](understand-representations-intellectual-contributions-audit-2026-11.md)
 - [Audit des contributions génération/scoring/apprentissage](understand-generation-scoring-training-contributions-audit-2026-11.md)
 - [Audit des contributions autour du contexte](understand-context-use-intellectual-contributions-audit-2026-11.md)
