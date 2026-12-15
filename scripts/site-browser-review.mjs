@@ -1806,7 +1806,7 @@ async function runCase(testCase, caseIndex) {
             throw new Error("Review route must label its end-of-path destination as Practice; observed: " + practiceExitLabel);
           }
 
-          if (primaryRevisionHrefs.length !== 21 || bridgeRevisionHrefs.length !== 1 ||
+          if (primaryRevisionHrefs.length !== 22 || bridgeRevisionHrefs.length !== 1 ||
               visualRecallHrefs.length !== 3 || sharedAidHrefs.length !== 2 ||
               practiceExitHrefs.length !== 1) {
             throw new Error("Review local-navigation inventory mismatch: " + JSON.stringify({

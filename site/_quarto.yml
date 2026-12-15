@@ -391,6 +391,8 @@ project:
     - en/revision-queries-keys-values.qmd
     - fr/revision-scaled-dot-product-attention.qmd
     - en/revision-scaled-dot-product-attention.qmd
+    - fr/revision-shared-prediction-branches.qmd
+    - en/revision-shared-prediction-branches.qmd
     - fr/revision-causal-masking.qmd
     - en/revision-causal-masking.qmd
     - fr/revision-logits.qmd

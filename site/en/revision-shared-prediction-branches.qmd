@@ -1,0 +1,133 @@
+---
+title: "Cross-cutting sheet — One prediction, four uses"
+description-meta: "Compares generation, observed-target scoring, evaluation and training from their shared predictive computation."
+keywords: ["type:concept-bridge", "destination:review", "topic:shared-prediction-branches", "level:core", "language:en", "status:published"]
+lang: en
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/revision-shared-prediction-branches"
+scope: "Compare the uses of the shared predictive distribution: generation, scoring, evaluation and training."
+purpose: "Reconstruct what is shared up to pθ(· | context), then distinguish the operations specific to each branch."
+revision_role: synthesis
+revision_of: ["en/generation", "en/likelihood", "en/loss", "en/gradients", "en/training-loop"]
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: []
+tags: ["type:concept-bridge", "destination:review", "topic:shared-prediction-branches", "level:core", "language:en", "status:published"]
+-->
+
+[Back to the review route](review-path.qmd) · [Generation lesson](generation.qmd) · [Likelihood](likelihood.qmd) · [Training loop](training-loop.qmd)
+
+## The shared trunk {#shared-trunk}
+
+For a given context and fixed parameters θ, the model computes:
+
+$$
+x_{\leq t}\xrightarrow{f_\theta}\text{logits }z_{t+1}
+\xrightarrow{\operatorname{softmax}}p_\theta(\cdot\mid x_{\leq t}).
+$$
+
+The forward pass maps the context to vocabulary logits. Softmax defines a conditional distribution over the next token. **This distribution is the common starting point**; by itself, it does not determine whether the system should generate, score a target or learn.
+
+```{mermaid}
+flowchart TB
+  C["Token context"] --> F["Forward pass fθ"]
+  P["Parameters θ"] --> F
+  F --> Z["Vocabulary logits"]
+  Z --> S["Softmax"]
+  S --> D["pθ(next token | context)"]
+  D --> G["Generation: select a token"]
+  G --> R["Feed it back into context"]
+  R --> C
+  D --> T["Observed target: read its probability"]
+  T --> LP["Per-token log-probability"]
+  LP --> SL["Sum: sequence log-likelihood"]
+  SL --> SC["Sequence score"]
+  LP --> NLL["Negate: per-token NLL"]
+  NLL --> ER["Aggregate on held-out data"]
+  ER --> E["Metrics: mean NLL, perplexity"]
+  NLL --> TR["Aggregate on training batch"]
+  TR --> O["Training loss"]
+  O --> B["Backpropagation: gradients"]
+  B --> U["Optimizer: update θ"]
+  U --> P
+```
+
+The diagram represents conceptual dependencies. In practice, an implementation may compute log-softmax or a numerically stable cross-entropy directly from logits, without materializing every probability.
+
+## Four distinct uses {#four-uses}
+
+| Use | Information added after the shared trunk | Result | Does θ change? |
+|---|---|---|---|
+| **Generation** | A decoding policy selects a token. | Generated token, then extended context. | No |
+| **Scoring** | An observed target identifies which probability to read. | Probability, log-probability or log-likelihood. | No |
+| **Evaluation** | Observed targets and a measurement protocol are supplied for held-out data. | Aggregated metrics, e.g. NLL or perplexity. | No |
+| **Training** | Observed targets define a differentiable loss. | Gradients, then updated parameters. | Yes |
+
+### 1. Generate: choose a continuation
+
+The model provides a distribution; the decoding policy selects the next token (greedy or sampling, possibly with temperature and filters). The selected token is appended to the context, and another forward pass prepares the next step. The target is not known in advance: the system constructs a continuation.
+
+### 2. Score: assign a score to a known continuation
+
+The target is already known. At each position, read the probability of the observed token from the distribution, conditioned on the preceding prefix:
+
+$$
+\log P_\theta(x_{1:T}\mid c)
+=\sum_{t=1}^{T}\log p_\theta(x_t\mid c,x_{<t}).
+$$
+
+The score depends on the model, tokenizer, prefix and evaluated continuation. The diagram now distinguishes two aggregations: summing log-probabilities gives sequence log-likelihood; negating each log-probability gives per-token NLL, aggregated separately for evaluation and training. This is not asking the model to choose a token; it measures the probability assigned to a token that is already given.
+
+### 3. Evaluate: aggregate scores without learning
+
+Evaluation applies a scoring protocol to a dataset held out from parameter updates. It aggregates losses or log-probabilities under an explicit convention: sum, mean per token, ignored-position mask, and so on. Perplexity is derived from a mean NLL defined over the evaluated tokens.
+
+**Scoring and evaluation are therefore not synonyms:** scoring may concern one target or sequence; evaluation aggregates results over a dataset and a protocol. In both cases, parameters remain fixed.
+
+### 4. Train: turn prediction error into an update
+
+Training also uses observed targets and reference prefixes (*teacher forcing*). Per-token penalties are aggregated into a loss. Backpropagation computes the gradients of that loss with respect to the parameters, then the optimizer uses them to produce updated parameters:
+
+$$
+\theta_{k+1}=\operatorname{Optimizer}(\theta_k,\nabla_\theta\mathcal{L}).
+$$
+
+The forward pass and probability computation are not a different model: they are the same parameterized computation, reused with a target and an optimization objective.
+
+## The decisive mental test {#decision-test}
+
+To classify a computation, ask two questions:
+
+1. **Is the next token supplied, or must it be selected?** If it is selected and fed back, this is generation; if it is supplied, this is observed-target scoring.
+2. **Are the parameters modified?** If not, this is scoring or evaluation; if they are, this is training. To distinguish scoring from evaluation, ask whether one target/sequence is being scored or a protocol is being aggregated over a dataset.
+
+<details>
+<summary>Recall check: classify four situations</summary>
+
+- The model selects the next token and feeds it back: **generation**.
+- The log-probability of a supplied sentence is computed: **scoring**.
+- Mean perplexity is computed on a test corpus: **evaluation**.
+- NLL is computed on a training batch, backpropagated and used to update θ: **training**.
+
+</details>
+
+## Do not confuse {#common-confusions}
+
+- **Forward pass ≠ training.** It also occurs in generation, scoring and evaluation.
+- **Softmax ≠ decoding policy.** The former defines a distribution; the latter turns that distribution into a choice.
+- **Scoring ≠ generation.** One scores a given target; the other selects one.
+- **Loss ≠ update.** The loss defines an objective; gradients and the optimizer make parameter changes possible.
+- **Evaluation ≠ training validation.** Validation may guide checkpoint or hyperparameter selection; the final test set should remain reserved for final evaluation.
+
+For operational details, return to the [generation](revision-inference-generation.qmd), [likelihood](revision-vraisemblance.qmd), [loss](revision-loss.qmd), [gradients](revision-gradients.qmd) and [training loop](revision-training-loop.qmd) sheets.
+
+::: {.language-switch}
+**Language** · [Français](../fr/revision-shared-prediction-branches.qmd) · [English](../en/revision-shared-prediction-branches.qmd)
+:::
