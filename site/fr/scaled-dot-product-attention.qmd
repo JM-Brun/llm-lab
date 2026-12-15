@@ -124,9 +124,9 @@ On additionne les scores mis à l'échelle $S'$ et le masque $M$, deux matrices 
 
 On applique $A=\operatorname{softmax}(S'')$ ligne par ligne :
 
-$
+$$
 A_{ij}=\frac{\exp(S''_{ij})}{\sum_{\ell=1}^{T}\exp(S''_{i\ell})}.
-$
+$$
 
 L'entrée $S''$ et la sortie $A$ ont la forme $T\times T$. Pour une requête $i$, l'exponentielle rend les poids non négatifs et le dénominateur les normalise sur l'axe des clés : chaque ligne non vide somme à 1. Les poids expriment une répartition relative entre les positions accessibles, pas une similarité absolue ni une mesure de pertinence sémantique.
 
