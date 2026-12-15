@@ -18,7 +18,7 @@ suggested_route:
 hierarchy:
   parents: ["fr/logits"]
   children: ["fr/entropy"]
-related: ["fr/generation", "fr/decoding-strategies", "fr/vraisemblance", "fr/probabilites-exercises"]
+related: ["fr/generation", "fr/decoding-strategies", "fr/vraisemblance", "fr/probabilites-exercises", "fr/typed-decision-models"]
 revision_support:
   status: integrated_sufficient
   evidence:
