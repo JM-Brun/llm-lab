@@ -59,10 +59,6 @@ Understand why the network needs numerical representations, then distinguish tex
 - [Unicode, UTF-8, and text normalization](unicode-text.html)
 - [Designing and evaluating a tokenizer](tokenizer-design-evaluation.html)
 
-**Build bridge**
-
-- [Connecting a prompt to the model: from text to IDs](build-path.html) — inspect the adapter that feeds IDs to the reference code.
-
 :::
 
 ::: {.guided-route-stage #guided-stage-representations}
@@ -108,10 +104,6 @@ Connect Q/K/V projections, attention scores and weights, value aggregation, caus
 - [Multimodal architectures: understanding and generation](multimodal-architectures.html)
 - [Hybrid LLM architectures: Nemotron 3 and 3.5](hybrid-llm-architectures.html)
 
-**Build bridge**
-
-- [Guided walkthrough of the Transformer block, from tested code to verified shapes](transformer-block-walkthrough.html)
-
 :::
 
 ::: {.guided-route-stage #guided-stage-prediction}
@@ -148,10 +140,6 @@ Distinguish prompt prefill from iterative decode, select a token with a decoding
 
 - [Advanced decoding strategies](decoding-strategies.html)
 - [Complexity and parallelism in LLMs](llm-computational-complexity.html)
-
-**Build bridge**
-
-- [The generation loop step by step in the reference code](gpt-generation-walkthrough.html)
 
 :::
 
@@ -210,10 +198,6 @@ Connect observed targets to the aggregated loss, gradients, and parameter update
 - [From a base model to an assistant: post-training](post-training.html)
 - [The mathematical chain of LLM training](mathematical-foundations.html) *(recap)*
 - [Score centering in off-policy LLM reinforcement learning](score-centering.html)
-
-**Build bridge**
-
-- [What the reference code already covers, and what remains to be implemented](build-path.html): inference runs with fixed parameters; the complete data, training, and evaluation pipeline remains to be built.
 
 :::
 
