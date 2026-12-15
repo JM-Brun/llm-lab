@@ -1054,8 +1054,8 @@ No information should be deleted solely to shorten a page. Every proposed move m
 1. Reconcile the stale token-count example in the tokenization source-collection dossier.
 2. Resolve the bounded editorial follow-ups already identified: language-representation section 6 with #2127; the French Practice link in embedding-space; Shaw-style relative vectors in the positional comparison; the Transformer flow figure and unregistered DEV link; the Q/K/V analogy wording and stale synthesis.
 3. Apply the small structural cleanup to causal-masking: remove or populate the empty FR/EN Practice headings. Consider merging the repeated (B,T,V) explanation in logits at its next edit.
-4. The PyTorch Softmax, LogSoftmax and Numerical accuracy references are proposed for canonical registration in [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349), with the different resolved documentation versions and the Numerical accuracy scope limitation recorded. Pending review/merge; no lesson edit is proposed.
-5. The candidate-token labels in all four entropy SVG variants, the French mobile card title and the French 60% lead/table mismatch are proposed for correction in [PR #2350](https://github.com/JM-Brun/llm-lab/pull/2350); pending review/merge and rendered validation by #1729. Cover & Thomas is proposed for registration in [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349) after a metadata/table-of-contents check only; the book itself remains partially scanned.
+4. **Provenance proposed, pending merge:** seven references already cited by the existing bilingual lessons are registered in the existing source catalogue by [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349): Anthropic, Liu et al., OWASP, PyTorch Softmax, PyTorch LogSoftmax, PyTorch Numerical accuracy, and Cover & Thomas. Records remain `partially-scanned`; see the provenance status below. No duplicate lesson prose is proposed.
+5. **Source correction proposed, pending merge:** [PR #2350](https://github.com/JM-Brun/llm-lab/pull/2350) aligns the four entropy SVG variants with their lesson tables, normalizes the French mobile card title, and corrects the French 60% lead/table mismatch. Rendered validation remains with #1729. Cover & Thomas is included in the seven-source provenance batch in PR #2349; inspection was limited to Wiley metadata and table of contents.
 6. Resolve the generation page's bilingual Brij-link parity and the unregistered Nishanthan K reference; keep the serving/latency material optional.
 7. Source-level review of pages 16–21 is now complete; do not repeat those audits. Route the remaining work to the existing owners: #1729 for visual validation, #1732 for the Foundations read-only gate and LaTeX findings, #78 for Build, #2145 for page-level coordination, and the focused PRs #2150/#2151 for provenance and the gradient visual.
 8. Complete rendered FR/EN validation through existing browser-audit owners and record exact evidence. Source inspection is not a substitute for Quarto/browser, responsive or accessibility validation.
@@ -1082,7 +1082,7 @@ The registry check below was made against the current data/sources.yml and data/
 |---|---|---|---|
 | Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (2025-09-29) | context-engineering | Practical account of iterative context curation across instructions, tools, examples, history and retrieved information. | **Do not add more lesson prose.** The page already cites and uses it. Add a canonical source record and source-to-claim trace; classify it as engineering guidance, not primary experimental evidence. |
 | Liu et al., [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) (TACL 2024) | context-engineering | Empirical evidence that the position of relevant information can affect retrieval performance in the tested long-context tasks. | **Do not re-ingest or duplicate the explanation.** The page already cites it. Add a canonical source record and trace the bounded claim. Preserve the study's task/model limits; do not turn the result into a universal law. |
-| OWASP prompt-injection guidance (exact cited page to resolve from the bilingual bibliography) | context-engineering | Security guidance for treating retrieved/contextual content as potentially adversarial. | **Provenance follow-up only.** Resolve the exact cited OWASP document/version, then register it with its evolving-guidance status. Do not present it as a single experimental result. |
+| OWASP, [LLM Prompt Injection Prevention](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | context-engineering | Security guidance for treating retrieved/contextual content as potentially adversarial. | **Provenance proposed in PR #2349.** The relevant attack/defence sections were inspected; retain as living operational guidance, not a single experimental result. |
 | Hugging Face, [Perplexity of fixed-length models](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) | vraisemblance | Explains why disjoint chunks underuse available context, and how overlapping/strided sliding windows score only newly evaluated targets. | **Evaluate as an optional Deepen/Build reference.** Compare against the current lesson and Practice before adding anything. A short example could clarify finite-context evaluation and target masking; do not expand the Understand core unless a genuine conceptual gap remains. Keep the documentation version explicit because API/examples are versioned. |
 | M. Seyfi, [The generation loop: prefill and decode](https://mseyfi.github.io/llm-vlm/inference/the-generation-loop-prefill-and-decode.html) | generation | Extends prefill/decode and KV-cache explanations into arithmetic intensity, memory bandwidth, roofline estimates, batching and latency metrics. The session itself is a multi-hour lesson. | **Optional Deepen/Build candidate, not an Understand addition.** The current lesson already explains the generation loop, prefill/decode and KV-cache role. Inspect the exact exercises and assumptions before deciding whether a link adds value. Do not reproduce hardware-specific examples as general laws. |
 | Andrej Karpathy, [micrograd](https://github.com/karpathy/micrograd) | gradients | A small reverse-mode autodiff engine over a scalar-valued computation DAG, with a small MLP example. It makes local derivatives and chain-rule accumulation concrete. | **Optional Foundations/Practice candidate.** It is not a tensor-level Transformer training implementation and should not become a prerequisite for Understand. The repository declares MIT; any code reuse still needs attribution and a scoped review. |
@@ -1113,7 +1113,7 @@ The guiding rule remains: **compare to discover a concrete learning gain; integr
 
 ## Provenance follow-up — 2026-12-15
 
-The catalogue-presence gaps identified in the supplemental comparison have now been addressed in [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349), which proposes six records in the existing `data/sources.yml`:
+The catalogue-presence gaps identified in the supplemental comparison have now been addressed in [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349), which proposes **seven** records in the existing `data/sources.yml`:
 
 - **Context engineering:** Anthropic (2025), Liu et al. (*Lost in the Middle*), and OWASP (*LLM Prompt Injection Prevention*).
 - **Probabilities:** PyTorch `Softmax`, `LogSoftmax`, and the general *Numerical accuracy* note.
@@ -1125,7 +1125,7 @@ Two evidence qualifications matter for future use:
 - Liu et al. was checked at abstract/metadata level in this pass; the full paper and experimental protocol still need a separate bounded review before using detailed results or model-specific comparisons.
 - PyTorch's `stable` documentation links resolved to different versions during inspection (2.14 for Softmax, 2.13 for LogSoftmax, 2.15 for Numerical accuracy). The Numerical accuracy note has no softmax-specific section; it supports broader floating-point/backend caveats, not the particular stable-softmax algorithm.
 
-The earlier catalogue-presence follow-up for these six references is therefore complete **subject to review and merge of PR #2349**. This does not close the remaining cross-concept resource-map work in #86, nor the published visual validation in #1729 / #2127.
+The catalogue-presence follow-up for these seven references is complete at the proposed-change level, **subject to review and merge of PR #2349**. This does not close the remaining cross-concept resource-map work in #86, nor the published visual validation in #1729 / #2127.
 
 
 ### Additional bibliography reconciliation — entropy and cross-entropy
@@ -1135,3 +1135,52 @@ The Cover & Thomas reference appearing in both bilingual Entropy and Cross-entro
 The inspection was bibliographic and table-of-contents level only. The book and its chapters were not read in this pass; no detailed theorem, proof or worked example is attributed to it. The source remains `partially-scanned`. Wiley metadata distinguishes first publication in 2005 from the 2006 print second edition; the catalogue preserves that distinction.
 
 The LogSoftmax record now also points to the Cross-entropy pages, where the same API reference is cited. No duplicate source identity is created for the same stable documentation URL.
+
+
+## Work completed and remaining — status snapshot 2026-12-15 18:23 CET
+
+This section reconciles the source-level audit, the complementary-resource comparison and the focused pull requests. It is an operational status record, not a claim that the full Understand route has passed visual or pedagogical validation.
+
+### Completed in this work
+
+- [x] Compared the complementary resources against the existing Understand pages and recorded a bounded retain/defer decision for each candidate. The comparison does not justify a new core lesson or broad route rewrite.
+- [x] Confirmed that Anthropic and Liu et al. were already cited in the bilingual Context engineering pages; treated their absence from the canonical catalogue as a provenance gap, not missing lesson content.
+- [x] Resolved the exact OWASP reference as *LLM Prompt Injection Prevention* and registered the cited guidance with its living-document status.
+- [x] Identified the PyTorch Softmax, LogSoftmax and Numerical accuracy references already used by the Probabilities pages. Their different stable-documentation resolutions (2.14, 2.13 and 2.15 respectively) and the absence of a softmax-specific section in Numerical accuracy are recorded.
+- [x] Identified the Cover & Thomas reference shared by Entropy and Cross-entropy; recorded the second-edition identity and bibliographic/table-of-contents inspection limits. The LogSoftmax source record is related to Cross-entropy as well as Probabilities.
+- [x] Corrected the stale audit action list so that the seven-source catalogue batch is no longer described as unstarted.
+- [x] Isolated a concrete bilingual figure/content inconsistency: all four entropy SVG variants had candidate labels that diverged from the lesson tables, and the French lead assigned 60% to the wrong candidate. A focused correction is proposed in PR #2350.
+- [x] Kept the work in existing owners and files: the audit in this document, source identities in `data/sources.yml`, visual validation in #1729, and cross-concept resource reconciliation in #86. No new registry, workflow or parallel audit matrix was introduced.
+
+### Proposed changes awaiting review / merge
+
+| PR | Scope | State at snapshot | Remaining gate |
+|---|---|---|---|
+| [#2347](https://github.com/JM-Brun/llm-lab/pull/2347) | Supplemental comparison and initial follow-up documentation | **Merged** | None for this documentation increment; its contents are on `main`. |
+| [#2349](https://github.com/JM-Brun/llm-lab/pull/2349) | Seven canonical source records in `data/sources.yml` | Open, mergeable, not draft | Review source metadata, schema/validator compatibility, then merge only after checks pass. |
+| [#2350](https://github.com/JM-Brun/llm-lab/pull/2350) | Four entropy SVGs and one French lesson lead correction | Open, mergeable, not draft | Review the diff; run Quarto/render checks and desktop/mobile/accessibility inspection through #1729. |
+
+The source records remain `partially-scanned`. In particular, Liu et al. was checked at metadata/abstract level, and Cover & Thomas at publisher metadata/table-of-contents level; neither inspection supports detailed claims about unreviewed sections or experiments. Unknown licence/reuse states remain unknown. A source-catalogue validator and CI success are not claimed here.
+
+### Remaining work, ordered by dependency
+
+1. **Review and validate PR #2349.** Check all seven records against the current source schema and conventions; run the existing source-catalogue validator and normal CI. Check for duplicate source identity/URL, correct concept/page relations, and whether the OWASP URL and PyTorch version strings are represented consistently. Do not promote scan status without a fuller inspection.
+2. **Review and validate PR #2350.** Confirm the token labels match the actual FR/EN tables and that chart geometry/values are unchanged. Build the site and inspect all four SVGs in their real desktop/mobile page contexts, including mobile wrapping, accessible names/alternative text and MathJax/layout regressions. #1729 owns the rendered inspection.
+3. **Continue the bounded editorial queue without reopening the 21-pair source audit:** reconcile the stale token-count example in the tokenization source-collection dossier; coordinate language-representation section 6 with #2127; expose the French Practice link in embedding-space; decide whether Shaw-style relative vectors need a clearer comparison in positional encoding; review the Transformer flow figure and DEV link; reconcile Q/K/V analogy wording and its synthesis; remove or populate empty causal-masking Practice headings; consider consolidating the repeated (B,T,V) explanation in logits at its next edit.
+4. **Generation provenance/parity:** resolve the Brij-link parity between FR and EN and inspect the exact Nishanthan K reference before deciding whether it deserves a canonical source record or a page change. Keep prefill/decode performance, roofline and serving/latency material optional Deepen/Build content unless a concrete gap in Understand is demonstrated.
+5. **Fixed-window perplexity:** compare the versioned Hugging Face reference with the current Likelihood lesson and Practice. Record an explicit retain/defer/reject decision and destination; do not expand Understand by default.
+6. **Micrograd:** compare its scalar reverse-mode autodiff example with the existing Gradients lesson and Foundations/Practice. Retain only if it supplies a specific missing learning step; do not describe it as a Transformer training implementation.
+7. **Interactive candidates:** defer Nick Gustafson, ScratchLLM and generic temperature/Top-P playgrounds until exact stable URLs and actual interactions have been inspected for numerical correctness, maintenance, licence, accessibility and mobile behavior.
+8. **Cross-concept resource map:** reconcile the seven source identities and the remaining accepted/deferred candidates with the existing #86 resource map and #1778 extraction → contribution/claim → destination → current-presence contract. Do not create a second ledger.
+9. **Published-route validation:** complete the route-wide FR/EN rendered inspection, responsive checks and figure/accessibility-tree review through #1729; keep Foundations/LaTeX findings with #1732 and Build implementation with #78. Source review, catalogue registration and a successful build are separate evidence states.
+
+### Completion criteria
+
+- [ ] PR #2349 reviewed, validated and merged; source records remain at evidence-appropriate scan status.
+- [ ] PR #2350 reviewed, built and visually validated in FR/EN desktop/mobile contexts.
+- [ ] Each remaining editorial/resource candidate has a reasoned retain, defer or reject decision and a canonical destination/owner where retained.
+- [ ] #86 resource-map links reconcile with canonical source identities and published destinations.
+- [ ] #1729 records the exact rendered/accessibility evidence; no page is marked visually validated solely from source inspection.
+
+The 21 bilingual page pairs remain source-reviewed. The work still open is targeted correction, provenance validation, resource-destination decisions and published-artifact verification—not a restart of the page-by-page audit.
+
