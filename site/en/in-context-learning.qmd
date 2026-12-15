@@ -59,7 +59,7 @@ Sentence: “The Romans questioned the Judeans because they were suspicious.”
 Possible antecedents of “they”: the Romans; the Judeans
 
 Sentence: “The Judeans questioned the Romans because they were suspicious.”
-Possible antecedents of “it”:
+Possible antecedents of “they”:
 ```
 
 The example supplies an output convention—list the possible antecedents—but gives no evidence that selects one in the second sentence. The prompt steers the task; it does not make underdetermined information determinate.
