@@ -32,6 +32,7 @@ This review route follows the same nine stages and 20 core lessons as Understand
 - **Visual recall cards**: reconstruct a mechanism before revealing its correction — [Same token, two positions](revision-positional-encoding.qmd#visual-recall) · [From scores to output](revision-queries-keys-values.qmd#visual-recall) · [One decode step with a KV cache](revision-inference-generation.qmd#visual-recall).
 - **Cross-lesson flashcards**: ten questions on learned parameters and activations, linked to six lessons — [E / QKV flashcards](flashcards-parameter-matrices.qmd).
 - **Cross-lesson synthesis**: revisit the conceptual map, tensor dimensions, and the distinction between parameters and activations — [Conceptual map and synthesis sheet](revision-parameter-matrices.qmd).
+- **Use-case synthesis**: reconstruct the shared trunk, then distinguish generation, scoring, evaluation and training — [One prediction, four uses](revision-shared-prediction-branches.qmd).
 
 {{< include ../includes/generated-lesson-contracts-en.qmd >}}
 
