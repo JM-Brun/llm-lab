@@ -1,0 +1,133 @@
+---
+title: "Fiche transversale — Une prédiction, quatre usages"
+description-meta: "Compare la génération, le scoring d'une cible observée, l'évaluation et l'apprentissage à partir du calcul prédictif partagé."
+keywords: ["type:concept-bridge", "destination:review", "topic:shared-prediction-branches", "level:core", "language:fr", "status:published"]
+lang: fr
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/revision-shared-prediction-branches"
+scope: "Comparer les usages de la distribution prédictive commune : génération, scoring, évaluation et apprentissage."
+purpose: "Reconstruire ce qui est partagé jusqu'à pθ(· | contexte), puis distinguer les opérations propres à chaque branche."
+revision_role: synthesis
+revision_of: ["fr/generation", "fr/vraisemblance", "fr/loss", "fr/gradients", "fr/training-loop"]
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: []
+  children: []
+related: []
+tags: ["type:concept-bridge", "destination:review", "topic:shared-prediction-branches", "level:core", "language:fr", "status:published"]
+-->
+
+[Revenir au parcours de révision](review-path.qmd) · [Leçon sur la génération](generation.qmd) · [Vraisemblance](vraisemblance.qmd) · [Boucle d’apprentissage](training-loop.qmd)
+
+## Le tronc commun {#shared-trunk}
+
+Pour un contexte donné et des paramètres θ fixés, le modèle calcule :
+
+$$
+x_{\leq t}\xrightarrow{f_\theta}\text{logits }z_{t+1}
+\xrightarrow{\operatorname{softmax}}p_\theta(\cdot\mid x_{\leq t}).
+$$
+
+Le forward pass transforme le contexte en logits sur le vocabulaire. Le softmax définit une distribution conditionnelle sur le prochain token. **Cette distribution est le point de départ commun** ; elle ne décide pas à elle seule si le système doit générer, noter une cible ou apprendre.
+
+```{mermaid}
+flowchart TB
+  C["Contexte en tokens"] --> F["Forward pass fθ"]
+  P["Paramètres θ"] --> F
+  F --> Z["Logits sur le vocabulaire"]
+  Z --> S["Softmax"]
+  S --> D["pθ(token suivant | contexte)"]
+  D --> G["Génération : sélectionner un token"]
+  G --> R["Réinjecter dans le contexte"]
+  R --> C
+  D --> T["Cible observée : lire sa probabilité"]
+  T --> LP["Log-probabilité par token"]
+  LP --> SL["Somme : log-vraisemblance de séquence"]
+  SL --> SC["Score de la séquence"]
+  LP --> NLL["Opposé : NLL par token"]
+  NLL --> ER["Agrégation sur données tenues à l'écart"]
+  ER --> E["Métriques : NLL moyenne, perplexité"]
+  NLL --> TR["Agrégation sur lot d'entraînement"]
+  TR --> O["Loss d'entraînement"]
+  O --> B["Rétropropagation : gradients"]
+  B --> U["Optimiseur : mise à jour de θ"]
+  U --> P
+```
+
+Le schéma représente les dépendances conceptuelles. En pratique, une implémentation peut calculer directement un log-softmax ou une cross-entropy stable à partir des logits, sans matérialiser toutes les probabilités.
+
+## Quatre usages à distinguer {#four-uses}
+
+| Usage | Information ajoutée après le tronc commun | Résultat | Mise à jour de θ |
+|---|---|---|---|
+| **Génération** | Une politique de décodage choisit un token. | Token généré, puis contexte étendu. | Non |
+| **Scoring** | Une cible observée indique quelle probabilité lire. | Probabilité, log-probabilité ou log-vraisemblance. | Non |
+| **Évaluation** | Des cibles observées et un protocole de mesure sont fournis sur des données tenues à l’écart. | Métriques agrégées, par exemple NLL ou perplexité. | Non |
+| **Apprentissage** | Les cibles observées définissent une loss différentiable. | Gradients puis nouveaux paramètres. | Oui |
+
+### 1. Générer : choisir une continuation
+
+Le modèle fournit une distribution ; la politique de décodage choisit le token suivant (greedy ou échantillonnage, éventuellement avec température et filtres). Le token choisi est ajouté au contexte, puis un nouveau forward pass prépare l’étape suivante. La cible n'est pas connue à l'avance : le système construit une continuation.
+
+### 2. Scorer : noter une continuation connue
+
+La cible est déjà connue. À chaque position, on lit dans la distribution la probabilité du token observé, conditionnellement au préfixe qui le précède :
+
+$$
+\log P_\theta(x_{1:T})
+=\sum_{t=1}^{T}\log p_\theta(x_t\mid x_{<t}).
+$$
+
+Le score dépend du modèle, du tokenizer, du préfixe et de la continuation évaluée. Le diagramme distingue maintenant deux agrégations : la somme des log-probabilités donne la log-vraisemblance d'une séquence ; l'opposé de chaque log-probabilité donne la NLL par token, agrégée séparément pour l'évaluation et pour l'apprentissage. Il ne s'agit pas de demander au modèle de choisir le token : on mesure la probabilité qu'il attribue à un token déjà donné.
+
+### 3. Évaluer : agréger des scores sans apprendre
+
+L'évaluation applique un protocole de scoring à un jeu de données tenu à l'écart des mises à jour. Elle agrège les pertes ou log-probabilités selon une convention explicite : somme, moyenne par token, masque des positions ignorées, etc. La perplexité est dérivée d'une NLL moyenne définie sur les tokens évalués.
+
+**Scoring et évaluation ne sont donc pas synonymes :** le scoring peut concerner une séquence ou une cible particulière ; l'évaluation agrège des résultats sur un ensemble et selon un protocole. Dans les deux cas, les paramètres restent fixes.
+
+### 4. Apprendre : transformer l'erreur en mise à jour
+
+L'apprentissage utilise lui aussi des cibles observées et des préfixes de référence (*teacher forcing*). Les pénalités par token sont agrégées en une loss. La rétropropagation calcule les gradients de cette loss par rapport aux paramètres, puis l'optimiseur les utilise pour produire de nouveaux paramètres :
+
+$$
+\theta_{k+1}=\operatorname{Optimizer}(\theta_k,\nabla_\theta\mathcal{L}).
+$$
+
+Le forward pass et le calcul des probabilités ne sont pas un autre modèle : c'est le même calcul paramétré, réutilisé avec une cible et un objectif d'optimisation.
+
+## Le test mental décisif {#decision-test}
+
+Pour classer un calcul, posez deux questions :
+
+1. **Le prochain token est-il fourni ou doit-il être choisi ?** S'il est choisi puis réinjecté, c'est la génération ; s'il est fourni, on est dans le scoring d'une cible observée.
+2. **Les paramètres sont-ils modifiés ?** Si non, on score ou on évalue ; si oui, on apprend. Pour distinguer scoring et évaluation, demandez si l'on mesure une cible/séquence ou si l'on agrège un protocole sur un jeu de données.
+
+<details>
+<summary>Vérifier de mémoire : classer quatre situations</summary>
+
+- Le modèle choisit le token suivant puis le réinjecte : **génération**.
+- On calcule la log-probabilité d'une phrase fournie : **scoring**.
+- On calcule la perplexité moyenne sur un corpus de test : **évaluation**.
+- On calcule la NLL sur un lot d'entraînement, rétropropage puis met à jour θ : **apprentissage**.
+
+</details>
+
+## À ne pas confondre {#common-confusions}
+
+- **Forward pass ≠ apprentissage.** Il existe aussi en génération, scoring et évaluation.
+- **Softmax ≠ politique de décodage.** La première définit une distribution ; la seconde transforme cette distribution en choix.
+- **Scoring ≠ génération.** L'un note une cible donnée, l'autre en sélectionne une.
+- **Loss ≠ mise à jour.** La loss définit un objectif ; gradients et optimiseur rendent possible la modification des paramètres.
+- **Évaluation ≠ validation de l'entraînement.** La validation peut guider le choix d'un checkpoint ou d'hyperparamètres ; le jeu de test final doit rester réservé à l'évaluation finale.
+
+Pour les détails opératoires, revenir aux fiches [génération](revision-inference-generation.qmd), [vraisemblance](revision-vraisemblance.qmd), [loss](revision-loss.qmd), [gradients](revision-gradients.qmd) et [boucle d'entraînement](revision-training-loop.qmd).
+
+::: {.language-switch}
+**Langue** · [Français](../fr/revision-shared-prediction-branches.qmd) · [English](../en/revision-shared-prediction-branches.qmd)
+:::
