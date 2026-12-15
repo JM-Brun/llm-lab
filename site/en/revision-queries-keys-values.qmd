@@ -27,6 +27,7 @@ tags: ["type:concept-bridge", "destination:review", "topic:revision-queries-keys
 ## What to remember {#revision-essentials}
 
 - A self-attention head projects each state into a query Q, key K and value V using learned matrices.
+- **Why three projections?** Q and K learn the two views compared to determine the weights; V separately learns the content being transmitted. The weight says **how much** a position contributes; V says **which vector** it provides.
 - For one position, the query is compared with keys from accessible positions. The score contributes to the weight assigned to each position.
 - The output combines the values using those weights. Keys contribute to comparison, and values provide the content being aggregated.
 
