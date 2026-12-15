@@ -9298,7 +9298,6 @@ sources:
         limitations:
           - "Live JavaScript controls and every model-specific card/formula in the full gallery were not independently exercised."
           - "Runtime-specific memory layouts and measured peak memory were not verified; estimates remain logical payloads and do not establish actual GPU fit."
-          - "Estimates are logical payloads and exclude runtime overhead; they do not establish actual GPU fit."
           - "No runtime measurements or independent benchmark reproduction were performed."
           - "No figure, code or data asset was copied; reuse rights remain unverified."
     related:
