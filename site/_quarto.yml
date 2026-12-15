@@ -141,6 +141,8 @@ project:
     - en/logits.qmd
     - fr/probabilites.qmd
     - en/probabilities.qmd
+    - fr/typed-decision-models.qmd
+    - en/typed-decision-models.qmd
     - fr/vraisemblance.qmd
     - en/likelihood.qmd
     - fr/entropy.qmd
