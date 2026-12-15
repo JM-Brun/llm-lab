@@ -1,6 +1,6 @@
 ---
-title: "Typed decisions: reusing a language-model backbone to choose"
-subtitle: "A deep dive into structured outputs, decision heads, and calibration"
+title: "Typed decisions: specialized readouts for LLMs"
+subtitle: "Option spaces, prompt regimes, output heads, and calibration"
 description-meta: "Studies typed-decision models: finite option spaces, specialized readouts, prompt regimes, calibration, and controlled experimental results."
 lang: en
 keywords: ["type:deep-dive", "destination:deepen", "topic:typed-decision-models", "level:advanced", "language:en", "status:published"]
@@ -88,7 +88,7 @@ Constrained JSON generation is yet another interface: the model generates a toke
 
 ## 3. Two independent architectural choices
 
-The study separates two axes that comparisons between published models often confound.
+The study separates two axes that comparisons between published models often confound. Jev, the closed model announced by TypeSafe, is not part of this controlled comparison: its architecture is unpublished.
 
 ### Prompt regime
 
@@ -101,11 +101,11 @@ With causal attention and an ordering in which the state comes before the questi
 
 | Readout studied | Principle | New parameters in the port at $H=1024$ |
 |---|---|---:|
-| LM-letter | Pretrained LM-head rows associated with answer codes | 0 |
-| Learned-letter | Learned code rows, initialized from the LM head | 0.26 M |
-| Bilinear-MLP | Compares a question state with option endpoint states | 1.05 M |
-| Joint schema | Specialized head aggregating questions, options, and contextual evidence | 27.3 M |
-| Cosine | Projects questions and options into a shared space, then compares their vectors | 0.53 M |
+| LM-letter (Nimble) | Pretrained LM-head rows associated with answer codes | 0 |
+| Learned-letter (Decision 3.0) | Learned code rows, initialized from the LM head | 0.26 M |
+| Bilinear-MLP (Decision 1.0/2.0) | Compares a question state with option endpoint states | 1.05 M |
+| Joint schema (Clef) | Specialized head aggregating questions, options, and contextual evidence | 27.3 M |
+| Cosine (study) | Projects questions and options into a shared space, then compares their vectors | 0.53 M |
 
 These values belong to the implementations compared in the paper at hidden size $H=1024$; they are not universal constants. The three readouts originally designed for one question per prompt were adapted to the shared prompt for the controlled head comparison. Their execution cost was then charged in their native regime. This distinction matters when interpreting the tables.
 
