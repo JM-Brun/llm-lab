@@ -1,6 +1,6 @@
 # Parcours principal Understand — architecture, audits et suivi
 
-**État de référence : 2026-12-09 (après intégration de la migration Review).**  
+**État de référence : 2026-12-15.**  
 **Rôle :** point d'entrée documentaire et routage vers les propriétaires canoniques. Ce fichier n'est pas un backlog, ne duplique pas les critères des issues et ne crée pas une seconde feuille de route.
 
 ## Références canoniques
@@ -11,6 +11,19 @@
 - [Understand page-by-page audit](audits/understand-route-page-audit-2026-12.md) — constats et décisions de l'audit source-level 21/21.
 - [Page audit inventory](page-audit-inventory.md) — inventaire fondé sur les métadonnées existantes.
 - [Project status](project-status.md) et [roadmap](roadmap.md) — maturité générale et priorités du dépôt.
+
+## Principe éditorial bilingue — préserver les fils rouges
+
+Les versions française et anglaise sont deux narrations pédagogiques conçues chacune dans sa langue. Leurs **fils rouges** comprennent les situations motivantes, les exemples filés, l'ordre d'explication, les transitions et les choix rhétoriques. Ils ne sont pas définis par une suite d'exemples identiques et ne doivent pas être ramenés à un simple alignement de traduction.
+
+La revue bilingue doit distinguer :
+
+1. **Cohérence interne FR :** suivre le raisonnement français de bout en bout, vérifier que ses exemples, séquences, notations, dimensions et transitions restent cohérents.
+2. **Cohérence interne EN :** effectuer la même vérification indépendamment pour le fil narratif anglais.
+3. **Équivalence conceptuelle FR/EN :** vérifier les concepts, mécanismes, hypothèses, limites et acquis attendus communs, sans exiger les mêmes exemples ni le même ordre d'exposition.
+4. **Autonomie des supports :** les fiches de révision et exercices peuvent introduire leurs propres exemples et séquences ; ils ne sont pas tenus de reprendre l'exemple filé de la leçon.
+
+Une différence d'exemple entre FR et EN n'est donc pas, en soi, une anomalie. La correction doit viser une rupture démontrée dans une version donnée. Cas de référence : la leçon FR embedding-space conserve son exemple à cinq tokens [5,17,42,5,17] ; seul le paragraphe dimensionnel qui basculait sans explication vers la séquence anglaise à quatre tokens devait être corrigé en T=5 et (5,d). La proposition de normalisation interlinguistique de PR #2341 a été fermée sans fusion ; PR #2343 porte la correction étroite. Cette règle vaut pour l'audit des autres pages et pour toute future contribution.
 
 ## État vérifié
 
@@ -35,10 +48,10 @@ La coordination transversale [#130](https://github.com/JM-Brun/llm-lab/issues/13
 | Besoin | Propriétaire actuel | Interprétation |
 |---|---|---|
 | Audit éditorial/scientifique page par page | [#2145](https://github.com/JM-Brun/llm-lab/issues/2145) | Coordination active ; l'audit source 21/21 est réalisé. Traiter les écarts avérés et les décisions restantes, sans refaire les audits terminés. |
-| Continuité des quatre pages texte → représentations | [#2127](https://github.com/JM-Brun/llm-lab/issues/2127) | La matrice existante a une preuve d'exécution réussie sur rendu de branche (run #48415170603) ; restent l'inspection publiée et les transitions/liens. Ne pas dupliquer la matrice ni refaire l'audit scientifique. |
+| Continuité des quatre pages texte → représentations | [#2127](https://github.com/JM-Brun/llm-lab/issues/2127) | Réutiliser la matrice existante et vérifier le rendu publié, les transitions et les liens. Auditer chaque fil FR/EN dans sa cohérence propre ; ne pas normaliser les exemples. Ne pas dupliquer la matrice ni refaire l'audit scientifique. |
 | Crosswalk rendu panorama → carte → menu → destinations | [#337](https://github.com/JM-Brun/llm-lab/issues/337) | Contrôle rouvert le 9 décembre : #988 couvre déjà les appartenances et continuations ; PR #2141 couvre déjà recherche/erreur/reprise. Ne pas répéter ces preuves. |
 | Taxonomie Review / Practice de la carte | [#2193](https://github.com/JM-Brun/llm-lab/issues/2193) + [PR #2195](https://github.com/JM-Brun/llm-lab/pull/2195) | Livré et intégré sur `main` : destination contrôlée `review`, hub + 25 paires `revision_role`, labels FR/EN, ordre, validateur et projections régénérées. Aucun nouveau travail de migration ; consommer le résultat dans #2188 et #337. |
-| Vérification publiée de l'expérience Review | [#2188](https://github.com/JM-Brun/llm-lab/issues/2188) | La projection et son contrat structurel sont livrés sous #1541 ; l'inventaire des trois cartes visuelles et l'évaluation des supports sont déjà documentés. PR #2206 ajoute la couverture Playwright FR/EN desktop/mobile et le contrôle du lien Review dans la liste statique ; le run #48415170603 réussit sur le rendu de branche. Restent l'examen humain du rendu publié, les onze transferts, les destinations et les interactions Review spécifiques. |
+| Vérification publiée de l'expérience Review | [#2188](https://github.com/JM-Brun/llm-lab/issues/2188) | Vérification publiée clôturée le 14 décembre ; ne pas réouvrir sans régression documentée. La projection et son contrat restent clos sous #1541. |
 | Sign-off de la matrice des contributions intellectuelles | [#1905](https://github.com/JM-Brun/llm-lab/issues/1905) | Relecture propriétaire différée ; ne pas réingérer les sources ni refaire la matrice. |
 | Revue visuelle publiée du parcours | [#1729](https://github.com/JM-Brun/llm-lab/issues/1729) | Revue FR/EN desktop/tablette/mobile et issue MathJax 4 ; réutiliser les preuves existantes, ne pas refaire les audits source. |
 | Accessibilité manuelle Q/K/V et spine | [#1901](https://github.com/JM-Brun/llm-lab/issues/1901) | Contrôles clavier, tactile et lecteur d'écran différés ; aucune validation manuelle n'est présumée. |
