@@ -178,6 +178,34 @@ It measures how much observing $Y$ reduces uncertainty about $X$. Attention weig
 
 The analogy can motivate a useful question — which positions contribute to a contextualized representation? — but it is not a mathematical equivalence. A high attention weight does not quantify “how much information” a token provides, nor does it establish statistical dependence or causal importance. An attention map alone does not establish a causal or semantic explanation.
 
+## A complete calculation over two positions {#numerical-example}
+
+Take one query $q=(1,1)$ and two accessible positions, $A$ and $B$, with:
+
+$$
+k_A=(1,1),\quad k_B=(0,0),\qquad
+v_A=(2,0),\quad v_B=(0,4).
+$$
+
+The key dimension is $d_k=2$. For this query, the dot products give the raw scores $(2,0)$. Dividing by $\sqrt{2}$ gives $(\sqrt{2},0)\approx(1.414,0)$. Softmax then produces the weights:
+
+$$
+(a_A,a_B)=\operatorname{softmax}(\sqrt{2},0)
+\approx(0.804,0.196).
+$$
+
+The output for this row is the weighted sum of the two values:
+
+$$
+\begin{aligned}
+o
+&=0.804(2,0)+0.196(0,4)\\
+&\approx(1.609,0.782).
+\end{aligned}
+$$
+
+The three objects are now concrete: **scores** compare the query with the keys, **weights** distribute the contribution across positions, and the **output** combines their values. This does not select token A: B's value still contributes to the second output component. This numerical example is the starting point for the [intervention lab](#attention-intervention), where you can then change the query, one key, one value, or access to B independently.
+
 ## Connections to other concepts
 
 - The derivation of the scaling factor and the numerical variance simulation are developed in [Why scale attention scores?](attention-score-scaling.qmd).
