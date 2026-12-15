@@ -1126,3 +1126,12 @@ Two evidence qualifications matter for future use:
 - PyTorch's `stable` documentation links resolved to different versions during inspection (2.14 for Softmax, 2.13 for LogSoftmax, 2.15 for Numerical accuracy). The Numerical accuracy note has no softmax-specific section; it supports broader floating-point/backend caveats, not the particular stable-softmax algorithm.
 
 The earlier catalogue-presence follow-up for these six references is therefore complete **subject to review and merge of PR #2349**. This does not close the remaining cross-concept resource-map work in #86, nor the published visual validation in #1729 / #2127.
+
+
+### Additional bibliography reconciliation — entropy and cross-entropy
+
+The Cover & Thomas reference appearing in both bilingual Entropy and Cross-entropy lessons is also included in [PR #2349](https://github.com/JM-Brun/llm-lab/pull/2349). The catalogue identifies the second edition through the Wiley DOI, authors, publisher and ISBN, and records the relevant table-of-contents entries: Chapter 2 (entropy, relative entropy and mutual information) and Chapter 5 (data compression).
+
+The inspection was bibliographic and table-of-contents level only. The book and its chapters were not read in this pass; no detailed theorem, proof or worked example is attributed to it. The source remains `partially-scanned`. Wiley metadata distinguishes first publication in 2005 from the 2006 print second edition; the catalogue preserves that distinction.
+
+The LogSoftmax record now also points to the Cross-entropy pages, where the same API reference is cited. No duplicate source identity is created for the same stable documentation URL.
