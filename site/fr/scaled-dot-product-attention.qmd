@@ -152,7 +152,7 @@ La dimension des clés est $d_k=2$. Pour cette requête, les produits scalaires 
 
 $$
 (a_A,a_B)=\operatorname{softmax}(\sqrt{2},0)
-\approx(0{,}804,0{,}196).
+\approx(0{,}80443,0{,}19557).
 $$
 
 La sortie de cette ligne est la somme pondérée des deux valeurs :
@@ -160,7 +160,7 @@ La sortie de cette ligne est la somme pondérée des deux valeurs :
 $$
 \begin{aligned}
 o
-&=0{,}804(2,0)+0{,}196(0,4)\\
+&=0{,}80443(2,0)+0{,}19557(0,4)\\
 &\approx(1{,}609,0{,}782).
 \end{aligned}
 $$
