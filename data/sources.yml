@@ -9410,7 +9410,7 @@ sources:
           - "The final untouched test-set protocol after hyperparameter selection is not made explicit."
           - "No reuse licence was established."
     related:
-      pages: [fr/training-loop, en/training-loop, fr/evaluation-experimentale, en/evaluation-experimentale]
+      pages: [fr/training-loop, en/training-loop, fr/evaluation-experimentale, en/experimental-evaluation]
       concepts: []
       audit_records: [docs/source-reviews/openclassrooms-course-audit-2026-12.md, data/extractions/openclassrooms-machine-learning-course.yml]
 
