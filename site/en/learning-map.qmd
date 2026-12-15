@@ -64,10 +64,10 @@ These stages follow the canonical curriculum. They show the study order and opti
 
 **Build bridges**
 
-- **Stage 02 · Text and tokens** — [Build path](build-path.html): identify the input boundary; the reference model receives IDs after tokenization.
-- **Stage 04 · Transformer computation** — [Guided Transformer-block walkthrough](transformer-block-walkthrough.html): connect the conceptual operations to tested code and tensor shapes.
-- **Stage 06 · Generation** — [Generation loop in the reference code](gpt-generation-walkthrough.html): follow decoding one token at a time.
-- **Stage 09 · Learning** — [Scope of the reference code](build-path.html#revision-summary): distinguish available inference from the training pipeline that remains to be built.
+- **[Stage 02 · Text and tokens](#guided-stage-text-input)** — [Build path](build-path.html): identify the input boundary; the reference model receives IDs after tokenization.
+- **[Stage 04 · Transformer computation](#guided-stage-computation)** — [Guided Transformer-block walkthrough](transformer-block-walkthrough.html): connect the conceptual operations to tested code and tensor shapes.
+- **[Stage 06 · Generation](#guided-stage-inference)** — [Generation loop in the reference code](gpt-generation-walkthrough.html): follow decoding one token at a time.
+- **[Stage 09 · Learning](#guided-stage-training)** — [Scope of the reference code](build-path.html#revision-summary): distinguish available inference from the training pipeline that remains to be built.
 
 
 :::
