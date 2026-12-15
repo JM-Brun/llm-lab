@@ -19,9 +19,9 @@
 <text x="981" y="226" font-size="15" fill="#64748B">p = (0,25 ; 0,25 ; 0,25 ; 0,25)</text>
 </g>
 <g font-family="Arial,sans-serif" font-size="14" fill="#334155">
-<text x="62" y="294">Être</text><text x="62" y="359">Vous</text><text x="62" y="424">Oui</text><text x="62" y="489">Non</text>
-<text x="444" y="294">Être</text><text x="444" y="359">Vous</text><text x="444" y="424">Oui</text><text x="444" y="489">Non</text>
-<text x="826" y="294">Être</text><text x="826" y="359">Vous</text><text x="826" y="424">Oui</text><text x="826" y="489">Non</text>
+<text x="62" y="294">Le</text><text x="62" y="359">Il</text><text x="62" y="424">Cette</text><text x="62" y="489">Mais</text>
+<text x="444" y="294">Le</text><text x="444" y="359">Il</text><text x="444" y="424">Cette</text><text x="444" y="489">Mais</text>
+<text x="826" y="294">Le</text><text x="826" y="359">Il</text><text x="826" y="424">Cette</text><text x="826" y="489">Mais</text>
 </g>
 <g>
 <rect x="120" y="275" width="170" height="24" rx="6" fill="#E2E8F0"/><rect x="120" y="275" width="170" height="24" rx="6" fill="#15803D"/>
