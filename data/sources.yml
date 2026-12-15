@@ -10374,7 +10374,7 @@ sources:
     classification:
       primary_theme: architectures-mechanisms
       secondary_themes: [probabilistic-foundations-training]
-      tags: [topic:in-context-learning, method:linear-regression, method:linear-self-attention]
+      tags: [topic:icl-mechanisms, method:linear-regression, method:linear-self-attention]
       concept_ids: [in-context-learning]
     metadata:
       technical_level: advanced
@@ -10458,7 +10458,7 @@ sources:
     classification:
       primary_theme: inference-efficiency
       secondary_themes: [architectures-mechanisms]
-      tags: [topic:rag-evaluation, method:prediction-powered-inference, application:retrieval-augmented-generation]
+      tags: [topic:rag-evaluation, method:prediction-powered-inference]
       concept_ids: [retrieval-augmented-generation]
     metadata:
       technical_level: advanced
