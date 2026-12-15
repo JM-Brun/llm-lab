@@ -193,6 +193,7 @@ Compare this with the analytical gradient using absolute and relative tolerances
 ### Further reading
 
 - [PyTorch — Autograd mechanics](https://docs.pytorch.org/docs/stable/notes/autograd.html): explains reverse-mode automatic differentiation and the computation graph.
+- Karpathy, [*The Spelled-Out Intro to Neural Networks and Backpropagation: Building micrograd*](https://www.youtube.com/watch?v=VMj-3S1tku0) and the [micrograd repository](https://github.com/karpathy/micrograd) — builds a reverse-mode autodiff engine over a computation graph step by step. It operates on scalar values; use it to understand the mechanism, not as a replacement for PyTorch's tensor autodiff or as a direct implementation of Transformer backpropagation.
 - [PyTorch — `gradcheck`](https://docs.pytorch.org/docs/stable/generated/torch.autograd.gradcheck.gradcheck.html): documents numerical checking of analytical gradients against finite differences.
 
 </div>
