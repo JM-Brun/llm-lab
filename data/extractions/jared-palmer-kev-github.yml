@@ -40,6 +40,7 @@ items:
       limitations:
         - "The implementation and parity tests were not executed during this source scan."
         - "Question isolation does not imply invariance to the order of options within an individual question."
+        - "The repository has an optional option_isolation mode for packed attention-only backbones, but it is disabled by default and rejected for hybrid Gated DeltaNet backbones."
         - "The implementation differs from joint-prompt causal-attention approaches studied in earlier typed-decision work."
     classification:
       primary_theme: architectures-mechanisms
