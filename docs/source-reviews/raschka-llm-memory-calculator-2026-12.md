@@ -102,25 +102,20 @@ This source should support existing explanations rather than create a parallel l
 
 No new concept or learner-facing page is justified by the current scan alone. A small clarification or contextual link may be warranted after a page-level comparison.
 
-## 7. Scan boundary and next work
+## 7. Scan boundary
 
-Inspected:
-- the LinkedIn announcement;
-- the indexed author-controlled calculator description;
-- formulas, units, assumptions, exclusions and the Qwen3 8B worked example;
-- arithmetic of the 32K/batch-1 and batch-8 example.
+The initial scan used indexed calculator content and its worked example. The subsequent architecture-specific pass opened the dedicated per-token derivation page and compared it with the existing bilingual complexity, generation and compression pages. See the addendum below for the expanded scope and the resulting page changes.
 
-Not yet inspected:
-- live interactive control behavior and full model catalogue;
-- architecture-specific formulas for GQA, MLA, shared caches, sliding-window/chunked attention and recurrent hybrids;
-- how model-specific retention limits are represented in the live UI;
-- actual runtime memory under a named inference backend and hardware configuration.
+Still outside the verified scope:
+- exercising every live JavaScript control and every model-specific card in the complete gallery;
+- measuring runtime memory with a named inference backend and hardware configuration;
+- reproducing serving measurements or benchmarks.
 
-No code or figure was copied. No runtime experiment or independent benchmark reproduction was performed. Keep the source `partially-scanned` until the architecture-specific and interactive audit is complete.
+No code or figure was copied. No runtime experiment or independent benchmark reproduction was performed. Keep the source `partially-scanned` because the live interactive controls and runtime behavior remain unverified.
 
-## 8. Proposed next action
+## 8. Editorial decision
 
-Compare the existing bilingual complexity, generation and compression pages against sections 2–5 above. Record only concrete omissions or misleading simplifications. Prefer reusing the calculator as an optional external interactive reference, with a precise warning that its payload estimate is not a GPU-fit guarantee.
+Reuse the calculator as an optional external interactive reference. The only learner-facing change justified by the comparison is a targeted architecture-aware clarification in the existing bilingual complexity pages; no separate lesson is warranted. State clearly that the calculator compares logical payload estimates and is not a GPU-fit guarantee.
 
 
 ## 9. Architecture-specific audit — 2026-12-15 addendum
