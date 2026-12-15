@@ -88,14 +88,15 @@ items:
     # records the perspective or explanatory gain that should survive compilation/revision.
     # The profile is not required for every factual item; use it when the contribution
     # offers a meaningful lens, bridge, mental model or teaching move.
-    pedagogical_profile:
-      learner_question: "What difficulty or question does this contribution address?"
-      explanatory_lens: "What explanatory angle or mental model does it use?"
-      teaching_form: ["analogy", "worked-example"]
-      abstraction_level: "introductory"
-      prerequisites: []
-      distinctive_value: "What becomes newly understandable or visible, beyond the information itself?"
-      limitations: []
+    # Optional: uncomment and complete for a pedagogical contribution or useful perspective.
+    # pedagogical_profile:
+    #   learner_question: "What difficulty or question does this contribution address?"
+    #   explanatory_lens: "What explanatory angle or mental model does it use?"
+    #   teaching_form: ["analogy", "worked-example"]
+    #   abstraction_level: "introductory"
+    #   prerequisites: []
+    #   distinctive_value: "What becomes newly understandable or visible, beyond the information itself?"
+    #   limitations: []
     # Mandatory complementarity check before classifying an item as already-covered,
     # reinforcement or reject: compare learner question, explanatory lens, mental model,
     # example phenomenon, teaching move, abstraction level and hidden assumptions.
