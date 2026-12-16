@@ -49,4 +49,4 @@ The script generates [the JSON report](../../reports/knowledge-update-surfaces.j
 
 ## Later empirical phase
 
-The detailed [behavioural benchmark protocol](../../../docs/experiments/knowledge-update-behavioural-benchmark-protocol.md) specifies a real-model comparison. It separates targeted fact updates (closed-book, ICL, RAG, SFT/LoRA and compatible model editing) from sequential adaptation/retention and from continued-pretraining domain adaptation. It defines data splits, query families, metrics, rollback tests and reporting requirements. No such benchmark has been run.
+The detailed [behavioural benchmark protocol](../../docs/experiments/knowledge-update-behavioural-benchmark-protocol.md) specifies a real-model comparison. It separates targeted fact updates (closed-book, ICL, RAG, SFT/LoRA and compatible model editing) from sequential adaptation/retention and from continued-pretraining domain adaptation. It defines data splits, query families, metrics, rollback tests and reporting requirements. No such benchmark has been run.
