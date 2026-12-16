@@ -15,6 +15,7 @@ Le classement décrit la nature de la preuve, pas son degré d'actualité. Un au
 ## Comparaisons pédagogiques
 
 - [Parcours Understand — synthèse pédagogique comparative sur l'attention](understand-attention-pedagogical-synthesis-2026-12-16.md) — audit des pages Transformer, Q/K/V, attention à produit scalaire et masque causal ; compare notamment 3Blue1Brown, Jay Alammar, Harvard NLP, Hugging Face et Stanford. Distingue les apports déjà couverts des améliorations éditoriales justifiées.
+- [Parcours Understand — synthèse pédagogique comparative sur la prédiction](understand-prediction-pedagogical-synthesis-2026-12-16.md) — audit des pages Logits, Probabilités et Entropie ; compare notamment 3Blue1Brown et Jay Alammar, vérifie la continuité de l'exemple commun et consigne une incohérence éditoriale à corriger.
 - [Raschka et LLM Lab : comparaison des parcours sur l'information positionnelle et l'attention](raschka-vs-llm-lab-positional-attention-learning-crosswalk-2026-12-10.md) — complément ciblé à l'audit projet #757 ; réutilise #97/#98 et les modèles comparatifs Q/K/V existants. Compare les choix d'explication et les dépendances sans imposer un mapping chapitre-page ni justifier de nouvelles leçons.
 
 ## Cycle de vie documentaire
