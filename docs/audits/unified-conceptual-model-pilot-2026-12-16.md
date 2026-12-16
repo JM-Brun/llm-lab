@@ -223,3 +223,15 @@ The source audit confirms the intended progression:
 4. **Verify and evaluate distinct claims:** G9 compares implementation behavior only under compatible reference conditions; current parity tests with shared random weights do not establish parity against a published pretrained checkpoint. E1 evaluates task-level performance and generalization; it is not implied by G9.
 
 The learner-facing Build pages now state explicitly that the five code tours do not exhaust the G0–G9 roadmap. No milestone order, owner, prerequisite, registry, graph edge or implementation scope changed. No training implementation was started and no CI/test execution is claimed.
+
+
+### G8/G9 evidence boundary
+
+The Build milestone table and implementation evidence have been reconciled more precisely:
+
+- **G8 is a learning claim:** gradients must propagate through GPT parameters; an optimizer must update them; a reproducible training run must record separate train/validation measurements; a trained checkpoint must reload and generate. The current `losses.py` gradient is with respect to logits only. Issue #656 remains the sole implementation owner and its authorization gate remains uncleared; this audit does not authorize implementation.
+- **G9 is an implementation-equivalence claim:** compare two implementations only when architecture, parameter values, inputs and preprocessing are compatible. The current `test_gpt2_reference_parity.py` test suite uses identical randomly initialized parameters in the NumPy GPT and Hugging Face GPT-2, and supplied synthetic token IDs. It checks logits, layer hidden states and greedy generation. It does not test tokenizer parity or a published pretrained checkpoint.
+- **G9 need not wait for G8:** architectural parity can be checked with shared random parameters before any learning occurs. The roadmap's display order must not be read as a dependency proving that G8 training has succeeded before G9 verification can run.
+- **Checkpoint hand-off and E1 remain distinct:** loading a trained G8 checkpoint into generation verifies save/reload/inference continuity; G9 verifies implementation equivalence; E1 evaluates task performance and generalization against a protocol and baseline. None implies either of the others.
+
+The bilingual Build pages now state these boundaries, refine the G8 exit evidence to align with issue #656, and describe the current G9 evidence without implying published-checkpoint or tokenizer parity. No milestone owner, gate, registry or implementation scope changed.
