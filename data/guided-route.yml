@@ -445,9 +445,9 @@ stages:
         objects: ["concept:gradient", "concept:parameter-update", "node:gradients", "node:optimizer-update", "node:updated-parameters"]
         outcome: {fr: "Distinguer le calcul des gradients à paramètres fixes de l’étape où l’optimiseur modifie les paramètres", en: "Distinguish gradient computation with fixed parameters from the step in which the optimizer changes the parameters"}
       training-loop:
-        mobilizes: ["concept:parameter-update"]
-        objects: ["concept:training-loop"]
-        outcome: {fr: "Repérer quand les paramètres sont ajustés et quand le modèle est évalué", en: "Identify when parameters are updated and when the model is evaluated"}
+        mobilizes: ["concept:parameter-update", "concept:held-out-evaluation", "concept:overfitting"]
+        objects: ["concept:training-loop", "node:evaluation-metrics"]
+        outcome: {fr: "Distinguer les mises à jour sur les batchs d'entraînement des mesures à paramètres fixes sur des données réservées, et interpréter l'écart entre loss d'entraînement et de validation", en: "Distinguish updates on training batches from fixed-parameter measurements on held-out data, and interpret the gap between training and validation loss"}
     optional_pages:
       fr: [fr/cross-entropy, fr/scaling-laws, fr/post-training, fr/mathematical-foundations, fr/score-centering]
       en: [en/cross-entropy, en/scaling-laws, en/post-training, en/mathematical-foundations, en/score-centering]
