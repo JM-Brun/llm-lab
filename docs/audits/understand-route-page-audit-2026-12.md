@@ -1289,3 +1289,34 @@ The resources added by #2353 were checked against the current FR/EN page source.
 | `huggingface-fixed-length-perplexity-v4554` | Compare disjoint and strided sliding windows; inspect context-only target masking and valid-token-weighted loss aggregation in the versioned example. | `site/fr/vraisemblance.qmd#pour-approfondir` | `site/en/likelihood.qmd#further-reading` | The current #2353 link is explicit but points to v4.44.0. PR #2357 proposes the corrected v4.55.4 link and source record; treat that version correction as pending until merged. |
 
 **Traceability boundary:** these rows document the exact reader-facing destinations and editorial dispositions. They do not claim that the linked papers were fully ingested, that their experimental results were reproduced, or that their content was integrated as a lesson claim. Source records proposed in #2357 preserve the inspection scope and scan limitations. Manual rendered and accessibility validation remains with #1729; FR/EN continuity remains with #2127.
+
+
+## Supplément — lecture en position d'apprenant (2026-12-16)
+
+**Rôle de ce supplément :** consigner uniquement deux défauts de continuité observés lors d'une lecture suivie du parcours, et réconcilier ces constats avec les travaux déjà propriétaires. Ce supplément ne relance pas l'audit source-level 21/21, ne crée pas une deuxième matrice pédagogique et ne revendique aucune validation navigateur ou étude d'apprenants.
+
+### 1. Deux incohérences dans les exemples partagés
+
+| Page | Incohérence source-level | Référence de cohérence | Suivi |
+|---|---|---|---|
+| `site/fr/entropy.qmd` | L'introduction annonce que « Vous » reçoit 60 %, alors que l'exemple commun et le tableau de la page attribuent 0,6 à « Le ». | `logits`, `probabilites` et le tableau de la page Entropie utilisent « Le » à 0,6. | [Issue #2373](https://github.com/JM-Brun/llm-lab/issues/2373) : aligner le libellé et vérifier la page EN. |
+| `site/fr/generation.qmd` | L'introduction annonce « Le » à 0,6 et « Un » à 0,2, tandis que la trace détaillée utilise « Le » à 0,6 et « Il » à 0,2. | La distribution commune et la trace de génération utilisent « Il » à 0,2. | [Issue #2374](https://github.com/JM-Brun/llm-lab/issues/2374) : aligner le libellé et vérifier la page EN. |
+
+Ces deux observations sont des incohérences de libellé dans les pages françaises actuelles. Elles ne remettent pas en cause les calculs probabilistes ni la structure des leçons. Elles sont distinctes de la correction précédente du lead de la page Probabilités, réalisée par #2350.
+
+### 2. Réutilisation des travaux existants — pas de duplication
+
+- **Q/K/V :** l'amélioration de la progression d'une requête individuelle vers le calcul matriciel et l'intégration raisonnée de 3Blue1Brown/Jay Alammar sont déjà proposées dans le [PR #2375](https://github.com/JM-Brun/llm-lab/pull/2375). Ne pas ouvrir une seconde modification concurrente.
+- **3Blue1Brown Part 2 — Cross-Entropy :** la source est déjà enregistrée et revue. La synthèse [Cross-entropy, compression and distillation](../source-syntheses/cross-entropy-compression-distillation-2026-11.md) et le pilote #1739 couvrent le coût de code mal adapté, la NLL de pré-entraînement, l'argument de Lagrange et ses hypothèses, les cibles souples, la distillation, KL et les limites de l'analogie gzip. L'issue temporaire #2376 a été fermée comme doublon ; aucune nouvelle ingestion ni seconde revue n'est nécessaire.
+- **Jay Alammar / cours DeepLearning.AI 2025 :** l'accès aux vidéos et exemples n'est pas établi. L'issue propriétaire [#758](https://github.com/JM-Brun/llm-lab/issues/758) conserve explicitement ce statut limité et interdit d'inférer le contenu détaillé depuis le seul programme public. L'issue temporaire #2377 a été fermée comme doublon ; ne pas créer une nouvelle tâche concurrente.
+- **Attention à produit scalaire :** aucune modification supplémentaire n'est ouverte à partir de la suggestion provisoire de réordonner la page autour d'une requête unique. Le dossier existant considère la leçon et ses visuels satisfaisants au niveau source ; toute nouvelle modification doit démontrer un problème pédagogique concret et respecter le rôle de la page Q/K/V ainsi que celui du masque causal.
+
+### 3. Portée et limites
+
+- La lecture a été menée depuis la perspective d'un apprenant qui suit les transitions entre les pages, avec un focus sur la compréhension conceptuelle.
+- Build, exercices et implémentation ne sont pas utilisés pour compenser une explication manquante dans Understand.
+- Les sources et audits existants ont été réutilisés ; les ressources 3Blue1Brown Part 2 et le cours 2025 de Jay Alammar n'ont pas été ré-ingérés.
+- Les deux défauts sont identifiés dans les fichiers sources. Les pages anglaises restent à vérifier dans les issues propriétaires.
+- Aucun rendu publié FR/EN, responsive, clavier, lecteur d'écran ou résultat d'apprentissage n'est déclaré validé. Ces responsabilités restent dans #1729 et #2127.
+
+**Conclusion :** le parcours principal dispose déjà d'une recherche comparative et d'une couverture conceptuelle étendues. La lecture apprenant n'a pas révélé un besoin de nouvelles pages ou d'une refonte globale ; elle a surtout révélé deux incohérences locales dans la continuité d'un exemple commun. La priorité est de les corriger dans les issues dédiées et de laisser les intégrations Q/K/V et les revues de sources à leurs propriétaires existants.
