@@ -49,4 +49,4 @@ Le script génère [le rapport JSON](../../reports/knowledge-update-surfaces.jso
 
 ## Étape empirique ultérieure
 
-Pour mesurer l'efficacité comportementale, il faudra un protocole distinct sur un véritable modèle et un jeu de faits contrôlé, avec baseline fermée, ICL, RAG, SFT/LoRA et éventuellement une méthode d'édition compatible. Il devra mesurer réussite sur les faits ciblés, paraphrases, faits voisins, provenance, cohérence longue, coût/latence et rétention des tâches antérieures. Les méthodes ne devront être comparées que si les checkpoints, données, budgets et conditions d'évaluation sont explicitement documentés.
+Le [protocole de benchmark comportemental](../../../docs/experiments/knowledge-update-behavioural-benchmark-protocol.md) définit une comparaison sur un véritable modèle. Il sépare les mises à jour factuelles ciblées (baseline fermée, ICL, RAG, SFT/LoRA et édition compatible) de l'adaptation séquentielle/rétention et du pré-entraînement continu de domaine. Il précise les découpages de données, familles de requêtes, métriques, tests de retrait et exigences de restitution. Aucun benchmark de ce type n'a encore été exécuté.
