@@ -197,6 +197,11 @@ def test_prediction_route_focus_names_output_projection_and_vocabulary_distribut
             in {"vocabulary-projection-parameters", "vocabulary-projection", "logits"}
             for step in path.steps
         )
+        and any(
+            step.entity_type == "route_focus"
+            and step.details["page_id"] in {"fr/logits", "en/logits"}
+            for step in path.steps
+        )
     ]
     expected_logits = {
         "fr/logits": {"vocabulary-projection-parameters", "vocabulary-projection", "logits"},
