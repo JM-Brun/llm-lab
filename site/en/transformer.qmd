@@ -103,6 +103,16 @@ The stack consists of blocks of the same general type, repeated in depth. Each b
 - **Multi-head self-attention:** each position aggregates information from positions permitted by the mask. In GPT, [causal masking](causal-masking.qmd) prevents access to future tokens. The projections that feed this computation are covered in [Q/K/V](queries-keys-values.qmd), followed by score computation and aggregation in [scaled dot-product attention](scaled-dot-product-attention.qmd).
 - **MLP (feed-forward network):** transforms each position independently, using parameters shared across positions. It provides a local nonlinear transformation without directly mixing positions.
 
+### Why are these two sublayers complementary?
+
+Attention performs **communication across positions**: for each position, it builds a context-dependent combination of information from accessible positions. The MLP then transforms **the features at each position**. It applies the same learned function at every position, but performs no new direct exchange between them.
+
+“Position-wise” therefore does not mean “context-free”: after attention, the vector entering the MLP already contains information aggregated from other positions. The MLP transforms this context-enriched state locally; it does not choose again which positions to consult.
+
+In a classic MLP, one projection temporarily widens the representation from \(d_{\mathrm{model}}\) to \(d_{\mathrm{ff}}\), a nonlinear activation transforms these features, and a second projection returns to \(d_{\mathrm{model}}\). Returning to this width lets the update rejoin the residual stream. Widening provides a richer intermediate feature space, at the cost of additional parameters and computation; the expansion factor and activation are architectural choices, not universal constants.
+
+[The deeper lesson explains why these choices are useful, their costs, and their variants](contextualized-representations-advanced.qmd#the-mlp-a-local-transformation-at-each-position).
+
 ### What does “multi-head” mean?
 
 A head is one instance of the attention computation with its own learned projections. Starting from the same input states $X$, each head $h$ builds its queries, keys, and values, then computes its own aggregation:
