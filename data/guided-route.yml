@@ -388,11 +388,11 @@ stages:
     conceptual_focus:
       vraisemblance:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
-        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "node:target-probability-value"]
-        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée", en: "Combine the conditional probabilities of an observed sequence"}
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
+        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée et relier produit, somme des log-probabilités et NLL", en: "Combine the conditional probabilities of an observed sequence and connect the product, sum of log-probabilities, and NLL"}
       cross-entropy:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
-        objects: ["concept:cross-entropy", "node:target-probability-value", "node:token-nll"]
+        objects: ["concept:cross-entropy", "node:target-probability-value", "node:target-log-probability-computation", "node:token-nll"]
         outcome: {fr: "Calculer la pénalité à une position et reconnaître le cas one-hot", en: "Compute a one-position penalty and identify the one-hot case"}
     optional_pages:
       fr: [fr/language-modeling-math, fr/mathematical-foundations]
@@ -446,12 +446,12 @@ stages:
         outcome: {fr: "Former un scalaire à partir des pertes sur les positions valides", en: "Form a scalar from the losses at valid positions"}
       gradients:
         mobilizes: ["node:training-objective"]
-        objects: ["concept:gradient", "concept:parameter-update"]
-        outcome: {fr: "Passer du gradient à la variation des paramètres", en: "Use the gradient to compute the parameter change"}
+        objects: ["concept:gradient", "concept:parameter-update", "node:gradients", "node:optimizer-update", "node:updated-parameters"]
+        outcome: {fr: "Distinguer le calcul du gradient, l’action de l’optimiseur et les paramètres effectivement mis à jour", en: "Distinguish gradient computation, the optimizer's action, and the parameters actually updated"}
       training-loop:
-        mobilizes: ["concept:parameter-update"]
-        objects: ["concept:training-loop"]
-        outcome: {fr: "Repérer quand les paramètres sont ajustés et quand le modèle est évalué", en: "Identify when parameters are updated and when the model is evaluated"}
+        mobilizes: ["concept:parameter-update", "node:updated-parameters"]
+        objects: ["concept:training-loop", "node:optimizer-update"]
+        outcome: {fr: "Repérer quand les paramètres sont ajustés et quand le modèle est évalué", en: "Identify when parameters are adjusted and when the model is evaluated"}
     optional_pages:
       fr: [fr/cross-entropy, fr/scaling-laws, fr/post-training, fr/mathematical-foundations, fr/score-centering]
       en: [en/cross-entropy, en/scaling-laws, en/post-training, en/mathematical-foundations, en/score-centering]
