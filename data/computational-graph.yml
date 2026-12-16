@@ -910,8 +910,8 @@ views:
     branch: shared-prediction
     labels: {fr: "Pipeline des représentations", en: "Representation pipeline"}
     descriptions:
-      fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits. Le bloc résume l'attention ; la vue dédiée détaille Q/K/V et le masque causal."
-      en: "Details the path from IDs to initial states, then contextualized states and logits. The block summarizes attention; the dedicated view details Q/K/V and causal masking."
+      fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits. Le bloc résume l'attention et le MLP ; la vue dédiée détaille leurs opérations internes."
+      en: "Details the path from IDs to initial states, then contextualized states and logits. The block summarizes attention and the MLP; the dedicated view details their internal operations."
     nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, transformer-block-computation, contextualized-hidden-states, final-normalization-parameters, final-layer-normalization, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
     edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-computation-input, e-block-computation-output, e-contextualized-final-normalization, e-final-normalization-parameters, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
   - id: transformer-block
