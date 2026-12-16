@@ -153,6 +153,10 @@ These quantities all use logarithms, but they average different objects and oper
 | Empirical mean NLL | $-\frac1N\sum_{i=1}^N\ln p(x_i\mid c_i)$ | Mean over the $N$ evaluated target positions | A corpus or evaluation set |
 | Perplexity | $\exp(\widehat{\operatorname{NLL}}_{\mathrm{mean}})$ | Exponential of mean NLL in nats | A corpus or evaluation set |
 
+Here, $N$ is the number of **target positions actually evaluated**: ignored positions (for example, masked padding) contribute neither to the sum nor to the denominator. With the natural logarithm, NLL is measured in nats and perplexity is $\exp(\mathrm{NLL}_{\mathrm{mean}})$. With base-2 logarithms, it is measured in bits and the corresponding transformation is $2^{\mathrm{NLL}_{\mathrm{mean}}}$. The same reduction and masking convention must be used when comparing evaluations.
+
+Perplexity also depends on **tokenization**: changing the vocabulary or segmentation rules changes the number and nature of predicted units, and therefore the per-token average. Perplexity alone is not directly comparable across different tokenizers. A model comparison must specify the corpus, tokenization, evaluated target positions, and calculation convention.
+
 For a distributed target $q$, one-position cross-entropy is $H(q,p)=-\sum_v q(v)\ln p(v)$. It becomes the local NLL when $q$ is one-hot. If $q$ represents the true target distribution at a fixed context, then:
 
 \[
