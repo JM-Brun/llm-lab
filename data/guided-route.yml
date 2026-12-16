@@ -442,8 +442,8 @@ stages:
         outcome: {fr: "Former un scalaire à partir des pertes sur les positions valides", en: "Form a scalar from the losses at valid positions"}
       gradients:
         mobilizes: ["node:training-objective"]
-        objects: ["concept:gradient", "concept:parameter-update"]
-        outcome: {fr: "Passer du gradient à la variation des paramètres", en: "Use the gradient to compute the parameter change"}
+        objects: ["concept:gradient", "concept:parameter-update", "node:gradients", "node:optimizer-update", "node:updated-parameters"]
+        outcome: {fr: "Distinguer le calcul des gradients à paramètres fixes de l’étape où l’optimiseur modifie les paramètres", en: "Distinguish gradient computation with fixed parameters from the step in which the optimizer changes the parameters"}
       training-loop:
         mobilizes: ["concept:parameter-update"]
         objects: ["concept:training-loop"]
