@@ -227,7 +227,7 @@ stages:
     conceptual_focus:
       logits:
         mobilizes: ["node:final-hidden-states"]
-        objects: ["concept:logits", "node:vocabulary-projection-parameters", "node:logits"]
+        objects: ["concept:logits", "node:vocabulary-projection-parameters", "node:vocabulary-projection", "node:logits"]
         outcome: {fr: "Relier l’état final normalisé, la tête de sortie et les V logits", en: "Connect the final normalized state, output head and V logits"}
       probabilites:
         mobilizes: ["concept:logits", "node:logits"]
