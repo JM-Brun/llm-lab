@@ -159,8 +159,8 @@
         "Placing the network in the generation process",
         "1. From input IDs to the first block",
         "2. Transformer blocks",
-        "Parallel training, sequential generation",
-        "Depth and width: two architectural dimensions"
+        "Why are these two sublayers complementary?",
+        "What does “multi-head” mean?"
       ],
       "route": {
         "previous": "en/contextualized-representations",
