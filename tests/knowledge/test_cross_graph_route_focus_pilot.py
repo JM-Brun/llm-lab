@@ -187,3 +187,70 @@ def test_transformer_route_focus_names_the_repeated_block_update(
         assert path.links[1].relation == "route-focus-objects"
         assert path.links[2].relation == "focus-context-page"
         assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
+
+
+def test_prediction_route_focus_names_output_projection_and_vocabulary_distribution(
+    evidence_index: ProjectIndex,
+) -> None:
+    logits_result = query_concept(evidence_index, "logits")
+    logits_paths = [
+        path
+        for path in logits_result.paths
+        if path.kind == "route-focus-computation"
+        and any(
+            step.entity_type == "computational_node"
+            and step.entity_id in {"vocabulary-projection-parameters", "logits"}
+            for step in path.steps
+        )
+    ]
+    expected_logits = {
+        "fr/logits": {"vocabulary-projection-parameters", "logits"},
+        "en/logits": {"vocabulary-projection-parameters", "logits"},
+    }
+    actual_logits: dict[str, set[str]] = {}
+    for path in logits_paths:
+        focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        page_id = focus.details["page_id"]
+        actual_logits.setdefault(page_id, set()).update(
+            step.entity_id
+            for step in path.steps
+            if step.entity_type == "computational_node"
+        )
+        references = focus.details["references"]
+        assert any(
+            ref["type"] == "node"
+            and ref["id"] == "final-hidden-states"
+            and ref["role"] == "mobilizes"
+            for ref in references
+        )
+        assert any(
+            ref["type"] == "node"
+            and ref["id"] == "vocabulary-projection-parameters"
+            and ref["role"] == "objects"
+            for ref in references
+        )
+    for page_id, expected_nodes in expected_logits.items():
+        assert expected_nodes <= actual_logits.get(page_id, set()), page_id
+
+    distribution_result = query_concept(evidence_index, "conditional-distribution")
+    expected_distribution = {
+        "fr/probabilites": {"vocabulary-softmax", "next-token-distribution"},
+        "en/probabilities": {"vocabulary-softmax", "next-token-distribution"},
+        "fr/entropy": {"next-token-distribution"},
+        "en/entropy": {"next-token-distribution"},
+    }
+    actual_distribution: dict[str, set[str]] = {}
+    for path in distribution_result.paths:
+        if path.kind != "route-focus-computation":
+            continue
+        focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        page_id = focus.details["page_id"]
+        if page_id not in expected_distribution:
+            continue
+        actual_distribution.setdefault(page_id, set()).update(
+            step.entity_id
+            for step in path.steps
+            if step.entity_type == "computational_node"
+        )
+    for page_id, expected_nodes in expected_distribution.items():
+        assert expected_nodes <= actual_distribution.get(page_id, set()), page_id
