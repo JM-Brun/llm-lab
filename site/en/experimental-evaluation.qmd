@@ -64,6 +64,7 @@ For this exercise, assume labels and paper IDs are available, but do **not** ass
 - **Calibration** asks whether predictions assigned probability *p* are positive about *p* of the time. AP alone cannot answer this. A system can rank well while its probabilities are systematically too high or too low.
 - If deployment is to unseen papers, keep all passages from a paper in one partition. If unseen queries are also part of the target, paper grouping alone may be insufficient: the split and estimand must reflect the query/document sampling structure, potentially with query-level or crossed-group holdouts.
 - Every learned operation must be fitted using only the relevant training fold. Validation data can guide model selection; a locked final test must not be used to tune, select, calibrate, or repeatedly revise the system.
+- If the system uses a pretrained encoder or LLM, a clean downstream split does not prove that the test papers or questions were absent from pretraining. This is model-level contamination, distinct from leakage introduced by the downstream pipeline; report known overlap checks and their limitations.
 - Selecting the maximum among 40 noisy estimates creates winner's-curse optimism. More metrics do not remove this selection bias. Use a locked test that is untouched by all 40 choices, or a nested evaluation whose outer folds estimate the full selection procedure.
 - Compare systems on the same held-out units with paired differences. Resampling should follow the target sampling design (for example, papers when papers are the independent target units). If the same queries recur across multiple papers, papers and queries may form crossed dependence dimensions: a paper-only bootstrap then quantifies uncertainty conditional on the observed queries, but not necessarily uncertainty over their population. If generalization over both dimensions is required, use a design and method that reflect both (for example, multiway or hierarchical resampling). Few clusters yield unstable uncertainty estimates; state that limitation rather than implying precision.
 - Record corpus/version and licence, query and paper IDs, label definition, inclusion rules, split assignments, random seeds, code and dependency versions, all 40 configurations, selection metric, final metric, uncertainty method, exclusions, and error analysis.
@@ -76,6 +77,7 @@ The score is a learning diagnostic, not a certification of mastery.
 
 ## References
 
+- [Jurafsky & Martin — *Speech and Language Processing*, 3rd edition (draft dated 19 August 2026), §1.9.1](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — possible contamination of public benchmarks by pretraining data.
 - [HELM — Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110)
 - [Scikit-learn: average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html)
 - [Scikit-learn: grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html#cross-validation-iterators-for-grouped-data)

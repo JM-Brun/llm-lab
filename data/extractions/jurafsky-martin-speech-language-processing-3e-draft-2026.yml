@@ -1,0 +1,135 @@
+schema_version: 1
+source_id: jurafsky-martin-speech-language-processing-3e-draft-2026
+items:
+  - id: jurafsky-martin-speech-language-processing-3e-draft-2026:training-test-overlap-biases-perplexity
+    kind: limitation
+    summary: "If test sentences also occur in the training corpus, the language model may assign them artificially high probabilities when they are evaluated. This biases test-set likelihood upward and makes perplexity look artificially low, so the score no longer measures generalization to genuinely unseen text."
+    locator: {type: section, value: "Chapter 3, §3.2, pp. 75–76", label: "Evaluating Language Models: Training and Test Sets"}
+    evidence:
+      kind: author-described-evaluation-risk
+      confidence: established
+      scope: "The textbook's explanation of training on the test set and its direct effect on test probability and perplexity."
+      assumptions:
+        - "Some evaluated test sentences or passages are present in the model's training corpus."
+        - "The model has learned enough from the overlap for its probability on those examples to be affected."
+      limitations:
+        - "The magnitude of the bias depends on the extent and nature of overlap and on what the model memorized."
+        - "The section explains the risk but does not provide a complete detection method for opaque web-scale pretraining corpora."
+    technical_assessment:
+      status: correct
+      rationale: "The source explicitly states that training on test sentences raises their assigned probabilities and causes inaccurate perplexity estimates; the direction of the PPL effect follows from the inverse-probability definition."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:language-modeling, topic:perplexity, topic:evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/vraisemblance, en/likelihood]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why can training/test overlap make a language model's perplexity look better than its true generalization?"
+      explanatory_lens: "probability contamination and evaluation bias"
+      teaching_form: [failure-case, metric-interpretation]
+      abstraction_level: intermediate
+      prerequisites: [sequence likelihood, perplexity, held-out evaluation]
+      distinctive_value: "Connects test-set contamination directly to the direction of the likelihood and perplexity bias."
+      limitations: ["The note should not imply that every observed overlap produces the same amount of memorization or score inflation."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current likelihood pages define perplexity and comparability but do not explain how training overlap biases it."}
+      complementarity: {level: high, rationale: "It adds a validity condition for interpreting the metric without changing the existing mathematical derivation."}
+      pedagogical_value: {level: high, rationale: "It prevents learners from interpreting a low perplexity as generalization when the test text may have been seen during training."}
+      applicability: {level: high, rationale: "A short warning directly below the perplexity interpretation is sufficient."}
+      redundancy: {level: low, rationale: "The current page does not cover test-set contamination."}
+      evidence_quality: {level: high, rationale: "The textbook states the risk and its probability/perplexity consequence explicitly."}
+    disposition: integrate
+    disposition_rationale: "Add a concise warning to the bilingual likelihood pages, linking to the broader experimental-evaluation guidance."
+
+  - id: jurafsky-martin-speech-language-processing-3e-draft-2026:repeated-test-use-and-development-set
+    kind: method
+    summary: "Repeatedly evaluating a model on the same test set while making changes can implicitly tune the model or development process to that set. Use a development set for iterative testing and model selection, then reserve the final test set for a small number of final evaluations."
+    locator: {type: section, value: "Chapter 3, §3.2, pp. 75–76", label: "Development test set"}
+    evidence:
+      kind: author-described-evaluation-protocol
+      confidence: established
+      scope: "The textbook's distinction between repeated development-set use and final held-out test evaluation."
+      assumptions:
+        - "Model or system changes are made in response to observed test-set results."
+      limitations:
+        - "The recommendation to use a test set only once or a very few times is a simplified teaching rule; modern evaluation protocols may use hidden test sets, pre-registration or nested evaluation."
+        - "This is adaptive test-set overfitting, distinct from literal training-data overlap."
+    technical_assessment:
+      status: correct
+      rationale: "The source explicitly describes implicit tuning from repeated test-set use and recommends a separate development test set for iteration."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:language-modeling, topic:evaluation]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/vraisemblance, en/likelihood, fr/evaluation-experimentale, en/experimental-evaluation]
+      concepts: [held-out-evaluation]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why is a test set no longer an unbiased final estimate after repeated model revisions?"
+      explanatory_lens: "adaptive evaluation and data-split roles"
+      teaching_form: [protocol-rule, failure-case]
+      abstraction_level: intermediate
+      prerequisites: [training set, development set, test set]
+      distinctive_value: "Separates direct training overlap from the more subtle effect of repeatedly adapting decisions to test results."
+      limitations: ["The source's simple one-or-few-use recommendation should be contextualized with modern nested or hidden-test protocols."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The likelihood page does not discuss repeated test-set use; the experimental-evaluation page already covers selection bias and locked tests."}
+      complementarity: {level: high, rationale: "It links the classical dev/test distinction to the current exercise on selecting among many configurations."}
+      pedagogical_value: {level: high, rationale: "It helps learners distinguish contamination from adaptive overfitting and selection bias."}
+      applicability: {level: high, rationale: "A short warning in likelihood and a cross-reference to the evaluation exercise avoid duplicating a full protocol."}
+      redundancy: {level: moderate, rationale: "Selection bias is already covered in the evaluation exercise, but the explicit test-set adaptation mechanism is not."}
+      evidence_quality: {level: high, rationale: "The textbook describes the mechanism and development-set remedy directly."}
+    disposition: integrate
+    disposition_rationale: "Mention briefly in the likelihood warning and point to the existing experimental-evaluation page for protocol design."
+
+  - id: jurafsky-martin-speech-language-processing-3e-draft-2026:public-benchmark-pretraining-contamination
+    kind: limitation
+    summary: "Public LLM benchmarks can be included in web-scale pretraining data. If evaluated benchmark questions were seen during training, reported benchmark performance may overstate generalization. The textbook recommends making exact training data available or reporting overlap with specific test sets where possible."
+    locator: {type: section, value: "Chapter 1, §1.9.1, pp. 26–27", label: "Evaluating Large Language Models"}
+    evidence:
+      kind: author-described-llm-evaluation-risk
+      confidence: established
+      scope: "The textbook's discussion of public benchmark contamination in web-trained LLMs and its suggested transparency mitigation."
+      assumptions:
+        - "The benchmark items are publicly available or otherwise present in material that may be included in pretraining."
+      limitations:
+        - "Reporting measured overlap does not prove that no contamination occurred; overlap checks depend on access to training data and matching methods."
+        - "The textbook gives a mitigation principle, not a complete benchmark decontamination protocol."
+    technical_assessment:
+      status: qualified
+      rationale: "The source explicitly identifies public benchmark exposure as a risk for web-trained LLMs and recommends training-data disclosure or overlap reporting; it does not quantify the effect."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:language-modeling, topic:evaluation]
+      concept_ids: [held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/evaluation-experimentale, en/experimental-evaluation]
+      concepts: [held-out-evaluation]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why can a clean downstream split still fail to establish that a public LLM benchmark is unseen?"
+      explanatory_lens: "pretraining overlap and benchmark validity"
+      teaching_form: [scope-caveat, evaluation-checklist]
+      abstraction_level: advanced
+      prerequisites: [pretraining, benchmark evaluation, held-out test sets]
+      distinctive_value: "Separates downstream train/test hygiene from possible exposure of benchmark items during a model's earlier pretraining."
+      limitations: ["The source does not offer a complete method for detecting overlap with opaque or undocumented pretraining corpora."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing experimental-evaluation exercise covers split leakage and selection bias but not pretraining exposure of benchmark items."}
+      complementarity: {level: high, rationale: "It extends the evaluation exercise to the validity of pretrained representations used in a downstream system."}
+      pedagogical_value: {level: high, rationale: "It prevents a clean downstream split from being treated as proof that the model has never seen the test material."}
+      applicability: {level: high, rationale: "A conditional note for pretrained encoders or LLMs fits the leakage-safe protocol guidance."}
+      redundancy: {level: low, rationale: "The current evaluation exercise does not discuss pretraining-corpus overlap."}
+      evidence_quality: {level: high, rationale: "The textbook directly identifies public benchmarks as potential training-data contamination."}
+    disposition: integrate
+    disposition_rationale: "Add a short conditional note to the experimental-evaluation exercise and preserve the direct perplexity consequence in the likelihood lesson."
