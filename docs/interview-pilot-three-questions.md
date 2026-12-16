@@ -70,7 +70,10 @@ In a Transformer, explain scaled dot-product self-attention from input represent
 
 - Canonical concepts: `self-attention`, `attention-score`, `attention-weight`, `scaled-dot-product-attention`, `multi-head-attention`, `attention-mask`.
 - Existing learning paths referenced by the concept registry include `fr/scaled-dot-product-attention`, `en/scaled-dot-product-attention`, `fr/queries-keys-values`, and `en/queries-keys-values`.
-- The concept registry is the authority for concept definitions and learning-resource links; this interview item must not duplicate those definitions as a second ontology.
+- External evidence: `nishanthan-k-qkv-transformers-devto` is an introductory, partially scanned source; do not treat it as the sole authority.
+- Primary reference: Vaswani et al., *Attention Is All You Need*, §3.2.1–3.2.2 (2017), https://proceedings.neurips.cc/paper/7181-attentionis-all-you-need.pdf — scaled-dot-product formula, conditional variance argument and multi-head projections.
+- Interpretability debate: Jain & Wallace, *Attention is not Explanation* (2019), https://aclanthology.org/N19-1357/; Wiegreffe & Pinter, *Attention is not not Explanation* (2019), https://aclanthology.org/D19-1002/. The defensible conclusion is not that attention can never be informative, but that attention weights alone do not establish causal importance or provide a complete explanation.
+- The concept registry remains authoritative for concept definitions and learning-resource links; this interview item must not duplicate those definitions as a second ontology.
 
 ---
 
@@ -96,7 +99,7 @@ A Transformer generates a response one token at a time. Explain exactly what the
 1. In causal autoregressive decoding, the keys and values computed for previous positions are reused at later decoding steps. The cache is maintained per layer (and per relevant attention head/group); the exact layout depends on the implementation.
 2. Without a cache, the model would repeatedly recompute key/value projections for the already processed prefix at each generation step. With a cache, the new token's K/V are computed and appended, while the query for the current step attends to cached previous K/V plus the current position.
 3. The cache does not eliminate attention over the prefix: the current query still has to interact with cached keys and aggregate cached values. It reduces redundant projection/recomputation, not the need to read and use the relevant history.
-4. A useful approximate memory relation is `M_KV ≈ 2 × N_layers × N_tokens × N_KV_heads × d_head × bytes_per_element × batch_size`, with implementation-specific adjustments for tensor layout, sharding, sliding windows, paging and cache sharing. The factor 2 represents keys and values.
+4. A useful approximate memory relation is `M_KV ≈ 2 × N_layers × batch_size × N_tokens × N_KV_heads × d_head × bytes_per_element`. This assumes K and V use the same precision and excludes allocator/metadata overhead, padding, replication and implementation-specific layout. `N_KV_heads` is the number of key/value heads (which may be smaller than query-head count with GQA/MQA), not necessarily the total number of attention heads.
 5. Longer contexts, more layers, more KV heads, higher precision and more concurrent sequences increase memory demand. Cache pressure can constrain batch size or cause memory movement/offloading and throughput degradation.
 6. Distinguishes prefill (processing the prompt, often highly parallel) from decode (sequential token generation, often sensitive to memory bandwidth and per-token latency). The bottleneck depends on model, hardware, context and serving workload.
 
@@ -139,7 +142,9 @@ A Transformer generates a response one token at a time. Explain exactly what the
 
 - Canonical concepts: `kv-cache`, `autoregressive-generation`, `inference-time-compute`, `quantization`.
 - Existing learning paths referenced by the concept registry include `fr/generation`, `en/generation`, `fr/llm-computational-complexity`, and `en/llm-computational-complexity`.
-- The approximate memory formula is an assessment aid and must be reviewed against the implementation being discussed; it is not a universal byte-exact specification.
+- Canonical source: `huggingface-transformers-kv-cache-explanation` (living `main` documentation; partially scanned and deferred in the source catalogue): https://huggingface.co/docs/transformers/main/cache_explanation.
+- Cache policy and implementation trade-offs: Hugging Face Transformers, *Cache strategies*: https://huggingface.co/docs/transformers/main/kv_cache. For a versioned cache-update explanation, see https://huggingface.co/docs/transformers/v4.57.0/cache_explanation.
+- The approximate memory formula is an assessment aid, not a byte-exact specification. It assumes equal K/V precision and a conventional dense cache; adapt it for GQA/MQA, sliding-window layers, paging, sharding and allocator overhead. Cache reuse does not remove attention over the cached prefix and does not guarantee higher end-to-end throughput under every serving workload.
 
 ---
 
@@ -208,7 +213,10 @@ A RAG system answers a question incorrectly even though the answer is present in
 
 - Canonical concepts: `retrieval-augmented-generation`, `document-retrieval`, `context-injection`.
 - Existing learning pages referenced by the concept registry include `fr/rag-memory-boundaries` and `en/rag-memory-boundaries`.
-- This question evaluates a diagnostic method, not one preferred RAG framework or vendor stack.
+- Existing canonical sources: `dailydose-foundations-rag-2024` (introductory, partially scanned); `openclassrooms-rag-course` (partially scanned); `ragas-official-evaluation-metrics-docs` (limited official metric-documentation review); `saad-falcon-etal-ares-rag-evaluation-2024` (ARES paper, partially scanned).
+- ARES (Saad-Falcon et al., NAACL-HLT 2024): https://aclanthology.org/2024.naacl-long.20/ distinguishes context relevance, answer faithfulness and answer relevance, and uses a human-annotated validation set to address LM-judge errors.
+- Ragas metric catalogue: https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/ lists distinct retrieval and generation-oriented measures. These are living docs; metric names and APIs may evolve. Metrics and LLM judges are fallible and must not be treated as ground truth.
+- This question evaluates a diagnostic method, not one preferred RAG framework or vendor stack. Accept alternative metric suites when the candidate explains their target, limitations and validation.
 
 ---
 
