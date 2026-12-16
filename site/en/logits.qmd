@@ -96,11 +96,9 @@ z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
 $$
 where $V$ is the vocabulary size. Each component $z_i$ is associated with token ID $i$. Logits may be positive or negative; they are not constrained to $[0,1]$ and do not need to sum to one.
 
-For a batch of sequences, the output head may produce a tensor of shape $(B,T,V)$: $B$ sequences, $T$ positions, and $V$ scores per position. During autoregressive generation, the scores at the current position are typically used to choose the next token.
+For a batch of sequences, the output head may produce a tensor of shape $(B,T,V)$: $B$ sequences, $T$ positions, and $V$ scores per position. Axis $B$ identifies the sequences, axis $T$ their positions, and the final axis $V$ the candidate tokens. This output $V$ must match the input vocabulary; the [representation-contract overview](language-representation.qmd#representation-dimensions-dependencies) explains this input-output loop. During autoregressive generation, the scores at the current position are typically used to choose the next token.
 
 To connect the position axis to the vocabulary axis, [compare two observed targets under the same prefix](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identify the shared logit row, then the column used in each case.
-
-For a complete sequence and batch, the usual shape is $(B,T,V)$: the first two axes preserve positions, while the last indexes candidate tokens. This output $V$ must correspond to the vocabulary used at the input; the [representation-contract overview](language-representation.qmd#representation-dimensions-dependencies) explains this input-output loop.
 
 ## What logits tell us
 
