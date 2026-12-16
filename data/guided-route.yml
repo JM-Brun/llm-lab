@@ -290,7 +290,7 @@ stages:
       inference-generation:
         visit: revisit
         mobilizes: ["concept:conditional-distribution"]
-        objects: ["concept:autoregressive-generation", "concept:prefill", "concept:decode-step"]
+        objects: ["concept:autoregressive-generation", "concept:prefill", "concept:decode-step", "node:generated-token"]
         outcome: {fr: "Relier le premier token aux tours suivants", en: "Connect the first token to subsequent steps"}
     optional_pages:
       fr: [fr/decoding-strategies, fr/llm-computational-complexity]
