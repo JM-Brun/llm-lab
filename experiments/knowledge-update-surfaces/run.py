@@ -32,7 +32,7 @@ class KnowledgeState:
     events: list[dict[str, Any]] = field(default_factory=list)
 
     @classmethod
-    def initial(cls) -> "KnowledgeState":
+    def initial(cls) -> KnowledgeState:
         return cls(
             base_parameters={
                 "ORBIT-retention": Fact("ORBIT-retention", "17 days", 1, "base-checkpoint")
@@ -247,22 +247,28 @@ def run_experiment() -> dict[str, Any]:
         "scenarios": scenarios,
         "interpretation": [
             "ICL changes request context, not persistent model or external state.",
-            "RAG changes external records; the model sees them only when retrieved and transmitted.",
+            "RAG changes external records; the model sees them only when retrieved "
+            "and transmitted.",
             "An adapter is a separately attachable parameter artifact in this abstraction.",
-            "A model edit changes the represented checkpoint state and can be rolled back by restoring a prior checkpoint.",
-            "Continued pretraining and continual learning cannot be reduced to deterministic fact insertion.",
-            "Persistence and reversibility are structural properties; they do not establish answer quality.",
+            "A model edit changes the represented checkpoint state and can be rolled back "
+            "by restoring a prior checkpoint.",
+            "Continued pretraining and continual learning cannot be reduced to "
+            "deterministic fact insertion.",
+            "Persistence and reversibility are structural properties; they do not "
+            "establish answer quality.",
         ],
         "not_simulated": [
             "Neural network forward passes, gradients, optimizer updates or token losses.",
-            "Actual LoRA matrices, SFT, continued pretraining, model editing or continual-learning algorithms.",
+            "Actual LoRA matrices, SFT, continued pretraining, model editing or "
+            "continual-learning algorithms.",
             "Retrieval ranking, context attention, answer generation or factual correctness.",
             "Generalization, catastrophic forgetting, edit locality, calibration or uncertainty.",
         ],
         "limitations": [
             "One synthetic fact and one update are represented.",
             "The state model is a teaching abstraction, not a faithful implementation of any LLM.",
-            "Rollback is modeled as restoring a prior checkpoint; real edit reversibility is method-dependent.",
+            "Rollback is modeled as restoring a prior checkpoint; real edit "
+            "reversibility is method-dependent.",
             "No model is trained, evaluated or benchmarked.",
         ],
     }
