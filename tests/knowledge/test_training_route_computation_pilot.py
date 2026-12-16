@@ -26,8 +26,7 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
         if path.kind == "route-focus-computation"
         and any(
             step.entity_type == "computational_node"
-            and step.entity_id
-            in {"gradients", "optimizer-update", "updated-parameters"}
+            and step.entity_id in {"gradients", "optimizer-update", "updated-parameters"}
             for step in path.steps
         )
     ]
@@ -42,9 +41,7 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
         page_id = focus.details["page_id"]
         node_ids = {
-            step.entity_id
-            for step in path.steps
-            if step.entity_type == "computational_node"
+            step.entity_id for step in path.steps if step.entity_type == "computational_node"
         }
         actual_by_page.setdefault(page_id, set()).update(node_ids)
 
@@ -57,9 +54,7 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
         )
         for node_id in expected_by_page[page_id]:
             assert any(
-                ref["type"] == "node"
-                and ref["id"] == node_id
-                and ref["role"] == "objects"
+                ref["type"] == "node" and ref["id"] == node_id and ref["role"] == "objects"
                 for ref in references
             )
         assert any(link.relation == "route-focus-objects" for link in path.links)
@@ -79,8 +74,7 @@ def test_training_loop_route_focus_distinguishes_held_out_evaluation(
         for path in result.paths
         if path.kind == "route-focus-computation"
         and any(
-            step.entity_type == "computational_node"
-            and step.entity_id == "evaluation-metrics"
+            step.entity_type == "computational_node" and step.entity_id == "evaluation-metrics"
             for step in path.steps
         )
     ]
@@ -105,15 +99,11 @@ def test_training_loop_route_focus_distinguishes_held_out_evaluation(
             for ref in references
         )
         assert any(
-            ref["type"] == "concept"
-            and ref["id"] == "overfitting"
-            and ref["role"] == "mobilizes"
+            ref["type"] == "concept" and ref["id"] == "overfitting" and ref["role"] == "mobilizes"
             for ref in references
         )
         assert any(
-            ref["type"] == "node"
-            and ref["id"] == "evaluation-metrics"
-            and ref["role"] == "objects"
+            ref["type"] == "node" and ref["id"] == "evaluation-metrics" and ref["role"] == "objects"
             for ref in references
         )
         assert path.links[0].relation == "route-focus-mobilizes"
