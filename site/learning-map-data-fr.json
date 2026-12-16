@@ -7513,6 +7513,11 @@
       ],
       "resources": [
         {
+          "id": "fr/vraisemblance",
+          "title": "Vraisemblance et log-vraisemblance",
+          "href": "vraisemblance.html"
+        },
+        {
           "id": "fr/cross-entropy",
           "title": "Entropie croisée pour une prédiction de token",
           "href": "cross-entropy.html"
