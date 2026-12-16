@@ -1299,8 +1299,8 @@ The resources added by #2353 were checked against the current FR/EN page source.
 
 | Page | Incohérence source-level | Référence de cohérence | Suivi |
 |---|---|---|---|
-| `site/fr/entropy.qmd` | L'introduction annonce que « Vous » reçoit 60 %, alors que l'exemple commun et le tableau de la page attribuent 0,6 à « Le ». | `logits`, `probabilites` et le tableau de la page Entropie utilisent « Le » à 0,6. | [Issue #2373](https://github.com/JM-Brun/llm-lab/issues/2373) : aligner le libellé et vérifier la page EN. |
-| `site/fr/generation.qmd` | L'introduction annonce « Le » à 0,6 et « Un » à 0,2, tandis que la trace détaillée utilise « Le » à 0,6 et « Il » à 0,2. | La distribution commune et la trace de génération utilisent « Il » à 0,2. | [Issue #2374](https://github.com/JM-Brun/llm-lab/issues/2374) : aligner le libellé et vérifier la page EN. |
+| `site/fr/entropy.qmd` | L'introduction annonce que « Vous » reçoit 60 %, alors que l'exemple commun et le tableau de la page attribuent 0,6 à « Le ». | `logits`, `probabilites` et le tableau de la page Entropie utilisent « Le » à 0,6. | [Issue #2373](https://github.com/JM-Brun/llm-lab/issues/2373) : aligner le libellé FR ; la page EN utilise son exemple romain distinct et reste cohérente. |
+| `site/fr/generation.qmd` | L'introduction annonce « Le » à 0,6 et « Un » à 0,2, tandis que la trace détaillée utilise « Le » à 0,6 et « Il » à 0,2. | La distribution commune et la trace de génération utilisent « Il » à 0,2. | [Issue #2374](https://github.com/JM-Brun/llm-lab/issues/2374) : aligner le libellé FR ; la page EN utilise son exemple romain distinct et reste cohérente. |
 
 Ces deux observations sont des incohérences de libellé dans les pages françaises actuelles. Elles ne remettent pas en cause les calculs probabilistes ni la structure des leçons. Elles sont distinctes de la correction précédente du lead de la page Probabilités, réalisée par #2350.
 
@@ -1316,7 +1316,7 @@ Ces deux observations sont des incohérences de libellé dans les pages françai
 - La lecture a été menée depuis la perspective d'un apprenant qui suit les transitions entre les pages, avec un focus sur la compréhension conceptuelle.
 - Build, exercices et implémentation ne sont pas utilisés pour compenser une explication manquante dans Understand.
 - Les sources et audits existants ont été réutilisés ; les ressources 3Blue1Brown Part 2 et le cours 2025 de Jay Alammar n'ont pas été ré-ingérés.
-- Les deux défauts sont identifiés dans les fichiers sources. Les pages anglaises restent à vérifier dans les issues propriétaires.
+- Les deux défauts sont identifiés dans les fichiers sources FR. Les pages EN ont été vérifiées : elles utilisent un fil narratif romain distinct et leurs exemples sont cohérents. La parité bilingue porte sur le mécanisme et la progression, pas sur l'identité des personnages ou des tokens.
 - Aucun rendu publié FR/EN, responsive, clavier, lecteur d'écran ou résultat d'apprentissage n'est déclaré validé. Ces responsabilités restent dans #1729 et #2127.
 
 **Conclusion :** le parcours principal dispose déjà d'une recherche comparative et d'une couverture conceptuelle étendues. La lecture apprenant n'a pas révélé un besoin de nouvelles pages ou d'une refonte globale ; elle a surtout révélé deux incohérences locales dans la continuité d'un exemple commun. La priorité est de les corriger dans les issues dédiées et de laisser les intégrations Q/K/V et les revues de sources à leurs propriétaires existants.
