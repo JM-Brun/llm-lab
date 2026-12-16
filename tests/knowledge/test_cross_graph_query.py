@@ -311,3 +311,105 @@ def test_cross_graph_page_query_cli_emits_json(capsys: pytest.CaptureFixture[str
     assert "scaled-dot-product-attention" in {
         association["concept_id"] for association in payload[0]["associations"]
     }
+
+
+
+def test_three_core_concepts_resolve_distinct_page_mediated_computation_paths(
+    evidence_index: ProjectIndex,
+) -> None:
+    """The same cross-graph query must preserve each concept's distinct computational shape."""
+    cases = {
+        "token-embedding": {
+            "pages": {"fr/embedding-space"},
+            "nodes": {
+                "token-embedding-matrix",
+                "embedding-lookup",
+                "token-embeddings",
+            },
+            "edges": {
+                ("token-embedding-matrix", "consumes", "embedding-lookup"),
+                ("embedding-lookup", "produces", "token-embeddings"),
+            },
+        },
+        "positional-encoding": {
+            "pages": {"fr/positional-encoding"},
+            "nodes": {"positional-information"},
+            "edges": {
+                ("positional-information", "combines", "initial-hidden-states"),
+            },
+        },
+        "self-attention": {
+            "pages": {"fr/queries-keys-values", "fr/scaled-dot-product-attention"},
+            "nodes": {
+                "query-projection",
+                "queries",
+                "attention-score-computation",
+                "attention-softmax",
+                "attention-weights",
+                "value-aggregation",
+            },
+            "edges": set(),
+        },
+    }
+
+    for concept_id, expected in cases.items():
+        result = query_concept(evidence_index, concept_id)
+        assert any(path.kind == "source-evidence" for path in result.paths), concept_id
+
+        computation_paths = [
+            path
+            for path in result.paths
+            if path.kind in {"computation-via-page", "computation-edge-via-page"}
+        ]
+        assert computation_paths, concept_id
+
+        actual_pages = {
+            path.steps[1].entity_id
+            for path in computation_paths
+            if len(path.steps) >= 3 and path.steps[1].entity_type == "page"
+        }
+        actual_nodes = {
+            step.entity_id
+            for path in computation_paths
+            for step in path.steps
+            if step.entity_type == "computational_node"
+        }
+        actual_edges = {
+            (
+                path.steps[-2].entity_id,
+                path.links[-1].relation,
+                path.steps[-1].entity_id,
+            )
+            for path in computation_paths
+            if path.kind == "computation-edge-via-page"
+        }
+
+        assert expected["pages"] <= actual_pages, concept_id
+        assert expected["nodes"] <= actual_nodes, concept_id
+        assert expected["edges"] <= actual_edges, concept_id
+
+        # A page-resource association is a navigation/teaching link, not node identity.
+        assert all(
+            path.links[0].relation == "has-concept-resource"
+            and path.links[0].basis == "concepts[].resources"
+            and any("page-mediated" in caveat for caveat in path.caveats)
+            for path in computation_paths
+        )
+
+
+def test_core_concept_computation_paths_do_not_claim_direct_equivalence(
+    evidence_index: ProjectIndex,
+) -> None:
+    for concept_id in ("token-embedding", "positional-encoding", "self-attention"):
+        result = query_concept(evidence_index, concept_id)
+        for path in result.paths:
+            if path.kind not in {"computation-via-page", "computation-edge-via-page"}:
+                continue
+            assert path.steps[0].ref == f"concept:{concept_id}"
+            assert path.steps[1].entity_type == "page"
+            assert path.links[0].relation == "has-concept-resource"
+            assert path.links[0].basis == "concepts[].resources"
+            assert not any(
+                link.relation in {"equivalent-to", "implemented-by", "realized-by"}
+                for link in path.links
+            )
