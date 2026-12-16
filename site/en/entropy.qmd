@@ -155,9 +155,9 @@ These quantities all use logarithms, but they average different objects and oper
 
 For a distributed target $q$, one-position cross-entropy is $H(q,p)=-\sum_v q(v)\ln p(v)$. It becomes the local NLL when $q$ is one-hot. If $q$ represents the true target distribution at a fixed context, then:
 
-$
+\[
 H(q,p)=H(q)+D_{\mathrm{KL}}(q\Vert p).
-$
+\]
 
 Cross-entropy therefore accounts both for the target's intrinsic uncertainty and for the mismatch between the target distribution and the model distribution. It equals target entropy only when $p=q$ (under the usual support conditions).
 
