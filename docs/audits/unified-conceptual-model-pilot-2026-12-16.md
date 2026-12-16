@@ -235,3 +235,34 @@ The Build milestone table and implementation evidence have been reconciled more 
 - **Checkpoint hand-off and E1 remain distinct:** loading a trained G8 checkpoint into generation verifies save/reload/inference continuity; G9 verifies implementation equivalence; E1 evaluates task performance and generalization against a protocol and baseline. None implies either of the others.
 
 The bilingual Build pages now state these boundaries, refine the G8 exit evidence to align with issue #656, and describe the current G9 evidence without implying published-checkpoint or tokenizer parity. No milestone owner, gate, registry or implementation scope changed.
+
+
+## 9. Checkpoint-to-generation hand-off audit
+
+The source review found that the repository already contains the main components for a published GPT-2 reference experiment. The gap is their **empirical closure and integration into one reproducible hand-off**, not the absence of all compatibility checks.
+
+### Existing components and their exact claims
+
+- `gpt2_weights.py` maps GPT-2 parameter names and storage layouts into the NumPy reference model. It checks every required tensor for presence, real numeric dtype, expected shape and finite representable values before assigning any parameter. It rejects missing or unexpected parameters and an untied `lm_head.weight`. The token embedding is copied into the output head, with a zero head bias; the two arrays are independent after loading.
+- `GPT2_SMALL_CONFIG` fixes the published GPT-2 small dimensions: vocabulary 50,257; context 1,024; width 768; 12 heads; 12 layers; MLP width 3,072. The fused QKV matrix alone cannot reveal the number of heads. The full-checkpoint validation script therefore separately checks the pinned Hugging Face configuration, including `n_head`, `gelu_new` and layer-norm epsilon (10^{-5}). This config check is important: tensor shapes alone do not identify every architectural hyperparameter.
+- `tokenizer.py` provides text ↔ IDs through `TiktokenTokenizer`. Its `assert_compatible` checks vocabulary size only and explicitly warns that equal sizes do not prove equal token-to-ID mappings.
+- `tokenizer_validation.py` and `scripts/validate_gpt2_tokenizer_mapping.py` provide the stronger, exact check: every regular GPT-2 token byte sequence and ID is compared with the pinned `tokenizer.json`, and the end-of-text special token is checked separately. The tokenizer asset revision is the same immutable revision recorded for the model checkpoint.
+- `checkpoint_inspection.py` verifies the checkpoint file hash before selectively extracting the input embedding tensor. This is an embedding-inspection path, not a full model load.
+- `scripts/validate_gpt2_checkpoint_parity.py` verifies the full checkpoint SHA-256, maps the complete state dict into `GPT2_SMALL_CONFIG`, checks the pinned architecture metadata, and compares deterministic logits against Hugging Face from the same local snapshot at explicit tolerances. It uses supplied token IDs, deliberately independent of tokenizer installation.
+
+### Evidence boundary
+
+These are separate checks, not one end-to-end result:
+
+1. **Tokenizer mapping:** proves that the selected GPT-2 tokenizer and pinned tokenizer asset assign the same byte sequences and IDs. It does not by itself prove the full tokenizer pipeline, normalization or every decoding behavior.
+2. **Published-checkpoint parity:** proves parameter mapping and numerical forward-pass agreement for the tested token-ID sequences. It does not test tokenizer pre-tokenization, a generated continuation, stopping behavior or language quality.
+3. **Text-to-generation integration:** `TiktokenTokenizer` and `generate.py` can be composed, but the generation loop accepts IDs only, has no EOS stopping rule and does not use a KV cache. The existing text/ID integration test uses a randomly initialized model, not the published checkpoint.
+4. **Trained-checkpoint continuity:** remains a G8 acceptance criterion. No training loop, optimizer, trained-checkpoint save/reload lifecycle or integrated generation-after-training is implemented; issue #656 remains gated.
+
+The two opt-in validation scripts are documented and implemented, but the repository currently contains no archived execution reports establishing that the pinned tokenizer asset and full published checkpoint have actually passed. Issue [#2143](https://github.com/JM-Brun/llm-lab/issues/2143) remains open and owns that empirical validation. The reports should identify the same repository and immutable revision and preserve checkpoint/tokenizer hashes, library versions, configuration, tensor/logit metadata and tolerances.
+
+### Pedagogical correction applied
+
+The bilingual Build pages now distinguish the existing random-weight architectural parity test from the two prepared-but-unexecuted pinned-asset validations. They no longer imply that tokenizer parity tooling is absent, nor that the existence of a converter is evidence that published weights have passed validation.
+
+No new milestone, issue or implementation scope is introduced. G8 ownership and its authorization gate remain unchanged; G9 checkpoint evidence remains unverified until the reports are produced and archived. No local test run or CI execution is claimed.
