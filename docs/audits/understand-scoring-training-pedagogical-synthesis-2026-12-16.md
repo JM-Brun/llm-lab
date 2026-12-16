@@ -50,6 +50,8 @@ Le parcours formalise cette séparation dans `data/guided-route.yml`. L'audit v�
 
 **Disposition :** revue formelle et comparaison détaillée à réaliser avant toute intégration profonde. Candidat prioritaire pour améliorer la transition Entropie → Entropie croisée → Loss.
 
+**Suivi :** la revue de source formelle et la décision d'intégration sont suivies dans [l'issue #2376](https://github.com/JM-Brun/llm-lab/issues/2376).
+
 ### 2.2 Goodfellow, Bengio et Courville — Deep Learning, chapitre 5
 
 - [Livre en ligne, chapitre 5](https://www.deeplearningbook.org/contents/ml.html)
