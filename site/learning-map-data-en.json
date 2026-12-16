@@ -447,7 +447,6 @@
         "A thought experiment: what does the model actually receive?",
         "The tokenizer is part of the model contract",
         "Why the split matters",
-        "Practice"
       ],
       "route": {
         "previous": "en/language-representation",
@@ -679,6 +678,7 @@
         "Entropy of the next-token distribution",
         "Numerical example: an illustrative next-token distribution",
         "Predictive entropy and the observed token are different questions",
+        "From one token to a sequence and a corpus",
         "Entropy, temperature, and generation",
         "What entropy does not establish",
         "Practice"
