@@ -157,7 +157,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 ## 7. Validation status and operational note
 
-This is a source-level architecture audit and mapping pilot, not a runtime test. It reuses the repository's existing validators and tests conceptually, but no CI run or local test execution is claimed. GitHub Actions availability is not assumed.
+This remains a source-level architecture audit and mapping pilot. Regression tests have been added in PR #2385 and in this follow-up, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
 
 The narrow regression coverage for the three pilot concepts was proposed in [PR #2385](https://github.com/JM-Brun/llm-lab/pull/2385), which remains open; its tests have not been reported as executed. This follow-up adds one precise bilingual route-focus reference for positional information and a focused regression test. It changes no graph schema, relation vocabulary, computational edge, or new registry. The next useful audit is to inspect whether self-attention needs a similarly explicit route-focus assertion or whether its current page-mediated paths are sufficient.
 
