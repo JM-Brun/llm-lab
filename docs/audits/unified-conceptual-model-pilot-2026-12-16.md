@@ -82,7 +82,7 @@ The pilot uses existing identifiers and associations only. It does not create du
 
 **Concept identities:** `concept:logits`, `concept:conditional-distribution` and `concept:entropy`
 
-- The computational graph distinguishes `node:final-hidden-states`, `node:vocabulary-projection-parameters`, `node:logits`, `node:vocabulary-softmax` and `node:next-token-distribution`.
+- The computational graph distinguishes `node:final-hidden-states`, `node:vocabulary-projection-parameters`, the `node:vocabulary-projection` operation, `node:logits`, `node:vocabulary-softmax` and `node:next-token-distribution`.
 - The route focus for the logits lesson now names the final normalized states as input and the output-head parameters and logits as computational objects.
 - The probabilities lesson names the vocabulary softmax and the resulting conditional distribution; the entropy lesson reuses that distribution as its input concept.
 - The route criterion explicitly distinguishes vocabulary softmax (normalization over the vocabulary axis) from attention softmax (normalization over permitted key positions).
