@@ -6862,6 +6862,114 @@
       "code_resources": []
     },
     {
+      "id": "transformer-block",
+      "label": "Transformer block",
+      "definition": "Repeated unit in a Transformer stack that transforms a sequence of hidden states. In the reference decoder-only GPT, it combines multi-head self-attention, a position-wise feed-forward network, residual connections, and normalization; ordering and variants depend on the architecture.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "en/transformer",
+          "title": "The Transformer in a GPT: architecture and computation",
+          "href": "transformer.html"
+        },
+        {
+          "id": "en/transformer-block-walkthrough",
+          "title": "Guided tour: the Transformer block (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        },
+        {
+          "id": "en/contextualized-representations-advanced",
+          "title": "Contextualized representations: dependencies across positions and layers",
+          "href": "contextualized-representations-advanced.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "feed-forward-network",
+      "label": "Position-wise feed-forward network (MLP)",
+      "definition": "Nonlinear subnetwork applied independently at each position, with the same parameters throughout a block. A classic dense MLP widens each vector from d_model to d_ff and projects back to d_model; it does not directly mix positions, even though its input may already contain context aggregated by attention.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "en/transformer",
+          "title": "The Transformer in a GPT: architecture and computation",
+          "href": "transformer.html"
+        },
+        {
+          "id": "en/contextualized-representations-advanced",
+          "title": "Contextualized representations: dependencies across positions and layers",
+          "href": "contextualized-representations-advanced.html"
+        },
+        {
+          "id": "en/transformer-block-walkthrough",
+          "title": "Guided tour: the Transformer block (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "residual-connection",
+      "label": "Residual connection",
+      "definition": "Path that adds a sublayer's output to its input instead of directly replacing the carried state. It provides an identity route useful for information and gradient propagation, without by itself guaranteeing their stability or preserving every component.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "en/transformer",
+          "title": "The Transformer in a GPT: architecture and computation",
+          "href": "transformer.html"
+        },
+        {
+          "id": "en/contextualized-representations-advanced",
+          "title": "Contextualized representations: dependencies across positions and layers",
+          "href": "contextualized-representations-advanced.html"
+        },
+        {
+          "id": "en/transformer-block-walkthrough",
+          "title": "Guided tour: the Transformer block (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
+      "id": "normalization",
+      "label": "Activation normalization",
+      "definition": "Transformation of a state's features, such as LayerNorm or RMSNorm, that controls their scale without mixing sequence positions. Its placement relative to residual connections varies across architectures.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "en/transformer",
+          "title": "The Transformer in a GPT: architecture and computation",
+          "href": "transformer.html"
+        },
+        {
+          "id": "en/contextualized-representations-advanced",
+          "title": "Contextualized representations: dependencies across positions and layers",
+          "href": "contextualized-representations-advanced.html"
+        },
+        {
+          "id": "en/transformer-block-walkthrough",
+          "title": "Guided tour: the Transformer block (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        }
+      ],
+      "code_resources": []
+    },
+    {
       "id": "causal-mask",
       "label": "Causal mask",
       "definition": "Constraint preventing a position from attending to future positions.",
@@ -9415,6 +9523,26 @@
       "from": "scaled-dot-product-attention",
       "type": "part-of",
       "to": "multi-head-attention"
+    },
+    {
+      "from": "multi-head-attention",
+      "type": "part-of",
+      "to": "transformer-block"
+    },
+    {
+      "from": "feed-forward-network",
+      "type": "part-of",
+      "to": "transformer-block"
+    },
+    {
+      "from": "residual-connection",
+      "type": "part-of",
+      "to": "transformer-block"
+    },
+    {
+      "from": "normalization",
+      "type": "part-of",
+      "to": "transformer-block"
     },
     {
       "from": "multi-head-attention",
