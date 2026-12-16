@@ -1,0 +1,165 @@
+# Unified conceptual model pilot — 2026-12-16
+
+**Status:** architecture audit and read-only pilot; no canonical data migrated.
+**Scope:** compare the existing concept, computation, learning, history and evidence structures on three concepts: `token-embedding`, `positional-encoding`, and `self-attention`.
+**Decision sought:** preserve specialized canonical registries and make their cross-graph connections explicit and queryable; do not merge their nodes or relation vocabularies into one undifferentiated graph.
+
+## Résultat / Executive summary
+
+LLM Lab already implements most of the architecture discussed in the conceptual-model proposal:
+
+- `data/concepts.yml` is the canonical bilingual concept registry, including typed semantic relations.
+- `data/computational-graph.yml` is a distinct computational model with typed nodes, typed edges and named views.
+- `data/guided-route.yml` expresses the learner-facing progression and focus groups.
+- `data/history-pilot.yml` records selected historical events and their concept/source references.
+- `site/tools/cross_graph_query.py` and the `ProjectIndex` evidence projection already expose typed, read-only paths across concepts, pages, computational nodes, route-focus groups, sources and extraction items.
+
+**Conclusion:** do not replace these with one giant graph or duplicate their entities. Keep the specialized registries as canonical owners. Treat the overall system as a *federated conceptual model*: distinct typed subgraphs, stable typed references, explicit mediation, and generated cross-graph views.
+
+The missing architectural piece is not another graph. It is a clearly documented contract for cross-graph identity, mappings, provenance and query semantics.
+
+## 1. Existing canonical ownership
+
+| Structure | Canonical source | Owns | Must not be used as |
+|---|---|---|---|
+| Concept graph | `data/concepts.yml` | Bilingual concept identity, definitions, domains, page associations and semantic relations | A complete execution DAG |
+| Computational graph | `data/computational-graph.yml` | Computational data, operations, controls, policies, directed dataflow edges and diagram views | A concept ontology or learning sequence |
+| Learning route | `data/guided-route.yml` and route contracts | Stages, learner outcomes, page order and typed focus references | A source of computational dependencies |
+| Historical model | `data/history-pilot.yml` | Selected events, dates, significance, concept and source references | An exhaustive history or prerequisite graph |
+| Source/evidence model | `data/sources.yml`, `data/extractions/*.yml` | Bibliographic identity, source scan/integration state, extracted claims, locators, assumptions and limitations | A concept definition or an unqualified truth store |
+| Page/resource layer | Quarto page metadata and `data/resources.yml` | Reader-facing explanations and implementation-resource identity | The semantic identity of the concepts explained |
+
+This separation is intentional and should remain. The relation vocabularies differ because the relationships answer different questions.
+
+## 2. Three-concept pilot
+
+The pilot uses existing identifiers and associations only. It does not create duplicate concept or computation nodes.
+
+### A. Initial token embedding
+
+**Concept identity:** `concept:token-embedding`
+
+- Concept definition: vector retrieved from the embedding matrix using a token ID.
+- Concept resources include `fr/embedding-space` and `en/embedding-space`.
+- Computational counterparts already exist:
+  - `computational_node:token-embedding-matrix` — learned parameter table;
+  - `computational_node:embedding-lookup` — operation;
+  - `computational_node:token-embeddings` — resulting activations.
+- The computational graph already distinguishes the learned matrix from the vectors retrieved from it and encodes the input/output edges.
+
+**What the crosswalk teaches:** one conceptual entity may be explained by several computational nodes of different kinds. A one-to-one concept↔node identity mapping would be incorrect.
+
+### B. Positional encoding
+
+**Concept identity:** `concept:positional-encoding`
+
+- Concept definition: mechanism that injects or exposes positional information in model computations.
+- Concept resources include the general positional-encoding page and specialized pages on sinusoidal encoding and RoPE.
+- Computational counterparts include:
+  - `computational_node:positional-information`;
+  - `computational_node:initial-hidden-states`.
+- The computational graph represents positional information as an input combined with token embeddings to form initial hidden states.
+- The learning route places positional encoding alongside embedding-space material and records its prerequisite/focus context separately.
+
+**What the crosswalk teaches:** a concept can correspond to a data object in one computational model while also being explained through multiple architectural alternatives. The concept is not identical to one specific implementation.
+
+### C. Self-attention
+
+**Concept identity:** `concept:self-attention`
+
+- The concept graph links Q, K and V to self-attention, relates scaled dot-product attention to self-attention, and records the contribution of self-attention to contextualized representations.
+- Concept resources include the Transformer, Q/K/V and scaled-dot-product-attention pages.
+- The computational graph decomposes the mechanism into block input, Q/K/V projections, score computation, masking, softmax, value aggregation and block update.
+- The historical model associates self-attention and multi-head attention with the 2017 Transformer milestone.
+
+**What the crosswalk teaches:** a high-level concept can map to a sizeable computational subgraph and several historical events. Neither the computation nodes nor the event records should be copied into the concept registry.
+
+## 3. What is already implemented
+
+### Typed local graphs
+
+The concept registry has its own controlled relation vocabulary and semantic metadata. The relation audit records 147/147 retained relation assertions reviewed as of the 2026-11-30 reconciliation. Its review explicitly distinguishes conceptual, structural, representational, functional, constraint, evaluative and pedagogical meanings.
+
+The computational registry separately declares node kinds, edge types and named views. Its views are projections over one computational source, not separate authoring stores.
+
+### Cross-graph traversal
+
+The existing read-only cross-graph query layer can return paths such as:
+
+`concept → page → computational node`
+
+It also resolves source evidence through extraction items, preserves exact locators and scan status, and reports unresolved or candidate-only evidence mappings as gaps rather than promoting them to accepted evidence.
+
+The page is currently an explicit mediator between a concept and a computational node. This is useful and preserves ownership, but it is not the same as a direct, semantically reviewed concept-to-node assertion.
+
+### Important boundary
+
+A shared page association is useful for navigation and discovery, but it does not prove that every computational node listed on that page implements the concept, nor that the concept and node are equivalent. Cross-graph results must preserve the mediation path and must not silently turn it into an identity or causal claim.
+
+## 4. Recommended target architecture
+
+Use a federated model with five rules:
+
+1. **Canonical ownership stays local.** Each entity type and relation family has one authoritative registry.
+2. **References are typed and namespaced.** Use references such as `concept:self-attention`, `computational_node:attention-score-computation`, `page:fr/scaled-dot-product-attention`, and `history_event:transformer-attention-is-all-you-need`. Identical local IDs in different registries are not identical entities.
+3. **Cross-graph links are explicit and qualified.** Preserve whether a path is page-mediated, directly curated, source-evidence-backed, or merely a candidate.
+4. **Views are generated.** A learner-facing concept view may combine conceptual relations, selected computation nodes, relevant historical events and evidence paths without copying their canonical records.
+5. **Validators respect graph boundaries.** Validate each registry with its own semantic contract, then validate cross-registry references and mapping rules in a small integration layer.
+
+### Cross-graph link semantics
+
+Do not introduce a generic `related-to` edge for every connection. Prefer a small set of explicit mapping predicates only when a direct mapping is editorially justified, for example:
+
+| Mapping | Meaning | Required qualification |
+|---|---|---|
+| `explained-by-page` | A page explains a concept | Page ID and language |
+| `realized-by-computation` | A computational node/subgraph realizes a concept in a specified architecture | Scope/architecture; not equivalence |
+| `illustrated-by-event` | A historical event illustrates an evolution involving a concept | Event identity and historical source |
+| `supported-by-evidence` | An extracted claim supports a scoped assertion | Extraction-item ID, locator, disposition and source state |
+| `assessed-by-objective` | A learning objective assesses understanding of a concept | Objective and assessment/page reference |
+
+These are candidate crosswalk semantics, not a proposal to add all of them immediately. Existing page-mediated paths should remain the default where they are sufficiently precise. Add direct mappings only for demonstrated query or editorial needs.
+
+## 5. What should not be done
+
+- Do not merge `data/concepts.yml` and `data/computational-graph.yml` into one YAML file.
+- Do not make `Concept` a superclass for tensors, operations, parameters, historical events or evidence claims.
+- Do not reuse one generic relation vocabulary across conceptual, computational and pedagogical graphs.
+- Do not duplicate bilingual definitions in the computational graph.
+- Do not infer learning prerequisites from computational dataflow.
+- Do not infer scientific evidence from a page association or a source-level catalogue tag.
+- Do not add a graph database, RDF store, OWL reasoner or runtime graph service at this stage. Existing YAML, validators, `ProjectIndex` and JSON-LD export are adequate for the current scale and workflows.
+
+## 6. Gaps and next implementation steps
+
+| Priority | Gap / task | Proposed action |
+|---|---|---|
+| P0 | Cross-graph architecture is distributed across several documents | Add this decision record and link it from the existing graph standards/schema docs |
+| P0 | Namespaced identity and mediation semantics are not yet one concise contract | Document typed references and path-basis labels in the cross-graph query contract |
+| P1 | Page-mediated mappings can be broad or ambiguous | Audit the three pilot concepts' returned paths; report ambiguity rather than infer direct equivalence |
+| P1 | Direct concept↔computation mappings may help selected high-value pages | Add only a small, curated mapping layer if the pilot demonstrates a concrete need |
+| P2 | Views across concept, computation, history and evidence are not yet a unified learner-facing projection | Prototype one generated view after mapping semantics are stable |
+| P2 | Claim-level evidence and concept-level relations have different provenance requirements | Keep evidence attached to scoped assertions/extraction items; do not add decorative source fields to all concept edges |
+
+### Acceptance criteria for a future cross-graph view
+
+- One canonical record per entity in its owning registry.
+- Every displayed cross-graph connection exposes its path basis.
+- No implicit equivalence between a concept and a computational node.
+- No implicit learning prerequisite from computation.
+- Source claims retain exact locators, scan status, disposition, assumptions and limitations.
+- FR/EN labels are resolved from canonical records.
+- Missing or ambiguous mappings appear as gaps, not fabricated edges.
+- Generated output is deterministic and does not become an authoring source.
+
+## 7. Validation status and operational note
+
+This is a source-level architecture audit and mapping pilot, not a runtime test. It reuses the repository's existing validators and tests conceptually, but no CI run or local test execution is claimed. GitHub Actions availability is not assumed.
+
+Before implementing a crosswalk registry or changing validators, inspect the current `ProjectIndex` loading contract and the existing tests. The next code change should be a narrow read-only test for the three pilot concepts, asserting expected typed path kinds and preserving ambiguity/gap reporting. It should not mutate the canonical graph data.
+
+---
+
+## English decision
+
+**Keep specialized canonical graphs; unify their references and projections, not their semantics.** LLM Lab should behave as a federated conceptual model: concepts, computation, learning, history and evidence retain distinct owners and relation vocabularies, while typed cross-graph paths make their connections explorable. The current page-mediated cross-graph query is a sound starting point. Direct cross-graph assertions should be introduced only where the pilot demonstrates that page mediation is insufficient.
