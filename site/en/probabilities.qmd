@@ -49,6 +49,7 @@ p_i=\operatorname{softmax}(z)_i=\frac{e^{z_i}}{\sum_{j=1}^{V}e^{z_j}}.
 $$
 
 Probabilities are positive and sum to one. This normalization does not prove that the values are calibrated or that the most probable token is factually correct. Numerical implementations use stable softmax/log-softmax forms to reduce overflow risk.
+
 ### Why softmax? {#why-softmax}
 
 Softmax is not an arbitrary rescaling. It has properties that make it suitable for a **categorical distribution** — here, choosing one token among mutually exclusive candidates:
@@ -60,7 +61,7 @@ Softmax is not an arbitrary rescaling. It has properties that make it suitable f
 
 The exponential makes score gaps visible in probability ratios; it does not turn a score into proof or an empirical frequency. **Temperature** can then adjust the distribution's concentration without changing the ranking when $\tau>0$; this is explained later on this page.
 
-For learning, the softmax + cross-entropy combination also gives a particularly simple derivative with respect to logits, $p_i-\mathbb{1}[i=y]$; its derivation and role in backpropagation are explained in [Gradients](gradients.qmd#gradient-with-respect-to-logits).
+For learning, with a one-hot target indexed by $y$, the softmax + cross-entropy combination gives a particularly simple derivative with respect to logits, $p_i-\mathbb{1}[i=y]$; its derivation and role in backpropagation are explained in [Gradients](gradients.qmd#gradient-with-respect-to-logits).
 
 This choice depends on the task: softmax fits situations where options compete in one categorical decision. For multiple labels that can be true independently, separate sigmoid probabilities are often used instead of a softmax that would force them to sum to one.
 
