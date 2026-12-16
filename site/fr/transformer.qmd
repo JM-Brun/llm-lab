@@ -168,7 +168,7 @@ Ces deux mécanismes répondent à des problèmes différents et complémentaire
 
 Ce partage explique l'intérêt du schéma pré-LN, mais ne constitue pas une garantie mathématique de gradients stables ou de convergence. Le chemin identité ajoute une contribution au Jacobien — il ne contraint pas à lui seul le produit des Jacobiennes. De même, les propriétés de LayerNorm ou RMSNorm ne suffisent pas à prédire le comportement de l'entraînement.
 
-Pour approfondir sans répéter l'anatomie du bloc : [dériver le Jacobien d'une connexion résiduelle](residual-connections.qmd#jacobian-local), puis [comparer LayerNorm et RMSNorm et leurs invariances](normalization-and-conditioning.qmd#normalization-axis). La distinction entre choix de l'opérateur et placement pré-LN/post-LN est traitée dans cette seconde page.
+Pour approfondir sans répéter l'anatomie du bloc : [dériver le Jacobien d'une connexion résiduelle](contextualized-representations-advanced.qmd#residual-paths), puis [comparer LayerNorm et RMSNorm et leurs invariances](contextualized-representations-advanced.qmd#normalization-placement). La distinction entre choix de l'opérateur et placement pré-LN/post-LN est traitée dans cette seconde page.
 
 Le bloc suivant reçoit $X^{(\ell+1)}$ et calcule de **nouvelles** projections Q/K/V. Les poids changent d'un bloc à l'autre ; les représentations évoluent donc par transformations successives, et non par simple répétition du même calcul sur les vecteurs initiaux. Cette écriture illustre l'ordre pré-LN du GPT de référence ; d'autres architectures peuvent organiser différemment normalisation et résidus.
 
