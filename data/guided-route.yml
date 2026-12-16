@@ -174,7 +174,7 @@ stages:
         outcome: {fr: "Prévoir l’effet de V à requêtes, clés et masque fixés", en: "Predict the effect of V with queries, keys and mask fixed"}
       scaled-dot-product-attention:
         mobilizes: ["concept:query", "concept:key", "concept:value", "concept:self-attention"]
-        objects: ["concept:scaled-dot-product-attention", "node:attention-score-computation", "node:attention-weights", "node:value-aggregation"]
+        objects: ["concept:scaled-dot-product-attention", "node:attention-score-computation", "node:attention-softmax", "node:attention-weights", "node:value-aggregation"]
         outcome: {fr: "Calculer les poids d’une requête et agréger les valeurs", en: "Compute one query’s weights and aggregate the values"}
       causal-masking:
         mobilizes: ["concept:attention-score"]
