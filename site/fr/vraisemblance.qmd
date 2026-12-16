@@ -146,6 +146,12 @@ On peut aussi noter $\widehat H_{\mathrm{nats}}$ et $\widehat H_{\mathrm{bits}}$
 
 Pour interpréter une comparaison, il faut aussi fixer le texte exact évalué et sa normalisation (espaces, ponctuation, Unicode), le tokenizer, les positions comptabilisées et la réduction utilisée. Deux tokenizers peuvent découper le même texte en nombres et unités de prédiction différents : diviser par le nombre de tokens ne suffit donc pas à rendre leurs perplexités directement comparables. Des mesures en bits par caractère ou en bits par octet peuvent compléter le score par token si le texte et la convention de comptage sont identiques ; elles changent toutefois la normalisation, pas les distributions sous-jacentes.
 
+::: {.callout-warning title="Contamination du jeu de test"}
+La perplexité n'est informative sur la généralisation que si le texte évalué est réellement tenu à l'écart de l'entraînement. Si des phrases du test figurent dans le corpus d'entraînement, le modèle peut leur attribuer une probabilité artificiellement élevée : la vraisemblance mesurée est surestimée et la perplexité sous-estimée.
+
+Même sans recouvrement direct, réutiliser le même test à chaque modification peut conduire à s'adapter implicitement à ses caractéristiques. Utilisez un jeu de développement pour les itérations et réservez le test final à l'évaluation finale. Pour le cas des benchmarks publics présents dans le pré-entraînement et le protocole de vérification, voir aussi [Évaluation expérimentale](evaluation-experimentale.qmd).
+:::
+
 ::: {.callout-warning title="Idées reçues"}
 - **« Une vraisemblance élevée prouve que le modèle est vrai. »** Non : elle indique l'adéquation probabiliste aux observations choisies, relativement à un modèle, un tokenizer et une distribution de données.
 - **« Les probabilités des tokens sont indépendantes. »** Elles sont conditionnelles au préfixe ; le produit est justifié par la factorisation de la règle de chaîne, pas par une indépendance.
@@ -178,6 +184,7 @@ La page suivante décompose cette NLL au niveau d'une position et généralise l
 
 - [Goodfellow, Bengio et Courville — *Deep Learning*, §5.5 : Maximum Likelihood Estimation](https://www.deeplearningbook.org/contents/ml.html) : traitement mathématique général de la vraisemblance, de la log-vraisemblance et de l'estimation par maximum de vraisemblance. La factorisation autorégressive présentée ici applique ce cadre aux séquences de tokens.
 - [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.55.4)](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) — compare les fenêtres disjointes et les fenêtres glissantes à pas (*stride*) pour scorer de longues séquences avec une fenêtre de contexte limitée. L'exemple v4.55.4 masque les cibles utilisées uniquement comme contexte et pondère les pertes de fenêtre par le nombre de tokens cibles valides lors de l'agrégation de la perplexité ; ces détails de code sont liés à la version documentée. Le fenêtrage modifie le contexte disponible pour chaque cible, pas la règle de factorisation autorégressive.
+- [Jurafsky & Martin — *Speech and Language Processing*, 3e édition (draft du 19 août 2026), §§1.9.1 et 3.2](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — contamination des benchmarks publics, recouvrement entraînement/test, biais sur la perplexité et rôle du jeu de développement.
 
 
 

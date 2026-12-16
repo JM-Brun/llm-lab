@@ -125,9 +125,17 @@ For pre-tokenization, consider the exact input `Hello, how are  you?`:
 
 These outputs are specific to the named configurations and the Hugging Face Tokenizers pipeline. The markers `Ġ` and `▁` are visible representations, not literal characters that should be inserted into arbitrary text.
 
+**GPT-2 byte-level case.** In [OpenAI's original encoder](https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/encoder.py), the regex first splits the Unicode input; each piece is then converted to UTF-8 bytes, each byte is mapped to a reversible Unicode symbol, and BPE merges are applied to that piece only. All 256 byte values have a symbol; in this mapping, `Ġ` represents byte 32 (space)—it is neither a character inserted into the original text nor a special token. The regex boundaries prevent merges from crossing pieces. The public repository provides encoding/decoding with a fixed vocabulary and merge ranks, not the original tokenizer-training run.
+
 This comparison illustrates why an algorithm label such as BPE is insufficient to reproduce tokenization. Normalizer, pre-tokenizer, model, post-processor, decoder, and their configuration jointly determine the behaviour. See the Hugging Face course's [normalization and pre-tokenization lesson](https://huggingface.co/docs/course/main/chapter6/4) for the source examples.
 
 A related coverage distinction is important: a character-based tokenizer whose initial alphabet omits a character may need an unknown-token fallback. A byte-level BPE with all 256 byte values in its base vocabulary can instead represent arbitrary input bytes. This is a property of that byte-level design, not a guarantee about every tokenizer called BPE.
+
+### Case study: GPT-2 pre-tokenization
+
+The GPT-2 report illustrates the difference between the BPE algorithm and the pipeline around it. After converting text to bytes, a regular expression splits the text into fragments before merging. It separates some character categories and treats spaces according to specific rules: merges therefore cannot cross every boundary freely, and a space may remain attached to the fragment that follows it.
+
+These constraints are specific to the GPT-2 tokenizer; they are not part of the general definition of BPE. To reproduce a tokenization exactly, one must know the initial units, pre-tokenization, merge ranks, and special-token rules—not just the algorithm's name. See [Radford et al. (2019), GPT-2 report, §2.2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf).
 
 ## 4. BPE, WordPiece, and unigram {#segmentation-algorithm-families}
 

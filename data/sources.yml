@@ -10948,3 +10948,90 @@ sources:
       pages: [fr/queries-keys-values-advanced, en/queries-keys-values-advanced]
       concepts: [self-attention, multi-head-attention, in-context-learning]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: openai-gpt2-byte-level-bpe-encoder-2019
+    title: "GPT-2 byte-level BPE encoder"
+    creators: ["OpenAI"]
+    source_type: repository
+    identifiers: {}
+    canonical_url: "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/encoder.py"
+    publisher: "OpenAI / GitHub"
+    publication_date: null
+    updated_date: "2024-01-26"
+    language: en
+    version: "Pinned repository revision 9b63575ef42771a015060c964af2c3da4cf7c8ab"
+    revision: 9b63575ef42771a015060c964af2c3da4cf7c8ab
+    licence: {identifier: "Modified MIT", url: "https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/LICENSE", status: verified}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [topic:tokenization, method:bpe]
+      concept_ids: [token, tokenizer, tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, token-decoding, token-encoding, token-id, token-vocabulary, tokenizer-pipeline]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation]
+      audiences: [learner, practitioner, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tokenization-embeddings]
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Pinned revision 9b63575ef42771a015060c964af2c3da4cf7c8ab, src/encoder.py: bytes_to_unicode, regex pre-tokenization, encode/decode and loading of encoder.json/vocab.bpe"
+          - "Pinned repository LICENSE: Modified MIT terms"
+          - "Existing bilingual tokenization-strategies examples and source-collection audit checked"
+        limitations:
+          - "Static source inspection only; encoder.py was not executed and no upstream tests were run."
+          - "The encoder.json vocabulary and vocab.bpe merge file were not independently inspected; only their loading interface was reviewed."
+          - "The repository exposes encoding/decoding with fixed pretrained vocabulary and merge ranks, not the original tokenizer-training run."
+          - "The repository is archived; this record describes the pinned GPT-2 implementation, not every later GPT tokenizer."
+          - "The code licence is verified at repository level; separate data/model-file rights were not independently audited."
+    related:
+      pages: [en/tokenization-strategies, fr/tokenization-strategies]
+      concepts: [token, tokenizer, tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, token-decoding, token-encoding, token-id, token-vocabulary, tokenizer-pipeline]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-reviews/tokenization-embeddings-source-collection.md, docs/source-reviews/tokenization-implementations-huggingface-tiktoken-minbpe-2026-11.md]
+
+  - id: jurafsky-martin-speech-language-processing-3e-draft-2026
+    title: "Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition with Language Models"
+    creators: ["Daniel Jurafsky", "James H. Martin"]
+    source_type: book
+    identifiers: {}
+    canonical_url: "https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf"
+    publisher: "Authors' online third-edition draft (Stanford University)"
+    publication_date: null
+    updated_date: "2026-08-19"
+    language: en
+    version: "Third edition draft dated 19 August 2026"
+    revision: null
+    licence: {identifier: "All rights reserved", url: "https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf", status: declared}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:language-modeling, topic:perplexity, topic:evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [theory, pedagogy]
+      audiences: [learner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Official third-edition draft PDF, chapter 1 §1.9.1, pp. 26–27: public LLM benchmark contamination and reporting training overlap"
+          - "Chapter 3 §3.2, pp. 75–76: training/test separation, probability inflation, perplexity bias, repeated test use and development set"
+          - "Chapter 3 §3.3, pp. 76–77: relation between test-set probability and perplexity"
+          - "Existing bilingual likelihood pages and experimental-evaluation exercise checked"
+        limitations:
+          - "Only the cited sections were inspected; this is not a full-book scan."
+          - "The source is explicitly a third-edition draft dated 19 August 2026 and may change."
+          - "The contamination discussion is conceptual; it does not provide a complete method for detecting overlap with opaque modern pretraining corpora."
+          - "No text or figures were copied from the copyrighted draft."
+    related:
+      pages: [fr/vraisemblance, en/likelihood, fr/evaluation-experimentale, en/experimental-evaluation]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]

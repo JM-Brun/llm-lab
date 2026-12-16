@@ -124,9 +124,17 @@ Pour la pré-tokenisation, considérons exactement l'entrée `Hello, how are  yo
 
 Ces sorties dépendent des configurations nommées et du pipeline Hugging Face Tokenizers. Les marqueurs `Ġ` et `▁` sont des représentations visibles, pas des caractères à insérer dans n'importe quel texte.
 
+**Cas GPT-2 byte-level.** Dans l'[encodeur original d'OpenAI](https://github.com/openai/gpt-2/blob/9b63575ef42771a015060c964af2c3da4cf7c8ab/src/encoder.py), l'expression régulière découpe d'abord le texte Unicode ; chaque fragment est ensuite converti en octets UTF-8, chaque octet est remplacé par un symbole Unicode réversible, puis les fusions BPE sont appliquées à ce fragment seulement. Les 256 valeurs d'octet ont chacune un symbole ; dans cette table, `Ġ` représente l'octet 32 (espace) : ce n'est ni un caractère ajouté au texte d'origine ni un token spécial. Les frontières regex empêchent les fusions de les traverser. Le dépôt public fournit l'encodage/décodage avec un vocabulaire et des rangs de fusion fixes, pas l'entraînement d'origine du tokenizer.
+
 Cette comparaison montre pourquoi le seul nom d'un algorithme comme BPE ne suffit pas à reproduire une tokenisation. Le normaliseur, le pré-tokeniseur, le modèle, le post-traitement, le décodeur et leurs configurations déterminent ensemble le comportement. Voir la [leçon Hugging Face sur la normalisation et la pré-tokenisation](https://huggingface.co/docs/course/main/chapter6/4) pour les exemples sources.
 
 Une distinction connexe est importante pour la couverture : un tokenizer fondé sur les caractères dont l'alphabet initial omet un caractère peut devoir recourir à un token inconnu. Un BPE au niveau des octets dont le vocabulaire de base contient les 256 valeurs d'octet peut, lui, représenter des octets d'entrée arbitraires. C'est une propriété de cette conception byte-level, pas une garantie de tout tokenizer appelé BPE.
+
+### Cas concret : le pré-tokeniseur de GPT-2
+
+Le rapport GPT-2 illustre la différence entre l'algorithme BPE et le pipeline qui l'encadre. Après le passage aux octets, une expression régulière découpe le texte en fragments avant les fusions. Elle sépare notamment certaines catégories de caractères et traite les espaces selon des règles particulières : les fusions ne peuvent donc pas traverser librement toutes les frontières, et un espace peut rester attaché au fragment qui le suit.
+
+Ces contraintes sont propres au tokenizer GPT-2 ; elles ne font pas partie de la définition générale de BPE. Pour reproduire exactement une tokenisation, il faut connaître les unités initiales, la pré-tokenisation, les rangs de fusion et les règles relatives aux tokens spéciaux — pas seulement le nom de l'algorithme. Voir [Radford et al. (2019), rapport GPT-2, §2.2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf).
 
 ## 4. BPE, WordPiece et unigramme {#familles-dalgorithmes-de-segmentation}
 
