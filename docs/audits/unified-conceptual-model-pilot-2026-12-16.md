@@ -168,3 +168,9 @@ The narrow regression coverage for the three pilot concepts was proposed in [PR 
 ## English decision
 
 **Keep specialized canonical graphs; unify their references and projections, not their semantics.** LLM Lab should behave as a federated conceptual model: concepts, computation, learning, history and evidence retain distinct owners and relation vocabularies, while typed cross-graph paths make their connections explorable. The current page-mediated cross-graph query is a sound starting point. Direct cross-graph assertions should be introduced only where the pilot demonstrates that page mediation is insufficient.
+
+## Transformer overview: explicit block-update focus
+
+The bilingual `transformer` route focus now mobilizes `concept:self-attention` and studies `node:block-update` alongside the broader `node:forward-computation`. The computational node lists the Transformer overview pages as resources. This makes the page's actual teaching scope visible across the conceptual and computational projections: the repeated block update includes attention output, residual paths, normalization and the position-wise MLP.
+
+This is deliberately a composite mapping. The overview explains these operations together; it does not teach the full internal implementation of each as separate lessons. Detailed Q/K/V and attention operations remain mapped to their dedicated pages, while the Build walkthrough remains a distinct implementation resource. The new regression test checks both language pages and preserves the stage-mediated caveat; no local test or CI execution is claimed.
