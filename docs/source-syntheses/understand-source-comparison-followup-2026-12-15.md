@@ -66,6 +66,7 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - Six sources ciblées comparées à leurs destinations pédagogiques.
 - Contributions nouvelles, éléments déjà couverts et frontières Understand/Deepen distingués.
 - Bloc optionnel Levy–Goldberg intégré en FR/EN dans le Deepen ; hypothèses du décalage PMI, bruit et distinctions PMI/MI/PPMI/SPPMI explicités.
+- Radford et al. (2019) : papier GPT-2 enregistré séparément du code OpenAI `encoder.py` ; extraction atomique créée pour conserver le contexte de conception byte-level BPE, sans prétendre reproduire l'implémentation.
 - Bloc QK/OV, composition et limites du cadre intégré en FR/EN dans le PR #2363 ; la source 2021 est enregistrée séparément d'Olsson 2022.
 - GPT-2 byte-level BPE : dépôt OpenAI épinglé à `9b63575ef42771a015060c964af2c3da4cf7c8ab`, source et quatre items extraits ; cas bilingue ajouté après le tableau des pré-tokenizers dans le draft PR #2364. Le texte distingue `Ġ` (octet 32), les frontières regex et le périmètre inférence-only du dépôt.
 - Jurafsky & Martin (draft du 19 août 2026) : §§1.9.1 et 3.2–3.3 examinées ; source canonique et trois items extraits. L'effet de la contamination sur la perplexité et la séparation dev/test sont traités dans `likelihood` ; le recouvrement possible des benchmarks avec le pré-entraînement est traité dans `experimental-evaluation`, dans le draft PR #2366.
