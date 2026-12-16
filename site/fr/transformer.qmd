@@ -111,7 +111,7 @@ L'attention réalise l'échange **entre positions** : elle construit, pour chaqu
 
 Dans le MLP classique, une projection élargit temporairement la représentation de \(d_{\mathrm{model}}\) à \(d_{\mathrm{ff}}\), une activation non linéaire transforme ces caractéristiques, puis une seconde projection revient à \(d_{\mathrm{model}}\). Le retour à cette largeur permet de réintégrer la correction dans le flux résiduel. L'élargissement fournit un espace intermédiaire plus riche, au prix de paramètres et de calcul supplémentaires ; le facteur d'élargissement et l'activation sont des choix d'architecture, pas des constantes universelles.
 
-[La page d'approfondissement explique pourquoi ces choix sont utiles, leurs coûts et leurs variantes](contextualized-representations-advanced.qmd#the-mlp-a-local-transformation-at-each-position).
+[La page d'approfondissement explique pourquoi ces choix sont utiles, leurs coûts et leurs variantes](contextualized-representations-advanced.qmd#mlp-positionwise).
 
 ### Que signifie « multi-têtes » ?
 
