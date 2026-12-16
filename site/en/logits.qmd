@@ -96,6 +96,7 @@ z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
 $$
 Let \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) be the final hidden state at one position. With output-head weights \(W_{\mathrm{head}}\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) and bias \(b_{\mathrm{head}}\in\mathbb{R}^{V}\), the column-vector convention gives:
 
+
 $
 z=W_{\mathrm{head}}h+b_{\mathrm{head}}\in\mathbb{R}^{V}.
 $
@@ -103,6 +104,7 @@ $
 The \(i\)-th row of \(W_{\mathrm{head}}\) is associated with token ID \(i\), so \(z_i=w_i^\top h+b_i\). The numerical example above omits the bias term. Logits may be positive or negative; they are not constrained to \([0,1]\) and do not need to sum to one.
 
 For a batch of sequences, the same projection is applied at every position. With row-wise hidden states \(X_{\mathrm{final}}\in\mathbb{R}^{B\times T\times d_{\mathrm{model}}}\):
+
 
 $
 Z=X_{\mathrm{final}}W_{\mathrm{head}}^\top+b_{\mathrm{head}}\in\mathbb{R}^{B\times T\times V}.
