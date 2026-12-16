@@ -158,8 +158,8 @@
         "Situer le réseau dans la génération",
         "1. De l'entrée au premier bloc",
         "2. Les blocs Transformer",
-        "Parallélisme à l'entraînement, génération séquentielle",
-        "Profondeur et largeur : deux dimensions de l'architecture"
+        "Pourquoi ces deux sous-couches sont-elles complémentaires ?",
+        "Que signifie « multi-têtes » ?"
       ],
       "route": {
         "previous": "fr/contextualized-representations",
