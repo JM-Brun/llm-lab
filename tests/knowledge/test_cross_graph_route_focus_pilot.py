@@ -413,3 +413,18 @@ def test_training_loop_route_focus_distinguishes_held_out_evaluation(
         assert path.links[1].relation == "route-focus-objects"
         assert path.links[2].relation == "focus-context-page"
         assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
+
+def test_inference_route_focus_resolves_shared_topic_across_page_slugs(
+    evidence_index: ProjectIndex,
+) -> None:
+    result = query_concept(evidence_index, "autoregressive-generation")
+    generation_pages = {
+        focus.details["page_id"]
+        for path in result.paths
+        if path.kind == "route-focus-computation"
+        for focus in path.steps
+        if focus.entity_type == "route_focus"
+        and focus.details["page_id"] in {"fr/generation", "en/generation"}
+    }
+
+    assert generation_pages == {"fr/generation", "en/generation"}
