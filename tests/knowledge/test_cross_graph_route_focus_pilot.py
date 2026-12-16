@@ -356,9 +356,7 @@ def test_scoring_route_focus_names_nll_and_its_entropy_distinction(
         )
         if page_id.endswith("cross-entropy"):
             assert any(
-                ref["type"] == "concept"
-                and ref["id"] == "entropy"
-                and ref["role"] == "mobilizes"
+                ref["type"] == "concept" and ref["id"] == "entropy" and ref["role"] == "mobilizes"
                 for ref in references
             )
 
