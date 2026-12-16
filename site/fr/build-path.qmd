@@ -145,6 +145,8 @@ Le parcours Build distingue l'implémentation du modèle et l'infrastructure qui
 
 Avant de passer à l'étape suivante, produisez ou vérifiez le résultat indiqué ; les pages conceptuelles fournissent le mécanisme, pas la preuve que le code existe. Les identifiants **G0–G9** sont ceux du [plan de construction versionné](https://github.com/JM-Brun/llm-lab/blob/main/docs/learning-path.md) ; **G2** (données d'entraînement) est une branche parallèle : requise avant l'entraînement, pas pour la génération.
 
+Les cinq visites guidées précédentes sont des visites de code du GPT de référence, principalement centrées sur l'inférence. Elles ne couvrent pas à elles seules toute la feuille de route G0–G9 : G1b et G2 forment la branche de préparation des données ; G8 porte l'entraînement ; G9 porte la vérification de l'implémentation. E1 évalue une tâche et reste transversal.
+
 | Étape | Ce que l'on construit | Résultat à vérifier | Pour comprendre | État du code |
 |---|---|---|---|---|
 | 0 · G0. Définir le modèle | Le périmètre : un GPT décodeur seul qui prédit le prochain token | Situer ce modèle parmi les familles de LLM et les architectures Transformer | [Panorama des LLM](llm-overview.qmd), [GPT et Transformer](transformer.qmd), [historique](transformer-history.qmd) en contexte | Conceptuel |
