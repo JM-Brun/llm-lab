@@ -3367,9 +3367,9 @@
       "type": "deep-dive",
       "topic": "rag-memory",
       "domain": "inference-efficiency",
-      "scope": "Follows external information from selection by a RAG or memory system through transmission and model use; document-retrieval methods are detailed in its sibling page.",
+      "scope": "Distinguishes parametric knowledge, active context and external memory; also follows retrieved information through transmission and use by the model.",
       "summary": "",
-      "purpose": "Readers should distinguish storage, retrieval, transmission, and use; explain the roles of RAG and memory; and diagnose failures across the chain.",
+      "purpose": "Readers should distinguish parametric acquisition, memorization, generalization, ICL and external memory; explain RAG and diagnose failures between availability, transmission and use.",
       "covered_stages": [],
       "section_headings": [
         "1. From source to use: six distinct states",
