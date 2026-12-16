@@ -71,6 +71,8 @@ Le parcours comprend une page d'orientation, une page-pont et cinq leçons répa
 
 **Disposition :** candidat prioritaire pour une revue de source formelle, puis une comparaison des séquences d'explication avec les pages texte, embeddings, position et Transformer. Ne pas déclarer ses apports intégrés avant d'avoir examiné les leçons elles-mêmes.
 
+**Suivi :** l'inspection des leçons conceptuelles et la comparaison avec la route sont suivies dans [l'issue #2377](https://github.com/JM-Brun/llm-lab/issues/2377).
+
 ### 2.3 Jay Alammar — The Illustrated Transformer (2018)
 
 - [Article original](https://jalammar.github.io/illustrated-transformer/)
