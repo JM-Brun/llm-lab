@@ -97,7 +97,7 @@ Pour un MLP dense à deux matrices, le nombre de poids est de l'ordre de \(2d_{\
 
 Références : [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
 
-### Connexion résiduelle : ajouter une correction au flux
+### Connexion résiduelle : ajouter une correction au flux {#residual-paths}
 
 Au lieu de remplacer la représentation qui circule, chaque sous-couche ajoute une correction. Le flux qui traverse ainsi toute la pile sans discontinuité s'appelle le **flux résiduel** ; la connexion résiduelle lui fournit un chemin direct pour l'information et pour le gradient :
 
@@ -105,7 +105,7 @@ $$
 x_{\text{sortie}} = x_{\text{entrée}} + F(x_{\text{entrée}}).
 $$
 
-### Normalisation et ordre des opérations
+### Normalisation et ordre des opérations {#normalization-placement}
 
 La normalisation (*LayerNorm*, dans les GPT classiques) centre et remet à l'échelle les composantes du vecteur caché de chaque position, indépendamment des autres positions. Elle contribue à contrôler l'échelle des activations et à rendre la propagation des gradients plus favorable à l'optimisation. Son effet dépend notamment de son emplacement : [Xiong et al. (2020)](https://proceedings.mlr.press/v119/xiong20b.html) montrent qu'à l'initialisation le Transformer Post-LN original peut présenter des gradients élevés près de la sortie, tandis que le Pre-LN étudié donne des gradients mieux comportés. Il serait donc trop général de conclure que toute pile profonde échoue sans cette disposition précise : la stabilité dépend de l'architecture et des choix d'initialisation et d'entraînement.
 
