@@ -97,22 +97,22 @@ If the interviewer instead says “the cache stores keys and values; explain why
 
 ## Evidence and resource coverage audit
 
-A focused inspection of the current canonical catalogues found the following:
+A focused inspection distinguishes three different kinds of support: canonical concept links to learning pages, non-page implementation resources in `data/resources.yml`, and external evidence in `data/sources.yml`. The latter two must not be conflated.
 
 | Pilot question | Existing canonical support | Coverage assessment |
 |---|---|---|
-| Transformer attention | `transformer-block-module`; source `nishanthan-k-qkv-transformers-devto`; related Q/K/V and scaled-dot-product-attention pages | Existing local implementation plus multiple source records. The DEV source is introductory and partially scanned; it should not be the sole technical authority. |
+| Transformer attention | Non-page resource `transformer-block-module`; source `nishanthan-k-qkv-transformers-devto`; related Q/K/V and scaled-dot-product-attention pages | Existing local implementation plus multiple source records. The DEV source is introductory and partially scanned; it should not be the sole technical authority. |
 | KV cache | Source `huggingface-transformers-kv-cache-explanation`; concepts `kv-cache`, `key`, `value`; generation and complexity learning pages | Relevant documentation exists, but its recorded integration status is deferred and the scan is partial. It is not yet a sufficient basis for every serving claim in the question. |
-| RAG diagnosis | Concepts and pages referenced by the pilot, including retrieval-augmented generation, document retrieval and context injection | The focused search of `data/resources.yml` and `data/sources.yml` did not identify a clearly matching RAG resource/source record. This is a provenance and learning-support gap to resolve before canonicalizing the question. |
+| RAG diagnosis | Concept-linked pages `fr/rag-memory-boundaries` / `en/rag-memory-boundaries`; sources `dailydose-foundations-rag-2024`, `ragas-official-evaluation-metrics-docs`, `saad-falcon-etal-ares-rag-evaluation-2024` (plus retrieval-focused papers) | RAG support does exist. ARES and Ragas are directly relevant to evaluation; the OpenClassrooms course is partially scanned and its evaluation lesson was inspected through initial Ragas metric definitions. These records are still only partially scanned, so their scope and limitations must be respected. |
 
-This audit is deliberately conservative. A concept or page reference is not equivalent to a reviewed external source. Nor should a question cite an implementation resource as if it were a general research authority.
+This audit is deliberately conservative. A concept or page reference is not equivalent to a reviewed external source. Nor should a question cite an implementation resource as if it were a general research authority. The RAG source inventory is richer than the first keyword pass suggested; source IDs and scan limitations have now been checked at the record level.
 
 ### Consequences
 
 - Keep the three questions as pilot documents; do not yet promote them into a canonical registry.
 - For attention, add or confirm a technically authoritative source supporting the variance/scaling argument and the limitations of interpreting attention weights.
 - For KV cache, review the existing Hugging Face source at a pinned revision and verify claims about memory, decode behaviour and implementation variants against appropriate primary documentation or code.
-- For RAG, identify and review at least one technically sound source for retrieval evaluation and one for generation/grounding evaluation, or explicitly mark the question as an internally designed diagnostic exercise whose technical claims still need source coverage.
+- For RAG, use `saad-falcon-etal-ares-rag-evaluation-2024` and `ragas-official-evaluation-metrics-docs` as starting points for evaluation claims, while recording that the ARES paper has only been partially scanned and Ragas metrics were not executed. The OpenClassrooms course is useful pedagogically but is not a substitute for primary evidence.
 - Link source IDs only after checking their exact canonical IDs, status and scope. Do not create placeholder IDs or silently treat a learning page as an external source.
 
 ## Decision
