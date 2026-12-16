@@ -254,3 +254,87 @@ def test_prediction_route_focus_names_output_projection_and_vocabulary_distribut
         )
     for page_id, expected_nodes in expected_distribution.items():
         assert expected_nodes <= actual_distribution.get(page_id, set()), page_id
+
+
+def test_observed_scoring_route_focus_names_probability_to_nll_operations(
+    evidence_index: ProjectIndex,
+) -> None:
+    expected_by_concept = {
+        "sequence-likelihood": {
+            "fr/vraisemblance": {
+                "target-probability-value",
+                "target-log-probability-computation",
+                "target-log-probability",
+            },
+            "en/likelihood": {
+                "target-probability-value",
+                "target-log-probability-computation",
+                "target-log-probability",
+            },
+        },
+        "cross-entropy": {
+            "fr/cross-entropy": {
+                "target-probability-value",
+                "target-log-probability-computation",
+                "token-nll",
+            },
+            "en/cross-entropy": {
+                "target-probability-value",
+                "target-log-probability-computation",
+                "token-nll",
+            },
+        },
+    }
+
+    for concept_id, expected_by_page in expected_by_concept.items():
+        result = query_concept(evidence_index, concept_id)
+        actual_by_page: dict[str, set[str]] = {}
+        for path in result.paths:
+            if path.kind != "route-focus-computation":
+                continue
+            focus = next(step for step in path.steps if step.entity_type == "route_focus")
+            page_id = focus.details["page_id"]
+            if page_id not in expected_by_page:
+                continue
+            actual_by_page.setdefault(page_id, set()).update(
+                step.entity_id
+                for step in path.steps
+                if step.entity_type == "computational_node"
+            )
+        for page_id, expected_nodes in expected_by_page.items():
+            assert expected_nodes <= actual_by_page.get(page_id, set()), (
+                concept_id,
+                page_id,
+            )
+
+
+def test_training_route_focus_separates_gradients_optimizer_and_updated_parameters(
+    evidence_index: ProjectIndex,
+) -> None:
+    result = query_concept(evidence_index, "gradient")
+    expected_pages = {"fr/gradients", "en/gradients"}
+    expected_nodes = {"gradients", "optimizer-update", "updated-parameters"}
+    actual_by_page: dict[str, set[str]] = {}
+
+    for path in result.paths:
+        if path.kind != "route-focus-computation":
+            continue
+        focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        page_id = focus.details["page_id"]
+        if page_id not in expected_pages:
+            continue
+        actual_by_page.setdefault(page_id, set()).update(
+            step.entity_id
+            for step in path.steps
+            if step.entity_type == "computational_node"
+        )
+        references = focus.details["references"]
+        assert any(
+            ref["type"] == "node"
+            and ref["id"] == "training-objective"
+            and ref["role"] == "mobilizes"
+            for ref in references
+        )
+
+    for page_id in expected_pages:
+        assert expected_nodes <= actual_by_page.get(page_id, set()), page_id
