@@ -72,9 +72,30 @@ In a standard Transformer block, the operations have distinct roles:
 2. **MLP / feed-forward network**: then transforms each position independently of other positions at that sublayer, using parameters shared across positions.
 3. **Residual connections and normalization**: organize information flow and transformation stability; their exact order depends on the block variant (pre-LN, post-LN, etc.).
 
-### The MLP: a local transformation at each position
+### The MLP: a local transformation at each position {#mlp-positionwise}
 
 *Feed-forward* signals that information flows one way, from input to output, with no interaction between positions and no feedback loop. *MLP* (*multi-layer perceptron*) is the historical name for a chain of linear layers and nonlinear activations. Concretely, this subnetwork projects the representation from \(d_{\mathrm{model}}\) to an intermediate dimension \(d_{\mathrm{ff}}\) (often about four times larger), applies a nonlinear activation, then maps the result back to \(d_{\mathrm{model}}\). Its exact design varies across models.
+
+#### Why widen, apply a nonlinearity, then return to \(d_{\mathrm{model}}\)?
+
+For one position \(t\), the classic dense MLP can be written as:
+
+$
+\operatorname{FFN}(x_t)=W_2\,\phi(W_1x_t+b_1)+b_2,
+$
+
+where \(W_1\) projects from \(d_{\mathrm{model}}\) to \(d_{\mathrm{ff}}\), \(\phi\) is the activation, and \(W_2\) maps back to \(d_{\mathrm{model}}\). This describes the two-projection MLP; recent variants may replace this activation with a gating mechanism.
+
+- **Widening creates an intermediate feature space.** The first projection learns combinations of input-vector components in \(d_{\mathrm{ff}}\) channels. The activation can then select or modulate these responses. The choice of \(d_{\mathrm{ff}}\) therefore controls part of the subnetwork's capacity, but also its cost.
+- **The nonlinearity matters.** If \(\phi\) were the identity, the two affine projections would compose into a single affine transformation: stacking the two layers would not, by itself, add nonlinear expressive power. GELU is used in this project's reference GPT; the original Transformer of Vaswani et al. (2017) used ReLU.
+- **Returning to \(d_{\mathrm{model}}\) preserves the residual-stream contract.** The MLP output can be added to the flowing state and passed to the next block without changing the sequence width. Input and output tensors retain shape \((B,T,d_{\mathrm{model}})\), while the intermediate activation has shape \((B,T,d_{\mathrm{ff}})\).
+- **Shared weights do not mean position mixing.** The same matrices are applied at every position within a block, but the computation at position \(t\) does not directly read the vectors at other positions. It can still use their information, already integrated into \(x_t\) by preceding attention sublayers. Successive blocks have their own parameters.
+
+For a dense two-matrix MLP, the weight count is on the order of \(2d_{\mathrm{model}}d_{\mathrm{ff}}\) (excluding biases), and arithmetic work per block scales as \(O(BT d_{\mathrm{model}}d_{\mathrm{ff}})\). In the original Transformer and this project's reference GPT, \(d_{\mathrm{ff}}=4d_{\mathrm{model}}\); this ratio is a configuration choice, not a law. Increasing \(d_{\mathrm{ff}}\) increases potential capacity, but also parameters, stored activations, and computation.
+
+**Variants to distinguish from the reference GELU MLP.** Gated FFNs such as SwiGLU combine two intermediate projections through an element-wise product, for example \(W_{\mathrm{down}}(\operatorname{SiLU}(W_{\mathrm{gate}}x)\odot W_{\mathrm{up}}x)\). Shazeer (2020) compares several GLU variants in Transformer feed-forward sublayers and reports gains in the experiments studied; this does not establish universal superiority. Geva et al. (2021) also propose interpreting FFNs as key-value memories, supported by analyses of the models they study: this is a useful empirical lens, not the definition of an MLP or proof that each neuron stores one isolated fact.
+
+References: [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
 
 ### Residual connections: add a correction to the stream
 
