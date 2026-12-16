@@ -10865,3 +10865,42 @@ sources:
       concepts: [pretraining]
       audit_records: [docs/source-reviews/rasbt-gpt2-checkpoint-repository-2026-12.md]
 
+  - id: radford-et-al-language-models-unsupervised-multitask-learners-2019
+    title: "Language Models are Unsupervised Multitask Learners"
+    creators: ["Alec Radford", "Jeffrey Wu", "Rewon Child", "David Luan", "Dario Amodei", "Ilya Sutskever"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+    publisher: "OpenAI"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "GPT-2 technical report"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: [architectures-mechanisms]
+      tags: [method:byte-level-bpe, topic:language-model-evaluation]
+      concept_ids: [tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, tokenizer]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [architecture, implementation, experiment]
+      audiences: [learner, practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tokenization-embeddings]
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Report sections describing byte-level BPE, base byte vocabulary, pre-tokenization constraints and canonical-unit evaluation"
+          - "Compared GPT-2-specific tokenizer design decisions with the bilingual tokenization-strategies and text-data lessons"
+        limitations:
+          - "The record covers tokenizer design and evaluation details relevant to the lesson, not every GPT-2 architecture, training or benchmark section."
+          - "No tokenizer implementation was executed and no figures or code were reused."
+    related:
+      pages: [fr/tokenization-strategies, en/tokenization-strategies, fr/text-data, en/text-data]
+      concepts: [byte-level-encoding, byte-pair-encoding, pre-tokenization, tokenizer]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
