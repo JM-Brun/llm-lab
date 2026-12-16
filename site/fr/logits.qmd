@@ -96,6 +96,7 @@ z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
 $$
 Soit \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) l'état caché final à une position. Avec une matrice de poids de sortie \(W_{\mathrm{head}}\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) et un biais \(b_{\mathrm{head}}\in\mathbb{R}^{V}\), la convention des vecteurs colonnes donne :
 
+
 $
 z=W_{\mathrm{head}}h+b_{\mathrm{head}}\in\mathbb{R}^{V}.
 $
@@ -103,6 +104,7 @@ $
 La ligne \(i\) de \(W_{\mathrm{head}}\) correspond à l'identifiant du token \(i\), donc \(z_i=w_i^\top h+b_i\). L'exemple numérique précédent omet le biais. Les logits peuvent être négatifs ou positifs ; ils ne sont pas contraints à l'intervalle \([0,1]\) et leur somme n'a pas à valoir un.
 
 Pour un lot de séquences, la même projection est appliquée à chaque position. Avec des états cachés rangés par lignes \(X_{\mathrm{final}}\in\mathbb{R}^{B\times T\times d_{\mathrm{model}}}\) :
+
 
 $
 Z=X_{\mathrm{final}}W_{\mathrm{head}}^\top+b_{\mathrm{head}}\in\mathbb{R}^{B\times T\times V}.
