@@ -153,6 +153,10 @@ Ces quantités partagent le logarithme, mais pas le même objet moyen ni le mêm
 | NLL moyenne empirique | $-\frac1N\sum_{i=1}^N\ln p(x_i\mid c_i)$ | Moyenne sur les $N$ positions cibles évaluées | Un corpus ou un jeu d'évaluation |
 | Perplexité | $\exp(\widehat{\operatorname{NLL}}_{\mathrm{moy}})$ | Exponentielle de la NLL moyenne en nats | Un corpus ou un jeu d'évaluation |
 
+Ici, $N$ désigne le nombre de **positions cibles effectivement évaluées** : les positions ignorées (par exemple le padding masqué) ne contribuent ni à la somme ni au dénominateur. Avec le logarithme naturel, la NLL est exprimée en nats et la perplexité vaut $\exp(\mathrm{NLL}_{\mathrm{moy}})$. Avec un logarithme en base 2, elle est exprimée en bits et la transformation correspondante est $2^{\mathrm{NLL}_{\mathrm{moy}}}$. Il faut conserver la même convention de réduction et de masquage pour comparer deux évaluations.
+
+La perplexité dépend aussi de la **tokenisation** : changer le vocabulaire ou les règles de segmentation change le nombre et la nature des unités prédites, donc la moyenne par token. Elle ne constitue pas, à elle seule, une mesure comparable entre tokeniseurs différents. Pour comparer des modèles, il faut préciser le corpus, le découpage, les positions évaluées et la convention de calcul.
+
 Pour une cible distribuée $q$, l'entropie croisée à une position est $H(q,p)=-\sum_v q(v)\ln p(v)$. Elle devient la NLL locale lorsque $q$ est one-hot. Si $q$ représente la distribution réelle des cibles à contexte fixé, alors :
 
 \[
