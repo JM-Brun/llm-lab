@@ -494,7 +494,10 @@ def load_cross_graph_evidence_projection(
         outcome_default = stage.get("outcome") or {}
         for page_slug, focus in focus_map.items():
             matching_pages = [
-                page_id for page_id in stage_pages if page_id.rsplit("/", 1)[-1] == page_slug
+                page_id
+                for page_id in stage_pages
+                if page_id.rsplit("/", 1)[-1] == page_slug
+                or pages[page_id].tags.get("topic") == page_slug
             ]
             if not matching_pages:
                 unresolved_route_focus.append(f"{stage_id}:{page_slug}")

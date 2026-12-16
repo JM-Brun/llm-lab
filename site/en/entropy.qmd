@@ -140,6 +140,33 @@ Summing token-level NLLs gives the sequence NLL, using the autoregressive factor
 
 [Follow a case where the selected token differs from the observed target](cross-entropy.qmd#chosen-token-vs-target).
 
+
+### From one token to a sequence and a corpus
+
+These quantities all use logarithms, but they average different objects and operate at different levels:
+
+| Quantity | Expression | What is averaged or aggregated | Level |
+|---|---|---|---|
+| Predictive entropy | $H(p)=\mathbb E_{Y\sim p}[-\ln p(Y)]$ | All candidate tokens, weighted by the model distribution | One context |
+| Surprisal / token NLL | $-\ln p(y\mid c)$ | Nothing: one observed target token | One position |
+| Sequence NLL | $-\sum_t\ln p(x_t\mid x_{<t})$ | Sum of observed-token contributions | One sequence |
+| Empirical mean NLL | $-\frac1N\sum_{i=1}^N\ln p(x_i\mid c_i)$ | Mean over the $N$ evaluated target positions | A corpus or evaluation set |
+| Perplexity | $\exp(\widehat{\operatorname{NLL}}_{\mathrm{mean}})$ | Exponential of mean NLL in nats | A corpus or evaluation set |
+
+Here, $N$ is the number of **target positions actually evaluated**: ignored positions (for example, masked padding) contribute neither to the sum nor to the denominator. With the natural logarithm, NLL is measured in nats and perplexity is $\exp(\mathrm{NLL}_{\mathrm{mean}})$. With base-2 logarithms, it is measured in bits and the corresponding transformation is $2^{\mathrm{NLL}_{\mathrm{mean}}}$. The same reduction and masking convention must be used when comparing evaluations.
+
+Perplexity also depends on **tokenization**: changing the vocabulary or segmentation rules changes the number and nature of predicted units, and therefore the per-token average. Perplexity alone is not directly comparable across different tokenizers. A model comparison must specify the corpus, tokenization, evaluated target positions, and calculation convention.
+
+For a distributed target $q$, one-position cross-entropy is $H(q,p)=-\sum_v q(v)\ln p(v)$. It becomes the local NLL when $q$ is one-hot. If $q$ represents the true target distribution at a fixed context, then:
+
+\[
+H(q,p)=H(q)+D_{\mathrm{KL}}(q\Vert p).
+\]
+
+Cross-entropy therefore accounts both for the target's intrinsic uncertainty and for the mismatch between the target distribution and the model distribution. It equals target entropy only when $p=q$ (under the usual support conditions).
+
+**Do not conflate them:** $H(p)$ averages possible surprisals under the model distribution; empirical mean NLL averages the surprisals of tokens actually observed in a corpus. Perplexity is the exponential of the latter, not of the predictive entropy at one isolated context. It is not literally the number of candidates examined.
+
 ## Entropy, temperature, and generation
 
 Temperature $\tau>0$ transforms logits $z$ into a distribution:

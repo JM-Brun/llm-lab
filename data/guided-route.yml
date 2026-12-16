@@ -119,7 +119,7 @@ stages:
         outcome: {fr: "Retrouver dans l’ordre les vecteurs sélectionnés par une séquence d’IDs et justifier l’égalité des occurrences répétées à table fixée", en: "Trace the vectors selected by an ID sequence in order and explain why repeated IDs retrieve the same vector with a fixed table"}
       positional-encoding:
         mobilizes: ["concept:token-embedding"]
-        objects: ["concept:positional-encoding"]
+        objects: ["concept:positional-encoding", "node:positional-information"]
         outcome: {fr: "Expliquer pourquoi le contenu ne suffit pas, construire un encodage additif simple et distinguer position et visibilité causale", en: "Explain why content alone is insufficient, construct a simple additive encoding, and distinguish position from causal visibility"}
       contextualized-representations:
         mobilizes: ["concept:token-embedding", "concept:positional-encoding"]
@@ -165,17 +165,17 @@ stages:
     compact_title: {fr: "Contextualiser", en: "Contextualize"}
     conceptual_focus:
       transformer:
-        mobilizes: ["node:initial-hidden-states"]
-        objects: ["node:forward-computation"]
+        mobilizes: ["concept:self-attention", "node:initial-hidden-states"]
+        objects: ["node:forward-computation", "node:block-update"]
         outcome: {fr: "Suivre la transformation des états par les blocs", en: "Trace how the blocks transform the states"}
       queries-keys-values:
-        mobilizes: ["node:transformer-block-input"]
-        objects: ["concept:query", "concept:key", "concept:value"]
+        mobilizes: ["node:transformer-block-input", "concept:self-attention"]
+        objects: ["concept:query", "concept:key", "concept:value", "node:query-projection", "node:key-projection", "node:value-projection"]
         outcome: {fr: "Prévoir l’effet de V à requêtes, clés et masque fixés", en: "Predict the effect of V with queries, keys and mask fixed"}
       scaled-dot-product-attention:
-        mobilizes: ["concept:query", "concept:key", "concept:value"]
-        objects: ["concept:scaled-dot-product-attention", "node:attention-weights"]
-        outcome: {fr: "Calculer les poids d’une requête et agréger les valeurs", en: "Compute one query’s weights and aggregate the values"}
+        mobilizes: ["concept:query", "concept:key", "concept:value", "concept:self-attention"]
+        objects: ["concept:scaled-dot-product-attention", "node:attention-score-computation", "node:attention-softmax", "node:attention-weights", "node:value-aggregation"]
+        outcome: {fr: "Calculer les poids d’une requête et agréger les valeurs, puis reconstituer la chaîne scores → mise à l’échelle → masque → softmax → agrégation", en: "Compute one query’s weights and aggregate the values, then reconstruct the scores → scaling → masking → softmax → value-aggregation sequence"}
       causal-masking:
         mobilizes: ["concept:attention-score"]
         objects: ["concept:causal-mask", "node:masked-attention-scores"]
@@ -211,11 +211,15 @@ stages:
         fr: >-
           $h_t$ est l’état en entrée de la tête de sortie, après normalisation finale dans le GPT du projet.
           Pour un préfixe de $T$ tokens sans padding, $p_T$ prédit le token suivant le préfixe entier.
-          L’entropie de cette distribution dépend des probabilités de tous les candidats.
+          L’entropie de cette distribution dépend des probabilités de tous les candidats. Cette softmax
+          porte sur l’axe du vocabulaire ; elle est distincte du softmax d’attention, qui normalise sur
+          les positions de clés autorisées.
         en: >-
           $h_t$ is the state at the output head’s input, after final normalization in the project’s GPT.
           For an unpadded prefix of $T$ tokens, $p_T$ predicts the token after the full prefix.
-          The entropy of that distribution depends on the probabilities of all candidates.
+          The entropy of that distribution depends on the probabilities of all candidates. This softmax
+          operates over the vocabulary axis; it is distinct from attention softmax, which normalizes over
+          permitted key positions.
     pages:
       fr: [fr/logits, fr/probabilites, fr/entropy]
       en: [en/logits, en/probabilities, en/entropy]
@@ -223,14 +227,18 @@ stages:
     conceptual_focus:
       logits:
         mobilizes: ["node:final-hidden-states"]
-        objects: ["concept:logits"]
-        outcome: {fr: "Associer un score à chaque token du vocabulaire", en: "Assign a score to each vocabulary token"}
+        objects: ["concept:logits", "node:vocabulary-projection-parameters", "node:vocabulary-projection", "node:logits"]
+        outcome: {fr: "Associer un score à chaque token du vocabulaire et relier l’état final normalisé à la tête de sortie et aux V logits", en: "Assign a score to each vocabulary token and connect the final normalized state to the output head and V logits"}
       probabilites:
-        mobilizes: ["concept:logits"]
-        objects: ["concept:conditional-distribution"]
-        outcome: {fr: "Normaliser les scores sur le vocabulaire", en: "Normalize scores over the vocabulary"}
+        mobilizes: ["concept:logits", "node:logits"]
+        objects: ["concept:conditional-distribution", "node:vocabulary-softmax", "node:next-token-distribution"]
+        outcome: {fr: "Normaliser les logits sur l’axe du vocabulaire pour obtenir la distribution conditionnelle", en: "Normalize logits over the vocabulary axis to obtain the conditional distribution"}
+      probabilities:
+        mobilizes: ["concept:logits", "node:logits"]
+        objects: ["concept:conditional-distribution", "node:vocabulary-softmax", "node:next-token-distribution"]
+        outcome: {fr: "Normaliser les logits sur l’axe du vocabulaire pour obtenir la distribution conditionnelle", en: "Normalize logits over the vocabulary axis to obtain the conditional distribution"}
       entropy:
-        mobilizes: ["concept:conditional-distribution", "concept:surprisal"]
+        mobilizes: ["concept:conditional-distribution", "concept:surprisal", "node:next-token-distribution"]
         objects: ["concept:entropy"]
         outcome: {fr: "Distinguer l’incertitude de la distribution et la surprise d’un token", en: "Distinguish distribution uncertainty from one token’s surprisal"}
     optional_pages:
@@ -282,7 +290,7 @@ stages:
       inference-generation:
         visit: revisit
         mobilizes: ["concept:conditional-distribution"]
-        objects: ["concept:autoregressive-generation", "concept:prefill", "concept:decode-step"]
+        objects: ["concept:autoregressive-generation", "concept:prefill", "concept:decode-step", "node:generated-token"]
         outcome: {fr: "Relier le premier token aux tours suivants", en: "Connect the first token to subsequent steps"}
     optional_pages:
       fr: [fr/decoding-strategies, fr/llm-computational-complexity]
@@ -345,8 +353,8 @@ stages:
       fr: "Attribuer un score aux tokens observés"
       en: "Score observed tokens"
     objective:
-      fr: "Évaluer la probabilité attribuée à une cible connue, construire la vraisemblance d'une séquence et relier la log-vraisemblance négative à l'entropie croisée, sans sélectionner de token ni modifier les paramètres."
-      en: "Evaluate the probability assigned to a known target, build a sequence likelihood, and connect negative log-likelihood to cross-entropy without selecting a token or changing parameters."
+      fr: "Évaluer la probabilité attribuée à une cible connue, construire la vraisemblance d'une séquence, distinguer NLL totale et moyenne, puis relier l'entropie croisée à la perplexité, sans sélectionner de token ni modifier les paramètres."
+      en: "Evaluate the probability assigned to a known target, build a sequence likelihood, distinguish total from mean NLL, and connect cross-entropy to perplexity without selecting a token or changing parameters."
     overview:
       question:
         fr: 'Quelle probabilité a été attribuée à une suite déjà connue ?'
@@ -384,12 +392,16 @@ stages:
     conceptual_focus:
       vraisemblance:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
-        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "node:target-probability-value"]
-        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée", en: "Combine the conditional probabilities of an observed sequence"}
-      cross-entropy:
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
+        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée, distinguer NLL totale et moyenne, puis relier NLL moyenne et perplexité", en: "Combine the conditional probabilities of an observed sequence, distinguish total from mean NLL, and connect mean NLL to perplexity"}
+      likelihood:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
-        objects: ["concept:cross-entropy", "node:target-probability-value", "node:token-nll"]
-        outcome: {fr: "Calculer la pénalité à une position et reconnaître le cas one-hot", en: "Compute a one-position penalty and identify the one-hot case"}
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
+        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée, distinguer NLL totale et moyenne, puis relier NLL moyenne et perplexité", en: "Combine the conditional probabilities of an observed sequence, distinguish total from mean NLL, and connect mean NLL to perplexity"}
+      cross-entropy:
+        mobilizes: ["concept:conditional-distribution", "concept:observed-target", "concept:entropy", "node:target-probability"]
+        objects: ["concept:cross-entropy", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:token-nll"]
+        outcome: {fr: "Calculer H(q,p), retrouver la NLL dans le cas one-hot et distinguer entropie prédictive et entropie croisée", en: "Compute H(q,p), recover NLL in the one-hot case, and distinguish predictive entropy from cross-entropy"}
     optional_pages:
       fr: [fr/language-modeling-math, fr/mathematical-foundations]
       en: [en/language-modeling-math, en/mathematical-foundations]
@@ -442,12 +454,12 @@ stages:
         outcome: {fr: "Former un scalaire à partir des pertes sur les positions valides", en: "Form a scalar from the losses at valid positions"}
       gradients:
         mobilizes: ["node:training-objective"]
-        objects: ["concept:gradient", "concept:parameter-update"]
-        outcome: {fr: "Passer du gradient à la variation des paramètres", en: "Use the gradient to compute the parameter change"}
+        objects: ["concept:gradient", "concept:parameter-update", "node:gradients", "node:optimizer-update", "node:updated-parameters"]
+        outcome: {fr: "Distinguer le calcul du gradient, l’action de l’optimiseur et les paramètres effectivement mis à jour", en: "Distinguish gradient computation, the optimizer's action, and the parameters actually updated"}
       training-loop:
-        mobilizes: ["concept:parameter-update"]
-        objects: ["concept:training-loop"]
-        outcome: {fr: "Repérer quand les paramètres sont ajustés et quand le modèle est évalué", en: "Identify when parameters are updated and when the model is evaluated"}
+        mobilizes: ["concept:parameter-update", "concept:held-out-evaluation", "concept:overfitting"]
+        objects: ["concept:training-loop", "node:evaluation-metrics"]
+        outcome: {fr: "Distinguer les mises à jour sur les batchs d'entraînement des mesures à paramètres fixes sur des données réservées, et interpréter l'écart entre loss d'entraînement et de validation", en: "Distinguish updates on training batches from fixed-parameter measurements on held-out data, and interpret the gap between training and validation loss"}
     optional_pages:
       fr: [fr/cross-entropy, fr/scaling-laws, fr/post-training, fr/mathematical-foundations, fr/score-centering]
       en: [en/cross-entropy, en/scaling-laws, en/post-training, en/mathematical-foundations, en/score-centering]

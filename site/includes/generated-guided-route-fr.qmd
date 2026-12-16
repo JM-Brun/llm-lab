@@ -165,7 +165,7 @@ Prolonger l’inférence côté application. Expliquer l’effet d’exemples fo
 
 ### 08 · Attribuer un score aux tokens observés
 
-Évaluer la probabilité attribuée à une cible connue, construire la vraisemblance d'une séquence et relier la log-vraisemblance négative à l'entropie croisée, sans sélectionner de token ni modifier les paramètres.
+Évaluer la probabilité attribuée à une cible connue, construire la vraisemblance d'une séquence, distinguer NLL totale et moyenne, puis relier l'entropie croisée à la perplexité, sans sélectionner de token ni modifier les paramètres.
 
 **Pages centrales**
 

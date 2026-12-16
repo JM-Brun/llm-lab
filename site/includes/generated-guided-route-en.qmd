@@ -165,7 +165,7 @@ Extend inference to the application level. Explain the effect of examples suppli
 
 ### 08 · Score observed tokens
 
-Evaluate the probability assigned to a known target, build a sequence likelihood, and connect negative log-likelihood to cross-entropy without selecting a token or changing parameters.
+Evaluate the probability assigned to a known target, build a sequence likelihood, distinguish total from mean NLL, and connect cross-entropy to perplexity without selecting a token or changing parameters.
 
 **Core pages**
 

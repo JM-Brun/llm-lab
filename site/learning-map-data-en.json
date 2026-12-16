@@ -679,9 +679,9 @@
         "Entropy of the next-token distribution",
         "Numerical example: an illustrative next-token distribution",
         "Predictive entropy and the observed token are different questions",
+        "From one token to a sequence and a corpus",
         "Entropy, temperature, and generation",
-        "What entropy does not establish",
-        "Practice"
+        "What entropy does not establish"
       ],
       "route": {
         "previous": "en/probabilities",
@@ -7532,6 +7532,11 @@
         "probabilistic-foundations-training"
       ],
       "resources": [
+        {
+          "id": "en/likelihood",
+          "title": "Likelihood and log-likelihood",
+          "href": "likelihood.html"
+        },
         {
           "id": "en/cross-entropy",
           "title": "Cross-entropy for a token prediction",

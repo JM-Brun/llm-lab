@@ -678,9 +678,9 @@
         "Entropie de la distribution du prochain token",
         "Exemple numérique : une distribution illustrative",
         "Entropie prédictive et token observé : deux questions différentes",
+        "Du token à la séquence, puis au corpus",
         "Entropie, température et génération",
-        "Ce que l'entropie ne permet pas de conclure",
-        "Exercices"
+        "Ce que l'entropie ne permet pas de conclure"
       ],
       "route": {
         "previous": "fr/probabilites",
@@ -7512,6 +7512,11 @@
         "probabilistic-foundations-training"
       ],
       "resources": [
+        {
+          "id": "fr/vraisemblance",
+          "title": "Vraisemblance et log-vraisemblance",
+          "href": "vraisemblance.html"
+        },
         {
           "id": "fr/cross-entropy",
           "title": "Entropie croisée pour une prédiction de token",

@@ -5496,6 +5496,9 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/logarithm"
         },
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target"
         },
         {
@@ -8027,6 +8030,9 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/logarithm"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target"
