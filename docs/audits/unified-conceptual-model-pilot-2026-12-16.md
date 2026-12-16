@@ -60,8 +60,10 @@ The pilot uses existing identifiers and associations only. It does not create du
   - `computational_node:initial-hidden-states`.
 - The computational graph represents positional information as an input combined with token embeddings to form initial hidden states.
 - The learning route places positional encoding alongside embedding-space material and records its prerequisite/focus context separately.
+- The stage-level focus now also names `node:positional-information` as an object of the bilingual positional-encoding lesson. This gives the concept-to-computation connection an explicit pedagogical mediator, in addition to the broader page-resource path.
+- The route does **not** map this general concept directly to `initial-hidden-states`: additive absolute embeddings may enter there, but RoPE and relative-bias mechanisms intervene later in attention. That node would overstate one implementation as universal.
 
-**What the crosswalk teaches:** a concept can correspond to a data object in one computational model while also being explained through multiple architectural alternatives. The concept is not identical to one specific implementation.
+**What the crosswalk teaches:** a concept can correspond to a data object in one computational model while also being explained through multiple architectural alternatives. The concept is not identical to one specific implementation. A route-focus path is a pedagogical assertion, not a new computational edge.
 
 ### C. Self-attention
 
@@ -136,8 +138,9 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 |---|---|---|
 | P0 | Cross-graph architecture is distributed across several documents | Add this decision record and link it from the existing graph standards/schema docs |
 | P0 | Namespaced identity and mediation semantics are not yet one concise contract | Document typed references and path-basis labels in the cross-graph query contract |
-| P1 | Page-mediated mappings can be broad or ambiguous | Audit the three pilot concepts' returned paths; report ambiguity rather than infer direct equivalence |
-| P1 | Direct concept↔computation mappings may help selected high-value pages | Add only a small, curated mapping layer if the pilot demonstrates a concrete need |
+| P1 | Page-mediated mappings can be broad or ambiguous | Keep the path basis visible; use stage-level `conceptual_focus` references when the learning intention explicitly identifies a computational object |
+| P1 | Some route-focus groups identify only concepts, despite a precise computational object being taught | The positional-encoding focus now names `node:positional-information`; do not map it to `initial-hidden-states` as a universal positional mechanism |
+| P1 | Self-attention remains a broad concept spanning several page-mediated computational subgraphs | Retain page mediation for now; do not invent one-to-one mappings or imply every Q/K/V node is the full self-attention concept |
 | P2 | Views across concept, computation, history and evidence are not yet a unified learner-facing projection | Prototype one generated view after mapping semantics are stable |
 | P2 | Claim-level evidence and concept-level relations have different provenance requirements | Keep evidence attached to scoped assertions/extraction items; do not add decorative source fields to all concept edges |
 
@@ -156,7 +159,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 This is a source-level architecture audit and mapping pilot, not a runtime test. It reuses the repository's existing validators and tests conceptually, but no CI run or local test execution is claimed. GitHub Actions availability is not assumed.
 
-Before implementing a crosswalk registry or changing validators, inspect the current `ProjectIndex` loading contract and the existing tests. The next code change should be a narrow read-only test for the three pilot concepts, asserting expected typed path kinds and preserving ambiguity/gap reporting. It should not mutate the canonical graph data.
+The narrow regression coverage for the three pilot concepts was proposed in [PR #2385](https://github.com/JM-Brun/llm-lab/pull/2385), which remains open; its tests have not been reported as executed. This follow-up adds one precise bilingual route-focus reference for positional information and a focused regression test. It changes no graph schema, relation vocabulary, computational edge, or new registry. The next useful audit is to inspect whether self-attention needs a similarly explicit route-focus assertion or whether its current page-mediated paths are sufficient.
 
 ---
 
