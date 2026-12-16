@@ -156,6 +156,8 @@ Ces documents établissent déjà que les analogies de recherche/base de donnée
 
 **Décision :** ne pas réécrire la page et ne pas ajouter une seconde analogie. Son contenu conceptuel est déjà suffisamment riche. L'amélioration potentielle est éditoriale : vérifier que le lecteur comprend bien pourquoi Q/K servent à calculer la pondération tandis que V fournit le contenu, avant de rencontrer les équations. L'exemple du pronom peut servir de fil rouge dans la page suivante au lieu d'introduire un nouveau contexte sans nécessité.
 
+**Suivi déjà engagé :** la progression explicite d'une requête individuelle vers les matrices, ainsi que l'intégration raisonnée de 3Blue1Brown et Jay Alammar, sont déjà proposées dans le [PR #2375](https://github.com/JM-Brun/llm-lab/pull/2375). Le présent audit ne crée pas de deuxième modification concurrente de la page Q/K/V ; il documente le diagnostic et la place de cette amélioration dans la séquence.
+
 ### 4.3 Attention à produit scalaire — faire comprendre une requête avant la matrice complète
 
 **État constaté :** la page distingue les scores bruts, la mise à l'échelle, le masque, les poids softmax et l'agrégation. Elle explicite les formes, l'axe du softmax, les hypothèses de la mise à l'échelle, un exemple numérique, les limites d'interprétation et la relation avec l'information mutuelle.
