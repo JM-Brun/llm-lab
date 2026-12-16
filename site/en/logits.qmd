@@ -94,9 +94,25 @@ At a given position, write the score vector as:
 $$
 z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
 $$
-where $V$ is the vocabulary size. Each component $z_i$ is associated with token ID $i$. Logits may be positive or negative; they are not constrained to $[0,1]$ and do not need to sum to one.
+Let \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) be the final hidden state at one position. With output-head weights \(W_{\mathrm{head}}\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) and bias \(b_{\mathrm{head}}\in\mathbb{R}^{V}\), the column-vector convention gives:
 
-For a batch of sequences, the output head may produce a tensor of shape $(B,T,V)$: $B$ sequences, $T$ positions, and $V$ scores per position. Axis $B$ identifies the sequences, axis $T$ their positions, and the final axis $V$ the candidate tokens. This output $V$ must match the input vocabulary; the [representation-contract overview](language-representation.qmd#representation-dimensions-dependencies) explains this input-output loop. During autoregressive generation, the scores at the current position are typically used to choose the next token.
+
+
+\[
+z=W_{\mathrm{head}}h+b_{\mathrm{head}}\in\mathbb{R}^{V}.
+\]
+
+The \(i\)-th row of \(W_{\mathrm{head}}\) is associated with token ID \(i\), so \(z_i=w_i^\top h+b_i\). The numerical example above omits the bias term. Logits may be positive or negative; they are not constrained to \([0,1]\) and do not need to sum to one.
+
+For a batch of sequences, the same projection is applied at every position. With row-wise hidden states \(X_{\mathrm{final}}\in\mathbb{R}^{B\times T\times d_{\mathrm{model}}}\):
+
+
+
+\[
+Z=X_{\mathrm{final}}W_{\mathrm{head}}^\top+b_{\mathrm{head}}\in\mathbb{R}^{B\times T\times V}.
+\]
+
+Here \(B\) is the number of sequences, \(T\) the number of positions, and \(V\) the number of candidate tokens per position. Axis \(B\) identifies the sequences, axis \(T\) their positions, and the final axis \(V\) the vocabulary scores. The same vocabulary cardinality fixes the row count of the input embedding matrix \(E\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) and the number of output logits. These are different operations — input lookup selects a row, while the output head projects back to vocabulary scores — and their parameters are not necessarily tied. Weight tying is model-specific: GPT-2 checkpoints tie the input and output weight values, while this project's NumPy reference stores equal copies in separate arrays. The output \(V\) must match the input vocabulary; the [representation-contract overview](language-representation.qmd#representation-dimensions-dependencies) explains this input-output loop. During autoregressive generation, the scores at the current position are typically used to choose the next token.
 
 To connect the position axis to the vocabulary axis, [compare two observed targets under the same prefix](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identify the shared logit row, then the column used in each case.
 
