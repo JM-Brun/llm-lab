@@ -35,14 +35,10 @@ class KnowledgeState:
     def initial(cls) -> "KnowledgeState":
         return cls(
             base_parameters={
-                "ORBIT-retention": Fact(
-                    "ORBIT-retention", "17 days", 1, "base-checkpoint"
-                )
+                "ORBIT-retention": Fact("ORBIT-retention", "17 days", 1, "base-checkpoint")
             },
             external_store={
-                "ORBIT-retention": Fact(
-                    "ORBIT-retention", "17 days", 1, "policy-document-v1"
-                )
+                "ORBIT-retention": Fact("ORBIT-retention", "17 days", 1, "policy-document-v1")
             },
         )
 
@@ -68,9 +64,7 @@ class KnowledgeState:
             "adapter_attached",
             adapter_version=self.adapter_version,
             fact=asdict(fact),
-            implementation_note=(
-                "Abstract adapter state; no LoRA matrices or neural training."
-            ),
+            implementation_note=("Abstract adapter state; no LoRA matrices or neural training."),
         )
 
     def detach_adapter(self) -> None:
@@ -128,8 +122,7 @@ class KnowledgeState:
                 key: asdict(value) for key, value in sorted(self.base_parameters.items())
             },
             "adapter_facts": {
-                key: asdict(value)
-                for key, value in sorted(self.adapter_parameters.items())
+                key: asdict(value) for key, value in sorted(self.adapter_parameters.items())
             },
             "external_records": {
                 key: asdict(value) for key, value in sorted(self.external_store.items())
@@ -196,9 +189,7 @@ def run_experiment() -> dict[str, Any]:
     )
 
     state = KnowledgeState.initial()
-    state.edit_parameters(
-        Fact(updated.fact_id, updated.value, updated.version, "targeted-edit")
-    )
+    state.edit_parameters(Fact(updated.fact_id, updated.value, updated.version, "targeted-edit"))
     scenarios.append(
         {
             "method": "targeted_model_edit",
@@ -234,9 +225,7 @@ def run_experiment() -> dict[str, Any]:
     scenarios.append(
         {
             "method": "continual_learning",
-            "after_update_placeholder": state.snapshot(
-                "successive update and checkpoint recorded"
-            ),
+            "after_update_placeholder": state.snapshot("successive update and checkpoint recorded"),
             "persistence": "depends on the updated model, adapter, or memory design",
             "withdrawal": "version rollback; preservation of old capabilities requires evaluation",
             "fact_level_claim": (
