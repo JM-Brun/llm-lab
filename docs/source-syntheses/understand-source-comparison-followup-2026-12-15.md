@@ -89,6 +89,9 @@ Elhage et al. (2021) et Olsson et al. (2022) ont des rôles complémentaires : c
 - [x] Shaw (2018) : réutiliser les données existantes ; équations, locateurs et statuts vérifiés sans rescanner inutilement.
 
 ### P1 — Décisions éditoriales
+- [x] Six ressources optionnelles déjà présentes dans les pages : Ecco, ICLR ICL, semantic entropy, HF perplexity, ARES et micrograd ; sources et extractions enregistrées, sans duplication de contenu.
+
+- Six ressources pédagogiques optionnelles déjà présentes dans les pages FR/EN (Ecco, ICLR ICL, semantic entropy, HF perplexity, ARES, micrograd) : six sources canoniques et extractions ciblées enregistrées ; tous les items sont `already-covered` ; aucun contenu ni nouvelle étape du parcours n'est ajouté.
 
 - [x] Levy–Goldberg : bloc optionnel intégré dans les pages Deepen FR/EN avec hypothèses, distinction PMI/MI/PPMI/SPPMI et distribution négative.
 - [x] Elhage : bloc QK/OV et composition intégré en FR/EN avec convention vecteur-ligne et limite attention-only ; build/merge à valider.

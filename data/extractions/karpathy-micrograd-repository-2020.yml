@@ -1,0 +1,45 @@
+schema_version: 1
+source_id: karpathy-micrograd-repository-2020
+items:
+  - id: karpathy-micrograd-repository-2020:scalar-autodiff-computation-graph
+    kind: implementation-pattern
+    summary: "Micrograd's Value objects represent scalar values and retain their parents, operation and local backward function. Elementary operations build a directed acyclic computation graph while recording the local derivatives needed for reverse-mode automatic differentiation."
+    locator: {type: file, value: "micrograd/engine.py, lines 2–54", label: "Value and elementary operations"}
+    evidence:
+      kind: source-code-implementation
+      confidence: established
+      scope: "The pinned repository's scalar Value class and its operation-specific backward closures."
+      assumptions:
+        - "The graph is acyclic and operations provide correct local derivatives."
+      limitations:
+        - "The implementation is scalar-valued and educational; it does not provide tensor broadcasting, vectorized kernels or GPU execution."
+    technical_assessment:
+      status: correct
+      rationale: "The source code constructs Value nodes with parent references and local backward closures for supported scalar operations."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:backpropagation, method:automatic-differentiation]
+      concept_ids: [gradient]
+    candidate_destinations:
+      pages: [fr/gradients, en/gradients]
+      concepts: [gradient]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How does a computation graph retain the local derivatives needed for backpropagation?"
+      explanatory_lens: "scalar reverse-mode automatic differentiation"
+      teaching_form: [code-inspection, computational-graph]
+      abstraction_level: intermediate
+      prerequisites: [chain rule, derivatives, directed acyclic graph]
+      distinctive_value: "Makes reverse-mode differentiation concrete by implementing a tiny scalar engine from first principles."
+      limitations: ["It is a teaching implementation, not a scalable tensor autodiff framework."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The gradients page already links micrograd as an optional implementation resource."}
+      complementarity: {level: high, rationale: "It bridges the mathematical chain rule to executable graph-based differentiation."}
+      pedagogical_value: {level: high, rationale: "The small implementation makes local derivative accumulation inspectable."}
+      applicability: {level: high, rationale: "The current gradients page already links the repository and Karpathy's walkthrough."}
+      redundancy: {level: moderate, rationale: "The page already summarizes the scalar-engine role; this extraction captures the implementation details."}
+      evidence_quality: {level: high, rationale: "The pinned engine.py directly implements the described graph and backward closures."}
+    disposition: already-covered
+    disposition_rationale: "The gradients page already links the repository and explains its role as a scalar autodiff bridge."

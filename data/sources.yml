@@ -11035,3 +11035,209 @@ sources:
       pages: [fr/vraisemblance, en/likelihood, fr/evaluation-experimentale, en/experimental-evaluation]
       concepts: [sequence-likelihood, held-out-evaluation]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: iclr-blogposts-understanding-in-context-learning-transformers-2024
+    title: "Understanding In-Context Learning in Transformers"
+    creators: ["ICLR Blogposts"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://iclr-blogposts.github.io/2024/blog/understanding-icl/"
+    publisher: "ICLR Blogposts"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "ICLR Blogposts, 2024"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: []
+      tags: [topic:in-context-learning, topic:transformers, modality:interactive-visualization]
+      concept_ids: [in-context-learning, gradient, self-attention]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, visualization, pedagogy]
+      audiences: [learner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Article framing and interactive linear-regression example"
+          - "Mechanistic account of gradient-descent-like learning in simplified linear-attention Transformers"
+          - "Authors' stated scope and limitations"
+        limitations:
+          - "The analysis concerns simplified linear-regression tasks and linear-attention Transformer constructions."
+          - "It is not a general mechanistic explanation of natural-language in-context learning in modern LLMs."
+          - "The page does not expose a clear individual byline or reuse licence; the publisher is recorded as the group author."
+    related:
+      pages: [fr/in-context-learning, en/in-context-learning]
+      concepts: [in-context-learning, gradient, self-attention]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: farquhar-et-al-semantic-entropy-hallucination-detection-2024
+    title: "Detecting Hallucinations in Large Language Models Using Semantic Entropy"
+    creators: ["Sebastian Farquhar", "Jannik Kossen", "Lorenz Kuhn", "Yarin Gal"]
+    source_type: paper
+    identifiers: {doi: "10.1038/s41586-024-07421-0"}
+    canonical_url: "https://www.nature.com/articles/s41586-024-07421-0"
+    publisher: "Nature"
+    publication_date: "2024-06-20"
+    updated_date: null
+    language: en
+    version: "Nature 630, 625–630 (2024)"
+    revision: null
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:uncertainty, topic:hallucination, method:semantic-entropy]
+      concept_ids: [entropy, sequence-likelihood, held-out-evaluation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, experiment]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Nature article metadata, abstract and open-access licence"
+          - "Semantic-entropy construction from multiple sampled answers and semantic equivalence clusters"
+          - "Evaluation setting and discussion of confabulations versus systematic errors"
+        limitations:
+          - "The method requires multiple generations and a semantic-equivalence procedure, including an entailment model in the reported approach."
+          - "High semantic entropy is an uncertainty signal, not a direct proof of factual incorrectness or a universal calibration guarantee."
+          - "Supplementary analyses were not exhaustively audited or independently reproduced."
+    related:
+      pages: [fr/entropy, en/entropy]
+      concepts: [entropy, sequence-likelihood, held-out-evaluation]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: huggingface-transformers-perplexity-fixed-length-models-v4-44
+    title: "Perplexity of Fixed-Length Models"
+    creators: ["Hugging Face Transformers contributors"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://huggingface.co/docs/transformers/v4.44.0/en/perplexity"
+    publisher: "Hugging Face"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Transformers v4.44.0 documentation"
+    revision: "v4.44.0"
+    licence: {identifier: "Apache-2.0", url: "https://github.com/huggingface/transformers/blob/v4.44.0/LICENSE", status: verified}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:perplexity, topic:language-modeling, method:sliding-window-evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, pedagogy]
+      audiences: [learner, practitioner, educator, maintainer]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Versioned Transformers v4.44.0 perplexity guide"
+          - "Pinned documentation source file and its Apache-2.0 header"
+          - "Disjoint-chunk versus sliding-window evaluation and stride-based target masking"
+        limitations:
+          - "The code examples are specific to Transformers v4.44.0 and should not be assumed to match current APIs."
+          - "No perplexity computation, benchmark or code example was executed."
+          - "The guide is an implementation reference, not a complete treatment of contamination or cross-tokenizer comparability."
+    related:
+      pages: [fr/vraisemblance, en/likelihood]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: saad-falcon-etal-ares-rag-evaluation-2024
+    title: "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems"
+    creators: ["Jon Saad-Falcon", "Omar Khattab", "Christopher Potts", "Matei Zaharia"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2024.naacl-long.20"}
+    canonical_url: "https://aclanthology.org/2024.naacl-long.20/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Proceedings of NAACL-HLT 2024, pp. 338–354"
+    revision: null
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:retrieval-augmented-generation, topic:evaluation, method:prediction-powered-inference]
+      concept_ids: [retrieval-augmented-generation, document-retrieval]
+    metadata:
+      technical_level: advanced
+      contribution_types: [benchmark, experiment]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic metadata, abstract and licence"
+          - "Three evaluator dimensions: context relevance, answer faithfulness and answer relevance"
+          - "Synthetic-data training of language-model judges and prediction-powered inference with a human-annotated validation set"
+          - "Reported evaluation scope and discussion of judge/validation limitations"
+        limitations:
+          - "Automated judges remain fallible and depend on the evaluation domain and judge model."
+          - "Prediction-powered inference requires a human-annotated validation set; it does not make judge errors disappear."
+          - "The framework is not a universal substitute for end-to-end task evaluation or human review."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [retrieval-augmented-generation, document-retrieval]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: karpathy-micrograd-repository-2020
+    title: "micrograd: A tiny scalar-valued autograd engine"
+    creators: ["Andrej Karpathy"]
+    source_type: repository
+    identifiers: {}
+    canonical_url: "https://github.com/karpathy/micrograd/tree/7bc720e951fe422b8f8814aa5aa1b64121d26b4c"
+    publisher: "GitHub / Andrej Karpathy"
+    publication_date: "2020-04-13"
+    updated_date: "2026-08-03"
+    language: en
+    version: "Pinned repository revision 7bc720e951fe422b8f8814aa5aa1b64121d26b4c"
+    revision: 7bc720e951fe422b8f8814aa5aa1b64121d26b4c
+    licence: {identifier: "MIT", url: "https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/LICENSE", status: verified}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:backpropagation, method:automatic-differentiation]
+      concept_ids: [gradient]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [implementation, pedagogy]
+      audiences: [learner, practitioner, educator, maintainer]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Pinned repository metadata and MIT licence"
+          - "README overview and micrograd/engine.py Value construction, local backward closures and reverse topological propagation"
+          - "Bilingual gradients-page references and stated scalar-engine scope"
+        limitations:
+          - "The repository was not executed and no tests were run."
+          - "The engine operates on scalar values and is an educational reverse-mode autodiff implementation, not a tensor library or Transformer training system."
+          - "The companion video is linked from the page but is not separately registered in this source record."
+    related:
+      pages: [fr/gradients, en/gradients]
+      concepts: [gradient]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]

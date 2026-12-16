@@ -1,0 +1,91 @@
+schema_version: 1
+source_id: saad-falcon-etal-ares-rag-evaluation-2024
+items:
+  - id: saad-falcon-etal-ares-rag-evaluation-2024:three-rag-evaluation-dimensions
+    kind: method
+    summary: "ARES separates RAG evaluation into context relevance, answer faithfulness to the retrieved context, and answer relevance to the user question. The dimensions diagnose different failure locations and should not be collapsed into a single undifferentiated quality score."
+    locator: {type: section, value: "ARES framework: context relevance, answer faithfulness and answer relevance", label: "Three evaluator dimensions"}
+    evidence:
+      kind: evaluation-framework
+      confidence: established
+      scope: "The paper's three evaluator dimensions for retrieval-augmented generation."
+      assumptions: []
+      limitations:
+        - "The dimensions are evaluator targets, not a guarantee that an automated judge measures them without error."
+        - "High scores on these dimensions do not replace end-to-end task-specific evaluation."
+    technical_assessment:
+      status: correct
+      rationale: "The paper explicitly defines three separate evaluation dimensions and trains specialized judges for them."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:retrieval-augmented-generation, topic:evaluation, method:prediction-powered-inference]
+      concept_ids: [retrieval-augmented-generation, document-retrieval]
+    candidate_destinations:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [retrieval-augmented-generation, document-retrieval]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Which distinct quality failures should be measured in a RAG pipeline?"
+      explanatory_lens: "decomposition of retrieval and answer quality"
+      teaching_form: [metric-framework, failure-localization]
+      abstraction_level: advanced
+      prerequisites: [retrieval, generation, faithfulness, relevance]
+      distinctive_value: "Separates retrieval-context quality from answer grounding and question relevance."
+      limitations: ["The dimensions depend on the judge's reliability and the evaluation domain."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The RAG page already lists these three dimensions."}
+      complementarity: {level: high, rationale: "The extraction makes the page's evaluation framework precise and source-backed."}
+      pedagogical_value: {level: high, rationale: "It helps locate whether a failure lies in retrieval context, grounding or relevance."}
+      applicability: {level: high, rationale: "The current RAG page already links ARES in its evaluation section."}
+      redundancy: {level: high, rationale: "The concepts are already present; no new page section is justified."}
+      evidence_quality: {level: high, rationale: "The paper defines and evaluates the three dimensions explicitly."}
+    disposition: already-covered
+    disposition_rationale: "The current RAG page already explains the three ARES dimensions."
+
+  - id: saad-falcon-etal-ares-rag-evaluation-2024:judge-validation-and-prediction-powered-inference
+    kind: method
+    summary: "ARES trains lightweight language-model judges using synthetic training data and combines their predictions with a small human-annotated validation set through prediction-powered inference. The human set is used to estimate and correct systematic judge error rather than treating judge outputs as ground truth."
+    locator: {type: section, value: "ARES judge training and prediction-powered inference procedure", label: "Judge validation"}
+    evidence:
+      kind: evaluation-method
+      confidence: established
+      scope: "The paper's synthetic judge-training and human-validated PPI procedure."
+      assumptions:
+        - "A representative human-annotated validation sample is available."
+        - "The validation sample supports estimation of judge error for the target evaluation distribution."
+      limitations:
+        - "PPI depends on the quality and representativeness of the human-annotated validation set."
+        - "Judge errors and domain shifts can still limit the reliability of automated scores."
+        - "The framework is not a universal substitute for end-to-end human or task-based evaluation."
+    technical_assessment:
+      status: qualified
+      rationale: "The paper's PPI procedure corrects estimates using human labels, but its validity depends on the validation design and judge behavior."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:retrieval-augmented-generation, topic:evaluation, method:prediction-powered-inference]
+      concept_ids: [retrieval-augmented-generation, document-retrieval]
+    candidate_destinations:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [retrieval-augmented-generation]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can automated LLM judges be calibrated against human evaluation?"
+      explanatory_lens: "prediction-powered evaluation"
+      teaching_form: [pipeline-description, evaluation-caveat]
+      abstraction_level: advanced
+      prerequisites: [LLM-as-judge, synthetic data, human annotation, prediction-powered inference]
+      distinctive_value: "Shows that automated RAG evaluation can use a small human validation set to estimate and correct judge error."
+      limitations: ["The correction is only as credible as the human validation sample and the distributional assumptions."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The source adds a concrete validation strategy beyond simply asking an LLM to score RAG outputs."}
+      complementarity: {level: high, rationale: "The page already summarizes PPI and warns that judge scores are not ground truth."}
+      pedagogical_value: {level: high, rationale: "It explains why a human validation set remains necessary even in automated evaluation."}
+      applicability: {level: high, rationale: "The current RAG page already links ARES in the evaluation section."}
+      redundancy: {level: moderate, rationale: "The method is already summarized; the extraction records its assumptions without adding another subsection."}
+      evidence_quality: {level: high, rationale: "The paper provides the method and evaluation results."}
+    disposition: already-covered
+    disposition_rationale: "The existing RAG page already describes judge validation, PPI and the limitations of automated scores."
