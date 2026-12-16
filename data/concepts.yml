@@ -287,7 +287,7 @@ concepts:
     resources: [fr/transformer, en/transformer, fr/transformer-block-walkthrough, en/transformer-block-walkthrough, fr/contextualized-representations-advanced, en/contextualized-representations-advanced]
   - id: feed-forward-network
     importance: core
-    labels: {fr: "Réseau feed-forward position-wise (MLP)", en: "Position-wise feed-forward network (MLP)"}
+    labels: {fr: "Réseau feed-forward appliqué par position (MLP)", en: "Position-wise feed-forward network (MLP)"}
     definitions:
       fr: "Sous-réseau non linéaire appliqué séparément à chaque position, avec les mêmes paramètres dans un bloc. Un MLP dense classique élargit chaque vecteur de d_model à d_ff puis revient à d_model ; il ne mélange pas directement les positions, même si son entrée peut déjà contenir du contexte agrégé par l'attention."
       en: "Nonlinear subnetwork applied independently at each position, with the same parameters throughout a block. A classic dense MLP widens each vector from d_model to d_ff and projects back to d_model; it does not directly mix positions, even though its input may already contain context aggregated by attention."
