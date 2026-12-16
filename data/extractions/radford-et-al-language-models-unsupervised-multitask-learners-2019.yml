@@ -1,0 +1,112 @@
+schema_version: 1
+source_id: radford-et-al-language-models-unsupervised-multitask-learners-2019
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "GPT-2 report passages on byte-level BPE, pre-tokenization constraints and canonical-unit evaluation inspected."
+      - "Extraction is limited to tokenizer-design implications relevant to the tokenization lessons."
+    inferred_elements:
+      - "The source-local graph is a compact pedagogical reconstruction."
+  source_graph:
+    nodes:
+      - {id: src-gpt2-utf8-bytes, kind: representation, description: "UTF-8 byte sequence used as the tokenizer's base alphabet.", locator: "§2.2"}
+      - {id: src-gpt2-byte-bpe, kind: algorithm, description: "Byte-level BPE merges frequent adjacent byte sequences into tokens.", locator: "§2.2"}
+      - {id: src-gpt2-pretokenization, kind: mechanism, description: "Character-category constraints restrict which adjacent symbols may be merged.", locator: "§2.2"}
+      - {id: src-gpt2-token-sequence, kind: representation, description: "Token sequence produced by the tokenizer.", locator: "§2.2"}
+      - {id: src-gpt2-evaluation-unit, kind: metric-choice, description: "Canonical character, byte or word unit used to normalize language-model likelihood.", locator: "Evaluation"}
+    edges:
+      - {from: src-gpt2-utf8-bytes, type: input-to, to: src-gpt2-byte-bpe}
+      - {from: src-gpt2-pretokenization, type: constrains, to: src-gpt2-byte-bpe}
+      - {from: src-gpt2-byte-bpe, type: produces, to: src-gpt2-token-sequence}
+      - {from: src-gpt2-evaluation-unit, type: normalizes, to: src-gpt2-token-sequence}
+    interpretation: "Byte-level BPE defines the merge process, while pre-tokenization constraints shape the merge space. Evaluation per canonical unit is a separate choice needed when comparing tokenizers with different segmentations."
+  learning_outcomes:
+    - {status: inferred, outcome: "Distinguish byte-level BPE from the pre-tokenization rules that constrain candidate merges.", basis: "The report describes both the byte alphabet and GPT-2-specific merge constraints."}
+    - {status: inferred, outcome: "Explain why likelihood comparisons may need normalization by a canonical unit rather than token count.", basis: "The report evaluates normalized negative log-probability per character, byte and word."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "UTF-8 bytes and byte-pair encoding.", basis: "The tokenizer operates over bytes and learns merges."}
+    - {status: inferred, topic: "Tokenization and language-model likelihood.", basis: "The report connects token segmentation with evaluation units."}
+  teaching_route:
+    - {order: 1, section: "Byte-level BPE", function: "introduce the base alphabet and merge process", moves: ["Start from the 256 byte values", "Explain iterative pair merging"]}
+    - {order: 2, section: "GPT-2 pre-tokenization", function: "show implementation constraints", moves: ["Explain character-category boundaries", "Explain the special treatment of spaces", "Distinguish these constraints from BPE itself"]}
+    - {order: 3, section: "Comparing tokenizers", function: "connect segmentation to evaluation", moves: ["Explain canonical-unit normalization", "Warn against direct perplexity comparisons across incompatible tokenizations"]}
+  pedagogical_strengths:
+    - "Gives a concrete production example that distinguishes generic BPE from a specific tokenizer pipeline."
+    - "Connects tokenizer design to the comparability of language-model evaluation."
+  pedagogical_limits:
+    - "The report's tokenizer choices are GPT-2-specific and should not be presented as universal BPE requirements."
+    - "The extraction does not reproduce the full tokenizer implementation or benchmark results."
+  comparison:
+    dossier: docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md
+    canonical_graph: "data/concepts.yml and data/computational-graph.yml"
+    canonical_routes: [data/guided-route.yml, docs/learning-path.md]
+    decision: "Add a short GPT-2 case study to the tokenization-strategies Deepen page; keep BPE's generic algorithm distinct from GPT-2's pre-tokenization policy."
+    structures_kept_separate: [source-semantic-graph, source-pedagogical-route, canonical-concept-graph, canonical-computational-graph, canonical-learning-routes, site-navigation]
+items:
+  - id: radford-et-al-language-models-unsupervised-multitask-learners-2019:byte-level-bpe-pretokenization
+    kind: implementation-pattern
+    summary: "GPT-2 applies BPE over UTF-8 bytes and constrains merges with character-category pre-tokenization rules, including a special boundary treatment for spaces."
+    locator: {type: section, value: "§2.2", label: "Byte Pair Encoding"}
+    evidence:
+      kind: implementation-description
+      confidence: well-supported
+      scope: "The report describes the byte alphabet, merge procedure and GPT-2-specific restrictions on candidate merges."
+      assumptions: ["The byte-level tokenizer begins from all 256 byte values."]
+      limitations: ["The restrictions are implementation choices for GPT-2, not part of the abstract BPE algorithm."]
+    classification:
+      primary_theme: text-tokenization
+      secondary_themes: []
+      tags: [method:byte-level-bpe]
+      concept_ids: [tokenization, byte-level-encoding, byte-pair-encoding, pre-tokenization, tokenizer]
+    candidate_destinations:
+      pages: [fr/tokenization-strategies, en/tokenization-strategies]
+      concepts: [byte-pair-encoding, pre-tokenization]
+    pedagogical_profile:
+      learner_question: "What is specific to GPT-2's tokenizer beyond the BPE merge algorithm?"
+      explanatory_lens: implementation
+      teaching_form: [case-study, pipeline]
+      abstraction_level: intermediate
+      prerequisites: [byte-pair-encoding, pre-tokenization]
+      distinctive_value: "Separates the base BPE algorithm from the pre-tokenization policy that constrains merges."
+      limitations: ["The report does not imply all byte-level BPE implementations use identical boundaries."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "Makes the implementation layer visible beyond the abstract merge algorithm."}
+      complementarity: {level: high, rationale: "Complements the existing Unicode, byte and BPE explanations."}
+      pedagogical_value: {level: high, rationale: "Prevents learners from confusing tokenizer-specific rules with the general algorithm."}
+      applicability: {level: high, rationale: "A compact case study fits the strategies page."}
+      redundancy: {level: low, rationale: "The current page does not present this GPT-2-specific policy in detail."}
+    disposition: integrate
+  - id: radford-et-al-language-models-unsupervised-multitask-learners-2019:canonical-unit-evaluation
+    kind: method
+    summary: "The report compares normalized negative log-probability per canonical character, byte and word unit, highlighting that token-level metrics depend on tokenization."
+    locator: {type: section, value: "Evaluation", label: "Language modeling as multitask learning"}
+    evidence:
+      kind: evaluation-protocol
+      confidence: well-supported
+      scope: "The report presents evaluation normalized by canonical units in addition to tokenization-dependent quantities."
+      assumptions: ["The canonical unit is defined consistently across compared tokenizers."]
+      limitations: ["The exact normalization and comparison protocol must be stated when using reported values."]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [text-tokenization]
+      tags: [topic:language-model-evaluation, topic:perplexity, topic:tokenizer-compatibility]
+      concept_ids: [tokenizer]
+    candidate_destinations:
+      pages: [fr/vraisemblance, en/likelihood, fr/tokenization-strategies, en/tokenization-strategies]
+      concepts: [tokenizer]
+    pedagogical_profile:
+      learner_question: "Why can token-level perplexity be misleading when tokenizers differ?"
+      explanatory_lens: evaluation
+      teaching_form: [metric-caveat, comparison]
+      abstraction_level: intermediate
+      prerequisites: [tokenizer]
+      distinctive_value: "Links tokenizer segmentation to the unit used to normalize model likelihood."
+      limitations: ["Do not treat canonical-unit normalization as a complete substitute for task-level evaluation."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "Extends the existing tokenizer-sensitivity warning with a concrete evaluation protocol."}
+      complementarity: {level: high, rationale: "Connects the tokenizer lesson to likelihood and perplexity."}
+      pedagogical_value: {level: high, rationale: "Helps explain why metric comparisons require a common unit."}
+      applicability: {level: moderate, rationale: "A cross-link or short note may be preferable to expanding the tokenization page."}
+      redundancy: {level: moderate, rationale: "The likelihood lesson already warns that perplexity depends on tokenizer choice."}
+    disposition: already-covered
