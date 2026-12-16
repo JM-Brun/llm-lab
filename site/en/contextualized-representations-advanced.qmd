@@ -97,7 +97,7 @@ For a dense two-matrix MLP, the weight count is on the order of \(2d_{\mathrm{mo
 
 References: [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
 
-### Residual connections: add a correction to the stream
+### Residual connections: add a correction to the stream {#residual-paths}
 
 Instead of replacing the flowing representation, each sublayer adds a correction. The stream that crosses the whole stack without interruption is called the **residual stream**; the residual connection gives information and gradients a direct path through it:
 
@@ -105,7 +105,7 @@ $$
 x_{\text{out}} = x_{\text{in}} + F(x_{\text{in}}).
 $$
 
-### Normalization and operation order
+### Normalization and operation order {#normalization-placement}
 
 Normalization (*LayerNorm* in classic GPT models) centers and rescales the hidden-vector components of each position independently of other positions. It helps control activation scale and supports more favorable gradient flow during optimization. Its effect depends in part on placement: [Xiong et al. (2020)](https://proceedings.mlr.press/v119/xiong20b.html) show that, at initialization, the original Post-LN Transformer can have large gradients near the output, whereas the Pre-LN variant they study has better-behaved gradients. It is therefore too broad to conclude that every deep stack fails without this particular normalization arrangement: stability depends on architecture, initialization, and training choices.
 
