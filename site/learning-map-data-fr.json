@@ -446,7 +446,6 @@
         "Une expérience mentale : que reçoit réellement le modèle ?",
         "Le tokenizer fait partie du contrat du modèle",
         "Pourquoi le découpage compte",
-        "Exercices"
       ],
       "route": {
         "previous": "fr/language-representation",
@@ -678,6 +677,7 @@
         "Entropie de la distribution du prochain token",
         "Exemple numérique : une distribution illustrative",
         "Entropie prédictive et token observé : deux questions différentes",
+        "Du token à la séquence, puis au corpus",
         "Entropie, température et génération",
         "Ce que l'entropie ne permet pas de conclure",
         "Exercices"
