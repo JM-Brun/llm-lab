@@ -233,6 +233,10 @@ stages:
         mobilizes: ["concept:logits", "node:logits"]
         objects: ["concept:conditional-distribution", "node:vocabulary-softmax", "node:next-token-distribution"]
         outcome: {fr: "Normaliser les logits sur l’axe du vocabulaire pour obtenir la distribution conditionnelle", en: "Normalize logits over the vocabulary axis to obtain the conditional distribution"}
+      probabilities:
+        mobilizes: ["concept:logits", "node:logits"]
+        objects: ["concept:conditional-distribution", "node:vocabulary-softmax", "node:next-token-distribution"]
+        outcome: {fr: "Normaliser les logits sur l’axe du vocabulaire pour obtenir la distribution conditionnelle", en: "Normalize logits over the vocabulary axis to obtain the conditional distribution"}
       entropy:
         mobilizes: ["concept:conditional-distribution", "concept:surprisal", "node:next-token-distribution"]
         objects: ["concept:entropy"]
@@ -387,6 +391,10 @@ stages:
       action: {fr: "Calculer le score d’une cible ou d’une suite observée", en: "Score an observed target or sequence"}
     conceptual_focus:
       vraisemblance:
+        mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
+        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée, distinguer NLL totale et moyenne, puis relier NLL moyenne et perplexité", en: "Combine the conditional probabilities of an observed sequence, distinguish total from mean NLL, and connect mean NLL to perplexity"}
+      likelihood:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
         objects: ["concept:sequence-likelihood", "concept:log-likelihood", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
         outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée, distinguer NLL totale et moyenne, puis relier NLL moyenne et perplexité", en: "Combine the conditional probabilities of an observed sequence, distinguish total from mean NLL, and connect mean NLL to perplexity"}
