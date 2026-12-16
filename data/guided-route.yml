@@ -175,7 +175,7 @@ stages:
       scaled-dot-product-attention:
         mobilizes: ["concept:query", "concept:key", "concept:value", "concept:self-attention"]
         objects: ["concept:scaled-dot-product-attention", "node:attention-score-computation", "node:attention-softmax", "node:attention-weights", "node:value-aggregation"]
-        outcome: {fr: "Calculer les poids d’une requête et agréger les valeurs", en: "Compute one query’s weights and aggregate the values"}
+        outcome: {fr: "Reconstituer la chaîne scores → mise à l’échelle → masque → softmax → agrégation des valeurs", en: "Reconstruct the scores → scaling → masking → softmax → value-aggregation sequence"}
       causal-masking:
         mobilizes: ["concept:attention-score"]
         objects: ["concept:causal-mask", "node:masked-attention-scores"]
