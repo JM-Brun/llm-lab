@@ -60,6 +60,8 @@ The pilot uses existing identifiers and associations only. It does not create du
   - `computational_node:initial-hidden-states`.
 - The computational graph represents positional information as an input combined with token embeddings to form initial hidden states.
 - The learning route places positional encoding alongside embedding-space material and records its prerequisite/focus context separately.
+- The stage-level focus names `node:positional-information` as an object of the bilingual positional-encoding lesson. This gives the concept-to-computation connection an explicit pedagogical mediator, in addition to the broader page-resource path.
+- The route does **not** map this general concept directly to `initial-hidden-states`: additive absolute embeddings may enter there, but RoPE and relative-bias mechanisms intervene later in attention. That node would overstate one implementation as universal.
 
 **What the crosswalk teaches:** a concept can correspond to a data object in one computational model while also being explained through multiple architectural alternatives. The concept is not identical to one specific implementation.
 
@@ -70,6 +72,8 @@ The pilot uses existing identifiers and associations only. It does not create du
 - The concept graph links Q, K and V to self-attention, relates scaled dot-product attention to self-attention, and records the contribution of self-attention to contextualized representations.
 - Concept resources include the Transformer, Q/K/V and scaled-dot-product-attention pages.
 - The computational graph decomposes the mechanism into block input, Q/K/V projections, score computation, masking, softmax, value aggregation and block update.
+- The route focus names self-attention as a mobilized concept on the Q/K/V and scaled-dot-product-attention lessons. It identifies the Q/K/V projection operations on the former and score computation, attention weights and value aggregation on the latter.
+- These are selected pedagogical correspondences, not an exhaustive definition of self-attention. The concept remains broader than the particular scaled-dot-product implementation shown on that lesson page.
 - The historical model associates self-attention and multi-head attention with the 2017 Transformer milestone.
 
 **What the crosswalk teaches:** a high-level concept can map to a sizeable computational subgraph and several historical events. Neither the computation nodes nor the event records should be copied into the concept registry.
@@ -136,8 +140,9 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 |---|---|---|
 | P0 | Cross-graph architecture is distributed across several documents | Add this decision record and link it from the existing graph standards/schema docs |
 | P0 | Namespaced identity and mediation semantics are not yet one concise contract | Document typed references and path-basis labels in the cross-graph query contract |
-| P1 | Page-mediated mappings can be broad or ambiguous | Audit the three pilot concepts' returned paths; report ambiguity rather than infer direct equivalence |
-| P1 | Direct concept↔computation mappings may help selected high-value pages | Add only a small, curated mapping layer if the pilot demonstrates a concrete need |
+| P1 | Page-mediated mappings can be broad or ambiguous | Keep the path basis visible; use stage-level `conceptual_focus` references when the learning intention explicitly identifies a computational object |
+| P1 | Some route-focus groups identify only concepts, despite a precise computational object being taught | The positional-encoding focus names `node:positional-information`; do not map it to `initial-hidden-states` as a universal positional mechanism |
+| P1 | Self-attention spans several computational subgraphs and implementation choices | Route focus identifies selected Q/K/V and scaled-dot-product operations; retain the caveat that these do not exhaust the concept or define every attention architecture |
 | P2 | Views across concept, computation, history and evidence are not yet a unified learner-facing projection | Prototype one generated view after mapping semantics are stable |
 | P2 | Claim-level evidence and concept-level relations have different provenance requirements | Keep evidence attached to scoped assertions/extraction items; do not add decorative source fields to all concept edges |
 
@@ -154,9 +159,9 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 ## 7. Validation status and operational note
 
-This is a source-level architecture audit and mapping pilot, not a runtime test. It reuses the repository's existing validators and tests conceptually, but no CI run or local test execution is claimed. GitHub Actions availability is not assumed.
+This remains a source-level architecture audit and mapping pilot. Regression tests for the three pilot concepts and the route-focus mappings have been added, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
 
-Before implementing a crosswalk registry or changing validators, inspect the current `ProjectIndex` loading contract and the existing tests. The next code change should be a narrow read-only test for the three pilot concepts, asserting expected typed path kinds and preserving ambiguity/gap reporting. It should not mutate the canonical graph data.
+The follow-up mapping identifies positional information and selected self-attention operations through stage-mediated route focus. It changes no graph schema, relation vocabulary, computational edge, or canonical registry. The next useful audit is to compare these selected route-focus paths with the full computational subgraphs and verify whether important block operations remain unrepresented without turning the route into an exhaustive implementation inventory.
 
 ---
 
