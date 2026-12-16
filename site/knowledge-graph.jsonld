@@ -1281,6 +1281,138 @@
       ]
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@value": "Unité répétée d'un Transformer qui transforme une séquence d'états cachés. Dans le GPT décodeur de référence, elle associe notamment auto-attention multi-têtes, réseau feed-forward position-wise, connexions résiduelles et normalisation ; l'ordre et les variantes dépendent de l'architecture.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Repeated unit in a Transformer stack that transforms a sequence of hidden states. In the reference decoder-only GPT, it combines multi-head self-attention, a position-wise feed-forward network, residual connections, and normalization; ordering and variants depend on the architecture.",
+          "@language": "en"
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Bloc Transformer",
+          "@language": "fr"
+        },
+        {
+          "@value": "Transformer block",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@value": "Sous-réseau non linéaire appliqué séparément à chaque position, avec les mêmes paramètres dans un bloc. Un MLP dense classique élargit chaque vecteur de d_model à d_ff puis revient à d_model ; il ne mélange pas directement les positions, même si son entrée peut déjà contenir du contexte agrégé par l'attention.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Nonlinear subnetwork applied independently at each position, with the same parameters throughout a block. A classic dense MLP widens each vector from d_model to d_ff and projects back to d_model; it does not directly mix positions, even though its input may already contain context aggregated by attention.",
+          "@language": "en"
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Réseau feed-forward position-wise (MLP)",
+          "@language": "fr"
+        },
+        {
+          "@value": "Position-wise feed-forward network (MLP)",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@value": "Chemin qui ajoute la sortie d'une sous-couche à son entrée au lieu de remplacer directement l'état transporté. Il fournit un chemin identité utile à la propagation de l'information et des gradients, sans garantir à lui seul leur stabilité ni préserver chaque composante.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Path that adds a sublayer's output to its input instead of directly replacing the carried state. It provides an identity route useful for information and gradient propagation, without by itself guaranteeing their stability or preserving every component.",
+          "@language": "en"
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Connexion résiduelle",
+          "@language": "fr"
+        },
+        {
+          "@value": "Residual connection",
+          "@language": "en"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@value": "Transformation des caractéristiques d'un état, par exemple LayerNorm ou RMSNorm, qui contrôle leur échelle sans mélanger les positions. Son placement par rapport aux connexions résiduelles varie selon les architectures.",
+          "@language": "fr"
+        },
+        {
+          "@value": "Transformation of a state's features, such as LayerNorm or RMSNorm, that controls their scale without mixing sequence positions. Its placement relative to residual connections varies across architectures.",
+          "@language": "en"
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Normalisation des activations",
+          "@language": "fr"
+        },
+        {
+          "@value": "Activation normalization",
+          "@language": "en"
+        }
+      ]
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/causal-mask",
       "@type": "skos:Concept",
       "dcterms:subject": [
@@ -7295,6 +7427,168 @@
       "schema:name": "Vraisemblance et log-vraisemblance"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/contextualized-representations-advanced.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "schema:name": "Représentations contextualisées : dépendances entre positions et couches",
+      "schema:inLanguage": "fr",
+      "schema:description": "Approfondit la contextualisation après le lookup initial : traitement positionnel, positions accessibles, dépendances d'un bloc Transformer, rôles du MLP et de l'auto-attention, flux résiduel, normalisation, études empiriques de contextualité et probing des couches.",
+      "schema:abstract": "Formaliser quelles positions peuvent contribuer à un état caché, distinguer décodeur causal et encodeur bidirectionnel, expliquer les sous-couches et interpréter avec prudence les résultats empiriques sur la contextualité, la géométrie et les informations décodables entre couches.",
+      "schema:learningResourceType": "deep-dive",
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/contextualized-representations-advanced.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "schema:name": "Contextualized representations: dependencies across positions and layers",
+      "schema:inLanguage": "en",
+      "schema:description": "Deepens contextualization after the initial lookup: positional handling, accessible positions, Transformer-block dependencies, self-attention and MLP, the residual stream, normalization, empirical studies of contextuality, and layer probing.",
+      "schema:abstract": "Formalize which positions may contribute to a hidden state, distinguish causal decoders from bidirectional encoders, explain Transformer sublayers, and critically interpret empirical findings about contextuality, representation geometry, and information decoded across layers.",
+      "schema:learningResourceType": "deep-dive",
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/transformer-block-walkthrough.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "schema:name": "Visite guidée : le bloc Transformer (`transformer_block.py`)",
+      "schema:inLanguage": "fr",
+      "schema:description": "Explique ligne par ligne le bloc de référence transformer_block.py, puis compare séparément les variantes MHA/MQA/GQA, MLA et les motifs locaux/sparse sans prétendre qu'elles sont implémentées dans le code de référence.",
+      "schema:abstract": "Le lecteur doit pouvoir tracer une forme à travers le bloc, expliquer les projections Q/K/V/O et les résidus, puis distinguer partage K/V, compression latente et restriction des positions consultées.",
+      "schema:learningResourceType": "guided-build",
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/transformer-block-walkthrough.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "schema:name": "Guided tour: the Transformer block (`transformer_block.py`)",
+      "schema:inLanguage": "en",
+      "schema:description": "Explains the reference transformer_block.py block line by line, then separately compares MHA/MQA/GQA, MLA, and local/sparse patterns without claiming they are implemented in the reference code.",
+      "schema:abstract": "Readers should be able to trace a shape through the block, explain Q/K/V/O projections and residual paths, then distinguish K/V sharing, latent compression, and restrictions on attended positions.",
+      "schema:learningResourceType": "guided-build",
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/transformer.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "schema:name": "Le Transformer dans un GPT : architecture et calcul",
+      "schema:inLanguage": "fr",
+      "schema:description": "Présente le flux de calcul du GPT décodeur seul, le rôle général des blocs répétés et la frontière entre passe avant et décodage.",
+      "schema:abstract": "Tracer le chemin des représentations jusqu'aux logits, expliquer ce que répète un bloc Transformer et distinguer le calcul du réseau de la génération du token suivant.",
+      "schema:learningResourceType": "system-overview",
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/transformer.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "schema:name": "The Transformer in a GPT: architecture and computation",
+      "schema:inLanguage": "en",
+      "schema:description": "Introduces the decoder-only GPT computation flow, the general role of repeated blocks, and the boundary between the forward pass and decoding.",
+      "schema:abstract": "Trace representations to logits, explain what a Transformer block repeats, and distinguish network computation from generation of the next token.",
+      "schema:learningResourceType": "system-overview",
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ]
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/resource/gpt-config-module",
       "@type": "schema:SoftwareSourceCode",
       "llmlab:lifecycleStatus": "published",
@@ -8039,6 +8333,30 @@
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention",
       "llmlab:contributesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
       }
@@ -8436,6 +8754,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations-advanced.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations.qmd"
         },
         {
@@ -8593,6 +8914,9 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations-advanced.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations.qmd"
@@ -8787,6 +9111,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations-advanced.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations.qmd"
         },
         {
@@ -8944,6 +9271,9 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations-advanced.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations.qmd"
@@ -9563,6 +9893,14 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/surprisal-information-content.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations-advanced.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations-advanced.qmd",
       "@type": "prov:Entity"
     }
   ]
