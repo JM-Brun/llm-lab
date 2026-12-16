@@ -80,9 +80,9 @@ In a standard Transformer block, the operations have distinct roles:
 
 For one position \(t\), the classic dense MLP can be written as:
 
-$
+$$
 \operatorname{FFN}(x_t)=W_2\,\phi(W_1x_t+b_1)+b_2,
-$
+$$
 
 where \(W_1\) projects from \(d_{\mathrm{model}}\) to \(d_{\mathrm{ff}}\), \(\phi\) is the activation, and \(W_2\) maps back to \(d_{\mathrm{model}}\). This describes the two-projection MLP; recent variants may replace this activation with a gating mechanism.
 
