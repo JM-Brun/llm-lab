@@ -72,9 +72,11 @@ The pilot uses existing identifiers and associations only. It does not create du
 - The concept graph links Q, K and V to self-attention, relates scaled dot-product attention to self-attention, and records the contribution of self-attention to contextualized representations.
 - Concept resources include the Transformer, Q/K/V and scaled-dot-product-attention pages.
 - The computational graph decomposes the mechanism into block input, Q/K/V projections, score computation, masking, softmax, value aggregation and block update.
+- The route focus now names self-attention as a mobilized concept on the Q/K/V and scaled-dot-product-attention lessons. It identifies the Q/K/V projection operations on the former and score computation, attention weights and value aggregation on the latter.
+- These are selected pedagogical correspondences, not an exhaustive definition of self-attention. The concept remains broader than the particular scaled-dot-product implementation shown on that lesson page.
 - The historical model associates self-attention and multi-head attention with the 2017 Transformer milestone.
 
-**What the crosswalk teaches:** a high-level concept can map to a sizeable computational subgraph and several historical events. Neither the computation nodes nor the event records should be copied into the concept registry.
+**What the crosswalk teaches:** a high-level concept can map to a sizeable computational subgraph and several historical events. Neither the computation nodes nor the event records should be copied into the concept registry. Route-focus paths expose selected learning correspondences without claiming that the selected nodes exhaust the concept.
 
 ## 3. What is already implemented
 
@@ -140,7 +142,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 | P0 | Namespaced identity and mediation semantics are not yet one concise contract | Document typed references and path-basis labels in the cross-graph query contract |
 | P1 | Page-mediated mappings can be broad or ambiguous | Keep the path basis visible; use stage-level `conceptual_focus` references when the learning intention explicitly identifies a computational object |
 | P1 | Some route-focus groups identify only concepts, despite a precise computational object being taught | The positional-encoding focus now names `node:positional-information`; do not map it to `initial-hidden-states` as a universal positional mechanism |
-| P1 | Self-attention remains a broad concept spanning several page-mediated computational subgraphs | Retain page mediation for now; do not invent one-to-one mappings or imply every Q/K/V node is the full self-attention concept |
+| P1 | Self-attention spans several computational subgraphs and implementation choices | Route focus now identifies selected Q/K/V and scaled-dot-product operations; retain the caveat that these do not exhaust the concept or define every attention architecture |
 | P2 | Views across concept, computation, history and evidence are not yet a unified learner-facing projection | Prototype one generated view after mapping semantics are stable |
 | P2 | Claim-level evidence and concept-level relations have different provenance requirements | Keep evidence attached to scoped assertions/extraction items; do not add decorative source fields to all concept edges |
 
@@ -159,7 +161,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 This remains a source-level architecture audit and mapping pilot. Regression tests have been added in PR #2385 and in this follow-up, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
 
-The narrow regression coverage for the three pilot concepts was proposed in [PR #2385](https://github.com/JM-Brun/llm-lab/pull/2385), which remains open; its tests have not been reported as executed. This follow-up adds one precise bilingual route-focus reference for positional information and a focused regression test. It changes no graph schema, relation vocabulary, computational edge, or new registry. The next useful audit is to inspect whether self-attention needs a similarly explicit route-focus assertion or whether its current page-mediated paths are sufficient.
+The narrow regression coverage for the three pilot concepts was proposed in [PR #2385](https://github.com/JM-Brun/llm-lab/pull/2385), which remains open; its tests have not been reported as executed. This follow-up adds one precise bilingual route-focus reference for positional information and a focused regression test. It changes no graph schema, relation vocabulary, computational edge, or new registry. The next useful audit is to compare these selected route-focus paths with the full computational subgraph and verify whether important block operations remain unrepresented without turning the route into an exhaustive implementation inventory.
 
 ---
 
