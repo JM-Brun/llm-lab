@@ -17,7 +17,7 @@ Un état initial contient un fait entièrement synthétique : la durée de conse
 5. nouveau checkpoint après pré-entraînement continu ;
 6. mise à jour successive dans un processus d'apprentissage continu.
 
-Le programme enregistre les états avant/après, les versions et les opérations de retrait. Il n'exécute aucun modèle.
+Le programme enregistre les états avant/après, les versions et les opérations de retrait. Il n'exécute aucun modèle. Le code et les tests ont été ajoutés au dépôt, mais ils **n'ont pas été exécutés pendant cette intégration**.
 
 ## Ce que l'expérience permet d'observer
 
