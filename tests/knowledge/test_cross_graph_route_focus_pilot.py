@@ -430,6 +430,7 @@ def test_inference_route_focus_resolves_shared_topic_across_page_slugs(
 
     assert generation_pages == {"fr/generation", "en/generation"}
 
+
 def test_gradient_lesson_names_gradient_and_optimizer_computation(
     evidence_index: ProjectIndex,
 ) -> None:
@@ -440,8 +441,7 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
         if path.kind == "route-focus-computation"
         and any(
             step.entity_type == "computational_node"
-            and step.entity_id
-            in {"gradients", "optimizer-update", "updated-parameters"}
+            and step.entity_id in {"gradients", "optimizer-update", "updated-parameters"}
             for step in path.steps
         )
     ]
@@ -456,9 +456,7 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
         page_id = focus.details["page_id"]
         node_ids = {
-            step.entity_id
-            for step in path.steps
-            if step.entity_type == "computational_node"
+            step.entity_id for step in path.steps if step.entity_type == "computational_node"
         }
         actual_by_page.setdefault(page_id, set()).update(node_ids)
 
@@ -471,9 +469,7 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
         )
         for node_id in expected_by_page[page_id]:
             assert any(
-                ref["type"] == "node"
-                and ref["id"] == node_id
-                and ref["role"] == "objects"
+                ref["type"] == "node" and ref["id"] == node_id and ref["role"] == "objects"
                 for ref in references
             )
         assert any(link.relation == "route-focus-objects" for link in path.links)
