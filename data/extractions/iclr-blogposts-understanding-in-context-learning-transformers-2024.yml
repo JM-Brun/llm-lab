@@ -1,0 +1,87 @@
+schema_version: 1
+source_id: iclr-blogposts-understanding-in-context-learning-transformers-2024
+items:
+  - id: iclr-blogposts-understanding-in-context-learning-transformers-2024:implicit-gradient-descent-in-context
+    kind: mechanism
+    summary: "The blog post illustrates how simplified linear-attention Transformers can implement gradient-descent-like learning during inference on linear-regression tasks. Prompt examples act as the in-context training data, while the fixed network's activations implement an update-like computation without changing the model parameters."
+    locator: {type: section, value: "Interactive linear-regression example and mechanistic explanation", label: "In-context learning as an algorithm"}
+    evidence:
+      kind: theoretical-model-and-interactive-demonstration
+      confidence: established
+      scope: "The article's simplified linear-attention construction and linear-regression setting."
+      assumptions:
+        - "The result is established for the specific simplified architecture and task family analyzed."
+      limitations:
+        - "The construction uses linear regression and simplified linear-attention Transformers."
+        - "It is not a general explanation of natural-language in-context learning in modern LLMs."
+        - "The blog post is an explanatory synthesis; the result should be traced to its underlying research paper for formal details."
+    technical_assessment:
+      status: qualified
+      rationale: "The mechanism is valid within the stated simplified model, but its scope does not support universal claims about all ICL behavior."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: []
+      tags: [topic:in-context-learning, topic:transformers, modality:interactive-visualization]
+      concept_ids: [in-context-learning, gradient, self-attention]
+    candidate_destinations:
+      pages: [fr/in-context-learning, en/in-context-learning]
+      concepts: [in-context-learning, gradient]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can a fixed Transformer behave as though it is learning from examples in its prompt?"
+      explanatory_lens: "implicit optimization implemented by activations"
+      teaching_form: [interactive-visualization, mechanistic-explanation]
+      abstraction_level: advanced
+      prerequisites: [in-context learning, gradient descent, linear attention]
+      distinctive_value: "Connects behavioral ICL to an explicit algorithmic mechanism in a tractable model."
+      limitations: ["The mechanism is a model-specific explanation, not a universal account of modern LLM behavior."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "It adds a concrete mechanistic model to the page's behavioral and empirical treatment of ICL."}
+      complementarity: {level: high, rationale: "It complements rather than replaces the page's discussion of competing hypotheses and empirical evidence."}
+      pedagogical_value: {level: high, rationale: "The interactive regression example makes the distinction between parameter learning and in-context computation tangible."}
+      applicability: {level: high, rationale: "The page already links this resource in its mechanistic-hypotheses section."}
+      redundancy: {level: moderate, rationale: "The mechanism is already summarized on the page; no extra subsection is required."}
+      evidence_quality: {level: high, rationale: "The post presents a tractable construction and links it to the underlying research."}
+    disposition: already-covered
+    disposition_rationale: "The current ICL page already links the post and states the simplified-model limitation."
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The ICLR Blogposts article and its interactive linear-regression explanation were inspected for this extraction."
+      - "The reconstruction is limited to the simplified linear-attention and linear-regression setting described by the article."
+    inferred_elements:
+      - "Learning outcomes, prerequisites and teaching sequence are reconstructed from the article; they are not an author-declared curriculum."
+  source_graph:
+    nodes:
+      - {id: src-prompt-examples, kind: input-data, description: "Examples in the prompt provide the in-context training data for the regression task.", locator: "Interactive linear-regression example"}
+      - {id: src-transformer-activations, kind: intermediate-computation, description: "The fixed Transformer's activations carry out computations analogous to an update.", locator: "Mechanistic explanation"}
+      - {id: src-gradient-like-update, kind: algorithmic-mechanism, description: "The simplified construction implements a gradient-descent-like update without changing model parameters.", locator: "Mechanistic explanation"}
+    edges:
+      - {from: src-prompt-examples, type: supplies, to: src-transformer-activations}
+      - {from: src-transformer-activations, type: implements, to: src-gradient-like-update}
+    interpretation: "Source-local reconstruction of one tractable ICL mechanism; it is not a general account of natural-language in-context learning."
+  learning_outcomes:
+    - {status: inferred, outcome: "Distinguish parameter updates during training from update-like computation performed by activations at inference.", basis: "The article contrasts fixed network parameters with in-context gradient-descent-like computation."}
+    - {status: inferred, outcome: "Explain how prompt examples can act as training data in the simplified regression construction.", basis: "The interactive example uses prompt examples as the regression context."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Basic Transformer forward computation.", basis: "The explanation assumes familiarity with Transformer computation."}
+    - {status: inferred, topic: "Linear regression and gradient descent.", basis: "The construction is formulated as a linear-regression task with gradient-descent-like behavior."}
+  teaching_route:
+    - {order: 1, section: "Interactive linear-regression example", function: "Introduce the task and inspect how prompt examples constrain the prediction.", moves: ["frame the task", "identify in-context examples"]}
+    - {order: 2, section: "Mechanistic explanation", function: "Connect the fixed Transformer's activations to an update-like computation.", moves: ["trace the computation", "separate activations from parameter updates"]}
+    - {order: 3, section: "Scope and limitations", function: "Bound the result to the simplified architecture and task family.", moves: ["state assumptions", "avoid universalizing the mechanism"]}
+  pedagogical_strengths:
+    - "The interactive regression example makes an abstract mechanistic hypothesis inspectable."
+    - "The construction clarifies how inference-time computation can resemble learning without updating parameters."
+  pedagogical_limits:
+    - "The simplified linear-attention and regression setting does not explain all natural-language ICL in modern LLMs."
+    - "The article is an explanatory synthesis; formal claims should be checked against the underlying research."
+  comparison:
+    dossier: docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md
+    canonical_graph: data/concepts.yml
+    canonical_routes: [data/guided-route.yml, docs/learning-path.md]
+    decision: "Retain as an optional mechanistic resource for in-context learning; preserve the simplified-model boundary and do not add a duplicate core lesson."
+    structures_kept_separate: [source-semantic-graph, canonical-concept-graph, canonical-learning-routes, page-navigation]

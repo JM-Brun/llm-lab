@@ -1,0 +1,128 @@
+schema_version: 1
+source_id: jay-alammar-hidden-state-visualizations-2021
+items:
+  - id: jay-alammar-hidden-state-visualizations-2021:layer-wise-vocabulary-projections
+    kind: visualization
+    summary: "The article uses Ecco to inspect hidden states across Transformer layers and project intermediate representations into vocabulary scores, making changes in candidate-token rankings visible as a prompt is processed."
+    locator: {type: section, value: "Layer-wise hidden-state visualizations and token-ranking examples", label: "Hidden-state visualizations"}
+    evidence:
+      kind: visual-demonstration
+      confidence: established
+      scope: "The article's GPT-family examples and its use of Ecco to visualize intermediate states and vocabulary projections."
+      assumptions: []
+      limitations:
+        - "The examples use older GPT-family models and are demonstrations, not a benchmark of current LLMs."
+        - "A vocabulary projection is a diagnostic view of a hidden state, not the complete computation performed by the remaining layers."
+    technical_assessment:
+      status: correct
+      rationale: "The article demonstrates intermediate hidden-state inspection and output-vocabulary projections using Ecco."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: []
+      tags: [topic:contextualized-representations, topic:interpretability, modality:visualization]
+      concept_ids: [contextualized-representation, token-embedding, self-attention]
+    candidate_destinations:
+      pages: [fr/contextualized-representations-advanced, en/contextualized-representations-advanced]
+      concepts: [contextualized-representation, token-embedding]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can intermediate representations be inspected rather than inferred only from the final output?"
+      explanatory_lens: "layer-wise diagnostic visualization"
+      teaching_form: [visualization, model-inspection]
+      abstraction_level: advanced
+      prerequisites: [contextualized representations, Transformer layers, vocabulary projection]
+      distinctive_value: "Makes intermediate-state evolution observable and gives learners a concrete inspection workflow."
+      limitations: ["The visualization does not reveal a complete causal or semantic explanation of each layer."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The source adds a practical inspection method beyond the page's formal definition of contextualized states."}
+      complementarity: {level: high, rationale: "It is already linked as an optional practical resource and complements the empirical studies."}
+      pedagogical_value: {level: high, rationale: "It turns an abstract hidden-state sequence into an inspectable object."}
+      applicability: {level: high, rationale: "The advanced page already links the article and Ecco tool."}
+      redundancy: {level: moderate, rationale: "The page already summarizes the visualization; the extraction records provenance and limitations rather than proposing more content."}
+      evidence_quality: {level: high, rationale: "The article directly demonstrates the visualization workflow."}
+    disposition: already-covered
+    disposition_rationale: "The advanced page already links the article and describes its diagnostic contribution; no additional page text is needed."
+
+  - id: jay-alammar-hidden-state-visualizations-2021:projection-is-not-causal-interpretability
+    kind: limitation
+    summary: "Projecting an intermediate hidden state into vocabulary space can suggest how candidate-token rankings evolve, but it does not establish that a layer literally represents a particular concept, reveal the model's thoughts, or prove a causal role for that layer."
+    locator: {type: section, value: "Article discussion of interpreting intermediate token rankings", label: "Interpretation limits"}
+    evidence:
+      kind: author-caveat-and-methodological-boundary
+      confidence: established
+      scope: "The article's stated interpretation of hidden-state projections as clues about processing."
+      assumptions: []
+      limitations:
+        - "The article is an exploratory visualization, not a causal intervention study."
+        - "The projected vocabulary ranking depends on the chosen unembedding/projection and should not be equated with the model's actual next-token distribution at that intermediate point."
+    technical_assessment:
+      status: qualified
+      rationale: "The visualization is useful diagnostically, but it does not by itself establish mechanistic or causal explanations."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: []
+      tags: [topic:interpretability, modality:visualization]
+      concept_ids: [contextualized-representation, self-attention]
+    candidate_destinations:
+      pages: [fr/contextualized-representations-advanced, en/contextualized-representations-advanced]
+      concepts: [contextualized-representation]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What can a layer-wise vocabulary projection establish, and what remains unknown?"
+      explanatory_lens: "diagnostic versus causal evidence"
+      teaching_form: [methodological-caveat]
+      abstraction_level: advanced
+      prerequisites: [hidden states, unembedding, causal interpretability]
+      distinctive_value: "Prevents a useful visualization from being over-interpreted as a direct account of internal reasoning."
+      limitations: ["The caveat does not make the visualization unhelpful; it defines the level of evidence it provides."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The page already includes this caution; the extraction makes the source-specific boundary explicit."}
+      complementarity: {level: high, rationale: "It reinforces the page's distinction between visualization and mechanistic evidence."}
+      pedagogical_value: {level: high, rationale: "It helps learners avoid treating a diagnostic projection as a causal explanation."}
+      applicability: {level: high, rationale: "The existing caveat already covers this point."}
+      redundancy: {level: high, rationale: "No further page addition is justified."}
+      evidence_quality: {level: high, rationale: "The article itself frames the visualization as exploratory."}
+    disposition: already-covered
+    disposition_rationale: "The existing advanced-page caveat already distinguishes visualization from causal interpretability."
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "The article's Ecco examples and explanations of layer-wise hidden-state inspection and vocabulary projection were reviewed."
+      - "The reconstruction records the demonstrated diagnostic workflow, not a causal account of model internals."
+    inferred_elements:
+      - "Learning outcomes, prerequisites and teaching sequence are inferred from the article's examples."
+  source_graph:
+    nodes:
+      - {id: src-intermediate-hidden-states, kind: representation, description: "Hidden states provide intermediate representations at successive Transformer layers.", locator: "Layer-wise hidden-state visualizations"}
+      - {id: src-vocabulary-projection, kind: diagnostic-operation, description: "Intermediate states are projected into vocabulary space to inspect candidate-token scores.", locator: "Token-ranking examples"}
+      - {id: src-token-ranking-evolution, kind: visualization, description: "Candidate-token rankings can be compared as the prompt is processed across layers.", locator: "Ecco visualization examples"}
+    edges:
+      - {from: src-intermediate-hidden-states, type: input-to, to: src-vocabulary-projection}
+      - {from: src-vocabulary-projection, type: makes-visible, to: src-token-ranking-evolution}
+    interpretation: "Source-local reconstruction of a diagnostic visualization workflow; projections do not establish causal roles or reveal a complete explanation of a layer."
+  learning_outcomes:
+    - {status: inferred, outcome: "Describe how intermediate hidden states can be inspected across Transformer layers.", basis: "The article demonstrates layer-wise inspection with Ecco."}
+    - {status: inferred, outcome: "Explain what a vocabulary projection can suggest and why it is not a causal explanation.", basis: "The article uses token rankings as diagnostic clues; the extraction records the methodological boundary."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Basic Transformer layer and hidden-state concepts.", basis: "The visualization follows representations through successive Transformer layers."}
+    - {status: inferred, topic: "Output vocabulary projection or unembedding.", basis: "The method projects intermediate states into vocabulary-score space."}
+  teaching_route:
+    - {order: 1, section: "Layer-wise hidden-state visualizations", function: "Introduce intermediate states as inspectable objects.", moves: ["locate layer outputs", "distinguish intermediate from final states"]}
+    - {order: 2, section: "Vocabulary projections and token rankings", function: "Inspect how candidate-token rankings vary across layers.", moves: ["project states", "compare rankings"]}
+    - {order: 3, section: "Interpretation limits", function: "Separate diagnostic visualization from causal or semantic claims.", moves: ["state what the projection shows", "state what it cannot establish"]}
+  pedagogical_strengths:
+    - "Makes intermediate representations observable through a concrete inspection workflow."
+    - "Connects hidden-state abstractions to vocabulary-level diagnostics."
+  pedagogical_limits:
+    - "The examples use older GPT-family models and are not a benchmark of current LLMs."
+    - "Vocabulary projections do not provide a complete or causal explanation of intermediate computation."
+  comparison:
+    dossier: docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md
+    canonical_graph: data/concepts.yml
+    canonical_routes: [data/guided-route.yml, docs/learning-path.md]
+    decision: "Retain as an optional diagnostic visualization resource; keep its interpretive limits explicit and avoid adding redundant page content."
+    structures_kept_separate: [source-semantic-graph, canonical-concept-graph, canonical-learning-routes, page-navigation]

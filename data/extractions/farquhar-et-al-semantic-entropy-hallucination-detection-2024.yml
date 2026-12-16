@@ -1,0 +1,90 @@
+schema_version: 1
+source_id: farquhar-et-al-semantic-entropy-hallucination-detection-2024
+items:
+  - id: farquhar-et-al-semantic-entropy-hallucination-detection-2024:entropy-over-semantic-answer-clusters
+    kind: method
+    summary: "Semantic entropy estimates uncertainty over meanings rather than over individual token strings. The method samples multiple answers, groups semantically equivalent responses using an entailment-based procedure, aggregates sequence probability within each meaning cluster, and computes entropy over the resulting semantic distribution."
+    locator: {type: section, value: "Methods: generating answer samples, semantic clustering and semantic entropy estimation", label: "Semantic entropy method"}
+    evidence:
+      kind: research-method
+      confidence: established
+      scope: "The paper's semantic-entropy construction for open-ended question answering."
+      assumptions:
+        - "The model can generate multiple samples and provide the sequence probabilities required by the reported method."
+        - "The entailment-based procedure groups semantically equivalent answers with sufficient reliability."
+      limitations:
+        - "The method requires multiple generations and a semantic-equivalence model or procedure."
+        - "Semantic entropy is not the same quantity as next-token entropy or sequence NLL."
+    technical_assessment:
+      status: correct
+      rationale: "The paper explicitly constructs semantic clusters of answers and measures uncertainty over the cluster distribution."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:uncertainty, topic:hallucination, method:semantic-entropy]
+      concept_ids: [entropy, sequence-likelihood]
+    candidate_destinations:
+      pages: [fr/entropy, en/entropy]
+      concepts: [entropy, sequence-likelihood]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can uncertainty be measured over meanings rather than over surface token sequences?"
+      explanatory_lens: "semantic clustering of sampled answers"
+      teaching_form: [method-description, research-example]
+      abstraction_level: advanced
+      prerequisites: [entropy, sequence likelihood, semantic equivalence]
+      distinctive_value: "Separates uncertainty over lexical forms from uncertainty over answer meanings."
+      limitations: ["The estimate depends on sampling and the semantic clustering procedure."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "It extends the page's token entropy discussion to meaning-level uncertainty."}
+      complementarity: {level: high, rationale: "The page already introduces this distinction and cites the paper."}
+      pedagogical_value: {level: high, rationale: "It makes the semantic-entropy construction precise enough to distinguish it from token entropy."}
+      applicability: {level: high, rationale: "The current entropy page already summarizes the method."}
+      redundancy: {level: moderate, rationale: "The page covers the main idea; the extraction records the precise method and assumptions."}
+      evidence_quality: {level: high, rationale: "The peer-reviewed paper details the construction and evaluation."}
+    disposition: already-covered
+    disposition_rationale: "The existing entropy page already explains semantic entropy and its distinction from token-level uncertainty."
+
+  - id: farquhar-et-al-semantic-entropy-hallucination-detection-2024:confabulation-scope-and-limits
+    kind: limitation
+    summary: "The paper's semantic-entropy signal is especially aimed at confabulations: answers that vary across samples because the model is uncertain. It is not a general detector of systematic falsehoods, and low semantic entropy does not guarantee truth."
+    locator: {type: section, value: "Results and Discussion: confabulations and systematic errors", label: "Scope of hallucination detection"}
+    evidence:
+      kind: empirical-scope-and-author-caveat
+      confidence: established
+      scope: "The paper's distinction between confabulations and systematic errors."
+      assumptions: []
+      limitations:
+        - "A model can consistently produce the same incorrect answer, yielding low semantic entropy."
+        - "The method's performance depends on the sampling setup, semantic clustering and evaluation domain."
+    technical_assessment:
+      status: qualified
+      rationale: "The paper distinguishes uncertainty-driven confabulations from systematic errors; the method should not be generalized to all hallucinations."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:uncertainty, topic:hallucination, method:semantic-entropy]
+      concept_ids: [entropy, sequence-likelihood]
+    candidate_destinations:
+      pages: [fr/entropy, en/entropy]
+      concepts: [entropy]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why can a model be confidently wrong even when semantic entropy is low?"
+      explanatory_lens: "uncertainty versus truth"
+      teaching_form: [limitation-case, misconception-correction]
+      abstraction_level: advanced
+      prerequisites: [semantic entropy, model calibration, hallucination]
+      distinctive_value: "Prevents semantic uncertainty from being treated as a general factuality detector."
+      limitations: ["The distinction does not invalidate semantic entropy as a targeted uncertainty measure."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The entropy page already states that semantic entropy is not a universal truth detector."}
+      complementarity: {level: high, rationale: "It grounds that caveat in the paper's confabulation/systematic-error distinction."}
+      pedagogical_value: {level: high, rationale: "It provides a concrete counterexample to the inference that low uncertainty implies correctness."}
+      applicability: {level: high, rationale: "The existing page already includes this limitation."}
+      redundancy: {level: high, rationale: "No additional page text is justified."}
+      evidence_quality: {level: high, rationale: "The paper directly evaluates and discusses the scope of its method."}
+    disposition: already-covered
+    disposition_rationale: "The existing entropy page already preserves the confabulation-versus-systematic-error limitation."

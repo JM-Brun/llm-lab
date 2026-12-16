@@ -1,0 +1,47 @@
+schema_version: 1
+source_id: huggingface-transformers-perplexity-fixed-length-models-v4-44
+items:
+  - id: huggingface-transformers-perplexity-fixed-length-models-v4-44:sliding-window-perplexity
+    kind: method
+    summary: "When a language model has a fixed context window, scoring a long sequence in disjoint chunks discards useful preceding context at each boundary. A sliding-window evaluation with a chosen stride gives each newly scored token more left context; tokens used only as context are masked from the loss so that each target contributes once."
+    locator: {type: section, value: "Perplexity with fixed-length models; sliding-window approach and stride code example", label: "Sliding-window perplexity"}
+    evidence:
+      kind: implementation-guidance
+      confidence: established
+      scope: "The versioned Transformers v4.44.0 guide's evaluation procedure for fixed-length causal language models."
+      assumptions:
+        - "The model uses a fixed maximum context length."
+        - "The evaluation masks context-only tokens so they are not counted repeatedly in the loss."
+      limitations:
+        - "Stride changes the context available to each scored token and therefore is part of the evaluation protocol."
+        - "The guide's code is specific to Transformers v4.44.0 and should not be copied blindly into a different version."
+    technical_assessment:
+      status: correct
+      rationale: "The guide explains why disjoint chunks lose context and implements overlapping windows while scoring only newly introduced targets."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:perplexity, topic:language-modeling, method:sliding-window-evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    candidate_destinations:
+      pages: [fr/vraisemblance, en/likelihood]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How should perplexity be evaluated when the sequence exceeds the model's context window?"
+      explanatory_lens: "context-preserving evaluation windows"
+      teaching_form: [algorithm-description, code-example]
+      abstraction_level: intermediate
+      prerequisites: [perplexity, autoregressive factorization, context window]
+      distinctive_value: "Shows how the context window and stride affect the actual conditional probabilities used in evaluation."
+      limitations: ["Perplexity comparisons still require consistent tokenizer, target positions, context policy and reduction."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The page already summarizes the fixed-length evaluation problem and links the guide."}
+      complementarity: {level: high, rationale: "It grounds the page's warning in a versioned implementation reference."}
+      pedagogical_value: {level: high, rationale: "It makes the context-loss effect at chunk boundaries operational."}
+      applicability: {level: high, rationale: "The current likelihood page already links the v4.44.0 guide."}
+      redundancy: {level: moderate, rationale: "The method is already summarized; no additional section is needed."}
+      evidence_quality: {level: high, rationale: "The official versioned documentation provides a concrete procedure and code."}
+    disposition: already-covered
+    disposition_rationale: "The likelihood page already links the versioned guide and explains the sliding-window contribution."
