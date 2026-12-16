@@ -175,7 +175,7 @@ stages:
       scaled-dot-product-attention:
         mobilizes: ["concept:query", "concept:key", "concept:value", "concept:self-attention"]
         objects: ["concept:scaled-dot-product-attention", "node:attention-score-computation", "node:attention-softmax", "node:attention-weights", "node:value-aggregation"]
-        outcome: {fr: "Reconstituer la chaîne scores → mise à l’échelle → masque → softmax → agrégation des valeurs", en: "Reconstruct the scores → scaling → masking → softmax → value-aggregation sequence"}
+        outcome: {fr: "Calculer les poids d’une requête et agréger les valeurs, puis reconstituer la chaîne scores → mise à l’échelle → masque → softmax → agrégation", en: "Compute one query’s weights and aggregate the values, then reconstruct the scores → scaling → masking → softmax → value-aggregation sequence"}
       causal-masking:
         mobilizes: ["concept:attention-score"]
         objects: ["concept:causal-mask", "node:masked-attention-scores"]
@@ -228,7 +228,7 @@ stages:
       logits:
         mobilizes: ["node:final-hidden-states"]
         objects: ["concept:logits", "node:vocabulary-projection-parameters", "node:vocabulary-projection", "node:logits"]
-        outcome: {fr: "Relier l’état final normalisé, la tête de sortie et les V logits", en: "Connect the final normalized state, output head and V logits"}
+        outcome: {fr: "Associer un score à chaque token du vocabulaire et relier l’état final normalisé à la tête de sortie et aux V logits", en: "Assign a score to each vocabulary token and connect the final normalized state to the output head and V logits"}
       probabilites:
         mobilizes: ["concept:logits", "node:logits"]
         objects: ["concept:conditional-distribution", "node:vocabulary-softmax", "node:next-token-distribution"]
