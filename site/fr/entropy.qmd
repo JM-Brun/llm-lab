@@ -140,6 +140,29 @@ La somme des NLL token par token donne la NLL de la séquence, selon la factoris
 
 [Suivre un cas où le token choisi diffère de la cible observée](cross-entropy.qmd#chosen-token-vs-target).
 
+
+### Du token à la séquence, puis au corpus
+
+Ces quantités partagent le logarithme, mais pas le même objet moyen ni le même niveau d'agrégation :
+
+| Quantité | Expression | Ce qui est moyenné ou agrégé | Niveau |
+|---|---|---|---|
+| Entropie prédictive | $H(p)=\mathbb E_{Y\sim p}[-\ln p(Y)]$ | Tous les tokens candidats, pondérés par la distribution du modèle | Un contexte |
+| Surprise / NLL locale | $-\ln p(y\mid c)$ | Rien : un token cible observé | Une position |
+| NLL d'une séquence | $-\sum_t\ln p(x_t\mid x_{<t})$ | Somme des contributions des tokens observés | Une séquence |
+| NLL moyenne empirique | $-\frac1N\sum_{i=1}^N\ln p(x_i\mid c_i)$ | Moyenne sur les $N$ positions cibles évaluées | Un corpus ou un jeu d'évaluation |
+| Perplexité | $\exp(\widehat{\operatorname{NLL}}_{\mathrm{moy}})$ | Exponentielle de la NLL moyenne en nats | Un corpus ou un jeu d'évaluation |
+
+Pour une cible distribuée $q$, l'entropie croisée à une position est $H(q,p)=-\sum_v q(v)\ln p(v)$. Elle devient la NLL locale lorsque $q$ est one-hot. Si $q$ représente la distribution réelle des cibles à contexte fixé, alors :
+
+$
+H(q,p)=H(q)+D_{\mathrm{KL}}(q\Vert p).
+$
+
+L'entropie croisée pénalise donc à la fois l'incertitude intrinsèque de la cible et l'écart entre la distribution cible et celle du modèle. Elle n'est égale à l'entropie cible que lorsque $p=q$ (sous les conditions usuelles de support).
+
+**À ne pas confondre :** $H(p)$ moyenne les surprises possibles sous la distribution du modèle ; la NLL moyenne empirique moyenne les surprises des tokens réellement observés dans un corpus. La perplexité est l'exponentielle de cette seconde quantité, pas de l'entropie prédictive d'un contexte isolé. Elle ne représente pas littéralement le nombre de candidats examinés.
+
 ## Entropie, température et génération
 
 La température $\tau>0$ transforme les logits $z$ en une distribution :
