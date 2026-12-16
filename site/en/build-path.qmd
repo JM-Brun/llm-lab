@@ -145,6 +145,8 @@ The Build path separates model implementation from the infrastructure that execu
 
 Before moving to the next step, produce or verify the indicated result; concept pages supply the mechanism, not proof that the code exists. The **G0–G9** identifiers are those of the [versioned build plan](https://github.com/JM-Brun/llm-lab/blob/main/docs/learning-path.md); **G2** (training data) is a parallel branch: required before training, not for generation.
 
+The five guided tours above are code walkthroughs of the reference GPT, focused mainly on inference. They do not by themselves cover the full G0–G9 roadmap: G1b and G2 form the data-preparation branch; G8 covers training; G9 covers implementation verification. E1 evaluates a task and remains cross-cutting.
+
 | Step | What you build | Result to verify | To understand | Code status |
 |---|---|---|---|---|
 | 0 · G0. Define the model | The scope: a decoder-only GPT predicting the next token | Place this model among LLM families and Transformer architectures | [LLM panorama](llm-overview.qmd), [GPT and Transformer](transformer.qmd), [history](transformer-history.qmd) as context | Conceptual |
