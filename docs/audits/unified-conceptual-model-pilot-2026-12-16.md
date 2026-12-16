@@ -209,3 +209,17 @@ The follow-up mapping identifies selected operations from positional information
 ## English decision
 
 **Keep specialized canonical graphs; unify their references and projections, not their semantics.** LLM Lab should behave as a federated conceptual model: concepts, computation, learning, history and evidence retain distinct owners and relation vocabularies, while typed cross-graph paths make their connections explorable. The current page-mediated cross-graph query is a sound starting point. Direct cross-graph assertions should be introduced only where the pilot demonstrates that page mediation is insufficient.
+
+
+## 8. Build route transition audit — code tours versus full milestones
+
+The bilingual Build pages expose five code tours (configuration, numerical operations, Transformer block, assembled GPT, generation) and a separate G0–G9 milestone table. The versioned curriculum in `docs/learning-path.md` remains authoritative for implementation dependencies, evidence and ownership. These views are complementary, not a one-to-one mapping: the five tours inspect the existing inference reference, while the full milestone roadmap also includes the parallel data branch (G1b/G2), future parameter training (G8), implementation verification (G9), and cross-cutting task evaluation (E1).
+
+The source audit confirms the intended progression:
+
+1. **Demonstrate primitives and inference operations:** G3–G7 are implemented in the NumPy reference and have source-level test coverage; G1 offers an optional text/tokenizer adapter. G0 is conceptual orientation. The five tours are guided inspections of this inference implementation, not evidence that a learner independently built it.
+2. **Prepare training inputs:** G1b is a corpus/tokenizer governance pipeline and remains a gap. G2 provides tested shifted-window primitives but not a complete packing, padding, batching, masking or split pipeline. Neither branch is needed for inference; G2 is needed before the training route.
+3. **Train the assembled model:** G8 requires gradients through GPT parameters, an optimizer, a reproducible loop, separate validation and checkpointing. It remains unimplemented end-to-end and gated under issue #656. A loss gradient with respect to logits is only the starting boundary, not a parameter-backpropagation implementation.
+4. **Verify and evaluate distinct claims:** G9 compares implementation behavior only under compatible reference conditions; current parity tests with shared random weights do not establish parity against a published pretrained checkpoint. E1 evaluates task-level performance and generalization; it is not implied by G9.
+
+The learner-facing Build pages now state explicitly that the five code tours do not exhaust the G0–G9 roadmap. No milestone order, owner, prerequisite, registry, graph edge or implementation scope changed. No training implementation was started and no CI/test execution is claimed.
