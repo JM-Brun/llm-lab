@@ -7533,6 +7533,11 @@
       ],
       "resources": [
         {
+          "id": "en/likelihood",
+          "title": "Likelihood and log-likelihood",
+          "href": "likelihood.html"
+        },
+        {
           "id": "en/cross-entropy",
           "title": "Cross-entropy for a token prediction",
           "href": "cross-entropy.html"
