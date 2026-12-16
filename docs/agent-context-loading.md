@@ -154,6 +154,8 @@ Load the architecture owner only when the tool's data contract or ownership chan
 
 For substantial work, return a compact, auditable hand-off:
 
+**State checked (substantial or multi-session work):** record the check date/time with timezone, repository, inspected branch/ref and exact commit SHA. When multiple repositories materially affect the result, record each relevant repository state. Omit this line for small focused tasks, and do not duplicate state already unambiguously recorded in the linked issue or PR.
+
 1. **Scope:** requested outcome and exact files/entities examined.
 2. **Context loaded:** entry-point skill/workflow, canonical owners, schemas and conditional references actually read.
 3. **Decisions:** accepted, deferred or rejected changes and their rationale.
