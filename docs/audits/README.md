@@ -14,6 +14,7 @@ Le classement décrit la nature de la preuve, pas son degré d'actualité. Un au
 
 ## Comparaisons pédagogiques
 
+- [Parcours Understand — synthèse pédagogique comparative sur l'entrée et les représentations](understand-input-representations-pedagogical-synthesis-2026-12-16.md) — audit des pages Panorama, Représenter le langage, Texte aux tokens, Embeddings, Encodage positionnel et Représentations contextualisées ; compare 3Blue1Brown, Jay Alammar, Hugging Face et le cours DeepLearning.AI de 2025.
 - [Parcours Understand — synthèse pédagogique comparative sur l'attention](understand-attention-pedagogical-synthesis-2026-12-16.md) — audit des pages Transformer, Q/K/V, attention à produit scalaire et masque causal ; compare notamment 3Blue1Brown, Jay Alammar, Harvard NLP, Hugging Face et Stanford. Distingue les apports déjà couverts des améliorations éditoriales justifiées.
 - [Parcours Understand — synthèse pédagogique comparative sur la prédiction](understand-prediction-pedagogical-synthesis-2026-12-16.md) — audit des pages Logits, Probabilités et Entropie ; compare notamment 3Blue1Brown et Jay Alammar, vérifie la continuité de l'exemple commun et consigne une incohérence éditoriale à corriger.
 - [Parcours Understand — synthèse pédagogique comparative sur l'inférence et l'usage du contexte](understand-inference-context-pedagogical-synthesis-2026-12-16.md) — audit des pages Génération, Apprentissage en contexte et Ingénierie du contexte ; compare 3Blue1Brown, Jay Alammar, ICLR et Anthropic, et distingue modèle, comportement et système.
