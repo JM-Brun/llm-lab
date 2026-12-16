@@ -17,7 +17,7 @@ The initial state contains one fully synthetic fact: Project ORBIT's retention p
 5. a new checkpoint after continued pretraining;
 6. a successive update in a continual-learning process.
 
-The program records before/after states, versions and withdrawal operations. It does not execute a model.
+The program records before/after states, versions and withdrawal operations. It does not execute a model. The implementation and tests have been added to the repository, but they have **not been run in this integration pass**.
 
 ## What the experiment makes observable
 
