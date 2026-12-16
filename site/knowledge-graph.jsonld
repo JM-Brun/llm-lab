@@ -1337,7 +1337,7 @@
       },
       "skos:prefLabel": [
         {
-          "@value": "Réseau feed-forward position-wise (MLP)",
+          "@value": "Réseau feed-forward appliqué par position (MLP)",
           "@language": "fr"
         },
         {
