@@ -30,7 +30,7 @@ tags: ["type:concept-lesson", "destination:understand", "topic:entropy", "level:
 {{< include ../includes/generated-guided-context-fr-entropy.qmd >}}
 
 ::: {.chapter-lead}
-Dans la distribution illustrative, « Vous » reçoit 60 %. Comment résumer la répartition des probabilités entre tous les candidats ? L’**entropie** mesure la dispersion de la [distribution issue des logits](probabilites.qmd) pour ce préfixe, avant de choisir ou d’observer un token. La vérité de la réponse et la fiabilité du modèle demandent une évaluation distincte.
+Dans la distribution illustrative, « Le » reçoit 60 %. Comment résumer la répartition des probabilités entre tous les candidats ? L’**entropie** mesure la dispersion de la [distribution issue des logits](probabilites.qmd) pour ce préfixe, avant de choisir ou d’observer un token. La vérité de la réponse et la fiabilité du modèle demandent une évaluation distincte.
 :::
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
