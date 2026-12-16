@@ -51,6 +51,12 @@ The tokenization collection now distinguishes source-specific meta-representatio
 
 The current concept model adds 21 tokenization-specific concepts and typed relations; five new source extractions complement the existing Karpathy extraction and the source-specific Hugging Face/tiktoken reviews. Use the cross-source synthesis for the comparative concept spine. The extraction records retain source-local graphs and teaching routes; the canonical concept registry remains a separate project-level model. Existing reviews remain the representation of record where a new extraction would duplicate already-audited claims or exceed the evidence.
 
+## Knowledge updating and adaptation
+
+| Comparison | Scope | Entry point | Current state |
+|---|---|---|---|
+| Continued pretraining, fine-tuning, model editing, continual learning and retrieval | Separates learning objective, parameter update surface and temporal maintenance; compares domain adaptation, LoRA, ROME/MEMIT, forgetting and long-form evaluation | [Comparative dossier](knowledge-update-methods-2026-12.md) · [Bilingual post-training lesson](../../site/en/post-training.qmd) | Abstract-level cross-source synthesis; five source records added; no training/editing benchmark reproduced and no site render claimed |
+
 ## Model editing and research on model capabilities
 
 | Review | Scope | Entry point | Current state |
