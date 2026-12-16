@@ -171,6 +171,17 @@ The three objects are now concrete: **scores** compare the query with the keys, 
 
 Follow the final position of the prefix. Its input state supplies the query for this row; the sequence positions supply the keys and values. Attention softmax weights these **positions**. Later, the [softmax applied to the output logits](exercises/logits.qmd#ex-attention-vocabulary-softmax) normalizes scores over **vocabulary tokens**. In the workshop, try the case where the training sequence includes the next target and the [causal mask](causal-masking.qmd) blocks access to it.
 
+These two softmax operations are not interchangeable:
+
+| | Attention softmax | Output softmax |
+|---|---|---|
+| **Input** | Scores between a query and accessible keys | Logits produced by the output head |
+| **Normalization axis** | Sequence positions (keys), separately for each query | Vocabulary tokens, separately for each predicted position |
+| **Question** | Which positions contribute to this representation, and with what weights? | Which token could come next, according to the model's distribution? |
+| **Result** | Weights used to compute $O=AV$ | A vocabulary distribution used for scoring or selection |
+
+The distinction is therefore about the **axis**, the **object being normalized**, and the **role in the computation**. The first softmax constructs a contextualized representation; the second turns logits into a predictive distribution.
+
 [Compute the scores, weights, and output on the dedicated practice page](exercises/scaled-dot-product-attention.qmd#full-calculation-scores-weights-output).
 
 {{< include ../includes/attention-intervention-en.qmd >}}
