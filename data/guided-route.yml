@@ -590,7 +590,7 @@ boundaries:
         concept_ids: [token-embedding, positional-encoding]
         pages: {fr: fr/positional-encoding, en: en/positional-encoding}
       computation:
-        concept_ids: [transformer-block, self-attention, feed-forward-network, residual-connection, normalization]
+        concept_ids: [transformer-block, multi-head-attention, feed-forward-network, residual-connection, normalization]
         pages: {fr: fr/transformer, en: en/transformer}
     transfer:
       pages: {fr: fr/text-data-exercises, en: en/text-data-exercises}
