@@ -680,7 +680,7 @@
         "Predictive entropy and the observed token are different questions",
         "From one token to a sequence and a corpus",
         "Entropy, temperature, and generation",
-        "What entropy does not establish",
+        "What entropy does not establish"
         "Practice"
       ],
       "route": {
