@@ -127,7 +127,7 @@ La matrice peut sembler abstraite. Reprenons d'abord le calcul pour **une seule 
 1. **La position formule une requête.** Son vecteur $q_i$ est comparé aux clés $k_j$ des positions auxquelles elle a le droit d'accéder. Chaque comparaison produit un score $s_{ij}$.
 2. **Les scores deviennent une répartition.** Après mise à l'échelle, application éventuelle du masque et normalisation par softmax, on obtient des poids $a_{ij}$. Ils indiquent la contribution relative de chaque position accessible ; il ne s'agit pas de choisir un unique token.
 3. **La position récupère un mélange d'informations.** Les poids calculés à l'étape précédente s'appliquent aux valeurs : $o_i=\sum_j a_{ij}v_j$. Le poids règle la contribution de chaque position ; le vecteur $v_j$ détermine le contenu apporté.
-4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment la matrice des scores, les poids forment $A$, puis toutes les sorties sont réunies dans $O=AV$.
+4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment la matrice des scores $S=QK^\top$, les poids forment $A$, puis toutes les sorties sont réunies dans $O=AV$.
 
 On passe ainsi d'une comparaison entre un couple $(q_i,k_j)$ et d'une somme pour une position à un calcul matriciel sur toute la séquence. Les formes rendent les rôles visibles : $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$ et $O\in\mathbb{R}^{T\times d_v}$. Le facteur d'échelle, le calcul exact des scores et le masque causal sont détaillés dans la leçon suivante.
 
