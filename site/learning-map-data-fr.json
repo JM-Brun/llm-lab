@@ -446,6 +446,7 @@
         "Une expérience mentale : que reçoit réellement le modèle ?",
         "Le tokenizer fait partie du contrat du modèle",
         "Pourquoi le découpage compte",
+        "Exercices"
       ],
       "route": {
         "previous": "fr/language-representation",
