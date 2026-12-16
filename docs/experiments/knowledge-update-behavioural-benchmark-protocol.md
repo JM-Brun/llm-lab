@@ -179,7 +179,7 @@ The design is motivated by distinct evaluation concerns in:
 - [RAG: Lewis et al. (2020)](https://arxiv.org/abs/2005.11401), parametric and non-parametric memory;
 - [ROME: Meng et al. (2022)](https://arxiv.org/abs/2202.05262), targeted factual association editing;
 - [MEMIT: Meng et al. (2023)](https://arxiv.org/abs/2210.07229), multiple factual edits;
-- [Mallen et al. (2023)](https://aclanthology.org/2023.acl-long.249/), retrieval and long-tail factual QA;
+- [Mallen et al. (2023)](https://aclanthology.org/2023.acl-long.546/), retrieval and long-tail factual QA;
 - [Gupta et al. (2024)](https://aclanthology.org/2024.findings-acl.902/), sequential editing and forgetting;
 - [Rosati et al. (2024)](https://aclanthology.org/2024.naacl-long.208/), long-form evaluation of model editing.
 
