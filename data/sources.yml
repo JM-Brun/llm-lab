@@ -11241,3 +11241,475 @@ sources:
       pages: [fr/gradients, en/gradients]
       concepts: [gradient]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: nvidia-kumo-labs-tlp-huggingface-2026
+    title: "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs"
+    creators: ["Vid Kocijan", "Abdullah Alchihabi", "Aaron Zolnai-Lucas", "Myunghwan Kim", "Matthias Fey", "Joshua Przybylko", "Isabel Hulseman", "Jure Leskovec"]
+    source_type: blog
+    identifiers: {arxiv: "2612.11190"}
+    canonical_url: "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
+    publisher: "Hugging Face / NVIDIA"
+    publication_date: "2026-12-15"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data, ecosystem:nvidia-kumo]
+      concept_ids: [in-context-learning, transformer-block, training-example, dataset-curation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark, pedagogy]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Directly retrieved full author-authored article text, sections on motivation, architecture, synthetic alignment training, performance, limitations and getting started."
+          - "Article metadata and author list."
+          - "Linked arXiv identifier and model card cross-checked."
+        limitations:
+          - "Embedded figures were not retrieved as original image bytes or visually inspected."
+          - "The linked implementation repository and training code/data were not inspected or executed."
+          - "The linked arXiv paper's abstract and metadata were inspected, but its full text was not accessible in this pass."
+          - "Comments and discussion were not comprehensively inspected."
+          - "Article, model, code and third-party component licensing must be distinguished; article text/figure reuse rights remain unknown."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example, dataset-curation]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: lavx-nvidia-kumo-labs-tlp-2026
+    title: "NVIDIA Kumo-Labs TLP outperforms its TFM and LLM on low-data classification"
+    creators: ["Elena Varga"]
+    source_type: blog
+    identifiers: {arxiv: "2612.11190"}
+    canonical_url: "https://news.lavx.hu/article/nvidia-kumo-labs-tlp-outperforms-its-tfm-and-llm-on-low-data-classification"
+    publisher: "LavX News"
+    publication_date: "2026-12-15"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data, ecosystem:nvidia-kumo]
+      concept_ids: [in-context-learning, transformer-block, training-example, dataset-curation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark]
+      audiences: [learner, practitioner]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Full article text recovered from the search-index result, including architecture, synthetic training, benchmark results, limitations and deployment summary."
+          - "Claims reconciled against NVIDIA's author-authored Hugging Face article and the arXiv abstract."
+        limitations:
+          - "Direct canonical page retrieval failed; inspected text is an indexed reconstruction rather than direct HTML."
+          - "The article substantially follows NVIDIA's own announcement and does not provide independent benchmark replication."
+          - "The embedded image and figure assets were not inspected."
+          - "Outbound links, comments, code/data and reuse rights were not audited."
+    related:
+      pages: []
+      concepts: [in-context-learning, transformer-block, training-example, dataset-curation]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: mlq-nvidia-kumo-labs-tlp-2026
+    title: "NVIDIA releases Open Kumo Labs model bringing tabular in-context learning to LLMs"
+    creators: []
+    source_type: blog
+    identifiers: {arxiv: "2612.11190"}
+    canonical_url: "https://mlq.ai/news/nvidia-releases-open-kumo-labs-model-bringing-tabular-in-context-learning-to-llms/"
+    publisher: "MLQ.ai"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: unknown, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data, ecosystem:nvidia-kumo]
+      concept_ids: [in-context-learning]
+    metadata:
+      technical_level: unspecified
+      contribution_types: [other]
+      audiences: [learner]
+    scan_status: inaccessible
+    integration_status: deferred
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: inaccessible
+        inspected_scope:
+          - "Attempted direct retrieval of the exact user-provided URL."
+          - "Attempted exact-title/domain search; no usable article body or reliable metadata was recovered."
+        limitations:
+          - "Article text, author, publication date, figures, linked sources and rights remain unverified."
+          - "Do not infer that this article is equivalent to the LavX report solely from its title."
+    related:
+      pages: []
+      concepts: [in-context-learning]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: kothapalli-et-al-tabular-language-predictor-2026
+    title: "Tabular-Language Predictor: Empowering LLMs with Tabular In-Context Learning"
+    creators: ["Vignesh Kothapalli", "Vid Kocijan", "Abdullah Alchihabi", "Aaron Zolnai-Lucas", "Rishabh Ranjan", "Myunghwan Kim", "Matthias Fey", "Jure Leskovec"]
+    source_type: paper
+    identifiers: {arxiv: "2612.11190"}
+    canonical_url: "https://arxiv.org/abs/2612.11190"
+    publisher: "arXiv"
+    publication_date: "2026-12-07"
+    updated_date: null
+    language: en
+    version: "v1"
+    revision: "v1"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data, ecosystem:nvidia-kumo]
+      concept_ids: [in-context-learning, transformer-block, training-example, dataset-curation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, mathematical-derivation, experiment, benchmark]
+      audiences: [researcher, practitioner]
+    scan_status: partially-scanned
+    integration_status: deferred
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Canonical arXiv abstract, author list, submission date and version metadata."
+          - "Full paper text, figures, main evaluation protocol, ablations, unseen-class experiment and storm-warning case study inspected through an indexed full-text mirror."
+        limitations:
+          - "The canonical arXiv-hosted PDF/HTML was not directly retrieved in this pass; the full-text mirror's metadata contains a transposed identifier in one header, reconciled against the canonical arXiv record and Hugging Face model card."
+          - "The paper is author-reported research; benchmark results have not been independently reproduced."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example, dataset-curation]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: qu-et-al-tabicl-icml-2025
+    title: "TabICL: A Tabular Foundation Model for In-Context Learning on Large Data"
+    creators: ["Jingang Qu", "David Holzmüller", "Gaël Varoquaux", "Marine Le Morvan"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://proceedings.mlr.press/v267/qu25d.html"
+    publisher: "Proceedings of Machine Learning Research / ICML"
+    publication_date: "2025-07-13"
+    updated_date: null
+    language: en
+    version: null
+    revision: "PMLR 267"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training, scale-research]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark, implementation]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope: ["PMLR paper landing page, abstract, architecture summary, benchmark scope and linked code entry point."]
+        limitations: ["Full PDF and code were not audited or executed."]
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: qu-et-al-tabicl-v2-icml-2026
+    title: "TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model"
+    creators: ["Jingang Qu", "David Holzmüller", "Gaël Varoquaux", "Marine Le Morvan"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://proceedings.mlr.press/v306/qu26a.html"
+    publisher: "Proceedings of Machine Learning Research / ICML"
+    publication_date: "2026-07-06"
+    updated_date: null
+    language: en
+    version: null
+    revision: "PMLR 306"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training, scale-research]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, mathematical-derivation, experiment, benchmark, implementation]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope: ["PMLR paper landing page and abstract: regression/classification scope, synthetic data generation, scalable attention, Muon pretraining and release links."]
+        limitations: ["Full PDF, implementation, synthetic data generator and benchmark protocol were not independently audited or executed."]
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: prior-labs-tabpfn-3-technical-report-2026
+    title: "TabPFN-3: Technical Report"
+    creators: ["Prior Labs Team"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://priorlabs.ai/technical-reports/tabpfn-3"
+    publisher: "Prior Labs"
+    publication_date: "2026-05-12"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [architectures-mechanisms, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope: ["Official technical report introduction, stated scale, capabilities, synthetic prior and license summary."]
+        limitations: ["Full report and benchmark protocols were not audited; performance claims remain vendor-reported."]
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: nvidia-structured-data-models-repository
+    title: "Structured Data Models: Foundation Models for Structured Data"
+    creators: ["NVIDIA"]
+    source_type: repository
+    identifiers: {}
+    canonical_url: "https://github.com/NVIDIA/structured-data-models"
+    publisher: "NVIDIA"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: null
+    revision: "eff563bc226e70012894e0829c4ce5a453123a33"
+    licence: {identifier: "Apache-2.0", url: "https://github.com/NVIDIA/structured-data-models/blob/eff563bc226e70012894e0829c4ce5a453123a33/LICENSE", status: partial}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, ecosystem:nvidia-kumo, method:in-context-learning]
+      concept_ids: [in-context-learning, transformer-block]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, implementation, benchmark]
+      audiences: [practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "TLP model.py, prompt.py, recipe.py, benchmark README, model tests and THIRD_PARTY_LICENSES.md."
+          - "Confirmed supported input/target types, class/context metadata, prompt prefix/suffix structure and license distinctions."
+        limitations:
+          - "Source inspected at pinned commit eff563bc226e70012894e0829c4ce5a453123a33; code was not executed."
+          - "No package installation, model-weight download, inference, benchmark or test execution was performed."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: prior-labs-tabpfn-3-5-technical-report-2026
+    title: "TabPFN-3.5: Technical Report"
+    creators: ["Prior Labs Team"]
+    source_type: paper
+    identifiers: {arxiv: "2609.17895"}
+    canonical_url: "https://arxiv.org/abs/2609.17895"
+    publisher: "arXiv / Prior Labs"
+    publication_date: "2026-09-15"
+    updated_date: null
+    language: en
+    version: "v1"
+    revision: "v1"
+    licence: {identifier: "TABPFN-3.5 License v1.0", url: "https://huggingface.co/Prior-Labs/tabpfn_3_5/blob/main/LICENSE", status: verified}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training, scale-research]
+      tags: [topic:tabular-foundation-models, method:synthetic-prior, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Official technical report: model evolution, benchmark summary, data regimes, architecture overview, synthetic prior and license terms."
+        limitations:
+          - "Full benchmark tables, appendices, code and weights were not exhaustively audited or executed."
+          - "Results are author-reported; several comparisons use different variants, feature preprocessing and benchmark protocols."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: prior-labs-tabpfn-4-launch-2026
+    title: "Introducing TabPFN-4"
+    creators: ["Prior Labs"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://priorlabs.ai/blog-posts/tabpfn-4"
+    publisher: "Prior Labs"
+    publication_date: "2026-12-01"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [architectures-mechanisms, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Official launch article and TabPFN-4 benchmark preview: stated 10M-row context, subquadratic scaling, benchmark comparisons and availability."
+        limitations:
+          - "Architecture details and full reproducibility package are not supplied in the launch article."
+          - "Performance claims are vendor-reported; several preview comparisons use one seed and family-best entries."
+          - "The launch article states that open-weight release is planned for 2027; API availability must not be conflated with downloadable weights."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: nvidia-kumo-tabular-documentation-2026
+    title: "Kumo Tabular: model architecture and in-context learning documentation"
+    creators: ["NVIDIA"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-tabular"
+    publisher: "NVIDIA"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: null
+    revision: "current documentation (not pinned)"
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [scale-research, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, ecosystem:nvidia-kumo, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, implementation, pedagogy]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Official model documentation: cell embeddings, alternating column/row attention, in-context transformer, task scope and documented context limits."
+          - "Official in-context learning guide and model card cross-checked."
+        limitations:
+          - "Documentation is mutable and not pinned to a version."
+          - "Documented maximum context capacity is model/runtime dependent; do not conflate it with TLP's separate 8,192-row benchmark scope."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: prior-labs-tabpfn-4-technical-preview-2026
+    title: "TabPFN-4: The next step for predictive intelligence"
+    creators: ["Prior Labs"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://priorlabs.ai/technical-reports/tabpfn-4-preview"
+    publisher: "Prior Labs"
+    publication_date: "2026-11-19"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [architectures-mechanisms, probabilistic-foundations-training]
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning, transformer-block, training-example]
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, benchmark]
+      audiences: [learner, practitioner, researcher]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: [tabular-foundation-models]
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Official technical preview: subquadratic scaling claim, benchmark summary and evaluation notes."
+        limitations:
+          - "Vendor preview rather than independent evaluation; one-seed and family-best-entry caveats apply to several comparisons."
+          - "The launch article is the source for API availability and planned open-weight timing."
+    related:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block, training-example]
+      audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
