@@ -457,8 +457,8 @@ stages:
         objects: ["concept:gradient", "concept:parameter-update", "node:gradients", "node:optimizer-update", "node:updated-parameters"]
         outcome: {fr: "Distinguer le calcul du gradient, l’action de l’optimiseur et les paramètres effectivement mis à jour", en: "Distinguish gradient computation, the optimizer's action, and the parameters actually updated"}
       training-loop:
-        mobilizes: ["concept:parameter-update", "concept:held-out-evaluation", "concept:overfitting", "node:updated-parameters"]
-        objects: ["concept:training-loop", "node:optimizer-update", "node:evaluation-metrics"]
+        mobilizes: ["concept:parameter-update", "concept:held-out-evaluation", "concept:overfitting"]
+        objects: ["concept:training-loop", "node:evaluation-metrics"]
         outcome: {fr: "Distinguer les mises à jour sur les batchs d'entraînement des mesures à paramètres fixes sur des données réservées, et interpréter l'écart entre loss d'entraînement et de validation", en: "Distinguish updates on training batches from fixed-parameter measurements on held-out data, and interpret the gap between training and validation loss"}
     optional_pages:
       fr: [fr/cross-entropy, fr/scaling-laws, fr/post-training, fr/mathematical-foundations, fr/score-centering]
