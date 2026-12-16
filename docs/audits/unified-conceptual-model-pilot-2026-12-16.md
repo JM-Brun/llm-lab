@@ -72,7 +72,7 @@ The pilot uses existing identifiers and associations only. It does not create du
 - The concept graph links Q, K and V to self-attention, relates scaled dot-product attention to self-attention, and records the contribution of self-attention to contextualized representations.
 - Concept resources include the Transformer, Q/K/V and scaled-dot-product-attention pages.
 - The computational graph decomposes the mechanism into block input, Q/K/V projections, score computation, masking, softmax, value aggregation and block update.
-- The route focus names self-attention as a mobilized concept on the Q/K/V and scaled-dot-product-attention lessons. It identifies the Q/K/V projection operations on the former and score computation, attention weights and value aggregation on the latter.
+- The route focus names self-attention as a mobilized concept on the Q/K/V and scaled-dot-product-attention lessons. It identifies the Q/K/V projection operations on the former and score computation, attention softmax, attention weights and value aggregation on the latter.
 - These are selected pedagogical correspondences, not an exhaustive definition of self-attention. The concept remains broader than the particular scaled-dot-product implementation shown on that lesson page.
 - The historical model associates self-attention and multi-head attention with the 2017 Transformer milestone.
 
@@ -142,7 +142,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 | P0 | Namespaced identity and mediation semantics are not yet one concise contract | Document typed references and path-basis labels in the cross-graph query contract |
 | P1 | Page-mediated mappings can be broad or ambiguous | Keep the path basis visible; use stage-level `conceptual_focus` references when the learning intention explicitly identifies a computational object |
 | P1 | Some route-focus groups identify only concepts, despite a precise computational object being taught | The positional-encoding focus names `node:positional-information`; do not map it to `initial-hidden-states` as a universal positional mechanism |
-| P1 | Self-attention spans several computational subgraphs and implementation choices | Route focus identifies selected Q/K/V and scaled-dot-product operations; retain the caveat that these do not exhaust the concept or define every attention architecture |
+| P1 | Self-attention spans several computational subgraphs and implementation choices | Route focus identifies selected Q/K/V and scaled-dot-product operations, including the normalization from scores to weights; retain the caveat that these do not exhaust the concept or define every attention architecture |
 | P2 | Views across concept, computation, history and evidence are not yet a unified learner-facing projection | Prototype one generated view after mapping semantics are stable |
 | P2 | Claim-level evidence and concept-level relations have different provenance requirements | Keep evidence attached to scoped assertions/extraction items; do not add decorative source fields to all concept edges |
 
