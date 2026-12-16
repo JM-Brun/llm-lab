@@ -130,6 +130,11 @@ $$
 
 The input $S''$ and output $A$ have shape $T\times T$. For query $i$, exponentiation gives non-negative weights and the denominator normalizes them over the key axis: each non-empty row sums to 1. The weights express a relative allocation across accessible positions, not absolute similarity or semantic relevance.
 
+**Why softmax here?** Raw dot products can be negative, positive, and vary in scale: they are not directly suitable as coefficients for a weighted combination. Softmax supplies positive coefficients that sum to 1 for each query. The output $o_i=\sum_j A_{ij}v_j$ is therefore a **convex combination** of accessible values: it aggregates their content rather than making a hard choice of one position. Because the transformation is differentiable, the weights can also be adjusted gradually through backpropagation. The mask determines which positions take part in this competition; softmax itself does not decide which positions are causally allowed.
+
+For the general properties of softmax — ranking preservation, invariance to a common shift, and the role of score gaps — see [Why softmax?](probabilities.qmd#why-softmax).
+
+
 </details>
 
 <details class="attention-computation-step">

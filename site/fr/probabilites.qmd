@@ -50,6 +50,22 @@ $$
 
 Les probabilités sont positives et leur somme vaut un. Cette normalisation ne prouve ni que les valeurs sont calibrées, ni que le token le plus probable est factuellement correct. Les implémentations numériques utilisent des formes stables de softmax/log-softmax pour limiter les débordements.
 
+### Pourquoi la softmax ? {#pourquoi-la-softmax}
+
+La softmax n'est pas une simple mise à l'échelle arbitraire. Elle possède plusieurs propriétés qui la rendent adaptée à une **distribution catégorielle** — ici, le choix d'un token parmi des candidats mutuellement exclusifs :
+
+- **Elle conserve le classement des scores.** L'exponentielle est strictement croissante : si $z_i>z_j$, alors $p_i>p_j$. Le candidat qui avait le logit maximal reste donc celui qui a la probabilité maximale.
+- **Elle produit des poids strictement positifs et normalisés.** Pour des logits finis, $e^{z_i}>0$ ; la division par la somme donne $p_i>0$ et $\sum_i p_i=1$. La sortie appartient ainsi au simplexe des distributions catégorielles.
+- **Elle transforme les écarts additifs en rapports multiplicatifs.** Le rapport $p_i/p_j=e^{z_i-z_j}$ dépend de l'écart entre deux logits, pas de leur niveau absolu. Ajouter la même constante à tous les logits ne change donc pas la distribution.
+- **Elle est lisse et différentiable.** Une petite variation des scores entraîne une variation continue des probabilités. Contrairement à un choix dur par argmax, les candidats influencent le dénominateur et peuvent transmettre un signal de gradient pendant l'apprentissage.
+
+L'exponentielle rend les écarts de score visibles dans les rapports de probabilités ; elle ne transforme pas pour autant un score en preuve ou en fréquence empirique. La **température** permet ensuite de régler la concentration de la distribution sans changer le classement lorsque $\tau>0$ ; ce réglage est expliqué plus loin dans cette page.
+
+Pour l'apprentissage, avec une cible one-hot d'indice $y$, l'association softmax + cross-entropy donne une dérivée particulièrement simple par rapport aux logits, $p_i-\mathbb{1}[i=y]$ ; sa dérivation et son rôle dans la rétropropagation sont détaillés dans [Gradients](gradients.qmd#gradient-par-rapport-aux-logits).
+
+Ce choix dépend du problème : la softmax convient lorsque les options sont en compétition pour une même décision catégorielle. Pour plusieurs étiquettes pouvant être vraies indépendamment, on utilise souvent des probabilités sigmoïdes séparées plutôt qu'une softmax qui les contraindrait à sommer à un.
+
+
 ### Exemple numérique
 
 <a id="running-example-next-token"></a>
