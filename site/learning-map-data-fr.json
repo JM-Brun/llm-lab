@@ -680,7 +680,6 @@
         "Du token à la séquence, puis au corpus",
         "Entropie, température et génération",
         "Ce que l'entropie ne permet pas de conclure"
-        "Exercices"
       ],
       "route": {
         "previous": "fr/probabilites",
