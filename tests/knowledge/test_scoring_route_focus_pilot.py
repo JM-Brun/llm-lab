@@ -31,12 +31,11 @@ def test_observed_target_scoring_focus_names_probability_extraction(
         )
     ]
 
-    expected_by_page = {
-        "fr/vraisemblance": ("concept", "sequence-likelihood"),
-        "en/likelihood": ("concept", "sequence-likelihood"),
-        "fr/cross-entropy": ("node", "token-nll"),
-        "en/cross-entropy": ("node", "token-nll"),
+    expected_node_by_page = {
+        "fr/cross-entropy": "token-nll",
+        "en/cross-entropy": "token-nll",
     }
+    likelihood_pages = {"fr/vraisemblance", "en/likelihood"}
     paths_by_page: dict[str, list[object]] = {}
     target_paths_by_page: dict[str, list[object]] = {}
     for path in paths:
@@ -67,19 +66,26 @@ def test_observed_target_scoring_focus_names_probability_extraction(
             and ref["role"] == "objects"
             for ref in references
         )
+        if focus.details["page_id"] in {"fr/vraisemblance", "en/likelihood"}:
+            assert any(
+                ref["type"] == "concept"
+                and ref["id"] == "sequence-likelihood"
+                and ref["role"] == "objects"
+                for ref in references
+            )
         assert path.links[0].relation == "route-focus-mobilizes"
         assert path.links[1].relation == "route-focus-objects"
         assert path.links[2].relation == "focus-context-page"
         assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
 
-    for page_id, (expected_type, expected_id) in expected_by_page.items():
+    for page_id in likelihood_pages | set(expected_node_by_page):
         page_paths = paths_by_page.get(page_id, [])
+        target_paths = target_paths_by_page.get(page_id, [])
         assert page_paths, page_id
-        assert target_paths_by_page.get(page_id), page_id
-        assert any(
-            any(
-                step.entity_type == expected_type and step.entity_id == expected_id
-                for step in path.steps
-            )
-            for path in page_paths
-        ), page_id
+        assert target_paths, page_id
+        if page_id in expected_node_by_page:
+            expected_id = expected_node_by_page[page_id]
+            assert any(
+                any(step.entity_type == "computational_node" and step.entity_id == expected_id for step in path.steps)
+                for path in page_paths
+            ), page_id
