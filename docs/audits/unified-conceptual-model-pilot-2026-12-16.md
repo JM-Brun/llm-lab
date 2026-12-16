@@ -111,6 +111,12 @@ The pilot uses existing identifiers and associations only. It does not create du
 
 **What the crosswalk teaches:** logarithms connect the quantities, but do not make them interchangeable. Their probability measure, observed/expected status and aggregation level must remain explicit. Perplexity is not the exponential of predictive entropy at one context, and it is not literally the number of vocabulary candidates.
 
+- The empirical mean-NLL definition now makes the denominator explicit: the number of evaluated target positions, excluding ignored positions such as masked padding.
+- The lesson distinguishes natural-log units (nats, with an exponential transform) from base-2 units (bits, with a power-of-two transform).
+- It warns that per-token perplexity depends on tokenizer segmentation and is not directly comparable across different tokenizers without an agreed evaluation convention.
+- These are methodological qualifications, not new concepts or graph nodes; perplexity remains a derived metric explained in the entropy and likelihood lessons.
+
+
 
 
 ## 3. What is already implemented
