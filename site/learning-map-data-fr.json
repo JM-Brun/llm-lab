@@ -679,7 +679,7 @@
         "Entropie prédictive et token observé : deux questions différentes",
         "Du token à la séquence, puis au corpus",
         "Entropie, température et génération",
-        "Ce que l'entropie ne permet pas de conclure",
+        "Ce que l'entropie ne permet pas de conclure"
         "Exercices"
       ],
       "route": {
