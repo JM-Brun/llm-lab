@@ -164,11 +164,18 @@ def test_transformer_route_focus_names_the_repeated_block_update(
     for path in paths:
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
         assert any(
+            ref["type"] == "concept"
+            and ref["id"] == "self-attention"
+            and ref["role"] == "mobilizes"
+            for ref in focus.details["references"]
+        )
+        assert any(
             ref["type"] == "node"
             and ref["id"] == "block-update"
             and ref["role"] == "objects"
             for ref in focus.details["references"]
         )
-        assert path.links[0].relation == "route-focus-objects"
-        assert path.links[1].relation == "focus-context-page"
+        assert path.links[0].relation == "route-focus-mobilizes"
+        assert path.links[1].relation == "route-focus-objects"
+        assert path.links[2].relation == "focus-context-page"
         assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
