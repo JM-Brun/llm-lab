@@ -78,6 +78,7 @@ def test_self_attention_route_focus_names_its_core_computational_operations(
                 "key-projection",
                 "value-projection",
                 "attention-score-computation",
+                "attention-softmax",
                 "attention-weights",
                 "value-aggregation",
             }
@@ -98,11 +99,13 @@ def test_self_attention_route_focus_names_its_core_computational_operations(
         },
         "fr/scaled-dot-product-attention": {
             "attention-score-computation",
+            "attention-softmax",
             "attention-weights",
             "value-aggregation",
         },
         "en/scaled-dot-product-attention": {
             "attention-score-computation",
+            "attention-softmax",
             "attention-weights",
             "value-aggregation",
         },
