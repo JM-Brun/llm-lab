@@ -11241,3 +11241,245 @@ sources:
       pages: [fr/gradients, en/gradients]
       concepts: [gradient]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: li-et-al-knowledge-boundary-llms-survey-2025
+    title: "Knowledge Boundary of Large Language Models: A Survey"
+    creators: ["Moxin Li", "Yong Zhao", "Wenxuan Zhang", "Shuaiyi Li", "Wenya Xie", "See-Kiong Ng", "Tat-Seng Chua", "Yang Deng"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2025.acl-long.256"}
+    canonical_url: "https://aclanthology.org/2025.acl-long.256/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2025-07"
+    updated_date: null
+    language: en
+    version: "Proceedings of ACL 2025, pp. 5131–5157"
+    revision: null
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [inference-efficiency, scale-research]
+      tags: [topic:knowledge, topic:language-modeling, topic:evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [survey, taxonomy]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic record and abstract"
+          - "Survey framing of LLM knowledge boundaries, identification methods and mitigation strategies"
+        limitations:
+          - "The complete survey taxonomy and all empirical studies were not exhaustively audited for this integration."
+          - "Used as a research map and conceptual framing, not as an independently reproduced result."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      audit_records: [docs/source-reviews/llm-knowledge-boundaries-2026-12.md]
+
+  - id: wang-et-al-knowledge-mechanisms-llms-survey-2024
+    title: "Knowledge Mechanisms in Large Language Models: A Survey and Perspective"
+    creators: ["Mengru Wang", "Yunzhi Yao", "Ziwen Xu", "Shuofei Qiao", "Shumin Deng", "Peng Wang", "Xiang Chen", "Jia-Chen Gu", "Yong Jiang", "Pengjun Xie", "Fei Huang", "Huajun Chen", "Ningyu Zhang"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2024.findings-emnlp.416"}
+    canonical_url: "https://aclanthology.org/2024.findings-emnlp.416/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2024-11"
+    updated_date: null
+    language: en
+    version: "Findings of EMNLP 2024, pp. 7097–7135"
+    revision: null
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [inference-efficiency]
+      tags: [topic:knowledge, topic:language-modeling, topic:generalization]
+      concept_ids: [sequence-likelihood, in-context-learning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [survey, taxonomy]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic record and abstract"
+          - "Survey taxonomy in abstract: memorization, comprehension, application, creation and knowledge evolution"
+          - "Discussion of fragility of parametric knowledge"
+        limitations:
+          - "The full paper's mechanism-by-mechanism evidence and proposed hypotheses were not exhaustively audited."
+          - "The survey taxonomy is treated as an organizing lens, not a settled ontology of model knowledge."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [sequence-likelihood, in-context-learning]
+      audit_records: [docs/source-reviews/llm-knowledge-boundaries-2026-12.md]
+
+  - id: wang-et-al-generalization-vs-memorization-iclr-2025
+    title: "Generalization v.s. Memorization: Tracing Language Models’ Capabilities Back to Pretraining Data"
+    creators: ["Xinyi Wang", "Antonis Antoniades", "Yanai Elazar", "Alfonso Amayuelas", "Alon Albalak", "Kexun Zhang", "William Wang"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://proceedings.iclr.cc/paper_files/paper/2025/hash/7cdf000d22c6cda21f3cbd7467aaf26f-Abstract-Conference.html"
+    publisher: "International Conference on Learning Representations"
+    publication_date: "2025"
+    updated_date: null
+    language: en
+    version: "ICLR 2025"
+    revision: null
+    licence: {identifier: "unknown", url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [scale-research]
+      tags: [topic:generalization, topic:knowledge, topic:evaluation]
+      concept_ids: [sequence-likelihood, held-out-evaluation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, methodology]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ICLR 2025 official proceedings record and abstract"
+          - "Distributional memorization definition based on output probabilities and pretraining task-gram frequency"
+          - "Reported Pythia/Pile comparisons across factual QA, world knowledge, translation and mathematical reasoning"
+        limitations:
+          - "Claims are restricted to the studied Pythia models, Pile corpus, task datasets and operational definition of distributional memorization."
+          - "The abstract does not establish a universal division between memorization and reasoning."
+          - "The paper's complete methods, task-gram construction and numerical tables were not exhaustively re-audited here."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [sequence-likelihood, held-out-evaluation]
+      audit_records: [docs/source-reviews/llm-knowledge-boundaries-2026-12.md]
+
+  - id: mallen-et-al-parametric-nonparametric-memory-2023
+    title: "When Not to Trust Language Models: Investigating Effectiveness of Parametric and Non-Parametric Memories"
+    creators: ["Alex Mallen", "Akari Asai", "Victor Zhong", "Rajarshi Das", "Daniel Khashabi", "Hannaneh Hajishirzi"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2023.acl-long.546"}
+    canonical_url: "https://aclanthology.org/2023.acl-long.546/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2023-07"
+    updated_date: null
+    language: en
+    version: "Proceedings of ACL 2023, pp. 9802–9822"
+    revision: null
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:knowledge, topic:retrieval-augmented-generation, topic:evaluation]
+      concept_ids: [retrieval-augmented-generation, document-retrieval, held-out-evaluation]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, benchmark]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL 2023 paper abstract, introduction, evaluation framing and reported findings"
+          - "PopQA long-tail factual QA dataset and EntityQuestions"
+          - "Complementarity of parametric knowledge and retrieved non-parametric passages"
+          - "Finding that retrieval can help on less popular entities but misleading retrieved passages can hurt"
+        limitations:
+          - "Results concern factual open-domain QA and the evaluated model/dataset setting, not all forms of knowledge or all RAG systems."
+          - "Popularity is used as a proxy for exposure/frequency; it is not a direct measurement of each model's training corpus."
+          - "No benchmark or retrieval experiment was independently reproduced."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [retrieval-augmented-generation, document-retrieval, held-out-evaluation]
+      audit_records: [docs/source-reviews/llm-knowledge-boundaries-2026-12.md]
+
+  - id: olsson-et-al-induction-heads-in-context-learning-2022
+    title: "In-context Learning and Induction Heads"
+    creators: ["Catherine Olsson", "Nelson Elhage", "Neel Nanda", "Nicholas Joseph", "Nova DasSarma", "Tom Henighan", "Ben Mann", "Amanda Askell", "Yuntao Bai", "Anna Chen", "Tom Conerly", "Dawn Drain", "Deep Ganguli", "Zac Hatfield-Dodds", "Danny Hernandez", "Scott Johnston", "Andy Jones", "Kamal Ndousse", "Dario Amodei", "Tom Brown", "Jack Clark", "Jared Kaplan", "Sam McCandlish", "Chris Olah"]
+    source_type: paper
+    identifiers: {arxiv: "2209.11895"}
+    canonical_url: "https://arxiv.org/abs/2209.11895"
+    publisher: "arXiv"
+    publication_date: "2022-09-24"
+    updated_date: null
+    language: en
+    version: "arXiv:2209.11895"
+    revision: null
+    licence: {identifier: "unknown", url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: [architectures-mechanisms]
+      tags: [topic:in-context-learning, topic:generalization, topic:language-modeling]
+      concept_ids: [in-context-learning, self-attention]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, experiment]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv abstract and evidence boundary for the induction-head hypothesis"
+          - "Distinction between causal evidence in small attention-only Transformers and correlational evidence in larger models with MLPs"
+        limitations:
+          - "This is not a complete mechanistic account of all in-context learning in modern LLMs."
+          - "The large-model evidence described in the abstract is correlational."
+          - "No model weights, activations or experiments were independently inspected."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries, fr/in-context-learning, en/in-context-learning]
+      concepts: [in-context-learning, self-attention]
+      audit_records: [docs/source-reviews/llm-knowledge-boundaries-2026-12.md]
+
+  - id: wang-et-al-bring-your-own-knowledge-survey-2025
+    title: "Bring Your Own Knowledge: A Survey of Methods for LLM Knowledge Expansion"
+    creators: ["Mingyang Wang", "Alisa Stoll", "Lukas Lange", "Heike Adel", "Hinrich Schuetze", "Jannik Strötgen"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2025.l2m2-1.12"}
+    canonical_url: "https://aclanthology.org/2025.l2m2-1.12/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2025-08"
+    updated_date: null
+    language: en
+    version: "Proceedings of the First Workshop on Large Language Model Memorization (L2M2), pp. 150–168"
+    revision: null
+    licence: {identifier: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", status: declared}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [inference-efficiency]
+      tags: [topic:knowledge, topic:retrieval-augmented-generation, topic:language-modeling]
+      concept_ids: [retrieval-augmented-generation, in-context-learning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [survey, taxonomy]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic record and abstract"
+          - "Knowledge expansion methods grouped as continual learning, model editing and retrieval-based explicit adaptation"
+          - "Challenges of knowledge consistency and scalability"
+        limitations:
+          - "The full method taxonomy and comparative evaluations were not exhaustively audited."
+          - "Used to frame the adaptation landscape, not to rank methods."
+    related:
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: [retrieval-augmented-generation, in-context-learning]
+      audit_records: [docs/source-reviews/llm-knowledge-boundaries-2026-12.md]
