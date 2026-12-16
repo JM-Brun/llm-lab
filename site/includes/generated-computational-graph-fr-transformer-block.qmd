@@ -27,7 +27,7 @@ flowchart LR
     n_attention-residual-update["Addition résiduelle de l'attention"]
     n_attention-residual-state(["État après le résidu d'attention"])
     n_feed-forward-parameters(["Paramètres du MLP (W₁, W₂)"])
-    n_feed-forward-network["MLP position-wise"]
+    n_feed-forward-network["MLP appliqué position par position"]
     n_feed-forward-output(["Sortie du MLP (B,T,d_model)"])
     n_block-update["Addition résiduelle finale du MLP"]
     n_contextualized-hidden-states(["États cachés contextualisés"])
@@ -91,7 +91,7 @@ flowchart LR
 <li><strong>Addition résiduelle de l&#x27;attention</strong>: Ajoute la sortie d&#x27;attention projetée à l&#x27;entrée du bloc pour produire l&#x27;état intermédiaire transmis au MLP dans le chemin pré-LN de référence.</li>
 <li><strong>État après le résidu d&#x27;attention</strong>: État intermédiaire après l&#x27;addition résiduelle de l&#x27;attention ; il conserve la forme (B,T,d_model) et devient l&#x27;entrée du MLP.</li>
 <li><strong>Paramètres du MLP (W₁, W₂)</strong>: Deux projections apprises, propres au bloc et partagées entre les positions ; elles élargissent d_model vers d_ff puis reviennent à d_model.</li>
-<li><strong>MLP position-wise</strong>: Applique indépendamment à chaque position la même transformation non linéaire : d_model → d_ff → d_model. Le GPT de référence utilise GELU ; les variantes peuvent employer des activations à portes.</li>
+<li><strong>MLP appliqué position par position</strong>: Applique indépendamment à chaque position la même transformation non linéaire : d_model → d_ff → d_model. Le GPT de référence utilise GELU ; les variantes peuvent employer des activations à portes.</li>
 <li><strong>Sortie du MLP (B,T,d_model)</strong>: Représentations transformées position par position ; la largeur revient à d_model pour permettre l&#x27;addition résiduelle.</li>
 <li><strong>Addition résiduelle finale du MLP</strong>: Ajoute la sortie du MLP à l&#x27;état après le résidu d&#x27;attention pour produire la sortie du bloc. Le placement des normalisations autour de ces opérations varie selon l&#x27;architecture.</li>
 <li><strong>États cachés contextualisés</strong>: États transformés par les blocs ; chaque bloc reçoit les états du bloc précédent et recalcule ses projections Q/K/V.</li>
@@ -122,9 +122,9 @@ flowchart LR
 <li><strong>Sortie d&#x27;attention projetée</strong> — est consommé par → <strong>Addition résiduelle de l&#x27;attention</strong></li>
 <li><strong>Entrée d&#x27;un bloc Transformer</strong> — est consommé par → <strong>Addition résiduelle de l&#x27;attention</strong></li>
 <li><strong>Addition résiduelle de l&#x27;attention</strong> — produit → <strong>État après le résidu d&#x27;attention</strong></li>
-<li><strong>État après le résidu d&#x27;attention</strong> — est consommé par → <strong>MLP position-wise</strong></li>
-<li><strong>Paramètres du MLP (W₁, W₂)</strong> — est consommé par → <strong>MLP position-wise</strong></li>
-<li><strong>MLP position-wise</strong> — produit → <strong>Sortie du MLP (B,T,d_model)</strong></li>
+<li><strong>État après le résidu d&#x27;attention</strong> — est consommé par → <strong>MLP appliqué position par position</strong></li>
+<li><strong>Paramètres du MLP (W₁, W₂)</strong> — est consommé par → <strong>MLP appliqué position par position</strong></li>
+<li><strong>MLP appliqué position par position</strong> — produit → <strong>Sortie du MLP (B,T,d_model)</strong></li>
 <li><strong>État après le résidu d&#x27;attention</strong> — est consommé par → <strong>Addition résiduelle finale du MLP</strong></li>
 <li><strong>Sortie du MLP (B,T,d_model)</strong> — est consommé par → <strong>Addition résiduelle finale du MLP</strong></li>
 <li><strong>Addition résiduelle finale du MLP</strong> — produit → <strong>États cachés contextualisés</strong></li>
