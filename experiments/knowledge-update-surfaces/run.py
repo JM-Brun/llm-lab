@@ -137,6 +137,7 @@ class KnowledgeState:
             "active_context_facts": {
                 key: asdict(value) for key, value in sorted(self.active_context.items())
             },
+            "events": list(self.events),
         }
 
 
