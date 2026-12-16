@@ -199,13 +199,13 @@ def test_prediction_route_focus_names_output_projection_and_vocabulary_distribut
         if path.kind == "route-focus-computation"
         and any(
             step.entity_type == "computational_node"
-            and step.entity_id in {"vocabulary-projection-parameters", "logits"}
+            and step.entity_id in {"vocabulary-projection-parameters", "vocabulary-projection", "logits"}
             for step in path.steps
         )
     ]
     expected_logits = {
-        "fr/logits": {"vocabulary-projection-parameters", "logits"},
-        "en/logits": {"vocabulary-projection-parameters", "logits"},
+        "fr/logits": {"vocabulary-projection-parameters", "vocabulary-projection", "logits"},
+        "en/logits": {"vocabulary-projection-parameters", "vocabulary-projection", "logits"},
     }
     actual_logits: dict[str, set[str]] = {}
     for path in logits_paths:
