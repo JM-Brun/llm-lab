@@ -8070,6 +8070,14 @@
       "@type": "schema:SoftwareSourceCode",
       "llmlab:lifecycleStatus": "published",
       "llmlab:resourceKind": "implementation",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ],
       "schema:description": [
         {
           "@language": "fr",
@@ -8107,6 +8115,14 @@
       "@type": "schema:SoftwareSourceCode",
       "llmlab:lifecycleStatus": "published",
       "llmlab:resourceKind": "implementation",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        }
+      ],
       "schema:description": [
         {
           "@language": "fr",
@@ -8152,13 +8168,25 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
         },
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/key"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/query"
         },
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/value"
@@ -8216,6 +8244,9 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
         }
       ],
       "schema:description": [
