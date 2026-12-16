@@ -134,3 +134,41 @@ def test_self_attention_route_focus_names_its_core_computational_operations(
 
     for page_id, expected_nodes in expected_by_page.items():
         assert expected_nodes <= actual_by_page.get(page_id, set()), page_id
+
+
+def test_transformer_route_focus_names_the_repeated_block_update(
+    evidence_index: ProjectIndex,
+) -> None:
+    result = query_concept(evidence_index, "self-attention")
+    paths = [
+        path
+        for path in result.paths
+        if path.kind == "route-focus-computation"
+        and any(
+            step.entity_type == "computational_node"
+            and step.entity_id == "block-update"
+            for step in path.steps
+        )
+    ]
+
+    assert paths
+    assert {
+        next(
+            step.details["page_id"]
+            for step in path.steps
+            if step.entity_type == "route_focus" and step.details is not None
+        )
+        for path in paths
+    } == {"fr/transformer", "en/transformer"}
+
+    for path in paths:
+        focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        assert any(
+            ref["type"] == "node"
+            and ref["id"] == "block-update"
+            and ref["role"] == "objects"
+            for ref in focus.details["references"]
+        )
+        assert path.links[0].relation == "route-focus-objects"
+        assert path.links[1].relation == "focus-context-page"
+        assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
