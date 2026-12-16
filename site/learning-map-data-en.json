@@ -447,6 +447,7 @@
         "A thought experiment: what does the model actually receive?",
         "The tokenizer is part of the model contract",
         "Why the split matters",
+        "Practice"
       ],
       "route": {
         "previous": "en/language-representation",
