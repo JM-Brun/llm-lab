@@ -80,9 +80,9 @@ Dans un bloc Transformer standard, les opérations ont des rôles distincts :
 
 Pour une position \(t\), le MLP dense classique peut s'écrire :
 
-$
+$$
 \operatorname{FFN}(x_t)=W_2\,\phi(W_1x_t+b_1)+b_2,
-$
+$$
 
 où \(W_1\) projette de \(d_{\mathrm{model}}\) vers \(d_{\mathrm{ff}}\), \(\phi\) est l'activation, et \(W_2\) ramène à \(d_{\mathrm{model}}\). Cette écriture décrit le MLP à deux projections ; les variantes récentes peuvent remplacer cette activation par un mécanisme de porte.
 
