@@ -27,8 +27,7 @@ def test_rag_updates_external_store_without_changing_parameters() -> None:
         x for x in result["scenarios"] if x["method"] == "retrieval_augmented_generation"
     )
     assert (
-        scenario["after_source_update"]["external_records"]["ORBIT-retention"]["value"]
-        == "23 days"
+        scenario["after_source_update"]["external_records"]["ORBIT-retention"]["value"] == "23 days"
     )
     assert (
         scenario["after_source_update"]["base_parameter_facts"]["ORBIT-retention"]["value"]
