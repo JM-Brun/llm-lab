@@ -68,3 +68,55 @@ def test_gradient_lesson_names_gradient_and_optimizer_computation(
 
     for page_id, expected_nodes in expected_by_page.items():
         assert expected_nodes <= actual_by_page.get(page_id, set()), page_id
+
+
+def test_training_loop_route_focus_distinguishes_held_out_evaluation(
+    evidence_index: ProjectIndex,
+) -> None:
+    result = query_concept(evidence_index, "held-out-evaluation")
+    paths = [
+        path
+        for path in result.paths
+        if path.kind == "route-focus-computation"
+        and any(
+            step.entity_type == "computational_node"
+            and step.entity_id == "evaluation-metrics"
+            for step in path.steps
+        )
+    ]
+
+    assert paths
+    assert {
+        next(
+            step.details["page_id"]
+            for step in path.steps
+            if step.entity_type == "route_focus" and step.details is not None
+        )
+        for path in paths
+    } == {"fr/training-loop", "en/training-loop"}
+
+    for path in paths:
+        focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        references = focus.details["references"]
+        assert any(
+            ref["type"] == "concept"
+            and ref["id"] == "held-out-evaluation"
+            and ref["role"] == "mobilizes"
+            for ref in references
+        )
+        assert any(
+            ref["type"] == "concept"
+            and ref["id"] == "overfitting"
+            and ref["role"] == "mobilizes"
+            for ref in references
+        )
+        assert any(
+            ref["type"] == "node"
+            and ref["id"] == "evaluation-metrics"
+            and ref["role"] == "objects"
+            for ref in references
+        )
+        assert path.links[0].relation == "route-focus-mobilizes"
+        assert path.links[1].relation == "route-focus-objects"
+        assert path.links[2].relation == "focus-context-page"
+        assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
