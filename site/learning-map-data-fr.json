@@ -6870,7 +6870,7 @@
     },
     {
       "id": "feed-forward-network",
-      "label": "Réseau feed-forward position-wise (MLP)",
+      "label": "Réseau feed-forward appliqué par position (MLP)",
       "definition": "Sous-réseau non linéaire appliqué séparément à chaque position, avec les mêmes paramètres dans un bloc. Un MLP dense classique élargit chaque vecteur de d_model à d_ff puis revient à d_model ; il ne mélange pas directement les positions, même si son entrée peut déjà contenir du contexte agrégé par l'attention.",
       "importance": "core",
       "domains": [
