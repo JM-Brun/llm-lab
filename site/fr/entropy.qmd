@@ -155,9 +155,9 @@ Ces quantités partagent le logarithme, mais pas le même objet moyen ni le mêm
 
 Pour une cible distribuée $q$, l'entropie croisée à une position est $H(q,p)=-\sum_v q(v)\ln p(v)$. Elle devient la NLL locale lorsque $q$ est one-hot. Si $q$ représente la distribution réelle des cibles à contexte fixé, alors :
 
-$
+\[
 H(q,p)=H(q)+D_{\mathrm{KL}}(q\Vert p).
-$
+\]
 
 L'entropie croisée pénalise donc à la fois l'incertitude intrinsèque de la cible et l'écart entre la distribution cible et celle du modèle. Elle n'est égale à l'entropie cible que lorsque $p=q$ (sous les conditions usuelles de support).
 
