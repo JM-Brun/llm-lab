@@ -344,7 +344,7 @@ nodes:
       fr: "Combine la sortie d'attention avec l'entrée résiduelle, la normalisation et le sous-réseau MLP ; les opérations Q/K/V sont détaillées dans la vue du bloc Transformer."
       en: "Combines the attention output with the residual input, normalization, and MLP; the Q/K/V operations are detailed in the Transformer-block view."
     branches: [shared-prediction, transformer-block]
-    resources: [fr/transformer-block-walkthrough, en/transformer-block-walkthrough, fr/transformer-architectures, en/transformer-architectures]
+    resources: [fr/transformer, en/transformer, fr/transformer-block-walkthrough, en/transformer-block-walkthrough, fr/transformer-architectures, en/transformer-architectures]
   - id: contextualized-hidden-states
     kind: data
     role: representation
