@@ -96,11 +96,9 @@ z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
 $$
 où $V$ est la taille du vocabulaire. Chaque composante $z_i$ est associée à l'identifiant du token $i$. Les logits peuvent être négatifs ou positifs ; ils ne sont pas contraints à l'intervalle $[0,1]$ et leur somme n'a pas à valoir un.
 
-Pour un lot de séquences, la tête de sortie peut produire un tenseur de forme $(B,T,V)$ : $B$ séquences, $T$ positions et $V$ scores par position. En génération autorégressive, on exploite généralement les scores de la position courante pour choisir le token suivant.
+Pour un lot de séquences, la tête de sortie peut produire un tenseur de forme $(B,T,V)$ : $B$ séquences, $T$ positions et $V$ scores par position. L’axe $B$ repère les séquences, l’axe $T$ leurs positions et l’axe final $V$ les tokens candidats. Ce $V$ doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#representation-dimensions-dependencies) explique cette boucle entrée-sortie. En génération autorégressive, on exploite généralement les scores de la position courante pour choisir le token suivant.
 
 Pour relier l’axe des positions à l’axe du vocabulaire, [comparez deux cibles observées sous un même préfixe](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identifiez la ligne de logits commune, puis la colonne utilisée dans chaque cas.
-
-Pour une séquence entière et un batch, la forme usuelle est $(B,T,V)$ : les deux premiers axes conservent les positions, tandis que le dernier indexe les tokens candidats. Le $V$ de cette sortie doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#representation-dimensions-dependencies) explique cette boucle entrée-sortie.
 
 ## Ce que les logits permettent de lire
 

@@ -325,9 +325,9 @@
         "Le problème : utiliser le contexte",
         "Trois rôles complémentaires",
         "Matrice des scores, des poids et de la sortie",
+        "D'une position à toute la séquence : suivre le calcul",
         "Pourquoi trois projections à partir de la même entrée ?",
-        "À retenir et pour aller plus loin",
-        "Exercices"
+        "À retenir et pour aller plus loin"
       ],
       "route": {
         "previous": "fr/transformer",

@@ -119,6 +119,10 @@ Include what is relevant, rather than filling every section mechanically:
 
 A concept page should stand on its own for the LLM-specific learning objective. A link to a private knowledge base is never a substitute for a needed definition or derivation. At the same time, do not expand into a general textbook chapter unrelated to the application.
 
+When several strong pedagogical sources explain the same concept, **compare their teaching contributions before deciding what to integrate**. Examine, where relevant: (1) the problem or motivation that makes the concept necessary, (2) the mental model or analogy, (3) the progressive visual explanation, (4) the path from an individual operation to its formal or matrix representation, (5) prerequisites and sequencing, (6) limitations and likely misconceptions, and (7) connections to the surrounding system. These are comparison lenses, not a mandatory checklist for every page.
+
+Prefer **pedagogical integration over reference accumulation**: incorporate a source's useful explanatory move into the canonical lesson when it materially improves the learner's model, while retaining the project's own notation, scientific qualifications, examples, and architecture boundaries. A link to an excellent video or article does not compensate for an explanation that remains unclear. Conversely, do not reproduce a source's distinctive text, diagrams, or narrative wholesale; explain the concept independently and attribute the intellectual contribution. Keep advanced derivations in Deepen, implementation detail in Build, and learner tasks in Practice. A qualitative source comparison is an editorial judgement, not evidence that one teaching method is experimentally more effective.
+
 ### Independent recurring narrative threads for French and English
 
 The French and English learning paths have **distinct cultural source threads**. They are not translations of one another, and bilingual parity means that both paths teach the same technical mechanisms—not that they reuse the same characters, quotations or narrative examples.

@@ -326,9 +326,9 @@
         "The problem: using context",
         "Three complementary roles",
         "Score, attention-weight and output matrices",
+        "From one position to the whole sequence: follow the computation",
         "Why three projections from the same input?",
-        "Takeaway and next steps",
-        "Practice"
+        "Takeaway and next steps"
       ],
       "route": {
         "previous": "en/transformer",
