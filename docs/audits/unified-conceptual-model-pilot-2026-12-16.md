@@ -100,6 +100,18 @@ The pilot uses existing identifiers and associations only. It does not create du
 
 **What the crosswalk teaches:** the common predictive distribution branches into distinct uses. Scoring reads the probability of a known target and aggregates log-probabilities without changing parameters. Training turns target penalties into an objective, differentiates that objective, and only then applies an optimizer update. The mapping makes these operations visible without redefining the canonical computational graph.
 
+### F. Keep information-theoretic quantities at their correct level
+
+**Concept identities:** `concept:entropy`, `concept:surprisal`, `concept:cross-entropy`, `concept:negative-log-likelihood` and `concept:sequence-likelihood`
+
+- The bilingual entropy lesson now consolidates five levels in one comparison: predictive entropy at one context; surprisal/NLL at one observed target; summed sequence NLL; empirical mean NLL over evaluated target positions; and perplexity as the exponential of mean NLL in nats.
+- It states the cross-entropy identity `H(q,p) = H(q) + D_KL(q || p)` and the one-hot reduction to local NLL, while retaining the distinction between the model's predictive entropy `H(p)` and empirical target scoring.
+- The scoring route now explicitly mobilizes entropy when teaching cross-entropy, names negative log-likelihood as a distinct concept, and makes total-vs-mean NLL and perplexity part of the learning outcome.
+- Perplexity remains an explanation within the canonical likelihood lesson, not a new concept-registry entity or a new page. This avoids multiplying concepts for a derived metric.
+
+**What the crosswalk teaches:** logarithms connect the quantities, but do not make them interchangeable. Their probability measure, observed/expected status and aggregation level must remain explicit. Perplexity is not the exponential of predictive entropy at one context, and it is not literally the number of vocabulary candidates.
+
+
 
 ## 3. What is already implemented
 
@@ -182,7 +194,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 ## 7. Validation status and operational note
 
-This remains a source-level architecture audit and mapping pilot. Regression assertions cover positional encoding, self-attention, output prediction, observed-target scoring and the optimizer-update route focus, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
+This remains a source-level architecture audit and mapping pilot. Regression assertions cover positional encoding, self-attention, output prediction, observed-target scoring, entropy/NLL/perplexity distinctions and the optimizer-update route focus, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
 
 The follow-up mapping identifies selected operations from positional information through self-attention, output prediction, observed-target scoring and optimizer updates through stage-mediated route focus. It changes no graph schema, relation vocabulary, computational edge, or canonical registry. The next useful audit is to compare these selected route-focus paths with the full computational subgraphs and verify whether important block operations remain unrepresented without turning the route into an exhaustive implementation inventory.
 
