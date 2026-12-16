@@ -328,12 +328,24 @@ def test_representation_pipeline_keeps_the_transformer_block_connected() -> None
     rendered = render_view(data, "representation-pipeline", "en")
     assert "flowchart LR" in rendered
     assert ".computational-graph-view--representation-pipeline" in rendered
-    assert {"transformer-block-input", "block-update"}.issubset(view["nodes"])
-    assert {"e-block-residual", "e-block-contextualized"}.issubset(view["edges"])
-    assert edges["e-block-residual"]["from"] == "transformer-block-input"
-    assert edges["e-block-residual"]["to"] == "block-update"
-    assert "Attention output" in nodes["block-update"]["labels"]["en"]
-    assert "Sortie d'attention" in nodes["block-update"]["labels"]["fr"]
+    assert {"transformer-block-input", "transformer-block-computation"}.issubset(view["nodes"])
+    assert {"e-block-computation-input", "e-block-computation-output"}.issubset(view["edges"])
+    assert edges["e-block-computation-input"]["from"] == "transformer-block-input"
+    assert edges["e-block-computation-input"]["to"] == "transformer-block-computation"
+    assert edges["e-block-computation-output"]["from"] == "transformer-block-computation"
+    assert edges["e-block-computation-output"]["to"] == "contextualized-hidden-states"
+    assert "attention" in nodes["transformer-block-computation"]["descriptions"]["en"]
+    assert "MLP" in nodes["transformer-block-computation"]["descriptions"]["en"]
+    assert "attention" in nodes["transformer-block-computation"]["descriptions"]["fr"]
+    assert "MLP" in nodes["transformer-block-computation"]["descriptions"]["fr"]
+    detailed = views["transformer-block"]
+    assert {
+        "attention-residual-update",
+        "attention-residual-state",
+        "feed-forward-network",
+        "feed-forward-output",
+        "block-update",
+    }.issubset(detailed["nodes"])
     assert "Q/K/V" in view["descriptions"]["en"]
     assert "Q/K/V" in view["descriptions"]["fr"]
 
