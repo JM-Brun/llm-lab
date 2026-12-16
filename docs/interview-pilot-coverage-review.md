@@ -29,7 +29,8 @@ Recommendation: keep the eight prompts as a pilot pool, but use a six-question c
 
 - **Transformer:** retain. Existing exercises test architecture distinctions, not the mathematical and mechanistic depth of the interview prompt.
 - **RAG:** retain conditionally. The existing RAG exercise is already unusually comprehensive. Interview use must change the case, evidence available, and expected prioritization; otherwise it is a duplicate assessment.
-- **Tokenization, training/post-training, KV cache, benchmark critique, agent tool use:** no direct duplicate was found in the two inspected exercise hubs. This is a bounded inspection, not a repository-wide proof of uniqueness.
+- **Tokenization:** material overlap confirmed with its dedicated exercise hub; the interview version must test transfer to a constrained design decision rather than repeat the formative comparison.
+- **Training/post-training, KV cache, benchmark critique, agent tool use:** no direct duplicate was found in the inspected exercise hubs. This is a bounded inspection, not a repository-wide proof of uniqueness.
 - **Research experiment design:** narrow it to a concrete LLM method and ensure it does not simply reproduce the controlled-RAG experiment already taught.
 
 ## 4. Recommended first 60-minute blueprint
