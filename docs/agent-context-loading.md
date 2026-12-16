@@ -166,7 +166,50 @@ For substantial work, return a compact, auditable hand-off:
 
 Do not claim a task is validated merely because files were written or a static link check passed.
 
-## 6. Context-efficiency acceptance tests
+## 6. Freshness and evidence contract
+
+For substantial or multi-session work, keep operational state separate from task intent and historical notes.
+
+### Evidence states
+
+Use these states precisely; they are not interchangeable:
+
+1. **Specified** — the intended behavior and acceptance criteria are documented.
+2. **Implemented** — the change exists in the inspected repository state.
+3. **Statically reviewed** — relevant files, diffs, schemas or metadata were inspected; no runtime claim is implied.
+4. **Tested** — named tests or checks were actually executed; report their exact scope and result.
+5. **Verified** — the required end-to-end behavior was observed against the stated target and evidence is recorded.
+
+A task may have different states for different components. Never promote the whole task to a higher state because one component or unrelated check passed.
+
+### Check outcomes
+
+For every relevant check, report one of:
+
+- **Passed** — executed and passed.
+- **Failed** — executed and failed; include the observed failure.
+- **Blocked** — could not be executed because a prerequisite was unavailable.
+- **Not run** — not attempted; do not imply a result.
+- **Not applicable** — outside the task's acceptance criteria, with a brief reason when ambiguity is likely.
+
+A missing runner, unavailable credential or unexecuted local command is not a test failure and is never a pass.
+
+### Reconciliation rule
+
+At the start of substantial resumed work:
+
+1. Read the current owning issue/PR and its latest relevant comments.
+2. Inspect the current target ref and exact commit SHA before relying on a dated snapshot.
+3. Compare each inherited claim with its evidence and identify which files, paths or behaviors it actually covers.
+4. Mark superseded counts and conclusions as historical; retain them only when useful to explain the change.
+5. Recheck only claims affected by changed files, changed contracts or stale evidence. Do not repeat unaffected audits.
+6. Record the new check timestamp, ref/SHA, evidence state, check outcomes and remaining gate in the owning issue/PR.
+
+A changed HEAD does not invalidate every prior observation. It requires a targeted impact check: preserve claims whose evidence remains applicable and supersede only those whose supporting state changed.
+
+Do not create a separate freshness registry or duplicate the owning issue's history. This contract extends the existing hand-off only for substantial work; focused tasks should retain a lightweight hand-off.
+
+## 7. Context-efficiency acceptance tests
 
 A context profile is useful only if it preserves correctness. Test it with representative tasks:
 
