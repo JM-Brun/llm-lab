@@ -165,7 +165,7 @@ stages:
     compact_title: {fr: "Contextualiser", en: "Contextualize"}
     conceptual_focus:
       transformer:
-        mobilizes: ["node:initial-hidden-states"]
+        mobilizes: ["concept:self-attention", "node:initial-hidden-states"]
         objects: ["node:forward-computation", "node:block-update"]
         outcome: {fr: "Suivre la transformation des états par les blocs", en: "Trace how the blocks transform the states"}
       queries-keys-values:
