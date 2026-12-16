@@ -103,6 +103,16 @@ La pile est composée de blocs de même type, répétés en profondeur. Chaque b
 - **Auto-attention multi-têtes :** chaque position agrège de l'information provenant des positions autorisées par le masque. Dans un GPT, le [masque causal](causal-masking.qmd) interdit l'accès aux tokens futurs. Les projections qui alimentent ce calcul sont étudiées dans la leçon [Q/K/V](queries-keys-values.qmd), puis le calcul des scores et de l'agrégation dans [l'attention à produit scalaire mise à l'échelle](scaled-dot-product-attention.qmd).
 - **MLP (feed-forward network) :** transforme chaque position séparément, avec des paramètres partagés entre positions. Il apporte une transformation non linéaire locale, sans mélanger directement les positions.
 
+### Pourquoi ces deux sous-couches sont-elles complémentaires ?
+
+L'attention réalise l'échange **entre positions** : elle construit, pour chaque position, une combinaison dépendante du contexte accessible. Le MLP réalise ensuite une transformation **des caractéristiques de chaque position**. Il applique la même fonction apprise à toutes les positions, mais sans nouvel échange direct entre elles.
+
+« Position par position » ne signifie donc pas « sans contexte » : après l'attention, le vecteur fourni au MLP contient déjà de l'information agrégée depuis les autres positions. Le MLP transforme localement cet état enrichi ; il ne choisit pas à nouveau quelles positions consulter.
+
+Dans le MLP classique, une projection élargit temporairement la représentation de \(d_{\mathrm{model}}\) à \(d_{\mathrm{ff}}\), une activation non linéaire transforme ces caractéristiques, puis une seconde projection revient à \(d_{\mathrm{model}}\). Le retour à cette largeur permet de réintégrer la correction dans le flux résiduel. L'élargissement fournit un espace intermédiaire plus riche, au prix de paramètres et de calcul supplémentaires ; le facteur d'élargissement et l'activation sont des choix d'architecture, pas des constantes universelles.
+
+[La page d'approfondissement explique pourquoi ces choix sont utiles, leurs coûts et leurs variantes](contextualized-representations-advanced.qmd#the-mlp-a-local-transformation-at-each-position).
+
 ### Que signifie « multi-têtes » ?
 
 Une tête est une instance du calcul d'attention avec ses propres projections apprises. À partir du même état d'entrée $X$, chaque tête $h$ construit ses requêtes, clés et valeurs, puis calcule sa propre agrégation :
