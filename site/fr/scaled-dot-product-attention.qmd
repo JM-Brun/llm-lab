@@ -171,6 +171,17 @@ On peut ainsi distinguer concrètement les trois objets : les **scores** compare
 
 Suivez la dernière position du préfixe. Son état d'entrée fournit la requête de cette ligne ; les positions de la séquence fournissent les clés et les valeurs. Le softmax de l'attention pondère ces **positions**. Le [softmax appliqué plus tard aux logits de sortie](exercises/logits.qmd#ex-attention-vocabulary-softmax) normalise les scores des **tokens du vocabulaire**. Dans l'atelier, essayez le cas où la cible suivante figure dans la séquence d'entraînement et où le [masque causal](causal-masking.qmd) bloque son accès.
 
+Ces deux softmax ne sont pas interchangeables :
+
+| | Softmax de l'attention | Softmax de sortie |
+|---|---|---|
+| **Entrée** | Scores entre une requête et les clés accessibles | Logits produits par la tête de sortie |
+| **Axe de normalisation** | Positions de la séquence (clés), pour chaque requête | Tokens du vocabulaire, pour chaque position prédite |
+| **Question** | Quelles positions contribuent à cette représentation, et avec quels poids ? | Quel token pourrait être le prochain, selon la distribution du modèle ? |
+| **Résultat** | Des poids utilisés pour calculer $O=AV$ | Une distribution sur le vocabulaire, utilisée pour le scoring ou la sélection |
+
+La différence porte donc à la fois sur **l'axe**, **l'objet normalisé** et **la fonction dans le calcul**. Le premier softmax construit une représentation contextualisée ; le second transforme les logits en distribution prédictive.
+
 [Calculer les scores, les poids et la sortie sur la page d’exercices dédiée](exercises/scaled-dot-product-attention.qmd#calcul-complet-scores-poids-sortie).
 
 {{< include ../includes/attention-intervention-fr.qmd >}}
