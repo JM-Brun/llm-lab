@@ -111,7 +111,7 @@ Attention performs **communication across positions**: for each position, it bui
 
 In a classic MLP, one projection temporarily widens the representation from \(d_{\mathrm{model}}\) to \(d_{\mathrm{ff}}\), a nonlinear activation transforms these features, and a second projection returns to \(d_{\mathrm{model}}\). Returning to this width lets the update rejoin the residual stream. Widening provides a richer intermediate feature space, at the cost of additional parameters and computation; the expansion factor and activation are architectural choices, not universal constants.
 
-[The deeper lesson explains why these choices are useful, their costs, and their variants](contextualized-representations-advanced.qmd#the-mlp-a-local-transformation-at-each-position).
+[The deeper lesson explains why these choices are useful, their costs, and their variants](contextualized-representations-advanced.qmd#mlp-positionwise).
 
 ### What does “multi-head” mean?
 
