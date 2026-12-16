@@ -94,9 +94,21 @@ Pour une position donnée, on note le vecteur des scores :
 $$
 z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
 $$
-où $V$ est la taille du vocabulaire. Chaque composante $z_i$ est associée à l'identifiant du token $i$. Les logits peuvent être négatifs ou positifs ; ils ne sont pas contraints à l'intervalle $[0,1]$ et leur somme n'a pas à valoir un.
+Soit \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) l'état caché final à une position. Avec une matrice de poids de sortie \(W_{\mathrm{head}}\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) et un biais \(b_{\mathrm{head}}\in\mathbb{R}^{V}\), la convention des vecteurs colonnes donne :
 
-Pour un lot de séquences, la tête de sortie peut produire un tenseur de forme $(B,T,V)$ : $B$ séquences, $T$ positions et $V$ scores par position. L’axe $B$ repère les séquences, l’axe $T$ leurs positions et l’axe final $V$ les tokens candidats. Ce $V$ doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#representation-dimensions-dependencies) explique cette boucle entrée-sortie. En génération autorégressive, on exploite généralement les scores de la position courante pour choisir le token suivant.
+$
+z=W_{\mathrm{head}}h+b_{\mathrm{head}}\in\mathbb{R}^{V}.
+$
+
+La ligne \(i\) de \(W_{\mathrm{head}}\) correspond à l'identifiant du token \(i\), donc \(z_i=w_i^\top h+b_i\). L'exemple numérique précédent omet le biais. Les logits peuvent être négatifs ou positifs ; ils ne sont pas contraints à l'intervalle \([0,1]\) et leur somme n'a pas à valoir un.
+
+Pour un lot de séquences, la même projection est appliquée à chaque position. Avec des états cachés rangés par lignes \(X_{\mathrm{final}}\in\mathbb{R}^{B\times T\times d_{\mathrm{model}}}\) :
+
+$
+Z=X_{\mathrm{final}}W_{\mathrm{head}}^\top+b_{\mathrm{head}}\in\mathbb{R}^{B\times T\times V}.
+$
+
+Ici, \(B\) désigne le nombre de séquences, \(T\) le nombre de positions et \(V\) le nombre de tokens candidats à chaque position. L’axe \(B\) repère les séquences, l’axe \(T\) leurs positions et l’axe final \(V\) les scores du vocabulaire. La même cardinalité du vocabulaire fixe le nombre de lignes de la matrice d'embeddings d'entrée \(E\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) et le nombre de logits de sortie. Il s'agit de deux opérations différentes — le lookup d'entrée sélectionne une ligne, tandis que la tête de sortie projette vers les scores du vocabulaire — et leurs paramètres ne sont pas nécessairement liés. Ce \(V\) doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#representation-dimensions-dependencies) explique cette boucle entrée-sortie. En génération autorégressive, on exploite généralement les scores de la position courante pour choisir le token suivant.
 
 Pour relier l’axe des positions à l’axe du vocabulaire, [comparez deux cibles observées sous un même préfixe](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identifiez la ligne de logits commune, puis la colonne utilisée dans chaque cas.
 
