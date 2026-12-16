@@ -338,3 +338,41 @@ def test_training_route_focus_separates_gradients_optimizer_and_updated_paramete
 
     for page_id in expected_pages:
         assert expected_nodes <= actual_by_page.get(page_id, set()), page_id
+
+
+def test_scoring_route_focus_names_nll_and_its_entropy_distinction(
+    evidence_index: ProjectIndex,
+) -> None:
+    result = query_concept(evidence_index, "negative-log-likelihood")
+    expected_pages = {
+        "fr/vraisemblance",
+        "en/likelihood",
+        "fr/cross-entropy",
+        "en/cross-entropy",
+    }
+    actual_pages: set[str] = set()
+
+    for path in result.paths:
+        if path.kind != "route-focus-computation":
+            continue
+        focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        page_id = focus.details["page_id"]
+        if page_id not in expected_pages:
+            continue
+        actual_pages.add(page_id)
+        references = focus.details["references"]
+        assert any(
+            ref["type"] == "concept"
+            and ref["id"] == "negative-log-likelihood"
+            and ref["role"] == "objects"
+            for ref in references
+        )
+        if page_id.endswith("cross-entropy"):
+            assert any(
+                ref["type"] == "concept"
+                and ref["id"] == "entropy"
+                and ref["role"] == "mobilizes"
+                for ref in references
+            )
+
+    assert actual_pages == expected_pages
