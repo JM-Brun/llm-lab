@@ -104,6 +104,8 @@ Cette séquence est importante : génération, adaptation conditionnée par le p
 
 **Décision :** conserver l'architecture pédagogique. Corriger le libellé incohérent dans une modification éditoriale dédiée. Garder les détails avancés de latence et d'ordonnancement dans les sections facultatives, sans les transformer en prérequis du parcours.
 
+**Suivi :** l'incohérence « Un » / « Il » est consignée dans [l'issue #2374](https://github.com/JM-Brun/llm-lab/issues/2374), qui demande également de vérifier la page anglaise.
+
 ### 3.2 Apprentissage en contexte — adaptation du comportement à paramètres fixes
 
 **État constaté :** la page distingue zero-shot, one-shot et few-shot, montre deux types d'exemples, compare ICL, fine-tuning et RAG, explique ce que les démonstrations peuvent transmettre et présente plusieurs hypothèses mécanistes dans des encadrés facultatifs.
