@@ -119,7 +119,7 @@ stages:
         outcome: {fr: "Retrouver dans l’ordre les vecteurs sélectionnés par une séquence d’IDs et justifier l’égalité des occurrences répétées à table fixée", en: "Trace the vectors selected by an ID sequence in order and explain why repeated IDs retrieve the same vector with a fixed table"}
       positional-encoding:
         mobilizes: ["concept:token-embedding"]
-        objects: ["concept:positional-encoding"]
+        objects: ["concept:positional-encoding", "node:positional-information"]
         outcome: {fr: "Expliquer pourquoi le contenu ne suffit pas, construire un encodage additif simple et distinguer position et visibilité causale", en: "Explain why content alone is insufficient, construct a simple additive encoding, and distinguish position from causal visibility"}
       contextualized-representations:
         mobilizes: ["concept:token-embedding", "concept:positional-encoding"]
@@ -165,16 +165,16 @@ stages:
     compact_title: {fr: "Contextualiser", en: "Contextualize"}
     conceptual_focus:
       transformer:
-        mobilizes: ["node:initial-hidden-states"]
-        objects: ["node:forward-computation"]
+        mobilizes: ["concept:self-attention", "node:initial-hidden-states"]
+        objects: ["node:forward-computation", "node:block-update"]
         outcome: {fr: "Suivre la transformation des états par les blocs", en: "Trace how the blocks transform the states"}
       queries-keys-values:
-        mobilizes: ["node:transformer-block-input"]
-        objects: ["concept:query", "concept:key", "concept:value"]
+        mobilizes: ["node:transformer-block-input", "concept:self-attention"]
+        objects: ["concept:query", "concept:key", "concept:value", "node:query-projection", "node:key-projection", "node:value-projection"]
         outcome: {fr: "Prévoir l’effet de V à requêtes, clés et masque fixés", en: "Predict the effect of V with queries, keys and mask fixed"}
       scaled-dot-product-attention:
-        mobilizes: ["concept:query", "concept:key", "concept:value"]
-        objects: ["concept:scaled-dot-product-attention", "node:attention-weights"]
+        mobilizes: ["concept:query", "concept:key", "concept:value", "concept:self-attention"]
+        objects: ["concept:scaled-dot-product-attention", "node:attention-score-computation", "node:attention-weights", "node:value-aggregation"]
         outcome: {fr: "Calculer les poids d’une requête et agréger les valeurs", en: "Compute one query’s weights and aggregate the values"}
       causal-masking:
         mobilizes: ["concept:attention-score"]
