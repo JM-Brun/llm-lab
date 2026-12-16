@@ -78,6 +78,17 @@ The pilot uses existing identifiers and associations only. It does not create du
 
 **What the crosswalk teaches:** a high-level concept can map to a sizeable computational subgraph and several historical events. Neither the computation nodes nor the event records should be copied into the concept registry.
 
+### D. From output projection to predictive distribution
+
+**Concept identities:** `concept:logits`, `concept:conditional-distribution` and `concept:entropy`
+
+- The computational graph distinguishes `node:final-hidden-states`, `node:vocabulary-projection-parameters`, `node:logits`, `node:vocabulary-softmax` and `node:next-token-distribution`.
+- The route focus for the logits lesson now names the final normalized states as input and the output-head parameters and logits as computational objects.
+- The probabilities lesson names the vocabulary softmax and the resulting conditional distribution; the entropy lesson reuses that distribution as its input concept.
+- The route criterion explicitly distinguishes vocabulary softmax (normalization over the vocabulary axis) from attention softmax (normalization over permitted key positions).
+
+**What the crosswalk teaches:** the same predictive distribution is the hand-off point to generation and observed-target scoring. The output head and vocabulary softmax are computational operations, while logits, distribution and entropy are distinct mathematical objects or concepts. This mapping does not collapse them into one entity.
+
 ## 3. What is already implemented
 
 ### Typed local graphs
@@ -159,7 +170,7 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 ## 7. Validation status and operational note
 
-This remains a source-level architecture audit and mapping pilot. Regression tests for the three pilot concepts and the route-focus mappings have been added, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
+This remains a source-level architecture audit and mapping pilot. Regression assertions cover positional encoding, self-attention and the output-prediction route focus, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
 
 The follow-up mapping identifies positional information and selected self-attention operations through stage-mediated route focus. It changes no graph schema, relation vocabulary, computational edge, or canonical registry. The next useful audit is to compare these selected route-focus paths with the full computational subgraphs and verify whether important block operations remain unrepresented without turning the route into an exhaustive implementation inventory.
 
