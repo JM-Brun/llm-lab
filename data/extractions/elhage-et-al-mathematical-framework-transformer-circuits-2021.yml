@@ -1,0 +1,181 @@
+schema_version: 1
+source_id: elhage-et-al-mathematical-framework-transformer-circuits-2021
+items:
+  - id: elhage-et-al-mathematical-framework-transformer-circuits-2021:qk-ov-effective-operators
+    kind: mechanism
+    summary: "For a one-layer attention-only Transformer, the query/key projections can be grouped into an effective QK operator that determines pre-softmax compatibility scores, while the value/output projections form an OV operator that determines how attended source content is transformed into the destination residual stream. The source uses column-vector notation W_QK = W_Q^T W_K and W_OV = W_O W_V; under the row-vector convention used in LLM Lab, the equivalent products are W_QK = W_Q W_K^T and W_OV = W_V W_O."
+    locator: {type: section, value: "Transformer Overview; One-Layer Attention-Only Transformers, 'Splitting Attention Head terms into Query-Key and Output-Value Circuits'", label: "Effective QK and OV operators"}
+    evidence:
+      kind: mathematical-reformulation
+      confidence: established
+      scope: "The attention-head decomposition and the one-layer vocabulary-level QK/OV circuit matrices."
+      assumptions:
+        - "The displayed token-to-token circuit expansion is for the paper's simplified one-layer attention-only setting."
+        - "The row-vector formulas are algebraically equivalent transpositions of the source's column-vector convention."
+      limitations:
+        - "QK gives pre-softmax compatibility scores; the actual attention pattern also depends on the softmax, mask and available context."
+        - "OV describes the effect of source content conditional on being attended to; it does not determine which source is selected."
+        - "In deeper models, Q/K composition can make later QK circuits depend on previous attention-head outputs."
+    technical_assessment:
+      status: correct
+      rationale: "The source explicitly factors each head into QK and OV token-to-token matrices. The LLM Lab products follow from its row-vector convention Q=XW_Q, K=XW_K, V=XW_V and O=AVW_O."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:self-attention, topic:large-language-models]
+      concept_ids: [self-attention, multi-head-attention]
+    candidate_destinations:
+      pages: [fr/queries-keys-values-advanced, en/queries-keys-values-advanced]
+      concepts: [self-attention, multi-head-attention]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What do QK and OV capture when we combine the projections that always act together?"
+      explanatory_lens: "effective operators and information-flow decomposition"
+      teaching_form: [matrix-regrouping, architecture-walkthrough]
+      abstraction_level: advanced
+      prerequisites: [Q/K/V projections, matrix multiplication, attention scores, residual stream]
+      distinctive_value: "Shows why query/key and value/output projections are best analyzed as paired operators, while preserving the distinction between score formation and content transfer."
+      limitations: ["The token-to-token circuit matrices are a simplified one-layer attention-only analysis, not a complete decomposition of a modern Transformer."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current Q/K/V advanced page derives gradients and projection sharing but does not introduce the effective QK/OV operators."}
+      complementarity: {level: high, rationale: "It adds a mechanistic interpretation of the same projections without replacing the existing computational derivation."}
+      pedagogical_value: {level: high, rationale: "It gives learners a compact way to separate where attention is directed from what information is transmitted."}
+      applicability: {level: high, rationale: "The equations fit the existing advanced Q/K/V page and can be adapted to its established row-vector convention."}
+      redundancy: {level: low, rationale: "No existing subsection groups the projections into QK and OV operators."}
+      evidence_quality: {level: high, rationale: "The source derives the factorization explicitly and states the simplified model setting."}
+    disposition: integrate
+    disposition_rationale: "Add the row-vector-equivalent operators and their distinct roles to the advanced Q/K/V page, with the one-layer scope stated."
+
+  - id: elhage-et-al-mathematical-framework-transformer-circuits-2021:attention-as-information-movement
+    kind: mechanism
+    summary: "An attention head can be understood as moving information between token positions: it reads a source representation through W_V, mixes source values according to the attention pattern, and writes the result through W_O into the residual stream. Multi-head outputs are additive in the residual stream, and with attention patterns frozen the head's value/output computation is linear."
+    locator: {type: section, value: "Transformer Overview, 'Attention Heads are Independent and Additive' and 'Attention Heads as Information Movement'", label: "Attention as additive information movement"}
+    evidence:
+      kind: architecture-reformulation
+      confidence: established
+      scope: "The equivalent independent-head/additive formulation and the tensor-product decomposition of attention into position mixing and feature transformation."
+      assumptions:
+        - "The paper's simplification folds or ignores some implementation details such as biases and layer normalization."
+        - "The linearity statement applies when the attention pattern is fixed."
+      limitations:
+        - "In the actual model, attention patterns depend on input-dependent QK scores and a softmax; freezing them is an analytical intervention."
+        - "The residual stream also receives contributions from MLP layers in ordinary Transformers, which are omitted in the paper's attention-only models."
+    technical_assessment:
+      status: correct
+      rationale: "The source derives the equivalence between concatenated multi-head output projection and independent additive head outputs, then factors the head map into position mixing A and feature transformation W_OV."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:self-attention, topic:large-language-models]
+      concept_ids: [self-attention, multi-head-attention]
+    candidate_destinations:
+      pages: [fr/queries-keys-values-advanced, en/queries-keys-values-advanced]
+      concepts: [self-attention, multi-head-attention]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What does an attention head move, and how are selection and transformation separated?"
+      explanatory_lens: "information flow through the residual stream"
+      teaching_form: [process-decomposition, architecture-analogy]
+      abstraction_level: advanced
+      prerequisites: [multi-head attention, value aggregation, residual connections]
+      distinctive_value: "Reframes attention as source-to-destination information movement, rather than treating an attention map as a complete explanation."
+      limitations: ["The decomposition does not mean the full attention layer is linear when its attention patterns are input-dependent."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The current page explains Q/K/V operations but does not explicitly use the information-movement decomposition."}
+      complementarity: {level: high, rationale: "It complements the existing gradients and multi-head discussion with a functional interpretation."}
+      pedagogical_value: {level: high, rationale: "It helps distinguish what is selected, what is read and what is written."}
+      applicability: {level: high, rationale: "A short paragraph alongside QK/OV equations can express the distinction without a new page."}
+      redundancy: {level: moderate, rationale: "The basic weighted aggregation is already covered; the residual-stream and independent-head interpretation is the additional value."}
+      evidence_quality: {level: high, rationale: "The paper gives an explicit tensor-product derivation and equivalence argument."}
+    disposition: integrate
+    disposition_rationale: "Include the information-movement interpretation as a concise explanation of the QK/OV split."
+
+  - id: elhage-et-al-mathematical-framework-transformer-circuits-2021:head-composition-types
+    kind: mechanism
+    summary: "The paper distinguishes Q-composition, K-composition and V-composition: a later head may read previous-head outputs through its query, key or value projection. Q- and K-composition change the later attention pattern; V-composition changes the content moved and can be represented as virtual attention heads. In the specific small two-layer model analyzed, induction heads rely primarily on K-composition."
+    locator: {type: section, value: "Two-Layer Attention-Only Transformers, 'Three Kinds of Composition', 'Induction Heads' and 'How Induction Heads Work'", label: "Q-, K- and V-composition"}
+    evidence:
+      kind: model-analysis
+      confidence: established
+      scope: "The conceptual distinction among the three composition types and the analyzed small two-layer attention-only model."
+      assumptions:
+        - "Composition is defined through how a later head's Q, K or V projection reads information written by a previous head into the residual stream."
+      limitations:
+        - "The reported two-layer model showed significant K-composition; this is a result for the studied model, not a universal architecture rule."
+        - "The source's induction-head analysis is a preliminary mechanistic account; later Olsson et al. (2022) is a distinct follow-up source with additional evidence."
+    technical_assessment:
+      status: qualified
+      rationale: "The source explicitly defines the three composition types and demonstrates K-composition in its analyzed two-layer model; the empirical observation should remain scoped to that model."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:self-attention, topic:large-language-models]
+      concept_ids: [self-attention, multi-head-attention, in-context-learning]
+    candidate_destinations:
+      pages: [fr/queries-keys-values-advanced, en/queries-keys-values-advanced]
+      concepts: [self-attention, multi-head-attention, in-context-learning]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can one attention head change the queries, keys or values used by a later head?"
+      explanatory_lens: "composition through the residual stream"
+      teaching_form: [mechanism-taxonomy, worked-model-example]
+      abstraction_level: advanced
+      prerequisites: [residual stream, Q/K/V projections, multi-layer attention]
+      distinctive_value: "Distinguishes composition that changes attention patterns from composition that changes transferred content."
+      limitations: ["The induction-head example and the observed dominance of K-composition are specific to simplified two-layer attention-only models."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current advanced page does not distinguish Q-, K- and V-composition."}
+      complementarity: {level: high, rationale: "It extends the QK/OV split from one head to interactions across layers."}
+      pedagogical_value: {level: high, rationale: "It explains why depth can produce mechanisms that cannot be reduced to independent single-layer heads."}
+      applicability: {level: high, rationale: "A compact taxonomy and one caveated induction-head example fit the advanced page."}
+      redundancy: {level: low, rationale: "No existing Q/K/V page section explains these composition types."}
+      evidence_quality: {level: high, rationale: "The paper provides explicit equations and an analyzed two-layer model, while clearly limiting the claim."}
+    disposition: integrate
+    disposition_rationale: "Add the composition taxonomy and qualify the induction-head example as a result from the studied toy model."
+
+  - id: elhage-et-al-mathematical-framework-transformer-circuits-2021:scope-and-interpretability-limits
+    kind: limitation
+    summary: "The framework is deliberately preliminary and studies zero-, one- and two-layer attention-only Transformers. MLP layers are omitted, while biases and layer normalization are simplified or folded into adjacent weights. Even in the one-layer case, expanded QK/OV matrices are huge and low-rank, and their entries are not automatically easy to interpret because of redundancy, correlated variables and normalization choices."
+    locator: {type: section, value: "Transformer Overview, 'Model Simplifications'; One-Layer Attention-Only Transformers, 'Do We Fully Understand One-Layer Models?'; 'Where Does This Leave Us?'", label: "Model and interpretability scope"}
+    evidence:
+      kind: author-stated-scope-and-limitation
+      confidence: established
+      scope: "The authors' explicit model simplifications, discussion of interpretability limits and statement that the work is an initial step."
+      assumptions: []
+      limitations:
+        - "Do not generalize the exact QK/OV token-to-token matrices or induction-head results directly to full GPT-style models with MLPs and many layers."
+        - "The paper does not claim complete mechanistic understanding of the studied models, let alone all modern LLMs."
+        - "No independent reproduction of the linked model analyses was performed in this extraction."
+    technical_assessment:
+      status: qualified
+      rationale: "The paper repeatedly characterizes its framework as preliminary and explicitly lists omitted components and interpretability difficulties."
+      corroborating_sources: []
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:self-attention, topic:large-language-models]
+      concept_ids: [self-attention, multi-head-attention]
+    candidate_destinations:
+      pages: [fr/queries-keys-values-advanced, en/queries-keys-values-advanced]
+      concepts: [self-attention, multi-head-attention]
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What exactly does this circuit framework explain, and where does its explanatory reach stop?"
+      explanatory_lens: "scope control and evidence qualification"
+      teaching_form: [limitation-box, model-scope-comparison]
+      abstraction_level: advanced
+      prerequisites: [attention-only Transformers, residual stream, mechanistic interpretability]
+      distinctive_value: "Prevents the simplified circuit framework from being mistaken for a complete explanation of full Transformer behavior."
+      limitations: ["The paper's limitations are specific to its chosen toy-model framework and do not invalidate the value of the analytical decomposition."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current Q/K/V page does not explain the strong scope limitations of this mechanistic framework because it has not yet cited it."}
+      complementarity: {level: high, rationale: "Explicit limitations let the new equations be taught without overgeneralizing them."}
+      pedagogical_value: {level: high, rationale: "The scope statement is essential to responsible use of mechanistic-interpretability results."}
+      applicability: {level: high, rationale: "A concise caveat belongs immediately after the QK/OV and composition explanations."}
+      redundancy: {level: low, rationale: "The current page has general caution about attention maps but not this source-specific model boundary."}
+      evidence_quality: {level: high, rationale: "The authors explicitly state the simplifications and limitations throughout the paper."}
+    disposition: integrate
+    disposition_rationale: "Include the attention-only, depth and MLP limitations next to the new QK/OV/composition explanation."

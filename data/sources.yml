@@ -10904,3 +10904,47 @@ sources:
       pages: [fr/tokenization-strategies, en/tokenization-strategies, fr/text-data, en/text-data]
       concepts: [byte-level-encoding, byte-pair-encoding, pre-tokenization, tokenizer]
       audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+
+  - id: elhage-et-al-mathematical-framework-transformer-circuits-2021
+    title: "A Mathematical Framework for Transformer Circuits"
+    creators: ["Nelson Elhage", "Neel Nanda", "Catherine Olsson", "Tom Henighan", "Nicholas Joseph", "Ben Mann", "Amanda Askell", "Yuntao Bai", "Anna Chen", "Tom Conerly", "Nova DasSarma", "Dawn Drain", "Deep Ganguli", "Zac Hatfield-Dodds", "Danny Hernandez", "Andy Jones", "Jackson Kernion", "Liane Lovitt", "Kamal Ndousse", "Dario Amodei", "Tom Brown", "Jack Clark", "Jared Kaplan", "Sam McCandlish", "Chris Olah"]
+    source_type: paper
+    identifiers: {}
+    canonical_url: "https://transformer-circuits.pub/2021/framework/index.html"
+    publisher: "Anthropic / Transformer Circuits Thread"
+    publication_date: "2021-12-22"
+    updated_date: null
+    language: en
+    version: "Online research article, published 22 December 2021"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:self-attention, topic:large-language-models]
+      concept_ids: [self-attention, multi-head-attention, in-context-learning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [theory, mathematical-derivation, architecture, experiment]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-15"
+        status: partially-scanned
+        inspected_scope:
+          - "Official article metadata, abstract, summary, model simplifications, high-level architecture, residual-stream framing and independent/additive attention heads"
+          - "Attention as information movement; one-layer QK/OV decomposition; frozen-attention distinction; skip-trigram interpretation and stated interpretability limits"
+          - "Two-layer Q/K/V composition types, induction-head mechanism and the authors' scope statements"
+          - "Existing bilingual Q/K/V advanced page and the separate Olsson et al. (2022) source/extraction checked"
+        limitations:
+          - "The long article's technical appendices, all model-analysis tables and every linked supplementary resource were not exhaustively inspected."
+          - "The central framework studies zero-, one- and two-layer attention-only models; MLP layers are omitted, and biases/layer normalization are simplified or folded into adjacent weights."
+          - "The authors describe this as preliminary work and do not claim to have fully reverse-engineered large modern Transformers."
+          - "No linked code or experiments were retrieved or reproduced; no figure was copied and figure-specific reuse rights were not established."
+          - "The source is distinct from Olsson et al. (2022), *In-context Learning and Induction Heads*: shared authorship does not make the two papers the same source."
+    related:
+      pages: [fr/queries-keys-values-advanced, en/queries-keys-values-advanced]
+      concepts: [self-attention, multi-head-attention, in-context-learning]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
