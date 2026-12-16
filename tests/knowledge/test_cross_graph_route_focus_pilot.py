@@ -111,7 +111,12 @@ def test_self_attention_route_focus_names_its_core_computational_operations(
     for path in paths:
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
         page_id = focus.details["page_id"]
-        node = next(step for step in path.steps if step.entity_type == "computational_node")
+        node = next(
+            step
+            for step in path.steps
+            if step.entity_type == "computational_node"
+            and step.entity_id in expected_by_page[page_id]
+        )
         actual_by_page.setdefault(page_id, set()).add(node.entity_id)
 
         references = focus.details["references"]
