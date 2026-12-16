@@ -19,7 +19,9 @@ resources:
     referenced_by:
       - fr/gpt-config-walkthrough
       - en/gpt-config-walkthrough
-    concepts: []
+    concepts:
+      - transformer-block
+      - feed-forward-network
 
   - id: gpt-ops-module
     kind: implementation
@@ -38,7 +40,9 @@ resources:
     referenced_by:
       - fr/gpt-ops-walkthrough
       - en/gpt-ops-walkthrough
-    concepts: []
+    concepts:
+      - feed-forward-network
+      - normalization
 
   - id: transformer-block-module
     kind: implementation
@@ -64,6 +68,10 @@ resources:
       - value
       - causal-mask
       - contextualized-representation
+      - transformer-block
+      - feed-forward-network
+      - residual-connection
+      - normalization
 
   - id: gpt-model-module
     kind: implementation
@@ -88,6 +96,7 @@ resources:
       - contextualized-representation
       - output-projection
       - logits
+      - transformer-block
 
   - id: gpt-generation-module
     kind: implementation

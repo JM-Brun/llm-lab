@@ -977,11 +977,11 @@
       "skos:definition": [
         {
           "@language": "fr",
-          "@value": "État vectoriel dont la valeur dépend du token, de son contexte et des calculs du réseau."
+          "@value": "État vectoriel associé à une occurrence de token, calculé à partir de sa représentation initiale, de l'information positionnelle et du contexte accessible selon l'architecture du modèle."
         },
         {
           "@language": "en",
-          "@value": "Vector state whose value depends on the token, its context, and the network computation."
+          "@value": "Vector state associated with a token occurrence, computed from its initial representation, positional information, and the context accessible under the model architecture."
         }
       ],
       "skos:inScheme": {
@@ -1277,6 +1277,138 @@
         {
           "@language": "en",
           "@value": "Multi-head attention"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Unité répétée d'un Transformer qui transforme une séquence d'états cachés. Dans le GPT décodeur de référence, elle associe notamment auto-attention multi-têtes, réseau feed-forward position-wise, connexions résiduelles et normalisation ; l'ordre et les variantes dépendent de l'architecture."
+        },
+        {
+          "@language": "en",
+          "@value": "Repeated unit in a Transformer stack that transforms a sequence of hidden states. In the reference decoder-only GPT, it combines multi-head self-attention, a position-wise feed-forward network, residual connections, and normalization; ordering and variants depend on the architecture."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Bloc Transformer"
+        },
+        {
+          "@language": "en",
+          "@value": "Transformer block"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Sous-réseau non linéaire appliqué séparément à chaque position, avec les mêmes paramètres dans un bloc. Un MLP dense classique élargit chaque vecteur de d_model à d_ff puis revient à d_model ; il ne mélange pas directement les positions, même si son entrée peut déjà contenir du contexte agrégé par l'attention."
+        },
+        {
+          "@language": "en",
+          "@value": "Nonlinear subnetwork applied independently at each position, with the same parameters throughout a block. A classic dense MLP widens each vector from d_model to d_ff and projects back to d_model; it does not directly mix positions, even though its input may already contain context aggregated by attention."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Réseau feed-forward appliqué par position (MLP)"
+        },
+        {
+          "@language": "en",
+          "@value": "Position-wise feed-forward network (MLP)"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Chemin qui ajoute la sortie d'une sous-couche à son entrée au lieu de remplacer directement l'état transporté. Il fournit un chemin identité utile à la propagation de l'information et des gradients, sans garantir à lui seul leur stabilité ni préserver chaque composante."
+        },
+        {
+          "@language": "en",
+          "@value": "Path that adds a sublayer's output to its input instead of directly replacing the carried state. It provides an identity route useful for information and gradient propagation, without by itself guaranteeing their stability or preserving every component."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Connexion résiduelle"
+        },
+        {
+          "@language": "en",
+          "@value": "Residual connection"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/architectures-mechanisms"
+        }
+      ],
+      "llmlab:importance": "core",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Transformation des caractéristiques d'un état, par exemple LayerNorm ou RMSNorm, qui contrôle leur échelle sans mélanger les positions. Son placement par rapport aux connexions résiduelles varie selon les architectures."
+        },
+        {
+          "@language": "en",
+          "@value": "Transformation of a state's features, such as LayerNorm or RMSNorm, that controls their scale without mixing sequence positions. Its placement relative to residual connections varies across architectures."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Normalisation des activations"
+        },
+        {
+          "@language": "en",
+          "@value": "Activation normalization"
         }
       ]
     },
@@ -2246,11 +2378,11 @@
       "skos:definition": [
         {
           "@language": "fr",
-          "@value": "Stratégie qui fournit les tokens précédents observés comme contexte lors du calcul des prédictions d'entraînement, plutôt que les tokens générés par le modèle."
+          "@value": "Stratégie qui utilise les tokens précédents observés comme contexte lors du calcul des prédictions, plutôt que les tokens générés par le modèle ; elle est notamment utilisée pendant l'entraînement et permet aussi le scoring teacher-forced de séquences observées."
         },
         {
           "@language": "en",
-          "@value": "Strategy that supplies observed previous tokens as context when computing training predictions, rather than tokens generated by the model."
+          "@value": "Strategy that uses observed previous tokens as context when computing predictions, rather than tokens generated by the model; it is used notably during training and also supports teacher-forced scoring of observed sequences."
         }
       ],
       "skos:inScheme": {
@@ -3640,7 +3772,7 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/domain/probabilistic-foundations-training"
         }
       ],
-      "llmlab:importance": "supporting",
+      "llmlab:importance": "core",
       "skos:definition": [
         {
           "@language": "fr",
@@ -4467,6 +4599,177 @@
       ]
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/heaps-law",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/probabilistic-foundations-training"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/text-tokenization"
+        }
+      ],
+      "llmlab:importance": "supporting",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Régularité empirique décrivant la croissance du nombre de types lexicaux distincts V(N) en fonction du nombre d'occurrences lexicales N, souvent approchée sur une plage donnée par V(N) ≈ K N^{β_H}, avec 0 < β_H < 1 dans le régime sous-linéaire usuel. L'exposant dépend du corpus, des unités et du régime observé ; la loi décrit la croissance du vocabulaire et non la fréquence d'un type en fonction de son rang."
+        },
+        {
+          "@language": "en",
+          "@value": "Empirical regularity describing the growth in the number of distinct lexical types V(N) as a function of lexical occurrences N, often approximated over a given range by V(N) ≈ K N^{β_H}, with 0 < β_H < 1 in the usual sublinear regime. The exponent depends on the corpus, counted units and observed regime; the law describes vocabulary growth, not a type's frequency as a function of rank."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Loi de Heaps"
+        },
+        {
+          "@language": "en",
+          "@value": "Heaps' law"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/lexical-richness",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/probabilistic-foundations-training"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/text-tokenization"
+        }
+      ],
+      "llmlab:importance": "supporting",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Objet d'analyse portant sur la variété des formes lexicales observées dans un texte ou un corpus. Il ne se confond ni avec la fréquence d'une forme selon son rang (Zipf), ni avec le seul nombre de types distincts observés à une taille donnée ; toute mesure doit préciser l'unité et le protocole de comparaison, notamment la longueur."
+        },
+        {
+          "@language": "en",
+          "@value": "An object of analysis concerning the variety of lexical forms observed in a text or corpus. It is distinct from a form's frequency as a function of rank (Zipf) and from the raw number of distinct types observed at one sample size; any measure must specify the counted unit and comparison protocol, especially text length."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Richesse lexicale"
+        },
+        {
+          "@language": "en",
+          "@value": "Lexical richness"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/mathematical-tools-geometry"
+        }
+      ],
+      "llmlab:importance": "supporting",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Opération qui associe à deux vecteurs réels de même dimension la somme des produits de leurs composantes correspondantes. Dans les coordonnées usuelles, elle définit le produit intérieur euclidien ; elle ne désigne pas toute forme abstraite de produit intérieur."
+        },
+        {
+          "@language": "en",
+          "@value": "Operation that maps two real vectors of the same dimension to the sum of the products of their corresponding components. In standard coordinates, it defines the Euclidean inner product; it does not denote every abstract form of inner product."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Produit scalaire"
+        },
+        {
+          "@language": "en",
+          "@value": "Dot product"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cosine-similarity",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/mathematical-tools-geometry"
+        }
+      ],
+      "llmlab:importance": "supporting",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Mesure l'alignement angulaire de deux vecteurs non nuls en rapportant leur produit scalaire euclidien au produit de leurs normes euclidiennes. Elle neutralise l'effet de l'échelle positive des vecteurs et ne constitue pas, à elle seule, une mesure de similarité sémantique."
+        },
+        {
+          "@language": "en",
+          "@value": "Measures the angular alignment of two non-zero vectors by dividing their Euclidean dot product by the product of their Euclidean norms. It is invariant to positive rescaling of the vectors and is not, by itself, a measure of semantic similarity."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Similarité cosinus"
+        },
+        {
+          "@language": "en",
+          "@value": "Cosine similarity"
+        }
+      ]
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/scaling-laws",
+      "@type": "skos:Concept",
+      "dcterms:subject": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/domain/scale-research"
+        }
+      ],
+      "llmlab:importance": "supporting",
+      "skos:definition": [
+        {
+          "@language": "fr",
+          "@value": "Régularités empiriques reliant, dans des régimes expérimentaux déterminés, les ressources d'entraînement — notamment paramètres, données et calcul — à une mesure de performance telle que la perte. Leur portée dépend du protocole et ne constitue ni une loi universelle ni une relation causale au-delà du domaine étudié."
+        },
+        {
+          "@language": "en",
+          "@value": "Empirical regularities relating training resources — notably parameters, data, and compute — to a performance measure such as loss within specified experimental regimes. Their scope depends on the protocol; they are neither universal laws nor causal relationships beyond the studied domain."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/scheme/concepts"
+      },
+      "skos:prefLabel": [
+        {
+          "@language": "fr",
+          "@value": "Lois d'échelle"
+        },
+        {
+          "@language": "en",
+          "@value": "Scaling laws"
+        }
+      ]
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/advent-calendar-story-day-01.html",
       "@type": [
         "schema:WebPage",
@@ -4475,17 +4778,41 @@
       "llmlab:editorialLevel": "overview",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/heaps-law"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/lexical-richness"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/word-frequency-distribution"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law"
         }
       ],
-      "schema:abstract": "Build a small corpus, distinguish types from occurrences, read a rank-frequency relation, and avoid overinterpretation.",
-      "schema:description": "Introduces the counting units, builds a rank-frequency distribution, interprets Zipf’s law and its limitations, and moves variants, comparative data, history, and extended applications to a companion deep dive.",
+      "schema:abstract": "Understand the quantitative shape of rank-frequency decline, why a miniature corpus cannot estimate the exponent, and how to interpret empirical comparisons cautiously.",
+      "schema:description": "Introduces counting units, builds a rank-frequency distribution, interprets the exponent, compares curves with published results, and distinguishes marginal frequency from conditional prediction; opens onto separate deep dives on lexical growth (Heaps) and lexical-diversity measurement.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "deep-dive",
-      "schema:name": "Why does the word “I” appear so often?"
+      "schema:name": "From lexical frequencies to Zipf’s law"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/attention-score-scaling.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product"
+        }
+      ],
+      "schema:abstract": "Readers should be able to derive the order of magnitude sqrt(d_k) for the standard deviation of raw scores, explain why dividing by sqrt(d_k) brings variance close to one in the simplified model, and state what this argument does not guarantee for learned projections.",
+      "schema:description": "Develops the rationale for the 1/sqrt(d_k) factor in scaled dot-product attention: dot-product variance under component-independence assumptions, a reproducible Gaussian simulation, the effect of score spread on softmax concentration and its gradients, and the limits of the simplified model; does not repeat the full attention computation, the causal constraint, or multi-head architecture.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Why scale attention scores?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/causal-masking.html",
@@ -4584,6 +4911,24 @@
       "schema:name": "Context engineering"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/en/context-engineering-exercises.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
+        }
+      ],
+      "schema:abstract": "Readers should distinguish context components, identify context failures, and propose controlled evaluations.",
+      "schema:description": "Provides applied scenarios and answer criteria without repeating the conceptual lesson.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercises — Context engineering"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/contextualized-representations.html",
       "@type": [
         "schema:WebPage",
@@ -4600,6 +4945,36 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Why can the same token have different contextualized representations?"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/contextualized-representations-advanced.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ],
+      "schema:abstract": "Formalize which positions may contribute to a hidden state, distinguish causal decoders from bidirectional encoders, explain Transformer sublayers, and critically interpret empirical findings about contextuality, representation geometry, and information decoded across layers.",
+      "schema:description": "Deepens contextualization after the initial lookup: positional handling, accessible positions, Transformer-block dependencies, self-attention and MLP, the residual stream, normalization, empirical studies of contextuality, and layer probing.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Contextualized representations: dependencies across positions and layers"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/corpus-preparation.html",
@@ -4621,6 +4996,27 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "guided-build",
       "schema:name": "Preparing a corpus for pretraining"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/cosine-similarity.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/cosine-similarity"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product"
+        }
+      ],
+      "schema:abstract": "Compute and interpret cosine similarity, explain what vector normalization removes, identify conditions that can distort rankings, and design task-specific checks rather than assuming cosine directly measures meaning.",
+      "schema:description": "Examines cosine similarity as angular alignment between non-zero representation vectors, including normalization assumptions, anisotropy, hubness, nearest-neighbour effects, and task-dependent metric choice. It distinguishes geometric similarity from semantic equivalence and does not treat a high score as evidence of relevance or truth.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Does cosine similarity measure semantic similarity?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/cross-attention.html",
@@ -4706,14 +5102,17 @@
       "llmlab:editorialLevel": "core",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/cosine-similarity"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id"
         }
       ],
-      "schema:abstract": "Given an ID, find the row of its initial embedding and explain why neighboring IDs do not determine vector proximity.",
-      "schema:description": "Shows how an ID indexes a learned row of the embedding matrix.",
+      "schema:abstract": "Given an ID sequence, retrieve the selected rows and vectors in order, explain why repeated IDs share the same vector with a fixed table, and place lookup before positional processing and contextualization.",
+      "schema:description": "Traces an ID sequence through lookup: sequence position, ID, selected row, and resulting initial vector. Distinguishes this result from positional processing and contextualized states.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "From token IDs to vectors: embeddings"
@@ -4783,42 +5182,6 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "exercise-collection",
       "schema:name": "Zipf’s law exercises"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/context-engineering.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
-        }
-      ],
-      "schema:abstract": "Readers should distinguish context components, identify context failures, and propose controlled evaluations.",
-      "schema:description": "Provides applied scenarios and answer criteria without repeating the conceptual lesson.",
-      "schema:inLanguage": "en",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercises — Context engineering"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/in-context-learning.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
-        }
-      ],
-      "schema:abstract": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
-      "schema:description": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
-      "schema:inLanguage": "en",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercises — In-context learning"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/experimental-evaluation.html",
@@ -4972,6 +5335,24 @@
       "schema:name": "Gradients: connecting loss to parameters"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/en/heaps-law-deep-dive.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/heaps-law"
+        }
+      ],
+      "schema:abstract": "Understand what Heaps’ law measures and why any relation between its parameters and Zipf’s depends on precise assumptions.",
+      "schema:description": "Defines V(N), K and β_H; distinguishes lexical growth from rank-frequency distribution; examines the asymptotic link under independent sampling, its assumptions, finite-size effects and counterexamples.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Heaps’ law: how vocabulary grows"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/in-context-learning.html",
       "@type": [
         "schema:WebPage",
@@ -4988,6 +5369,24 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "In-context learning"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/in-context-learning-exercises.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
+        }
+      ],
+      "schema:abstract": "Check understanding, apply the concepts, and make the reasoning explicit through this lesson’s questions and exercises.",
+      "schema:description": "Collects the questions, exercises, and worked answers for the corresponding lesson without duplicating its conceptual explanation.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercises — In-context learning"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/jepa-platonic-representation.html",
@@ -5058,11 +5457,29 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id"
         }
       ],
-      "schema:abstract": "Explain why an integer identifier is not enough to represent a token for neural computation, distinguish a lookup address from a learned vector, and connect initial representations to contextualized states.",
-      "schema:description": "Explains why neural networks use numerical objects to process language, what learned vectors make computable, and why representations are subsequently context-dependent. Concrete tokenization, detailed lookup, vector geometry, and Transformer mechanisms remain in their dedicated lessons.",
+      "schema:abstract": "Explain why language must be represented by mathematical objects a network can manipulate, distinguish vocabulary, sequence and hidden-stream dimensions, and show what must be adapted when a representation contract changes.",
+      "schema:description": "Explains why neural networks use numerical objects to process language, distinguishes IDs, initial embeddings and contextualized states, and provides a map of dimensions and dependencies across the text-to-logits path. Concrete tokenization, detailed lookup, vector geometry, tensor derivations and Transformer mechanisms remain in their dedicated lessons.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-bridge",
       "schema:name": "Why represent language numerically?"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/lexical-richness-deep-dive.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/lexical-richness"
+        }
+      ],
+      "schema:abstract": "Avoid confusing rank-frequency distribution with lexical richness, and understand why a diversity measure must be interpreted with text length and protocol in view.",
+      "schema:description": "Clarifies the lexical quantities involved in the Zipf discussion; defines the type-token ratio in its corpus-linguistic sense, explains its size dependence, and situates empirical associations between Zipf–Mandelbrot parameters, vocabulary and stylistic indicators.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Lexical richness: what is actually measured?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/likelihood.html",
@@ -5310,11 +5727,29 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
         }
       ],
-      "schema:abstract": "Explain why order must be represented, distinguish position from causal visibility, and locate the main insertion points.",
-      "schema:description": "Introduces the role of positional information and locates absolute encodings and relative mechanisms in the computation. RoPE derivations and sinusoidal properties belong in the deep dives.",
+      "schema:abstract": "Understand why position must be represented, recognize the main families, and reconstruct a simple sinusoidal encoding without conflating position with attention mechanisms.",
+      "schema:description": "Core lesson: why an order signal is needed, the distinction between absolute positions and relative relations, and a small worked example of absolute sinusoidal encoding. Relative variants and their insertion points remain in Deepen.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Positional encoding: giving tokens an order"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/positional-encoding-mechanisms.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
+        }
+      ],
+      "schema:abstract": "Classify positional mechanisms, locate their intervention in attention computation, and avoid conflating absolute position, relative distance, and causal visibility.",
+      "schema:description": "Comparative deep dive: learned absolute embeddings, Shaw relative representations, T5 and ALiBi relative biases, RoPE rotations, NoPE approaches, and the distinction from causal masking. Detailed sinusoidal and RoPE derivations remain on their dedicated pages.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Positional mechanisms: comparing the approaches"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/post-training.html",
@@ -5385,7 +5820,7 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/value"
         }
       ],
-      "schema:abstract": "Predict what changing the values can affect in an attention head when queries, keys and the mask stay fixed.",
+      "schema:abstract": "Explain why self-attention projects the block input into Q, K, and V; distinguish compatibility computation (Q/K) from aggregated content (V); and predict the effects of changing one projection in isolation.",
       "schema:description": "Distinguishes three learned projections of a block state and their roles in one self-attention head.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
@@ -5440,6 +5875,24 @@
       "schema:name": "Review — Predictive entropy"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/en/rope.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
+        }
+      ],
+      "schema:abstract": "Readers should be able to derive relative-offset dependence for one coordinate pair, locate rotations in Q/K computation, and identify implementation and evaluation choices that condition long-sequence behaviour.",
+      "schema:description": "Deepens Rotary Position Embedding: pairwise coordinate rotations, relative-offset dependence of the dot product, implementation conventions, and extrapolation limits; it does not repeat the general introduction to positional information.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "RoPE: geometry, derivation, and limitations"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/scaled-dot-product-attention.html",
       "@type": [
         "schema:WebPage",
@@ -5455,6 +5908,9 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/causal-mask"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/key"
@@ -5478,11 +5934,29 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/value"
         }
       ],
-      "schema:abstract": "Compute an attention output on a small example and explain what scaling does before softmax.",
+      "schema:abstract": "Explain and reconstruct one attention row — scores, scaling, masking, softmax, and aggregation — and justify the shapes and normalization of its intermediate quantities.",
       "schema:description": "Traces one attention row from Q–K comparisons to a weighted combination of values.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Scaled dot-product attention"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/scaling-laws.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/scaling-laws"
+        }
+      ],
+      "schema:abstract": "Readers should be able to explain what scaling laws describe, why parameter count alone does not characterize scale, and why an empirical relationship does not define a universal boundary between LLMs and other models.",
+      "schema:description": "Introduces empirical scaling laws for language models, relationships between parameter count, data, compute, and loss, and limits to extrapolation; does not establish a universal threshold defining an LLM.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "concept-lesson",
+      "schema:name": "Scaling laws: parameters, data, and compute"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/score-centering.html",
@@ -5519,6 +5993,24 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "Score centering in off-policy LLM reinforcement learning"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/en/sinusoidal-positional-encoding.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
+        }
+      ],
+      "schema:abstract": "Readers should be able to reconstruct the formula, explain multi-scale frequencies, derive the transformation associated with a fixed offset, implement the signal, and distinguish mathematical extrapolation from model generalization.",
+      "schema:description": "Deepens only the fixed, absolute sinusoidal encoding from Vaswani et al.: frequency schedule, wavelengths, paired representation, linear-shift property, positional similarity, implementation, and extrapolation limits. Does not repeat the general introduction to positional information or the RoPE derivation.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Sinusoidal positional encodings: frequencies, geometry, and limits"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/surprisal-information-content.html",
@@ -5662,7 +6154,7 @@
         }
       ],
       "schema:abstract": "Readers should be able to describe major segmentation strategies, compare their assumptions and trade-offs, explain why tokens and IDs depend on the tokenizer and its version, and demonstrate the limits of whitespace-only splitting.",
-      "schema:description": "Compares segmentation units and tokenization algorithm families—including BPE, WordPiece, and unigram—and their coverage, sequence-length, and cost trade-offs; assumes the input is already represented as text and stops before embedding lookup.",
+      "schema:description": "Compares segmentation units and tokenization algorithm families—including BPE, WordPiece, and unigram—and their coverage, sequence-length, and cost trade-offs; also treats offsets as an application-level alignment mechanism to source text, not as an algorithm family; assumes the input is already represented as text and stops before embedding lookup.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "Tokenization strategies: granularity, algorithms, and trade-offs"
@@ -5686,7 +6178,7 @@
         }
       ],
       "schema:abstract": "Evaluate vocabulary and sequence trade-offs, build a reproducible comparison, and make a constrained design decision without conflating representation cost, system cost, and downstream quality.",
-      "schema:description": "Explains trade-offs between vocabulary size, sequence length, model cost, and training budgets; builds a reproducible comparison and a constrained design decision, then links to detailed empirical findings.",
+      "schema:description": "Evaluates the trade-off between representation length, vocabulary size, training and inference costs, and downstream quality; compares budgets and metrics with their denominators, then builds a constrained comparison protocol and decision. Detailed multilingual empirical findings remain in the dedicated deep dive.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "Designing and evaluating a tokenizer"
@@ -5758,12 +6250,45 @@
       "schema:name": "The training loop: from gradients to a trained model"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/en/transformer.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ],
+      "schema:abstract": "Trace representations to logits, explain what a Transformer block repeats, and distinguish network computation from generation of the next token.",
+      "schema:description": "Introduces the decoder-only GPT computation flow, the general role of repeated blocks, and the boundary between the forward pass and decoding.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "system-overview",
+      "schema:name": "The Transformer in a GPT: architecture and computation"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/en/transformer-architectures.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
       ],
-      "llmlab:editorialLevel": "core",
+      "llmlab:editorialLevel": "advanced",
       "schema:about": [
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/causal-mask"
@@ -5773,9 +6298,9 @@
         }
       ],
       "schema:abstract": "Readers should be able to compare encoder-only, encoder–decoder, and decoder-only models, explain bidirectional, causal, and cross-attention, and keep architecture, objective, and task distinct.",
-      "schema:description": "Optional comparison resource: presents the three Transformer configurations by context visibility, information flow, and attention mechanisms; distinguishes architecture, training objective, and task, then states the limits of this classification.",
+      "schema:description": "Comparative deep dive into the three Transformer configurations — encoder-only, encoder–decoder, and decoder-only — by context visibility, information flow, and attention mechanisms; distinguishes architecture, training objective, and task, then states the limits of this classification.",
       "schema:inLanguage": "en",
-      "schema:learningResourceType": "concept-lesson",
+      "schema:learningResourceType": "deep-dive",
       "schema:name": "Transformer architectures: encoder, encoder–decoder, and decoder"
     },
     {
@@ -5787,7 +6312,19 @@
       "llmlab:editorialLevel": "applied",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
         }
       ],
       "schema:abstract": "Readers should be able to trace a shape through the block, explain Q/K/V/O projections and residual paths, then distinguish K/V sharing, latent compression, and restrictions on attended positions.",
@@ -5795,27 +6332,6 @@
       "schema:inLanguage": "en",
       "schema:learningResourceType": "guided-build",
       "schema:name": "Guided tour: the Transformer block (`transformer_block.py`)"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/en/transformer.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "overview",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
-        },
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
-        }
-      ],
-      "schema:abstract": "Trace representations to logits, explain what a Transformer block repeats, and distinguish network computation from generation of the next token.",
-      "schema:description": "Introduces the decoder-only GPT computation flow, the general role of repeated blocks, and the boundary between the forward pass and decoding.",
-      "schema:inLanguage": "en",
-      "schema:learningResourceType": "system-overview",
-      "schema:name": "The Transformer in a GPT: architecture and computation"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/en/unicode-text.html",
@@ -5881,12 +6397,12 @@
       "schema:name": "Kolmogorov Complexity, AIXI, and the Limits of Computation"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/advent-calendar-story-day-01.html",
+      "@id": "https://jm-brun.github.io/llm-lab/en/zipf-law-deep-dive.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
       ],
-      "llmlab:editorialLevel": "overview",
+      "llmlab:editorialLevel": "advanced",
       "schema:about": [
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/word-frequency-distribution"
@@ -5895,11 +6411,56 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law"
         }
       ],
-      "schema:abstract": "Construire un petit corpus, distinguer types et occurrences, lire une relation rang-fréquence et éviter les interprétations abusives.",
-      "schema:description": "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète la loi de Zipf et ses limites ; renvoie les variantes, données comparatives, histoire et applications détaillées vers un approfondissement.",
+      "schema:abstract": "Interpret empirical results without overgeneralizing and connect rank-frequency statistics to practical uses.",
+      "schema:description": "Collects mathematical extensions, comparative empirical findings, sample-size effects, estimation stability, historical milestones, and uses in corpus analysis, information retrieval, and model studies.",
+      "schema:inLanguage": "en",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Beyond Zipf’s law: data, uses, and limits"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/advent-calendar-story-day-01.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/heaps-law"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/lexical-richness"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/word-frequency-distribution"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law"
+        }
+      ],
+      "schema:abstract": "Comprendre la forme quantitative de la décroissance rang-fréquence, savoir pourquoi un corpus miniature ne permet pas d'estimer l'exposant et interpréter prudemment les comparaisons empiriques.",
+      "schema:description": "Introduit les unités de comptage, construit une distribution rang-fréquence, interprète l’exposant, confronte les courbes à des résultats publiés et distingue fréquence marginale et prédiction conditionnelle ; ouvre vers deux approfondissements distincts sur la croissance lexicale (Heaps) et la mesure de la diversité lexicale.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "deep-dive",
-      "schema:name": "Pourquoi le mot « je » revient-il si souvent ?"
+      "schema:name": "Des fréquences lexicales à la loi de Zipf"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/attention-score-scaling.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product"
+        }
+      ],
+      "schema:abstract": "Le lecteur doit pouvoir dériver l'ordre de grandeur √dk de l'écart-type des scores bruts, expliquer pourquoi la division par √dk ramène la variance proche de l'unité dans le modèle simplifié, et énoncer ce que ce raisonnement ne garantit pas pour des projections apprises.",
+      "schema:description": "Approfondit la justification du facteur 1/√dk de l'attention à produit scalaire : variance des produits scalaires sous hypothèses d'indépendance des composantes, simulation gaussienne reproductible, effet des écarts de scores sur la concentration du softmax et ses gradients et limites du modèle simplifié ; ne reprend ni le calcul complet de l'attention, ni la contrainte causale, ni l'architecture multi-tête.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Pourquoi mettre les scores d'attention à l'échelle ?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/causal-masking.html",
@@ -5998,6 +6559,24 @@
       "schema:name": "Ingénierie du contexte (context engineering)"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/context-engineering-exercises.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
+        }
+      ],
+      "schema:abstract": "Le lecteur doit savoir distinguer les composantes d'un contexte, repérer ses défauts et proposer une évaluation contrôlée.",
+      "schema:description": "Propose des mises en situation et critères de correction sans répéter la leçon conceptuelle.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercices — Ingénierie du contexte"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/contextualized-representations.html",
       "@type": [
         "schema:WebPage",
@@ -6014,6 +6593,36 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Pourquoi un même token peut-il avoir plusieurs représentations contextualisées ?"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/contextualized-representations-advanced.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ],
+      "schema:abstract": "Formaliser quelles positions peuvent contribuer à un état caché, distinguer décodeur causal et encodeur bidirectionnel, expliquer les sous-couches et interpréter avec prudence les résultats empiriques sur la contextualité, la géométrie et les informations décodables entre couches.",
+      "schema:description": "Approfondit la contextualisation après le lookup initial : traitement positionnel, positions accessibles, dépendances d'un bloc Transformer, rôles du MLP et de l'auto-attention, flux résiduel, normalisation, études empiriques de contextualité et probing des couches.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Représentations contextualisées : dépendances entre positions et couches"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/corpus-preparation.html",
@@ -6035,6 +6644,27 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "guided-build",
       "schema:name": "Préparer un corpus pour le préentraînement"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/cosine-similarity.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/cosine-similarity"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product"
+        }
+      ],
+      "schema:abstract": "Calculer et interpréter une similarité cosinus, expliquer quelle information la normalisation des vecteurs retire, repérer les conditions qui peuvent déformer les classements et concevoir des vérifications adaptées à la tâche plutôt que de supposer que le cosinus mesure directement le sens.",
+      "schema:description": "Étudie la similarité cosinus comme alignement angulaire entre vecteurs de représentation non nuls, avec les hypothèses de normalisation, l’anisotropie, le hubness, les effets sur les plus proches voisins et le choix de métrique selon la tâche. Elle distingue proximité géométrique et équivalence sémantique, sans traiter un score élevé comme une preuve de pertinence ou de vérité.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "La similarité cosinus mesure-t-elle la similarité sémantique ?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/cross-attention.html",
@@ -6120,14 +6750,17 @@
       "llmlab:editorialLevel": "core",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/cosine-similarity"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id"
         }
       ],
-      "schema:abstract": "Pour un ID donné, retrouver la ligne du plongement initial et expliquer pourquoi les IDs voisins ne déterminent pas la proximité des vecteurs.",
-      "schema:description": "Montre comment un ID indexe une ligne apprise de la matrice de plongements.",
+      "schema:abstract": "Pour une séquence d’IDs, retrouver dans l’ordre les lignes et vecteurs lus, expliquer pourquoi deux occurrences du même ID partagent le même vecteur à table fixée, et situer le lookup avant le traitement positionnel et la contextualisation.",
+      "schema:description": "Suit le lookup d’une séquence d’IDs : position dans la séquence, identifiant, ligne lue et vecteur initial obtenu. Distingue ce résultat du traitement positionnel et des états contextualisés.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Des identifiants aux vecteurs : les embeddings"
@@ -6218,42 +6851,6 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "exercise-collection",
       "schema:name": "Exercices — Loi de Zipf"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/context-engineering.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/context-engineering"
-        }
-      ],
-      "schema:abstract": "Le lecteur doit savoir distinguer les composantes d'un contexte, repérer ses défauts et proposer une évaluation contrôlée.",
-      "schema:description": "Propose des mises en situation et critères de correction sans répéter la leçon conceptuelle.",
-      "schema:inLanguage": "fr",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercices — Ingénierie du contexte"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/in-context-learning.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "applied",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
-        }
-      ],
-      "schema:abstract": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
-      "schema:description": "Regroupe les questions, exercices et corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle.",
-      "schema:inLanguage": "fr",
-      "schema:learningResourceType": "exercise-hub",
-      "schema:name": "Exercices — Apprentissage en contexte"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/generation.html",
@@ -6386,6 +6983,24 @@
       "schema:name": "Gradients : relier la perte aux paramètres"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/heaps-law-deep-dive.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/heaps-law"
+        }
+      ],
+      "schema:abstract": "Comprendre ce que mesure la loi de Heaps et pourquoi la relation entre ses paramètres et ceux de Zipf dépend d'hypothèses précises.",
+      "schema:description": "Définit V(N), K et β_H ; distingue croissance lexicale et distribution rang-fréquence ; examine le lien asymptotique sous échantillonnage indépendant, ses hypothèses, les effets de taille finie et les contre-exemples.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "La loi de Heaps : comment le vocabulaire grandit"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/in-context-learning.html",
       "@type": [
         "schema:WebPage",
@@ -6402,6 +7017,24 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Apprentissage en contexte (in-context learning)"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/in-context-learning-exercises.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "applied",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/in-context-learning"
+        }
+      ],
+      "schema:abstract": "Vérifier la compréhension, appliquer les notions et expliciter le raisonnement à partir des questions et exercices de cette leçon.",
+      "schema:description": "Regroupe les questions, exercices et corrigés de la leçon correspondante, sans dupliquer son explication conceptuelle.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "exercise-hub",
+      "schema:name": "Exercices — Apprentissage en contexte"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/jepa-platonic-representation.html",
@@ -6472,11 +7105,29 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id"
         }
       ],
-      "schema:abstract": "Expliquer pourquoi un identifiant entier ne suffit pas à représenter un token pour le calcul neuronal, distinguer l'adresse de lookup du vecteur appris, et relier les représentations initiales aux états contextualisés.",
-      "schema:description": "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, ce que les vecteurs appris rendent calculable et pourquoi les représentations dépendent ensuite du contexte. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle et les mécanismes du Transformer restent dans leurs leçons dédiées.",
+      "schema:abstract": "Expliquer pourquoi le langage doit être représenté par des objets mathématiques manipulables, distinguer les dimensions du vocabulaire, de la séquence et du flux caché, et montrer ce qui doit être adapté lorsqu'un contrat de représentation change.",
+      "schema:description": "Explique pourquoi les réseaux neuronaux utilisent des objets numériques pour traiter le langage, distingue ID, embedding initial et état contextualisé, et donne une carte des dimensions et dépendances de la chaîne texte → logits. La tokenisation concrète, le lookup détaillé, la géométrie vectorielle, les dérivations de tenseurs et les mécanismes du Transformer restent dans leurs leçons dédiées.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-bridge",
       "schema:name": "Pourquoi représenter le langage numériquement ?"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/lexical-richness-deep-dive.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/lexical-richness"
+        }
+      ],
+      "schema:abstract": "Éviter de confondre distribution rang-fréquence et richesse lexicale, et comprendre pourquoi une mesure de diversité doit être interprétée en tenant compte de la longueur et du protocole.",
+      "schema:description": "Clarifie les quantités lexicales mobilisées dans l'étude de Zipf ; définit le rapport type-token dans son sens linguistique, explique sa dépendance à la taille et situe les associations empiriques entre paramètres de Zipf–Mandelbrot, vocabulaire et indicateurs stylistiques.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Richesse lexicale : que mesure-t-on vraiment ?"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/llm-computational-complexity.html",
@@ -6694,11 +7345,29 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
         }
       ],
-      "schema:abstract": "Expliquer pourquoi l’ordre doit être représenté, distinguer position et visibilité causale, et situer les principaux points d’injection.",
-      "schema:description": "Présente le rôle de l’information positionnelle et situe les encodages absolus et mécanismes relatifs dans le calcul. La dérivation de RoPE et les propriétés des sinusoïdes sont réservées aux approfondissements.",
+      "schema:abstract": "Comprendre pourquoi la position doit être représentée, reconnaître les grandes familles et reconstruire un encodage sinusoïdal simple sans confondre position et mécanisme d'attention.",
+      "schema:description": "Leçon centrale : nécessité d'un signal d'ordre, distinction entre positions absolues et relations relatives, puis exemple calculé d'encodage absolu sinusoïdal en petite dimension. Les variantes relatives et leurs points d'injection restent dans Deepen.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Encodage positionnel : donner un ordre aux tokens"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/positional-encoding-mechanisms.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
+        }
+      ],
+      "schema:abstract": "Classer les mécanismes positionnels, localiser leur intervention dans l'attention et éviter de confondre position absolue, distance relative et visibilité causale.",
+      "schema:description": "Approfondissement comparatif : embeddings absolus appris, représentations relatives de Shaw, biais relatifs de T5 et ALiBi, rotations RoPE, approches NoPE et distinction avec le masque causal. Les dérivations détaillées de l'encodage sinusoïdal et de RoPE restent dans leurs pages dédiées.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Mécanismes positionnels : comparaison des approches"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/post-training.html",
@@ -6769,7 +7438,7 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/value"
         }
       ],
-      "schema:abstract": "Prédire ce qu’un changement des valeurs peut modifier dans une tête d’attention lorsque requêtes, clés et masque restent fixes.",
+      "schema:abstract": "Expliquer pourquoi l’auto-attention projette l’état d’entrée du bloc en Q, K et V, distinguer la compatibilité (Q/K) du contenu agrégé (V), et prévoir les effets d’une modification isolée de projection.",
       "schema:description": "Distingue les trois projections apprises d’un état de bloc et leur rôle dans une tête d’auto-attention.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
@@ -6824,6 +7493,24 @@
       "schema:name": "Révision — Entropie prédictive"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/rope.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
+        }
+      ],
+      "schema:abstract": "Le lecteur doit pouvoir dériver la dépendance au décalage relatif pour une paire de coordonnées, situer les rotations dans le calcul Q/K et identifier les choix d'implémentation et d'évaluation qui conditionnent le comportement à longue séquence.",
+      "schema:description": "Approfondit Rotary Position Embedding : représentation des rotations par paires de coordonnées, dépendance du produit scalaire au décalage relatif, conventions d'implémentation et limites d'extrapolation ; ne reprend pas l'introduction générale à l'information positionnelle.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "RoPE : géométrie, dérivation et limites"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/scaled-dot-product-attention.html",
       "@type": [
         "schema:WebPage",
@@ -6839,6 +7526,9 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/causal-mask"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/key"
@@ -6862,11 +7552,29 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/value"
         }
       ],
-      "schema:abstract": "Calculer une sortie d’attention sur un petit exemple et expliquer l’effet de la mise à l’échelle avant le softmax.",
+      "schema:abstract": "Expliquer et reconstruire le calcul d’une ligne d’attention — scores, mise à l’échelle, masque, softmax et agrégation — et justifier les dimensions et la normalisation des intermédiaires.",
       "schema:description": "Suit le calcul d’une ligne d’attention, de la comparaison Q–K aux valeurs pondérées.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "Attention à produit scalaire mise à l'échelle"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/scaling-laws.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/scaling-laws"
+        }
+      ],
+      "schema:abstract": "Le lecteur doit pouvoir expliquer ce que décrivent les lois d'échelle, pourquoi le nombre de paramètres ne suffit pas à caractériser l'échelle et pourquoi une relation empirique ne définit pas une frontière universelle entre LLM et autres modèles.",
+      "schema:description": "Présente les lois d'échelle empiriques des modèles de langage, les relations entre nombre de paramètres, quantité de données, calcul et perte, ainsi que les limites de leur extrapolation ; ne fixe aucun seuil définissant universellement un LLM.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "concept-lesson",
+      "schema:name": "Lois d'échelle : paramètres, données et calcul"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/score-centering.html",
@@ -6903,6 +7611,24 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "Centrage du score en apprentissage par renforcement hors politique"
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/sinusoidal-positional-encoding.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/positional-encoding"
+        }
+      ],
+      "schema:abstract": "Le lecteur doit pouvoir reconstruire la formule, expliquer le rôle des fréquences multi-échelles, dériver la transformation associée à un décalage fixe, implémenter le signal et distinguer extrapolation mathématique et généralisation du modèle.",
+      "schema:description": "Approfondit exclusivement l’encodage absolu sinusoïdal fixe de Vaswani et al. : calendrier de fréquences, longueurs d’onde, représentation par paires, propriété de décalage linéaire, similarité positionnelle, implémentation et limites d’extrapolation. Ne reprend pas l’introduction générale à l’information positionnelle ni la dérivation de RoPE.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Encodages positionnels sinusoïdaux : fréquences, géométrie et limites"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/surprisal-information-content.html",
@@ -7046,7 +7772,7 @@
         }
       ],
       "schema:abstract": "Le lecteur doit pouvoir décrire le principe des principales stratégies de segmentation, comparer leurs hypothèses et compromis, expliquer pourquoi les tokens et IDs dépendent du tokenizer et de sa version, et montrer les limites d’un découpage fondé uniquement sur les espaces.",
-      "schema:description": "Compare les unités de segmentation et les familles d’algorithmes de tokenisation — notamment BPE, WordPiece et unigramme — ainsi que leurs compromis de couverture, longueur et coût ; suppose la chaîne d’entrée déjà représentée en texte et s’arrête avant le lookup des embeddings.",
+      "schema:description": "Compare les unités de segmentation et les familles d’algorithmes de tokenisation — notamment BPE, WordPiece et unigramme — ainsi que leurs compromis de couverture, longueur et coût ; traite aussi les offsets comme un mécanisme d’alignement applicatif vers le texte source, non comme une famille d’algorithmes ; suppose la chaîne d’entrée déjà représentée en texte et s’arrête avant le lookup des embeddings.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "Stratégies de tokenisation : granularité, algorithmes et compromis"
@@ -7070,7 +7796,7 @@
         }
       ],
       "schema:abstract": "Évaluer un choix de tokenizer en reliant taille du vocabulaire, longueur, coûts et usages ; construire une comparaison reproductible sans confondre métriques intrinsèques et qualité en aval.",
-      "schema:description": "Explique les compromis entre taille du vocabulaire, longueur des séquences, coûts du modèle et budgets ; construit une comparaison reproductible et une décision sous contraintes, puis renvoie les résultats empiriques détaillés vers un approfondissement.",
+      "schema:description": "Évalue le compromis entre longueur de représentation, taille du vocabulaire, coûts d’entraînement et d’inférence, et qualité en aval ; compare les budgets et métriques avec leurs dénominateurs, puis construit un protocole et une décision sous contraintes. Les résultats empiriques multilingues détaillés restent dans l’approfondissement dédié.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "Concevoir et évaluer un tokenizer"
@@ -7142,12 +7868,45 @@
       "schema:name": "La boucle d'entraînement : des gradients au modèle entraîné"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/transformer.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "overview",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ],
+      "schema:abstract": "Tracer le chemin des représentations jusqu'aux logits, expliquer ce que répète un bloc Transformer et distinguer le calcul du réseau de la génération du token suivant.",
+      "schema:description": "Présente le flux de calcul du GPT décodeur seul, le rôle général des blocs répétés et la frontière entre passe avant et décodage.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "system-overview",
+      "schema:name": "Le Transformer dans un GPT : architecture et calcul"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/fr/transformer-architectures.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
       ],
-      "llmlab:editorialLevel": "core",
+      "llmlab:editorialLevel": "advanced",
       "schema:about": [
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/causal-mask"
@@ -7157,9 +7916,9 @@
         }
       ],
       "schema:abstract": "Le lecteur doit pouvoir comparer encodeur seul, encodeur-décodeur et décodeur seul, expliquer les rôles des attentions bidirectionnelle, causale et croisée, et ne pas confondre architecture, objectif et tâche.",
-      "schema:description": "Ressource de comparaison facultative : présente les trois configurations Transformer selon le contexte accessible, le flux d'information et les mécanismes d'attention ; distingue architecture, objectif d'entraînement et tâche, puis situe les limites de cette classification.",
+      "schema:description": "Approfondissement comparatif des trois configurations Transformer — encodeur seul, encodeur-décodeur et décodeur seul — selon le contexte accessible, le flux d'information et les mécanismes d'attention ; distingue architecture, objectif d'entraînement et tâche, puis situe les limites de cette classification.",
       "schema:inLanguage": "fr",
-      "schema:learningResourceType": "concept-lesson",
+      "schema:learningResourceType": "deep-dive",
       "schema:name": "Architectures Transformer : encodeur, encodeur-décodeur et décodeur"
     },
     {
@@ -7171,7 +7930,19 @@
       "llmlab:editorialLevel": "applied",
       "schema:about": [
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
         }
       ],
       "schema:abstract": "Le lecteur doit pouvoir tracer une forme à travers le bloc, expliquer les projections Q/K/V/O et les résidus, puis distinguer partage K/V, compression latente et restriction des positions consultées.",
@@ -7179,27 +7950,6 @@
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "guided-build",
       "schema:name": "Visite guidée : le bloc Transformer (`transformer_block.py`)"
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/transformer.html",
-      "@type": [
-        "schema:WebPage",
-        "schema:LearningResource"
-      ],
-      "llmlab:editorialLevel": "overview",
-      "schema:about": [
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention"
-        },
-        {
-          "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
-        }
-      ],
-      "schema:abstract": "Tracer le chemin des représentations jusqu'aux logits, expliquer ce que répète un bloc Transformer et distinguer le calcul du réseau de la génération du token suivant.",
-      "schema:description": "Présente le flux de calcul du GPT décodeur seul, le rôle général des blocs répétés et la frontière entre passe avant et décodage.",
-      "schema:inLanguage": "fr",
-      "schema:learningResourceType": "system-overview",
-      "schema:name": "Le Transformer dans un GPT : architecture et calcul"
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/fr/unicode-text.html",
@@ -7295,10 +8045,39 @@
       "schema:name": "Vraisemblance et log-vraisemblance"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/fr/zipf-law-deep-dive.html",
+      "@type": [
+        "schema:WebPage",
+        "schema:LearningResource"
+      ],
+      "llmlab:editorialLevel": "advanced",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/word-frequency-distribution"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law"
+        }
+      ],
+      "schema:abstract": "Interpréter les résultats empiriques sans généralisation abusive et relier la statistique rang-fréquence aux usages concrets.",
+      "schema:description": "Rassemble les extensions mathématiques, résultats empiriques comparatifs, effets de taille, stabilité des estimations, repères historiques et usages en analyse de corpus, recherche d'information et étude des modèles.",
+      "schema:inLanguage": "fr",
+      "schema:learningResourceType": "deep-dive",
+      "schema:name": "Au-delà de la loi de Zipf : données, usages et limites"
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/resource/gpt-config-module",
       "@type": "schema:SoftwareSourceCode",
       "llmlab:lifecycleStatus": "published",
       "llmlab:resourceKind": "implementation",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+        }
+      ],
       "schema:description": [
         {
           "@language": "fr",
@@ -7336,6 +8115,14 @@
       "@type": "schema:SoftwareSourceCode",
       "llmlab:lifecycleStatus": "published",
       "llmlab:resourceKind": "implementation",
+      "schema:about": [
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
+        }
+      ],
       "schema:description": [
         {
           "@language": "fr",
@@ -7381,13 +8168,25 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
         },
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/key"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/query"
         },
         {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection"
+        },
+        {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/self-attention"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/value"
@@ -7445,6 +8244,9 @@
         },
         {
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
+        },
+        {
+          "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
         }
       ],
       "schema:description": [
@@ -7528,6 +8330,18 @@
       "schema:url": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py"
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/scaled-dot-product-attention"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/dot-product",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/cosine-similarity"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenizer",
       "llmlab:appliesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenization"
@@ -7594,12 +8408,6 @@
       }
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
-      }
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/special-token",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-vocabulary"
@@ -7639,12 +8447,6 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/byte-level-encoding",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenization"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenizer-compatibility",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
       }
     },
     {
@@ -7690,12 +8492,6 @@
       }
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/predictive-compression"
-      }
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/predictive-compression",
       "llmlab:contributesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy-coding"
@@ -7722,12 +8518,6 @@
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/quantization",
       "llmlab:partOf": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/model-compression"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation",
-      "llmlab:contributesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/model-compression"
       }
     },
@@ -7783,12 +8573,6 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-function",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/policy-gradient"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-function",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-centering"
       }
     },
     {
@@ -7909,12 +8693,6 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/token",
       "llmlab:representedBy": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
       }
     },
     {
@@ -8039,6 +8817,30 @@
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/feed-forward-network",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/residual-connection",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/normalization",
+      "llmlab:partOf": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/transformer-block"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/multi-head-attention",
       "llmlab:contributesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
       }
@@ -8104,18 +8906,6 @@
       }
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
-      }
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood",
       "llmlab:mappedBy": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/logarithm"
@@ -8128,12 +8918,6 @@
       }
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood"
-      }
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood",
       "llmlab:mappedBy": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/negation"
@@ -8142,12 +8926,6 @@
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/negation",
       "llmlab:produces": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood",
-      "llmlab:prerequisite": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
       }
     },
@@ -8170,21 +8948,9 @@
       }
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective"
-      }
-    },
-    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective",
       "llmlab:produces": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/gradient"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/gradient",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/parameter-update"
       }
     },
     {
@@ -8315,12 +9081,6 @@
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/joint-embedding-predictive-architecture"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution",
       "llmlab:constrains": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective"
       }
@@ -8341,12 +9101,6 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/laplacian-eigenmaps",
       "llmlab:appliesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation"
       }
     },
     {
@@ -8398,6 +9152,108 @@
       }
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenizer-compatibility",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/predictive-compression"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/model-compression"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-function",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-centering"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing",
+      "llmlab:appliesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/held-out-evaluation"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/gradient",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/parameter-update"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/joint-embedding-predictive-architecture"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law",
       "llmlab:approximates": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/word-frequency-distribution"
@@ -8407,6 +9263,18 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
       "llmlab:contrastsWith": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/word-frequency-distribution"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/lexical-richness",
+      "llmlab:contrastsWith": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/heaps-law",
+      "llmlab:contrastsWith": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/zipf-law"
       }
     },
     {
@@ -8427,19 +9295,31 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/advent-calendar-story-day-01.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/attention-score-scaling.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/causal-masking.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/compression-revision.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations-advanced.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/corpus-preparation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/cosine-similarity.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/cross-attention.qmd"
@@ -8461,12 +9341,6 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises-zipf-law.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/context-engineering.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/in-context-learning.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/experimental-evaluation.qmd"
@@ -8493,6 +9367,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/gradients.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/heaps-law-deep-dive.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning.qmd"
         },
         {
@@ -8500,6 +9380,12 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/language-modeling-math.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/language-representation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/lexical-richness-deep-dive.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/likelihood.qmd"
@@ -8526,6 +9412,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/next-concept-modeling.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/positional-encoding-mechanisms.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/positional-encoding.qmd"
         },
         {
@@ -8544,10 +9433,19 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/revision-entropy.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/rope.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/scaled-dot-product-attention.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/scaling-laws.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/score-centering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/sinusoidal-positional-encoding.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/surprisal-information-content.qmd"
@@ -8583,7 +9481,13 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/universal-artificial-intelligence.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/zipf-law-deep-dive.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/advent-calendar-story-day-01.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/attention-score-scaling.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/causal-masking.qmd"
@@ -8592,13 +9496,22 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/compression-revision.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations-advanced.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/corpus-preparation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/cosine-similarity.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/cross-attention.qmd"
@@ -8625,12 +9538,6 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises-zipf-law.qmd"
         },
         {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/context-engineering.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/in-context-learning.qmd"
-        },
-        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/generation.qmd"
         },
         {
@@ -8652,6 +9559,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/gradients.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/heaps-law-deep-dive.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning.qmd"
         },
         {
@@ -8659,6 +9572,12 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/language-modeling-math.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/language-representation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/lexical-richness-deep-dive.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/llm-computational-complexity.qmd"
@@ -8682,6 +9601,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/next-concept-modeling.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/positional-encoding-mechanisms.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/positional-encoding.qmd"
         },
         {
@@ -8700,10 +9622,19 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/revision-entropy.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/rope.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/scaled-dot-product-attention.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/scaling-laws.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/score-centering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/sinusoidal-positional-encoding.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/surprisal-information-content.qmd"
@@ -8740,6 +9671,9 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/vraisemblance.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/zipf-law-deep-dive.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py"
@@ -8778,19 +9712,31 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/advent-calendar-story-day-01.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/attention-score-scaling.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/causal-masking.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/compression-revision.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations-advanced.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/corpus-preparation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/cosine-similarity.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/cross-attention.qmd"
@@ -8812,12 +9758,6 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises-zipf-law.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/context-engineering.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/in-context-learning.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/experimental-evaluation.qmd"
@@ -8844,6 +9784,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/gradients.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/heaps-law-deep-dive.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning.qmd"
         },
         {
@@ -8851,6 +9797,12 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/language-modeling-math.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/language-representation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/lexical-richness-deep-dive.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/likelihood.qmd"
@@ -8877,6 +9829,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/next-concept-modeling.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/positional-encoding-mechanisms.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/positional-encoding.qmd"
         },
         {
@@ -8895,10 +9850,19 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/revision-entropy.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/rope.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/scaled-dot-product-attention.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/scaling-laws.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/score-centering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/sinusoidal-positional-encoding.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/surprisal-information-content.qmd"
@@ -8934,7 +9898,13 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/universal-artificial-intelligence.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/zipf-law-deep-dive.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/advent-calendar-story-day-01.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/attention-score-scaling.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/causal-masking.qmd"
@@ -8943,13 +9913,22 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/compression-revision.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations-advanced.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/corpus-preparation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/cosine-similarity.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/cross-attention.qmd"
@@ -8976,12 +9955,6 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises-zipf-law.qmd"
         },
         {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/context-engineering.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/in-context-learning.qmd"
-        },
-        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/generation.qmd"
         },
         {
@@ -9003,6 +9976,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/gradients.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/heaps-law-deep-dive.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning-exercises.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning.qmd"
         },
         {
@@ -9010,6 +9989,12 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/language-modeling-math.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/language-representation.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/lexical-richness-deep-dive.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/llm-computational-complexity.qmd"
@@ -9033,6 +10018,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/next-concept-modeling.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/positional-encoding-mechanisms.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/positional-encoding.qmd"
         },
         {
@@ -9051,10 +10039,19 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/revision-entropy.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/rope.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/scaled-dot-product-attention.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/scaling-laws.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/score-centering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/sinusoidal-positional-encoding.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/surprisal-information-content.qmd"
@@ -9093,6 +10090,9 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/vraisemblance.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/zipf-law-deep-dive.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py"
         },
         {
@@ -9126,6 +10126,10 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/attention-score-scaling.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/causal-masking.qmd",
       "@type": "prov:Entity"
     },
@@ -9134,7 +10138,15 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering-exercises.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/contextualized-representations-advanced.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9143,6 +10155,10 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/corpus-preparation.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/cosine-similarity.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9171,14 +10187,6 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises-zipf-law.qmd",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/context-engineering.qmd",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/in-context-learning.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9214,6 +10222,14 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/heaps-law-deep-dive.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning-exercises.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning.qmd",
       "@type": "prov:Entity"
     },
@@ -9223,6 +10239,14 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/language-modeling-math.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/language-representation.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/lexical-richness-deep-dive.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9258,6 +10282,10 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/positional-encoding-mechanisms.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/positional-encoding.qmd",
       "@type": "prov:Entity"
     },
@@ -9282,11 +10310,27 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/rope.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/scaled-dot-product-attention.qmd",
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/scaling-laws.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/score-centering.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/sinusoidal-positional-encoding.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/surprisal-information-content.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9330,7 +10374,15 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/zipf-law-deep-dive.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/advent-calendar-story-day-01.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/attention-score-scaling.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9342,7 +10394,15 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering-exercises.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/contextualized-representations-advanced.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9351,6 +10411,10 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/corpus-preparation.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/cosine-similarity.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9386,14 +10450,6 @@
       "@type": "prov:Entity"
     },
     {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/context-engineering.qmd",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/in-context-learning.qmd",
-      "@type": "prov:Entity"
-    },
-    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/generation.qmd",
       "@type": "prov:Entity"
     },
@@ -9422,6 +10478,14 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/heaps-law-deep-dive.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning-exercises.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning.qmd",
       "@type": "prov:Entity"
     },
@@ -9431,6 +10495,14 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/language-modeling-math.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/language-representation.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/lexical-richness-deep-dive.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9462,6 +10534,10 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/positional-encoding-mechanisms.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/positional-encoding.qmd",
       "@type": "prov:Entity"
     },
@@ -9486,11 +10562,27 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/rope.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/scaled-dot-product-attention.qmd",
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/scaling-laws.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/score-centering.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/sinusoidal-positional-encoding.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/surprisal-information-content.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -9538,6 +10630,10 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/zipf-law-deep-dive.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/generate.py",
       "@type": "prov:Entity"
     },
@@ -9555,14 +10651,6 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/surprisal-information-content.qmd",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/surprisal-information-content.qmd",
       "@type": "prov:Entity"
     }
   ]

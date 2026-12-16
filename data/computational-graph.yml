@@ -336,15 +336,69 @@ nodes:
       en: "Multi-head output after the output projection."
     branches: [shared-prediction, transformer-block]
     resources: [fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+  - id: attention-residual-update
+    kind: operation
+    role: transformer
+    labels: {fr: "Addition résiduelle de l'attention", en: "Attention residual update"}
+    descriptions:
+      fr: "Ajoute la sortie d'attention projetée à l'entrée du bloc pour produire l'état intermédiaire transmis au MLP dans le chemin pré-LN de référence."
+      en: "Adds the projected attention output to the block input to produce the intermediate state passed to the MLP in the reference pre-LN path."
+    branches: [shared-prediction, transformer-block]
+    resources: [fr/transformer, en/transformer, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+  - id: attention-residual-state
+    kind: data
+    role: representation
+    labels: {fr: "État après le résidu d'attention", en: "State after attention residual"}
+    descriptions:
+      fr: "État intermédiaire après l'addition résiduelle de l'attention ; il conserve la forme (B,T,d_model) et devient l'entrée du MLP."
+      en: "Intermediate state after the attention residual addition; it retains shape (B,T,d_model) and becomes the MLP input."
+    branches: [shared-prediction, transformer-block]
+    resources: [fr/transformer, en/transformer, fr/contextualized-representations-advanced, en/contextualized-representations-advanced]
+  - id: feed-forward-parameters
+    kind: data
+    role: parameters
+    labels: {fr: "Paramètres du MLP (W₁, W₂)", en: "MLP parameters (W₁, W₂)"}
+    descriptions:
+      fr: "Deux projections apprises, propres au bloc et partagées entre les positions ; elles élargissent d_model vers d_ff puis reviennent à d_model."
+      en: "Two learned projections, specific to the block and shared across positions; they widen d_model to d_ff and then return to d_model."
+    branches: [shared-prediction, transformer-block, training]
+    resources: [fr/contextualized-representations-advanced, en/contextualized-representations-advanced, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+  - id: feed-forward-network
+    kind: operation
+    role: transformer
+    labels: {fr: "MLP appliqué position par position", en: "Position-wise MLP"}
+    descriptions:
+      fr: "Applique indépendamment à chaque position la même transformation non linéaire : d_model → d_ff → d_model. Le GPT de référence utilise GELU ; les variantes peuvent employer des activations à portes."
+      en: "Applies the same nonlinear transformation independently at each position: d_model → d_ff → d_model. The reference GPT uses GELU; variants may use gated activations."
+    branches: [shared-prediction, transformer-block, training]
+    resources: [fr/transformer, en/transformer, fr/contextualized-representations-advanced, en/contextualized-representations-advanced, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+  - id: feed-forward-output
+    kind: data
+    role: representation
+    labels: {fr: "Sortie du MLP (B,T,d_model)", en: "MLP output (B,T,d_model)"}
+    descriptions:
+      fr: "Représentations transformées position par position ; la largeur revient à d_model pour permettre l'addition résiduelle."
+      en: "Position-wise transformed representations; width returns to d_model so the output can be added residually."
+    branches: [shared-prediction, transformer-block]
+    resources: [fr/transformer, en/transformer, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
   - id: block-update
     kind: operation
     role: transformer
-    labels: {fr: "Sortie d'attention, résidus, normalisation et MLP", en: "Attention output, residuals, normalization, and MLP"}
+    labels: {fr: "Addition résiduelle finale du MLP", en: "Final MLP residual update"}
     descriptions:
-      fr: "Combine la sortie d'attention avec l'entrée résiduelle, la normalisation et le sous-réseau MLP ; les opérations Q/K/V sont détaillées dans la vue du bloc Transformer."
-      en: "Combines the attention output with the residual input, normalization, and MLP; the Q/K/V operations are detailed in the Transformer-block view."
+      fr: "Ajoute la sortie du MLP à l'état après le résidu d'attention pour produire la sortie du bloc. Le placement des normalisations autour de ces opérations varie selon l'architecture."
+      en: "Adds the MLP output to the state after the attention residual to produce the block output. Normalization placement around these operations varies by architecture."
     branches: [shared-prediction, transformer-block]
-    resources: [fr/transformer-block-walkthrough, en/transformer-block-walkthrough, fr/transformer-architectures, en/transformer-architectures]
+    resources: [fr/transformer, en/transformer, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+  - id: transformer-block-computation
+    kind: operation
+    role: transformer
+    labels: {fr: "Calcul d'un bloc Transformer", en: "Transformer-block computation"}
+    descriptions:
+      fr: "Vue agrégée : l'attention échange de l'information entre positions accessibles, puis le MLP transforme chaque position ; les résidus et la normalisation dépendent de la variante du bloc."
+      en: "Aggregate view: attention exchanges information across accessible positions, then the MLP transforms each position; residual and normalization details depend on the block variant."
+    branches: [shared-prediction, transformer-block]
+    resources: [fr/transformer, en/transformer, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
   - id: contextualized-hidden-states
     kind: data
     role: representation
@@ -785,9 +839,17 @@ edges:
   - {id: e-aggregation-output, from: value-aggregation, type: produces, to: attention-output}
   - {id: e-output-projection, from: attention-output, type: consumes, to: attention-output-projection}
   - {id: e-projected-attention-output, from: attention-output-projection, type: produces, to: projected-attention-output}
-  - {id: e-attention-block, from: projected-attention-output, type: consumes, to: block-update}
-  - {id: e-block-residual, from: transformer-block-input, type: consumes, to: block-update}
+  - {id: e-attention-residual-input, from: projected-attention-output, type: consumes, to: attention-residual-update}
+  - {id: e-block-input-attention-residual, from: transformer-block-input, type: consumes, to: attention-residual-update}
+  - {id: e-attention-residual-state, from: attention-residual-update, type: produces, to: attention-residual-state}
+  - {id: e-attention-state-mlp, from: attention-residual-state, type: consumes, to: feed-forward-network}
+  - {id: e-mlp-parameters, from: feed-forward-parameters, type: consumes, to: feed-forward-network}
+  - {id: e-mlp-output, from: feed-forward-network, type: produces, to: feed-forward-output}
+  - {id: e-attention-state-block-update, from: attention-residual-state, type: consumes, to: block-update}
+  - {id: e-mlp-output-block-update, from: feed-forward-output, type: consumes, to: block-update}
   - {id: e-block-contextualized, from: block-update, type: produces, to: contextualized-hidden-states}
+  - {id: e-block-computation-input, from: transformer-block-input, type: consumes, to: transformer-block-computation}
+  - {id: e-block-computation-output, from: transformer-block-computation, type: produces, to: contextualized-hidden-states}
   - {id: e-contextualized-next-block, from: contextualized-hidden-states, type: produces, to: transformer-block-input, repeated: true}
   - {id: e-contextualized-final-normalization, from: contextualized-hidden-states, type: consumes, to: final-layer-normalization}
   - {id: e-final-normalization-parameters, from: final-normalization-parameters, type: consumes, to: final-layer-normalization}
@@ -848,18 +910,18 @@ views:
     branch: shared-prediction
     labels: {fr: "Pipeline des représentations", en: "Representation pipeline"}
     descriptions:
-      fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits. Le bloc résume l'attention ; la vue dédiée détaille Q/K/V et le masque causal."
-      en: "Details the path from IDs to initial states, then contextualized states and logits. The block summarizes attention; the dedicated view details Q/K/V and causal masking."
-    nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, block-update, contextualized-hidden-states, final-normalization-parameters, final-layer-normalization, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
-    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-residual, e-block-contextualized, e-contextualized-final-normalization, e-final-normalization-parameters, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
+      fr: "Détaille le passage des identifiants aux états initiaux, puis aux états contextualisés et aux logits. Le bloc résume l'attention et le MLP ; la vue dédiée détaille les projections Q/K/V, le masque et leurs opérations internes."
+      en: "Details the path from IDs to initial states, then contextualized states and logits. The block summarizes attention and the MLP; the dedicated view details Q/K/V projections, masking, and their internal operations."
+    nodes: [token-context, token-vocabulary, token-embedding-matrix, embedding-lookup, token-embeddings, positional-information, initial-hidden-states, transformer-block-input, transformer-block-computation, contextualized-hidden-states, final-normalization-parameters, final-layer-normalization, final-hidden-states, vocabulary-projection-parameters, vocabulary-projection, logits]
+    edges: [e-context-embedding, e-embedding-weights-lookup, e-vocabulary-embedding-rows, e-embedding-vectors, e-embeddings-initial, e-position-initial, e-initial-block-input, e-block-computation-input, e-block-computation-output, e-contextualized-final-normalization, e-final-normalization-parameters, e-contextualized-final, e-final-vocab, e-vocabulary-output-dimension, e-vocabulary-output-parameters, e-output-head-parameters, e-vocab-logits]
   - id: transformer-block
     branch: transformer-block
     labels: {fr: "Intérieur d'un bloc Transformer", en: "Inside a Transformer block"}
     descriptions:
-      fr: "Détail des projections Q/K/V, du masque causal, de l'attention et de la mise à jour des états."
-      en: "Detail of Q/K/V projections, causal masking, attention, and state update."
-    nodes: [transformer-block-input, query-projection-weights, key-projection-weights, value-projection-weights, query-projection, queries, key-projection, keys, value-projection, values, attention-score-computation, attention-scores, causal-mask, masked-attention-scores, attention-softmax, attention-weights, value-aggregation, attention-output, attention-output-projection, projected-attention-output, block-update, contextualized-hidden-states]
-    edges: [e-block-q, e-query-weights-projection, e-q-projection, e-block-k, e-key-weights-projection, e-k-projection, e-block-v, e-value-weights-projection, e-v-projection, e-q-scores, e-k-scores, e-score-output, e-mask-scores, e-scores-masked, e-masked-softmax, e-softmax-weights, e-weights-aggregation, e-values-aggregation, e-aggregation-output, e-output-projection, e-projected-attention-output, e-attention-block, e-block-residual, e-block-contextualized, e-contextualized-next-block]
+      fr: "Détail des projections Q/K/V, du masque causal, de l'attention, de l'addition résiduelle intermédiaire, du MLP position-wise et de la mise à jour finale. Le placement des normalisations dépend de l'architecture."
+      en: "Detail of Q/K/V projections, causal masking, attention, the intermediate residual update, the position-wise MLP, and the final update. Normalization placement depends on the architecture."
+    nodes: [transformer-block-input, query-projection-weights, key-projection-weights, value-projection-weights, query-projection, queries, key-projection, keys, value-projection, values, attention-score-computation, attention-scores, causal-mask, masked-attention-scores, attention-softmax, attention-weights, value-aggregation, attention-output, attention-output-projection, projected-attention-output, attention-residual-update, attention-residual-state, feed-forward-parameters, feed-forward-network, feed-forward-output, block-update, contextualized-hidden-states]
+    edges: [e-block-q, e-query-weights-projection, e-q-projection, e-block-k, e-key-weights-projection, e-k-projection, e-block-v, e-value-weights-projection, e-v-projection, e-q-scores, e-k-scores, e-score-output, e-mask-scores, e-scores-masked, e-masked-softmax, e-softmax-weights, e-weights-aggregation, e-values-aggregation, e-aggregation-output, e-output-projection, e-projected-attention-output, e-attention-residual-input, e-block-input-attention-residual, e-attention-residual-state, e-attention-state-mlp, e-mlp-parameters, e-mlp-output, e-attention-state-block-update, e-mlp-output-block-update, e-block-contextualized, e-contextualized-next-block]
   - id: generation
     branch: generation
     labels: {fr: "Branche génération", en: "Generation branch"}

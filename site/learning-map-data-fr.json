@@ -158,8 +158,8 @@
         "Situer le réseau dans la génération",
         "1. De l'entrée au premier bloc",
         "2. Les blocs Transformer",
-        "Parallélisme à l'entraînement, génération séquentielle",
-        "Profondeur et largeur : deux dimensions de l'architecture"
+        "Pourquoi ces deux sous-couches sont-elles complémentaires ?",
+        "Que signifie « multi-têtes » ?"
       ],
       "route": {
         "previous": "fr/contextualized-representations",
@@ -325,9 +325,9 @@
         "Le problème : utiliser le contexte",
         "Trois rôles complémentaires",
         "Matrice des scores, des poids et de la sortie",
+        "D'une position à toute la séquence : suivre le calcul",
         "Pourquoi trois projections à partir de la même entrée ?",
-        "À retenir et pour aller plus loin",
-        "Exercices"
+        "À retenir et pour aller plus loin"
       ],
       "route": {
         "previous": "fr/transformer",
@@ -6842,6 +6842,181 @@
       "code_resources": []
     },
     {
+      "id": "transformer-block",
+      "label": "Bloc Transformer",
+      "definition": "Unité répétée d'un Transformer qui transforme une séquence d'états cachés. Dans le GPT décodeur de référence, elle associe notamment auto-attention multi-têtes, réseau feed-forward position-wise, connexions résiduelles et normalisation ; l'ordre et les variantes dépendent de l'architecture.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "fr/transformer",
+          "title": "Le Transformer dans un GPT : architecture et calcul",
+          "href": "transformer.html"
+        },
+        {
+          "id": "fr/transformer-block-walkthrough",
+          "title": "Visite guidée : le bloc Transformer (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        },
+        {
+          "id": "fr/contextualized-representations-advanced",
+          "title": "Représentations contextualisées : dépendances entre positions et couches",
+          "href": "contextualized-representations-advanced.html"
+        }
+      ],
+      "code_resources": [
+        {
+          "id": "gpt-config-module",
+          "label": "Configuration du GPT",
+          "description": "Module Python qui définit les dimensions nommées, l'immuabilité et la validation de la configuration du GPT de référence.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_config.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "gpt-model-module",
+          "label": "Modèle GPT assemblé",
+          "description": "Module qui assemble les embeddings de tokens et de positions, les blocs Transformer, la normalisation finale et la projection vers les logits.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt.py",
+          "programming_language": "Python"
+        }
+      ]
+    },
+    {
+      "id": "feed-forward-network",
+      "label": "Réseau feed-forward appliqué par position (MLP)",
+      "definition": "Sous-réseau non linéaire appliqué séparément à chaque position, avec les mêmes paramètres dans un bloc. Un MLP dense classique élargit chaque vecteur de d_model à d_ff puis revient à d_model ; il ne mélange pas directement les positions, même si son entrée peut déjà contenir du contexte agrégé par l'attention.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "fr/transformer",
+          "title": "Le Transformer dans un GPT : architecture et calcul",
+          "href": "transformer.html"
+        },
+        {
+          "id": "fr/contextualized-representations-advanced",
+          "title": "Représentations contextualisées : dépendances entre positions et couches",
+          "href": "contextualized-representations-advanced.html"
+        },
+        {
+          "id": "fr/transformer-block-walkthrough",
+          "title": "Visite guidée : le bloc Transformer (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        }
+      ],
+      "code_resources": [
+        {
+          "id": "gpt-config-module",
+          "label": "Configuration du GPT",
+          "description": "Module Python qui définit les dimensions nommées, l'immuabilité et la validation de la configuration du GPT de référence.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_config.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "gpt-ops-module",
+          "label": "Briques numériques du GPT",
+          "description": "Module Python regroupant l'initialisation des poids, les projections linéaires, la normalisation et l'activation GELU.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_ops.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        }
+      ]
+    },
+    {
+      "id": "residual-connection",
+      "label": "Connexion résiduelle",
+      "definition": "Chemin qui ajoute la sortie d'une sous-couche à son entrée au lieu de remplacer directement l'état transporté. Il fournit un chemin identité utile à la propagation de l'information et des gradients, sans garantir à lui seul leur stabilité ni préserver chaque composante.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "fr/transformer",
+          "title": "Le Transformer dans un GPT : architecture et calcul",
+          "href": "transformer.html"
+        },
+        {
+          "id": "fr/contextualized-representations-advanced",
+          "title": "Représentations contextualisées : dépendances entre positions et couches",
+          "href": "contextualized-representations-advanced.html"
+        },
+        {
+          "id": "fr/transformer-block-walkthrough",
+          "title": "Visite guidée : le bloc Transformer (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        }
+      ],
+      "code_resources": [
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        }
+      ]
+    },
+    {
+      "id": "normalization",
+      "label": "Normalisation des activations",
+      "definition": "Transformation des caractéristiques d'un état, par exemple LayerNorm ou RMSNorm, qui contrôle leur échelle sans mélanger les positions. Son placement par rapport aux connexions résiduelles varie selon les architectures.",
+      "importance": "core",
+      "domains": [
+        "architectures-mechanisms"
+      ],
+      "resources": [
+        {
+          "id": "fr/transformer",
+          "title": "Le Transformer dans un GPT : architecture et calcul",
+          "href": "transformer.html"
+        },
+        {
+          "id": "fr/contextualized-representations-advanced",
+          "title": "Représentations contextualisées : dépendances entre positions et couches",
+          "href": "contextualized-representations-advanced.html"
+        },
+        {
+          "id": "fr/transformer-block-walkthrough",
+          "title": "Visite guidée : le bloc Transformer (`transformer_block.py`)",
+          "href": "transformer-block-walkthrough.html"
+        }
+      ],
+      "code_resources": [
+        {
+          "id": "gpt-ops-module",
+          "label": "Briques numériques du GPT",
+          "description": "Module Python regroupant l'initialisation des poids, les projections linéaires, la normalisation et l'activation GELU.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_ops.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        }
+      ]
+    },
+    {
       "id": "causal-mask",
       "label": "Masque causal",
       "definition": "Contrainte qui empêche une position de prendre en compte les positions futures.",
@@ -9395,6 +9570,26 @@
       "from": "scaled-dot-product-attention",
       "type": "part-of",
       "to": "multi-head-attention"
+    },
+    {
+      "from": "multi-head-attention",
+      "type": "part-of",
+      "to": "transformer-block"
+    },
+    {
+      "from": "feed-forward-network",
+      "type": "part-of",
+      "to": "transformer-block"
+    },
+    {
+      "from": "residual-connection",
+      "type": "part-of",
+      "to": "transformer-block"
+    },
+    {
+      "from": "normalization",
+      "type": "part-of",
+      "to": "transformer-block"
     },
     {
       "from": "multi-head-attention",

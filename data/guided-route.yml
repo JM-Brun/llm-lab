@@ -580,14 +580,17 @@ boundaries:
     criterion: >-
       In a model with additive positional embeddings, two occurrences of the
       same token can enter the first block with different vectors because their
-      positional terms differ. Causal self-attention then combines information
-      from accessible positions to contextualize those inputs.
+      positional terms differ. Causal self-attention combines information
+      from accessible positions; the position-wise feed-forward network then
+      transforms each enriched position without another direct exchange across
+      positions. Residual connections and normalization organize these
+      transformations, with normalization placement depending on the block variant.
     explanations:
       representations:
         concept_ids: [token-embedding, positional-encoding]
         pages: {fr: fr/positional-encoding, en: en/positional-encoding}
       computation:
-        concept_ids: [self-attention]
+        concept_ids: [transformer-block, multi-head-attention, feed-forward-network, residual-connection, normalization]
         pages: {fr: fr/transformer, en: en/transformer}
     transfer:
       pages: {fr: fr/text-data-exercises, en: en/text-data-exercises}

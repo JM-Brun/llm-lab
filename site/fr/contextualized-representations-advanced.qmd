@@ -72,11 +72,32 @@ Dans un bloc Transformer standard, les opérations ont des rôles distincts :
 2. **MLP / réseau feed-forward** : transforme ensuite chaque position indépendamment des autres positions à cette sous-couche, avec des paramètres partagés entre positions.
 3. **Connexions résiduelles et normalisation** : organisent le flux et la stabilité des transformations ; leur ordre exact dépend de la variante du bloc (pré-LN, post-LN, etc.).
 
-### Le MLP : une transformation locale à chaque position
+### Le MLP : une transformation locale à chaque position {#mlp-positionwise}
 
-*Feed-forward* signale que l'information y circule dans un seul sens, de l'entrée vers la sortie, sans interaction entre positions ni boucle de retour. *MLP* (*multi-layer perceptron*) est le nom historique d'un enchaînement de couches linéaires et d'activations non linéaires. Concrètement, ce sous-réseau projette la représentation de dimension \(d_{\mathrm{model}}\) vers une dimension intermédiaire \(d_{\mathrm{ff}}\) (souvent environ quatre fois plus grande), applique une activation non linéaire, puis ramène le résultat à \(d_{\mathrm{model}}\). Sa conception précise varie selon les modèles.
+*Feed-forward* décrit un graphe de calcul orienté de l'entrée vers la sortie, sans rétroaction récurrente. Dans cette sous-couche du Transformer, le réseau est aussi **appliqué position par position** : le même MLP est appliqué séparément à chaque position, sans interaction directe entre positions. *MLP* (*multi-layer perceptron*) est le nom historique d'un enchaînement de couches linéaires et d'activations non linéaires. Concrètement, ce sous-réseau projette la représentation de dimension \(d_{\mathrm{model}}\) vers une dimension intermédiaire \(d_{\mathrm{ff}}\) (souvent environ quatre fois plus grande), applique une activation non linéaire, puis ramène le résultat à \(d_{\mathrm{model}}\). Sa conception précise varie selon les modèles.
 
-### Connexion résiduelle : ajouter une correction au flux
+#### Pourquoi élargir, appliquer une non-linéarité, puis revenir à \(d_{\mathrm{model}}\) ?
+
+Pour une position \(t\), le MLP dense classique peut s'écrire :
+
+$$
+\operatorname{FFN}(x_t)=W_2\,\phi(W_1x_t+b_1)+b_2,
+$$
+
+où \(W_1\) projette de \(d_{\mathrm{model}}\) vers \(d_{\mathrm{ff}}\), \(\phi\) est l'activation, et \(W_2\) ramène à \(d_{\mathrm{model}}\). Cette écriture décrit le MLP à deux projections ; les variantes récentes peuvent remplacer cette activation par un mécanisme de porte.
+
+- **Élargir crée un espace intermédiaire de caractéristiques.** La première projection apprend des combinaisons de composantes du vecteur d'entrée dans \(d_{\mathrm{ff}}\) canaux. L'activation peut ensuite sélectionner ou moduler ces réponses. Le choix de \(d_{\mathrm{ff}}\) règle donc une partie de la capacité du sous-réseau, mais aussi son coût.
+- **La non-linéarité est essentielle.** Si \(\phi\) était l'identité, les deux projections affines se composeraient en une seule transformation affine : empiler les deux couches n'ajouterait pas, à lui seul, de pouvoir non linéaire. GELU est utilisée dans le GPT de référence du projet ; le Transformer original de Vaswani et al. (2017) utilisait ReLU.
+- **Revenir à \(d_{\mathrm{model}}\) préserve le contrat du flux résiduel.** La sortie du MLP peut ainsi être additionnée à l'état qui circule et transmise au bloc suivant, sans changer la largeur de la séquence. Les tenseurs d'entrée et de sortie conservent \((B,T,d_{\mathrm{model}})\), tandis que l'activation intermédiaire a la forme \((B,T,d_{\mathrm{ff}})\).
+- **Partager les poids ne signifie pas mélanger les positions.** Les mêmes matrices sont appliquées à chaque position d'un bloc, mais le calcul de la position \(t\) ne lit pas directement les vecteurs des autres positions. Il peut néanmoins exploiter leur information, déjà intégrée dans \(x_t\) par les sous-couches d'attention précédentes. Les blocs successifs ont leurs propres paramètres.
+
+Pour un MLP dense à deux matrices, le nombre de poids est de l'ordre de \(2d_{\mathrm{model}}d_{\mathrm{ff}}\) (hors biais) et le travail arithmétique par bloc croît comme \(O(BT d_{\mathrm{model}}d_{\mathrm{ff}})\). À dimensions fixes, cette partie du coût croît linéairement avec \(T\) : les positions peuvent être traitées en parallèle, sans construire de matrice d'interactions \(T\times T\). À titre de comparaison, la partie interaction entre paires de positions de l'auto-attention dense croît comme \(O(BT^2d_{\mathrm{model}})\), en plus des projections apprises dont le coût croît comme \(O(BT d_{\mathrm{model}}^2)\) à configuration de têtes fixe. Le temps réel dépend aussi des noyaux de calcul, des transferts mémoire, de la longueur de séquence et de l'implémentation. Dans le Transformer original, \(d_{\mathrm{ff}}=4d_{\mathrm{model}}\). L'implémentation de référence de LLM Lab expose `mlp_hidden_dim` explicitement dans `GPTConfig` (voir la [configuration du GPT](gpt-config-walkthrough.qmd)) : le facteur 4 est un choix courant, pas une valeur imposée par le code. Augmenter \(d_{\mathrm{ff}}\) accroît la capacité potentielle, mais aussi les paramètres, les activations à stocker et le calcul.
+
+**Variantes à distinguer du MLP GELU de référence.** Les FFN à portes, comme SwiGLU, combinent deux projections intermédiaires par produit élément par élément, par exemple \(W_{\mathrm{down}}(\operatorname{SiLU}(W_{\mathrm{gate}}x)\odot W_{\mathrm{up}}x)\). Shazeer (2020) compare plusieurs variantes GLU dans les sous-couches feed-forward et rapporte des gains dans ses expériences ; cela ne démontre pas une supériorité universelle. Enfin, Geva et al. (2021) proposent une lecture des FFN comme mémoires clé-valeur, étayée par des analyses de modèles étudiés : c'est une grille d'interprétation empirique utile, pas la définition du MLP ni la preuve que chaque neurone stocke un fait isolé.
+
+Références : [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
+
+### Connexion résiduelle : ajouter une correction au flux {#residual-paths}
 
 Au lieu de remplacer la représentation qui circule, chaque sous-couche ajoute une correction. Le flux qui traverse ainsi toute la pile sans discontinuité s'appelle le **flux résiduel** ; la connexion résiduelle lui fournit un chemin direct pour l'information et pour le gradient :
 
@@ -84,7 +105,7 @@ $$
 x_{\text{sortie}} = x_{\text{entrée}} + F(x_{\text{entrée}}).
 $$
 
-### Normalisation et ordre des opérations
+### Normalisation et ordre des opérations {#normalization-placement}
 
 La normalisation (*LayerNorm*, dans les GPT classiques) centre et remet à l'échelle les composantes du vecteur caché de chaque position, indépendamment des autres positions. Elle contribue à contrôler l'échelle des activations et à rendre la propagation des gradients plus favorable à l'optimisation. Son effet dépend notamment de son emplacement : [Xiong et al. (2020)](https://proceedings.mlr.press/v119/xiong20b.html) montrent qu'à l'initialisation le Transformer Post-LN original peut présenter des gradients élevés près de la sortie, tandis que le Pre-LN étudié donne des gradients mieux comportés. Il serait donc trop général de conclure que toute pile profonde échoue sans cette disposition précise : la stabilité dépend de l'architecture et des choix d'initialisation et d'entraînement.
 
