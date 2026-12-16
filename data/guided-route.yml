@@ -119,7 +119,7 @@ stages:
         outcome: {fr: "Retrouver dans l’ordre les vecteurs sélectionnés par une séquence d’IDs et justifier l’égalité des occurrences répétées à table fixée", en: "Trace the vectors selected by an ID sequence in order and explain why repeated IDs retrieve the same vector with a fixed table"}
       positional-encoding:
         mobilizes: ["concept:token-embedding"]
-        objects: ["concept:positional-encoding"]
+        objects: ["concept:positional-encoding", "node:positional-information"]
         outcome: {fr: "Expliquer pourquoi le contenu ne suffit pas, construire un encodage additif simple et distinguer position et visibilité causale", en: "Explain why content alone is insufficient, construct a simple additive encoding, and distinguish position from causal visibility"}
       contextualized-representations:
         mobilizes: ["concept:token-embedding", "concept:positional-encoding"]
