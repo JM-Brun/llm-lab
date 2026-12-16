@@ -129,6 +129,7 @@ A_{ij}=\frac{\exp(S''_{ij})}{\sum_{\ell=1}^{T}\exp(S''_{i\ell})}.
 $$
 
 L'entrée $S''$ et la sortie $A$ ont la forme $T\times T$. Pour une requête $i$, l'exponentielle rend les poids non négatifs et le dénominateur les normalise sur l'axe des clés : chaque ligne non vide somme à 1. Les poids expriment une répartition relative entre les positions accessibles, pas une similarité absolue ni une mesure de pertinence sémantique.
+
 **Pourquoi la softmax ici ?** Les produits scalaires bruts peuvent être négatifs, positifs et d'échelle variable : ils ne sont pas directement des coefficients adaptés à une combinaison pondérée. La softmax fournit, pour chaque requête, des coefficients positifs dont la somme vaut 1. La sortie $o_i=\sum_j A_{ij}v_j$ est alors une **combinaison convexe** des valeurs accessibles : elle agrège leur contenu au lieu de choisir brutalement une seule position. Comme la transformation est différentiable, les poids peuvent aussi être ajustés progressivement par rétropropagation. Le masque détermine quelles positions participent à cette compétition ; il ne revient pas à la softmax de décider quelles positions sont causalement autorisées.
 
 Pour les propriétés générales de la softmax — conservation du classement, invariance à un décalage commun et rôle des écarts de scores — voir [Pourquoi la softmax ?](probabilites.qmd#pourquoi-la-softmax).
