@@ -80,7 +80,7 @@ Explain the mechanisms linking segmentation to model behaviour and cost. Then de
 - Existing source records include:
   - `huggingface-course-tokenizers-chapter6` — tokenizer pipeline and algorithms;
   - `karpathy-minbpe` and `openai-tiktoken-educational-bpe` — inspectable BPE implementations;
-  - `ah ia-do-all-languages-cost-the-same-2023` (canonical ID: `ahia-do-all-languages-cost-the-same-2023`) — multilingual tokenization cost;
+  - `ahia-do-all-languages-cost-the-same-2023` — multilingual tokenization cost;
   - `ali-tokenizer-choice-llm-training-2024` — tokenizer choice and training trade-offs;
   - `wegmann-tokenization-language-variation-2025` — language variation;
   - `arnett-explaining-mitigating-crosslingual-tokenizer-inequities-2025` — cross-lingual disparities;
@@ -95,7 +95,9 @@ Explain the mechanisms linking segmentation to model behaviour and cost. Then de
 
 ## Exercise-overlap boundary
 
-The existing tokenizer-strategies exercise page should be checked before this question is finalized. The interview should not ask the candidate to reproduce its component-by-component pipeline diagnostic. It assesses a higher-level design decision: whether a shorter encoding is actually preferable once model cost, multilingual distribution and downstream quality are measured.
+**Overlap is material and confirmed.** The existing tokenizer-strategies exercise already asks candidates to compare two tokenizers on the same text, decide what to measure before claiming better downstream quality, distinguish tokenizer training from model pretraining, and inspect tokenization behaviour across inputs. The interview question must therefore not be treated as a wholly new assessment.
+
+The interview version raises the level from a formative comparison to a constrained model-design decision. It requires the candidate to reason explicitly about vocabulary-indexed parameters and output projection, fixed-token versus fixed-compute budgets, multilingual distributional effects, and downstream model evaluation. The interviewer should use a new scenario and new evidence, not repeat the exercise's example text or ask for its component-by-component pipeline checklist. If the candidate has recently completed the exercise, disclose that the interview prompt extends the same topic and assess transfer to the new constraints rather than recall.
 
 ## Calibration status
 
