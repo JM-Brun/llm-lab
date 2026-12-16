@@ -89,6 +89,18 @@ The pilot uses existing identifiers and associations only. It does not create du
 
 **What the crosswalk teaches:** the same predictive distribution is the hand-off point to generation and observed-target scoring. The output head and vocabulary softmax are computational operations, while logits, distribution and entropy are distinct mathematical objects or concepts. This mapping does not collapse them into one entity.
 
+### E. From observed targets to parameter updates
+
+**Concept identities:** `concept:sequence-likelihood`, `concept:cross-entropy`, `concept:gradient` and `concept:parameter-update`
+
+- The observed-scoring route now identifies target-probability extraction, target log-probability computation and the resulting target log-probability as distinct computational objects. The cross-entropy lesson connects the same target-probability path to per-token NLL.
+- The training route names the per-token NLL, valid-position reduction and scalar training objective. Its gradient focus now also identifies the gradient data, optimizer-update operation and updated-parameter data.
+- The training-loop focus reuses the optimizer operation and updated parameters, so the learner can trace what is changed and what feeds the next forward pass.
+- The bilingual route outcomes explicitly distinguish computing a gradient from applying an optimizer rule. Gradient calculation alone leaves parameters unchanged; the optimizer step changes them.
+
+**What the crosswalk teaches:** the common predictive distribution branches into distinct uses. Scoring reads the probability of a known target and aggregates log-probabilities without changing parameters. Training turns target penalties into an objective, differentiates that objective, and only then applies an optimizer update. The mapping makes these operations visible without redefining the canonical computational graph.
+
+
 ## 3. What is already implemented
 
 ### Typed local graphs
@@ -170,9 +182,9 @@ These are candidate crosswalk semantics, not a proposal to add all of them immed
 
 ## 7. Validation status and operational note
 
-This remains a source-level architecture audit and mapping pilot. Regression assertions cover positional encoding, self-attention and the output-prediction route focus, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
+This remains a source-level architecture audit and mapping pilot. Regression assertions cover positional encoding, self-attention, output prediction, observed-target scoring and the optimizer-update route focus, but neither their execution nor a CI run is claimed. GitHub Actions availability is not assumed.
 
-The follow-up mapping identifies positional information and selected self-attention operations through stage-mediated route focus. It changes no graph schema, relation vocabulary, computational edge, or canonical registry. The next useful audit is to compare these selected route-focus paths with the full computational subgraphs and verify whether important block operations remain unrepresented without turning the route into an exhaustive implementation inventory.
+The follow-up mapping identifies selected operations from positional information through self-attention, output prediction, observed-target scoring and optimizer updates through stage-mediated route focus. It changes no graph schema, relation vocabulary, computational edge, or canonical registry. The next useful audit is to compare these selected route-focus paths with the full computational subgraphs and verify whether important block operations remain unrepresented without turning the route into an exhaustive implementation inventory.
 
 ---
 
