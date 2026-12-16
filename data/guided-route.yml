@@ -211,11 +211,15 @@ stages:
         fr: >-
           $h_t$ est l’état en entrée de la tête de sortie, après normalisation finale dans le GPT du projet.
           Pour un préfixe de $T$ tokens sans padding, $p_T$ prédit le token suivant le préfixe entier.
-          L’entropie de cette distribution dépend des probabilités de tous les candidats.
+          L’entropie de cette distribution dépend des probabilités de tous les candidats. Cette softmax
+          porte sur l’axe du vocabulaire ; elle est distincte du softmax d’attention, qui normalise sur
+          les positions de clés autorisées.
         en: >-
           $h_t$ is the state at the output head’s input, after final normalization in the project’s GPT.
           For an unpadded prefix of $T$ tokens, $p_T$ predicts the token after the full prefix.
-          The entropy of that distribution depends on the probabilities of all candidates.
+          The entropy of that distribution depends on the probabilities of all candidates. This softmax
+          operates over the vocabulary axis; it is distinct from attention softmax, which normalizes over
+          permitted key positions.
     pages:
       fr: [fr/logits, fr/probabilites, fr/entropy]
       en: [en/logits, en/probabilities, en/entropy]
@@ -223,14 +227,14 @@ stages:
     conceptual_focus:
       logits:
         mobilizes: ["node:final-hidden-states"]
-        objects: ["concept:logits"]
-        outcome: {fr: "Associer un score à chaque token du vocabulaire", en: "Assign a score to each vocabulary token"}
+        objects: ["concept:logits", "node:vocabulary-projection-parameters", "node:logits"]
+        outcome: {fr: "Relier l’état final normalisé, la tête de sortie et les V logits", en: "Connect the final normalized state, output head and V logits"}
       probabilites:
-        mobilizes: ["concept:logits"]
-        objects: ["concept:conditional-distribution"]
-        outcome: {fr: "Normaliser les scores sur le vocabulaire", en: "Normalize scores over the vocabulary"}
+        mobilizes: ["concept:logits", "node:logits"]
+        objects: ["concept:conditional-distribution", "node:vocabulary-softmax", "node:next-token-distribution"]
+        outcome: {fr: "Normaliser les logits sur l’axe du vocabulaire pour obtenir la distribution conditionnelle", en: "Normalize logits over the vocabulary axis to obtain the conditional distribution"}
       entropy:
-        mobilizes: ["concept:conditional-distribution", "concept:surprisal"]
+        mobilizes: ["concept:conditional-distribution", "concept:surprisal", "node:next-token-distribution"]
         objects: ["concept:entropy"]
         outcome: {fr: "Distinguer l’incertitude de la distribution et la surprise d’un token", en: "Distinguish distribution uncertainty from one token’s surprisal"}
     optional_pages:
