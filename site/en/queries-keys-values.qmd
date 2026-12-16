@@ -127,7 +127,7 @@ The matrix can look abstract. Start with the computation for **one position** $i
 1. **The position forms a query.** Its vector $q_i$ is compared with the keys $k_j$ of positions it is allowed to access. Each comparison produces a score $s_{ij}$.
 2. **Scores become a distribution of weights.** After scaling, any applicable mask, and softmax normalization, we obtain weights $a_{ij}$. They express the relative contribution of each accessible position; they do not select a single token.
 3. **The position retrieves a mixture of information.** The weights from the previous step are applied to the values: $o_i=\sum_j a_{ij}v_j$. A weight controls how much a position contributes; the vector $v_j$ determines what content it contributes.
-4. **Repeat the same computation at every position.** Stacking the queries, keys, and values gives the matrices $Q$, $K$, and $V$. The comparisons form the score matrix, the weights form $A$, and all position outputs are assembled as $O=AV$.
+4. **Repeat the same computation at every position.** Stacking the queries, keys, and values gives the matrices $Q$, $K$, and $V$. The comparisons form the score matrix $S=QK^\top$, the weights form $A$, and all position outputs are assembled as $O=AV$.
 
 This moves from comparing one pair $(q_i,k_j)$ and forming one position's weighted sum to a matrix computation over the whole sequence. The shapes make the roles visible: $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$, and $O\in\mathbb{R}^{T\times d_v}$. The scaling factor, exact score computation, and causal mask are worked out in the next lesson.
 
