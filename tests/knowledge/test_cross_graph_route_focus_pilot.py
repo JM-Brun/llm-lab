@@ -25,8 +25,7 @@ def test_positional_encoding_route_focus_names_its_computational_object(
         for path in result.paths
         if path.kind == "route-focus-computation"
         and any(
-            step.entity_type == "computational_node"
-            and step.entity_id == "positional-information"
+            step.entity_type == "computational_node" and step.entity_id == "positional-information"
             for step in path.steps
         )
     ]
@@ -130,9 +129,7 @@ def test_self_attention_route_focus_names_its_core_computational_operations(
             for ref in references
         )
         assert any(
-            ref["type"] == "node"
-            and ref["id"] == node.entity_id
-            and ref["role"] == "objects"
+            ref["type"] == "node" and ref["id"] == node.entity_id and ref["role"] == "objects"
             for ref in references
         )
         assert path.links[0].relation == "route-focus-mobilizes"
@@ -153,8 +150,7 @@ def test_transformer_route_focus_names_the_repeated_block_update(
         for path in result.paths
         if path.kind == "route-focus-computation"
         and any(
-            step.entity_type == "computational_node"
-            and step.entity_id == "block-update"
+            step.entity_type == "computational_node" and step.entity_id == "block-update"
             for step in path.steps
         )
     ]
@@ -178,9 +174,7 @@ def test_transformer_route_focus_names_the_repeated_block_update(
             for ref in focus.details["references"]
         )
         assert any(
-            ref["type"] == "node"
-            and ref["id"] == "block-update"
-            and ref["role"] == "objects"
+            ref["type"] == "node" and ref["id"] == "block-update" and ref["role"] == "objects"
             for ref in focus.details["references"]
         )
         assert path.links[0].relation == "route-focus-mobilizes"
@@ -199,7 +193,8 @@ def test_prediction_route_focus_names_output_projection_and_vocabulary_distribut
         if path.kind == "route-focus-computation"
         and any(
             step.entity_type == "computational_node"
-            and step.entity_id in {"vocabulary-projection-parameters", "vocabulary-projection", "logits"}
+            and step.entity_id
+            in {"vocabulary-projection-parameters", "vocabulary-projection", "logits"}
             for step in path.steps
         )
     ]
@@ -212,9 +207,7 @@ def test_prediction_route_focus_names_output_projection_and_vocabulary_distribut
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
         page_id = focus.details["page_id"]
         actual_logits.setdefault(page_id, set()).update(
-            step.entity_id
-            for step in path.steps
-            if step.entity_type == "computational_node"
+            step.entity_id for step in path.steps if step.entity_type == "computational_node"
         )
         references = focus.details["references"]
         assert any(
@@ -248,9 +241,7 @@ def test_prediction_route_focus_names_output_projection_and_vocabulary_distribut
         if page_id not in expected_distribution:
             continue
         actual_distribution.setdefault(page_id, set()).update(
-            step.entity_id
-            for step in path.steps
-            if step.entity_type == "computational_node"
+            step.entity_id for step in path.steps if step.entity_type == "computational_node"
         )
     for page_id, expected_nodes in expected_distribution.items():
         assert expected_nodes <= actual_distribution.get(page_id, set()), page_id
@@ -297,9 +288,7 @@ def test_observed_scoring_route_focus_names_probability_to_nll_operations(
             if page_id not in expected_by_page:
                 continue
             actual_by_page.setdefault(page_id, set()).update(
-                step.entity_id
-                for step in path.steps
-                if step.entity_type == "computational_node"
+                step.entity_id for step in path.steps if step.entity_type == "computational_node"
             )
         for page_id, expected_nodes in expected_by_page.items():
             assert expected_nodes <= actual_by_page.get(page_id, set()), (
@@ -324,9 +313,7 @@ def test_training_route_focus_separates_gradients_optimizer_and_updated_paramete
         if page_id not in expected_pages:
             continue
         actual_by_page.setdefault(page_id, set()).update(
-            step.entity_id
-            for step in path.steps
-            if step.entity_type == "computational_node"
+            step.entity_id for step in path.steps if step.entity_type == "computational_node"
         )
         references = focus.details["references"]
         assert any(
