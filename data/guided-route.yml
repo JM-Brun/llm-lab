@@ -384,12 +384,16 @@ stages:
     conceptual_focus:
       vraisemblance:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
-        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "node:target-probability-value"]
-        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée", en: "Combine the conditional probabilities of an observed sequence"}
-      cross-entropy:
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
+        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée, distinguer NLL totale et moyenne, puis relier NLL moyenne et perplexité", en: "Combine the conditional probabilities of an observed sequence, distinguish total from mean NLL, and connect mean NLL to perplexity"}
+      likelihood:
         mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
-        objects: ["concept:cross-entropy", "node:target-probability-value", "node:token-nll"]
-        outcome: {fr: "Calculer la pénalité à une position et reconnaître le cas one-hot", en: "Compute a one-position penalty and identify the one-hot case"}
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:target-log-probability"]
+        outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée, distinguer NLL totale et moyenne, puis relier NLL moyenne et perplexité", en: "Combine the conditional probabilities of an observed sequence, distinguish total from mean NLL, and connect mean NLL to perplexity"}
+      cross-entropy:
+        mobilizes: ["concept:conditional-distribution", "concept:observed-target", "concept:entropy", "node:target-probability"]
+        objects: ["concept:cross-entropy", "concept:negative-log-likelihood", "node:target-probability-value", "node:target-log-probability-computation", "node:token-nll"]
+        outcome: {fr: "Calculer H(q,p), retrouver la NLL dans le cas one-hot et distinguer entropie prédictive et entropie croisée", en: "Compute H(q,p), recover NLL in the one-hot case, and distinguish predictive entropy from cross-entropy"}
     optional_pages:
       fr: [fr/language-modeling-math, fr/mathematical-foundations]
       en: [en/language-modeling-math, en/mathematical-foundations]
