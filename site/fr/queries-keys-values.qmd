@@ -118,7 +118,20 @@ Cette intuition complémentaire est développée dans l'article [Understanding T
   <img src="../images/attention-matrices.svg" alt="Trois matrices successives : scores S de forme T × T, poids d’attention A de forme T × T dont chaque ligne somme à 1, puis sortie O de forme T × d_v. Les valeurs et motifs des cellules sont schématiques ; les scores ne sont pas des probabilités." style="width:100%;height:auto">
 </picture>
 
-Le schéma fait apparaître deux chemins : l'un détermine la pondération, l'autre fournit le contenu. **Pourquoi faut-il trois projections distinctes pour construire ces deux chemins à partir d'une même entrée ?**
+Le schéma fait apparaître deux chemins : l'un détermine la pondération, l'autre fournit le contenu.
+
+### D'une position à toute la séquence : suivre le calcul
+
+La matrice peut sembler abstraite. Reprenons d'abord le calcul pour **une seule position** $i$, puis généralisons-le :
+
+1. **La position formule une requête.** Son vecteur $q_i$ est comparé aux clés $k_j$ des positions auxquelles elle a le droit d'accéder. Chaque comparaison produit un score $s_{ij}$.
+2. **Les scores deviennent une répartition.** Après mise à l'échelle, application éventuelle du masque et normalisation par softmax, on obtient des poids $a_{ij}$. Ils indiquent la contribution relative de chaque position accessible ; il ne s'agit pas de choisir un unique token.
+3. **La position récupère un mélange d'informations.** Les poids calculés à l'étape précédente s'appliquent aux valeurs : $o_i=\sum_j a_{ij}v_j$. Le poids règle la contribution de chaque position ; le vecteur $v_j$ détermine le contenu apporté.
+4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment la matrice des scores $S=QK^\top$, les poids forment $A$, puis toutes les sorties sont réunies dans $O=AV$.
+
+On passe ainsi d'une comparaison entre un couple $(q_i,k_j)$ et d'une somme pour une position à un calcul matriciel sur toute la séquence. Les formes rendent les rôles visibles : $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$ et $O\in\mathbb{R}^{T\times d_v}$. Le facteur d'échelle, le calcul exact des scores et le masque causal sont détaillés dans la leçon suivante.
+
+Cette progression distingue ce qui est parfois confondu : **Q et K déterminent combien chaque position contribue ; V détermine quel contenu est combiné.** La page suivante formalise le calcul complet. **Pourquoi faut-il trois projections distinctes pour construire ces deux chemins à partir d'une même entrée ?**
 
 ## Pourquoi trois projections à partir de la même entrée ? {#pourquoi-trois-projections-à-partir-de-la-même-entrée}
 
@@ -197,6 +210,8 @@ Les équations par position, la géométrie des compatibilités, les chemins de 
 Pour comparer les architectures qui modifient le nombre de têtes K/V, compressent le cache ou limitent les positions consultées, consultez la section [Variantes d'attention](transformer-block-walkthrough.qmd#attention-variants) de la visite guidée du bloc Transformer. Elle distingue explicitement cette comparaison du code MHA réellement implémenté.
 
 Pour suivre cette distinction dans les opérations, passez ensuite à [l'attention à produit scalaire](scaled-dot-product-attention.qmd), puis à la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) pour retrouver les deux chemins dans le code.
+
+Pour une construction visuelle animée, [3Blue1Brown — Attention in Transformers, step by step](https://www.3blue1brown.com/lessons/attention/) fait émerger progressivement le besoin de contexte, les projections, les compatibilités et l'agrégation. Son exemple grammatical sert d'intuition ; il ne constitue pas une interprétation empirique des têtes entraînées. Pour suivre le passage du calcul par position à la formulation matricielle, [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) propose une visualisation détaillée des vecteurs, matrices et têtes. Ces deux ressources complètent des dimensions différentes de cette leçon : la première privilégie la construction de l'intuition, la seconde la continuité visuelle entre calcul local et calcul matriciel. Elles ne remplacent ni les conventions dimensionnelles de LLM Lab ni la formalisation de la page suivante.
 
 Pour une autre explication de Q/K/V, [Neha KK](https://medium.com/@nkk18072004/understanding-queries-keys-and-values-in-transformers-149ed07c9f8b) propose une présentation complémentaire. Pour une autre construction intuitive, [Attention from scratch de Zsombor Veres-Lakos](https://zsomborvereslakos.substack.com/p/attention-from-scratch) suit une analogie de réunion depuis les projections Q/K/V jusqu'au vecteur de contexte, à la projection W_O et à la mise à jour du flux résiduel. C'est une lecture complémentaire, pas une dérivation de référence : le facteur 10 est pédagogique, et le masquage causal ainsi que l'attention multi-tête sont explicitement omis.
 

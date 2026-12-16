@@ -118,7 +118,20 @@ This complementary intuition is developed in [Understanding Transformers (Part 4
   <img src="../images/attention-matrices-en.svg" alt="Three successive matrices: scores S with shape T × T, attention weights A with shape T × T and rows summing to 1, then output O with shape T × d_v. Cell values and patterns are schematic; scores are not probabilities." style="width:100%;height:auto">
 </picture>
 
-The diagram reveals two paths: one determines the weighting, the other supplies the content. **Why are three distinct projections needed to build these two paths from the same input?**
+The diagram reveals two paths: one determines the weighting, the other supplies the content.
+
+### From one position to the whole sequence: follow the computation
+
+The matrix can look abstract. Start with the computation for **one position** $i$, then generalize it:
+
+1. **The position forms a query.** Its vector $q_i$ is compared with the keys $k_j$ of positions it is allowed to access. Each comparison produces a score $s_{ij}$.
+2. **Scores become a distribution of weights.** After scaling, any applicable mask, and softmax normalization, we obtain weights $a_{ij}$. They express the relative contribution of each accessible position; they do not select a single token.
+3. **The position retrieves a mixture of information.** The weights from the previous step are applied to the values: $o_i=\sum_j a_{ij}v_j$. A weight controls how much a position contributes; the vector $v_j$ determines what content it contributes.
+4. **Repeat the same computation at every position.** Stacking the queries, keys, and values gives the matrices $Q$, $K$, and $V$. The comparisons form the score matrix $S=QK^\top$, the weights form $A$, and all position outputs are assembled as $O=AV$.
+
+This moves from comparing one pair $(q_i,k_j)$ and forming one position's weighted sum to a matrix computation over the whole sequence. The shapes make the roles visible: $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$, and $O\in\mathbb{R}^{T\times d_v}$. The scaling factor, exact score computation, and causal mask are worked out in the next lesson.
+
+This progression separates two things that are easy to conflate: **Q and K determine how much each position contributes; V determines what content is combined.** The next lesson formalizes the complete calculation. **Why are three distinct projections needed to build these two paths from the same input?**
 
 ## Why three projections from the same input? {#why-three-projections-from-the-same-input}
 
@@ -197,6 +210,8 @@ Per-position equations, compatibility geometry, gradient paths, and multi-head v
 To compare architectures that change the number of K/V heads, compress the cache, or restrict attended positions, see [Attention variants](transformer-block-walkthrough.qmd#attention-variants) in the guided Transformer-block walkthrough. It explicitly distinguishes this comparison from the MHA code actually implemented.
 
 To follow this distinction through the actual operations, continue to [scaled dot-product attention](scaled-dot-product-attention.qmd), then to the [guided Transformer-block walkthrough](transformer-block-walkthrough.qmd) to trace both paths in code.
+
+For an animated visual construction, [3Blue1Brown — Attention in Transformers, step by step](https://www.3blue1brown.com/lessons/attention/) gradually develops the need for context, the projections, compatibility scores, and aggregation. Its grammatical example is an intuition aid, not an empirical interpretation of trained heads. To follow the move from per-position computation to the matrix formulation, [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) provides a detailed visual account of vectors, matrices, and heads. These sources complement different aspects of this lesson: the first emphasizes building intuition; the second maintains visual continuity between local and matrix computations. Neither replaces LLM Lab's dimensional conventions or the formal treatment in the next lesson.
 
 For another explanation of Q/K/V, [Neha KK](https://medium.com/@nkk18072004/understanding-queries-keys-and-values-in-transformers-149ed07c9f8b) offers a complementary presentation. For an alternative worked intuition, [Zsombor Veres-Lakos's *Attention from scratch*](https://zsomborvereslakos.substack.com/p/attention-from-scratch) follows a meeting analogy from Q/K/V projections through the context vector, W_O and a residual-stream update. Treat it as complementary reading rather than a reference derivation: its factor of 10 is pedagogical, and causal masking and multi-head attention are explicitly omitted.
 
