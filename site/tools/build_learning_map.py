@@ -1303,13 +1303,12 @@ def resolve_conceptual_visits(
     visits: list[ConceptualVisit] = []
     for stage in stages:
         core_topics = [page_by_id[page.id]["topic"] for page in stage.pages]
-        if (
-            len(core_topics) != len(set(core_topics))
-            or set(core_topics) != stage.conceptual_focus.keys()
-        ):
+        focus_topics = set(stage.conceptual_focus)
+        missing_topics = set(core_topics) - focus_topics
+        if len(core_topics) != len(set(core_topics)) or missing_topics:
             raise ValueError(
-                f"{stage.id} ({language}): conceptual_focus must match the core topics "
-                f"{core_topics!r}, found {sorted(stage.conceptual_focus)!r}"
+                f"{stage.id} ({language}): conceptual_focus must cover the core topics "
+                f"{core_topics!r}; missing {sorted(missing_topics)!r}"
             )
         for page, topic in zip(stage.pages, core_topics, strict=True):
             focus = stage.conceptual_focus[topic]
