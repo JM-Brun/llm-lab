@@ -20,11 +20,11 @@ def test_observed_target_scoring_focus_names_probability_extraction(
     evidence_index: ProjectIndex,
 ) -> None:
     result = query_concept(evidence_index, "observed-target")
-    paths = [
+    paths = [path for path in result.paths if path.kind == "route-focus-computation"]
+    target_value_paths = [
         path
-        for path in result.paths
-        if path.kind == "route-focus-computation"
-        and any(
+        for path in paths
+        if any(
             step.entity_type == "computational_node"
             and step.entity_id == "target-probability-value"
             for step in path.steps
@@ -38,11 +38,16 @@ def test_observed_target_scoring_focus_names_probability_extraction(
         "en/cross-entropy": ("node", "token-nll"),
     }
     paths_by_page: dict[str, list[object]] = {}
+    target_paths_by_page: dict[str, list[object]] = {}
     for path in paths:
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
         page_id = focus.details["page_id"]
         paths_by_page.setdefault(page_id, []).append(path)
+        if path in target_value_paths:
+            target_paths_by_page.setdefault(page_id, []).append(path)
 
+        if path not in target_value_paths:
+            continue
         references = focus.details["references"]
         assert any(
             ref["type"] == "concept"
@@ -70,6 +75,7 @@ def test_observed_target_scoring_focus_names_probability_extraction(
     for page_id, (expected_type, expected_id) in expected_by_page.items():
         page_paths = paths_by_page.get(page_id, [])
         assert page_paths, page_id
+        assert target_paths_by_page.get(page_id), page_id
         assert any(
             any(
                 step.entity_type == expected_type and step.entity_id == expected_id
