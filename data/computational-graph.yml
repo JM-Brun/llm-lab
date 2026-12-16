@@ -366,7 +366,7 @@ nodes:
   - id: feed-forward-network
     kind: operation
     role: transformer
-    labels: {fr: "MLP position-wise", en: "Position-wise MLP"}
+    labels: {fr: "MLP appliqué position par position", en: "Position-wise MLP"}
     descriptions:
       fr: "Applique indépendamment à chaque position la même transformation non linéaire : d_model → d_ff → d_model. Le GPT de référence utilise GELU ; les variantes peuvent employer des activations à portes."
       en: "Applies the same nonlinear transformation independently at each position: d_model → d_ff → d_model. The reference GPT uses GELU; variants may use gated activations."
