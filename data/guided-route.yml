@@ -383,12 +383,12 @@ stages:
       action: {fr: "Calculer le score d’une cible ou d’une suite observée", en: "Score an observed target or sequence"}
     conceptual_focus:
       vraisemblance:
-        mobilizes: ["concept:conditional-distribution", "concept:observed-target"]
-        objects: ["concept:sequence-likelihood", "concept:log-likelihood"]
+        mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
+        objects: ["concept:sequence-likelihood", "concept:log-likelihood", "node:target-probability-value"]
         outcome: {fr: "Combiner les probabilités conditionnelles d’une suite observée", en: "Combine the conditional probabilities of an observed sequence"}
       cross-entropy:
-        mobilizes: ["concept:conditional-distribution", "concept:observed-target"]
-        objects: ["concept:cross-entropy", "node:token-nll"]
+        mobilizes: ["concept:conditional-distribution", "concept:observed-target", "node:target-probability"]
+        objects: ["concept:cross-entropy", "node:target-probability-value", "node:token-nll"]
         outcome: {fr: "Calculer la pénalité à une position et reconnaître le cas one-hot", en: "Compute a one-position penalty and identify the one-hot case"}
     optional_pages:
       fr: [fr/language-modeling-math, fr/mathematical-foundations]
