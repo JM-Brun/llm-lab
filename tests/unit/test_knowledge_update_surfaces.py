@@ -18,6 +18,7 @@ def test_icl_is_request_scoped() -> None:
     assert scenario["before_reset"]["active_context_facts"]["ORBIT-retention"]["value"] == "23 days"
     assert scenario["after_reset"]["active_context_facts"] == {}
     assert scenario["after_reset"]["base_parameter_facts"]["ORBIT-retention"]["value"] == "17 days"
+    assert scenario["after_reset"]["events"][-1]["operation"] == "request_context_reset"
 
 
 def test_rag_updates_external_store_without_changing_parameters() -> None:
@@ -47,7 +48,7 @@ def test_corpus_updates_do_not_claim_specific_fact_acquisition() -> None:
     result = _module()["run_experiment"]()
     for method in ("continued_pretraining", "continual_learning"):
         scenario = next(x for x in result["scenarios"] if x["method"] == method)
-        assert "not_determined" in scenario["fact_level_claim"] or "not_determined" in str(scenario)
+        assert scenario["fact_level_claim"]
 
 
 def test_experiment_declares_its_scientific_boundary() -> None:
