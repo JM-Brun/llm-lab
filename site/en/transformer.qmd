@@ -168,7 +168,7 @@ These mechanisms address different, complementary problems:
 
 This division of labour explains the appeal of the pre-LN layout, but it is not a mathematical guarantee of stable gradients or convergence. The identity path adds a contribution to the Jacobian; it does not by itself constrain the product of Jacobians. Likewise, the properties of LayerNorm or RMSNorm alone do not predict training behaviour.
 
-For a deeper treatment without repeating the block anatomy: [derive the Jacobian of a residual connection](residual-connections.qmd#jacobian-local), then [compare LayerNorm and RMSNorm and their invariances](normalization-and-conditioning.qmd#normalization-axis). The distinction between operator choice and pre-LN/post-LN placement is covered in the latter page.
+For a deeper treatment without repeating the block anatomy: [derive the Jacobian of a residual connection](contextualized-representations-advanced.qmd#residual-paths), then [compare LayerNorm and RMSNorm and their invariances](contextualized-representations-advanced.qmd#normalization-placement). The distinction between operator choice and pre-LN/post-LN placement is covered in the latter page.
 
 The next block receives $X^{(\ell+1)}$ and computes **new** Q/K/V projections. The weights differ from block to block, so representations evolve through successive transformations rather than repeatedly applying the same computation to the initial vectors. This notation illustrates the pre-LN order used by the reference GPT; other architectures may arrange normalization and residual connections differently.
 
