@@ -486,7 +486,7 @@ concepts:
       fr: "Opposé de la log-vraisemblance ; pour une cible one-hot au niveau token, elle correspond à l'entropie croisée."
       en: "Negative log-likelihood; for a one-hot token-level target, it equals cross-entropy."
     domains: [probabilistic-foundations-training]
-    resources: [fr/cross-entropy, en/cross-entropy, fr/surprisal-information-content, en/surprisal-information-content]
+    resources: [fr/vraisemblance, en/likelihood, fr/cross-entropy, en/cross-entropy, fr/surprisal-information-content, en/surprisal-information-content]
   - id: autoregressive-generation
     importance: core
     labels: {fr: "Génération autorégressive", en: "Autoregressive generation"}
