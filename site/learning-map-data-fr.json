@@ -6866,7 +6866,29 @@
           "href": "contextualized-representations-advanced.html"
         }
       ],
-      "code_resources": []
+      "code_resources": [
+        {
+          "id": "gpt-config-module",
+          "label": "Configuration du GPT",
+          "description": "Module Python qui définit les dimensions nommées, l'immuabilité et la validation de la configuration du GPT de référence.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_config.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "gpt-model-module",
+          "label": "Modèle GPT assemblé",
+          "description": "Module qui assemble les embeddings de tokens et de positions, les blocs Transformer, la normalisation finale et la projection vers les logits.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt.py",
+          "programming_language": "Python"
+        }
+      ]
     },
     {
       "id": "feed-forward-network",
@@ -6893,7 +6915,29 @@
           "href": "transformer-block-walkthrough.html"
         }
       ],
-      "code_resources": []
+      "code_resources": [
+        {
+          "id": "gpt-config-module",
+          "label": "Configuration du GPT",
+          "description": "Module Python qui définit les dimensions nommées, l'immuabilité et la validation de la configuration du GPT de référence.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_config.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "gpt-ops-module",
+          "label": "Briques numériques du GPT",
+          "description": "Module Python regroupant l'initialisation des poids, les projections linéaires, la normalisation et l'activation GELU.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_ops.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        }
+      ]
     },
     {
       "id": "residual-connection",
@@ -6920,7 +6964,15 @@
           "href": "transformer-block-walkthrough.html"
         }
       ],
-      "code_resources": []
+      "code_resources": [
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        }
+      ]
     },
     {
       "id": "normalization",
@@ -6947,7 +6999,22 @@
           "href": "transformer-block-walkthrough.html"
         }
       ],
-      "code_resources": []
+      "code_resources": [
+        {
+          "id": "gpt-ops-module",
+          "label": "Briques numériques du GPT",
+          "description": "Module Python regroupant l'initialisation des poids, les projections linéaires, la normalisation et l'activation GELU.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/gpt_ops.py",
+          "programming_language": "Python"
+        },
+        {
+          "id": "transformer-block-module",
+          "label": "Bloc Transformer de référence",
+          "description": "Implémentation pré-LN d'un bloc Transformer avec attention causale multi-têtes, projections Q/K/V/O, MLP et chemins résiduels.",
+          "href": "https://github.com/JM-Brun/llm-lab/blob/main/src/llm_lab/foundations/transformer_block.py",
+          "programming_language": "Python"
+        }
+      ]
     },
     {
       "id": "causal-mask",
