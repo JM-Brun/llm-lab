@@ -313,7 +313,6 @@ def test_cross_graph_page_query_cli_emits_json(capsys: pytest.CaptureFixture[str
     }
 
 
-
 def test_three_core_concepts_resolve_distinct_page_mediated_computation_paths(
     evidence_index: ProjectIndex,
 ) -> None:
@@ -392,7 +391,7 @@ def test_three_core_concepts_resolve_distinct_page_mediated_computation_paths(
         assert all(
             path.links[0].relation == "has-concept-resource"
             and path.links[0].basis == "concepts[].resources"
-            and any("page-mediated" in caveat for caveat in path.caveats)
+            and any("page-mediated" in caveat.casefold() for caveat in path.caveats)
             for path in computation_paths
         )
 
