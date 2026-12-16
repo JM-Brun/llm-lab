@@ -16,23 +16,8 @@ def evidence_index() -> ProjectIndex:
     return ProjectIndex.build(ROOT, include_evidence=True)
 
 
-@pytest.mark.parametrize(
-    ("page_ids", "expected_output"),
-    [
-        (
-            {"fr/vraisemblance", "en/likelihood"},
-            "sequence-likelihood",
-        ),
-        (
-            {"fr/cross-entropy", "en/cross-entropy"},
-            "token-nll",
-        ),
-    ],
-)
 def test_observed_target_scoring_focus_names_probability_extraction(
     evidence_index: ProjectIndex,
-    page_ids: set[str],
-    expected_output: str,
 ) -> None:
     result = query_concept(evidence_index, "observed-target")
     paths = [
@@ -46,18 +31,18 @@ def test_observed_target_scoring_focus_names_probability_extraction(
         )
     ]
 
-    actual_pages = {
-        next(
-            step.details["page_id"]
-            for step in path.steps
-            if step.entity_type == "route_focus" and step.details is not None
-        )
-        for path in paths
+    expected_by_page = {
+        "fr/vraisemblance": ("concept", "sequence-likelihood"),
+        "en/likelihood": ("concept", "sequence-likelihood"),
+        "fr/cross-entropy": ("node", "token-nll"),
+        "en/cross-entropy": ("node", "token-nll"),
     }
-    assert page_ids <= actual_pages
-
+    paths_by_page: dict[str, list[object]] = {}
     for path in paths:
         focus = next(step for step in path.steps if step.entity_type == "route_focus")
+        page_id = focus.details["page_id"]
+        paths_by_page.setdefault(page_id, []).append(path)
+
         references = focus.details["references"]
         assert any(
             ref["type"] == "concept"
@@ -81,3 +66,14 @@ def test_observed_target_scoring_focus_names_probability_extraction(
         assert path.links[1].relation == "route-focus-objects"
         assert path.links[2].relation == "focus-context-page"
         assert any("stage-mediated" in caveat.casefold() for caveat in path.caveats)
+
+    for page_id, (expected_type, expected_id) in expected_by_page.items():
+        page_paths = paths_by_page.get(page_id, [])
+        assert page_paths, page_id
+        assert any(
+            any(
+                step.entity_type == expected_type and step.entity_id == expected_id
+                for step in path.steps
+            )
+            for path in page_paths
+        ), page_id
