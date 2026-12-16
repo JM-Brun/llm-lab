@@ -87,8 +87,7 @@ def test_observed_target_scoring_focus_names_probability_extraction(
             expected_id = expected_node_by_page[page_id]
             assert any(
                 any(
-                    step.entity_type == "computational_node"
-                    and step.entity_id == expected_id
+                    step.entity_type == "computational_node" and step.entity_id == expected_id
                     for step in path.steps
                 )
                 for path in page_paths
