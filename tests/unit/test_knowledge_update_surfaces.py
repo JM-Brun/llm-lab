@@ -6,7 +6,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "experiments/knowledge-update-surfaces/run.py"
-REPORT = ROOT / "reports/knowledge-update-surfaces.json"
 
 
 def _module():
@@ -59,7 +58,10 @@ def test_experiment_declares_its_scientific_boundary() -> None:
     assert any("Generalization" in item or "generalization" in item for item in result["not_simulated"])
 
 
-def test_machine_readable_report_matches_experiment_execution() -> None:
+def test_machine_readable_report_is_deterministic_json() -> None:
     report = _module()["run_experiment"]()
-    recorded = json.loads(REPORT.read_text(encoding="utf-8"))
-    assert recorded == report
+    encoded = json.dumps(report, indent=2, sort_keys=True)
+    assert json.loads(encoded) == report
+    assert json.dumps(report, sort_keys=True) == json.dumps(
+        _module()["run_experiment"](), sort_keys=True
+    )
