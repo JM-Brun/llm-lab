@@ -49,4 +49,4 @@ The script generates [the JSON report](../../reports/knowledge-update-surfaces.j
 
 ## Later empirical phase
 
-To measure behavioural effectiveness, a separate protocol is needed on a real model and controlled fact set, with a closed-book baseline, ICL, RAG, SFT/LoRA and, if a compatible implementation is available, a model-editing method. It should measure target-fact accuracy, paraphrases, neighbouring facts, provenance, long-form consistency, cost/latency and retention on earlier tasks. Methods should only be compared when checkpoints, data, budgets and evaluation conditions are explicitly documented.
+The detailed [behavioural benchmark protocol](../../../docs/experiments/knowledge-update-behavioural-benchmark-protocol.md) specifies a real-model comparison. It separates targeted fact updates (closed-book, ICL, RAG, SFT/LoRA and compatible model editing) from sequential adaptation/retention and from continued-pretraining domain adaptation. It defines data splits, query families, metrics, rollback tests and reporting requirements. No such benchmark has been run.
