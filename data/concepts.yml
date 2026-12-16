@@ -300,7 +300,7 @@ concepts:
       fr: "Chemin qui ajoute la sortie d'une sous-couche à son entrée au lieu de remplacer directement l'état transporté. Il fournit un chemin identité utile à la propagation de l'information et des gradients, sans garantir à lui seul leur stabilité ni préserver chaque composante."
       en: "Path that adds a sublayer's output to its input instead of directly replacing the carried state. It provides an identity route useful for information and gradient propagation, without by itself guaranteeing their stability or preserving every component."
     domains: [architectures-mechanisms]
-    resources: [fr/residual-connections, en/residual-connections, fr/contextualized-representations-advanced, en/contextualized-representations-advanced, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
+    resources: [fr/transformer, en/transformer, fr/contextualized-representations-advanced, en/contextualized-representations-advanced, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
   - id: normalization
     importance: core
     labels: {fr: "Normalisation des activations", en: "Activation normalization"}
@@ -308,7 +308,7 @@ concepts:
       fr: "Transformation des caractéristiques d'un état, par exemple LayerNorm ou RMSNorm, qui contrôle leur échelle sans mélanger les positions. Son placement par rapport aux connexions résiduelles varie selon les architectures."
       en: "Transformation of a state's features, such as LayerNorm or RMSNorm, that controls their scale without mixing sequence positions. Its placement relative to residual connections varies across architectures."
     domains: [architectures-mechanisms]
-    resources: [fr/normalization-and-conditioning, en/normalization-and-conditioning, fr/contextualized-representations-advanced, en/contextualized-representations-advanced, fr/transformer, en/transformer]
+    resources: [fr/transformer, en/transformer, fr/contextualized-representations-advanced, en/contextualized-representations-advanced, fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
   - id: causal-mask
     importance: core
     labels: {fr: "Masque causal", en: "Causal mask"}
