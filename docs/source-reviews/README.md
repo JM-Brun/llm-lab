@@ -81,6 +81,12 @@ This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-l
 |---|---|---|---|
 | Rost Glukhov — “What Comes After LLMs? Mamba, Diffusion & World Models” | Comparative overview of selective SSMs, diffusion language models, JEPA/world models and hybrid architectures; claim-level qualification against selected primary sources | [Source review](rost-glukhov-what-comes-after-llms-2026-12.md) · [Structured extraction](../../data/extractions/rost-glukhov-what-comes-after-llms.yml) | Partial indexed scan of the English canonical counterpart; requested French page was not directly retrievable. Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked. No canonical concepts or pages added pending registry/page audit. |
 
+## Knowledge boundaries, memorization and generalization
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| LLM knowledge boundaries: memorization, generalization, context and retrieval | Parametric versus non-parametric knowledge, distributional memorization, generalization, ICL mechanisms, retrieval complementarity and diagnostic experiment design | [Source review](llm-knowledge-boundaries-2026-12.md) · [Bilingual RAG/memory page](../../site/en/rag-memory-boundaries.qmd) | Six sources registered; bounded review of abstracts/selected sections; integrated into the existing bilingual page. No model probes, dataset reproduction, Quarto render or site tests claimed. |
+
 ## How to navigate the evidence
 
 1. **Catalogue** — source identity, version, scan history, rights and links to related artifacts.
