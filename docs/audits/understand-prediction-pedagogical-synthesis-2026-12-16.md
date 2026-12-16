@@ -128,6 +128,8 @@ Le chapitre 4 est principalement une progression d'implémentation et de génér
 
 **Décision :** conserver le périmètre et la structure. Corriger le libellé incohérent dans une modification éditoriale séparée. Ne pas intégrer toute la démonstration de compression au corps principal ; garder 3Blue1Brown comme ressource complémentaire et maintenir le lien avec les ressources information-théoriques existantes.
 
+**Suivi :** l'incohérence « Vous » / « Le » est consignée dans [l'issue #2373](https://github.com/JM-Brun/llm-lab/issues/2373), qui demande également de vérifier la page anglaise.
+
 ## 4. Synthèse transversale
 
 | Priorité | Observation | Décision |
