@@ -575,7 +575,8 @@
         "fr/generation",
         "fr/decoding-strategies",
         "fr/vraisemblance",
-        "fr/probabilites-exercises"
+        "fr/probabilites-exercises",
+        "fr/typed-decision-models"
       ],
       "rank": 37
     },
