@@ -33,7 +33,7 @@ Chaque entrée répond à une question plus précise : pourquoi un mécanisme fo
 
 
 ::: {.callout-note}
-**Une autre porte d’entrée : le calendrier de l’Avent 2026.** Ses 24 portes mettent en lumière des leçons indépendantes de cette collection. Pendant décembre, le calendrier les présente sous forme d’histoires ; toute l’année, les pages restent accessibles ici, dans leur rubrique thématique. Une porte ne crée ni prérequis ni parcours parallèle.
+**Une autre porte d’entrée : le calendrier de l’Avent 2026.** Ses 24 portes posent chacune une question et apportent une contribution pédagogique distincte. Selon le sujet, une porte renvoie vers une leçon canonique d’Understand ou de Deepen, vers une histoire transversale de Deepen, ou vers les deux lorsque leurs rôles sont complémentaires. Toutes les pages restent accessibles toute l’année dans leur rubrique thématique ; une porte ne crée ni prérequis ni parcours parallèle.
 
 [Découvrir les 24 portes du calendrier de l’Avent 2026](scientific-calendar.qmd).
 :::
