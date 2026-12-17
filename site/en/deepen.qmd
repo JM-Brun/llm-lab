@@ -32,7 +32,7 @@ Each entry answers a more specific question: why a mechanism works, under which 
 
 
 ::: {.callout-note}
-**Another way in: the 2026 Advent Calendar.** Its 24 doors highlight independent lessons from this collection. During December, the calendar presents them as stories; throughout the year, the pages remain available here under their thematic domains. A door creates neither a prerequisite nor a parallel curriculum.
+**Another way in: the 2026 Advent Calendar.** Its 24 doors each pose a distinct question and make a distinct pedagogical contribution. Depending on the topic, a door points to a canonical Understand or Deepen lesson, a transversal Deepen story, or both when their roles are complementary. All pages remain available year-round in their thematic domains; a door creates neither a prerequisite nor a parallel curriculum.
 
 [Explore the 24 doors of the 2026 Advent Calendar](scientific-calendar.qmd).
 :::
