@@ -14,7 +14,7 @@ purpose: "Le lecteur doit pouvoir calculer les deux opérateurs, expliquer la di
 domain: "architectures-mechanisms"
 suggested_route:
   previous: "fr/residual-connections"
-  next: "fr/contextualized-representations-advanced"
+  next: null
 hierarchy:
   parents: ["fr/deepen"]
   children: []
@@ -28,7 +28,7 @@ revision_support:
       note: "Compare LayerNorm et RMSNorm sur x=(1,2,3,4), avec paramètres et epsilon annoncés."
     - anchor: "invariances-epsilon"
       note: "Distingue les invariances exactes avec epsilon=0 et l'effet de epsilon positif."
-tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:published"]
 -->
 
 ::: {.chapter-lead}
