@@ -671,6 +671,8 @@ website:
                 - section: "Attention, position et architectures"
                   contents:
                     - fr/attention-score-scaling.qmd
+                    - fr/residual-connections.qmd
+                    - fr/normalization-and-conditioning.qmd
                     - fr/forward-pass.qmd
                     - fr/contextualized-representations-advanced.qmd
                     - fr/queries-keys-values-advanced.qmd
@@ -956,6 +958,8 @@ website:
                 - section: "Attention, position, and architectures"
                   contents:
                     - en/attention-score-scaling.qmd
+                    - en/residual-connections.qmd
+                    - en/normalization-and-conditioning.qmd
                     - en/forward-pass.qmd
                     - en/contextualized-representations-advanced.qmd
                     - en/queries-keys-values-advanced.qmd
