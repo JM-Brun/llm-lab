@@ -163,6 +163,67 @@ assert not np.allclose(reference[3], altered[3])
 ```
 </details>
 
+## CA-B — Intervention contrôlée : que se passe-t-il si une position voit le futur ?
+
+On considère trois positions et une attention à une tête. Pour isoler le rôle du masque, on choisit des requêtes et des clés nulles :
+\[
+Q=K=(0,0,0).
+\]
+Tous les scores d'attention autorisés valent donc zéro. Le softmax est uniforme sur les positions autorisées. Les valeurs sont :
+\[
+V=(0,0,1).
+\]
+
+1. Avec le masque causal habituel, calculer la matrice des poids d'attention \(A\), puis la sortie \(O=AV\).
+2. Modifier **une seule entrée** du masque : autoriser la requête en position 2 à lire la clé en position 3. Tous les vecteurs et tous les autres paramètres restent inchangés. Calculer la nouvelle matrice \(A'\) et la sortie \(O'=A'V\).
+3. Quelle sortie change ? Que démontre cette intervention, et que ne démontre-t-elle pas ?
+
+<details>
+<summary>Indice — uniformité sur les positions autorisées</summary>
+
+Comme tous les logits autorisés sont nuls, chaque position autorisée reçoit le poids \(1/n\), où \(n\) est le nombre de clés autorisées sur la ligne.
+
+</details>
+
+<details>
+<summary>Afficher le calcul et le corrigé</summary>
+
+Avec le masque causal :
+\[
+A=
+\begin{pmatrix}
+1&0&0\\
+1/2&1/2&0\\
+1/3&1/3&1/3
+\end{pmatrix},
+\qquad
+O=AV=
+\begin{pmatrix}
+0\\0\\1/3
+\end{pmatrix}.
+\]
+
+Après avoir autorisé uniquement la lecture de la position 3 par la requête 2 :
+\[
+A'=
+\begin{pmatrix}
+1&0&0\\
+1/3&1/3&1/3\\
+1/3&1/3&1/3
+\end{pmatrix},
+\qquad
+O'=A'V=
+\begin{pmatrix}
+0\\1/3\\1/3
+\end{pmatrix}.
+\]
+
+La sortie de la position 2 passe de 0 à \(1/3\) : elle dépend désormais de la valeur future \(V_3=1\). Les sorties des positions 1 et 3 restent identiques. Une seule autorisation a changé ; \(Q\), \(K\), \(V\) et tous les autres scores sont constants.
+
+**Conclusion :** le masque causal empêche ici une dépendance computationnelle à une valeur future. Le retrait d'une seule interdiction crée une fuite dans le graphe de calcul. Ce témoin ne démontre pas une causalité statistique dans le monde, ni un effet sur la qualité d'un modèle entraîné.
+
+</details>
+
 **Auto-évaluation :** une réponse complète construit les deux matrices, explique le décalage de la cible et la diagonale autorisée, prédit les sorties invariantes du préfixe, distingue les quatre rôles de masque et délimite correctement la portée des deux tests.
 
 

@@ -1,7 +1,9 @@
 # LLM Lab Advent Calendar — editorial redesign
 
-**Status:** approved editorial direction; 2026 edition uses one permanent Deepen lesson per door  
+**Status:** historical editorial proposal; superseded on 2026-12-17 by the collection contract in [`docs/advent-calendar-model.md`](advent-calendar-model.md) and the arbitration in [#1513](https://github.com/JM-Brun/llm-lab/issues/1513).  
 **Date:** 2026-11-23
+
+> **Current contract (2026-12-17):** 24 pedagogical doors, each with its own question and contribution. Deepen can contain focused lessons and transversal stories. A door may reuse a canonical lesson (Understand or Deepen), point to a distinct Deepen story, or combine both when their roles are complementary. The historical proposal below is retained for rationale and provenance only wherever it conflicts with the current model.
 
 > **Governance update (2026-12-03):** independent novice reviews, external reader pilots and a collection-wide human-validation campaign are not part of the selected workflow. The project owner performs editorial reading and approval progressively. Older novice-review gates in this document are superseded; scientific, technical, rendered, visual and accessibility checks remain distinct.
 

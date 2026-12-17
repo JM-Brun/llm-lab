@@ -9,34 +9,56 @@
 
 ### 1.1 Identité et promesse éditoriale
 
-Le calendrier est une collection de **24 histoires scientifiques indépendantes**, publiées en français et en anglais, pour la période du 1er au 24 décembre 2026. Chaque porte présente une leçon permanente de la collection **Deepen**.
+Le calendrier est une collection de **24 portes pédagogiques**, publiées en français et en anglais, pour la période du 1er au 24 décembre 2026. Chaque porte propose une question et une contribution identifiables, en s'appuyant sur une ou plusieurs ressources permanentes de LLM Lab.
+
+Le calendrier n'impose pas 24 nouvelles pages ni 24 histoires autonomes. Une porte peut conduire à une leçon Deepen, à une histoire Deepen, ou articuler une leçon canonique et une histoire complémentaire lorsque leurs rôles sont réellement distincts.
 
 La promesse est une lecture d’environ 15 minutes : partir d’une question précise, développer un raisonnement, suivre au moins un exemple travaillé, puis dégager une conséquence ou une nouvelle manière de penser. La durée habituelle acceptable est de 10 à 20 minutes ; tout écart doit être justifié par le contenu et non par un objectif artificiel de longueur.
 
 Le calendrier n’est :
 - ni un résumé du parcours principal Understand ;
 - ni un parcours de prérequis supplémentaire ;
-- ni une copie saisonnière des leçons Deepen ;
+- ni une copie saisonnière des ressources Deepen ;
 - ni un second registre de concepts ou de relations.
 
-L’ordre numérique sert à la production et à la présentation saisonnière. Il ne définit aucune dépendance pédagogique entre les histoires.
+L’ordre numérique sert à la production et à la présentation saisonnière. Il ne définit aucune dépendance pédagogique entre les portes.
 
 ### 1.2 Unité éditoriale
 
 Le contrat de base est :
 
-`une porte → une histoire autonome → une page Deepen permanente`
+`une porte → une question propre → une contribution pédagogique identifiable`
 
-La page derrière la porte est l’histoire elle-même. La page d’accueil du calendrier présente les portes, leurs titres et leurs accroches ; elle ne duplique pas leur contenu.
+L'unité d'unicité est la question et l'apport de la porte, pas nécessairement le type de ressource, le nombre de pages ou l'URL. Une même ressource peut être mobilisée par plusieurs portes uniquement si chacune construit un angle et une contribution réellement distincts ; un simple lien ou changement de titre ne suffit pas.
 
-Le manifeste distingue trois références, sans créer de nouveau registre :
-- `lesson_page` désigne la leçon canonique associée à la porte. Elle peut appartenir à Understand ou à Deepen ; elle conserve son rôle de référence explicative permanente.
-- `story_page` est facultative au niveau du manifeste, mais obligatoire lorsque `lesson_page` appartient à Understand. Elle désigne alors l’histoire Deepen autonome qui porte effectivement la promesse éditoriale de la porte. Lorsqu’elle n’existe pas, `lesson_page` doit elle-même être une histoire Deepen.
-- `practice_page` désigne la page séparée des exercices et expériences.
+#### Formes de contenu dans Deepen
 
-**Invariant de destination et d’unicité :** chaque porte conduit à une histoire permanente Deepen, jamais à une simple référence Understand ou Practice. La destination effective est `story_page` lorsqu’elle existe, sinon `lesson_page`. Si la leçon canonique est dans Understand, la porte doit donc disposer d’un `story_page` Deepen distinct, avec un apport argumentatif réel ; le lien vers la leçon Understand sert alors de référence canonique, pas de substitut à l’histoire. **Les 24 destinations effectives doivent être distinctes : une même page Deepen ne peut pas compter comme plusieurs histoires indépendantes.** Une ressource Deepen peut être référencée en soutien par plusieurs portes, mais chacune doit alors avoir sa propre histoire effective. Une page Practice ne remplace pas cette histoire.
+**Deepen est une catégorie de ressources d'approfondissement, pas un synonyme d'histoire.** Elle peut contenir plusieurs formes :
 
-C’est notamment le cas des portes 19 et 20 : leurs récits Deepen expliquent respectivement l’accumulation des gradients sur des chemins partagés et les régimes d’itération sur une quadratique ; les pages Understand restent leurs références canoniques générales. Cette distinction préserve la promesse « 24 portes → 24 histoires Deepen » sans imposer de dupliquer les leçons canoniques.
+- **Leçon spécifique** : étude structurée et ciblée d'un sujet, d'une méthode, d'une famille de modèles ou d'un mécanisme. Exemple : une leçon dédiée aux *Tabular Foundation Models* (TFM), à leurs architectures, à leurs mécanismes et à leurs usages.
+- **Histoire** : récit pédagogique construit autour d'une question, d'une comparaison ou d'une idée transversale. Il développe un fil argumentatif et peut mobiliser plusieurs leçons, concepts et familles d'architectures. Exemple : comparer la manière dont différents modèles représentent l'ordre et la distance — Transformers (encodages positionnels, encodages relatifs, RoPE), autres familles d'architectures et Tabular Foundation Models.
+- **Leçon et histoire complémentaires** : combinaison justifiée lorsque la leçon expose un sujet de façon structurée et que l'histoire apporte une synthèse, une comparaison ou une perspective distincte.
+
+La distinction **Understand / Deepen** porte sur la fonction dans le parcours :
+- **Understand** organise la progression principale et ses concepts nécessaires, dans un ordre pédagogique explicite.
+- **Deepen** accueille des branches facultatives ou avancées : leçons ciblées et histoires transversales. Une ressource Deepen ne devient pas automatiquement un prérequis du parcours principal.
+
+La distinction **leçon / histoire** porte sur la forme et l'intention éditoriale :
+- une leçon explique un sujet, un concept, une méthode ou un mécanisme ;
+- une histoire construit un raisonnement autour d'une question et peut croiser plusieurs sujets.
+
+Une leçon peut donc appartenir à Understand ou à Deepen. Une histoire de calendrier est une forme de contenu Deepen, mais toutes les ressources Deepen ne sont pas des histoires de calendrier.
+
+#### Destinations d'une porte du calendrier
+
+Le manifeste distingue trois formes de destination :
+1. `lesson_page` : leçon canonique existante, dans Understand ou Deepen ;
+2. `story_page` : histoire Deepen autonome, lorsqu'un apport narratif distinct le justifie ;
+3. `lesson_page` + `story_page` : leçon canonique et histoire complémentaire lorsque les deux ont des rôles distincts.
+
+La destination effective peut donc être une leçon Deepen spécifique, une histoire Deepen, ou les deux. Une porte ne doit pas être forcée vers une histoire autonome si une leçon Deepen répond déjà à sa question avec une contribution suffisante. Inversement, une leçon Understand ne remplace pas une histoire Deepen si la porte promet un récit transversal ou une perspective qui n'existe pas dans cette leçon.
+
+**Critère d'admission :** chaque porte doit expliciter sa question, son apport propre, le public visé et la raison du choix de destination. La création d'une page supplémentaire n'est justifiée que par un apport distinct ; la réutilisation n'est acceptable que si la porte conserve une contribution pédagogique identifiable. Practice reste complémentaire et ne remplace ni une leçon ni une histoire.
 
 #### Contrat des modèles individuels Content / Meta
 
@@ -61,10 +83,11 @@ Chaque histoire doit :
 
 ### 1.3 Frontières et redistribution
 
-- **Deepen** accueille l’histoire permanente, ses explications et ses développements nécessaires.
+- **Understand** porte la progression principale et ses prérequis explicites.
+- **Deepen** accueille des leçons spécifiques et des histoires transversales ou comparatives ; ces ressources sont des approfondissements facultatifs, sauf décision pédagogique explicite contraire.
 - **Practice & Experiment** accueille les exercices, calculs à réaliser, comparaisons contrôlées et expériences reproductibles.
-- Les pages Understand et Build sont des ressources canoniques liées lorsqu’elles sont pertinentes ; elles ne deviennent pas des prérequis implicites.
-- Les approfondissements supplémentaires sont des branches facultatives. Ils ne doivent pas fragmenter artificiellement une histoire en pages ou cartes par paramètre.
+- Les pages Build sont des ressources canoniques liées lorsqu’elles sont pertinentes ; elles ne deviennent pas des prérequis implicites.
+- Ne pas fragmenter artificiellement un sujet en pages ou cartes par paramètre. Une nouvelle ressource Deepen doit apporter un angle, une explication ou un raisonnement distinct.
 - Les sources et leurs extractions restent dans leurs propriétaires canoniques ; la modélisation de page synthétise leur contribution sans recopier les extractions.
 
 Chaque histoire possède quatre objets documentaires complémentaires, avec des responsabilités distinctes :

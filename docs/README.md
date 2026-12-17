@@ -76,7 +76,7 @@ Dated audit reports and review evidence are organized in [audits/](audits/). The
 
 Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). Consult GitHub issues and pull requests for live status and follow-up ownership.
 
-For the next focused pass after the December 2 curriculum/documentation batch, consult the [next-pass handoff](archive/operational-handoffs/documentation-rationalization-next-pass-2026-12-02.md). The [intermediate follow-up](archive/operational-handoffs/documentation-rationalization-follow-up-2026-12-02.md) and [initial handoff](archive/operational-handoffs/documentation-rationalization-next-session-2026-12-02.md) preserve the earlier review sequence. All are dated session aids, not backlogs.
+Dated session handoffs in [archive/operational-handoffs/](archive/operational-handoffs/) preserve historical review sequences only. They are not current entry points or work queues; use the live issue/PR backlog and the canonical documents above.
 
 ## Maintenance rule
 
