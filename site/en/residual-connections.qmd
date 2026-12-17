@@ -2,7 +2,7 @@
 title: "Residual connections: what the identity path changes about gradients"
 description: "Derive a residual block's Jacobian, compose Jacobians across layers, and understand why the shortcut does not guarantee stable gradients."
 lang: en
-keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:published"]
 ---
 
 <!--
