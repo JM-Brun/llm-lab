@@ -51,9 +51,9 @@
       "type": "entry-point",
       "topic": "scientific-calendar",
       "domain": null,
-      "scope": "Page d’accueil de l’édition 2026 du calendrier de l’Avent : 24 portes indépendantes mettant en avant des leçons permanentes de Deepen.",
+      "scope": "Page d’accueil de l’édition 2026 : 24 portes indépendantes, chacune avec une question et une contribution propres, reliées à des ressources canoniques Understand ou Deepen.",
       "summary": "",
-      "purpose": "Présenter les 24 portes, leur promesse narrative et leur relation avec les leçons permanentes de Deepen, sans créer de dépendances pédagogiques entre les journées.",
+      "purpose": "Présenter les 24 portes et leurs destinations possibles — leçon canonique, histoire Deepen ou combinaison complémentaire — sans dupliquer les ressources ni créer de dépendances entre les journées.",
       "covered_stages": [],
       "section_headings": [
         "Ouvrir une case",
@@ -365,10 +365,10 @@
       "section_headings": [
         "Le calcul d'un seul regard",
         "Calcul en cinq étapes",
+        "Un calcul complet sur deux positions",
         "Passer du mécanisme au calcul",
         "Origine et rôle",
-        "Idées reçues et contre-exemples",
-        "Attention et information mutuelle : une analogie, pas une identité"
+        "Idées reçues et contre-exemples"
       ],
       "route": {
         "previous": "fr/queries-keys-values",
@@ -422,7 +422,8 @@
       "related": [
         "fr/causal-masking",
         "fr/generation",
-        "fr/logits-exercises"
+        "fr/logits-exercises",
+        "fr/typed-decision-models"
       ],
       "rank": 23
     },
@@ -462,7 +463,8 @@
         "fr/text-data-exercises",
         "fr/deepen",
         "fr/tokenization-and-tokenizers",
-        "fr/tokenization-strategies"
+        "fr/tokenization-strategies",
+        "fr/typed-decision-models"
       ],
       "rank": 30
     },
@@ -520,10 +522,10 @@
       "section_headings": [
         "Pourquoi ce masque est nécessaire",
         "Définition",
+        "Reprendre le calcul avec une position future",
         "Masque causal et autres masques : des rôles distincts",
         "Provenance et utilité",
-        "Idées reçues et contre-exemples",
-        "Liens avec les autres concepts"
+        "Idées reçues et contre-exemples"
       ],
       "route": {
         "previous": "fr/scaled-dot-product-attention",
@@ -555,11 +557,11 @@
       "covered_stages": [],
       "section_headings": [
         "Des logits à une distribution catégorielle",
+        "Pourquoi la softmax ?",
         "Exemple numérique",
         "Probabilité conditionnelle dans un modèle autorégressif",
         "Normalisation, calibration et vérité",
-        "De la distribution au token choisi",
-        "Exercices"
+        "De la distribution au token choisi"
       ],
       "route": {
         "previous": "fr/logits",
@@ -575,7 +577,8 @@
         "fr/generation",
         "fr/decoding-strategies",
         "fr/vraisemblance",
-        "fr/probabilites-exercises"
+        "fr/probabilites-exercises",
+        "fr/typed-decision-models"
       ],
       "rank": 37
     },
@@ -598,8 +601,8 @@
         "Le lookup : sélectionner une ligne, pas une coordonnée",
         "La matrice en une formule",
         "Du vecteur initial à la représentation contextualisée",
-        "Approfondir",
-        "Pour continuer selon votre objectif"
+        "Pratique",
+        "Approfondir"
       ],
       "route": {
         "previous": "fr/text-data",
@@ -972,7 +975,7 @@
       "type": "concept-lesson",
       "topic": "post-training",
       "domain": null,
-      "scope": "Distinguer pré-entraînement, fine-tuning supervisé sur des paires instruction-réponse, méthodes à préférences (RLHF avec modèle de récompense et optimisation directe des préférences) et adaptation économe en paramètres, au niveau des données, des cibles et des paramètres modifiés ; expliquer la sérialisation des conversations par des chat templates propres au modèle ; les opposer à l'apprentissage en contexte et à la génération augmentée par récupération. Les algorithmes (PPO, dérivation de l'objectif DPO), les recettes de modèles particuliers et l'évaluation du comportement d'un assistant sont hors périmètre.",
+      "scope": "Distinguer pré-entraînement, pré-entraînement continu, fine-tuning supervisé, méthodes à préférences et adaptation économe en paramètres ; situer l’édition de connaissances et l’apprentissage continu sans les confondre avec une recette de SFT ; expliquer les chat templates ; opposer mises à jour paramétriques et informations injectées dans le contexte (ICL, RAG). Les dérivations algorithmiques, les recettes de modèles particuliers et l’évaluation complète d’un assistant restent hors périmètre.",
       "summary": "Explique le post-entraînement comme la même boucle d'entraînement appliquée à un modèle pré-entraîné avec d'autres données et d'autres cibles, et le distingue du prompting et de la récupération, qui modifient le contexte mais pas les paramètres.",
       "purpose": "Indiquer, pour chaque méthode d'adaptation, quelles données elle utilise, quels tokens contribuent à la loss, quels paramètres changent et ce qui reste fixe ; choisir entre modifier le contexte et modifier les paramètres.",
       "covered_stages": [],
@@ -1132,7 +1135,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier de mémoire",
-        "Une deuxième question pour vérifier la causalité"
+        "Une deuxième question pour vérifier la causalité",
+        "Une troisième question : le contexte change-t-il la représentation ?"
       ],
       "route": {
         "previous": null,
@@ -1584,6 +1588,7 @@
       ],
       "covered_stages": [],
       "section_headings": [
+        "Squelette du mécanisme",
         "Vérifier de mémoire",
         "Carte visuelle — Des scores à la sortie"
       ],
@@ -1606,9 +1611,9 @@
       "type": "concept-bridge",
       "topic": "revision-scaled-dot-product-attention",
       "domain": null,
-      "scope": "Le calcul d’une ligne de scores, la division par la racine de la dimension de tête, le softmax et la somme pondérée.",
+      "scope": "Squelette du calcul d’une tête d’attention, dimensions des tenseurs, invariants du softmax et agrégation pondérée.",
       "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "purpose": "Reconstruire de mémoire la chaîne de calcul, justifier le rôle de chaque opération et vérifier les dimensions et invariants.",
       "revision_of": [
         "fr/scaled-dot-product-attention"
       ],
@@ -1624,6 +1629,44 @@
       "children": [],
       "related": [],
       "rank": 150
+    },
+    {
+      "id": "fr/revision-shared-prediction-branches",
+      "title": "Fiche transversale — Une prédiction, quatre usages",
+      "href": "revision-shared-prediction-branches.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "shared-prediction-branches",
+      "domain": null,
+      "scope": "Comparer les usages de la distribution prédictive commune : génération, scoring, évaluation et apprentissage.",
+      "summary": "",
+      "purpose": "Reconstruire ce qui est partagé jusqu'à pθ(· | contexte), puis distinguer les opérations propres à chaque branche.",
+      "revision_of": [
+        "fr/generation",
+        "fr/vraisemblance",
+        "fr/loss",
+        "fr/gradients",
+        "fr/training-loop"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Le tronc commun",
+        "Quatre usages à distinguer",
+        "1. Générer : choisir une continuation",
+        "2. Scorer : noter une continuation connue",
+        "3. Évaluer : agréger des scores sans apprendre",
+        "4. Apprendre : transformer l'erreur en mise à jour"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 151
     },
     {
       "id": "fr/revision-text-data",
@@ -1654,7 +1697,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 152
     },
     {
       "id": "fr/revision-training-loop",
@@ -1683,7 +1726,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 153
     },
     {
       "id": "fr/revision-transformer",
@@ -1703,6 +1746,9 @@
       ],
       "covered_stages": [],
       "section_headings": [
+        "Reconstruire le calcul",
+        "Du contexte aux logits",
+        "À l'intérieur d'un bloc",
         "Vérifier de mémoire"
       ],
       "route": {
@@ -1712,7 +1758,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 154
     },
     {
       "id": "fr/revision-vraisemblance",
@@ -1741,7 +1787,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 155
     },
     {
       "id": "fr/synthese-entropie",
@@ -1783,7 +1829,7 @@
         "fr/loss",
         "fr/compression-revision"
       ],
-      "rank": 158
+      "rank": 159
     },
     {
       "id": "fr/build-path",
@@ -2266,7 +2312,7 @@
         "Routage et contenu : portée de la distinction",
         "Chemins de gradient dans l'attention",
         "Têtes multiples et partage des projections",
-        "Interpréter les représentations sans surinterpréter les poids"
+        "Circuits QK et OV : regrouper les projections"
       ],
       "route": {
         "previous": null,
@@ -2876,6 +2922,7 @@
         "fr/next-concept-modeling",
         "fr/contextualized-representations-advanced",
         "fr/embeddings-deep-dive",
+        "fr/typed-decision-models",
         "fr/rag-memory-boundaries",
         "fr/document-retrieval",
         "fr/advent-calendar-story-day-01",
@@ -3406,7 +3453,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 156
     },
     {
       "id": "fr/score-centering",
@@ -3441,7 +3488,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 156
+      "rank": 157
     },
     {
       "id": "fr/surprisal-information-content",
@@ -3482,7 +3529,7 @@
         "fr/logits",
         "fr/probabilites"
       ],
-      "rank": 157
+      "rank": 158
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -3523,7 +3570,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 159
+      "rank": 160
     },
     {
       "id": "fr/tokenization-strategies",
@@ -3563,7 +3610,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 160
+      "rank": 161
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -3606,7 +3653,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 161
+      "rank": 162
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -3642,7 +3689,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 162
+      "rank": 163
     },
     {
       "id": "fr/transformer-architectures",
@@ -3684,7 +3731,44 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures-exercises"
       ],
-      "rank": 163
+      "rank": 164
+    },
+    {
+      "id": "fr/typed-decision-models",
+      "title": "Décisions typées : un readout spécialisé pour les LLM",
+      "href": "typed-decision-models.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "typed-decision-models",
+      "domain": "architectures-mechanisms",
+      "scope": "Approfondissement avancé sur les modèles de décision typée et l'étude contrôlée de Rastogi et Saravia. Ne remplace pas la prédiction autorégressive du parcours principal.",
+      "summary": "Étudie comment un backbone de langage peut produire une distribution sur un ensemble d'options défini par une tâche, au moyen d'une tête de décision spécialisée.",
+      "purpose": "Distinguer backbone, régime de prompt, readout, logits d'options, normalisation, calibration et politique applicative ; interpréter les résultats expérimentaux sans les généraliser.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. Définir l'espace de décision",
+        "2. Ne pas confondre deux espaces de sortie",
+        "3. Deux choix architecturaux indépendants",
+        "Régime de prompt",
+        "Fonction de readout",
+        "4. Exemple : le readout cosinus"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/logits",
+        "fr/probabilites",
+        "fr/generation"
+      ],
+      "rank": 166
     },
     {
       "id": "fr/unicode-text",
@@ -3718,7 +3802,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 165
+      "rank": 167
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -3756,7 +3840,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 166
+      "rank": 168
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -3793,7 +3877,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 167
+      "rank": 169
     },
     {
       "id": "fr/exercises",
@@ -4135,7 +4219,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "CA-A — Masque causal et invariance de préfixe"
+        "CA-A — Masque causal et invariance de préfixe",
+        "CA-B — Intervention contrôlée : que se passe-t-il si une position voit le futur ?"
       ],
       "route": {
         "previous": null,
@@ -5684,7 +5769,7 @@
         "fr/exercises",
         "fr/decoding-strategies"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "fr/glossary",
@@ -5794,7 +5879,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 168
+      "rank": 170
     },
     {
       "id": "fr/foundations",

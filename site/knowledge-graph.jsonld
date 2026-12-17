@@ -4911,7 +4911,7 @@
       "schema:name": "Context engineering"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/en/context-engineering-exercises.html",
+      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/context-engineering.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
@@ -5371,7 +5371,7 @@
       "schema:name": "In-context learning"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/en/in-context-learning-exercises.html",
+      "@id": "https://jm-brun.github.io/llm-lab/en/exercises/in-context-learning.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
@@ -5773,7 +5773,7 @@
         }
       ],
       "schema:abstract": "State, for each adaptation method, what data it uses, which tokens contribute to the loss, which parameters change, and what stays fixed; choose between changing the context and changing the parameters.",
-      "schema:description": "Distinguish pretraining, supervised fine-tuning on instruction-response pairs, preference-based methods (reward-model RLHF and direct preference optimization), and parameter-efficient adaptation at the level of what data, targets and parameters change; explain model-specific conversation serialization through chat templates; contrast these with in-context learning and retrieval-augmented generation. Algorithms (PPO, DPO objective derivations), recipes of particular models and evaluation of assistant behaviour are out of scope.",
+      "schema:description": "Distinguish pretraining, continued pretraining, supervised fine-tuning, preference optimization and parameter-efficient adaptation; position knowledge editing and continual learning without conflating them with an SFT recipe; explain chat templates; contrast parameter updates with information supplied in context (ICL, RAG). Algorithmic derivations, model-specific recipes and full assistant evaluation remain out of scope.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "From a base model to an assistant: post-training"
@@ -5850,8 +5850,8 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/retrieval-augmented-generation"
         }
       ],
-      "schema:abstract": "Readers should distinguish storage, retrieval, transmission, and use; explain the roles of RAG and memory; and diagnose failures across the chain.",
-      "schema:description": "Follows external information from selection by a RAG or memory system through transmission and model use; document-retrieval methods are detailed in its sibling page.",
+      "schema:abstract": "Readers should distinguish parametric acquisition, memorization, generalization, ICL and external memory; explain RAG and diagnose failures between availability, transmission and use.",
+      "schema:description": "Distinguishes parametric knowledge, active context and external memory; also follows retrieved information through transmission and use by the model.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "RAG, memory, and context transmission"
@@ -6562,7 +6562,7 @@
       "schema:name": "Ingénierie du contexte (context engineering)"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/context-engineering-exercises.html",
+      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/context-engineering.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
@@ -7022,7 +7022,7 @@
       "schema:name": "Apprentissage en contexte (in-context learning)"
     },
     {
-      "@id": "https://jm-brun.github.io/llm-lab/fr/in-context-learning-exercises.html",
+      "@id": "https://jm-brun.github.io/llm-lab/fr/exercises/in-context-learning.html",
       "@type": [
         "schema:WebPage",
         "schema:LearningResource"
@@ -7391,7 +7391,7 @@
         }
       ],
       "schema:abstract": "Indiquer, pour chaque méthode d'adaptation, quelles données elle utilise, quels tokens contribuent à la loss, quels paramètres changent et ce qui reste fixe ; choisir entre modifier le contexte et modifier les paramètres.",
-      "schema:description": "Distinguer pré-entraînement, fine-tuning supervisé sur des paires instruction-réponse, méthodes à préférences (RLHF avec modèle de récompense et optimisation directe des préférences) et adaptation économe en paramètres, au niveau des données, des cibles et des paramètres modifiés ; expliquer la sérialisation des conversations par des chat templates propres au modèle ; les opposer à l'apprentissage en contexte et à la génération augmentée par récupération. Les algorithmes (PPO, dérivation de l'objectif DPO), les recettes de modèles particuliers et l'évaluation du comportement d'un assistant sont hors périmètre.",
+      "schema:description": "Distinguer pré-entraînement, pré-entraînement continu, fine-tuning supervisé, méthodes à préférences et adaptation économe en paramètres ; situer l’édition de connaissances et l’apprentissage continu sans les confondre avec une recette de SFT ; expliquer les chat templates ; opposer mises à jour paramétriques et informations injectées dans le contexte (ICL, RAG). Les dérivations algorithmiques, les recettes de modèles particuliers et l’évaluation complète d’un assistant restent hors périmètre.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "D'un modèle de base à un assistant : le post-entraînement"
@@ -7468,8 +7468,8 @@
           "@id": "https://jm-brun.github.io/llm-lab/id/concept/retrieval-augmented-generation"
         }
       ],
-      "schema:abstract": "Le lecteur doit distinguer stockage, récupération, transmission et exploitation, expliquer les rôles du RAG et de la mémoire, et diagnostiquer les défaillances de la chaîne.",
-      "schema:description": "Suit le cycle de vie de l’information externe depuis sa sélection par un système RAG ou mémoire jusqu’à sa transmission et son exploitation par le modèle ; les méthodes de recherche documentaire sont détaillées dans leur page sœur.",
+      "schema:abstract": "Le lecteur doit distinguer acquisition paramétrique, mémorisation, généralisation, ICL et mémoire externe ; expliquer le rôle du RAG et diagnostiquer les défaillances entre disponibilité, transmission et exploitation.",
+      "schema:description": "Distingue connaissances paramétriques, contexte actif et mémoire externe ; suit aussi le cycle de vie de l’information récupérée jusqu’à sa transmission et son exploitation par le modèle.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "deep-dive",
       "schema:name": "RAG, mémoire et transmission au contexte"
@@ -8414,6 +8414,12 @@
       }
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/special-token",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-vocabulary"
@@ -8453,6 +8459,12 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/byte-level-encoding",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenization"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenizer-compatibility",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
       }
     },
     {
@@ -8498,6 +8510,12 @@
       }
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/predictive-compression"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/predictive-compression",
       "llmlab:contributesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy-coding"
@@ -8525,6 +8543,24 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/quantization",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/model-compression"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/model-compression"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
       }
     },
     {
@@ -8579,6 +8615,12 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-function",
       "llmlab:partOf": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/policy-gradient"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-function",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-centering"
       }
     },
     {
@@ -8699,6 +8741,12 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/token",
       "llmlab:representedBy": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
       }
     },
     {
@@ -8912,6 +8960,18 @@
       }
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood",
       "llmlab:mappedBy": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/logarithm"
@@ -8924,6 +8984,12 @@
       }
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood",
       "llmlab:mappedBy": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/negation"
@@ -8932,6 +8998,12 @@
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/negation",
       "llmlab:produces": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood",
+      "llmlab:prerequisite": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
       }
     },
@@ -8954,9 +9026,27 @@
       }
     },
     {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing",
+      "llmlab:appliesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/held-out-evaluation"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective"
+      }
+    },
+    {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective",
       "llmlab:produces": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/gradient"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/gradient",
+      "llmlab:prerequisite": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/parameter-update"
       }
     },
     {
@@ -9087,6 +9177,12 @@
     },
     {
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/joint-embedding-predictive-architecture"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution",
       "llmlab:constrains": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective"
       }
@@ -9107,6 +9203,12 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/laplacian-eigenmaps",
       "llmlab:appliesTo": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution"
+      }
+    },
+    {
+      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
+      "llmlab:contributesTo": {
+        "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation"
       }
     },
     {
@@ -9155,108 +9257,6 @@
       "@id": "https://jm-brun.github.io/llm-lab/id/concept/resource-bounded-computation",
       "llmlab:constrains": {
         "@id": "https://jm-brun.github.io/llm-lab/id/concept/aixi-tl"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-id",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/tokenizer-compatibility",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/predictive-compression"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/model-compression"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/surprisal",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/entropy"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-function",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/score-centering"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/token-embedding",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/contextualized-representation"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/conditional-distribution",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/observed-target",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/sequence-likelihood",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/log-likelihood",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/negative-log-likelihood"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/teacher-forcing",
-      "llmlab:appliesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/held-out-evaluation"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/training-objective"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/gradient",
-      "llmlab:prerequisite": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/parameter-update"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/positive-pair-distribution",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/joint-embedding-predictive-architecture"
-      }
-    },
-    {
-      "@id": "https://jm-brun.github.io/llm-lab/id/concept/cross-entropy",
-      "llmlab:contributesTo": {
-        "@id": "https://jm-brun.github.io/llm-lab/id/concept/knowledge-distillation"
       }
     },
     {
@@ -9310,9 +9310,6 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/compression-revision.qmd"
         },
         {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering-exercises.qmd"
-        },
-        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd"
         },
         {
@@ -9349,6 +9346,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises-zipf-law.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/in-context-learning.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/experimental-evaluation.qmd"
         },
         {
@@ -9374,9 +9377,6 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/heaps-law-deep-dive.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning-exercises.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning.qmd"
@@ -9502,9 +9502,6 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/compression-revision.qmd"
         },
         {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering-exercises.qmd"
-        },
-        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd"
         },
         {
@@ -9544,6 +9541,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises-zipf-law.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/in-context-learning.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/generation.qmd"
         },
         {
@@ -9566,9 +9569,6 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/heaps-law-deep-dive.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning-exercises.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning.qmd"
@@ -9727,9 +9727,6 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/compression-revision.qmd"
         },
         {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering-exercises.qmd"
-        },
-        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd"
         },
         {
@@ -9766,6 +9763,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises-zipf-law.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/in-context-learning.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/experimental-evaluation.qmd"
         },
         {
@@ -9791,9 +9794,6 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/heaps-law-deep-dive.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning-exercises.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning.qmd"
@@ -9919,9 +9919,6 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/compression-revision.qmd"
         },
         {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering-exercises.qmd"
-        },
-        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd"
         },
         {
@@ -9961,6 +9958,12 @@
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises-zipf-law.qmd"
         },
         {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/context-engineering.qmd"
+        },
+        {
+          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/in-context-learning.qmd"
+        },
+        {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/generation.qmd"
         },
         {
@@ -9983,9 +9986,6 @@
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/heaps-law-deep-dive.qmd"
-        },
-        {
-          "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning-exercises.qmd"
         },
         {
           "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning.qmd"
@@ -10144,10 +10144,6 @@
       "@type": "prov:Entity"
     },
     {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering-exercises.qmd",
-      "@type": "prov:Entity"
-    },
-    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/context-engineering.qmd",
       "@type": "prov:Entity"
     },
@@ -10196,6 +10192,14 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/context-engineering.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/exercises/in-context-learning.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/experimental-evaluation.qmd",
       "@type": "prov:Entity"
     },
@@ -10229,10 +10233,6 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/heaps-law-deep-dive.qmd",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/en/in-context-learning-exercises.qmd",
       "@type": "prov:Entity"
     },
     {
@@ -10400,10 +10400,6 @@
       "@type": "prov:Entity"
     },
     {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering-exercises.qmd",
-      "@type": "prov:Entity"
-    },
-    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/context-engineering.qmd",
       "@type": "prov:Entity"
     },
@@ -10456,6 +10452,14 @@
       "@type": "prov:Entity"
     },
     {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/context-engineering.qmd",
+      "@type": "prov:Entity"
+    },
+    {
+      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/exercises/in-context-learning.qmd",
+      "@type": "prov:Entity"
+    },
+    {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/generation.qmd",
       "@type": "prov:Entity"
     },
@@ -10485,10 +10489,6 @@
     },
     {
       "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/heaps-law-deep-dive.qmd",
-      "@type": "prov:Entity"
-    },
-    {
-      "@id": "https://github.com/JM-Brun/llm-lab/blob/main/site/fr/in-context-learning-exercises.qmd",
       "@type": "prov:Entity"
     },
     {
