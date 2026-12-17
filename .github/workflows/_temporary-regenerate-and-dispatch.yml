@@ -1,0 +1,65 @@
+name: Temporary canonical map regeneration and validation dispatch
+
+on:
+  push:
+    branches:
+      - deepen/knowledge-update-methods-2026-12
+      - sources/tabular-foundation-models-2026-12
+    paths:
+      - ".github/workflows/_temporary-regenerate-and-dispatch.yml"
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  regenerate-and-dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Regenerate canonical bilingual learning-map artifacts
+        run: uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py
+
+      - name: Commit generated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site/includes/ site/learning-map-data-*.json site/knowledge-graph.jsonld
+          if git diff --cached --quiet; then
+            echo "No generated artifacts changed."
+          else
+            git commit -m "build: regenerate canonical learning-map artifacts"
+            git push origin HEAD:${{ github.ref_name }}
+          fi
+
+      - name: Scan full repository history with Gitleaks
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3 detect --source=/repo --config=/repo/.gitleaks.toml --redact --verbose --exit-code=1
+
+      - name: Remove this temporary workflow before validation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GH_REPOSITORY/contents/.github/workflows/_temporary-regenerate-and-dispatch.yml?ref=$GH_REF"
+          sha="$(curl --fail-with-body --silent --show-error -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "$api" | jq -r .sha)"
+          curl --fail-with-body --silent --show-error -X DELETE -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GH_REPOSITORY/contents/.github/workflows/_temporary-regenerate-and-dispatch.yml" -d "{\"message\":\"chore: remove temporary map validation workflow\",\"sha\":\"$sha\",\"branch\":\"$GH_REF\"}"
+
+      - name: Dispatch canonical CI and Quarto checks on the clean branch head
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPOSITORY: ${{ github.repository }}
+          GH_REF: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GH_REPOSITORY/actions/workflows/ci.yml/dispatches" -d "{\"ref\":\"$GH_REF\",\"inputs\":{\"run_concept_benchmark\":false,\"run_locator_inventory\":false}}"
+          curl --fail-with-body --silent --show-error -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer $GH_TOKEN" -H "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GH_REPOSITORY/actions/workflows/quarto.yml/dispatches" -d "{\"ref\":\"$GH_REF\"}"
