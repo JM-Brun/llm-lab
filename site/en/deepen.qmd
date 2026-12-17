@@ -51,9 +51,12 @@ Each entry answers a more specific question: why a mechanism works, under which 
 
 ## Language modeling {#language-modeling}
 
-This collection brings together deep dives into language models: text representation, architectures, probabilistic formalization, learning, inference, and research findings. It includes two kinds of pages: technical companions to selected calendar stories, and standalone investigations whose question, depth, or empirical scope does not fit a fifteen-minute story.
+This collection brings together deep dives into language models: text representation, architectures, probabilistic formalization, learning, inference, and research findings. It contains two complementary forms:
 
-The calendar keeps one central, self-contained story; it should not absorb long derivations, research comparisons, or reference dossiers. Those materials remain available here, with a link from the story when they extend it. The categories below are discovery areas, not a mandatory reading order.
+- **Focused lessons** explain a concept, method, mechanism, or model family at the level of detail needed to understand it.
+- **Transversal stories** build an argument around a question, comparison, or conceptual connection; they may bring together several lessons and architecture families.
+
+The calendar selects 24 pedagogical doors, each with its own question and contribution. A door may point to a canonical lesson, a transversal story, or both when their functions are genuinely complementary. A Deepen page is therefore not necessarily a calendar story, and the calendar does not require 24 newly created stories. The categories below are discovery areas, not a mandatory reading order.
 
 ### Attention, position, and architectures {#architectures-and-mechanisms}
 
