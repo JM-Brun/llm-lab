@@ -8,29 +8,23 @@ For a concise explanation of the project, start with [Project overview](project-
 
 ## Start by intent
 
-| I want to… | Start here | Then consult |
-|---|---|---|
-| Design a conceptual skeleton or revision view | [Conceptual skeleton contract](conceptual-skeleton-contract.md) | [Parallel learning and review routes](parallel-review-route-contract.md), [Calendar Skeleton View](calendar-skeleton-view-contract.md) |
-| Understand what LLM Lab is and contains | [Project overview](project-overview.md) | [README](../README.md) |
-| Apply the project design principles to content or contributions | [Contributor guiding principles](contributor-guiding-principles.md) | [Reader experience and editorial method](reader-experience-and-editorial-method.md), [Conceptual skeleton contract](conceptual-skeleton-contract.md) |
-| Start learning about LLMs | [Published learning site](https://jm-brun.github.io/llm-lab/) | [Learning path](learning-path.md) |
-| Understand the learning spaces and their boundaries | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md) | [Architecture implementation map](llm-lab-architecture-implementation-backlog.md) |
-| Contribute code, content or documentation | [Contributor guide](../CONTRIBUTING.md) | [Information architecture](information-architecture.md) |
-| Apply the independent French and English narrative threads | [Reader experience and editorial method — language-specific narrative guidance](reader-experience-and-editorial-method.md#a-discreet-recurring-narrative-thread) | [Contributor guiding principles](contributor-guiding-principles.md) |
-| Ingest an external source | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) | [Source validation protocol](workflows/source-to-knowledge-validation.md), [source catalogue schema](source-catalogue-schema.md) |
-| Compare sources and synthesize a topic | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) | [Source comparison templates](templates/) and source records in `data/` |
-| Research visual resources for a concept lesson | [Embedding-space visual research and pedagogical allocation](audits/embedding-space-visual-research-2026-12-08.md) | [Pedagogical visual design process](pedagogical-visual-design-process.md), [visual asset register](visual-assets-register.md) |\n| Audit pages or a learning path | [Audit skill routing](../.agents/skills/audit-skill-routing/SKILL.md) | The selected specialist skill and its owning workflow |
-| Improve the readability of Understand lessons | [Understand reading-experience audit](audits/understand-reading-experience-review-2026-12-15.md) | [Reader experience and editorial method](reader-experience-and-editorial-method.md), then the existing page/visual/navigation audit owners |
-| Audit or change canonical knowledge models | [Information architecture](information-architecture.md) | [Knowledge architecture audit skill](../.agents/skills/knowledge-architecture-audit/SKILL.md) |
-| Understand the computation/dataflow model | [Canonical computational spine](canonical-computational-spine.md) | [Computational graph schema](computational-graph-schema.md) |
-| Understand representation dimensions and change impact | [Representation contracts and change propagation](learning/representation-contracts-change-impact.md) | [Canonical computational spine](canonical-computational-spine.md), [computational graph schema](computational-graph-schema.md), [tensor lesson](../site/en/tensors.qmd) |
-| Inspect GPT-2's published input embedding table | [Checkpoint embedding inspection](gpt2-checkpoint-embedding-inspection.md) | [Exact tokenizer mapping validation](gpt2-tokenizer-mapping-validation.md), [embedding inspection helpers](../src/llm_lab/foundations/embedding_inspection.py), [checkpoint loader](../src/llm_lab/foundations/checkpoint_inspection.py) |
-| Understand causal inference and causal analysis of LLMs | [Causal reasoning and causal analysis](causal-reasoning-and-llms.md) | [Causal-inference source review](source-reviews/causal-inference-foundations-2026-12.md), [canonical computational spine](canonical-computational-spine.md) |
-| Query project structure and coverage | [Project Intelligence Layer](project-intelligence-layer.md) | [Site tooling guide](../site/tools/README.md), [metric registry](project-metric-registry.md) |
-| Understand sources, provenance and extraction records | [Source lineage architecture](source-lineage-architecture.md) | [Source catalogue schema](source-catalogue-schema.md), [source process audit](source-process-audit.md) |
-| Understand calendars and editorial collections | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md#46-stories--editorial-collections-calendars-and-future-projects) | [2026 calendar redesign](advent-calendar-editorial-redesign.md), [Skeleton View contract](calendar-skeleton-view-contract.md), [next steps](advent-calendar-next-steps.md) |
-| Find a technical contract, schema or validator | [Information architecture — canonical documentation index](information-architecture.md#11-canonical-documentation-index) | The named schema, validator and tests |
-| Understand current status and remaining work | [Project status](project-status.md) | [Architecture implementation map](llm-lab-architecture-implementation-backlog.md), [long-range roadmap](roadmap.md) |
+| I want to… | Start here |
+|---|---|
+| Understand the project and its learning spaces | [Project overview](project-overview.md) · [Learning path](learning-path.md) |
+| Contribute or change project structure | [Contributor guide](../CONTRIBUTING.md) · [Information architecture](information-architecture.md) |
+| Write or revise a lesson, skeleton or review resource | [Conceptual skeleton contract](conceptual-skeleton-contract.md) · [Reader experience and editorial method](reader-experience-and-editorial-method.md) |
+| Learn about LLMs | [Published learning site](https://jm-brun.github.io/llm-lab/) · [Learning path](learning-path.md) |
+| Ingest, compare or synthesize sources | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) |
+| Change canonical knowledge or computational models | [Information architecture](information-architecture.md) · [Canonical computational spine](canonical-computational-spine.md) |
+| Understand provenance and extraction | [Source lineage architecture](source-lineage-architecture.md) · [Source catalogue schema](source-catalogue-schema.md) |
+| Work on calendars or editorial collections | [Knowledge and learning ecosystem architecture](llm-lab-knowledge-learning-architecture.md#46-stories--editorial-collections-calendars-and-future-projects) |
+| Inspect GPT-2 checkpoints or representation contracts | [Checkpoint embedding inspection](gpt2-checkpoint-embedding-inspection.md) · [Representation contracts](learning/representation-contracts-change-impact.md) |
+| Query repository structure and coverage | [Project Intelligence Layer](project-intelligence-layer.md) |
+| Audit pages or a learning path | [Audit skill routing](../.agents/skills/audit-skill-routing/SKILL.md) |
+| Find a technical contract, schema or validator | [Information architecture — canonical documentation index](information-architecture.md#11-canonical-documentation-index) |
+| Understand current status and remaining work | [Project status](project-status.md) · [GitHub open issues](https://github.com/JM-Brun/llm-lab/issues?q=is%3Aissue+is%3Aopen) |
+
+Specialist audits, page reviews and visual-asset decisions are discoverable from their owning issue, workflow or local index. They are intentionally not promoted to this top-level entry point.
 
 ## Architecture at a glance
 
