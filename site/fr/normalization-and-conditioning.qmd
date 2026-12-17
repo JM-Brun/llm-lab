@@ -19,15 +19,6 @@ hierarchy:
   parents: ["fr/deepen"]
   children: []
 related: ["fr/contextualized-representations-advanced", "fr/transformer-block-walkthrough", "fr/residual-connections", "fr/gradients"]
-revision_support:
-  status: in-progress
-  evidence:
-    - anchor: "normalization-axis"
-      note: "Fixe la normalisation sur l'axe des caractéristiques d'une position et la variance de population."
-    - anchor: "same-vector-example"
-      note: "Compare LayerNorm et RMSNorm sur x=(1,2,3,4), avec paramètres et epsilon annoncés."
-    - anchor: "invariances-epsilon"
-      note: "Distingue les invariances exactes avec epsilon=0 et l'effet de epsilon positif."
 tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:published"]
 -->
 
