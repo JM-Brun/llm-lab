@@ -304,6 +304,8 @@ The six groups account for the primary Deepen domains; the inference-efficiency 
 
 The bilingual map pages are `site/fr/deepen.qmd` and `site/en/deepen.qmd`. The Quarto sidebar is a concise navigation mirror; the map page explains the rationale and helps readers choose by question.
 
+The scale-and-research group now includes `site/fr/tabular-foundation-models.qmd` and `site/en/tabular-foundation-models.qmd`. This is one bilingual optional survey of the TFM family, with NVIDIA's TLP as a hybrid tabular-language case study. It does not create a new top-level domain, Understand prerequisite, Build milestone, or canonical autoregressive computational-graph node. Its benchmark claims remain attributed to their authors/vendors; no common-protocol cross-family experiment is claimed.
+
 
 ### Machine-readable Deepen domains
 

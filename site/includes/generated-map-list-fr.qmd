@@ -120,6 +120,7 @@
       - [Récupération documentaire : indexer, retrouver, classer](document-retrieval.html)
     - Échelle et questions de recherche
       - [Lois d'échelle : paramètres, données et calcul](scaling-laws.html)
+      - [Modèles de fondation tabulaires : apprendre à partir des tables en contexte](tabular-foundation-models.html)
       - [Pourquoi l’erreur peut-elle remonter avant de redescendre ?](double-descent.html)
       - [Émergence des capacités : que change l’échelle ?](emergence.html)
       - [De GPT-2 aux systèmes LLM contemporains](llm-evolution.html)

@@ -51,9 +51,9 @@
       "type": "entry-point",
       "topic": "scientific-calendar",
       "domain": null,
-      "scope": "Landing page for the 2026 Advent Calendar: 24 independent doors highlighting permanent Deepen lessons.",
+      "scope": "Landing page for the 2026 edition: 24 independent doors, each with its own question and contribution, linked to canonical Understand or Deepen resources.",
       "summary": "",
-      "purpose": "Present the 24 doors, their narrative promise, and their relationship to permanent Deepen lessons without creating pedagogical dependencies between days.",
+      "purpose": "Present the 24 doors and their possible destinations — a canonical lesson, a Deepen story, or a complementary combination — without duplicating resources or creating dependencies between days.",
       "covered_stages": [],
       "section_headings": [
         "Open a door",
@@ -366,10 +366,10 @@
       "section_headings": [
         "The computation at a glance",
         "Five computation steps",
+        "A complete calculation over two positions",
         "From the mechanism to the calculation",
         "Provenance and purpose",
-        "Misconceptions and counterexamples",
-        "Attention and mutual information: an analogy, not an identity"
+        "Misconceptions and counterexamples"
       ],
       "route": {
         "previous": "en/queries-keys-values",
@@ -423,7 +423,8 @@
       "related": [
         "en/causal-masking",
         "en/generation",
-        "en/logits-exercises"
+        "en/logits-exercises",
+        "en/typed-decision-models"
       ],
       "rank": 23
     },
@@ -463,7 +464,8 @@
         "en/text-data-exercises",
         "en/deepen",
         "en/tokenization-and-tokenizers",
-        "en/tokenization-strategies"
+        "en/tokenization-strategies",
+        "en/typed-decision-models"
       ],
       "rank": 30
     },
@@ -521,10 +523,10 @@
       "section_headings": [
         "Intuition",
         "Definition",
+        "Revisit the calculation with a future position",
         "Causal masking and other masks have different roles",
         "Provenance and purpose",
-        "Misconceptions and counterexamples",
-        "Connections to other concepts"
+        "Misconceptions and counterexamples"
       ],
       "route": {
         "previous": "en/scaled-dot-product-attention",
@@ -556,11 +558,11 @@
       "covered_stages": [],
       "section_headings": [
         "From logits to a categorical distribution",
+        "Why softmax?",
         "Numerical example",
         "Conditional probability in an autoregressive model",
         "Normalization, calibration, and truth",
-        "From the distribution to a selected token",
-        "Practice"
+        "From the distribution to a selected token"
       ],
       "route": {
         "previous": "en/logits",
@@ -576,7 +578,8 @@
         "en/generation",
         "en/decoding-strategies",
         "en/likelihood",
-        "en/probabilities-exercises"
+        "en/probabilities-exercises",
+        "en/typed-decision-models"
       ],
       "rank": 37
     },
@@ -1177,7 +1180,8 @@
       "section_headings": [
         "What to remember",
         "Recall from memory",
-        "A second question to check causality"
+        "A second question to check causality",
+        "A third question: does context change the representation?"
       ],
       "route": {
         "previous": null,
@@ -1641,6 +1645,7 @@
       ],
       "covered_stages": [],
       "section_headings": [
+        "The mechanism at a glance",
         "What to remember",
         "Recall from memory",
         "Visual card — From scores to output"
@@ -1664,9 +1669,9 @@
       "type": "concept-bridge",
       "topic": "revision-scaled-dot-product-attention",
       "domain": null,
-      "scope": "One row of scores, scaling by the square root of key dimension, softmax and the weighted sum.",
+      "scope": "One attention head computation spine, tensor shapes, softmax invariants and weighted aggregation.",
       "summary": "",
-      "purpose": "Recall the key ideas from this lesson and apply them to the review question.",
+      "purpose": "Reconstruct the computation chain from memory, justify each operation, and check tensor shapes and invariants.",
       "revision_of": [
         "en/scaled-dot-product-attention"
       ],
@@ -1683,6 +1688,44 @@
       "children": [],
       "related": [],
       "rank": 151
+    },
+    {
+      "id": "en/revision-shared-prediction-branches",
+      "title": "Cross-cutting sheet — One prediction, four uses",
+      "href": "revision-shared-prediction-branches.html",
+      "language": "en",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "shared-prediction-branches",
+      "domain": null,
+      "scope": "Compare the uses of the shared predictive distribution: generation, scoring, evaluation and training.",
+      "summary": "",
+      "purpose": "Reconstruct what is shared up to pθ(· | context), then distinguish the operations specific to each branch.",
+      "revision_of": [
+        "en/generation",
+        "en/likelihood",
+        "en/loss",
+        "en/gradients",
+        "en/training-loop"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "The shared trunk",
+        "Four distinct uses",
+        "1. Generate: choose a continuation",
+        "2. Score: assign a score to a known continuation",
+        "3. Evaluate: aggregate scores without learning",
+        "4. Train: turn prediction error into an update"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 152
     },
     {
       "id": "en/revision-text-data",
@@ -1714,7 +1757,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 153
     },
     {
       "id": "en/revision-training-loop",
@@ -1744,7 +1787,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 154
     },
     {
       "id": "en/revision-transformer",
@@ -1765,6 +1808,9 @@
       "covered_stages": [],
       "section_headings": [
         "What to remember",
+        "Reconstruct the computation",
+        "From context to logits",
+        "Inside one block",
         "Recall from memory"
       ],
       "route": {
@@ -1774,7 +1820,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 155
     },
     {
       "id": "en/revision-vraisemblance",
@@ -1804,7 +1850,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 156
     },
     {
       "id": "en/build-path",
@@ -2286,7 +2332,7 @@
         "Routing and content: what the distinction means",
         "Gradient paths through attention",
         "Multiple heads and projection sharing",
-        "Interpreting representations without over-reading attention weights"
+        "QK and OV circuits: grouping the projections"
       ],
       "route": {
         "previous": null,
@@ -2896,6 +2942,7 @@
         "en/next-concept-modeling",
         "en/contextualized-representations-advanced",
         "en/embeddings-deep-dive",
+        "en/typed-decision-models",
         "en/rag-memory-boundaries",
         "en/document-retrieval",
         "en/advent-calendar-story-day-01",
@@ -2903,7 +2950,8 @@
         "en/tokenization-and-tokenizers",
         "en/compression-revision",
         "en/forward-pass",
-        "en/causal-inference"
+        "en/causal-inference",
+        "en/tabular-foundation-models"
       ],
       "related": [],
       "rank": 64
@@ -3426,7 +3474,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 156
+      "rank": 157
     },
     {
       "id": "en/score-centering",
@@ -3461,7 +3509,7 @@
         "en/llm-evolution",
         "en/score-centering-exercises"
       ],
-      "rank": 157
+      "rank": 158
     },
     {
       "id": "en/surprisal-information-content",
@@ -3502,7 +3550,46 @@
         "en/logits",
         "en/probabilities"
       ],
-      "rank": 158
+      "rank": 159
+    },
+    {
+      "id": "en/tabular-foundation-models",
+      "title": "Tabular foundation models: learning from tables in context",
+      "href": "tabular-foundation-models.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "concept-lesson",
+      "topic": "tabular-foundation-models",
+      "domain": "scale-research",
+      "scope": "Introduces tabular foundation models, their synthetic-task priors and in-context interfaces, contrasts TabPFN, TabICL and Kumo, and studies TLP as a hybrid tabular-language architecture.",
+      "summary": "",
+      "purpose": "Readers should distinguish task-specific tabular learning, tabular in-context learning and text-serialized tables; reconstruct the context/query interface and the TLP encoder–projector–LLM bridge; and assess claims against task, data-regime, benchmark and license boundaries.",
+      "covered_stages": [],
+      "section_headings": [
+        "Three different ways to learn from a table",
+        "The context/query interface",
+        "Three TFM approaches",
+        "TabPFN: prediction from a learned synthetic prior",
+        "TabICL and TabICLv2: column and row structure",
+        "Kumo Tabular: cell embeddings and alternating attention"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/deepen"
+      ],
+      "children": [],
+      "related": [
+        "en/in-context-learning",
+        "en/multimodal-architectures",
+        "en/embeddings-deep-dive",
+        "en/scaling-laws",
+        "en/causal-inference"
+      ],
+      "rank": 160
     },
     {
       "id": "en/tokenization-and-tokenizers",
@@ -3543,7 +3630,7 @@
         "en/exercises-text-data",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 159
+      "rank": 161
     },
     {
       "id": "en/tokenization-strategies",
@@ -3583,7 +3670,7 @@
         "en/training-examples",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 160
+      "rank": 162
     },
     {
       "id": "en/tokenizer-design-evaluation",
@@ -3626,7 +3713,7 @@
         "en/compression-revision",
         "en/exercises-text-data"
       ],
-      "rank": 161
+      "rank": 163
     },
     {
       "id": "en/tokenizer-multilingual-evaluation",
@@ -3662,7 +3749,7 @@
         "en/text-data",
         "en/scaling-laws"
       ],
-      "rank": 162
+      "rank": 164
     },
     {
       "id": "en/transformer-architectures",
@@ -3704,7 +3791,44 @@
         "en/llm-computational-complexity",
         "en/transformer-architectures-exercises"
       ],
-      "rank": 163
+      "rank": 165
+    },
+    {
+      "id": "en/typed-decision-models",
+      "title": "Typed decisions: specialized readouts for LLMs",
+      "href": "typed-decision-models.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "typed-decision-models",
+      "domain": "architectures-mechanisms",
+      "scope": "Advanced deep dive into typed-decision models and the controlled study by Rastogi and Saravia. It does not replace the autoregressive prediction path of the main learning route.",
+      "summary": "Studies how a language-model backbone can produce a distribution over a task-defined option set through a specialized decision readout.",
+      "purpose": "Distinguish backbone, prompt regime, readout, option logits, normalization, calibration, and application policy; interpret experimental results without overgeneralizing them.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. Define the decision space",
+        "2. Do not conflate two output spaces",
+        "3. Two independent architectural choices",
+        "Prompt regime",
+        "Readout function",
+        "4. Example: the cosine readout"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/deepen"
+      ],
+      "children": [],
+      "related": [
+        "en/logits",
+        "en/probabilities",
+        "en/generation"
+      ],
+      "rank": 167
     },
     {
       "id": "en/unicode-text",
@@ -3738,7 +3862,7 @@
       "related": [
         "en/text-data"
       ],
-      "rank": 165
+      "rank": 168
     },
     {
       "id": "en/universal-artificial-intelligence",
@@ -3776,7 +3900,7 @@
         "en/llm-computational-complexity",
         "en/universal-artificial-intelligence-exercises"
       ],
-      "rank": 166
+      "rank": 169
     },
     {
       "id": "en/zipf-law-deep-dive",
@@ -3813,7 +3937,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 167
+      "rank": 170
     },
     {
       "id": "en/exercises",
@@ -4155,7 +4279,8 @@
       "covered_stages": [],
       "section_headings": [
         "Check your understanding",
-        "CA-A — Causal masking and prefix invariance"
+        "CA-A — Causal masking and prefix invariance",
+        "CA-B — Controlled intervention: what if a position can see the future?"
       ],
       "route": {
         "previous": null,
@@ -5704,7 +5829,7 @@
         "en/exercises",
         "en/decoding-strategies"
       ],
-      "rank": 164
+      "rank": 166
     },
     {
       "id": "en/glossary",
@@ -5814,7 +5939,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 168
+      "rank": 171
     },
     {
       "id": "en/foundations",
@@ -6084,6 +6209,7 @@
               "title": "Scale and research questions",
               "pages": [
                 "en/scaling-laws",
+                "en/tabular-foundation-models",
                 "en/double-descent",
                 "en/emergence",
                 "en/llm-evolution",
