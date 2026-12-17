@@ -3369,9 +3369,9 @@
       "type": "deep-dive",
       "topic": "rag-memory",
       "domain": "inference-efficiency",
-      "scope": "Follows external information from selection by a RAG or memory system through transmission and model use; document-retrieval methods are detailed in its sibling page.",
+      "scope": "Distinguishes parametric knowledge, active context and external memory; also follows retrieved information through transmission and use by the model.",
       "summary": "",
-      "purpose": "Readers should distinguish storage, retrieval, transmission, and use; explain the roles of RAG and memory; and diagnose failures across the chain.",
+      "purpose": "Readers should distinguish parametric acquisition, memorization, generalization, ICL and external memory; explain RAG and diagnose failures between availability, transmission and use.",
       "covered_stages": [],
       "section_headings": [
         "1. From source to use: six distinct states",
@@ -3816,45 +3816,6 @@
         "en/tokenization-strategies"
       ],
       "rank": 167
-    },
-    {
-      "id": "en/tabular-foundation-models",
-      "title": "Tabular foundation models: learning from tables in context",
-      "href": "tabular-foundation-models.html",
-      "language": "en",
-      "destination": "deepen",
-      "level": "advanced",
-      "type": "concept-lesson",
-      "topic": "tabular-foundation-models",
-      "domain": "scale-research",
-      "scope": "Introduces tabular foundation models, their synthetic-task priors and in-context interfaces, contrasts TabPFN, TabICL and Kumo, and studies TLP as a hybrid tabular-language architecture.",
-      "summary": "",
-      "purpose": "Distinguish task-specific tabular learning, tabular in-context learning and text-serialized tables; reconstruct the context/query interface and the TLP encoder–projector–LLM bridge; assess claims against task, data-regime, benchmark and license boundaries.",
-      "covered_stages": [],
-      "section_headings": [
-        "Three different ways to learn from a table",
-        "The context/query interface",
-        "Three TFM approaches",
-        "TabPFN: prediction from a learned synthetic prior",
-        "TabICL and TabICLv2: column and row structure",
-        "Kumo Tabular: cell embeddings and alternating attention"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "en/deepen"
-      ],
-      "children": [],
-      "related": [
-        "en/in-context-learning",
-        "en/multimodal-architectures",
-        "en/embeddings-deep-dive",
-        "en/scaling-laws",
-        "en/causal-inference"
-      ],
-      "rank": 169
     },
     {
       "id": "en/exercises",
@@ -5892,6 +5853,45 @@
         "en/gradients"
       ],
       "rank": 123
+    },
+    {
+      "id": "en/tabular-foundation-models",
+      "title": "Tabular foundation models: learning from tables in context",
+      "href": "tabular-foundation-models.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "concept-lesson",
+      "topic": "tabular-foundation-models",
+      "domain": "scale-research",
+      "scope": "Introduces tabular foundation models, their synthetic-task priors and in-context interfaces, contrasts TabPFN, TabICL and Kumo, and studies TLP as a hybrid tabular-language architecture.",
+      "summary": "",
+      "purpose": "Distinguish task-specific tabular learning, tabular in-context learning and text-serialized tables; reconstruct the context/query interface and the TLP encoder–projector–LLM bridge; assess claims against task, data-regime, benchmark and license boundaries.",
+      "covered_stages": [],
+      "section_headings": [
+        "Three different ways to learn from a table",
+        "The context/query interface",
+        "Three TFM approaches",
+        "TabPFN: prediction from a learned synthetic prior",
+        "TabICL and TabICLv2: column and row structure",
+        "Kumo Tabular: cell embeddings and alternating attention"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/deepen"
+      ],
+      "children": [],
+      "related": [
+        "en/in-context-learning",
+        "en/multimodal-architectures",
+        "en/embeddings-deep-dive",
+        "en/scaling-laws",
+        "en/causal-inference"
+      ],
+      "rank": 169
     }
   ],
   "navigation": [

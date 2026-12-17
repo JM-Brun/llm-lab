@@ -3349,9 +3349,9 @@
       "type": "deep-dive",
       "topic": "rag-memory",
       "domain": "inference-efficiency",
-      "scope": "Suit le cycle de vie de l’information externe depuis sa sélection par un système RAG ou mémoire jusqu’à sa transmission et son exploitation par le modèle ; les méthodes de recherche documentaire sont détaillées dans leur page sœur.",
+      "scope": "Distingue connaissances paramétriques, contexte actif et mémoire externe ; suit aussi le cycle de vie de l’information récupérée jusqu’à sa transmission et son exploitation par le modèle.",
       "summary": "",
-      "purpose": "Le lecteur doit distinguer stockage, récupération, transmission et exploitation, expliquer les rôles du RAG et de la mémoire, et diagnostiquer les défaillances de la chaîne.",
+      "purpose": "Le lecteur doit distinguer acquisition paramétrique, mémorisation, généralisation, ICL et mémoire externe ; expliquer le rôle du RAG et diagnostiquer les défaillances entre disponibilité, transmission et exploitation.",
       "covered_stages": [],
       "section_headings": [
         "1. De la source à l'exploitation : six états distincts",
@@ -3796,45 +3796,6 @@
         "fr/tokenization-strategies"
       ],
       "rank": 167
-    },
-    {
-      "id": "fr/tabular-foundation-models",
-      "title": "Modèles de fondation tabulaires : apprendre à partir des tables en contexte",
-      "href": "tabular-foundation-models.html",
-      "language": "fr",
-      "destination": "deepen",
-      "level": "advanced",
-      "type": "concept-lesson",
-      "topic": "tabular-foundation-models",
-      "domain": "scale-research",
-      "scope": "Présente les modèles de fondation tabulaires, leurs priors de tâches synthétiques et leurs interfaces d'apprentissage en contexte ; compare TabPFN, TabICL et Kumo ; étudie TLP comme architecture hybride tabulaire–langage.",
-      "summary": "",
-      "purpose": "Distinguer apprentissage tabulaire spécifique à une tâche, apprentissage tabulaire en contexte et tables sérialisées en texte ; reconstruire l'interface contexte/requête et le pont encodeur tabulaire–projecteur–LLM de TLP ; évaluer les affirmations au regard des tâches, des régimes de données, des benchmarks et des licences.",
-      "covered_stages": [],
-      "section_headings": [
-        "Trois façons différentes d'apprendre à partir d'une table",
-        "L'interface contexte/requête",
-        "Trois approches de TFM",
-        "TabPFN : prédire à partir d'un prior synthétique appris",
-        "TabICL et TabICLv2 : structure des colonnes et des lignes",
-        "Kumo Tabular : embeddings de cellules et attention alternée"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/deepen"
-      ],
-      "children": [],
-      "related": [
-        "fr/in-context-learning",
-        "fr/multimodal-architectures",
-        "fr/embeddings-deep-dive",
-        "fr/scaling-laws",
-        "fr/causal-inference"
-      ],
-      "rank": 169
     },
     {
       "id": "fr/exercises",
@@ -5872,6 +5833,45 @@
         "fr/gradients"
       ],
       "rank": 122
+    },
+    {
+      "id": "fr/tabular-foundation-models",
+      "title": "Modèles de fondation tabulaires : apprendre à partir des tables en contexte",
+      "href": "tabular-foundation-models.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "concept-lesson",
+      "topic": "tabular-foundation-models",
+      "domain": "scale-research",
+      "scope": "Présente les modèles de fondation tabulaires, leurs priors de tâches synthétiques et leurs interfaces d'apprentissage en contexte ; compare TabPFN, TabICL et Kumo ; étudie TLP comme architecture hybride tabulaire–langage.",
+      "summary": "",
+      "purpose": "Distinguer apprentissage tabulaire spécifique à une tâche, apprentissage tabulaire en contexte et tables sérialisées en texte ; reconstruire l'interface contexte/requête et le pont encodeur tabulaire–projecteur–LLM de TLP ; évaluer les affirmations au regard des tâches, des régimes de données, des benchmarks et des licences.",
+      "covered_stages": [],
+      "section_headings": [
+        "Trois façons différentes d'apprendre à partir d'une table",
+        "L'interface contexte/requête",
+        "Trois approches de TFM",
+        "TabPFN : prédire à partir d'un prior synthétique appris",
+        "TabICL et TabICLv2 : structure des colonnes et des lignes",
+        "Kumo Tabular : embeddings de cellules et attention alternée"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/in-context-learning",
+        "fr/multimodal-architectures",
+        "fr/embeddings-deep-dive",
+        "fr/scaling-laws",
+        "fr/causal-inference"
+      ],
+      "rank": 169
     }
   ],
   "navigation": [

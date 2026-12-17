@@ -4,6 +4,10 @@ LLM Lab is a bilingual, code-first learning and experimentation project for peop
 
 The aim is to learn from small, inspectable models and evidence, not to train a production-scale LLM from scratch.
 
+## Position in the project ecosystem
+
+LLM Lab owns its LLM-specific learning material, implementations, tests, and experimental evidence. It is complementary to [Society Lab](https://github.com/JM-Brun/society-lab) (documentary analysis of societal issues), [J-DriftX](https://github.com/JM-Brun/J-DriftX) (scientific modelling research), and [Knowledge Stories](https://github.com/JM-Brun/knowledge-stories) (public educational publishing). It is not a general-purpose ML curriculum or a dependency of those projects. This repository and its public site remain self-contained; private knowledge bases are not required to read, build, or validate it.
+
 **[Explore LLM Lab in French](https://jm-brun.github.io/llm-lab/) · [Explore in English](https://jm-brun.github.io/llm-lab/en/)**
 
 ## How the lab is designed
