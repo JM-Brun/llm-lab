@@ -1,0 +1,327 @@
+schema_version: 1
+source_id: nvidia-kumo-labs-tlp-huggingface-2026
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "Directly retrieved full NVIDIA/Hugging Face article, sections on motivation, architecture, synthetic alignment, performance, limitations and getting started."
+      - "Cross-check against the arXiv abstract and the published model card."
+    inferred_elements:
+      - "The article is a research announcement rather than a formal course; the teaching route below reconstructs its explanatory progression."
+      - "The source-local graph is an editorial reconstruction, not an author-provided ontology or LLM Lab computational graph."
+      - "The article's claims are not independently validated by the announcement itself."
+  source_graph:
+    nodes:
+      - id: src-labeled-context-rows
+        kind: tabular-input
+        description: "Labeled rows supplied as examples from which the tabular encoder can infer dataset-specific statistical structure."
+        locator: "How Kumo-Labs TLP Works; Getting Started"
+        inferred: false
+      - id: src-query-row
+        kind: tabular-input
+        description: "Unlabeled row or rows for which class predictions are requested."
+        locator: "How Kumo-Labs TLP Works; Getting Started"
+        inferred: false
+      - id: src-kumo-tabular-encoder
+        kind: tabular-encoder
+        description: "Kumo Tabular processes labeled context rows together with query rows and returns a representation for the query."
+        locator: "How Kumo-Labs TLP Works"
+        inferred: false
+      - id: src-projector
+        kind: representation-bridge
+        description: "A learned projector maps the tabular query representation into a small number of vectors in the LLM token-embedding space."
+        locator: "How Kumo-Labs TLP Works"
+        inferred: false
+      - id: src-semantic-description
+        kind: textual-context
+        description: "Table, column and task descriptions convey semantic/domain information that may not be recoverable from the rows alone."
+        locator: "Why tabular data unlock new capabilities; How Kumo-Labs TLP Works"
+        inferred: false
+      - id: src-nemotron-llm
+        kind: language-model
+        description: "Nemotron 3 Nano conditions on projected tabular representations and textual context to produce answer-letter probabilities."
+        locator: "How Kumo-Labs TLP Works"
+        inferred: false
+      - id: src-class-probabilities
+        kind: prediction-output
+        description: "Probabilities over answer letters are interpreted as probabilities over the candidate classes."
+        locator: "How Kumo-Labs TLP Works"
+        inferred: false
+      - id: src-worldscm-alignment
+        kind: synthetic-training-data
+        description: "Synthetic SCM-generated tables are paired with LLM-written schemas, descriptions and labeling rules to align the tabular and language components."
+        locator: "How Kumo-Labs TLP was Trained"
+        inferred: false
+    edges:
+      - from: src-labeled-context-rows
+        type: provided-to
+        to: src-kumo-tabular-encoder
+        inferred: false
+      - from: src-query-row
+        type: encoded-with
+        to: src-kumo-tabular-encoder
+        inferred: false
+      - from: src-kumo-tabular-encoder
+        type: produces-representation-for
+        to: src-projector
+        inferred: false
+      - from: src-projector
+        type: maps-into
+        to: src-nemotron-llm
+        inferred: false
+      - from: src-semantic-description
+        type: conditions
+        to: src-nemotron-llm
+        inferred: false
+      - from: src-nemotron-llm
+        type: produces
+        to: src-class-probabilities
+        inferred: false
+      - from: src-worldscm-alignment
+        type: trains-alignment-of
+        to: src-projector
+        inferred: true
+      - from: src-worldscm-alignment
+        type: supports-joint-fine-tuning-of
+        to: src-kumo-tabular-encoder
+        inferred: false
+    interpretation: "Source-local reconstruction of the TLP inference and alignment-training flow. The source does not publish this graph as a formal schema; its relations must not be copied directly into the canonical LLM Lab computational graph."
+  learning_outcomes:
+    - status: inferred
+      outcome: "Distinguish task-specific tabular learning from tabular in-context learning at inference time."
+      basis: "The motivation and Kumo Tabular explanation contrast per-dataset fitting with reusable pretrained models."
+    - status: inferred
+      outcome: "Explain how a tabular encoder, projector and LLM can combine structured statistical evidence with textual domain knowledge."
+      basis: "The TLP architecture section."
+    - status: inferred
+      outcome: "Interpret the reported low-data classification results without generalizing them beyond the evaluated tasks and metrics."
+      basis: "The performance and limitations sections."
+  assumed_prerequisites:
+    - status: inferred
+      topic: "Basic supervised classification, labeled examples, query rows and class probabilities."
+      basis: "The article assumes familiarity with tabular prediction and classification outputs."
+    - status: inferred
+      topic: "Embeddings, learned projections and LLM input representations."
+      basis: "The projector is described as mapping a tabular representation into the LLM token-embedding space."
+    - status: inferred
+      topic: "In-context learning and the distinction between inference-time context and parameter updates."
+      basis: "The article assumes familiarity with LLM in-context prediction and fine-tuning."
+  teaching_route:
+    - order: 1
+      section: "Why tabular data unlocks new capabilities for LLMs"
+      function: problem-motivation
+      moves: ["Contrast the statistical structure of tables with their lossy serialization as text.", "Explain why semantic/domain knowledge can exist outside the rows."]
+    - order: 2
+      section: "How Kumo-Labs TLP Works"
+      function: architecture-reconstruction
+      moves: ["Introduce the tabular encoder, learned projector and LLM.", "Follow context/query rows into the projected representation and class probabilities."]
+    - order: 3
+      section: "How Kumo-Labs TLP was Trained"
+      function: training-data-and-alignment
+      moves: ["Explain synthetic SCM tables, WorldSCM schemas and textual descriptions.", "Distinguish component LoRA fine-tuning from full projector training."]
+    - order: 4
+      section: "Performance"
+      function: empirical-comparison
+      moves: ["Separate low-context binary AUROC, multiclass NLL and runtime comparisons.", "Compare TLP against each component rather than reading the hybrid result in isolation."]
+    - order: 5
+      section: "Limitations and Getting Started"
+      function: qualification-and-implementation
+      moves: ["Identify task/class limits and description requirements.", "Inspect the API input contract and avoid treating the example as a reproduced benchmark."]
+  pedagogical_strengths:
+    - "The three-component architecture makes the representation bridge between structured data and an LLM explicit."
+    - "The source explains why table semantics and domain knowledge cannot always be inferred from rows alone."
+    - "It compares the hybrid model with both component models and separates low-context from high-context regimes."
+    - "The concrete Iris API example connects the architecture to an executable interface."
+  pedagogical_limits:
+    - "The announcement does not provide enough detail to independently audit all benchmark and prompt-selection decisions; the full paper was inspected separately, but results were not reproduced."
+    - "The full paper and figures were inspected through an indexed full-text mirror; implementation files, tests and benchmark README were re-inspected at pinned NVIDIA repository commit eff563bc226e70012894e0829c4ce5a453123a33. Code, tests, benchmarks and model weights were not executed."
+    - "The announcement is focused on classification, not a general account of all TFM tasks such as regression."
+    - "The article does not teach the underlying tabular encoder from first principles."
+  comparison:
+    dossier: "docs/source-reviews/tabular-foundation-models-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: ["data/guided-route.yml"]
+    decision: "Phase A source extraction and Phase B comparative review are documented. The bilingual optional Deepen page now integrates the TFM family comparison and TLP as a hybrid case study under the existing Scale and research questions area. Benchmark comparability, runtime reproduction and future model/license updates remain bounded follow-ups. No Understand prerequisite, Build milestone, canonical concept or autoregressive computational-graph edge is added."
+    structures_kept_separate:
+      - "Source-local TLP inference/training graph"
+      - "Canonical LLM Lab concept graph"
+      - "Canonical LLM Lab computational graph"
+      - "Understand guided route and Build path"
+      - "Deepen discovery/navigation map"
+
+items:
+  - id: nvidia-kumo-labs-tlp-huggingface-2026:tfm-in-context-learning
+    kind: definition
+    summary: "Describes a tabular foundation model as a reusable pretrained model that predicts on a new table from labeled context rows and query rows without fitting a separate task-specific model for that table."
+    locator: {type: section, value: "Why tabular data unlock new capabilities for LLMs; How Kumo-Labs TLP Works", label: "Tabular in-context learning"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "The article describes the TFM role in Kumo Tabular and the context/query-row interface."
+      assumptions: ["The statement concerns the described in-context learning family, not every model marketed as a tabular foundation model."]
+      limitations: ["The announcement does not compare all TFMs or all conventional tabular baselines."]
+    technical_assessment:
+      status: reviewed
+      rationale: "Cross-checked against NVIDIA Kumo documentation and the Kumo Tabular model card."
+      corroborating_sources: ["https://docs.nvidia.com/sdgm/about-nvidia-kumo/in-context-learning", "https://build.nvidia.com/nvidia/kumo-tabular/modelcard"]
+    pedagogical_assessment:
+      learner_question: "How can one pretrained model make predictions on a new table without a fresh training run for every dataset?"
+      explanatory_lens: "Treat labeled rows as inference-time context examples and query rows as the items to predict."
+      teaching_form: [definition, contrast, process-diagram]
+      novelty: {level: high, rationale: "Tabular in-context learning extends the familiar LLM ICL idea to a structured row/column prediction setting."}
+      complementarity: {level: high, rationale: "It broadens the project's ICL concept beyond text prompts without changing the core LLM account."}
+      pedagogical_value: {level: high, rationale: "The context/query distinction provides a concrete bridge from supervised tabular learning to foundation-model inference."}
+      applicability: {level: high, rationale: "Useful as an optional research topic for data-science learners."}
+      redundancy: {level: low, rationale: "Existing LLM ICL coverage does not explain row/column tabular context."}
+      evidence_quality: {level: moderate, rationale: "The announcement and official docs support the mechanism; broader comparative claims require the full research paper."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:tabular-foundation-models, method:in-context-learning, modality:tabular-data]
+      concept_ids: [in-context-learning]
+    candidate_destinations:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning]
+      route_ids: []
+    disposition: integrate
+    disposition_rationale: "Integrated into the bilingual optional Deepen page as source-derived evidence. This does not create a canonical concept or computational-graph edge."
+
+  - id: nvidia-kumo-labs-tlp-huggingface-2026:projector-bridge
+    kind: mechanism
+    summary: "Kumo Tabular encodes labeled context rows and query rows; a learned projector maps the query representation into a handful of tokens in Nemotron 3 Nano's token-embedding space, allowing the LLM to condition on tabular evidence without serializing every row into text."
+    locator: {type: section, value: "How Kumo-Labs TLP Works", label: "TFM-to-LLM projector"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "The architecture described for the published Kumo-Labs TLP model."
+      assumptions: ["The projected representation is the query-row representation produced by the TFM."]
+      limitations: ["The exact projector architecture and tensor shapes require inspection of the paper and implementation."]
+    technical_assessment:
+      status: reviewed
+      rationale: "Directly stated in the NVIDIA article and consistent with the model card's component description."
+      corroborating_sources: ["https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor"]
+    pedagogical_assessment:
+      learner_question: "How can a Transformer language model receive information from a table without converting every row into tokens?"
+      explanatory_lens: "A modality-specific encoder compresses structured input into a learned representation bridge, analogous in broad design intent to vision-language projectors."
+      teaching_form: [architecture-diagram, analogy, tensor-flow]
+      novelty: {level: high, rationale: "The learned projection from a tabular encoder into the LLM embedding space is a concrete multimodal bridge."}
+      complementarity: {level: high, rationale: "It complements existing embeddings/projectors material with a non-text structured modality."}
+      pedagogical_value: {level: high, rationale: "It can make representation alignment and modality-specific encoders tangible."}
+      applicability: {level: high, rationale: "Directly useful for understanding hybrid foundation-model architectures."}
+      redundancy: {level: low, rationale: "Existing multimodal architecture material does not cover this tabular encoder case."}
+      evidence_quality: {level: moderate, rationale: "The announcement supports the high-level flow; internal implementation details remain unaudited."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:tabular-foundation-models, modality:tabular-data, method:representation-projection]
+      concept_ids: [in-context-learning, transformer-block]
+    candidate_destinations:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning, transformer-block]
+      route_ids: []
+    disposition: integrate
+    disposition_rationale: "Integrated into the bilingual optional Deepen page as source-derived evidence. This does not create a canonical concept or computational-graph edge."
+
+  - id: nvidia-kumo-labs-tlp-huggingface-2026:synthetic-worldscm-alignment
+    kind: method
+    summary: "The alignment recipe samples tables from Structural Causal Models, uses LLM-written schemas and descriptions to introduce world/domain semantics, and pairs tables with findings and labeling rules so the tabular encoder and LLM learn to combine statistical patterns with textual context."
+    locator: {type: section, value: "How Kumo-Labs TLP was Trained", label: "Synthetic alignment and WorldSCM"}
+    evidence:
+      kind: direct-statement
+      confidence: context-dependent
+      scope: "Training recipe as described by NVIDIA for this model."
+      assumptions: ["The reported generated corpus and WorldSCM procedure are implemented as described by the authors."]
+      limitations: ["The full paper recipe was inspected, but the generated training corpus was not obtained and no independent reproduction was performed."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The full paper training method and relevant appendices were inspected; the generated WorldSCM corpus itself was not obtained or independently audited."
+      corroborating_sources: ["https://arxiv.org/abs/2612.11190"]
+    pedagogical_assessment:
+      learner_question: "How can a model learn to combine table statistics with descriptions and domain knowledge?"
+      explanatory_lens: "Synthetic causal data provide structured patterns, while generated descriptions add semantics and task rules."
+      teaching_form: [training-pipeline, synthetic-data-case-study]
+      novelty: {level: high, rationale: "WorldSCM is a concrete example of semantic alignment data generation for a multimodal model."}
+      complementarity: {level: high, rationale: "It extends synthetic-data and training-data coverage into cross-modal alignment."}
+      pedagogical_value: {level: moderate, rationale: "Useful for a research-focused explanation of how pretraining distributions can be engineered."}
+      applicability: {level: moderate, rationale: "Transfer to other domains is plausible but not demonstrated by this single source."}
+      redundancy: {level: low, rationale: "The existing material does not describe this tabular-language synthetic alignment recipe."}
+      evidence_quality: {level: moderate, rationale: "Author-reported recipe; code, corpus and full paper not audited."}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:tabular-foundation-models, method:synthetic-data, method:causal-model]
+      concept_ids: [training-example, dataset-curation]
+    candidate_destinations:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [training-example, dataset-curation]
+      route_ids: []
+    disposition: integrate
+    disposition_rationale: "Integrated into the bilingual optional Deepen page as source-derived evidence. This does not create a canonical concept or computational-graph edge."
+
+  - id: nvidia-kumo-labs-tlp-huggingface-2026:low-data-benchmark
+    kind: benchmark
+    summary: "NVIDIA reports evaluation against the TFM and LLM components on 31 datasets from TabArena, BeyondArena and STRABLE. At low binary-classification context sizes, TLP improves AUROC by up to 22% over the TFM and 12% over the LLM; the article reports that 2 context rows can match the TFM's result at 64–256 rows."
+    locator: {type: section, value: "Performance", label: "Low-context binary classification"}
+    evidence:
+      kind: reported-experiment
+      confidence: context-dependent
+      scope: "Reported results for the evaluated benchmark collection and prompt protocol."
+      assumptions: ["The comparison uses the authors' selected model configurations and prompt descriptions."]
+      limitations: ["Maximum gains are not averages; full per-dataset results, uncertainty, prompt-selection procedure and split protocol require paper audit."]
+    technical_assessment:
+      status: reviewed
+      rationale: "The full primary paper and benchmark protocol were inspected; raw benchmark artifacts were not downloaded and results were not independently reproduced."
+      corroborating_sources: ["https://arxiv.org/abs/2612.11190", "https://news.lavx.hu/article/nvidia-kumo-labs-tlp-outperforms-its-tfm-and-llm-on-low-data-classification"]
+    pedagogical_assessment:
+      learner_question: "When does combining semantic context with a tabular foundation model help most?"
+      explanatory_lens: "Compare hybrid and component models across context sizes instead of quoting one headline score."
+      teaching_form: [benchmark-comparison, metric-interpretation]
+      novelty: {level: high, rationale: "The reported two-row versus 64–256-row comparison makes the low-data regime concrete."}
+      complementarity: {level: high, rationale: "It adds a research case contrasting information sources and sample efficiency."}
+      pedagogical_value: {level: high, rationale: "The regime-dependent result naturally motivates reading metrics and benchmark protocols carefully."}
+      applicability: {level: moderate, rationale: "The effect may depend on task, descriptions, and dataset distribution."}
+      redundancy: {level: low, rationale: "No existing Deepen topic compares tabular foundation models and LLMs in low-data classification."}
+      evidence_quality: {level: moderate, rationale: "Author-reported benchmark summary only; independent reproduction and detailed protocol audit remain open."}
+    classification:
+      primary_theme: scale-research
+      tags: [topic:tabular-foundation-models, method:benchmarking, application:classification]
+      concept_ids: [in-context-learning]
+    candidate_destinations:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning]
+      route_ids: []
+    disposition: integrate
+    disposition_rationale: "Integrated into the bilingual optional Deepen page as source-derived evidence. This does not create a canonical concept or computational-graph edge."
+
+  - id: nvidia-kumo-labs-tlp-huggingface-2026:task-and-context-limitations
+    kind: limitation
+    summary: "The released KumoLabsTLP implementation supports classification with up to 8 classes and documents a posttraining context scope up to 8,192 rows. The main benchmark protocol uses class-stratified contexts with at least one example per class, while a separate experiment trains and evaluates an unseen-class setting. Table and column descriptions are part of the model interface; wider tables increase prompt cost."
+    locator: {type: section, value: "Limitations", label: "Task and context limits"}
+    evidence:
+      kind: direct-statement
+      confidence: well-supported
+      scope: "Limitations stated for the announced Kumo-Labs TLP release."
+      assumptions: []
+      limitations: ["The paper's unseen-class case study may explore behavior beyond the main setup, but does not remove the stated main-evaluation condition."]
+    technical_assessment:
+      status: reviewed
+      rationale: "Directly stated in the NVIDIA announcement; detailed generalization claims await full-paper review."
+      corroborating_sources: ["https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor"]
+    pedagogical_assessment:
+      learner_question: "What should prevent us from treating a successful tabular-language model as a general-purpose tabular predictor?"
+      explanatory_lens: "Read task scope, class coverage and text-context limits as part of the model's actual contract."
+      teaching_form: [scope-boundary, limitation-checklist]
+      novelty: {level: moderate, rationale: "These limitations qualify the model's headline results."}
+      complementarity: {level: high, rationale: "They support the project's emphasis on scope and evidence boundaries."}
+      pedagogical_value: {level: high, rationale: "They prevent overgeneralizing a classification result to regression or arbitrary tabular tasks."}
+      applicability: {level: high, rationale: "The caveats are essential when comparing or reproducing the model."}
+      redundancy: {level: low, rationale: "The exact TLP limits are release-specific."}
+      evidence_quality: {level: high, rationale: "Explicit limitations in the author-authored article and model card."}
+    classification:
+      primary_theme: architectures-mechanisms
+      tags: [topic:tabular-foundation-models, application:classification]
+      concept_ids: [in-context-learning]
+    candidate_destinations:
+      pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
+      concepts: [in-context-learning]
+      route_ids: []
+    disposition: integrate
+    disposition_rationale: "Integrated into the bilingual optional Deepen page as source-derived evidence. This does not create a canonical concept or computational-graph edge."

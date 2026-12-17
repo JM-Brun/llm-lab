@@ -118,6 +118,7 @@
       - [Advanced decoding strategies](decoding-strategies.html)
       - [Complexity and parallelism in LLMs](llm-computational-complexity.html)
       - [Quantizing LLM weights: from real values to integer codes](quantization.html)
+      - [Tabular foundation models: learning from tables in context](tabular-foundation-models.html)
       - [Revision sheet — Compression and LLMs](compression-revision.html)
       - [RAG, memory, and context transmission](rag-memory-boundaries.html)
       - [Document retrieval: indexing, retrieval, and ranking](document-retrieval.html)

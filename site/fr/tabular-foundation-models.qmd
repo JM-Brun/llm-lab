@@ -1,0 +1,365 @@
+---
+title: "Modèles de fondation tabulaires : apprendre à partir des tables en contexte"
+subtitle: "Des priors synthétiques à l'attention lignes–colonnes, jusqu'aux modèles hybrides tabulaire–langage"
+keywords: ["type:concept-lesson", "destination:deepen", "topic:tabular-foundation-models", "level:advanced", "language:fr", "status:published"]
+lang: fr
+---
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/tabular-foundation-models"
+scope: "Présente les modèles de fondation tabulaires, leurs priors de tâches synthétiques et leurs interfaces d'apprentissage en contexte ; compare TabPFN, TabICL et Kumo ; étudie TLP comme architecture hybride tabulaire–langage."
+purpose: "Le lecteur doit distinguer apprentissage tabulaire spécifique à une tâche, apprentissage tabulaire en contexte et tables sérialisées en texte ; reconstruire l'interface contexte/requête et le pont encodeur tabulaire–projecteur–LLM de TLP ; évaluer les affirmations au regard des tâches, des régimes de données, des benchmarks et des licences."
+domain: "scale-research"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: ["fr/deepen"]
+  children: []
+related: ["fr/in-context-learning", "fr/multimodal-architectures", "fr/embeddings-deep-dive", "fr/scaling-laws", "fr/causal-inference"]
+tags: ["type:concept-lesson", "destination:deepen", "topic:tabular-foundation-models", "level:advanced", "language:fr", "status:published"]
+-->
+
+# Pourquoi les tables nécessitent-elles des modèles de fondation spécialisés ?
+
+Une table n'est pas simplement un paragraphe découpé en lignes. Sa structure porte de l'information : les colonnes définissent des variables, les lignes représentent des observations, les types de cellules contraignent l'interprétation et la colonne cible définit une tâche de prédiction. Sérialiser toutes les cellules en texte peut préserver les valeurs visibles, mais ne donne pas automatiquement à un modèle de langage les biais inductifs ni la structure de calcul des modèles tabulaires.
+
+Un **modèle de fondation tabulaire** (*Tabular Foundation Model*, TFM) est préentraîné sur de nombreuses tâches de prédiction tabulaire afin de pouvoir être appliqué à une nouvelle table avec peu ou pas d'ajustement spécifique de ses paramètres. Beaucoup de TFM récents utilisent l'**apprentissage en contexte** (*in-context learning*) : des exemples étiquetés de la nouvelle table sont fournis au moment de la prédiction, avec les lignes à prédire.
+
+Il s'agit d'un sujet de recherche optionnel. Ce n'est pas une étape manquante de l'architecture GPT et ce n'est pas un prérequis des parcours principaux Understand ou Build.
+
+## Trois façons différentes d'apprendre à partir d'une table
+
+Il faut distinguer trois situations.
+
+| Situation | Que se passe-t-il lorsqu'une nouvelle table arrive ? | Qu'est-ce qui est adapté ? |
+|---|---|---|
+| **ML tabulaire spécifique à une tâche** | Un modèle, par exemple un ensemble d'arbres entraîné par gradient boosting, est entraîné ou réglé sur la partition d'entraînement de la table. | Les paramètres du modèle et/ou ses hyperparamètres sont ajustés pour cette tâche. |
+| **Apprentissage tabulaire en contexte** | Un TFM préentraîné reçoit simultanément des lignes de contexte étiquetées et des lignes de requête, puis prédit les cibles des requêtes. | La table fournit un contexte au moment de l'inférence ; les poids préentraînés ne sont pas mis à jour pour chaque nouvelle table. |
+| **Table sérialisée en texte + LLM** | Les lignes et les colonnes sont converties en texte et placées dans un prompt de modèle de langage. | Le LLM conditionne sa prédiction sur ce texte sérialisé, dans les limites de son tokenizer et de sa fenêtre de contexte. |
+
+Un TFM ne part pas de rien au moment de l'inférence : ses paramètres encodent des régularités apprises pendant le préentraînement, souvent sur des tables synthétiques. La nouvelle table apporte des éléments sur la tâche courante. La prédiction en contexte diffère donc de l'entraînement d'un nouveau modèle, mais elle n'est pas non plus une prédiction sans données.
+
+## L'interface contexte/requête
+
+Une interface fréquente des TFM distingue deux ensembles de lignes :
+
+- Les **lignes de contexte** ont des valeurs de variables explicatives et des étiquettes cibles connues.
+- Les **lignes de requête** ont des valeurs de variables explicatives, mais leurs étiquettes cibles sont masquées et doivent être prédites.
+
+Le modèle reçoit les deux ensembles avec le même schéma de variables. Son calcul appris identifie des régularités dans le contexte et les applique aux lignes de requête.
+
+```text
+Modèle tabulaire préentraîné
+          |
+          v
+Lignes de contexte étiquetées + lignes de requête non étiquetées
+          |                                  |
+          +----------------+-----------------+
+                           |
+                           v
+                Prédiction pour chaque requête
+```
+
+Le mot *contexte* est commun avec l'apprentissage en contexte des LLM, mais l'objet est différent. Pour un modèle de langage, le contexte est une séquence ordonnée de tokens traitée par le modèle. Pour un TFM, le contexte est un ensemble structuré de lignes et de colonnes étiquetées ; l'architecture est conçue pour cette structure.
+
+## Trois approches de TFM
+
+Les modèles suivants illustrent des choix de conception différents. Ils ne constituent pas une taxonomie exhaustive, et leurs scores publiés ne forment pas un classement commun.
+
+### TabPFN : prédire à partir d'un prior synthétique appris
+
+La famille TabPFN apprend à partir de grandes collections de tâches tabulaires synthétiques. Son prior vise à permettre des prédictions sur un nouveau jeu de données sans entraîner de zéro un réseau neuronal spécifique à ce jeu de données. La famille a beaucoup évolué : TabPFN-3.5 révise les encodages de cellules, entraîne conjointement classification et régression dans un checkpoint principal et adapte son prior synthétique aux variables catégorielles à forte cardinalité, aux tables larges et aux données groupées.
+
+Le rapport technique de TabPFN-3.5 recommande jusqu'à un million de lignes et 6 000 variables pour les checkpoints Core et Fast. Les variantes Plus et Thinking ajoutent des capacités et du calcul au moment de l'inférence, mais elles ne sont pas interchangeables avec les checkpoints Core/Fast publiés. Le code du package est sous Apache-2.0 ; les poids utilisent la licence distincte TABPFN-3.5 License v1.0, qui autorise la recherche et l'évaluation mais restreint l'utilisation en production et l'usage commercial sans accord commercial supplémentaire.
+
+TabPFN-4 constitue l'étape suivante annoncée par Prior Labs : son matériel de lancement revendique une croissance sous-quadratique du temps d'inférence et jusqu'à dix millions de lignes de contexte. Selon l'article de lancement de décembre 2026, le modèle est disponible via l'API Prior Labs, tandis qu'une publication des poids ouverts est prévue pour 2027. Ses affirmations de performance et de vitesse sont celles du fournisseur et doivent être lues avec les réserves propres aux benchmarks présentés.
+
+Sources : [rapport technique TabPFN-3.5](https://arxiv.org/abs/2609.17895) · [lancement de TabPFN-4](https://priorlabs.ai/blog-posts/tabpfn-4).
+
+### TabICL et TabICLv2 : structure des colonnes et des lignes
+
+TabICL rend explicite la structure d'une table dans son traitement. Son architecture effectue un traitement par colonnes, puis par lignes, afin de construire des représentations de lignes, avant de réaliser la prédiction en contexte sur ces lignes. TabICLv2 étend cette famille avec un générateur de données synthétiques plus diversifié, un mécanisme d'attention softmax conçu pour mieux passer à l'échelle et un protocole de préentraînement révisé utilisant Muon.
+
+TabICLv2 prend en charge la classification et la régression. Son article ICML 2026 rapporte une généralisation à des jeux de données de l'ordre du million de lignes sous une contrainte mémoire GPU précisée, et fournit du code pour l'inférence, le préentraînement et la génération de données synthétiques. Ces résultats relèvent du protocole d'évaluation de l'article ; ils ne constituent pas une comparaison numérique directe avec TabPFN-3.5 ou TLP.
+
+Sources : [TabICL, ICML 2025](https://proceedings.mlr.press/v267/qu25d.html) · [TabICLv2, ICML 2026](https://proceedings.mlr.press/v306/qu26a.html).
+
+### Kumo Tabular : embeddings de cellules et attention alternée
+
+Le modèle Kumo Tabular de NVIDIA utilise des représentations de cellules, puis alterne une attention sur les lignes au sein des colonnes et une attention sur les colonnes au sein des lignes. Un autre Transformer d'apprentissage en contexte permet ensuite aux lignes de requête d'utiliser les lignes de contexte étiquetées. Le modèle est préentraîné sur des tables synthétiques générées à partir de modèles causaux structurels.
+
+NVIDIA documente la classification et la régression, une colonne cible par prédiction, ainsi que des limites dépendantes du modèle et de son environnement d'exécution. La documentation actuelle décrit des contextes pouvant atteindre 60 000 lignes et 100 colonnes. Ce contrat général de Kumo Tabular doit être distingué de la version plus limitée de KumoLabsTLP présentée ci-dessous.
+
+Sources : [architecture Kumo Tabular](https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-tabular) · [guide NVIDIA sur l'apprentissage en contexte](https://docs.nvidia.com/sdgm/about-nvidia-kumo/in-context-learning).
+
+## TLP : un pont entre les données tabulaires et le langage
+
+Le **Tabular-Language Predictor (TLP)** n'est pas simplement un nouveau backbone TFM. C'est une architecture hybride qui relie un encodeur tabulaire d'apprentissage en contexte à un modèle de langage.
+
+L'article évalue deux associations :
+- Kumo Tabular large + Nemotron 3 Nano 4B.
+- TabICLv2 + Qwen3-4B-Instruct-2507.
+
+Le flux général est le suivant :
+
+```text
+Lignes de contexte étiquetées + ligne de requête
+                         |
+                         v
+             Encodeur tabulaire en contexte
+                         |
+                Représentations de la requête
+                    sur plusieurs vues
+                         |
+                         v
+               Projecteur MLP appris
+                         |
+                Quelques tokens souples
+                         |
+                         +----------------------------+
+                                                      |
+Descriptions de la table et des colonnes, valeurs    |
+de la requête, classes candidates et texte optionnel |
+                         |                            |
+                         +--------------+-------------+
+                                        |
+                                        v
+                                Décodeur LLM
+                                        |
+                                        v
+                         Probabilités des classes candidates
+```
+
+L'encodeur tabulaire lit les lignes de contexte et la ligne de requête, puis produit des représentations de cette dernière. Un projecteur appris transforme les représentations issues de plusieurs vues où les variables sont permutées, afin de les placer dans l'espace d'embeddings d'entrée du LLM. Celui-ci reçoit ces tokens souples projetés avec du texte ordinaire : descriptions de la table et des colonnes, valeurs de la requête, classes candidates et texte optionnel propre à la requête. Il prédit un token-réponse ; les probabilités des tokens associés aux réponses candidates sont interprétées comme des probabilités de classes.
+
+Il s'agit d'un pont entre représentations, pas d'une conversion de chaque cellule de la table en token ordinaire du tokenizer. Dans l'architecture de l'article, au plus huit tokens issus des lignes entrent dans le LLM. Leur nombre dépend des vues, pas du nombre de lignes de contexte. En revanche, l'encodeur tabulaire traite toujours ces lignes, et les tables plus larges augmentent le coût du prompt car les descriptions et tokens souples des colonnes contribuent à l'entrée du LLM. Le système complet n'a donc pas un coût constant par rapport à la taille de la table.
+
+### Pourquoi ajouter du langage ?
+
+Les lignes ne contiennent pas nécessairement toute l'information utile à une prédiction. Les descriptions de colonnes, la sémantique du domaine, les règles d'étiquetage ou les changements récents de signification d'une cible peuvent exister en dehors de la table. Le TFM apporte des éléments statistiques issus des lignes ; le LLM peut interpréter le contexte textuel. TLP tente d'aligner ces deux sources d'information.
+
+Son protocole d'entraînement utilise des tables synthétiques générées à partir de modèles causaux structurels. RandomSCM fournit des tâches anonymes du point de vue sémantique ; WorldSCM ajoute des schémas et descriptions rédigés par un LLM, notamment des noms et notes de colonnes, des descriptions de schémas et des résultats d'études. Le projecteur et les tokens souples sont entraînés, tandis que l'encodeur tabulaire et le LLM sont adaptés avec LoRA. C'est un protocole d'alignement particulier, pas la preuve que tout texte améliore toujours une prédiction tabulaire.
+
+### Que montrent réellement les résultats de TLP ?
+
+La comparaison principale de l'article porte sur 31 tables de classification : 22 tâches binaires et 9 multiclasses. Plusieurs tailles de contexte sont évaluées, avec trois graines et les mêmes contextes échantillonnés pour les méthodes comparées. Les tâches binaires utilisent l'AUROC ; les tâches multiclasses utilisent la log-vraisemblance négative.
+
+Avec deux lignes de contexte, l'article rapporte des améliorations moyennes relatives d'AUROC par rapport aux TFM correspondants de 19 % pour Kumo/Nemotron et 22 % pour TabICLv2/Qwen3. Il s'agit d'améliorations relatives, pas de points de pourcentage. L'avantage diminue à mesure que le nombre de lignes étiquetées augmente. Le texte est surtout utile lorsqu'il apporte des informations pertinentes sur la table ou la tâche ; un texte sans rapport n'apporte pas le même bénéfice.
+
+Les comparaisons de vitesse souvent citées doivent également conserver leur périmètre :
+- La comparaison de 15× concerne l'association Kumo/Nemotron face à un LLM gelé qui sérialise les lignes de la table en texte, à une limite de contexte particulière.
+- L'article rapporte une comparaison distincte allant jusqu'à 49× pour l'association TabICLv2/Qwen3, avec son propre protocole de mesure.
+- Aucun de ces chiffres ne signifie que TLP est plus rapide que son seul encodeur tabulaire.
+
+La fiche modèle NVIDIA borne son évaluation publiée à 31 tables de classification conçues pour jusqu'à huit classes et 8 192 lignes de contexte. L'article de présentation NVIDIA/Hugging Face indique séparément que le modèle a été entraîné pour la classification jusqu'à dix classes et montre un test de temps d'inférence sur une table de 71 000 lignes. Ces chiffres ne décrivent pas le même périmètre : benchmark principal, portée annoncée de l'entraînement et démonstration de runtime doivent rester distincts. La limite opérationnelle exacte du modèle ne doit pas être déduite de ces seuls nombres. Le modèle publié reste présenté comme un modèle de classification, et non comme une interface générale de régression ou de prédiction sur bases relationnelles.
+
+Il faut également distinguer les licences des composants : le code d'implémentation NVIDIA est sous Apache-2.0, les poids du modèle TLP utilisent OpenMDW-1.1 et les composants dérivés de Nemotron — modèle de langage et tokenizer — relèvent de conditions distinctes de la NVIDIA Nemotron Open Model License.
+
+Source primaire : [Kothapalli et al., Tabular-Language Predictor](https://arxiv.org/abs/2612.11190) · [implémentation et fiche modèle NVIDIA](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor).
+
+### Vue mathématique minimale
+
+Les expressions suivantes isolent l'interface de conditionnement. Elles sont schématiques : elles ne remplacent ni les définitions complètes des modèles ni leurs objectifs d'entraînement.
+
+**Apprentissage en contexte d'un LLM**
+
+Pour des démonstrations \(D\), une requête \(x\) et une réponse générée sous forme de tokens \(y_{1:T}\), un modèle de langage autorégressif attribue :
+
+\[
+p_\theta(y_{1:T}\mid D,x)
+=
+\prod_{t=1}^{T}
+p_\theta(y_t\mid D,x,y_{<t}).
+\]
+
+Les démonstrations et la requête sont encodées dans le contexte de tokens. Chaque token de réponse est prédit à partir des tokens qui le précèdent.
+
+**Modèle de fondation tabulaire**
+
+Pour des lignes de contexte étiquetées \(D_{ctx}\) et une ligne de requête \(x_q\), un modèle tabulaire calcule :
+
+\[
+\hat y_q = f_\phi(D_{ctx},x_q).
+\]
+
+La sortie peut être une classe ou une valeur numérique, selon le modèle et la tâche. Le contexte est fourni par l'interface propre au modèle tabulaire, et non sérialisé sous forme de démonstrations en langage ordinaire.
+
+**Hybride TLP**
+
+Un encodeur tabulaire produit d'abord des représentations de la requête, qu'un projecteur appris mappe dans l'espace d'entrée du modèle de langage :
+
+\[
+h_q = g_\psi\!\left(E_\phi(D_{ctx},x_q)\right).
+\]
+
+Le LLM évalue ensuite les tokens-réponses candidats \(a_j\), conditionnellement au prompt textuel \(s\) et à la représentation projetée :
+
+\[
+p(c_j\mid D_{ctx},x_q,s)
+=
+\operatorname{softmax}_{j}
+\left(
+\ell_\theta(a_j\mid s,h_q)
+\right).
+\]
+
+Ici, \(E_\phi\) désigne l'encodeur tabulaire, \(g_\psi\) le projecteur appris et \(\ell_\theta\) le score attribué par le LLM à un token-réponse candidat. La frontière est explicite : l'encodeur tabulaire construit la représentation des données structurées ; le projecteur l'adapte en dimension et en espace au LLM ; le LLM produit les scores des réponses candidates. Cette expression est une abstraction conceptuelle du scoring des tokens de classe dans TLP, pas une reproduction complète de sa construction de prompt multi-vues.
+
+## Trois régimes d'apprentissage : corpus, prior de tâches et alignement hybride
+
+Le mot *préentraînement* recouvre ici des distributions d'entraînement et des objectifs différents. Pour comprendre ce que chaque modèle peut réutiliser à l'inférence, il faut séparer **la distribution sur laquelle ses paramètres sont appris** du **contexte fourni pour une prédiction particulière**.
+
+### LLM : ajuster une distribution sur des séquences de tokens
+
+Dans le préentraînement autorégressif classique, le corpus contient des séquences de tokens. À chaque position, le modèle apprend à attribuer une probabilité au token suivant, conditionnellement au préfixe :
+
+\[
+\mathcal L_{\mathrm{NTP}}(\theta)
+=
+-\mathbb E_{x\sim\mathcal D_{\mathrm{text}}}
+\left[
+\sum_{t=1}^{|x|}
+\log p_\theta(x_t\mid x_{<t})
+\right].
+\]
+
+Les paramètres sont optimisés pour modéliser les régularités statistiques du corpus de texte. À l'inférence, un prompt fournit un préfixe particulier ; il ne constitue pas un nouvel entraînement des poids. L'ICL exploite donc un modèle déjà ajusté sur une distribution de séquences pour conditionner sa réponse sur des exemples présents dans le prompt.
+
+Cette formulation décrit l'objectif autorégressif standard, pas toutes les phases possibles d'un entraînement moderne (préentraînement multimodal, objectifs auxiliaires, instruction tuning ou préférences). La distinction entre *teacher forcing* pendant l'entraînement et génération autorégressive à l'inférence reste importante : ce ne sont pas la même procédure. [Bachmann et Nagarajan, 2024](https://proceedings.mlr.press/v235/bachmann24a.html).
+
+### TabPFN : apprendre un prédicteur sur un prior de jeux de données
+
+Dans un Prior-data Fitted Network, l'objet d'apprentissage n'est pas d'abord une séquence de mots, mais une collection de tâches tabulaires tirées d'une distribution synthétique \(p(\mathcal D)\). Pour chaque tâche, des exemples d'entraînement et des exemples tenus à l'écart sont construits. Le modèle apprend à prédire les cibles tenues à l'écart à partir des variables correspondantes et des exemples de contexte :
+
+\[
+\mathcal L_{\mathrm{PFN}}(\theta)
+=
+\mathbb E_{\mathcal D\sim p(\mathcal D)}
+\left[
+-\log q_\theta
+\left(
+y_{\mathrm{test}}
+\mid X_{\mathrm{test}},\mathcal D_{\mathrm{train}}
+\right)
+\right].
+\]
+
+L'interprétation centrale de l'article TabPFN est que la minimisation de cette perte apprend à approximer une **distribution prédictive a posteriori bayésienne**, conditionnée par les données observées, relativement au prior choisi sur les jeux de données (et éventuellement leurs variables latentes). Le prior est donc une hypothèse structurante : il détermine quelles familles de relations, de bruits et de tâches sont représentées pendant l'apprentissage. Le modèle n'apprend pas « toutes les tables possibles » sans hypothèses.
+
+À l'inférence, les exemples étiquetés de la nouvelle table jouent le rôle de données observées pour cette prédiction. Ils ne mettent pas à jour les poids : ils conditionnent le prédicteur appris sur le prior. C'est le sens précis de *prior-data fitted* et de l'apprentissage tabulaire en contexte. [Hollmann et al., Nature, 2025](https://www.nature.com/articles/s41586-024-08328-6).
+
+### TLP : aligner un encodeur tabulaire et un LLM sur des tâches synthétiques décrites
+
+TLP ajoute un problème d'alignement. Le TFM et le LLM ont des compétences acquises dans des régimes différents : le premier traite des régularités statistiques tabulaires ; le second a été préentraîné sur des séquences textuelles. L'entraînement de TLP cherche à apprendre au projecteur — et à adapter les deux composants par LoRA — comment faire coopérer ces représentations.
+
+Le corpus d'alignement associe une table synthétique, une ligne de requête, sa cible et du texte décrivant le schéma, la tâche ou des règles d'étiquetage. Les tâches RandomSCM fournissent des tables anonymes ; WorldSCM ajoute des schémas et descriptions porteurs de sémantique, rédigés avec l'aide d'un LLM. Le modèle est entraîné à produire le token de réponse attendu, puis le token de fin de tour. On peut résumer l'objectif supervisé par :
+
+\[
+\mathcal L_{\mathrm{TLP}}
+=
+-\log p_{\theta,\psi}
+\left(
+a_{\mathrm{cible}},\mathrm{EOT}
+\mid D_{ctx},x_q,s
+\right),
+\]
+
+où \(a_{\mathrm{cible}}\) désigne le token associé à la classe cible, \(s\) le texte descriptif, et \(\psi\) les paramètres du projecteur. Cette écriture compacte masque les vues multiples, les tokens souples partagés et les détails de construction du prompt ; elle indique seulement la cible de génération décrite dans le protocole.
+
+Le point important est que TLP n'apprend pas un nouveau prior universel de tables au même sens que TabPFN. Il apprend à **aligner** un encodeur tabulaire et un LLM pour une famille de tâches synthétiques accompagnées de texte. Les performances dépendent donc aussi de la couverture et de la qualité de ces tâches et descriptions. [Article NVIDIA/Hugging Face, 15 décembre 2026](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model).
+
+### Ce qui est appris, ce qui est fourni à l'inférence
+
+| Question | LLM autorégressif | TabPFN / TFM à prior synthétique | TLP |
+|---|---|---|---|
+| Distribution d'apprentissage | Séquences de tokens issues d'un corpus | Tâches ou jeux de données tabulaires tirés d'un prior synthétique | Tâches tabulaires synthétiques associées à des descriptions et règles textuelles |
+| Signal d'apprentissage principal | Token suivant | Cibles de requêtes tenues à l'écart, conditionnées par des lignes de contexte | Token-réponse de classe (et fin de tour) à partir du contexte tabulaire et textuel |
+| Ce que les paramètres apprennent | Régularités de la distribution textuelle | Un prédicteur adapté à la distribution de tâches induite par le prior | Une interface de coopération entre encodeur tabulaire, projecteur et LLM |
+| Contexte à l'inférence | Prompt et démonstrations sous forme de tokens | Lignes de contexte étiquetées et lignes de requête | Lignes traitées par le TFM, représentations projetées et texte descriptif |
+| Les poids sont-ils réentraînés pour chaque table ? | Non, en ICL standard | Non, en ICL standard | Non, lors de la prédiction standard après alignement |
+
+Cette comparaison évite trois glissements conceptuels :
+
+1. **Prior d'entraînement ≠ contexte d'inférence.** Le prior tabulaire définit les tâches sur lesquelles le prédicteur a appris ; les lignes de contexte décrivent la tâche particulière à prédire.
+2. **ICL ≠ absence d'apprentissage.** L'apprentissage a eu lieu en amont dans les paramètres ; l'inférence conditionne ces paramètres sur des exemples nouveaux sans nécessairement les modifier.
+3. **SCM génératif ≠ compétence causale.** Un SCM définit une procédure de génération synthétique et ses hypothèses. Une bonne prédiction sur les tâches issues de cette procédure ne prouve ni l'identification causale sur des observations réelles ni la validité d'une intervention.
+
+## Comment comparer ces modèles équitablement ?
+
+Un score isolé ou un gain de vitesse annoncé ne suffit pas. Une comparaison pertinente doit expliciter au minimum :
+
+1. **La tâche :** classification, régression, classement, prédiction relationnelle ou autre cible.
+2. **Le régime de données :** nombre de lignes et de colonnes, valeurs manquantes, cardinalité, champs textuels ou images, et nature de la séparation — aléatoire, groupée ou temporelle.
+3. **La construction du contexte :** quelles lignes étiquetées sont visibles au moment de la prédiction, comment elles sont échantillonnées et si contexte et test sont bien séparés.
+4. **Le prétraitement :** texte brut, TF-IDF, embeddings gelés, regroupement de variables, normalisation et traitement des valeurs manquantes.
+5. **Le budget de calcul :** matériel, taille de lot, nombre d'estimateurs ou d'éléments d'ensemble, temps de réglage, mémoire et comptabilisation du temps d'exécution.
+6. **L'incertitude :** graines répétées, intervalles de confiance, variation entre jeux de données et métrique exacte.
+7. **La disponibilité et la licence :** code source, poids du modèle, accès par API uniquement et restrictions d'utilisation commerciale.
+
+TabPFN-3.5, TabICLv2, Kumo et TLP couvrent des situations qui se recoupent sans être identiques. L'aperçu de TabPFN-4 ajoute une revendication de contexte à grande échelle, mais ses benchmarks fournisseurs utilisent également des variantes et protocoles spécifiques. Leurs chiffres publiés ne doivent pas être fusionnés en un classement sans expérience commune.
+
+## Ce que ce sujet change — et ne change pas — dans LLM Lab
+
+Les modèles de fondation tabulaires constituent une famille de recherche voisine, pas une nouvelle étape de la modélisation autorégressive du langage. L'expression commune *apprentissage en contexte* décrit une similarité fonctionnelle — utiliser des exemples à l'inférence sans mettre à jour les poids préentraînés — et non une représentation d'entrée ou un calcul identiques.
+
+On peut comparer les trois systèmes côte à côte, mais leurs opérations internes doivent rester distinctes :
+
+```text
+Apprentissage en contexte d'un LLM
+Prompt + démonstrations
+        -> tokenizer / identifiants de tokens
+        -> embeddings de tokens + positions
+        -> Transformer causal
+        -> distribution du prochain token
+        -> réponse générée
+
+Modèle de fondation tabulaire (TFM)
+Schéma de table + lignes de contexte étiquetées + ligne de requête
+        -> encodeur tabulaire (structure cellules / colonnes / lignes)
+        -> représentation de la requête
+        -> prédiction (classe ou cible numérique, par exemple)
+
+Tabular-Language Predictor (TLP)
+Schéma + lignes de contexte étiquetées + ligne de requête
+        -> encodeur tabulaire en contexte
+        -> représentations latentes de la requête
+        -> projecteur appris -> tokens souples --+
+                                                   +-> modèle de langage -> réponse-classe
+Descriptions table/colonnes + valeurs requête ---+
+                + descriptions des classes candidates
+```
+
+L'idée commune est le **conditionnement par des exemples au moment de l'inférence**. Les chemins de calcul ne sont pas communs : seul le chemin TLP combine un encodeur tabulaire et un modèle de langage. Ce schéma est une comparaison, pas une extension du graphe computationnel autorégressif canonique.
+
+
+| Dimension | ICL d'un modèle de langage | ICL tabulaire | TLP |
+|---|---|---|---|
+| Objet du contexte | Une séquence ordonnée de tokens contenant consignes et démonstrations | Des lignes de contexte étiquetées et des lignes de requête, définies par un schéma de variables | Le contexte structuré traité par l'encodeur tabulaire, plus des métadonnées textuelles et des représentations projetées |
+| Calcul principal | Les couches du Transformer traitent les positions de tokens selon le masque d'attention du modèle | Une architecture tabulaire traite explicitement la structure cellules, colonnes et lignes, puis relie les requêtes au contexte | Un encodeur tabulaire produit des représentations de requête ; un projecteur appris les mappe dans l'espace d'entrée du LLM |
+| Ce qui change à l'inférence | Le prompt change ; les paramètres du modèle restent fixes | La table de contexte change ; les paramètres préentraînés restent fixes | La table et le texte optionnel changent ; les paramètres alignés de l'encodeur, du projecteur et du LLM restent fixes |
+| Séquence et coût du contexte | Les démonstrations occupent des positions de tokens et contribuent à la longueur du contexte du LLM | Les lignes de contexte sont traitées par le modèle tabulaire ; le coût dépend de son architecture lignes/colonnes | Dans le dispositif étudié, le LLM reçoit un ensemble borné de tokens souples issus des lignes, mais l'encodeur tabulaire traite toujours les lignes de contexte |
+
+L'analogie est utile : dans les deux cas, un modèle préentraîné exploite des exemples propres à la tâche au moment de l'inférence. La distinction est essentielle : un TFM ne se contente pas de lire un prompt sérialisé ; son interface d'entrée et ses biais inductifs sont conçus pour les tables. Son attention sur les lignes et les colonnes n'est pas l'auto-attention causale sur une séquence de texte.
+
+### Trois rapprochements à ne pas confondre
+
+- **Apprentissage en contexte :** la leçon Understand sur [l'ICL](in-context-learning.qmd) explique l'adaptation conditionnée par le prompt dans un modèle de langage. Le couple lignes de contexte/lignes de requête des TFM est une autre interface de données, même si les poids préentraînés restent eux aussi fixes pendant la prédiction.
+- **Embeddings et projecteurs :** le [deep dive sur les embeddings](embeddings-deep-dive.qmd) distingue les tables d'embeddings d'entrée, les états cachés contextualisés et les représentations vectorielles propres à une tâche. Dans TLP, le projecteur mappe des représentations latentes tabulaires dans l'espace d'embeddings d'entrée du LLM ; il ne tokenise pas les cellules, ne consulte pas le vocabulaire et ne transforme pas les vecteurs tabulaires en embeddings lexicaux ordinaires.
+- **Architecture multimodale :** la leçon sur les [architectures multimodales](multimodal-architectures.qmd) décrit les encodeurs de modalités et leurs interfaces apprises vers les modèles de langage. TLP est un exemple concret de ce motif appliqué aux données structurées, pas un mécanisme universel pour toutes les modalités.
+
+### Les SCM synthétiques sont des générateurs, pas une preuve causale
+
+Kumo et TLP utilisent des tables synthétiques générées à partir de modèles causaux structurels (SCM). Cela spécifie comment les variables des données synthétiques sont générées et reliées. Cela ne démontre **pas**, à lui seul, que le modèle entraîné a appris l'identification causale, qu'il sait retrouver des graphes causaux ou qu'il peut répondre à des questions d'intervention sur des données réelles. Le [deep dive sur l'inférence causale](causal-inference.qmd) distingue prédiction et intervention et explique pourquoi un SCM constitue un ensemble d'hypothèses génératives, pas une conclusion causale automatiquement déduite des corrélations.
+
+Ces distinctions maintiennent ce sujet dans Deepen. Il n'ajoute aucun prérequis à Understand, aucun jalon à Build et aucun nouveau nœud au graphe computationnel autorégressif canonique.
+
+## Sources et lectures complémentaires
+
+- [Rapport technique TabPFN-3.5](https://arxiv.org/abs/2609.17895) — architecture, prior synthétique, évaluation et licence des poids.
+- [Aperçu technique TabPFN-4](https://priorlabs.ai/technical-reports/tabpfn-4-preview) et [article de lancement](https://priorlabs.ai/blog-posts/tabpfn-4) — benchmarks d'échelle, disponibilité par API et calendrier annoncé pour les poids ouverts ; sources fournisseur.
+- [TabICL, ICML 2025](https://proceedings.mlr.press/v267/qu25d.html) et [TabICLv2, ICML 2026](https://proceedings.mlr.press/v306/qu26a.html) — architectures d'apprentissage tabulaire en contexte.
+- [Documentation NVIDIA Kumo Tabular](https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-tabular) — interface et architecture du modèle.
+- [Article Tabular-Language Predictor](https://arxiv.org/abs/2612.11190) et [fiche modèle NVIDIA](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor) — architecture, entraînement et évaluation de TLP.
+
+Les sources ci-dessus sont des publications des auteurs ou des fournisseurs, à l'exception des articles TabICL/TabICLv2 évalués par les pairs. Les résultats de l'article TLP, des rapports TabPFN et des benchmarks fournisseurs n'ont pas été reproduits indépendamment dans ce projet.
