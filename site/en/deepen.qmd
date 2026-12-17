@@ -13,7 +13,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["en/next-concept-modeling", "en/contextualized-representations-advanced", "en/embeddings-deep-dive", "en/typed-decision-models", "en/rag-memory-boundaries", "en/document-retrieval", "en/advent-calendar-story-day-01", "en/surprisal-information-content", "en/tokenization-and-tokenizers", "en/compression-revision", "en/forward-pass", "en/causal-inference", "en/residual-connections", "en/normalization-and-conditioning", "en/quantization"]
+  children: ["en/next-concept-modeling", "en/contextualized-representations-advanced", "en/embeddings-deep-dive", "en/typed-decision-models", "en/rag-memory-boundaries", "en/document-retrieval", "en/advent-calendar-story-day-01", "en/surprisal-information-content", "en/tokenization-and-tokenizers", "en/compression-revision", "en/forward-pass", "en/causal-inference", "en/residual-connections", "en/normalization-and-conditioning", "en/quantization", "en/tabular-foundation-models"]
 related: []
 tags:
   - "type:entry-point"
@@ -121,6 +121,10 @@ These resources are complementary, not interchangeable: visualizations build int
 **Entry point:** [Tokenization and tokenizers](tokenization-and-tokenizers.qmd) — a domain map connecting Unicode representation, segmentation mechanisms, design, evaluation, and data preparation.
 
 The main learning path starts with [From text to tokens](text-data.qmd). The map organizes optional deep dives and helps choose one according to the question. Corpus preparation remains in Build; it is linked from this map as a practical continuation, not as a Deepen child.
+
+### Structured data and tabular foundation models
+
+- [Tabular foundation models](tabular-foundation-models.qmd) — compare models that learn from tables, their in-context learning capabilities, and the limits of transferring language-model assumptions to structured data.
 
 ### Language statistics
 
