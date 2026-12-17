@@ -1,7 +1,7 @@
 # Advent calendar — operational entry point
 
 **Status snapshot:** 2026-12-17 (final human review consolidated; operational and publication work remains open)  
-**Current focus:** resolve the collection contract and remaining scope decisions; finish technical integration, rendering, navigation and publication for all accepted doors; keep the single human review of all 24 published stories as the final, non-blocking stage. Do not treat technical integration as editorial approval.  
+**Current focus:** complete J24 quantization technical admission; resolve the remaining J09/J18 scope decisions and collection reconciliation; keep the single human review of all 24 published stories as the final, non-blocking stage. Do not treat technical integration as editorial approval.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
 
 ## Séquencement opérationnel — 2026-12-17
@@ -18,9 +18,9 @@ La règle de validation humaine a été clarifiée par le propriétaire :
 
 1. **Contrat de collection et destinations :** le contrat est désormais arbitré dans #1513 et reflété dans `docs/advent-calendar-model.md`. Pour chaque porte, vérifier la question, la contribution propre et la destination (leçon Understand/Deepen, histoire Deepen, ou les deux avec des rôles complémentaires). Ne pas imposer une histoire autonome ni une nouvelle page par défaut.
 2. **Arbitrages de périmètre :** J09 (Gibbs/Boltzmann et fonction de partition) dans #1674 ; J18 (stabilité numérique/log-softmax) dans #1683 ; pour J07 et J13–17/23, consommer les audits propriétaires et décider si la ressource réutilisée répond réellement à la question de la porte ou si un apport narratif distinct manque. Aucun doublon ne doit être créé pour remplir artificiellement une porte.
-3. **Practice J10 :** [PR #2409](https://github.com/JM-Brun/llm-lab/pull/2409) est fusionnée et intègre le témoin contrôlé de fuite d'information dans les exercices FR/EN existants. Le rendu actuel reste à vérifier ; ne pas le déclarer validé sans preuve.
-4. **J11–12 :** les pages Deepen FR/EN et leurs modèles existent. [PR #2412](https://github.com/JM-Brun/llm-lab/pull/2412) propose leur admission au rendu/navigation et la synchronisation des statuts ; suivre ses contrôles et ne pas anticiper sa fusion.
-5. **J24 :** la paire quantization et son modèle existe ; terminer son admission technique et la cohérence du manifeste/rendu/navigation. Le statut planned ne doit pas être présenté comme une publication.
+3. **Practice J10 :** [PR #2409](https://github.com/JM-Brun/llm-lab/pull/2409) est fusionnée et intègre le témoin contrôlé de fuite d'information dans les exercices FR/EN existants. Le rendu complet du site et l'audit navigateur ont réussi sur le head technique de J11–12 ; la revue humaine globale reste dans #2407.
+4. **J11–12 :** [PR #2412](https://github.com/JM-Brun/llm-lab/pull/2412) est fusionnée. Les pages Deepen FR/EN, le manifeste, le rendu explicite, la sidebar et les artefacts canoniques de la carte sont synchronisés. Contrôles sur le head propre : 969 tests réussis, contrôles Python/domaines et rendu Quarto réussis, audit Playwright réussi. Quatre signalements Axe concernent des pages existantes RoPE/Transformer, hors de J11–12 ; ils ne sont pas bloquants. Les issues #1676/#1677 sont closes comme tâches techniques, sans approbation humaine.
+5. **J24 :** la paire quantization et son modèle existent. L'admission technique est en cours dans une PR dédiée : statut `published`, manifeste, rendu explicite, navigation Deepen et régénération des artefacts canoniques. Ne pas confondre cette admission avec la revue humaine finale #2407.
 6. **Réconciliation finale de collection :** synchroniser manifeste, modèles, liens, navigation, statuts de publication et issues après les décisions et intégrations. Ne pas refaire les audits source-level ou calculs déjà validés sans signal concret.
 7. **Dernière étape seulement :** lancer #2407 sur le site effectivement publié, réutiliser les preuves techniques existantes, consigner les observations et router les corrections vers leurs propriétaires.
 
