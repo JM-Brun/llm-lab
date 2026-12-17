@@ -19,15 +19,6 @@ hierarchy:
   parents: ["fr/deepen"]
   children: []
 related: ["fr/transformer", "fr/transformer-block-walkthrough", "fr/contextualized-representations-advanced", "fr/gradients", "fr/normalization-and-conditioning"]
-revision_support:
-  status: in-progress
-  evidence:
-    - anchor: "jacobian-local"
-      note: "Dérivation de J_l = I + J_{F_l}(x_l) à partir de la règle de dérivation d'une somme."
-    - anchor: "composition-jacobians"
-      note: "Produit ordonné des Jacobiennes aux états successifs et transposée dans la propagation du gradient."
-    - anchor: "scalar-counterexamples"
-      note: "Trois témoins a = 0.1, a = -0.9 et a = -1 réfutent une garantie universelle."
 tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:published"]
 -->
 
