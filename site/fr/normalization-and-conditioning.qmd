@@ -2,7 +2,7 @@
 title: "LayerNorm et RMSNorm : que normalise-t-on exactement ?"
 description: "Comparer LayerNorm et RMSNorm sur un même vecteur, démontrer leurs invariances et préciser ce que le terme epsilon change."
 lang: fr
-keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:published"]
 ---
 
 <!--
@@ -14,21 +14,12 @@ purpose: "Le lecteur doit pouvoir calculer les deux opérateurs, expliquer la di
 domain: "architectures-mechanisms"
 suggested_route:
   previous: "fr/residual-connections"
-  next: "fr/contextualized-representations-advanced"
+  next: null
 hierarchy:
   parents: ["fr/deepen"]
   children: []
 related: ["fr/contextualized-representations-advanced", "fr/transformer-block-walkthrough", "fr/residual-connections", "fr/gradients"]
-revision_support:
-  status: in-progress
-  evidence:
-    - anchor: "normalization-axis"
-      note: "Fixe la normalisation sur l'axe des caractéristiques d'une position et la variance de population."
-    - anchor: "same-vector-example"
-      note: "Compare LayerNorm et RMSNorm sur x=(1,2,3,4), avec paramètres et epsilon annoncés."
-    - anchor: "invariances-epsilon"
-      note: "Distingue les invariances exactes avec epsilon=0 et l'effet de epsilon positif."
-tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:published"]
 -->
 
 ::: {.chapter-lead}

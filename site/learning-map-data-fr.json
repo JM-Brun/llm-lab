@@ -51,9 +51,9 @@
       "type": "entry-point",
       "topic": "scientific-calendar",
       "domain": null,
-      "scope": "Page d’accueil de l’édition 2026 du calendrier de l’Avent : 24 portes indépendantes mettant en avant des leçons permanentes de Deepen.",
+      "scope": "Page d’accueil de l’édition 2026 : 24 portes indépendantes, chacune avec une question et une contribution propres, reliées à des ressources canoniques Understand ou Deepen.",
       "summary": "",
-      "purpose": "Présenter les 24 portes, leur promesse narrative et leur relation avec les leçons permanentes de Deepen, sans créer de dépendances pédagogiques entre les journées.",
+      "purpose": "Présenter les 24 portes et leurs destinations possibles — leçon canonique, histoire Deepen ou combinaison complémentaire — sans dupliquer les ressources ni créer de dépendances entre les journées.",
       "covered_stages": [],
       "section_headings": [
         "Ouvrir une case",
@@ -365,10 +365,10 @@
       "section_headings": [
         "Le calcul d'un seul regard",
         "Calcul en cinq étapes",
+        "Un calcul complet sur deux positions",
         "Passer du mécanisme au calcul",
         "Origine et rôle",
-        "Idées reçues et contre-exemples",
-        "Attention et information mutuelle : une analogie, pas une identité"
+        "Idées reçues et contre-exemples"
       ],
       "route": {
         "previous": "fr/queries-keys-values",
@@ -422,7 +422,8 @@
       "related": [
         "fr/causal-masking",
         "fr/generation",
-        "fr/logits-exercises"
+        "fr/logits-exercises",
+        "fr/typed-decision-models"
       ],
       "rank": 23
     },
@@ -520,10 +521,10 @@
       "section_headings": [
         "Pourquoi ce masque est nécessaire",
         "Définition",
+        "Reprendre le calcul avec une position future",
         "Masque causal et autres masques : des rôles distincts",
         "Provenance et utilité",
-        "Idées reçues et contre-exemples",
-        "Liens avec les autres concepts"
+        "Idées reçues et contre-exemples"
       ],
       "route": {
         "previous": "fr/scaled-dot-product-attention",
@@ -555,11 +556,11 @@
       "covered_stages": [],
       "section_headings": [
         "Des logits à une distribution catégorielle",
+        "Pourquoi la softmax ?",
         "Exemple numérique",
         "Probabilité conditionnelle dans un modèle autorégressif",
         "Normalisation, calibration et vérité",
-        "De la distribution au token choisi",
-        "Exercices"
+        "De la distribution au token choisi"
       ],
       "route": {
         "previous": "fr/logits",
@@ -575,7 +576,8 @@
         "fr/generation",
         "fr/decoding-strategies",
         "fr/vraisemblance",
-        "fr/probabilites-exercises"
+        "fr/probabilites-exercises",
+        "fr/typed-decision-models"
       ],
       "rank": 37
     },
@@ -598,8 +600,8 @@
         "Le lookup : sélectionner une ligne, pas une coordonnée",
         "La matrice en une formule",
         "Du vecteur initial à la représentation contextualisée",
-        "Approfondir",
-        "Pour continuer selon votre objectif"
+        "Pratique",
+        "Approfondir"
       ],
       "route": {
         "previous": "fr/text-data",
@@ -1053,7 +1055,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 131
+      "rank": 133
     },
     {
       "id": "fr/revision-causal-masking",
@@ -1082,7 +1084,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 132
+      "rank": 134
     },
     {
       "id": "fr/revision-context-engineering",
@@ -1111,7 +1113,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 133
+      "rank": 135
     },
     {
       "id": "fr/revision-contextualized-representations",
@@ -1132,7 +1134,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier de mémoire",
-        "Une deuxième question pour vérifier la causalité"
+        "Une deuxième question pour vérifier la causalité",
+        "Une troisième question : le contexte change-t-il la représentation ?"
       ],
       "route": {
         "previous": null,
@@ -1141,7 +1144,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 134
+      "rank": 136
     },
     {
       "id": "fr/revision-cross-entropy",
@@ -1170,7 +1173,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 137
     },
     {
       "id": "fr/revision-embedding-space",
@@ -1199,7 +1202,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 138
     },
     {
       "id": "fr/revision-entropy",
@@ -1230,7 +1233,7 @@
       "related": [
         "fr/synthese-entropie"
       ],
-      "rank": 137
+      "rank": 139
     },
     {
       "id": "fr/revision-gradients",
@@ -1259,7 +1262,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 140
     },
     {
       "id": "fr/revision-in-context-learning",
@@ -1288,7 +1291,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 141
     },
     {
       "id": "fr/revision-inference-generation",
@@ -1318,7 +1321,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 142
     },
     {
       "id": "fr/revision-information-theory",
@@ -1351,7 +1354,7 @@
       "related": [
         "fr/experience-information-theory"
       ],
-      "rank": 141
+      "rank": 143
     },
     {
       "id": "fr/revision-language-representation",
@@ -1384,7 +1387,7 @@
         "fr/revision-text-data",
         "fr/revision-embedding-space"
       ],
-      "rank": 142
+      "rank": 144
     },
     {
       "id": "fr/revision-llm-overview",
@@ -1413,7 +1416,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 143
+      "rank": 145
     },
     {
       "id": "fr/revision-logits",
@@ -1442,7 +1445,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 146
     },
     {
       "id": "fr/revision-loss",
@@ -1471,7 +1474,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 145
+      "rank": 147
     },
     {
       "id": "fr/revision-parameter-matrices",
@@ -1502,7 +1505,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 146
+      "rank": 148
     },
     {
       "id": "fr/revision-positional-encoding",
@@ -1535,7 +1538,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 149
     },
     {
       "id": "fr/revision-probabilites",
@@ -1564,7 +1567,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 148
+      "rank": 150
     },
     {
       "id": "fr/revision-queries-keys-values",
@@ -1584,6 +1587,7 @@
       ],
       "covered_stages": [],
       "section_headings": [
+        "Squelette du mécanisme",
         "Vérifier de mémoire",
         "Carte visuelle — Des scores à la sortie"
       ],
@@ -1594,7 +1598,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 149
+      "rank": 151
     },
     {
       "id": "fr/revision-scaled-dot-product-attention",
@@ -1606,9 +1610,9 @@
       "type": "concept-bridge",
       "topic": "revision-scaled-dot-product-attention",
       "domain": null,
-      "scope": "Le calcul d’une ligne de scores, la division par la racine de la dimension de tête, le softmax et la somme pondérée.",
+      "scope": "Squelette du calcul d’une tête d’attention, dimensions des tenseurs, invariants du softmax et agrégation pondérée.",
       "summary": "",
-      "purpose": "Restituer de mémoire les idées de cette leçon et les appliquer à la question de révision.",
+      "purpose": "Reconstruire de mémoire la chaîne de calcul, justifier le rôle de chaque opération et vérifier les dimensions et invariants.",
       "revision_of": [
         "fr/scaled-dot-product-attention"
       ],
@@ -1623,7 +1627,45 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 150
+      "rank": 152
+    },
+    {
+      "id": "fr/revision-shared-prediction-branches",
+      "title": "Fiche transversale — Une prédiction, quatre usages",
+      "href": "revision-shared-prediction-branches.html",
+      "language": "fr",
+      "destination": "review",
+      "level": "core",
+      "type": "concept-bridge",
+      "topic": "shared-prediction-branches",
+      "domain": null,
+      "scope": "Comparer les usages de la distribution prédictive commune : génération, scoring, évaluation et apprentissage.",
+      "summary": "",
+      "purpose": "Reconstruire ce qui est partagé jusqu'à pθ(· | contexte), puis distinguer les opérations propres à chaque branche.",
+      "revision_of": [
+        "fr/generation",
+        "fr/vraisemblance",
+        "fr/loss",
+        "fr/gradients",
+        "fr/training-loop"
+      ],
+      "covered_stages": [],
+      "section_headings": [
+        "Le tronc commun",
+        "Quatre usages à distinguer",
+        "1. Générer : choisir une continuation",
+        "2. Scorer : noter une continuation connue",
+        "3. Évaluer : agréger des scores sans apprendre",
+        "4. Apprendre : transformer l'erreur en mise à jour"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [],
+      "children": [],
+      "related": [],
+      "rank": 153
     },
     {
       "id": "fr/revision-text-data",
@@ -1654,7 +1696,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 154
     },
     {
       "id": "fr/revision-training-loop",
@@ -1683,7 +1725,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 155
     },
     {
       "id": "fr/revision-transformer",
@@ -1703,6 +1745,9 @@
       ],
       "covered_stages": [],
       "section_headings": [
+        "Reconstruire le calcul",
+        "Du contexte aux logits",
+        "À l'intérieur d'un bloc",
         "Vérifier de mémoire"
       ],
       "route": {
@@ -1712,7 +1757,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 156
     },
     {
       "id": "fr/revision-vraisemblance",
@@ -1741,7 +1786,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 157
     },
     {
       "id": "fr/synthese-entropie",
@@ -1783,7 +1828,7 @@
         "fr/loss",
         "fr/compression-revision"
       ],
-      "rank": 158
+      "rank": 161
     },
     {
       "id": "fr/build-path",
@@ -2266,7 +2311,7 @@
         "Routage et contenu : portée de la distinction",
         "Chemins de gradient dans l'attention",
         "Têtes multiples et partage des projections",
-        "Interpréter les représentations sans surinterpréter les poids"
+        "Circuits QK et OV : regrouper les projections"
       ],
       "route": {
         "previous": null,
@@ -2876,6 +2921,7 @@
         "fr/next-concept-modeling",
         "fr/contextualized-representations-advanced",
         "fr/embeddings-deep-dive",
+        "fr/typed-decision-models",
         "fr/rag-memory-boundaries",
         "fr/document-retrieval",
         "fr/advent-calendar-story-day-01",
@@ -2883,7 +2929,9 @@
         "fr/tokenization-and-tokenizers",
         "fr/compression-revision",
         "fr/forward-pass",
-        "fr/causal-inference"
+        "fr/causal-inference",
+        "fr/residual-connections",
+        "fr/normalization-and-conditioning"
       ],
       "related": [],
       "rank": 64
@@ -3338,6 +3386,44 @@
       "rank": 129
     },
     {
+      "id": "fr/normalization-and-conditioning",
+      "title": "LayerNorm et RMSNorm : que normalise-t-on exactement ?",
+      "href": "normalization-and-conditioning.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "normalization-invariances",
+      "domain": "architectures-mechanisms",
+      "scope": "Précise l'axe normalisé, la variance de population, les paramètres affines et epsilon ; compare les deux opérateurs sur x=(1,2,3,4), démontre l'invariance de translation de LayerNorm et les invariances d'échelle dans le cas idéal epsilon=0. Sépare ces propriétés de tout bénéfice empirique supposé sur le conditionnement ou la convergence.",
+      "summary": "Reconstruit LayerNorm et RMSNorm sur un même vecteur, puis démontre leurs invariances et les limites introduites par epsilon.",
+      "purpose": "Le lecteur doit pouvoir calculer les deux opérateurs, expliquer la différence entre centrage et normalisation RMS, démontrer les invariances avec leurs hypothèses et distinguer le choix de l'opérateur de son placement dans un bloc Transformer.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. Quel axe normalise-t-on ?",
+        "2. LayerNorm : centrer, puis réduire l'échelle",
+        "3. RMSNorm : réduire le second moment sans centrer",
+        "4. Même vecteur, deux résultats",
+        "5. Quelles transformations laissent la sortie inchangée ?",
+        "Translation : LayerNorm retire le décalage commun"
+      ],
+      "route": {
+        "previous": "fr/residual-connections",
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/contextualized-representations-advanced",
+        "fr/transformer-block-walkthrough",
+        "fr/residual-connections",
+        "fr/gradients"
+      ],
+      "rank": 130
+    },
+    {
       "id": "fr/rag-memory-boundaries",
       "title": "RAG, mémoire et transmission au contexte",
       "href": "rag-memory-boundaries.html",
@@ -3375,7 +3461,46 @@
         "fr/post-training",
         "fr/document-retrieval"
       ],
-      "rank": 130
+      "rank": 131
+    },
+    {
+      "id": "fr/residual-connections",
+      "title": "Connexions résiduelles : ce que le chemin identité change aux gradients",
+      "href": "residual-connections.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "residual-jacobian",
+      "domain": "architectures-mechanisms",
+      "scope": "Formalise x_{l+1}=x_l+F_l(x_l), J_l=I+J_{F_l}, le produit de Jacobiennes évaluées aux états successifs et la transposée appliquée aux gradients colonnes ; utilise trois témoins scalaires pour montrer amplification, disparition accélérée et annulation. Ne refait pas l'anatomie du bloc Transformer ni le placement Pre-LN.",
+      "summary": "Dérive le Jacobien d'un bloc résiduel, sa composition à travers plusieurs blocs et les limites du chemin identité pour la propagation des gradients.",
+      "purpose": "Le lecteur doit pouvoir dériver le Jacobien local, ordonner le produit par la règle de chaîne, relier le passage avant à la rétropropagation et expliquer pourquoi une connexion résiduelle ajoute un chemin sans garantir la stabilité.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. D'un raccourci à un Jacobien local",
+        "2. Plusieurs blocs : un produit ordonné",
+        "Du Jacobien du passage avant au gradient",
+        "3. Un témoin scalaire qui empêche les conclusions trop rapides",
+        "4. Pourquoi le cas vectoriel est plus riche",
+        "5. Ne pas confondre trois niveaux d'explication"
+      ],
+      "route": {
+        "previous": null,
+        "next": "fr/normalization-and-conditioning"
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/transformer",
+        "fr/transformer-block-walkthrough",
+        "fr/contextualized-representations-advanced",
+        "fr/gradients",
+        "fr/normalization-and-conditioning"
+      ],
+      "rank": 132
     },
     {
       "id": "fr/scaling-laws",
@@ -3406,7 +3531,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 158
     },
     {
       "id": "fr/score-centering",
@@ -3441,7 +3566,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 156
+      "rank": 159
     },
     {
       "id": "fr/surprisal-information-content",
@@ -3482,7 +3607,7 @@
         "fr/logits",
         "fr/probabilites"
       ],
-      "rank": 157
+      "rank": 160
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -3523,7 +3648,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 159
+      "rank": 162
     },
     {
       "id": "fr/tokenization-strategies",
@@ -3563,7 +3688,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 160
+      "rank": 163
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -3606,7 +3731,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 161
+      "rank": 164
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -3642,7 +3767,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 162
+      "rank": 165
     },
     {
       "id": "fr/transformer-architectures",
@@ -3684,7 +3809,44 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures-exercises"
       ],
-      "rank": 163
+      "rank": 166
+    },
+    {
+      "id": "fr/typed-decision-models",
+      "title": "Décisions typées : un readout spécialisé pour les LLM",
+      "href": "typed-decision-models.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "typed-decision-models",
+      "domain": "architectures-mechanisms",
+      "scope": "Approfondissement avancé sur les modèles de décision typée et l'étude contrôlée de Rastogi et Saravia. Ne remplace pas la prédiction autorégressive du parcours principal.",
+      "summary": "Étudie comment un backbone de langage peut produire une distribution sur un ensemble d'options défini par une tâche, au moyen d'une tête de décision spécialisée.",
+      "purpose": "Distinguer backbone, régime de prompt, readout, logits d'options, normalisation, calibration et politique applicative ; interpréter les résultats expérimentaux sans les généraliser.",
+      "covered_stages": [],
+      "section_headings": [
+        "1. Définir l'espace de décision",
+        "2. Ne pas confondre deux espaces de sortie",
+        "3. Deux choix architecturaux indépendants",
+        "Régime de prompt",
+        "Fonction de readout",
+        "4. Exemple : le readout cosinus"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/logits",
+        "fr/probabilites",
+        "fr/generation"
+      ],
+      "rank": 168
     },
     {
       "id": "fr/unicode-text",
@@ -3718,7 +3880,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 165
+      "rank": 169
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -3756,7 +3918,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 166
+      "rank": 170
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -3793,7 +3955,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 167
+      "rank": 171
     },
     {
       "id": "fr/exercises",
@@ -4135,7 +4297,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "CA-A — Masque causal et invariance de préfixe"
+        "CA-A — Masque causal et invariance de préfixe",
+        "CA-B — Intervention contrôlée : que se passe-t-il si une position voit le futur ?"
       ],
       "route": {
         "previous": null,
@@ -5684,7 +5847,7 @@
         "fr/exercises",
         "fr/decoding-strategies"
       ],
-      "rank": 164
+      "rank": 167
     },
     {
       "id": "fr/glossary",
@@ -5794,7 +5957,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 168
+      "rank": 172
     },
     {
       "id": "fr/foundations",
@@ -6003,6 +6166,8 @@
               "title": "Attention, position et architectures",
               "pages": [
                 "fr/attention-score-scaling",
+                "fr/residual-connections",
+                "fr/normalization-and-conditioning",
                 "fr/forward-pass",
                 "fr/contextualized-representations-advanced",
                 "fr/queries-keys-values-advanced",

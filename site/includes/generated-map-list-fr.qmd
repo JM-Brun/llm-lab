@@ -84,6 +84,8 @@
   - Modélisation du langage
     - Attention, position et architectures
       - [Pourquoi mettre les scores d'attention à l'échelle ?](attention-score-scaling.html)
+      - [Connexions résiduelles : ce que le chemin identité change aux gradients](residual-connections.html)
+      - [LayerNorm et RMSNorm : que normalise-t-on exactement ?](normalization-and-conditioning.html)
       - [La passe avant (\*forward pass\*)](forward-pass.html)
       - [Représentations contextualisées : dépendances entre positions et couches](contextualized-representations-advanced.html)
       - [Q/K/V : formulation mathématique et variantes](queries-keys-values-advanced.html)

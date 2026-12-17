@@ -84,6 +84,8 @@
   - Language modeling
     - Attention, position, and architectures
       - [Why scale attention scores?](attention-score-scaling.html)
+      - [Residual connections: what the identity path changes about gradients](residual-connections.html)
+      - [LayerNorm and RMSNorm: what exactly gets normalized?](normalization-and-conditioning.html)
       - [The forward pass](forward-pass.html)
       - [Contextualized representations: dependencies across positions and layers](contextualized-representations-advanced.html)
       - [Q/K/V: mathematical formulation and variants](queries-keys-values-advanced.html)
