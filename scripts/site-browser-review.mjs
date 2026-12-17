@@ -685,27 +685,43 @@ async function runCase(testCase, caseIndex) {
                   { timeout: 2000 }
                 );
               } catch (error) {
-                const state = await region.evaluate(node => ({
-                  scrollLeft: node.scrollLeft,
-                  scrollWidth: node.scrollWidth,
-                  clientWidth: node.clientWidth,
-                  scrollBehavior: getComputedStyle(node).scrollBehavior,
-                  touchAction: getComputedStyle(node).touchAction,
-                  overflowX: getComputedStyle(node).overflowX,
-                }));
-                const hitTarget = await page.evaluate(({ x, y }) => {
-                  const node = document.elementFromPoint(x, y);
+                // Chromium can apply a native touch scroll after the waitForFunction
+                // deadline (the browser audit has observed scrollLeft advance even
+                // though the predicate timed out). Read the live DOM state before
+                // treating this as a failed gesture, and allow another swipe when
+                // this particular gesture genuinely made no progress.
+                const state = await page.evaluate(regionIndex => {
+                  const node = document.querySelectorAll(".skeleton-review .skeleton-table-scroll")[regionIndex];
                   return node ? {
-                    tag: node.tagName.toLowerCase(),
-                    className: typeof node.className === "string" ? node.className : "",
-                    ariaLabel: node.getAttribute("aria-label"),
+                    scrollLeft: node.scrollLeft,
+                    scrollWidth: node.scrollWidth,
+                    clientWidth: node.clientWidth,
+                    scrollBehavior: getComputedStyle(node).scrollBehavior,
+                    touchAction: getComputedStyle(node).touchAction,
+                    overflowX: getComputedStyle(node).overflowX,
                   } : null;
-                }, { x: touchX, y: touchY });
-                throw new Error(
-                  `Touch swipe made no horizontal progress in Skeleton table region ${index + 1}: ${JSON.stringify({ before, state, dimensions, bounds, touchX, touchY, hitTarget })}`
-                );
+                }, index);
+                if (state && state.scrollLeft > before) {
+                  touchScrollLeft = state.scrollLeft;
+                  continue;
+                }
+                if (swipe === 11) {
+                  const hitTarget = await page.evaluate(({ x, y }) => {
+                    const node = document.elementFromPoint(x, y);
+                    return node ? {
+                      tag: node.tagName.toLowerCase(),
+                      className: typeof node.className === "string" ? node.className : "",
+                      ariaLabel: node.getAttribute("aria-label"),
+                    } : null;
+                  }, { x: touchX, y: touchY });
+                  throw new Error(
+                    `Touch scrolling made no progress after 12 gestures in Skeleton table region ${index + 1}: ${JSON.stringify({ before, state, dimensions, bounds, touchX, touchY, hitTarget })}`
+                  );
+                }
               }
-              touchScrollLeft = await region.evaluate(node => node.scrollLeft);
+              touchScrollLeft = await page.evaluate(regionIndex =>
+                document.querySelectorAll(".skeleton-review .skeleton-table-scroll")[regionIndex]?.scrollLeft ?? 0,
+              index);
             }
             touchScrollLeft = await region.evaluate(node => node.scrollLeft);
             if (touchScrollLeft <= 0 ||

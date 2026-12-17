@@ -1,0 +1,365 @@
+---
+title: "Tabular foundation models: learning from tables in context"
+subtitle: "From synthetic priors and row–column attention to hybrid tabular-language models"
+keywords: ["type:concept-lesson", "destination:deepen", "topic:tabular-foundation-models", "level:advanced", "language:en", "status:published"]
+lang: en
+---
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/tabular-foundation-models"
+scope: "Introduces tabular foundation models, their synthetic-task priors and in-context interfaces, contrasts TabPFN, TabICL and Kumo, and studies TLP as a hybrid tabular-language architecture."
+purpose: "Readers should distinguish task-specific tabular learning, tabular in-context learning and text-serialized tables; reconstruct the context/query interface and the TLP encoder–projector–LLM bridge; and assess claims against task, data-regime, benchmark and license boundaries."
+domain: "scale-research"
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: ["en/deepen"]
+  children: []
+related: ["en/in-context-learning", "en/multimodal-architectures", "en/embeddings-deep-dive", "en/scaling-laws", "en/causal-inference"]
+tags: ["type:concept-lesson", "destination:deepen", "topic:tabular-foundation-models", "level:advanced", "language:en", "status:published"]
+-->
+
+# Why do tables need specialized foundation models?
+
+A table is not simply a paragraph split into rows. Its structure carries information: columns define variables, rows represent observations, cell types constrain interpretation, and the target column defines a prediction task. Serializing every cell as text can preserve visible values, but it does not automatically give a language model the inductive biases or computational structure used by tabular predictors.
+
+A **tabular foundation model (TFM)** is pretrained across many tabular prediction tasks so that it can be applied to a new table with little or no task-specific parameter fitting. Many current TFMs use *in-context learning*: labeled examples from the new table are supplied at prediction time alongside the rows to predict.
+
+This is an optional research topic. It is not a missing step in the GPT architecture and is not a prerequisite for the main Understand or Build paths.
+
+## Three different ways to learn from a table
+
+It helps to separate three settings.
+
+| Setting | What happens when a new table arrives? | What is adapted? |
+|---|---|---|
+| **Task-specific tabular ML** | A model such as a gradient-boosted tree is fitted or tuned on the table's training split. | Model parameters and/or hyperparameters are fitted for that task. |
+| **Tabular in-context learning** | A pretrained TFM receives labeled context rows and query rows together and predicts the query targets. | The table supplies inference-time context; the pretrained weights are not updated for each new table. |
+| **Text-serialized table + LLM** | Rows and columns are converted into text and placed in a language-model prompt. | The LLM conditions on the serialized text, subject to its tokenizer and context window. |
+
+A TFM is not learning from nothing at inference time: its parameters encode patterns learned during pretraining, often from synthetic tables. The new table provides evidence about the current task. In-context prediction therefore differs from fitting a fresh model, but it is not equivalent to a zero-shot prediction without data.
+
+## The context/query interface
+
+A common TFM interface separates two sets of rows:
+
+- **Context rows** have observed feature values and known target labels.
+- **Query rows** have feature values, but their target labels are hidden and must be predicted.
+
+The model receives both sets, with the same feature schema. Its learned computation identifies patterns in the context and applies them to the query rows.
+
+```text
+Pretrained tabular model
+          |
+          v
+  Labeled context rows  +  Unlabeled query rows
+          |                         |
+          +------------+------------+
+                       |
+                       v
+            Prediction for each query
+```
+
+The word *context* is shared with LLM in-context learning, but the object is different. In a language model, context is an ordered token sequence processed by the language model. In a TFM, context is a structured set of labeled rows and columns, and the model's architecture is designed around that structure.
+
+## Three TFM approaches
+
+The following models illustrate different design choices. They are not an exhaustive taxonomy, and their published benchmark scores should not be read as a common leaderboard.
+
+### TabPFN: prediction from a learned synthetic prior
+
+The TabPFN family learns from large collections of synthetic tabular tasks. Its prior is intended to make predictions on a new dataset without training a separate neural network from scratch for that dataset. The family has evolved substantially: TabPFN-3.5 revises cell encodings, jointly trains classification and regression in one core checkpoint, and adjusts its synthetic prior toward high-cardinality, wide and grouped data.
+
+The TabPFN-3.5 technical report recommends up to one million rows and 6,000 features for its core and Fast checkpoints. Its Plus and Thinking variants add capabilities and inference-time computation, but they are not interchangeable with the published Core/Fast checkpoints. The package code is Apache-2.0; the weights use the separate TABPFN-3.5 License v1.0, which permits research and evaluation but restricts production and commercial use without an additional commercial agreement.
+
+TabPFN-4 is the next scale step described by Prior Labs: its launch material reports subquadratic inference scaling and up to ten million context rows. As of the December 2026 launch article, it is available through the Prior Labs API, while open-weight release is planned for 2027. Its headline performance and speed claims are vendor-reported and should be read with the preview's benchmark-specific caveats.
+
+Sources: [TabPFN-3.5 technical report](https://arxiv.org/abs/2609.17895) · [TabPFN-4 launch](https://priorlabs.ai/blog-posts/tabpfn-4).
+
+### TabICL and TabICLv2: column and row structure
+
+TabICL makes the structure of a table explicit in its processing. Its design uses column-wise processing followed by row-wise processing to produce row representations, then performs in-context prediction over rows. TabICLv2 extends this family with a more diverse synthetic data generator, scalable softmax attention and a revised pretraining procedure using Muon.
+
+TabICLv2 supports classification and regression. Its ICML 2026 paper reports generalization to million-scale datasets under a stated GPU-memory budget and provides code for inference, pretraining and synthetic data generation. These are results under the paper's own evaluation protocol, not a direct numerical comparison with TabPFN-3.5 or TLP.
+
+Sources: [TabICL, ICML 2025](https://proceedings.mlr.press/v267/qu25d.html) · [TabICLv2, ICML 2026](https://proceedings.mlr.press/v306/qu26a.html).
+
+### Kumo Tabular: cell embeddings and alternating attention
+
+NVIDIA's Kumo Tabular model uses cell-level representations, then alternates attention over rows within columns and over columns within rows. A further in-context transformer lets query rows use the labeled context rows. The model is pretrained on synthetic tables generated from structural causal models.
+
+NVIDIA documents classification and regression, one target column per prediction, and model/runtime-dependent limits. Its current documentation describes contexts up to 60,000 rows and 100 columns. This general Kumo Tabular contract must be distinguished from the narrower KumoLabsTLP release discussed below.
+
+Sources: [Kumo Tabular architecture](https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-tabular) · [NVIDIA in-context learning guide](https://docs.nvidia.com/sdgm/about-nvidia-kumo/in-context-learning).
+
+## TLP: a bridge between tabular evidence and language
+
+The **Tabular-Language Predictor (TLP)** is not simply another TFM backbone. It is a hybrid architecture that connects a tabular in-context encoder to a language model.
+
+The paper evaluates two pairings:
+- Kumo Tabular large + Nemotron 3 Nano 4B.
+- TabICLv2 + Qwen3-4B-Instruct-2507.
+
+The high-level flow is:
+
+```text
+Labeled context rows + query row
+               |
+               v
+       Tabular in-context encoder
+               |
+       query-row representations
+        across multiple views
+               |
+               v
+       learned MLP projector
+               |
+       a small set of soft tokens
+               |
+               +-----------------------------+
+                                             |
+Table and column descriptions, query values, |
+candidate classes and optional query text    |
+               |                             |
+               +--------------+--------------+
+                              |
+                              v
+                         LLM decoder
+                              |
+                              v
+                  candidate-class probabilities
+```
+
+The tabular encoder reads the context rows and query row, producing representations for the query. A learned projector maps the representations from several feature-permuted views into the LLM's input-embedding space. The LLM receives these projected soft tokens alongside ordinary text: table and column descriptions, query values, candidate classes and optional query-specific text. It predicts an answer token; probabilities over the candidate answer tokens are interpreted as class probabilities.
+
+This is a representation bridge, not a conversion of every table cell into ordinary tokenizer tokens. In the paper's design, at most eight row-derived tokens enter the LLM. Their number is tied to the views, not to the number of context rows. However, the tabular encoder still processes those rows, and wider tables increase prompt cost because column descriptions and soft tokens contribute to the LLM input. The whole system is therefore not constant-time with respect to table size.
+
+### Why add language?
+
+Rows may not contain all the information needed for a prediction. Column descriptions, domain semantics, labeling rules or recent changes to a target's meaning may exist outside the table. The TFM contributes statistical evidence from the rows; the LLM can interpret textual context. TLP attempts to align these two sources of information.
+
+Its training recipe uses synthetic tables generated from structural causal models. RandomSCM supplies semantically anonymous tasks; WorldSCM adds LLM-authored schemas and descriptions, including column names, notes, schema descriptions and study findings. The projector and soft tokens are trained, while the tabular encoder and LLM are adapted with LoRA. This is a specific alignment recipe, not evidence that arbitrary text always improves tabular prediction.
+
+### What do the TLP results actually show?
+
+The paper's main comparison covers 31 classification tables: 22 binary and 9 multiclass tasks. It evaluates multiple context sizes, with three seeds and the same sampled contexts across compared methods. Binary tasks use AUROC; multiclass tasks use negative log-likelihood.
+
+At two context rows, the paper reports mean relative AUROC improvements over the corresponding TFM backbones of 19% for Kumo/Nemotron and 22% for TabICLv2/Qwen3. These are relative improvements, not percentage-point increases. The advantage narrows as more labeled context rows become available. Text is most useful when it supplies meaningful information about the table or task; irrelevant text does not provide the same benefit.
+
+The often-quoted runtime comparisons also need their original scope:
+- The 15× comparison concerns the Kumo/Nemotron setup versus a frozen LLM that serializes table rows as text, at a particular context boundary.
+- The paper reports a separate up-to-49× comparison for the TabICLv2/Qwen3 pairing under its own timing setup.
+- Neither figure means TLP is faster than its tabular encoder alone.
+
+NVIDIA's model card bounds its published evaluation to 31 classification tables designed for up to eight classes and 8,192 context rows. The NVIDIA/Hugging Face overview article separately says the model was trained for classification with up to ten target classes and shows an inference-timing test on a 71,000-row table. These figures describe different scopes: the main benchmark, the stated training coverage and a runtime demonstration must remain distinct. The exact operational limit should not be inferred from those numbers alone. The released model is still presented as a classification model, not as a general regression or relational-database prediction interface.
+
+The component licenses must also be separated: the NVIDIA implementation code is Apache-2.0, the TLP model weights use OpenMDW-1.1, and the Nemotron-derived language-model and tokenizer components have separate NVIDIA Nemotron Open Model License terms.
+
+Primary source: [Kothapalli et al., Tabular-Language Predictor](https://arxiv.org/abs/2612.11190) · [NVIDIA implementation and model card](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor).
+
+### Minimal mathematical view
+
+The following expressions isolate the conditioning interface. They are schematic: they do not replace the full model definitions or training objectives.
+
+**LLM in-context learning**
+
+For demonstrations \(D\), query \(x\), and generated answer tokens \(y_{1:T}\), an autoregressive language model assigns:
+
+\[
+p_\theta(y_{1:T}\mid D,x)
+=
+\prod_{t=1}^{T}
+p_\theta(y_t\mid D,x,y_{<t}).
+\]
+
+The demonstrations and query are encoded in the token context. Each answer token is predicted from the preceding tokens.
+
+**Tabular foundation model**
+
+For labeled context rows \(D_{ctx}\) and query row \(x_q\), a tabular model computes:
+
+\[
+\hat y_q = f_\phi(D_{ctx},x_q).
+\]
+
+The output may be a class prediction or a numeric prediction, depending on the model and task. The context is supplied through the model's table-specific interface, not serialized as ordinary language demonstrations.
+
+**TLP hybrid**
+
+A tabular encoder first produces query representations, which a learned projector maps into the language model's input space:
+
+\[
+h_q = g_\psi\!\left(E_\phi(D_{ctx},x_q)\right).
+\]
+
+The LLM then scores candidate answer tokens \(a_j\), conditioned on the textual prompt \(s\) and projected representation:
+
+\[
+p(c_j\mid D_{ctx},x_q,s)
+=
+\operatorname{softmax}_{j}
+\left(
+\ell_\theta(a_j\mid s,h_q)
+\right).
+\]
+
+Here \(E_\phi\) denotes the tabular encoder, \(g_\psi\) the learned projector, and \(\ell_\theta\) the LLM's score for a candidate answer token. This makes the boundary explicit: the tabular encoder creates the structured-data representation; the projector adapts its dimension/space for the LLM; the LLM produces candidate-answer scores. The expression is a conceptual abstraction of TLP's class-token scoring, not a complete reproduction of its multi-view prompt construction.
+
+## Three learning regimes: corpus, task prior and hybrid alignment
+
+The word *pretraining* covers different training distributions and objectives here. To understand what each model can reuse at inference time, separate **the distribution used to fit its parameters** from **the context supplied for one particular prediction**.
+
+### LLM: fitting a distribution over token sequences
+
+In standard autoregressive pretraining, the corpus contains token sequences. At each position, the model learns to assign probability to the next token given the preceding prefix:
+
+\[
+\mathcal L_{\mathrm{NTP}}(\theta)
+=
+-\mathbb E_{x\sim\mathcal D_{\mathrm{text}}}
+\left[
+\sum_{t=1}^{|x|}
+\log p_\theta(x_t\mid x_{<t})
+\right].
+\]
+
+The parameters are optimized to model statistical regularities in the text corpus. At inference, a prompt supplies a particular prefix; it is not a new training run over the weights. ICL therefore uses a model already fitted to a sequence distribution and conditions its answer on examples placed in the prompt.
+
+This describes the standard autoregressive objective, not every phase of a modern training pipeline (multimodal pretraining, auxiliary objectives, instruction tuning or preference optimization). The distinction between *teacher forcing* during training and autoregressive generation at inference remains important: these are different procedures. [Bachmann and Nagarajan, 2024](https://proceedings.mlr.press/v235/bachmann24a.html).
+
+### TabPFN: learning a predictor over a prior on datasets
+
+For a Prior-data Fitted Network, the learning object is not primarily a word sequence, but a collection of tabular tasks sampled from a synthetic distribution \(p(\mathcal D)\). For each task, training examples and held-out examples are constructed. The model learns to predict the held-out targets from their features and the observed context examples:
+
+\[
+\mathcal L_{\mathrm{PFN}}(\theta)
+=
+\mathbb E_{\mathcal D\sim p(\mathcal D)}
+\left[
+-\log q_\theta
+\left(
+y_{\mathrm{test}}
+\mid X_{\mathrm{test}},\mathcal D_{\mathrm{train}}
+\right)
+\right].
+\]
+
+The central interpretation in the TabPFN paper is that minimizing this loss teaches the model to approximate a **Bayesian posterior predictive distribution**, conditional on observed data, relative to the chosen prior over datasets (and potentially their latent variables). The prior is therefore a structural assumption: it determines which families of relationships, noise processes and tasks are represented during learning. The model does not learn “all possible tables” without assumptions.
+
+At inference, labeled examples from a new table act as observed data for the prediction. They do not update the weights; they condition the predictor learned over the prior. This is the precise meaning of *prior-data fitted* and tabular in-context learning. [Hollmann et al., Nature, 2025](https://www.nature.com/articles/s41586-024-08328-6).
+
+### TLP: aligning a tabular encoder and an LLM on described synthetic tasks
+
+TLP adds an alignment problem. The TFM and LLM have acquired capabilities under different regimes: the former processes tabular statistical regularities; the latter was pretrained on text sequences. TLP training aims to teach the projector—and adapt both components with LoRA—how these representations should work together.
+
+The alignment corpus pairs a synthetic table, a query row, its target, and text describing the schema, task or labeling rules. RandomSCM tasks provide semantically anonymous tables; WorldSCM adds semantically meaningful schemas and descriptions authored with LLM assistance. The model is trained to produce the expected answer token followed by the end-of-turn token. The supervised objective can be summarized as:
+
+\[
+\mathcal L_{\mathrm{TLP}}
+=
+-\log p_{\theta,\psi}
+\left(
+a_{\mathrm{target}},\mathrm{EOT}
+\mid D_{ctx},x_q,s
+\right),
+\]
+
+where \(a_{\mathrm{target}}\) is the token associated with the target class, \(s\) is the descriptive text, and \(\psi\) denotes projector parameters. This compact expression omits the multiple views, shared soft tokens and prompt-construction details; it only indicates the generation target described by the training recipe.
+
+The key point is that TLP does not learn a new universal prior over tables in the same sense as TabPFN. It learns to **align** a tabular encoder and an LLM for a family of synthetic tasks accompanied by text. Its performance therefore also depends on the coverage and quality of those tasks and descriptions. [NVIDIA/Hugging Face article, 15 December 2026](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model).
+
+### What is learned, and what is supplied at inference?
+
+| Question | Autoregressive LLM | TabPFN / synthetic-prior TFM | TLP |
+|---|---|---|---|
+| Training distribution | Token sequences from a corpus | Tabular tasks or datasets sampled from a synthetic prior | Synthetic tabular tasks paired with descriptions and text labeling rules |
+| Main learning signal | Next token | Held-out query targets conditioned on context rows | Class answer token (and end-of-turn) from tabular and textual context |
+| What the parameters learn | Regularities of the text distribution | A predictor adapted to the task distribution induced by the prior | A cooperation interface between tabular encoder, projector and LLM |
+| Inference context | Prompt and demonstrations as tokens | Labeled context rows and query rows | Rows processed by the TFM, projected representations and descriptive text |
+| Are weights retrained for each new table? | No, in standard ICL | No, in standard ICL | No, in standard prediction after alignment |
+
+This comparison prevents three conceptual slips:
+
+1. **Training prior ≠ inference context.** The tabular prior defines the tasks on which the predictor learned; context rows describe the particular task to predict.
+2. **ICL ≠ absence of learning.** Learning happened upstream in the parameters; inference conditions those parameters on new examples without necessarily changing them.
+3. **Generative SCM ≠ causal competence.** An SCM defines a synthetic data-generation procedure and its assumptions. Good prediction on tasks generated by that procedure does not prove causal identification on real observations or the validity of an intervention.
+
+## How to compare these models fairly
+
+A single score or headline speedup is not enough. A meaningful comparison should make at least the following explicit:
+
+1. **Task:** classification, regression, ranking, relational prediction or another target.
+2. **Data regime:** number of rows and columns, missingness, cardinality, text/image fields, and whether the split is random, grouped or temporal.
+3. **Context construction:** which labeled rows are visible at prediction time, how they are sampled, and whether context and test data are separated.
+4. **Preprocessing:** raw text, TF-IDF, frozen embeddings, feature grouping, normalization and missing-value handling.
+5. **Compute budget:** hardware, batch size, estimator/ensemble count, tuning time, memory and runtime accounting.
+6. **Uncertainty:** repeated seeds, confidence intervals, dataset-level variation and the exact metric.
+7. **Availability and license:** source code, model weights, API-only access and commercial-use restrictions.
+
+TabPFN-3.5, TabICLv2, Kumo and TLP address overlapping but non-identical settings. TabPFN-4's preview adds a large-context claim, but its vendor benchmarks also use specific model variants and protocols. Their reported numbers should not be collapsed into one ranking without a common experiment.
+
+## What this topic does—and does not—change in LLM Lab
+
+Tabular foundation models are an adjacent research family, not a new stage in autoregressive language modeling. The shared phrase *in-context learning* describes a functional similarity—using examples at inference time without updating pretrained weights—not an identical input representation or computation.
+
+The three systems can be compared side by side, but their internal operations should remain separate:
+
+```text
+LLM in-context learning
+Prompt + demonstrations
+        -> tokenizer / token IDs
+        -> token embeddings + positions
+        -> causal Transformer
+        -> next-token distribution
+        -> generated answer
+
+Tabular foundation model (TFM)
+Table schema + labeled context rows + query row
+        -> tabular encoder (cell / column / row structure)
+        -> query representation
+        -> prediction (e.g. class or numeric target)
+
+Tabular-Language Predictor (TLP)
+Table schema + labeled context rows + query row
+        -> tabular in-context encoder
+        -> query latent representations
+        -> learned projector -> soft tokens --+
+                                               +-> language model -> class answer
+Table/column descriptions + query values -----+
+                + candidate class descriptions
+```
+
+The shared idea is **conditioning on examples at inference time**. The computational paths are not shared: only the TLP branch includes both a tabular encoder and a language model. This is a comparison diagram, not an extension of the canonical autoregressive computational graph.
+
+
+| Dimension | Language-model ICL | Tabular ICL | TLP |
+|---|---|---|---|
+| Context object | An ordered token sequence containing instructions and demonstrations | Labeled context rows plus query rows under a feature schema | The tabular encoder's structured context, plus textual metadata and projected representations |
+| Main computation | Transformer layers process token positions under the model's attention mask | A tabular architecture processes cell, column and row structure, then relates query rows to context | A tabular encoder produces query representations; a learned projector maps them into the LLM input space |
+| What changes at inference? | The prompt changes; model parameters remain fixed | The context table changes; pretrained parameters remain fixed | The table and optional text change; the aligned encoder/projector/LLM parameters remain fixed |
+| Sequence and context cost | Demonstrations occupy token positions and contribute to the LLM context length | Context rows are processed by the tabular model; cost depends on the model's row/column design | The LLM receives a bounded set of row-derived soft tokens in the studied design, but the tabular encoder still processes context rows |
+
+The analogy is useful because both settings let a pretrained model use task-specific examples at inference time. The distinction matters because a TFM does not simply read a serialized prompt: its input interface and inductive biases are built around tables. Its row/column attention is not causal self-attention over a text sequence.
+
+### Three connections that should not be conflated
+
+- **In-context learning:** the [Understand lesson](in-context-learning.qmd) explains prompt-conditioned adaptation in a language model. TFM context/query rows are a different data interface, even though the pretrained weights are also fixed during prediction.
+- **Embeddings and projectors:** the [embedding deep dive](embeddings-deep-dive.qmd) distinguishes input embedding lookups, contextual hidden states and task-specific vector representations. In TLP, the projector maps tabular latent representations into the LLM's input-embedding space; it does not tokenize cells, look up vocabulary IDs, or make the tabular vectors ordinary word embeddings.
+- **Multimodal architecture:** the [multimodal architecture lesson](multimodal-architectures.qmd) describes modality encoders and learned interfaces to language models. TLP is a concrete structured-data example of that pattern, not a universal mechanism for arbitrary modalities.
+
+### Synthetic SCMs are generators, not causal proof
+
+Kumo and TLP use synthetic tables generated from structural causal models (SCMs). This specifies how variables in the synthetic data are generated and related. It does **not** by itself show that the trained model has learned causal identification, can recover causal graphs, or can answer intervention questions on real-world data. The [causal-inference deep dive](causal-inference.qmd) distinguishes prediction from intervention and explains why an SCM is a set of generative assumptions, not a causal conclusion inferred automatically from correlations.
+
+These distinctions keep the topic in Deepen. It does not add a prerequisite to Understand, a milestone to Build, or a new node in the canonical autoregressive computational graph.
+
+## Sources and further reading
+
+- [TabPFN-3.5 technical report](https://arxiv.org/abs/2609.17895) — architecture, synthetic prior, evaluation and weight licensing.
+- [TabPFN-4 technical preview](https://priorlabs.ai/technical-reports/tabpfn-4-preview) and [launch article](https://priorlabs.ai/blog-posts/tabpfn-4) — scale benchmarks, API availability and planned open-weight timing; vendor evidence.
+- [TabICL, ICML 2025](https://proceedings.mlr.press/v267/qu25d.html) and [TabICLv2, ICML 2026](https://proceedings.mlr.press/v306/qu26a.html) — tabular in-context architectures.
+- [NVIDIA Kumo Tabular documentation](https://docs.nvidia.com/sdgm/structured-data-models/models/kumo-tabular) — model interface and architecture.
+- [Tabular-Language Predictor paper](https://arxiv.org/abs/2612.11190) and [NVIDIA model card](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor) — TLP architecture, training and evaluation.
+
+The sources above are author or vendor publications except the peer-reviewed TabICL/TabICLv2 papers. The TLP paper, TabPFN reports and vendor benchmark claims have not been independently reproduced in this project.
