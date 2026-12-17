@@ -51,9 +51,9 @@
       "type": "entry-point",
       "topic": "scientific-calendar",
       "domain": null,
-      "scope": "Landing page for the 2026 Advent Calendar: 24 independent doors highlighting permanent Deepen lessons.",
+      "scope": "Landing page for the 2026 edition: 24 independent doors, each with its own question and contribution, linked to canonical Understand or Deepen resources.",
       "summary": "",
-      "purpose": "Present the 24 doors, their narrative promise, and their relationship to permanent Deepen lessons without creating pedagogical dependencies between days.",
+      "purpose": "Present the 24 doors and their possible destinations — a canonical lesson, a Deepen story, or a complementary combination — without duplicating resources or creating dependencies between days.",
       "covered_stages": [],
       "section_headings": [
         "Open a door",
@@ -4317,7 +4317,8 @@
       "covered_stages": [],
       "section_headings": [
         "Check your understanding",
-        "CA-A — Causal masking and prefix invariance"
+        "CA-A — Causal masking and prefix invariance",
+        "CA-B — Controlled intervention: what if a position can see the future?"
       ],
       "route": {
         "previous": null,

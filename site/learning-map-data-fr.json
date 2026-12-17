@@ -51,9 +51,9 @@
       "type": "entry-point",
       "topic": "scientific-calendar",
       "domain": null,
-      "scope": "Page d’accueil de l’édition 2026 du calendrier de l’Avent : 24 portes indépendantes mettant en avant des leçons permanentes de Deepen.",
+      "scope": "Page d’accueil de l’édition 2026 : 24 portes indépendantes, chacune avec une question et une contribution propres, reliées à des ressources canoniques Understand ou Deepen.",
       "summary": "",
-      "purpose": "Présenter les 24 portes, leur promesse narrative et leur relation avec les leçons permanentes de Deepen, sans créer de dépendances pédagogiques entre les journées.",
+      "purpose": "Présenter les 24 portes et leurs destinations possibles — leçon canonique, histoire Deepen ou combinaison complémentaire — sans dupliquer les ressources ni créer de dépendances entre les journées.",
       "covered_stages": [],
       "section_headings": [
         "Ouvrir une case",
@@ -4297,7 +4297,8 @@
       "covered_stages": [],
       "section_headings": [
         "Vérifier sa compréhension",
-        "CA-A — Masque causal et invariance de préfixe"
+        "CA-A — Masque causal et invariance de préfixe",
+        "CA-B — Intervention contrôlée : que se passe-t-il si une position voit le futur ?"
       ],
       "route": {
         "previous": null,
