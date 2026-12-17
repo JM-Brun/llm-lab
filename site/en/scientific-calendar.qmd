@@ -1,6 +1,6 @@
 ---
 title: "The LLM Lab 2026 Advent Calendar"
-subtitle: "24 doors, 24 stories, and 24 lessons exploring the ideas that illuminate language models."
+subtitle: "24 doors, 24 questions, focused lessons, and transversal stories exploring the ideas behind language models."
 keywords: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "level:overview", "language:en", "status:published"]
 lang: en
 sidebar: en
@@ -10,8 +10,8 @@ toc: false
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/scientific-calendar"
-scope: "Landing page for the 2026 Advent Calendar: 24 independent doors highlighting permanent Deepen lessons."
-purpose: "Present the 24 doors, their narrative promise, and their relationship to permanent Deepen lessons without creating pedagogical dependencies between days."
+scope: "Landing page for the 2026 edition: 24 independent doors, each with its own question and contribution, linked to canonical Understand or Deepen resources."
+purpose: "Present the 24 doors and their possible destinations — a canonical lesson, a Deepen story, or a complementary combination — without duplicating resources or creating dependencies between days."
 suggested_route:
   previous: null
   next: null
@@ -25,8 +25,8 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 <div class="advent-hero">
   <p class="advent-hero__eyebrow">LLM LAB · 2026 EDITION</p>
   <p class="advent-hero__statement">One question a day. <span>Twenty-four ways to look at LLMs differently.</span></p>
-  <p class="advent-hero__description">Open a door, follow an idea, put it to the test. From language regularities to architectural choices, each story is a self-contained investigation, with its reasoning, examples, and limitations.</p>
-  <div class="advent-hero__facts" aria-label="Edition at a glance"><span><strong>24</strong> stories</span><span><strong>4</strong> thematic shelves</span><span><strong>≈ 15 min</strong> per story</span></div>
+  <p class="advent-hero__description">Open a door, follow an idea, put it to the test. From language regularities to architectural choices, each door offers a self-contained exploration, with its reasoning, examples, and limitations.</p>
+  <div class="advent-hero__facts" aria-label="Edition at a glance"><span><strong>24</strong> doors</span><span><strong>4</strong> thematic shelves</span><span><strong>≈ 15 min</strong> per reading</span></div>
 </div>
 
 ## Open a door
@@ -129,21 +129,21 @@ The subtle colour accents identify four thematic shelves; they do not prescribe 
 - **Mechanisms, computation, and optimization**: attention, causality, residual connections, normalization, and backpropagation.
 - **Research, generalization, and systems**: decoding, double descent, scaling laws, RAG, and quantization.
 
-Each story starts with a distinctive question, makes its reasoning visible, and examines its limits. Calculations, exercises, and guided experiments live in dedicated practice pages. The target is about **15 minutes per story**, with a **10–20 minute** range depending on the topic, excluding further reading.
+Each door starts with a distinctive question and offers an identifiable pedagogical contribution: a focused lesson, a transversal story, or a complementary combination. Reasoning, examples, and limitations remain central; extended calculations and guided experiments live in dedicated Practice pages. The target is about **15 minutes per reading**, with a **10–20 minute** range depending on the topic, excluding further reading.
 
 ## Edition status
 
 The calendar lists the 24 topics planned for the 2026 edition. **Seven doors are accessible**: one published story (Day 1), five previews (Days 2 and 19–22), and one existing Deepen lesson whose reuse as a calendar door remains under review (Day 3). The remaining 17 doors are in editorial preparation and may change if a topic proves repetitive, insufficiently sourced, or less valuable than an alternative.
 
-Day 1, about Zipf’s law, is published as a reading version open to feedback. Day 2, about information content and surprisal, is accessible as a preview; its editorial review remains to be completed. Day 3 links to the existing tokenizer evaluation lesson; its suitability as a self-contained calendar reading is still under review. Days 19, 20, 21, and 22 are also accessible as previews, covering backpropagation, learning rate, double descent, and scaling laws respectively. Each lesson remains a permanent Deepen page, accompanied by Practice resources and links to neighbouring knowledge.
+Day 1, about Zipf’s law, is published as a reading version open to feedback. Day 2, about information content and surprisal, is accessible as a preview; its editorial review remains to be completed. Day 3 links to the existing tokenizer evaluation lesson; its suitability as a self-contained calendar reading is still under review. Days 19, 20, 21, and 22 are also accessible as previews, covering backpropagation, learning rate, double descent, and scaling laws respectively. Associated resources remain permanent in their canonical collection — Understand or Deepen — and link to Practice pages and neighbouring knowledge where relevant.
 
 ## Explore further
 
-Each door is a narrative entry point to a permanent Deepen lesson. The lesson page carries the full content; the calendar does not duplicate the articles.
+Each door has its own question and contribution. It may point to a canonical lesson (Understand or Deepen), a Deepen story, or both when their roles are complementary. The calendar presents these doors without duplicating the resources.
 
 - [Browse the concept and resource map](learning-map.qmd) to navigate topics freely.
-- [Explore Deepen](deepen.qmd) to find permanent lessons by domain.
+- [Explore Deepen](deepen.qmd) to find focused lessons and transversal stories by domain.
 - [Read the language-model overview](llm-overview.qmd) to place the main mechanisms in context.
 - [Practice and experiment](exercises.qmd) to work through concepts from the main learning path.
 
-These resources are optional extensions: none is required to read a calendar story.
+Complementary resources are optional: none is an implicit prerequisite for opening a calendar door.

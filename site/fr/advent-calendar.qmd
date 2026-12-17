@@ -1,6 +1,6 @@
 ---
 title: "Le calendrier de l’avent archivé"
-description: "Cette ancienne page de calendrier a été remplacée par la collection de 24 histoires scientifiques indépendantes."
+description: "Cette ancienne page de calendrier a été remplacée par la collection de 24 portes pédagogiques, chacune avec une question et une contribution propres."
 keywords: ["type:entry-point", "destination:orient", "topic:advent-calendar", "level:overview", "language:fr", "status:retired"]
 lang: fr
 sidebar: fr
@@ -10,7 +10,7 @@ toc: false
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/advent-calendar"
-summary: "Cette ancienne page de calendrier a été remplacée par la collection de 24 histoires scientifiques indépendantes."
+summary: "Cette ancienne page de calendrier a été remplacée par la collection de 24 portes pédagogiques, chacune avec une question et une contribution propres."
 scope: "Ancienne URL conservée uniquement pour redirection vers le calendrier scientifique."
 purpose: "Préserver les liens historiques sans maintenir l'ancien prototype dans le parcours ou la carte des connaissances."
 suggested_route:
@@ -30,7 +30,7 @@ tags: ["type:entry-point", "destination:orient", "topic:advent-calendar", "level
 
 # Le calendrier de l’avent archivé
 
-Cette ancienne page de calendrier a été remplacée par la collection de 24 histoires scientifiques indépendantes.
+Cette ancienne page de calendrier a été remplacée par la collection de 24 portes pédagogiques, chacune avec une question et une contribution propres.
 
 <p><a href="scientific-calendar.html">Ouvrir le calendrier scientifique</a></p>
 
