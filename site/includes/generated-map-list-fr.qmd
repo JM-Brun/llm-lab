@@ -117,6 +117,7 @@
     - Inférence et efficacité
       - [Stratégies avancées de décodage](decoding-strategies.html)
       - [Complexité et parallélisme dans les LLM](llm-computational-complexity.html)
+      - [Quantifier les poids d’un LLM : du réel aux codes entiers](quantization.html)
       - [Fiche de révision — Compression et LLM](compression-revision.html)
       - [RAG, mémoire et transmission au contexte](rag-memory-boundaries.html)
       - [Récupération documentaire : indexer, retrouver, classer](document-retrieval.html)
