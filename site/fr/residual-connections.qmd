@@ -13,7 +13,7 @@ scope: "Formalise x_{l+1}=x_l+F_l(x_l), J_l=I+J_{F_l}, le produit de Jacobiennes
 purpose: "Le lecteur doit pouvoir dériver le Jacobien local, ordonner le produit par la règle de chaîne, relier le passage avant à la rétropropagation et expliquer pourquoi une connexion résiduelle ajoute un chemin sans garantir la stabilité."
 domain: "architectures-mechanisms"
 suggested_route:
-  previous: "fr/transformer-block-walkthrough"
+  previous: null
   next: "fr/normalization-and-conditioning"
 hierarchy:
   parents: ["fr/deepen"]
@@ -28,7 +28,7 @@ revision_support:
       note: "Produit ordonné des Jacobiennes aux états successifs et transposée dans la propagation du gradient."
     - anchor: "scalar-counterexamples"
       note: "Trois témoins a = 0.1, a = -0.9 et a = -1 réfutent une garantie universelle."
-tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:fr", "status:published"]
 -->
 
 ::: {.chapter-lead}
