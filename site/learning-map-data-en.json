@@ -464,7 +464,8 @@
         "en/text-data-exercises",
         "en/deepen",
         "en/tokenization-and-tokenizers",
-        "en/tokenization-strategies"
+        "en/tokenization-strategies",
+        "en/typed-decision-models"
       ],
       "rank": 30
     },
@@ -2951,7 +2952,8 @@
         "en/forward-pass",
         "en/causal-inference",
         "en/residual-connections",
-        "en/normalization-and-conditioning"
+        "en/normalization-and-conditioning",
+        "en/tabular-foundation-models"
       ],
       "related": [],
       "rank": 64
@@ -3630,6 +3632,45 @@
       "rank": 161
     },
     {
+      "id": "en/tabular-foundation-models",
+      "title": "Tabular foundation models: learning from tables in context",
+      "href": "tabular-foundation-models.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "concept-lesson",
+      "topic": "tabular-foundation-models",
+      "domain": "scale-research",
+      "scope": "Introduces tabular foundation models, their synthetic-task priors and in-context interfaces, contrasts TabPFN, TabICL and Kumo, and studies TLP as a hybrid tabular-language architecture.",
+      "summary": "",
+      "purpose": "Readers should distinguish task-specific tabular learning, tabular in-context learning and text-serialized tables; reconstruct the context/query interface and the TLP encoder–projector–LLM bridge; and assess claims against task, data-regime, benchmark and license boundaries.",
+      "covered_stages": [],
+      "section_headings": [
+        "Three different ways to learn from a table",
+        "The context/query interface",
+        "Three TFM approaches",
+        "TabPFN: prediction from a learned synthetic prior",
+        "TabICL and TabICLv2: column and row structure",
+        "Kumo Tabular: cell embeddings and alternating attention"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/deepen"
+      ],
+      "children": [],
+      "related": [
+        "en/in-context-learning",
+        "en/multimodal-architectures",
+        "en/embeddings-deep-dive",
+        "en/scaling-laws",
+        "en/causal-inference"
+      ],
+      "rank": 162
+    },
+    {
       "id": "en/tokenization-and-tokenizers",
       "title": "Tokenization and tokenizers: a domain map",
       "href": "tokenization-and-tokenizers.html",
@@ -3668,7 +3709,7 @@
         "en/exercises-text-data",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 162
+      "rank": 163
     },
     {
       "id": "en/tokenization-strategies",
@@ -3708,7 +3749,7 @@
         "en/training-examples",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 163
+      "rank": 164
     },
     {
       "id": "en/tokenizer-design-evaluation",
@@ -3751,7 +3792,7 @@
         "en/compression-revision",
         "en/exercises-text-data"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "en/tokenizer-multilingual-evaluation",
@@ -3787,7 +3828,7 @@
         "en/text-data",
         "en/scaling-laws"
       ],
-      "rank": 165
+      "rank": 166
     },
     {
       "id": "en/transformer-architectures",
@@ -3829,7 +3870,7 @@
         "en/llm-computational-complexity",
         "en/transformer-architectures-exercises"
       ],
-      "rank": 166
+      "rank": 167
     },
     {
       "id": "en/typed-decision-models",
@@ -3866,7 +3907,7 @@
         "en/probabilities",
         "en/generation"
       ],
-      "rank": 168
+      "rank": 169
     },
     {
       "id": "en/unicode-text",
@@ -3900,7 +3941,7 @@
       "related": [
         "en/text-data"
       ],
-      "rank": 169
+      "rank": 170
     },
     {
       "id": "en/universal-artificial-intelligence",
@@ -3938,7 +3979,7 @@
         "en/llm-computational-complexity",
         "en/universal-artificial-intelligence-exercises"
       ],
-      "rank": 170
+      "rank": 171
     },
     {
       "id": "en/zipf-law-deep-dive",
@@ -3975,7 +4016,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 171
+      "rank": 172
     },
     {
       "id": "en/exercises",
@@ -5867,7 +5908,7 @@
         "en/exercises",
         "en/decoding-strategies"
       ],
-      "rank": 167
+      "rank": 168
     },
     {
       "id": "en/glossary",
@@ -5977,7 +6018,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 172
+      "rank": 173
     },
     {
       "id": "en/foundations",
