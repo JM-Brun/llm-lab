@@ -2,7 +2,7 @@
 title: "LayerNorm et RMSNorm : que normalise-t-on exactement ?"
 description: "Comparer LayerNorm et RMSNorm sur un même vecteur, démontrer leurs invariances et préciser ce que le terme epsilon change."
 lang: fr
-keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:planned"]
+keywords: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:fr", "status:published"]
 ---
 
 <!--
