@@ -1,0 +1,34 @@
+name: Temporary learning-map regeneration
+
+on:
+  push:
+    branches:
+      - calendar/j11-j12-technical-admission
+    paths:
+      - ".github/workflows/_temporary-regenerate-learning-map.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: calendar/j11-j12-technical-admission
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: astral-sh/setup-uv@v5
+      - name: Regenerate canonical learning-map artifacts
+        run: uv run --no-project --with-requirements docs/requirements-history-validation.txt --python 3.12 python site/tools/build_learning_map.py
+      - name: Commit generated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/includes/generated-map-list-fr.qmd site/includes/generated-map-list-en.qmd site/includes/generated-map-data-fr.qmd site/includes/generated-map-data-en.qmd site/learning-map-data-fr.json site/learning-map-data-en.json site/knowledge-graph.jsonld site/includes/generated-guided-route-fr.qmd site/includes/generated-guided-route-en.qmd site/includes/generated-conceptual-route-fr.qmd site/includes/generated-conceptual-route-en.qmd site/includes/generated-guided-page-context-fr.qmd site/includes/generated-guided-page-context-en.qmd site/includes/generated-suggested-route-*.qmd site/includes/generated-cross-cutting-coverage-*.qmd site/includes/generated-lesson-contracts-*.qmd site/includes/generated-exercise-review-*.qmd site/includes/generated-map-territories-*.qmd
+          if git diff --cached --quiet; then
+            echo "No generated artifacts changed."
+            exit 0
+          fi
+          git commit -m "build: regenerate learning-map artifacts"
+          git push origin HEAD:calendar/j11-j12-technical-admission
