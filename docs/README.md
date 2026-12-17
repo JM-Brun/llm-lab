@@ -19,7 +19,8 @@ For a concise explanation of the project, start with [Project overview](project-
 | Apply the independent French and English narrative threads | [Reader experience and editorial method — language-specific narrative guidance](reader-experience-and-editorial-method.md#a-discreet-recurring-narrative-thread) | [Contributor guiding principles](contributor-guiding-principles.md) |
 | Ingest an external source | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) | [Source validation protocol](workflows/source-to-knowledge-validation.md), [source catalogue schema](source-catalogue-schema.md) |
 | Compare sources and synthesize a topic | [Source-to-learning integration workflow](workflows/source-to-learning-system-integration.md) | [Source comparison templates](templates/) and source records in `data/` |
-| Research visual resources for a concept lesson | [Embedding-space visual research and pedagogical allocation](audits/embedding-space-visual-research-2026-12-08.md) | [Pedagogical visual design process](pedagogical-visual-design-process.md), [visual asset register](visual-assets-register.md) |\n| Audit pages or a learning path | [Audit skill routing](../.agents/skills/audit-skill-routing/SKILL.md) | The selected specialist skill and its owning workflow |
+| Research visual resources for a concept lesson | [Embedding-space visual research and pedagogical allocation](audits/embedding-space-visual-research-2026-12-08.md) | [Pedagogical visual design process](pedagogical-visual-design-process.md), [visual asset register](visual-assets-register.md) |
+| Audit pages or a learning path | [Audit skill routing](../.agents/skills/audit-skill-routing/SKILL.md) | The selected specialist skill and its owning workflow |
 | Improve the readability of Understand lessons | [Understand reading-experience audit](audits/understand-reading-experience-review-2026-12-15.md) | [Reader experience and editorial method](reader-experience-and-editorial-method.md), then the existing page/visual/navigation audit owners |
 | Audit or change canonical knowledge models | [Information architecture](information-architecture.md) | [Knowledge architecture audit skill](../.agents/skills/knowledge-architecture-audit/SKILL.md) |
 | Understand the computation/dataflow model | [Canonical computational spine](canonical-computational-spine.md) | [Computational graph schema](computational-graph-schema.md) |
@@ -82,7 +83,6 @@ Dated audit reports and review evidence are organized in [audits/](audits/). The
 
 Completed operational handoffs and dated backlog snapshots are retained in the [documentation archive](archive/README.md). Consult GitHub issues and pull requests for live status and follow-up ownership.
 
-For the next focused pass after the December 2 curriculum/documentation batch, consult the [next-pass handoff](archive/operational-handoffs/documentation-rationalization-next-pass-2026-12-02.md). The [intermediate follow-up](archive/operational-handoffs/documentation-rationalization-follow-up-2026-12-02.md) and [initial handoff](archive/operational-handoffs/documentation-rationalization-next-session-2026-12-02.md) preserve the earlier review sequence. All are dated session aids, not backlogs.
 
 ## Maintenance rule
 
