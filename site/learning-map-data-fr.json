@@ -3347,9 +3347,9 @@
       "type": "deep-dive",
       "topic": "rag-memory",
       "domain": "inference-efficiency",
-      "scope": "Suit le cycle de vie de l’information externe depuis sa sélection par un système RAG ou mémoire jusqu’à sa transmission et son exploitation par le modèle ; les méthodes de recherche documentaire sont détaillées dans leur page sœur.",
+      "scope": "Distingue connaissances paramétriques, contexte actif et mémoire externe ; suit aussi le cycle de vie de l’information récupérée jusqu’à sa transmission et son exploitation par le modèle.",
       "summary": "",
-      "purpose": "Le lecteur doit distinguer stockage, récupération, transmission et exploitation, expliquer les rôles du RAG et de la mémoire, et diagnostiquer les défaillances de la chaîne.",
+      "purpose": "Le lecteur doit distinguer acquisition paramétrique, mémorisation, généralisation, ICL et mémoire externe ; expliquer le rôle du RAG et diagnostiquer les défaillances entre disponibilité, transmission et exploitation.",
       "covered_stages": [],
       "section_headings": [
         "1. De la source à l'exploitation : six états distincts",

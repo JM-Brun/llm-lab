@@ -3,6 +3,14 @@
 This directory contains source-specific reviews and navigation to living multi-source collections, which are maintained separately in [docs/source-syntheses/](../source-syntheses/). It is the human-readable review layer for the machine-readable catalogue in [data/sources.yml](../../data/sources.yml) and atomic evidence records in [data/extractions/](../../data/extractions/).
 
 Source reviews assess individual sources. Cross-source dossiers compare perspectives and record aggregate integration decisions; neither replaces the canonical concept graph, bilingual learning pages or project learning route.
+## Tabular foundation models
+
+Reader-facing synthesis: [Tabular foundation models — EN](../../site/en/tabular-foundation-models.qmd) · [Modèles de fondation tabulaires — FR](../../site/fr/tabular-foundation-models.qmd). TLP is treated as a hybrid case study within the broader family, not as a separate TFM family.
+
+| Source | Scope | Entry point | Current state |
+|---|---|---|---|
+| NVIDIA / Kumo Labs — Tabular-Language Predictor (TLP) | Combines a tabular foundation encoder with an LLM through a learned projector; tabular in-context learning, synthetic semantic alignment, low-data classification and benchmark/runtime claims | [Topic review](tabular-foundation-models-2026-12.md) · [NVIDIA technical announcement](https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model) · [arXiv paper](https://arxiv.org/abs/2612.11190) · [Model card](https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor) | NVIDIA article inspected directly; LavX article reconstructed from indexed text and cross-checked; MLQ URL inaccessible; primary paper only abstract-inspected. The optional bilingual Deepen page is integrated; no canonical concept integration is intended. |
+
 
 ## Compression and information theory
 
@@ -50,12 +58,12 @@ The tokenization collection now distinguishes source-specific meta-representatio
 | Google SentencePiece | [Structured extraction](../../data/extractions/google-sentencepiece-documentation.yml) |
 
 The current concept model adds 21 tokenization-specific concepts and typed relations; five new source extractions complement the existing Karpathy extraction and the source-specific Hugging Face/tiktoken reviews. Use the cross-source synthesis for the comparative concept spine. The extraction records retain source-local graphs and teaching routes; the canonical concept registry remains a separate project-level model. Existing reviews remain the representation of record where a new extraction would duplicate already-audited claims or exceed the evidence.
-
 ## Knowledge updating and adaptation
 
 | Comparison | Scope | Entry point | Current state |
 |---|---|---|---|
 | Continued pretraining, fine-tuning, model editing, continual learning and retrieval | Separates learning objective, parameter update surface and temporal maintenance; compares domain adaptation, LoRA, ROME/MEMIT, forgetting and long-form evaluation | [Comparative dossier](knowledge-update-methods-2026-12.md) · [Bilingual post-training lesson](../../site/en/post-training.qmd) | Abstract-level cross-source synthesis; five source records added; no training/editing benchmark reproduced and no site render claimed |
+
 
 ## Model editing and research on model capabilities
 
@@ -86,6 +94,12 @@ This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-l
 | Review | Scope | Entry point | Current state |
 |---|---|---|---|
 | Rost Glukhov — “What Comes After LLMs? Mamba, Diffusion & World Models” | Comparative overview of selective SSMs, diffusion language models, JEPA/world models and hybrid architectures; claim-level qualification against selected primary sources | [Source review](rost-glukhov-what-comes-after-llms-2026-12.md) · [Structured extraction](../../data/extractions/rost-glukhov-what-comes-after-llms.yml) | Partial indexed scan of the English canonical counterpart; requested French page was not directly retrievable. Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked. No canonical concepts or pages added pending registry/page audit. |
+
+## Knowledge boundaries, memorization and generalization
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| LLM knowledge boundaries: memorization, generalization, context and retrieval | Parametric versus non-parametric knowledge, distributional memorization, generalization, ICL mechanisms, retrieval complementarity and diagnostic experiment design | [Source review](llm-knowledge-boundaries-2026-12.md) · [Bilingual RAG/memory page](../../site/en/rag-memory-boundaries.qmd) | Six sources registered; bounded review of abstracts/selected sections; integrated into the existing bilingual page. No model probes, dataset reproduction, Quarto render or site tests claimed. |
 
 ## How to navigate the evidence
 

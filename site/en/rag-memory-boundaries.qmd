@@ -8,9 +8,9 @@ keywords: ["type:deep-dive", "destination:deepen", "topic:rag-memory", "level:ad
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/rag-memory-boundaries"
-scope: "Follows external information from selection by a RAG or memory system through transmission and model use; document-retrieval methods are detailed in its sibling page."
+scope: "Distinguishes parametric knowledge, active context and external memory; also follows retrieved information through transmission and use by the model."
 domain: "inference-efficiency"
-purpose: "Readers should distinguish storage, retrieval, transmission, and use; explain the roles of RAG and memory; and diagnose failures across the chain."
+purpose: "Readers should distinguish parametric acquisition, memorization, generalization, ICL and external memory; explain RAG and diagnose failures between availability, transmission and use."
 suggested_route:
   previous: null
   next: null
@@ -130,6 +130,61 @@ Both can share a search engine or vector database. Memory can be queried as a co
 RAG organizes access to external information; memory organizes retention and recall; context engineering decides what is supplied and how; ICL describes behavioural adaptation to what the model is shown.
 
 ICL does not guarantee that a rule persists after the call or that weights change. A demonstration may influence the current answer without persistent modification. Parameter adaptation requires training or fine-tuning.
+
+### 6.1 Parametric knowledge, memorization and generalization {#parametric-knowledge-and-generalization}
+
+A LLM's parameters \(\theta\) are adjusted during training to model a sequence distribution and, where applicable, optimize later post-training objectives. They can encode linguistic regularities, associations, facts, procedures and representations useful for prediction. It is misleading, however, to imagine the weights as a database in which every fact is stored at a stable, explicit address.
+
+**Parametric knowledge** here means information that can be used from the trained model without supplying an external source for the query. This is a functional notion: it does not mean that a fact is stored symbolically, or that it can be localized to one neuron or layer.
+
+| Concept | What changes | What does not necessarily change |
+|---|---|---|
+| **Pretraining / fine-tuning** | Parameters are optimized on data under an objective | All knowledge does not become accurate, explicit or accessible |
+| **Memorization** | Model behaviour depends on exposure to training examples or patterns; definitions range from exact recall to statistical dependence on their frequency | A correct answer alone does not prove exact memorization |
+| **Generalization** | The model applies learned regularities to inputs, combinations or situations not encountered identically | It does not imply that the answer is always reliable or in-distribution |
+| **ICL** | Query context changes the prediction and can enable adaptation to examples or instructions | Parameters are not updated in standard ICL |
+| **Retrieval (RAG)** | An external system selects passages or records and transmits them to the model | An index and results that are not transmitted do not change the model's computation |
+| **Editing / continual learning** | A procedure modifies parameters to integrate or correct information | This is not mere context injection; consistency with prior knowledge must be evaluated |
+
+Memorization and generalization are not mutually exclusive explanations for every answer. Both can contribute, and their relative importance depends on the task, data and evaluation protocol. Wang et al. ([ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/7cdf000d22c6cda21f3cbd7467aaf26f-Abstract-Conference.html)) define *distributional memorization* through the relationship between output probabilities and the frequency of task–answer patterns in the pretraining corpus. In their Pythia experiments, memorization plays a stronger role in factual question answering; the studied translation and mathematical reasoning tasks show more generalization. This finding is tied to the tested models, corpus and tasks: it is not a universal law, nor proof that all reasoning is independent of memorized data.
+
+A further difficulty is separating **presence**, **accessibility** and **use**. Information may have influenced the parameters without being retrievable from a particular wording; the model may have a cue but fail to use it; it may also produce a correct answer through generalization, context, retrieval or chance. Knowledge probes therefore measure behavioural capability under a given protocol, not a direct readout of the weights' contents.
+
+### 6.2 Parameters, context and external memory: three functional locations
+
+| Location | Example | Access mechanism | Update mechanism |
+|---|---|---|---|
+| **Parameters** | Regularities and information learned during training | Model computation from its input | Pretraining, fine-tuning, editing or continual learning |
+| **Active context** | Prompt, demonstrations, RAG passages, tool results | Attention and other model operations over supplied content | Rebuild the input for each query |
+| **External memory** | Documents, vector database, business database, application history | Search, filtering, ranking, tool call | Update the source, index or application state |
+
+Context is not a fourth kind of weight: it is information supplied to the current computation. External memory is not model knowledge until the system retrieves and transmits it. Conversely, parametric knowledge does not necessarily have explicit provenance that a user can inspect.
+
+Mallen et al. ([ACL 2023](https://aclanthology.org/2023.acl-long.546/)) illustrate both complementarity and risk: in their factual question-answering experiments, models perform worse on less popular entities; retrieval helps particularly on the long tail. But a retrieved passage can also mislead on a question about a popular entity. Retrieval should therefore not be treated as automatically beneficial or reliable without evaluating source quality and relevance.
+
+### 6.3 ICL: learned behaviour, in-context adaptation
+
+ICL is possible because the model learned during training to process sequences containing regularities and examples. Prompt examples do not rewrite the weights: they change activations and predictions during the current computation. One mechanistic explanation proposed for some forms of Transformer ICL is *induction heads*, which can reuse an association observed earlier in a sequence. Olsson et al. ([2022](https://arxiv.org/abs/2209.11895)) provide causal evidence in small attention-only Transformers, but only correlational evidence for larger models with MLPs: this mechanism illuminates an important pattern without explaining all ICL in modern LLMs.
+
+Keep three claims separate:
+- **The model can use examples in context**: a behavioural property to measure.
+- **An internal mechanism contributes to this adaptation**: a mechanistic hypothesis to test.
+- **The model acquired durable knowledge**: a claim about parameters that requires a distinct protocol.
+
+### 6.4 How can we test where an answer came from?
+
+A useful test varies one information pathway at a time, using the same model, question and reproducible protocol:
+
+1. **Closed-book**: no external document or specific fact in the prompt.
+2. **Storage only**: the document exists in a repository, with no search; the model should be unaffected.
+3. **Retrieved but not transmitted**: the retriever finds the document, but the result is not injected and no tool exposes it to the model.
+4. **RAG supplied**: the passage is added to context, with its provenance.
+5. **ICL demonstration**: examples show the expected rule or answer format.
+6. **Parametric adaptation**: the model is fine-tuned or edited, then tested without reinjecting the source.
+
+Accuracy alone is insufficient. Also test paraphrases, rare entities, recent facts, contradictions, distractors, abstention, source faithfulness, out-of-distribution robustness and regressions on prior knowledge. To study memorization, control corpus frequency and contamination as far as possible; to study generalization, reserve genuinely novel combinations or tasks.
+
+**Interpretation rule:** a correct answer does not identify its own causal mechanism. To determine whether it came from parameters, context, external retrieval or generalization, manipulate the information pathways and compare outcomes.
 
 ## 7. Controlled experiment: when does information become usable? {#controlled-rag-experiment}
 

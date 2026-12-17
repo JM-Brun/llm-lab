@@ -8,9 +8,9 @@ keywords: ["type:deep-dive", "destination:deepen", "topic:rag-memory", "level:ad
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/rag-memory-boundaries"
-scope: "Suit le cycle de vie de l’information externe depuis sa sélection par un système RAG ou mémoire jusqu’à sa transmission et son exploitation par le modèle ; les méthodes de recherche documentaire sont détaillées dans leur page sœur."
+scope: "Distingue connaissances paramétriques, contexte actif et mémoire externe ; suit aussi le cycle de vie de l’information récupérée jusqu’à sa transmission et son exploitation par le modèle."
 domain: "inference-efficiency"
-purpose: "Le lecteur doit distinguer stockage, récupération, transmission et exploitation, expliquer les rôles du RAG et de la mémoire, et diagnostiquer les défaillances de la chaîne."
+purpose: "Le lecteur doit distinguer acquisition paramétrique, mémorisation, généralisation, ICL et mémoire externe ; expliquer le rôle du RAG et diagnostiquer les défaillances entre disponibilité, transmission et exploitation."
 suggested_route:
   previous: null
   next: null
@@ -130,6 +130,61 @@ L'**in-context learning** décrit le comportement par lequel le modèle adapte s
 RAG organise l'accès à des informations externes ; la mémoire organise leur conservation et leur rappel ; le *context engineering* décide ce qui est transmis et comment ; ICL décrit l'adaptation du comportement du modèle à ce qui lui est présenté.
 
 ICL ne garantit pas qu'une règle soit conservée après l'appel ou que les poids changent. Une démonstration peut influencer la réponse courante sans produire de modification persistante. L'adaptation paramétrique exige une procédure d'entraînement ou de fine-tuning.
+
+### 6.1 Connaissances paramétriques, mémorisation et généralisation {#parametric-knowledge-and-generalization}
+
+Les paramètres \(\theta\) d'un LLM sont ajustés pendant l'entraînement pour modéliser une distribution de séquences et accomplir les objectifs de post-entraînement éventuels. Ils peuvent encoder des régularités linguistiques, des associations, des faits, des procédures et des représentations utiles à la prédiction. Il est cependant trompeur d'imaginer les poids comme une base de données explicite dans laquelle chaque fait serait rangé à une adresse stable.
+
+**Connaissance paramétrique** désigne ici l'information exploitable à partir du modèle entraîné, sans qu'une source externe soit fournie pour la requête. C'est une notion fonctionnelle : elle ne signifie ni que le fait est stocké sous forme symbolique, ni qu'il peut être localisé dans un neurone ou une couche unique.
+
+| Notion | Ce qui change | Ce qui ne change pas nécessairement |
+|---|---|---|
+| **Pré-entraînement / fine-tuning** | Les paramètres sont optimisés sur des données et un objectif | Les connaissances ne deviennent pas toutes exactes, explicites ou accessibles |
+| **Mémorisation** | Le comportement du modèle dépend de son exposition à des exemples ou motifs d'entraînement ; selon la définition, il peut s'agir de rappel exact ou d'une dépendance statistique à leur fréquence | Une réponse correcte ne prouve pas à elle seule une mémorisation exacte |
+| **Généralisation** | Le modèle applique des régularités apprises à des entrées, combinaisons ou situations non rencontrées à l'identique | Elle n'implique pas que la réponse soit toujours fiable ou hors distribution |
+| **ICL** | Le contexte de la requête modifie la prédiction et peut permettre une adaptation à des exemples ou consignes | Les paramètres ne sont pas mis à jour dans l'ICL standard |
+| **Récupération (RAG)** | Un système externe sélectionne des passages ou enregistrements et les transmet au modèle | L'index et les résultats non transmis ne modifient pas le calcul du modèle |
+| **Édition / apprentissage continu** | Une procédure modifie les paramètres pour intégrer ou corriger des informations | Ce n'est pas une simple injection de contexte ; la cohérence avec les connaissances antérieures doit être évaluée |
+
+Mémorisation et généralisation ne sont pas deux explications exclusives de toute réponse. Elles peuvent contribuer ensemble, et leur poids dépend de la tâche, des données et du protocole d'évaluation. Wang et al. ([ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/7cdf000d22c6cda21f3cbd7467aaf26f-Abstract-Conference.html)) définissent une *mémorisation distributionnelle* à partir de la relation entre probabilités de sortie et fréquence des motifs tâche-réponse dans le corpus de pré-entraînement. Dans leurs expériences sur Pythia, la mémorisation joue un rôle plus fort dans les questions factuelles ; la traduction et le raisonnement mathématique étudiés montrent davantage de généralisation. Ce résultat est lié aux modèles, corpus et tâches testés : ce n'est pas une loi universelle ni une preuve que tout raisonnement serait indépendant des données mémorisées.
+
+Une difficulté supplémentaire est de séparer **présence**, **accessibilité** et **utilisation**. Une information peut avoir influencé les paramètres sans être récupérable à partir d'une formulation donnée ; le modèle peut disposer d'un indice sans l'exploiter ; il peut aussi produire une réponse correcte par généralisation, par contexte, par récupération ou par hasard. Les sondages de connaissances mesurent donc une capacité comportementale sous un protocole donné, pas une lecture directe du contenu des poids.
+
+### 6.2 Paramètres, contexte et mémoire externe : trois lieux fonctionnels
+
+| Lieu | Exemple | Mode d'accès | Mise à jour |
+|---|---|---|---|
+| **Paramètres** | Régularités et informations apprises pendant l'entraînement | Calcul direct du modèle à partir de l'entrée | Pré-entraînement, fine-tuning, édition ou apprentissage continu |
+| **Contexte actif** | Prompt, démonstrations, passages RAG, résultats d'outils | Attention et autres opérations du modèle sur les éléments transmis | Nouvelle construction d'entrée à chaque requête |
+| **Mémoire externe** | Documents, base vectorielle, base métier, historique applicatif | Recherche, filtrage, classement, appel d'outil | Mise à jour de la source, de l'index ou de l'état applicatif |
+
+Le contexte n'est pas un quatrième type de poids : c'est une information fournie au calcul courant. La mémoire externe n'est pas une connaissance du modèle tant que le système ne la récupère pas et ne la transmet pas. À l'inverse, une connaissance paramétrique ne possède pas nécessairement une provenance explicite consultable par l'utilisateur.
+
+Les résultats de Mallen et al. ([ACL 2023](https://aclanthology.org/2023.acl-long.546/)) illustrent la complémentarité et les risques : dans leurs expériences de question-réponse factuelle, les modèles répondent moins bien sur les entités peu populaires ; la récupération aide particulièrement sur cette longue traîne. Mais un passage récupéré peut aussi induire en erreur sur une question portant sur une entité populaire. La récupération ne doit donc pas être activée ou considérée comme fiable sans évaluer la pertinence et la qualité des sources.
+
+### 6.3 ICL : comportement appris, adaptation en contexte
+
+L'ICL est possible parce que le modèle a appris, pendant son entraînement, à traiter des séquences qui contiennent des régularités et des exemples. Les exemples du prompt ne réécrivent pas les poids : ils modifient les activations et les prédictions pendant le calcul courant. Une explication mécanistique proposée pour certaines formes d'ICL dans les Transformers est celle des *induction heads*, capables de réutiliser une association observée dans la séquence. Olsson et al. ([2022](https://arxiv.org/abs/2209.11895)) apportent des preuves causales sur de petits Transformers attention-only, mais seulement des éléments corrélationnels pour les modèles plus grands avec MLP : ce mécanisme éclaire un motif important, sans expliquer à lui seul toute l'ICL des LLM modernes.
+
+Il faut ainsi séparer trois affirmations :
+- **Le modèle sait traiter des exemples en contexte** : propriété comportementale à mesurer.
+- **Un mécanisme interne contribue à cette adaptation** : hypothèse mécanistique à tester.
+- **Le modèle a acquis une connaissance durable** : affirmation sur les paramètres, qui nécessite un protocole distinct.
+
+### 6.4 Comment tester d'où vient une réponse ?
+
+Un test utile fait varier une seule voie d'information à la fois, avec le même modèle, la même question et un protocole reproductible :
+
+1. **Fermé (closed-book)** : aucun document externe ni fait spécifique dans le prompt.
+2. **Stockage seul** : le document existe dans le dépôt, sans recherche ; le modèle ne devrait pas en être affecté.
+3. **Récupération non transmise** : le retriever trouve le document, mais le résultat n'est pas injecté et aucun outil ne l'expose au modèle.
+4. **RAG transmis** : le passage est ajouté au contexte, avec sa provenance.
+5. **Démonstration ICL** : des exemples montrent la règle ou la forme de réponse attendue.
+6. **Adaptation paramétrique** : le modèle est fine-tuné ou édité, puis testé sans réinjecter la source.
+
+Mesurer seulement l'exactitude ne suffit pas. Il faut aussi tester les paraphrases, les entités rares, les faits récents, les contradictions, les distracteurs, l'abstention, la fidélité aux sources, la robustesse hors distribution et les éventuelles régressions sur des connaissances antérieures. Pour étudier la mémorisation, contrôler autant que possible la fréquence et la contamination du corpus ; pour étudier la généralisation, réserver des combinaisons ou tâches réellement nouvelles.
+
+**Règle d'interprétation :** une réponse correcte n'identifie pas son propre mécanisme causal. Pour savoir si elle vient des paramètres, du contexte, d'une récupération externe ou d'une généralisation, il faut manipuler les voies d'information et comparer les résultats.
 
 ## 7. Expérience contrôlée : quand l'information devient-elle utilisable ? {#controlled-rag-experiment}
 
