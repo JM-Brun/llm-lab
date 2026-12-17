@@ -171,6 +171,7 @@ project:
     - en/score-centering.qmd
     - fr/llm-overview.qmd
     - fr/deepen.qmd
+    - fr/tabular-foundation-models.qmd
     - fr/causal-inference.qmd
     - fr/language-modeling-math.qmd
     - fr/scaling-laws.qmd
@@ -186,6 +187,7 @@ project:
     - en/document-retrieval.qmd
     - en/llm-overview.qmd
     - en/deepen.qmd
+    - en/tabular-foundation-models.qmd
     - en/causal-inference.qmd
     - en/language-modeling-math.qmd
     - en/scaling-laws.qmd
