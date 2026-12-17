@@ -13,7 +13,7 @@ scope: "Formalizes x_{l+1}=x_l+F_l(x_l), J_l=I+J_{F_l}, the product of Jacobians
 purpose: "Readers should derive the local Jacobian, order the product by the chain rule, connect the forward derivative to backpropagation, and explain why a residual connection adds a path without guaranteeing stability."
 domain: "architectures-mechanisms"
 suggested_route:
-  previous: "en/transformer-block-walkthrough"
+  previous: null
   next: "en/normalization-and-conditioning"
 hierarchy:
   parents: ["en/deepen"]
@@ -28,7 +28,7 @@ revision_support:
       note: "Ordered product of Jacobians at successive states and transpose in column-gradient propagation."
     - anchor: "scalar-counterexamples"
       note: "Three witnesses a = 0.1, a = -0.9, and a = -1 refute a universal guarantee."
-tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:residual-jacobian", "level:advanced", "language:en", "status:published"]
 -->
 
 ::: {.chapter-lead}
