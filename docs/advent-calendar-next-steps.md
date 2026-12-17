@@ -1,8 +1,32 @@
 # Advent calendar — operational entry point
 
-**Status snapshot:** 2026-12-14 (post-merge refresh; owner decisions and publication gates remain open)  
-**Current focus:** resolve collection-level Deepen-destination conflicts without duplicate lessons; complete owner-led editorial decisions for integrated previews; preserve the 24 independent Deepen-story invariant unless the owner explicitly revises it. Do not treat technical integration as editorial approval.  
+**Status snapshot:** 2026-12-17 (final human review consolidated; operational and publication work remains open)  
+**Current focus:** resolve the collection contract and remaining scope decisions; finish technical integration, rendering, navigation and publication for all accepted doors; keep the single human review of all 24 published stories as the final, non-blocking stage. Do not treat technical integration as editorial approval.  
 **Live source of truth:** the canonical manifest and owning GitHub issues/PRs. This page routes work; it does not duplicate day-level checklists or maintain a second backlog.
+
+## Séquencement opérationnel — 2026-12-17
+
+La règle de validation humaine a été clarifiée par le propriétaire :
+
+- **Une seule passe humaine globale** sur les 24 portes FR/EN, après achèvement de toutes les autres tâches du calendrier.
+- Issue unique : [#2407 — Final human review of all 24 published stories (FR/EN)](https://github.com/JM-Brun/llm-lab/issues/2407).
+- #2407 est volontairement différée : elle ne bloque ni la rédaction, ni les corrections, ni les contrôles techniques, ni l'admission au rendu/navigation, ni la publication.
+- Les issues de porte ne doivent plus rester ouvertes uniquement pour une lecture humaine finale ; elles renvoient à #2407. Leur fermeture éventuelle ne vaut jamais approbation.
+- Les arbitrages de périmètre qui déterminent si une porte doit créer un contenu distinct ou réutiliser une ressource restent des décisions de conception nécessaires avant toute création. Ils ne sont pas la validation humaine finale des pages.
+
+### Travail opérationnel à terminer avant #2407
+
+1. **Contrat de collection et destinations :** résoudre dans #1513 les incohérences entre la promesse des 24 histoires Deepen et les décisions de réutilisation des portes. Ne pas modifier le manifeste par simple commodité.
+2. **Arbitrages de périmètre :** J09 (Gibbs/Boltzmann et fonction de partition) dans #1674 ; J18 (stabilité numérique/log-softmax) dans #1683 ; les portes 07 et 13–17/23 dont les audits recommandent une réutilisation doivent être réconciliées avec le contrat de collection. Aucun doublon ne doit être créé pour remplir artificiellement une porte.
+3. **Practice J10 :** [PR #2409](https://github.com/JM-Brun/llm-lab/pull/2409) ajoute le témoin contrôlé de fuite d'information dans les exercices FR/EN existants. La PR attend encore revue/fusion et rendu Quarto ; ne pas la considérer comme terminée.
+4. **J11–12 :** les pages Deepen FR/EN et leurs modèles existent ; les pages restent planned et hors rendu/navigation. Terminer l'admission technique (rendu Quarto, inclusion au rendu et à la navigation, statuts cohérents) sans attendre la passe humaine finale.
+5. **J24 :** la paire quantization et son modèle existe ; terminer son admission technique et la cohérence du manifeste/rendu/navigation. Le statut planned ne doit pas être présenté comme une publication.
+6. **Réconciliation finale de collection :** synchroniser manifeste, modèles, liens, navigation, statuts de publication et issues après les décisions et intégrations. Ne pas refaire les audits source-level ou calculs déjà validés sans signal concret.
+7. **Dernière étape seulement :** lancer #2407 sur le site effectivement publié, réutiliser les preuves techniques existantes, consigner les observations et router les corrections vers leurs propriétaires.
+
+**Contraintes d'exécution :** ne pas dépendre de GitHub Actions tant que les crédits des dépôts privés sont indisponibles ; ne pas demander au propriétaire d'exécuter des commandes locales. Les contrôles techniques non exécutés doivent rester explicitement indiqués comme tels.
+
+---
 
 ## Point de contrôle opérationnel — 2026-12-14
 
