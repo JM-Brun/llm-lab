@@ -462,7 +462,8 @@
         "fr/text-data-exercises",
         "fr/deepen",
         "fr/tokenization-and-tokenizers",
-        "fr/tokenization-strategies"
+        "fr/tokenization-strategies",
+        "fr/typed-decision-models"
       ],
       "rank": 30
     },
