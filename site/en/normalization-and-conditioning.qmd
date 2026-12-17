@@ -14,7 +14,7 @@ purpose: "Readers should calculate both operators, explain the difference betwee
 domain: "architectures-mechanisms"
 suggested_route:
   previous: "en/residual-connections"
-  next: "en/contextualized-representations-advanced"
+  next: null
 hierarchy:
   parents: ["en/deepen"]
   children: []
@@ -28,7 +28,7 @@ revision_support:
       note: "Compares LayerNorm and RMSNorm on x=(1,2,3,4), with parameters and epsilon stated."
     - anchor: "invariances-epsilon"
       note: "Distinguishes exact invariances at epsilon=0 from the effect of positive epsilon."
-tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:planned"]
+tags: ["type:deep-dive", "destination:deepen", "topic:normalization-invariances", "level:advanced", "language:en", "status:published"]
 -->
 
 ::: {.chapter-lead}
