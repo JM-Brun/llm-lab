@@ -14,7 +14,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/typed-decision-models", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/compression-revision", "fr/forward-pass", "fr/causal-inference", "fr/residual-connections", "fr/normalization-and-conditioning"]
+  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/typed-decision-models", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/compression-revision", "fr/forward-pass", "fr/causal-inference", "fr/residual-connections", "fr/normalization-and-conditioning", "fr/quantization"]
 related: []
 tags:
   - "type:entry-point"
@@ -159,6 +159,7 @@ Les pages canoniques du parcours principal restent propriétaires des définitio
 
 - [Stratégies avancées de décodage](decoding-strategies.qmd) — transformations de distribution et recherche de séquences.
 - [Complexité et parallélisme dans les LLM](llm-computational-complexity.qmd) — calcul, mémoire et parallélisme en entraînement, préremplissage et décodage.
+- [Quantifier les poids d’un LLM : du réel aux codes entiers](quantization.qmd) — reconstruire une quantification symétrique, mesurer l’arrondi et le clipping, et distinguer stockage, mémoire d’exécution et accélération.
 - [RAG, mémoire et transmission au contexte](rag-memory-boundaries.qmd) — suivre l'information externe jusqu'à son exploitation par le modèle.
 - [Récupération documentaire : indexer, retrouver, classer](document-retrieval.qmd) — comparer les familles de retrievers, la recherche visuelle et les méthodes de classement.
 
