@@ -1,6 +1,6 @@
 ---
 title: "Le calendrier de l’Avent 2026 de LLM Lab"
-subtitle: "24 portes, 24 histoires et 24 leçons pour découvrir autrement les idées qui éclairent les modèles de langage."
+subtitle: "24 portes, 24 questions, des leçons ciblées et des histoires transversales pour explorer autrement les idées qui éclairent les modèles de langage."
 keywords: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "level:overview", "language:fr", "status:published"]
 lang: fr
 sidebar: fr
@@ -10,8 +10,8 @@ toc: false
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/scientific-calendar"
-scope: "Page d’accueil de l’édition 2026 du calendrier de l’Avent : 24 portes indépendantes mettant en avant des leçons permanentes de Deepen."
-purpose: "Présenter les 24 portes, leur promesse narrative et leur relation avec les leçons permanentes de Deepen, sans créer de dépendances pédagogiques entre les journées."
+scope: "Page d’accueil de l’édition 2026 : 24 portes indépendantes, chacune avec une question et une contribution propres, reliées à des ressources canoniques Understand ou Deepen."
+purpose: "Présenter les 24 portes et leurs destinations possibles — leçon canonique, histoire Deepen ou combinaison complémentaire — sans dupliquer les ressources ni créer de dépendances entre les journées."
 suggested_route:
   previous: null
   next: null
@@ -25,8 +25,8 @@ tags: ["type:entry-point", "destination:orient", "topic:scientific-calendar", "l
 <div class="advent-hero">
   <p class="advent-hero__eyebrow">LLM LAB · ÉDITION 2026</p>
   <p class="advent-hero__statement">Une question par jour. <span>Vingt-quatre façons de regarder les LLM autrement.</span></p>
-  <p class="advent-hero__description">Ouvrez une porte, suivez une idée, mettez-la à l’épreuve. Des régularités du langage aux choix d’architecture, chaque histoire propose une enquête autonome, avec son raisonnement, ses exemples et ses limites.</p>
-  <div class="advent-hero__facts" aria-label="Repères de l’édition"><span><strong>24</strong> histoires</span><span><strong>4</strong> rayons thématiques</span><span><strong>≈ 15 min</strong> par histoire</span></div>
+  <p class="advent-hero__description">Ouvrez une porte, suivez une idée, mettez-la à l’épreuve. Des régularités du langage aux choix d’architecture, chaque porte propose une exploration autonome, avec son raisonnement, ses exemples et ses limites.</p>
+  <div class="advent-hero__facts" aria-label="Repères de l’édition"><span><strong>24</strong> portes</span><span><strong>4</strong> rayons thématiques</span><span><strong>≈ 15 min</strong> par lecture</span></div>
 </div>
 
 ## Ouvrir une case
@@ -129,21 +129,21 @@ Les quatre couleurs discrètes repèrent les grands rayons thématiques ; elles 
 - **Mécanismes, calcul et optimisation** : attention, causalité, résidus, normalisation et rétropropagation.
 - **Recherche, généralisation et systèmes** : décodage, double descente, lois d’échelle, RAG et quantification.
 
-Chaque histoire part d’une question singulière, rend le raisonnement visible et examine ses limites. Les calculs, exercices et expériences guidées sont regroupés dans des pages de pratique dédiées. La cible est d’environ **15 minutes par histoire**, avec une plage de **10 à 20 minutes** selon le sujet, hors lectures complémentaires.
+Chaque porte part d’une question singulière et propose une contribution pédagogique identifiable : leçon ciblée, histoire transversale ou combinaison complémentaire. Le raisonnement, les exemples et les limites restent au centre ; les calculs et expériences guidées plus développés sont regroupés dans Practice. La cible est d’environ **15 minutes par lecture**, avec une plage de **10 à 20 minutes** selon le sujet, hors lectures complémentaires.
 
 ## Où en est l’édition ?
 
 La liste présente les 24 sujets prévus pour l’édition 2026. **Sept portes sont accessibles** : une histoire publiée (jour 1), cinq aperçus (jours 2 et 19 à 22) et une leçon Deepen existante dont la réutilisation comme porte reste à valider (jour 3). Les 17 autres portes restent en préparation éditoriale et pourront évoluer si un sujet se révèle redondant, insuffisamment documenté ou moins intéressant qu’une autre piste.
 
-La porte 1, consacrée à la loi de Zipf, est publiée en version de lecture ouverte aux retours. La porte 2, consacrée à l’information propre et au surprisal, est accessible en aperçu ; sa relecture éditoriale reste à achever. La porte 3 donne accès à la leçon existante sur l’évaluation des tokenizers ; son adéquation à une lecture autonome du calendrier reste en audit. Les portes 19, 20, 21 et 22 sont également accessibles en aperçu, respectivement sur la rétropropagation, le taux d’apprentissage, la double descente et les lois d’échelle. Chaque leçon reste une page Deepen permanente, accompagnée de ressources de pratique et de liens vers les connaissances voisines.
+La porte 1, consacrée à la loi de Zipf, est publiée en version de lecture ouverte aux retours. La porte 2, consacrée à l’information propre et au surprisal, est accessible en aperçu ; sa relecture éditoriale reste à achever. La porte 3 donne accès à la leçon existante sur l’évaluation des tokenizers ; son adéquation à une lecture autonome du calendrier reste en audit. Les portes 19, 20, 21 et 22 sont également accessibles en aperçu, respectivement sur la rétropropagation, le taux d’apprentissage, la double descente et les lois d’échelle. Les ressources associées restent permanentes dans leur collection canonique — Understand ou Deepen — et sont reliées aux pages Practice et aux connaissances voisines lorsqu’elles sont pertinentes.
 
 ## Pour aller plus loin
 
-Chaque porte est une entrée narrative vers une leçon permanente de Deepen. La page de leçon porte le contenu complet ; le calendrier ne duplique pas les articles.
+Chaque porte possède une question et une contribution propres. Elle peut renvoyer vers une leçon canonique (Understand ou Deepen), une histoire Deepen, ou les deux lorsque leurs rôles sont complémentaires. Le calendrier présente ces portes sans dupliquer les ressources.
 
 - [Explorer la carte des notions et des ressources](learning-map.qmd) pour naviguer librement dans les concepts.
-- [Approfondir](deepen.qmd) pour retrouver les leçons permanentes par domaine.
+- [Approfondir](deepen.qmd) pour retrouver les leçons ciblées et les histoires Deepen par domaine.
 - [Consulter le panorama des modèles de langage](llm-overview.qmd) pour situer les grandes familles de mécanismes.
 - [S’exercer et expérimenter](exercises.qmd) pour travailler les notions du parcours principal.
 
-Ces ressources sont des prolongements facultatifs : aucune n’est nécessaire pour lire une histoire du calendrier.
+Les ressources complémentaires sont facultatives : aucune ne constitue un prérequis implicite pour ouvrir une porte.

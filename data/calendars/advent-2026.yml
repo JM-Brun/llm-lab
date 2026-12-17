@@ -9,19 +9,20 @@ calendar:
   title:
     fr: "Le calendrier de l’Avent 2026 de LLM Lab"
     en: "LLM Lab Advent Calendar 2026"
-  editorial_model: "one-door-one-story-led-deepen-lesson"
+  editorial_model: "one-door-one-question-one-contribution"
   archive_policy: "archive-the-edition-not-the-lessons"
   description:
-    fr: "24 portes indépendantes. Chaque porte met en scène une leçon permanente de Deepen."
-    en: "24 independent doors. Each door presents a permanent Deepen lesson."
+    fr: "24 portes indépendantes, chacune avec une question et une contribution propres. Une porte peut mobiliser une leçon canonique, une histoire Deepen ou les deux."
+    en: "24 independent doors, each with its own question and contribution. A door may use a canonical lesson, a Deepen story, or both."
 
-# lesson_page is the canonical explanatory reference (Understand or Deepen).
-# story_page is the distinct permanent Deepen story when required by the collection contract.
-# Effective destination = story_page when present, otherwise lesson_page; it must be Deepen
-# and unique to that door. A shared canonical reference does not count as multiple stories.
+# Collection contract: 24 pedagogical doors, not 24 mandatory new pages or standalone stories.
+# lesson_page is the primary canonical explanatory page reference (Understand or Deepen).
+# Historical field name: some existing primary pages are themselves story-led Deepen resources.
+# story_page is an optional distinct Deepen story, used when it adds a separate narrative contribution.
+# When both references exist, their roles must be complementary and explicit.
+# No global uniqueness rule applies to URLs: uniqueness is assessed by each door's question and contribution.
 # Keep practice_page separate for exercises. page_status: reuse-audit | create | in-progress | published.
-# A page marked reuse-audit exists in the repository, but its Deepen placement and scope
-# must be checked before the door is considered complete.
+# A reuse-audit page exists in the repository; its scope and role still need owner-level confirmation.
 days:
   - day: 1
     id: zipf-law

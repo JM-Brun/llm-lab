@@ -1,6 +1,6 @@
 ---
 title: "Archived advent calendar"
-description: "This former calendar landing page has been replaced by the collection of 24 independent scientific stories."
+description: "This former calendar landing page has been replaced by the collection of 24 pedagogical doors, each with its own question and contribution."
 keywords: ["type:entry-point", "destination:orient", "topic:advent-calendar", "level:overview", "language:en", "status:retired"]
 lang: en
 sidebar: en
@@ -10,9 +10,9 @@ toc: false
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/advent-calendar"
-summary: "This former calendar landing page has been replaced by the collection of 24 independent scientific stories."
-scope: "Ancienne URL conservée uniquement pour redirection vers le calendrier scientifique."
-purpose: "Préserver les liens historiques sans maintenir l'ancien prototype dans le parcours ou la carte des connaissances."
+summary: "This former calendar landing page has been replaced by the collection of 24 pedagogical doors, each with its own question and contribution."
+scope: "Former URL retained only to redirect visitors to the scientific calendar."
+purpose: "Preserve historical links without keeping the former prototype in the learning route or knowledge map."
 suggested_route:
   previous: null
   next: null
@@ -30,7 +30,7 @@ tags: ["type:entry-point", "destination:orient", "topic:advent-calendar", "level
 
 # Archived advent calendar
 
-This former calendar landing page has been replaced by the collection of 24 independent scientific stories.
+This former calendar landing page has been replaced by the collection of 24 pedagogical doors, each with its own question and contribution.
 
 <p><a href="scientific-calendar.html">Open the scientific calendar</a></p>
 
