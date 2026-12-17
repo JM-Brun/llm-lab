@@ -225,8 +225,12 @@ project:
     - en/queries-keys-values-advanced.qmd
     - fr/scaled-dot-product-attention.qmd
     - fr/attention-score-scaling.qmd
+    - fr/residual-connections.qmd
+    - fr/normalization-and-conditioning.qmd
     - en/scaled-dot-product-attention.qmd
     - en/attention-score-scaling.qmd
+    - en/residual-connections.qmd
+    - en/normalization-and-conditioning.qmd
     - fr/causal-masking.qmd
     - en/causal-masking.qmd
     - fr/cosine-similarity.qmd
