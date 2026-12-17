@@ -52,9 +52,12 @@ Chaque entrée répond à une question plus précise : pourquoi un mécanisme fo
 
 ## Modélisation du langage {#modelisation-du-langage}
 
-Cette collection rassemble les approfondissements consacrés aux modèles de langage : représentation du texte, architectures, formalisation probabiliste, apprentissage, inférence et résultats de recherche. Elle accueille deux types de pages : les prolongements techniques de certaines histoires du calendrier et les dossiers autonomes dont la question, le niveau de détail ou la portée empirique ne se prêtent pas à un récit de quinze minutes.
+Cette collection rassemble les approfondissements consacrés aux modèles de langage : représentation du texte, architectures, formalisation probabiliste, apprentissage, inférence et résultats de recherche. Elle accueille deux formes complémentaires :
 
-Le calendrier conserve une histoire centrale et autonome ; il ne doit pas absorber les dérivations longues, les comparaisons de recherche ou les dossiers de référence. Ces contenus restent accessibles ici, avec un lien depuis l’histoire lorsqu’ils la prolongent. Les rubriques ci-dessous sont des domaines de découverte, pas un ordre de lecture obligatoire.
+- **Les leçons ciblées** expliquent un concept, une méthode, un mécanisme ou une famille de modèles avec le niveau de détail nécessaire pour les comprendre.
+- **Les histoires transversales** construisent un raisonnement autour d'une question, d'une comparaison ou d'un lien conceptuel ; elles peuvent mobiliser plusieurs leçons et familles d'architectures.
+
+Le calendrier sélectionne 24 portes pédagogiques, chacune avec sa question et sa contribution propres. Une porte peut renvoyer vers une leçon canonique, une histoire transversale, ou les deux lorsque leurs fonctions sont réellement complémentaires. Une page Deepen n'est donc pas nécessairement une histoire du calendrier, et le calendrier n'impose pas de créer 24 nouvelles histoires. Les rubriques ci-dessous sont des domaines de découverte, pas un ordre de lecture obligatoire.
 
 ### Attention, position et architectures {#architectures-et-mecanismes}
 
