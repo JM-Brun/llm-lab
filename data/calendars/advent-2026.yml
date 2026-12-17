@@ -432,6 +432,6 @@ days:
     lesson_page:
       fr: "fr/quantization"
       en: "en/quantization"
-    page_status: create
+    page_status: published
     lesson_scope: "Quantification, erreurs d’arrondi, plage dynamique, calibration et compromis mémoire-qualité."
     experiment: "Quantifier un petit vecteur de poids et mesurer l’erreur de reconstruction."
