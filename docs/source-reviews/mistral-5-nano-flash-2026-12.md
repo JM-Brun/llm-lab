@@ -88,19 +88,38 @@ These are reviewer reconstructions, not formal models published by Mistral. They
 
 The article is a product/research announcement, not a tutorial. It does not derive MoE routing, explain active parameter accounting, provide a reproducible inference setup or publish complete benchmark protocols.
 
-## 6. Differential comparison with LLM Lab
+## 6. Differential comparison with existing LLM Lab resources
 
-The source is relevant to existing themes: MoE architecture, inference efficiency, open-weight deployment, agentic systems, benchmark methodology and model safety. The current canonical pages and implementation were not exhaustively compared in this ingestion pass, so a genuine content gap has not been established.
+A targeted inspection of the current repository establishes substantial overlap for the architecture and inference claims. This is a bounded comparison of the most relevant resources, not an exhaustive audit of every page.
 
-| Learner question | Source treatment | Integration decision |
-|---|---|---|
-| What do active parameters mean? | Reports total/active counts without deriving them | Compare against existing MoE lesson before editing |
-| How should open models be compared? | Mixes internal and third-party benchmark summaries | Candidate benchmark-methodology case study |
-| What makes agentic evaluation realistic? | Uses held-out PR tasks and multi-turn work | Preserve as a case study with protocol caveats |
-| What constrains local deployment? | Emphasizes cost, latency and infrastructure sovereignty | Candidate applied example, not a new concept |
-| How should cyber safety be evaluated? | Reports defensive scores and refusal rates | Candidate critical-evaluation case study |
+| Learner question | Existing canonical treatment | What Mistral adds | Decision |
+|---|---|---|---|
+| What do total and active MoE parameters mean? | `site/fr/hybrid-llm-architectures.qmd` (and bilingual counterpart) already explains expert routing, total versus active parameters, and why inactive experts still have to be stored or made accessible. It also covers communication and memory implications. | A contemporary scale contrast: Nano 95B/7B and Flash 422B/24B, subject to model-card verification. | **Do not duplicate the mechanism.** Keep the two models as a dated industry case study; verify exact parameter accounting before adding numerical examples to the lesson. |
+| What determines actual inference memory? | `docs/source-reviews/raschka-llm-memory-calculator-2026-12.md` distinguishes resident weights, KV cache, precision and omitted runtime/activation/workspace overhead. `docs/source-syntheses/model-compression-2026-11.md` separates checkpoint compression, execution memory and acceleration. | The Nano single-Hopper positioning and cost claims invite a deployment comparison, but do not publish enough configuration detail to calculate a reproducible footprint. | **No memory estimate from active parameters alone.** Compare full resident weights, quantization metadata, KV cache, runtime buffers, context, batch and device placement. |
+| How do prefill and decode differ? | `docs/audits/training-inference-concepts-2026-11-06.md`, `site/fr/revision-inference-generation.qmd` and the generation lesson already distinguish prefill, incremental decode and KV caching. | The announcement markets inference efficiency and model size/cost, without an operational breakdown of TTFT, TPOT or workload-specific throughput. | Reuse existing definitions. If deployment evidence becomes available, add measurements to a model-comparison case study, not a second explanation of inference phases. |
+| How should an agentic coding benchmark be designed? | `docs/experiments/knowledge-update-behavioural-benchmark-protocol.md` is a project protocol for behavioural knowledge-update tests, not a coding-agent benchmark. The existing evaluation lessons provide general experimental framing but do not independently validate Mistral's task suite. | 200 held-out merged-PR tasks, 77% pass@1, and a separate 301-task multi-turn coding/knowledge-work suite. | **Genuine complementary case study.** Retain task-level claims, but require task sampling, repository contamination controls, agent harness, tool permissions, retries, budget, rubric, grader reliability and uncertainty before comparison. |
+| What do third-party win rates establish? | Existing evaluation resources emphasize task definition and reproducibility; no inspected project resource independently reproduces the cited Surge AI comparisons. | Reported blind-reviewer win rates and summaries of FrontierCode 2.0 and other suites. | Keep as publisher-reported evidence. Inspect original reports, exact model versions, judge protocol, tie handling and confidence intervals. |
+| How should cyber safety be evaluated? | Existing project safety/evaluation material treats safety claims as protocol-dependent; no direct independent reproduction was found in this bounded pass. | Refusal and defensive-cyber benchmark claims, plus gated access for selected security users. | A possible critical-evaluation example only. Measure defensive-task completion, false refusals, robustness and misuse resistance separately. |
 
-No canonical concept, page, graph edge or learner route is changed in this pass.
+### Key distinction: active compute is not resident memory
+
+For sparse MoE models, active parameters are primarily a per-token computation descriptor. They do not imply that only those weights need to be resident: the router may select different experts across tokens, and deployment may require all experts or a distributed/offloaded subset to remain accessible. Actual memory depends on total stored weights and their representation, plus KV cache and runtime state. This is already stated in the hybrid-architecture lesson and is reinforced by the Raschka memory-calculator review. The Mistral figures therefore illustrate the distinction; they do not add a new mechanism.
+
+### Evaluation protocol gap
+
+The Mistral announcement's held-out PR tasks are a useful candidate for a practical agentic-evaluation case study, but a percentage alone is not a portable capability measure. At minimum, a reproducible comparison needs:
+- benchmark version, task sampling and exclusion rules;
+- repository/task contamination controls and time boundary;
+- exact model snapshot, system prompt and agent harness;
+- tool availability, execution environment, time/token/compute budget and retry policy;
+- pass/fail rubric, grader type, adjudication and inter-rater reliability;
+- number of independent runs, uncertainty and per-task error analysis.
+
+The reported 77% pass@1 must not be compared directly with a static coding benchmark or a different agent harness. The 301-task multi-turn suite is a separate evaluation and should not be pooled with the PR benchmark.
+
+### Differential conclusion
+
+The MoE and inference explanations are **already covered** by the hybrid architecture, generation and memory resources. The Mistral source contributes fresh product-specific specifications and a concrete, vendor-reported agentic-evaluation example. Its best project role is therefore a dated industry case study and a prompt for protocol inspection—not a new MoE lesson, inference concept, memory formula or learner-route stage.
 
 ## 7. Integration decision
 
