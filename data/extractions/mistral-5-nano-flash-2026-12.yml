@@ -1,0 +1,118 @@
+schema_version: 1
+source_id: mistral-5-nano-flash-2026-12
+
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis:
+      - "Publisher article sections: Introducing the NemoChonks; Raising the bar; Accelerating Mistral with Mistral; coding; knowledge work; science and engineering; cybersecurity."
+    inferred_elements:
+      - "Model selection is framed as a joint trade-off among workload capability, active parameter count, inference cost, latency and infrastructure control."
+  source_graph:
+    nodes:
+      - {id: src-nano, kind: model, description: "Sparse MoE model reported at 95B total and 7B active parameters.", locator: "Introducing the NemoChonks", inferred: false}
+      - {id: src-flash, kind: model, description: "Sparse MoE model reported at 422B total and 24B active parameters.", locator: "Introducing the NemoChonks", inferred: false}
+      - {id: src-moe, kind: architecture, description: "Mixture-of-Experts architecture named by the article.", locator: "Model cards and page model summaries", inferred: false}
+      - {id: src-workload, kind: evaluation-domain, description: "Coding, knowledge work, science/engineering and defensive cybersecurity tasks.", locator: "Article sections", inferred: false}
+      - {id: src-deployment, kind: constraint, description: "Cost, latency, compute footprint and infrastructure sovereignty.", locator: "Raising the bar; Committed to a safer frontier", inferred: true}
+    edges:
+      - {from: src-moe, type: architecture-of, to: src-nano, inferred: true}
+      - {from: src-moe, type: architecture-of, to: src-flash, inferred: true}
+      - {from: src-workload, type: evaluates, to: src-nano, inferred: true}
+      - {from: src-workload, type: evaluates, to: src-flash, inferred: true}
+      - {from: src-deployment, type: constrains-selection-of, to: src-nano, inferred: true}
+      - {from: src-deployment, type: constrains-selection-of, to: src-flash, inferred: true}
+    interpretation: "Editorial reconstruction from the announcement; not a formal graph published by Mistral."
+  learning_outcomes:
+    - {status: inferred, outcome: "Distinguish total parameters, active parameters and deployment memory requirements in sparse MoE models.", basis: "The announcement reports total and active parameter counts but does not explain memory accounting."}
+    - {status: inferred, outcome: "Critically assess agentic benchmark claims by inspecting task construction, harness, scoring and reproducibility.", basis: "The announcement mixes internal and third-party evaluations."}
+    - {status: inferred, outcome: "Compare open-weight models against workload-specific cost, latency and infrastructure constraints.", basis: "The article emphasizes self-hosting and cost/performance trade-offs."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Transformer and Mixture-of-Experts architecture", basis: "MoE terminology is used without a derivation."}
+    - {status: inferred, topic: "Benchmark design and statistical evaluation", basis: "Interpreting win rates and composite indices requires evaluation literacy."}
+  teaching_route:
+    - {order: 1, section: "Introducing the NemoChonks", function: "model-positioning", moves: ["Introduce Nano and Flash and their reported parameter scales."]}
+    - {order: 2, section: "Raising the bar, pound for pound", function: "efficiency-framing", moves: ["Connect intelligence claims to model size, cost and deployment footprint."]}
+    - {order: 3, section: "Accelerating Mistral with Mistral", function: "internal-evaluation-case-study", moves: ["Explain the 200 held-out PR tasks and 301 multi-turn internal tasks."]}
+    - {order: 4, section: "Coding and Knowledge Work", function: "application-evidence", moves: ["Compare task families and distinguish third-party from internal evaluations."]}
+    - {order: 5, section: "AI for Science and Engineering", function: "domain-transfer", moves: ["Review physics, chip-design and CAD claims."]}
+    - {order: 6, section: "Committed to a safer frontier", function: "security-and-deployment", moves: ["Discuss defensive cybersecurity, refusal behavior and access controls."]}
+  pedagogical_strengths:
+    - "Connects sparse model scale to practical deployment and workload selection."
+    - "Uses multi-turn and task-oriented evaluations beyond conventional static benchmarks."
+    - "Makes infrastructure control and defensive cybersecurity part of model deployment discussion."
+  pedagogical_limits:
+    - "Does not derive MoE routing or explain active-parameter accounting."
+    - "Does not provide complete benchmark protocols, confidence intervals or independent reproductions."
+    - "Promotional comparisons combine heterogeneous benchmarks and selected internal evaluations."
+  comparison:
+    dossier: "docs/source-reviews/mistral-5-nano-flash-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Retain as a dated industry case study. MoE and inference mechanisms are already covered by the hybrid-architecture, generation and memory resources; no canonical concept, page or route change is justified. The agentic benchmark remains a complementary case study pending protocol inspection."
+    structures_kept_separate:
+      - "Source-local graph and teaching order"
+      - "Canonical concept graph"
+      - "Project learner route"
+
+items:
+  - id: mistral-5-nano-flash-2026-12:model-specifications
+    kind: claim
+    summary: "Mistral reports Nano at 95B total/7B active parameters and Flash at 422B total/24B active parameters; both are presented as sparse MoE models."
+    locator: {type: section, value: "Introducing the NemoChonks; embedded model summaries", label: "Model specifications"}
+    evidence: {kind: vendor-specification, confidence: unverified, scope: "Publisher announcement and embedded model summaries.", assumptions: [], limitations: ["Model cards and architecture details have not been independently checked."]}
+    technical_assessment: {status: not-reviewed, rationale: "Verify model cards, parameter accounting, precision and runtime requirements.", corroborating_sources: []}
+    classification: {primary_theme: architectures-mechanisms, secondary_themes: [inference-efficiency], tags: [topic:mixture-of-experts, topic:open-weight-models], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: defer
+    disposition_rationale: "Useful current example, but insufficient technical detail for a canonical architecture lesson."
+  - id: mistral-5-nano-flash-2026-12:internal-agentic-evaluation
+    kind: benchmark
+    summary: "Mistral reports 77% pass@1 for Flash on 200 held-out merged monorepo PR tasks and a separate internal benchmark of 301 multi-turn coding and knowledge-work tasks."
+    locator: {type: section, value: "Accelerating Mistral with Mistral", label: "Internal agentic evaluation"}
+    evidence: {kind: vendor-reported-benchmark, confidence: unverified, scope: "Internal task suites described by the publisher.", assumptions: [], limitations: ["Task set, harness, rubric, tool permissions, retry policy and independent reproduction not inspected."]}
+    technical_assessment: {status: not-reviewed, rationale: "Inspect task construction and scoring before using the reported rates comparatively.", corroborating_sources: []}
+    classification: {primary_theme: architectures-mechanisms, secondary_themes: [scale-research], tags: [application:agentic-coding, method:benchmarking], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: case-study
+    disposition_rationale: "Potential case study in realistic agentic evaluation, with vendor provenance and protocol limitations explicit."
+  - id: mistral-5-nano-flash-2026-12:external-coding-evaluations
+    kind: benchmark
+    summary: "The article reports Surge AI blind reviewer win rates of 68% against Kimi K3.1 and 64% against DeepSeek-Flash-4.1-1214, and describes Flash as competitive on FrontierCode 2.0."
+    locator: {type: section, value: "Beyond standard benchmarks: hard real-world agentic tasks — Code", label: "Third-party coding evaluations"}
+    evidence: {kind: vendor-reported-third-party-results, confidence: unverified, scope: "Publisher summary of third-party evaluations.", assumptions: [], limitations: ["Original evaluation reports and comparison conditions not inspected."]}
+    technical_assessment: {status: not-reviewed, rationale: "Inspect original Surge AI and FrontierCode reports and align model versions and evaluation settings.", corroborating_sources: []}
+    classification: {primary_theme: scale-research, secondary_themes: [architectures-mechanisms], tags: [application:agentic-coding, method:benchmarking], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: defer
+    disposition_rationale: "Do not elevate vendor-reported summaries to independently verified comparative facts."
+  - id: mistral-5-nano-flash-2026-12:science-engineering
+    kind: result
+    summary: "Mistral reports evaluations in research-level theoretical physics, RTL chip design and verification, and agentic mechanical CAD inspection and geometric reasoning."
+    locator: {type: section, value: "AI for Science and Engineering", label: "Science and engineering"}
+    evidence: {kind: vendor-reported-evaluations, confidence: unverified, scope: "CritPt v2, NVIDIA CVDP and internal Agentic CAD-QA as described in the article.", assumptions: [], limitations: ["Benchmark definitions, full results and independent replications not inspected."]}
+    technical_assessment: {status: not-reviewed, rationale: "Inspect original CritPt, CVDP and Agentic CAD-QA protocols.", corroborating_sources: []}
+    classification: {primary_theme: scale-research, secondary_themes: [architectures-mechanisms], tags: [application:scientific-reasoning, application:engineering, method:benchmarking], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: defer
+    disposition_rationale: "Potential applied research case study; avoid generalizing from selected benchmark summaries."
+  - id: mistral-5-nano-flash-2026-12:cybersecurity-and-refusal
+    kind: claim
+    summary: "The article claims strong defensive cyber performance for Nano and high malicious-request refusal rates for both models, referencing Cyber Index, CyberSecEval 4, StrongREJECT and JailbreakBench."
+    locator: {type: section, value: "Committed to a safer frontier", label: "Cybersecurity and safeguards"}
+    evidence: {kind: vendor-reported-safety-evaluations, confidence: unverified, scope: "Publisher summary of internal and external cyber/safety evaluations.", assumptions: [], limitations: ["Exact model versions, evaluation configurations, false-refusal trade-offs and full safety reports not inspected."]}
+    technical_assessment: {status: not-reviewed, rationale: "Assess legitimate defensive-task coverage, false refusals and robustness in addition to refusal rates.", corroborating_sources: []}
+    classification: {primary_theme: inference-efficiency, secondary_themes: [scale-research], tags: [application:cybersecurity, method:benchmarking], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: defer
+    disposition_rationale: "Safety claims require protocol inspection and independent testing."
+  - id: mistral-5-nano-flash-2026-12:license-and-pricing
+    kind: claim
+    summary: "The announcement gives preview API prices and describes Mistral Ecosystem Open-Weight 5 as a modified MIT license with conditions for large commercial users and model hosting."
+    locator: {type: section, value: "Start building with NemoChonk", label: "Pricing and license"}
+    evidence: {kind: vendor-statement, confidence: unverified, scope: "Article's pricing table and license summary.", assumptions: [], limitations: ["Prices can change; full license text and applicability conditions not inspected."]}
+    technical_assessment: {status: not-reviewed, rationale: "Check current pricing and actual license text before deployment or legal conclusions.", corroborating_sources: []}
+    classification: {primary_theme: inference-efficiency, secondary_themes: [architectures-mechanisms], tags: [topic:open-weight-models], concept_ids: []}
+    candidate_destinations: {pages: [], concepts: []}
+    disposition: defer
+    disposition_rationale: "Time-sensitive commercial and legal information; retain as source context only until verified."
