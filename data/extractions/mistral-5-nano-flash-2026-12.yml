@@ -49,7 +49,7 @@ pedagogical_model:
     dossier: "docs/source-reviews/mistral-5-nano-flash-2026-12.md"
     canonical_graph: "data/concepts.yml"
     canonical_routes: []
-    decision: "Retain as a current industry case study; defer canonical concept, page and route changes pending model-card, benchmark and license verification and a differential review of existing lessons."
+    decision: "Retain as a dated industry case study. MoE and inference mechanisms are already covered by the hybrid-architecture, generation and memory resources; no canonical concept, page or route change is justified. The agentic benchmark remains a complementary case study pending protocol inspection."
     structures_kept_separate:
       - "Source-local graph and teaching order"
       - "Canonical concept graph"
