@@ -10,18 +10,18 @@ pedagogical_model:
       - "Model selection is framed as a joint trade-off among workload capability, active parameter count, inference cost, latency and infrastructure control."
   source_graph:
     nodes:
-      - {id: nano, kind: model, description: "Sparse MoE model reported at 95B total and 7B active parameters.", locator: "Introducing the NemoChonks", inferred: false}
-      - {id: flash, kind: model, description: "Sparse MoE model reported at 422B total and 24B active parameters.", locator: "Introducing the NemoChonks", inferred: false}
-      - {id: moe, kind: architecture, description: "Mixture-of-Experts architecture named by the article.", locator: "Model cards and page model summaries", inferred: false}
-      - {id: workload, kind: evaluation-domain, description: "Coding, knowledge work, science/engineering and defensive cybersecurity tasks.", locator: "Article sections", inferred: false}
-      - {id: deployment, kind: constraint, description: "Cost, latency, compute footprint and infrastructure sovereignty.", locator: "Raising the bar; Committed to a safer frontier", inferred: true}
+      - {id: src-nano, kind: model, description: "Sparse MoE model reported at 95B total and 7B active parameters.", locator: "Introducing the NemoChonks", inferred: false}
+      - {id: src-flash, kind: model, description: "Sparse MoE model reported at 422B total and 24B active parameters.", locator: "Introducing the NemoChonks", inferred: false}
+      - {id: src-moe, kind: architecture, description: "Mixture-of-Experts architecture named by the article.", locator: "Model cards and page model summaries", inferred: false}
+      - {id: src-workload, kind: evaluation-domain, description: "Coding, knowledge work, science/engineering and defensive cybersecurity tasks.", locator: "Article sections", inferred: false}
+      - {id: src-deployment, kind: constraint, description: "Cost, latency, compute footprint and infrastructure sovereignty.", locator: "Raising the bar; Committed to a safer frontier", inferred: true}
     edges:
-      - {from: moe, type: architecture-of, to: nano, inferred: true}
-      - {from: moe, type: architecture-of, to: flash, inferred: true}
-      - {from: workload, type: evaluates, to: nano, inferred: true}
-      - {from: workload, type: evaluates, to: flash, inferred: true}
-      - {from: deployment, type: constrains-selection-of, to: nano, inferred: true}
-      - {from: deployment, type: constrains-selection-of, to: flash, inferred: true}
+      - {from: src-moe, type: architecture-of, to: src-nano, inferred: true}
+      - {from: src-moe, type: architecture-of, to: src-flash, inferred: true}
+      - {from: src-workload, type: evaluates, to: src-nano, inferred: true}
+      - {from: src-workload, type: evaluates, to: src-flash, inferred: true}
+      - {from: src-deployment, type: constrains-selection-of, to: src-nano, inferred: true}
+      - {from: src-deployment, type: constrains-selection-of, to: src-flash, inferred: true}
     interpretation: "Editorial reconstruction from the announcement; not a formal graph published by Mistral."
   learning_outcomes:
     - {status: inferred, outcome: "Distinguish total parameters, active parameters and deployment memory requirements in sparse MoE models.", basis: "The announcement reports total and active parameter counts but does not explain memory accounting."}
@@ -97,7 +97,7 @@ items:
     disposition: defer
     disposition_rationale: "Potential applied research case study; avoid generalizing from selected benchmark summaries."
   - id: mistral-5-nano-flash-2026-12:cybersecurity-and-refusal
-    kind: security
+    kind: claim
     summary: "The article claims strong defensive cyber performance for Nano and high malicious-request refusal rates for both models, referencing Cyber Index, CyberSecEval 4, StrongREJECT and JailbreakBench."
     locator: {type: section, value: "Committed to a safer frontier", label: "Cybersecurity and safeguards"}
     evidence: {kind: vendor-reported-safety-evaluations, confidence: unverified, scope: "Publisher summary of internal and external cyber/safety evaluations.", assumptions: [], limitations: ["Exact model versions, evaluation configurations, false-refusal trade-offs and full safety reports not inspected."]}
