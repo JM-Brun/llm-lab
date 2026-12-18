@@ -123,11 +123,7 @@ The MoE and inference explanations are **already covered** by the hybrid archite
 
 ## 7. Integration decision
 
-Register the release and preserve its claims with explicit vendor provenance. Retain the internal agentic-evaluation design as a potential case study. Defer learner-facing integration until:
-- model cards and technical configuration details are checked;
-- benchmark protocols and original third-party evaluations are inspected;
-- full license terms are reviewed;
-- existing MoE, inference-efficiency, evaluation and safety lessons are compared for actual complementarity.
+Register the release and preserve its claims with explicit vendor provenance. Retain the internal agentic-evaluation design as a potential case study. The targeted comparison found no justification for a new canonical MoE or inference lesson. Defer any learner-facing addition until model cards, benchmark protocols and full license terms have been checked.
 
 ## 8. Visual assets and rights
 
@@ -143,4 +139,4 @@ The source record, structured extraction and review are committed on the ingesti
 2. Verify the Mistral Ecosystem Open-Weight 5 license from its full text.
 3. Inspect original Surge AI, FrontierCode, CritPt, CVDP and Agentic CAD-QA protocols.
 4. Check exact model versions and benchmark conditions behind the cited comparisons.
-5. Compare the extraction against existing canonical MoE, inference-efficiency, agent evaluation and safety lessons before proposing content edits.
+5. If primary benchmark protocols become available, add a separate protocol-level comparison; do not reopen the already completed content-overlap review unless the canonical lessons change.
