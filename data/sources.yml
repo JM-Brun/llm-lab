@@ -11954,3 +11954,44 @@ sources:
       pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
       concepts: [in-context-learning, transformer-block, training-example]
       audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: mistral-5-nano-flash-2026-12
+    title: "Mistral 5. Nano and Flash"
+    creators: ["Mistral AI"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://mistral.ai/news/mistral-5/"
+    publisher: "Mistral AI"
+    publication_date: "2026-12-17"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: "Mistral Ecosystem Open-Weight 5", url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: architectures-mechanisms
+      secondary_themes: [inference-efficiency, scale-research]
+      tags: [topic:mixture-of-experts, topic:open-weight-models, method:benchmarking, application:agentic-coding, application:cybersecurity, application:scientific-reasoning]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, benchmark, experiment, security]
+      audiences: [practitioner, researcher, maintainer]
+    scan_status: partially-scanned
+    integration_status: not-reviewed
+    scan_history:
+      - accessed_at: "2026-12-18"
+        status: partially-scanned
+        inspected_scope:
+          - "Complete article text retrieved from the publisher website, including model specifications, benchmark descriptions, pricing and license summary."
+          - "Article page metadata and model-card summaries embedded in the page inspected."
+        limitations:
+          - "Original charts and embedded media were not inspected as original assets."
+          - "Linked model cards, weights, API documentation, benchmark protocols and full license text were not independently inspected."
+          - "Vendor-reported evaluations have not been independently reproduced."
+          - "Comments and external discussion were not inspected."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/mistral-5-nano-flash-2026-12.md]
