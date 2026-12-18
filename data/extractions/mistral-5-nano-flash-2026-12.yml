@@ -57,7 +57,7 @@ pedagogical_model:
 
 items:
   - id: mistral-5-nano-flash-2026-12:model-specifications
-    kind: architecture
+    kind: claim
     summary: "Mistral reports Nano at 95B total/7B active parameters and Flash at 422B total/24B active parameters; both are presented as sparse MoE models."
     locator: {type: section, value: "Introducing the NemoChonks; embedded model summaries", label: "Model specifications"}
     evidence: {kind: vendor-specification, confidence: unverified, scope: "Publisher announcement and embedded model summaries.", assumptions: [], limitations: ["Model cards and architecture details have not been independently checked."]}
