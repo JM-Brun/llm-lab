@@ -29,6 +29,8 @@ Suivre la [méthode de synthèse des sources](../source-synthesis-method.md). Co
 
 - [Réconciliation inter-pilotes des dépendances de sources](source-diversity-cross-pilot-reconciliation-2026-12-01.md) — comparaison des identités et chevauchements Q/K/V, attention à produit scalaire et tokenization, sans confondre citations, collections et associations.
 
+- [LLM evaluation — multi-source synthesis](llm-evaluation-sources-2026-12.md) — évaluation des LLM et applications : méthodes, juges, benchmarks, agents, incertitude et évaluation continue.
+
 ## Structure suggérée
 
 1. **Question et périmètre** — pages canoniques, prérequis et position dans le parcours.
