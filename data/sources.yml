@@ -12271,3 +12271,44 @@ sources:
       pages: []
       concepts: []
       audit_records: [docs/source-reviews/mistral-5-nano-flash-2026-12.md]
+
+  - id: monea-et-al-shared-memory-looped-transformers-2026
+    title: "The Surprising Effectiveness of Shared Memory in Looped Transformers"
+    creators: ["Giovanni Monea", "Keshav Ramji", "Yousef El-Kurdi", "Luis A. Lastras", "Yoav Artzi", "Nathan Godey", "Ramón Fernandez Astudillo"]
+    source_type: research-paper
+    identifiers: {arxiv: "2610.02383"}
+    canonical_url: "https://arxiv.org/abs/2610.02383"
+    publisher: "arXiv"
+    publication_date: "2026-10-01"
+    updated_date: null
+    language: en
+    version: "v1"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: inference-efficiency
+      secondary_themes: [architectures-mechanisms, training-dynamics]
+      tags: [topic:kv-cache, topic:transformer, method:recurrent-computation, method:memory-sharing]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [architecture, experiment, analysis]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    collections: []
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv abstract and metadata"
+          - "Complete IBM Research explainer published 16 December 2026"
+        limitations:
+          - "Full arXiv paper, appendices, code and checkpoints were not audited."
+          - "No experiments or implementation were reproduced."
+          - "IBM-reported throughput and memory results remain source-reported and configuration-specific."
+    related:
+      pages: []
+      concepts: []
+      audit_records: [docs/source-reviews/monea-et-al-shared-memory-looped-transformers-2026.md]
