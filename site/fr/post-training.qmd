@@ -10,7 +10,7 @@ lang: fr
 LLM-LAB-PAGE-MAP v1
 id: "fr/post-training"
 summary: "Explique le post-entraînement comme la même boucle d'entraînement appliquée à un modèle pré-entraîné avec d'autres données et d'autres cibles, et le distingue du prompting et de la récupération, qui modifient le contexte mais pas les paramètres."
-scope: "Distinguer pré-entraînement, fine-tuning supervisé sur des paires instruction-réponse, méthodes à préférences (RLHF avec modèle de récompense et optimisation directe des préférences) et adaptation économe en paramètres, au niveau des données, des cibles et des paramètres modifiés ; expliquer la sérialisation des conversations par des chat templates propres au modèle ; les opposer à l'apprentissage en contexte et à la génération augmentée par récupération. Les algorithmes (PPO, dérivation de l'objectif DPO), les recettes de modèles particuliers et l'évaluation du comportement d'un assistant sont hors périmètre."
+scope: "Distinguer pré-entraînement, pré-entraînement continu, fine-tuning supervisé, méthodes à préférences et adaptation économe en paramètres ; situer l’édition de connaissances et l’apprentissage continu sans les confondre avec une recette de SFT ; expliquer les chat templates ; opposer mises à jour paramétriques et informations injectées dans le contexte (ICL, RAG). Les dérivations algorithmiques, les recettes de modèles particuliers et l’évaluation complète d’un assistant restent hors périmètre."
 purpose: "Indiquer, pour chaque méthode d'adaptation, quelles données elle utilise, quels tokens contribuent à la loss, quels paramètres changent et ce qui reste fixe ; choisir entre modifier le contexte et modifier les paramètres."
 suggested_route:
   previous: null
@@ -101,6 +101,37 @@ Certaines méthodes laissent les paramètres intacts.
 - **« RLHF et DPO sont des noms interchangeables du fine-tuning. »** Elles utilisent des données de comparaison et des objectifs différents ; le SFT utilise des démonstrations.
 - **« Un modèle qui suit les instructions est donc véridique. »** Le post-entraînement oriente la distribution vers des sorties préférées ; il ne garantit pas l'exactitude factuelle. Voir les [limites des LLM](llm-limits.qmd).
 :::
+
+## Mettre à jour les connaissances du modèle : plusieurs opérations différentes
+
+Le post-entraînement n'est pas une opération unique. Il faut distinguer **ce que l'on veut faire apprendre**, **l'étendue du changement**, et **la manière dont le modèle sera maintenu dans le temps**.
+
+| Méthode | Ce qui est modifié | Usage typique | Risque ou limite centrale |
+|---|---|---|---|
+| **Pré-entraînement continu** (continued pretraining, DAPT/TAPT) | Les paramètres sont réentraînés sur du texte supplémentaire, souvent avec l'objectif de prédiction du token suivant | Adapter les régularités linguistiques et représentations à un domaine ou corpus récent | Déplacement de distribution, oubli de capacités antérieures, coût de réentraînement ; les gains dépendent du domaine et des tâches évaluées |
+| **SFT / fine-tuning** | Les paramètres sont ajustés sur des exemples annotés de tâches, d'instructions ou de comportements | Apprendre un format de réponse, une procédure ou un comportement ciblé | Imitation des exemples ; couverture et qualité des annotations ; régressions hors distribution |
+| **PEFT (LoRA, etc.)** | Seuls des paramètres ajoutés ou sélectionnés sont entraînés ; les poids de base restent gelés | Réduire le coût de stockage et d'adaptation, isoler plusieurs adaptations | Ce n'est pas un objectif d'apprentissage distinct : LoRA peut servir au SFT ou à d'autres objectifs ; peu de paramètres entraînés ne garantit pas l'absence de régression |
+| **Édition de connaissances** (model editing) | Une intervention ciblée modifie certains paramètres pour changer une association ou un fait | Corriger ou remplacer une information localisée sans réentraîner tout le modèle | Généralisation, cohérence des réponses longues, effets collatéraux et accumulation de modifications restent difficiles |
+| **Apprentissage continu** (continual learning) | Un processus répété intègre des données ou tâches successives en cherchant à préserver les acquis antérieurs | Maintenir un modèle face à une distribution qui évolue | L'oubli catastrophique et l'évaluation sur les anciennes tâches sont des difficultés centrales ; ce n'est pas une méthode unique |
+| **RAG / mémoire externe** | Les documents, index ou enregistrements externes sont mis à jour ; les paramètres du LLM restent fixes | Faits récents, vérifiables, traçables ou fréquemment modifiés | Dépend de la qualité du corpus, de la récupération, de la transmission et de l'utilisation du contexte |
+
+**Deux axes ne doivent pas être confondus.** LoRA décrit *quels paramètres* sont entraînés, pas *quel signal* les entraîne. L'apprentissage continu décrit une stratégie temporelle de maintien et d'acquisition, pas une loss particulière : il peut s'appuyer sur du pré-entraînement continu, du fine-tuning ou des modules spécialisés.
+
+Le pré-entraînement continu n'est pas simplement du SFT sur un gros corpus. Dans le premier cas, le modèle continue généralement à apprendre à prédire le token suivant sur du texte non annoté ; dans le second, il apprend à produire des réponses cibles ou à optimiser un signal de préférence. Gururangan et al. montrent des gains du pré-entraînement adaptatif au domaine et à la tâche dans les domaines et tâches étudiés ; cela ne démontre pas qu'il améliore uniformément toute capacité d'un LLM moderne ([Gururangan et al., ACL 2020](https://aclanthology.org/2020.acl-main.740/)).
+
+L'édition de connaissances vise une modification plus localisée que le fine-tuning classique. ROME modifie une association factuelle par une mise à jour de rang un de poids d'un module MLP, à partir d'une localisation causale étudiée sur des GPT autoregressifs ([Meng et al., NeurIPS 2022](https://arxiv.org/abs/2202.05262)). MEMIT étend cette approche à des éditions multiples en répartissant les mises à jour sur plusieurs couches ([Meng et al., ICLR 2023](https://arxiv.org/abs/2210.07229)). Ces résultats sont circonscrits aux architectures et protocoles étudiés ; ils ne démontrent pas que tout savoir factuel d'un LLM est localisé dans un MLP. Mais l'évaluation à grande échelle montre que l'enchaînement des éditions peut entraîner l'oubli de faits précédemment édités et une baisse des performances aval ([Gupta et al., Findings ACL 2024](https://aclanthology.org/2024.findings-acl.902/)). Une évaluation en génération longue révèle aussi des dérives factuelles et des problèmes de cohérence que des métriques sur les quelques tokens suivants peuvent manquer ([Rosati et al., NAACL 2024](https://aclanthology.org/2024.naacl-long.208/)).
+
+L'apprentissage continu ajoute une dimension temporelle : apprendre à partir de nouvelles données tout en préservant les capacités déjà acquises. L'oubli catastrophique est un problème central de ce champ, pas un effet garanti de chaque mise à jour ([Wang et al., TPAMI 2024](https://pubmed.ncbi.nlm.nih.gov/38407999/)). Il faut donc tester les nouvelles tâches **et** un échantillon représentatif des anciennes.
+
+### Choisir une opération selon le besoin
+
+- **Faits qui changent souvent et doivent rester vérifiables :** privilégier une source externe gouvernée et une récupération contrôlée ; mettre à jour les documents plutôt que réentraîner le modèle à chaque changement.
+- **Connaissances de domaine et régularités linguistiques absentes du modèle :** envisager le pré-entraînement continu, puis mesurer les gains et les régressions sur des tâches du domaine et hors domaine.
+- **Format, procédure ou comportement attendu :** évaluer d'abord le prompting et les exemples ; si cela ne suffit pas, envisager SFT, éventuellement avec LoRA.
+- **Correction factuelle isolée dans les paramètres :** l'édition de connaissances est une piste de recherche, pas une garantie opérationnelle de correction fiable.
+- **Flux de données ou tâches qui évoluent dans le temps :** concevoir un protocole d'apprentissage continu avec mémoire de référence, historique des versions et tests de non-régression.
+
+Une mise à jour paramétrique ne doit pas être considérée comme réussie parce que le modèle répète le fait ou le comportement sur un prompt. Il faut au minimum tester : paraphrases et formulations indirectes, faits voisins, cohérence en génération longue, anciennes capacités, robustesse hors domaine, résistance aux distracteurs, provenance, coût et latence. Pour une édition, ajouter la **localité** (les faits non ciblés restent-ils stables ?) et la **portabilité** (la modification survit-elle aux reformulations ?).
 
 ## Choisir entre contexte et paramètres
 
