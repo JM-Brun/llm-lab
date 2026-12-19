@@ -2,7 +2,7 @@
 
 **Review date:** 2026-12-19  
 **Source ID:** `monea-et-al-shared-memory-looped-transformers-2026`  
-**Status:** primary preprint abstract inspected; IBM Research explainer inspected in full; full paper and implementation not audited.
+**Status:** 26-page arXiv v1 PDF inspected, including architecture, main results, ablations, discussion and GPU decoding appendix; code/checkpoints not audited and no reproduction performed.
 
 ## Primary research
 
@@ -29,7 +29,7 @@ This is distinct from weight sharing alone. Weight reuse reduces parameter stora
 
 ## Reported evidence
 
-The arXiv abstract reports experiments on 150M–1B parameter models. With five recursions, the hybrid LPT reduces context memory by 76–79% relative to a same-size standard Transformer and lowers validation perplexity on FineWeb-Edu by 1.12–1.82. These are configuration-specific research results, not general deployment guarantees.
+The paper reports models of approximately 150M, 450M and 1B parameters, trained from scratch on FineWeb-Edu. At five recursions, **H-LPT** (the hybrid variant) uses 76–79% less context memory than a same-size standard Transformer and improves FineWeb-Edu validation perplexity by 1.12–1.82 points. This result belongs to H-LPT; it should not be attributed indiscriminately to the non-hybrid LPT.
 
 IBM's explainer reports:
 - two to nearly five times less context memory than standard looped Transformers in the reported experiments;
@@ -42,7 +42,7 @@ The throughput result depends on the tested hardware, workloads, batching and me
 
 The authors report that later recursions increasingly attend to shared memory rather than their own local caches. They propose that shared memory also acts as a **gradient highway**, providing a more direct route for gradients between later and earlier recursions. The abstract and IBM explainer describe ablation evidence consistent with this explanation.
 
-This is a source-specific mechanistic interpretation. The full paper, ablation design and implementation would need to be inspected before treating it as a general property of recurrent architectures.
+This is a source-specific mechanistic interpretation supported by gradient-path ablations on the tested models. The authors report that detaching the shared-KV gradient path raises perplexity and often prevents deeper models from training successfully. It should not be treated as a general property of recurrent architectures.
 
 ## LLM Lab implications
 
