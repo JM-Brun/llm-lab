@@ -1,5 +1,38 @@
 schema_version: 1
 source_id: bytebytego-evals-for-ai-engineers-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article-level description of the three diagnostic gaps and iterative workflow."]
+    inferred_elements: ["Learning outcomes and prerequisite assumptions are inferred."]
+  source_graph:
+    nodes:
+      - {id: data-understanding-gap, kind: diagnostic-category, description: "Failure to understand or represent the relevant application data.", locator: "Three gaps"}
+      - {id: specification-gap, kind: diagnostic-category, description: "Expected behavior is not specified precisely enough.", locator: "Three gaps"}
+      - {id: generalization-gap, kind: diagnostic-category, description: "Behavior does not generalize beyond observed examples.", locator: "Three gaps"}
+      - {id: iterative-evaluation, kind: workflow, description: "Analyze failures, measure them with evaluations, then improve the system.", locator: "Analyze-Measure-Improve"}
+    edges:
+      - {from: data-understanding-gap, type: "diagnosed-through", to: iterative-evaluation}
+      - {from: specification-gap, type: "diagnosed-through", to: iterative-evaluation}
+      - {from: generalization-gap, type: "diagnosed-through", to: iterative-evaluation}
+    interpretation: "Editorial reconstruction of a practitioner diagnostic framework, not an exhaustive taxonomy."
+  learning_outcomes:
+    - {status: inferred, outcome: "Classify an observed application failure using the three-gap heuristic.", basis: "The article's diagnostic framework."}
+    - {status: inferred, outcome: "Turn recurring failures into measurable evaluations.", basis: "Analyze-Measure-Improve workflow."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Basic LLM application workflow and error analysis.", basis: "The article assumes a deployed or prototyped application."}
+  teaching_route:
+    - {order: 1, section: "Three gaps", function: "diagnosis", moves: ["Classify a failure as a data, specification or generalization problem."]}
+    - {order: 2, section: "Analyze-Measure-Improve", function: "iteration", moves: ["Inspect failures, encode expectations and retest after changes."]}
+  pedagogical_strengths: ["Starts from concrete failures rather than from a metric catalogue."]
+  pedagogical_limits: ["The three categories can overlap and are not an exhaustive scientific taxonomy."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as a diagnostic heuristic at the start of the proposed LLM evaluation page."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
 items:
   - id: bytebytego-evals-for-ai-engineers-2026:three-gaps
     kind: mental-model
