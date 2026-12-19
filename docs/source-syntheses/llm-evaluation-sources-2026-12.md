@@ -38,7 +38,7 @@ The gap is therefore real, but it is a **new subject-specific deepening resource
 | [HELM](https://arxiv.org/abs/2211.09110) | Multidimensional evaluation across scenarios and metrics | Registered and extracted; partial primary-paper scan | Cite and use to explain coverage and limitations |
 | [MT-Bench / LLM-as-a-Judge](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html) | Human preference agreement and known judge biases | Registered and extracted; partial primary-paper scan | Cite; explain position, verbosity and qualified self-enhancement findings |
 | [HELMET](https://arxiv.org/abs/2410.02694) | Broad long-context evaluation beyond synthetic needle retrieval | Registered and extracted; partial primary-paper scan | Cite in context/RAG section |
-| [ARES](https://arxiv.org/abs/2311.09476) | RAG-specific evaluators and prediction-powered inference | Already registered and extracted as `saad-falcon-etal-ares-rag-evaluation-2024` | Reuse existing extraction and RAG page; no re-ingestion |
+| [ARES](https://arxiv.org/abs/2311.09476) | RAG-specific evaluators and prediction-powered inference | Already registered under its ACL Anthology publication and extracted as `saad-falcon-etal-ares-rag-evaluation-2024`; now assigned to this collection | Reuse existing extraction and RAG page; no re-ingestion |
 | [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | Practical dataset, grader, comparison and continuous-evaluation guidance | Registered and extracted as living documentation, accessed 2026-12-19 | Cite as operational guidance, not independent research evidence |
 
 ### Important distinctions to preserve
