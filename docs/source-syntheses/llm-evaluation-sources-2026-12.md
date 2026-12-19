@@ -1,6 +1,6 @@
 # LLM evaluation — multi-source synthesis (2026-12)
 
-**Status:** source comparison and page specification; not yet a published lesson.  
+**Status:** source comparison and page specification; bilingual lesson drafted on the feature branch, awaiting generated-navigation refresh and CI validation.  
 **Scope:** evaluation of language models and LLM-powered applications, including RAG and agents.  
 **Proposed destinations:** `site/fr/llm-evaluation.qmd`, `site/en/llm-evaluation.qmd` (deepening, not a main-path lesson).
 
@@ -66,7 +66,7 @@ The gap is therefore real, but it is a **new subject-specific deepening resource
 8. Evaluate complete systems: retrieval, grounding, tool calls, agent trajectories, safety, latency, throughput and cost.
 9. Close the loop: Analyze → Measure → Improve, versioned datasets, regression suites, production monitoring and controlled release.
 
-The page should teach a **measurement system**, not a catalogue of scores.
+The drafted FR/EN page teaches a **measurement system**, not a catalogue of scores. Its publication remains gated on synchronized generated navigation artifacts and passing CI.
 
 ## 5. Experiments and practice
 
@@ -121,7 +121,7 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 
 | Contribution | Extraction | Intended destination | Status |
 |---|---|---|---|
-| Evaluation families and measurement risks | `data/extractions/bytebytego-a-guide-to-llm-evals-2026.yml` | FR/EN LLM evaluation | Extracted; page not yet written |
+| Evaluation families and measurement risks | `data/extractions/bytebytego-a-guide-to-llm-evals-2026.yml` | FR/EN LLM evaluation | Extracted; bilingual page drafted, awaiting integration validation |
 | Three diagnostic gaps and iterative loop | `data/extractions/bytebytego-evals-for-ai-engineers-2026.yml` | FR/EN LLM evaluation | Extracted; page not yet written |
 | Outcome and trajectory | `data/extractions/bytebytego-uber-agent-evals-2026.yml` | FR/EN LLM evaluation | Extracted as case study |
 | Judge variability and cache | `data/extractions/bytebytego-airbnb-llm-eval-pipeline-2026.yml` | FR/EN LLM evaluation | Deferred pending technical audit |
@@ -132,4 +132,4 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 | HELMET long-context evaluation | \`data/extractions/yen-helmet-long-context-evaluation-2024.yml\` | FR/EN LLM evaluation | Extracted; cite for benchmark coverage limits |
 | OpenAI operational guidance | \`data/extractions/openai-evaluation-best-practices.yml\` | FR/EN LLM evaluation | Extracted; vendor documentation, not primary evidence |
 
-A source record and an extraction record document the inspected scope; neither implies that a lesson integration has been completed.
+A source record and an extraction record document the inspected scope; the bilingual lesson draft now exists on the feature branch. Its integration is not complete until the language switch, generated learning-map artifacts, and publication checks are synchronized.
