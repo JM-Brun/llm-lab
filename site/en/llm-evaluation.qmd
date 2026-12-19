@@ -89,6 +89,8 @@ Define annotations and criteria before comparing systems. Version examples, labe
 
 A public benchmark can support comparison, but repeated exposure encourages adaptation to the benchmark. Complement known benchmarks with task-specific cases and, where possible, a held-out set.
 
+HELM illustrates a multidimensional approach: combine several scenarios with criteria such as accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency. This matrix exposes trade-offs, but its scenarios remain a selected sample rather than exhaustive coverage. For long contexts, HELMET also shows why a strong result on a synthetic needle-in-a-haystack test is not enough to predict performance across diverse application tasks.
+
 ## 5. Choose a grader suited to the property {#choose-grader}
 
 | Method | Useful when… | Main limitation |
