@@ -7,14 +7,14 @@ pedagogical_model:
     inferred_elements: ["Learning outcomes and prerequisite assumptions are inferred."]
   source_graph:
     nodes:
-      - {id: data-understanding-gap, kind: diagnostic-category, description: "Failure to understand or represent the relevant application data.", locator: "Three gaps"}
-      - {id: specification-gap, kind: diagnostic-category, description: "Expected behavior is not specified precisely enough.", locator: "Three gaps"}
-      - {id: generalization-gap, kind: diagnostic-category, description: "Behavior does not generalize beyond observed examples.", locator: "Three gaps"}
-      - {id: iterative-evaluation, kind: workflow, description: "Analyze failures, measure them with evaluations, then improve the system.", locator: "Analyze-Measure-Improve"}
+      - {id: src-data-understanding-gap, kind: diagnostic-category, description: "Failure to understand or represent the relevant application data.", locator: "Three gaps"}
+      - {id: src-specification-gap, kind: diagnostic-category, description: "Expected behavior is not specified precisely enough.", locator: "Three gaps"}
+      - {id: src-generalization-gap, kind: diagnostic-category, description: "Behavior does not generalize beyond observed examples.", locator: "Three gaps"}
+      - {id: src-iterative-evaluation, kind: workflow, description: "Analyze failures, measure them with evaluations, then improve the system.", locator: "Analyze-Measure-Improve"}
     edges:
-      - {from: data-understanding-gap, type: "diagnosed-through", to: iterative-evaluation}
-      - {from: specification-gap, type: "diagnosed-through", to: iterative-evaluation}
-      - {from: generalization-gap, type: "diagnosed-through", to: iterative-evaluation}
+      - {from: src-data-understanding-gap, type: "diagnosed-through", to: src-iterative-evaluation}
+      - {from: src-specification-gap, type: "diagnosed-through", to: src-iterative-evaluation}
+      - {from: src-generalization-gap, type: "diagnosed-through", to: src-iterative-evaluation}
     interpretation: "Editorial reconstruction of a practitioner diagnostic framework, not an exhaustive taxonomy."
   learning_outcomes:
     - {status: inferred, outcome: "Classify an observed application failure using the three-gap heuristic.", basis: "The article's diagnostic framework."}
