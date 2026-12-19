@@ -7,12 +7,12 @@ pedagogical_model:
     inferred_elements: ["Prerequisites and learning outcomes are inferred from the case-study framing."]
   source_graph:
     nodes:
-      - {id: agent-run, kind: execution, description: "A completed agent task with recorded actions and tool calls.", locator: "Agent evaluation"}
-      - {id: final-outcome, kind: evaluation-target, description: "Whether the final task result satisfies the task objective.", locator: "Outcome evaluation"}
-      - {id: execution-trajectory, kind: evaluation-target, description: "The sequence of intermediate decisions, tool calls and actions.", locator: "Trajectory evaluation"}
+      - {id: src-agent-run, kind: execution, description: "A completed agent task with recorded actions and tool calls.", locator: "Agent evaluation"}
+      - {id: src-final-outcome, kind: evaluation-target, description: "Whether the final task result satisfies the task objective.", locator: "Outcome evaluation"}
+      - {id: src-execution-trajectory, kind: evaluation-target, description: "The sequence of intermediate decisions, tool calls and actions.", locator: "Trajectory evaluation"}
     edges:
-      - {from: agent-run, type: "produces", to: final-outcome}
-      - {from: agent-run, type: "has-trace", to: execution-trajectory}
+      - {from: src-agent-run, type: "produces", to: src-final-outcome}
+      - {from: src-agent-run, type: "has-trace", to: src-execution-trajectory}
     interpretation: "Editorial reconstruction of a production case study; trajectory criteria remain task-specific."
   learning_outcomes:
     - {status: inferred, outcome: "Explain why final-answer scoring may be insufficient for tool-using agents.", basis: "Outcome and trajectory distinction."}
