@@ -18,6 +18,22 @@ def test_training_is_deterministic_and_learns_replayable_merges() -> None:
     assert first.decode(first.encode("abab")) == "abab"
 
 
+def test_pair_ties_use_lexicographic_byte_order() -> None:
+    tokenizer = ByteLevelBPETokenizer.train(
+        ["ab", "ba"], max_vocab_size=257, min_frequency=1
+    )
+
+    assert tokenizer.merges == ((b"a", b"b"),)
+
+
+def test_pairs_below_minimum_frequency_are_not_merged() -> None:
+    tokenizer = ByteLevelBPETokenizer.train(
+        ["ab"], max_vocab_size=257, min_frequency=2
+    )
+
+    assert tokenizer.merges == ()
+
+
 def test_base_vocabulary_covers_all_256_byte_values() -> None:
     tokenizer = ByteLevelBPETokenizer.train([], max_vocab_size=256)
 
