@@ -12271,3 +12271,162 @@ sources:
       pages: []
       concepts: []
       audit_records: [docs/source-reviews/mistral-5-nano-flash-2026-12.md]
+
+  - id: bytebytego-a-guide-to-llm-evals-2026
+    title: "A Guide to LLM Evals"
+    creators: ["ByteByteGo"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://blog.bytebytego.com/p/a-guide-to-llm-evals"
+    publisher: "ByteByteGo"
+    publication_date: "2026-01-12"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [scale-research]
+      tags: [topic:llm-evaluation, topic:benchmarking, method:llm-as-judge]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [method, benchmark, pedagogy]
+      audiences: [learner, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "Article structure and main discussion of evaluation challenges, automatic/human/benchmark-based evaluation, metrics, datasets, contamination, uncertainty and iteration."
+          - "Compared against the existing bilingual experimental-evaluation exercise and the ARES extraction already present in the repository."
+        limitations:
+          - "This is a practitioner-oriented overview, not a primary research source or a complete treatment of measurement validity."
+          - "Individual benchmark definitions, judge reliability and statistical recommendations require primary-source verification before technical integration."
+          - "Figures and embedded assets were not inspected for reuse; retain link-only handling."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation, fr/experimental-evaluation, en/experimental-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
+  - id: bytebytego-evals-for-ai-engineers-2026
+    title: "Evals for AI Engineers"
+    creators: ["ByteByteGo"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://blog.bytebytego.com/p/evals-for-ai-engineers"
+    publisher: "ByteByteGo"
+    publication_date: "2026-11-18"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [scale-research]
+      tags: [topic:llm-evaluation, topic:error-analysis, method:continuous-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [method, pedagogy]
+      audiences: [learner, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "Article-level framework: comprehension, specification and generalization gaps; Analyze-Measure-Improve cycle."
+          - "Compared against the existing evaluation exercise and proposed LLM-specific evaluation scope."
+        limitations:
+          - "The article is an excerpt/republication of practitioner material; the full book and underlying examples were not audited."
+          - "The three-gap framework is a diagnostic lens, not a validated exhaustive taxonomy of all LLM application failures."
+          - "Figures and embedded assets were not inspected for reuse; retain link-only handling."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
+  - id: bytebytego-uber-agent-evals-2026
+    title: "How Uber Evaluates a Million Agentic Skill Calls Every Month"
+    creators: ["ByteByteGo"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic"
+    publisher: "ByteByteGo"
+    publication_date: "2026-12-16"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [inference-efficiency]
+      tags: [topic:agent-evaluation, topic:llm-evaluation, method:ablation]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [method, experiment, case-study]
+      audiences: [practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "Article-level description of outcome and trajectory evaluation, production traces, ablations and operational dimensions."
+        limitations:
+          - "The article's exact sampling proportions and implementation details are organization-specific and must not be generalized as a standard protocol."
+          - "Underlying production data, annotation process and evaluation code were not independently inspected."
+          - "Figures and embedded assets were not inspected for reuse; retain link-only handling."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
+  - id: bytebytego-airbnb-llm-eval-pipeline-2026
+    title: "Airbnb's Same-Day Bug Fix Pipeline for Prod LLMs"
+    creators: ["ByteByteGo"]
+    source_type: blog
+    identifiers: {}
+    canonical_url: "https://blog.bytebytego.com/p/airbnbs-same-day-bug-fix-pipeline"
+    publisher: "ByteByteGo"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: [inference-efficiency]
+      tags: [topic:llm-evaluation, topic:regression-testing, method:continuous-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [method, implementation, case-study]
+      audiences: [practitioner, researcher, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "Article-level description of judge variability, reference/evaluation caching, regression tests and production bug-fix workflow."
+        limitations:
+          - "Publication metadata and full article details were not independently verified in this pass."
+          - "Reported operational effects and implementation choices remain case-specific and have not been independently reproduced."
+          - "Figures and embedded assets were not inspected for reuse; retain link-only handling."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
