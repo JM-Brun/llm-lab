@@ -145,7 +145,7 @@ The source record, structured extraction and review are committed on the ingesti
 
 Both official Hugging Face model cards and Mistral's model documentation were inspected after the initial article review.
 
-### Model configuration and architecture disclosed by the cards
+### Model configuration and architecture disclosed by the cards and official serving repository
 
 | Property | Nano Preview | Flash Preview |
 |---|---:|---:|
@@ -155,11 +155,13 @@ Both official Hugging Face model cards and Mistral's model documentation were in
 | Input/output modalities | Text + image / text | Text + image / text |
 | Tokenizer | n4-v6, ~262K vocabulary | n4-v6, ~262K vocabulary |
 | Reasoning effort | Low / High / Max (High default) | Low / High / Max (High default) |
-| Published serving hardware | 1x H100 or H200 | 8x H100, 4x H200, 2x B200 or 2x B300 |
+| Checkpoint size (official serving repo) | ~58 GiB MXFP4 | ~241 GiB MXFP4 |
+| Reference hardware (official serving repo) | 1x H100/H200 or 1x Blackwell | 8x H100, 4x H200, 2x minimum / 4x recommended Blackwell |
+| Serving parallelism | TP=1 | TP=8 on H100, TP=4 on H200/4x Blackwell, TP=2 minimum on 2x Blackwell |
 
 The cards describe both models as pretrained from scratch with no base model, using a two-phase 70/30 data curriculum; Nano reports 21T training tokens and Flash reports 30T tokens, both at sequence length 8,192. Flash additionally discloses a pretraining mix of 91.31% Mistral data and 8.69% NVIDIA data. Both use a hybrid architecture with 512 routed experts, top-10 expert selection, a shared expert, shortcut MoE, multi-token prediction (MTP), and a GDP linear-attention hybrid. The reported depth differs: 72 sublayers for Nano and 92 for Flash. The cards state MXFP8 training precision; Nano's checkpoint is listed as MXFP4, while its hardware line specifies H100/H200 (FP8). Flash's card does not provide a matching single precision field in the specification table. These distinctions must not be collapsed into one generic "model precision" value.
 
-The model cards recommend Mistral's maintained vLLM fork, which includes model implementations, quantization and sparse-attention kernels, and Mistral-specific tokenizer/reasoning/tool-call parsers. The serving examples enable a 1,048,576-token context and three-token MTP speculative decoding. Flash's example uses tensor parallelism of four and a distributed loader; Nano's example is single-GPU. This makes the deployment claim more concrete, but does not replace measurement of memory headroom, throughput, latency, concurrency or cost under a stated workload.
+The model cards recommend Mistral's maintained vLLM fork. Its official README reports approximate MXFP4 checkpoint sizes of 58 GiB for Nano and 241 GiB for Flash. The README lists Nano at one Hopper or Blackwell GPU (TP=1), and Flash at 8x H100, 4x H200, or 2x minimum / 4x recommended Blackwell GPUs. It describes a hybrid GDP + sparse-MQA design, 512 routed experts (10 active plus one shared), and built-in three-token MTP. It also documents an FP8 KV-cache default and provides illustrative full-context concurrency figures on GB300. These are reference implementation claims, not independently measured production SLAs; actual memory headroom, throughput, latency, concurrency and cost still depend on serving settings and workload.
 
 ### Benchmark evidence clarified by the cards
 
@@ -185,3 +187,6 @@ The cards provide enough architecture and serving detail for a richer dated case
 ### License text verification record
 
 Primary license source: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md (official Mistral model repository). The file is shared by the Nano and Flash repositories as the named Mistral 5 license. Its exact operative conditions are summarized above. This review records the text but does not provide legal advice.
+
+
+The official serving implementation also resolves the approximate checkpoint-storage question: it reports ~58 GiB for Nano and ~241 GiB for Flash in MXFP4. This is the weight checkpoint footprint, not the complete runtime memory budget. Its README says the default KV cache is FP8 and gives example full-context concurrency on GB300; those figures are hardware- and configuration-specific and should not be generalized to other accelerators or workloads. Source: https://github.com/mistral/Mistral5-NemoChonk-Preview.
