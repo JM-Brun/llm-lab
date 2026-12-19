@@ -112,7 +112,7 @@ Sa validation peut examiner :
 - **Le biais de longueur ou de style** : favorise-t-il les réponses longues, structurées ou affirmatives indépendamment de leur exactitude ?
 - **La stabilité** : le prompt, la version du juge ou les références changent-ils le score ?
 
-Les études sur LLM-as-a-judge documentent notamment des biais de position, de verbosité et d'auto-préférence. Une validation sur un échantillon annoté par des humains permet d'estimer certains désaccords ; elle ne garantit pas que le juge sera fiable dans un autre domaine ou après un changement de distribution.
+Les études sur LLM-as-a-judge documentent notamment des biais de position et de verbosité. Elles examinent aussi l'auto-préférence, mais les résultats sur ce dernier phénomène sont plus nuancés et dépendent des modèles et du protocole. Une validation sur un échantillon annoté par des humains permet d'estimer certains désaccords ; elle ne garantit pas que le juge sera fiable dans un autre domaine ou après un changement de distribution.
 
 La similarité sémantique n'est pas une mesure de factualité. Deux réponses peuvent être proches lexicalement tout en différant sur un fait essentiel ; deux formulations très différentes peuvent exprimer la même réponse correcte.
 
