@@ -12288,7 +12288,7 @@ sources:
     reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
     classification:
       primary_theme: inference-efficiency
-      secondary_themes: [architectures-mechanisms, training-dynamics]
+      secondary_themes: [architectures-mechanisms, probabilistic-foundations-training]
       tags: [topic:kv-cache, topic:transformer, method:recurrent-computation, method:memory-sharing]
       concept_ids: []
     metadata:
