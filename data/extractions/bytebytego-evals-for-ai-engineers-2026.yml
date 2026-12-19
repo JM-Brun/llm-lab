@@ -97,5 +97,15 @@ items:
       pages: [fr/llm-evaluation, en/llm-evaluation]
       concepts: []
       route_ids: []
+    pedagogical_assessment:
+      learner_question: "How should an evaluation process continue after the first benchmark run?"
+      explanatory_lens: "A recurring cycle from failure analysis to measurement and controlled improvement."
+      teaching_form: [workflow, process-loop]
+      novelty: {level: moderate, rationale: "The sequence is concise but does not include all production safeguards."}
+      complementarity: {level: high, rationale: "It connects the diagnostic framework to continuous evaluation."}
+      pedagogical_value: {level: high, rationale: "It turns evaluation into an iterative engineering practice."}
+      applicability: {level: high, rationale: "Directly useful for LLM application development."}
+      redundancy: {level: moderate, rationale: "Regression and reproducibility appear in existing general methodology material, but the LLM loop is not described."}
+      evidence_quality: {level: moderate, rationale: "Practitioner workflow; not a controlled comparative result."}
     disposition: integrate
     disposition_rationale: "Use as the operational loop, expanded to include regression and production monitoring."
