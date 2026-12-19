@@ -75,8 +75,10 @@ class ByteLevelBPETokenizer:
             normalized_merges.append((merge[0], merge[1]))
         self.merges = tuple(normalized_merges)
 
-        if isinstance(special_tokens, str) or not all(
-            isinstance(token, str) and token for token in special_tokens
+        if (
+            isinstance(special_tokens, str)
+            or not isinstance(special_tokens, Sequence)
+            or not all(isinstance(token, str) and token for token in special_tokens)
         ):
             raise ValueError("special token spellings must be non-empty strings")
         self.special_tokens = tuple(special_tokens)
@@ -126,6 +128,8 @@ class ByteLevelBPETokenizer:
         if min_frequency < 1:
             raise ValueError("min_frequency must be a positive integer")
 
+        if isinstance(corpus, str):
+            raise TypeError("corpus must be an iterable of documents, not one string")
         texts = list(corpus)
         if any(not isinstance(text, str) for text in texts):
             raise TypeError("corpus must contain only strings")
