@@ -734,6 +734,7 @@ website:
 
                     - fr/llm-evolution.qmd
                     - fr/jepa-platonic-representation.qmd
+                    - fr/llm-evaluation.qmd
             - section: "Outils mathématiques et géométrie"
               contents:
                 - fr/embeddings-deep-dive.qmd
@@ -1023,6 +1024,7 @@ website:
 
                     - en/llm-evolution.qmd
                     - en/jepa-platonic-representation.qmd
+                    - en/llm-evaluation.qmd
             - section: "Mathematical tools and geometry"
               contents:
                 - en/embeddings-deep-dive.qmd
