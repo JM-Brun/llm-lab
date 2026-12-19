@@ -1,5 +1,35 @@
 schema_version: 1
 source_id: bytebytego-uber-agent-evals-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article-level description of agent evaluation outcomes and execution traces."]
+    inferred_elements: ["Prerequisites and learning outcomes are inferred from the case-study framing."]
+  source_graph:
+    nodes:
+      - {id: agent-run, kind: execution, description: "A completed agent task with recorded actions and tool calls.", locator: "Agent evaluation"}
+      - {id: final-outcome, kind: evaluation-target, description: "Whether the final task result satisfies the task objective.", locator: "Outcome evaluation"}
+      - {id: execution-trajectory, kind: evaluation-target, description: "The sequence of intermediate decisions, tool calls and actions.", locator: "Trajectory evaluation"}
+    edges:
+      - {from: agent-run, type: "produces", to: final-outcome}
+      - {from: agent-run, type: "has-trace", to: execution-trajectory}
+    interpretation: "Editorial reconstruction of a production case study; trajectory criteria remain task-specific."
+  learning_outcomes:
+    - {status: inferred, outcome: "Explain why final-answer scoring may be insufficient for tool-using agents.", basis: "Outcome and trajectory distinction."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Agent loop, tool use and execution traces.", basis: "The article concerns agentic skill calls."}
+  teaching_route:
+    - {order: 1, section: "Agent evaluation", function: "case-motivation", moves: ["Show why an agent's final answer does not expose all intermediate behavior."]}
+    - {order: 2, section: "Outcome and trajectory", function: "evaluation-contrast", moves: ["Separate task success from process quality."]}
+  pedagogical_strengths: ["Makes intermediate actions and tool use observable evaluation targets."]
+  pedagogical_limits: ["The case's scoring rules and sampling choices are organization-specific."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as an agent-evaluation case study, not as a universal protocol."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
 items:
   - id: bytebytego-uber-agent-evals-2026:outcome-and-trajectory
     kind: method
