@@ -7,14 +7,14 @@ pedagogical_model:
     inferred_elements: ["The instructional sequence is inferred from the article summary."]
   source_graph:
     nodes:
-      - {id: evaluated-system, kind: system, description: "The production LLM application being changed.", locator: "Production pipeline"}
-      - {id: evaluator, kind: measurement, description: "The judge or evaluation process producing scores.", locator: "Judge variability"}
-      - {id: reference-set, kind: dataset, description: "Cached or versioned reference material used during evaluation.", locator: "Evaluation references"}
-      - {id: regression-check, kind: test, description: "A check intended to detect behavioral regressions after a fix.", locator: "Bug-fix workflow"}
+      - {id: src-evaluated-system, kind: system, description: "The production LLM application being changed.", locator: "Production pipeline"}
+      - {id: src-evaluator, kind: measurement, description: "The judge or evaluation process producing scores.", locator: "Judge variability"}
+      - {id: src-reference-set, kind: dataset, description: "Cached or versioned reference material used during evaluation.", locator: "Evaluation references"}
+      - {id: src-regression-check, kind: test, description: "A check intended to detect behavioral regressions after a fix.", locator: "Bug-fix workflow"}
     edges:
-      - {from: evaluated-system, type: "measured-by", to: evaluator}
-      - {from: reference-set, type: "conditions", to: evaluator}
-      - {from: regression-check, type: "checks-change-to", to: evaluated-system}
+      - {from: src-evaluated-system, type: "measured-by", to: src-evaluator}
+      - {from: src-reference-set, type: "conditions", to: src-evaluator}
+      - {from: src-regression-check, type: "checks-change-to", to: src-evaluated-system}
     interpretation: "Partial editorial reconstruction; technical details remain unverified and are not treated as implementation guidance."
   learning_outcomes:
     - {status: inferred, outcome: "Recognize that evaluation infrastructure can itself introduce variability.", basis: "Article-level discussion of judge variability."}
