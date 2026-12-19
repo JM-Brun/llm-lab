@@ -1,0 +1,195 @@
+---
+title: "Evaluating LLMs and their applications"
+subtitle: "Building valid, interpretable, and reproducible measurements"
+description-meta: "Evaluation methods for LLMs, RAG applications, and agents: target definition, datasets, metrics, graders, uncertainty, and continuous evaluation."
+lang: en
+keywords: ["type:deep-dive", "destination:deepen", "topic:llm-evaluation", "level:advanced", "language:en", "status:published"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "en/llm-evaluation"
+summary: "Presents a method for evaluating an LLM or an application that uses one, distinguishing the target quality, data, graders, uncertainty, and end-to-end system behavior."
+scope: "Define an evaluation target; build a representative dataset; distinguish metrics, benchmarks and graders; compare deterministic tests, human judges, LLM judges and verifiers; validate graders; measure uncertainty sources; evaluate RAG and agents; organize continuous evaluation. General statistical protocols remain covered in the experimental-evaluation exercise."
+domain: "scale-research"
+purpose: "Enable readers to design and interpret an evaluation suited to a task without confusing an observed score with overall quality or a model with the application system."
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: ["en/deepen"]
+  children: []
+related: ["en/experimental-evaluation", "en/rag-memory-boundaries", "en/post-training", "en/generation", "en/context-engineering"]
+tags: ["type:deep-dive", "destination:deepen", "topic:llm-evaluation", "level:advanced", "language:en", "status:published"]
+-->
+
+::: {.chapter-lead}
+Evaluating an LLM is not about finding **the highest score**. First define what the system must achieve, under which conditions, and for which target population of use. The resulting score is only a partial measurement, produced by a dataset and a grader that may themselves be biased or unstable.
+:::
+
+## 1. What exactly is being evaluated? {#what-is-evaluated}
+
+Three objects must be distinguished.
+
+- **The model:** its outputs for given inputs, without necessarily including the tools or application around it.
+- **The LLM application:** the model, prompts, context, data, retrievers, tools, and orchestration logic.
+- **The agent:** an application whose behavior includes successive decisions and actions, possibly with tool calls and control loops.
+
+A model may pass a benchmark while failing in a poorly configured application. An application may produce a good answer because retrieval is reliable even when the model alone would not have that information.
+
+Four commonly conflated objects should also be separated:
+
+| Object | Role |
+|---|---|
+| **Dataset** | Cases, inputs, and possibly annotations used for evaluation |
+| **Benchmark** | A dataset combined with a protocol, conditions, and comparison rules |
+| **Metric** | A function that summarizes a measured property |
+| **Grader** | A procedure that assigns a judgment, label, or score to an output |
+
+A benchmark is not a metric, and a score never describes the entire quality of a system by itself.
+
+## 2. Define the target before choosing a metric {#define-target}
+
+Start by specifying:
+
+1. **The task:** answer, summarize, extract, classify, retrieve documents, call a tool, or complete a sequence of actions.
+2. **The target population:** users, languages, domains, query types, and input distribution.
+3. **Operating conditions:** available context, permitted tools, time and cost constraints, and environment.
+4. **Success criteria:** accuracy, source faithfulness, usefulness, completeness, safety, format compliance, or successful action.
+5. **Failure costs:** a factual error, unjustified refusal, data leak, and unnecessary tool call have different consequences.
+
+A valid evaluation measures a property defined within this frame. An easy-to-compute metric does not become relevant merely because it is reproducible.
+
+## 3. Start from observed failures {#diagnose-errors}
+
+The practical Analyze → Measure → Improve framework suggests three diagnostic questions:
+
+- **Data understanding:** does the system have the right information and interpret it correctly?
+- **Specification:** are expectations precise enough to distinguish acceptable from incorrect behavior?
+- **Generalization:** does behavior remain valid on cases different from those already observed?
+
+These three gaps are a heuristic, not an exhaustive taxonomy; they are not necessarily mutually exclusive. A failure may involve several causes.
+
+Error analysis should precede metric selection: group failures by type, inspect inputs and traces, then decide which property needs to be measured. Otherwise, a team may optimize a score that does not address the actual problem.
+
+## 4. Build a representative evaluation dataset {#evaluation-dataset}
+
+A good evaluation set is not simply a large number of examples.
+
+It should cover:
+- common uses and difficult cases;
+- the languages, domains, and user profiles actually targeted;
+- ambiguous, incomplete, or adversarial inputs;
+- refusal, safety, and missing-information cases;
+- successful cases and different types of failure.
+
+Define annotations and criteria before comparing systems. Version examples, labels, instructions, exclusions, and partitions.
+
+**Contamination and leakage are not synonyms.** Contamination includes overlap between evaluation data and a model's pretraining or training data. Leakage can also be introduced by the downstream protocol: test examples used to tune a prompt, select a model, or adjust a rule. A clean split does not prove that the examples were absent during pretraining.
+
+A public benchmark can support comparison, but repeated exposure encourages adaptation to the benchmark. Complement known benchmarks with task-specific cases and, where possible, a held-out set.
+
+## 5. Choose a grader suited to the property {#choose-grader}
+
+| Method | Useful when… | Main limitation |
+|---|---|---|
+| **Deterministic tests** | An output or property can be checked by an explicit rule: valid JSON, calculation, code test | They measure only what the tests encode |
+| **Reference-based metrics** | A reliable reference exists and similarity of form or content is relevant | A different answer may be correct; similarity proves neither truth nor faithfulness |
+| **Human evaluation** | Judgment requires expertise, context, or multidimensional assessment | Cost, annotator disagreement, and ambiguous instructions |
+| **LLM judge** | Textual judgments are needed at scale | Bias, variability, prompt sensitivity, and disagreement with humans |
+| **External verifier** | A property can be checked by an independent system: execution, calculation, or formal proof | Its guarantee is limited to the property actually checked |
+
+The choice depends on the task. For structured extraction, a schema and tests may be more reliable than a general-purpose judge. For an explanatory answer, a human rubric or validated LLM judge may be necessary. For a mathematical problem, a verifier may check the result without judging the pedagogical quality of the proof.
+
+## 6. Validate graders, not only models {#validate-graders}
+
+An LLM judge is a measurement instrument, not ground truth.
+
+Validation can examine:
+- **Human agreement:** how closely do its judgments match high-quality human annotations?
+- **Consistency:** does it judge the same answer similarly under equivalent conditions?
+- **Position bias:** does it more often prefer the first answer in a pairwise comparison?
+- **Length or style bias:** does it favor longer, structured, or assertive answers independently of correctness?
+- **Stability:** do the prompt, judge version, or reference materials change the score?
+
+Research on LLM-as-a-judge documents position, verbosity, and self-enhancement biases. Validation against a human-annotated sample can estimate some disagreements; it does not guarantee that the judge will remain reliable in another domain or after distribution shift.
+
+Semantic similarity is not a factuality metric. Two answers can be lexically similar yet differ on a crucial fact; two very different formulations can express the same correct answer.
+
+## 7. Separate sources of uncertainty {#uncertainty}
+
+An observed score can vary for several reasons:
+
+1. **Generation variability:** the model produces different valid or invalid outputs for the same input.
+2. **Grader variability:** the evaluator does not always assign the same judgment to a fixed output.
+3. **Sampling uncertainty:** the test set is only a sample from the target population of use.
+
+These sources require different controls. Repeated generations inform the first; repeated or validated grading informs the second; larger or better-sampled test sets inform the third.
+
+To compare two systems, use the same cases where possible and examine paired differences. Uncertainty intervals and resampling must respect the independent units in the target: queries, users, documents, or groups, depending on deployment. The [Experimental evaluation](experimental-evaluation.qmd) exercise develops estimands, dependence, model selection, and statistical uncertainty in more detail.
+
+## 8. Evaluate RAG systems and agents {#system-evaluation}
+
+### RAG: locate the source of failure
+
+For a RAG system, retrieval quality and answer quality must be distinguished. ARES separates three dimensions:
+- **Context relevance:** are the retrieved passages useful for the question?
+- **Answer faithfulness:** is the answer supported by the supplied context?
+- **Answer relevance:** does it answer the question?
+
+These dimensions help locate failures, but grader quality still needs validation. See [RAG, memory, and context transmission](rag-memory-boundaries.qmd), which already presents ARES and grader validation.
+
+### Agents: outcome and trajectory
+
+For an agent, the final answer does not necessarily reveal execution quality. It may reach the correct result through an unnecessary or risky action, or fail despite a reasonable trajectory.
+
+Distinguish:
+- **Outcome:** does the final result satisfy the objective?
+- **Trajectory:** were intermediate decisions, tool calls, and actions appropriate?
+
+Trajectory criteria must be task-specific. Fewer steps are not automatically better; a longer process may be necessary to verify information or respect a constraint.
+
+Complete systems may also be evaluated on latency, throughput, cost, and safety. These operational dimensions complement answer quality; they do not replace it.
+
+## 9. Organize a continuous evaluation loop {#continuous-evaluation}
+
+The loop can be summarized as follows:
+
+1. Collect usage traces and feedback.
+2. Analyze failures and identify possible causes.
+3. Define measurable criteria for important failure types.
+4. Build and version an evaluation set.
+5. Measure the model and system, then compare them with baselines.
+6. Improve prompts, data, tools, or the model.
+7. Run regression tests before a controlled release.
+8. Monitor production results and revise the evaluation set.
+
+Compare every change against a stable baseline. Preserve versions of the model, prompts, datasets, judges, and rules. A change in the judge can change scores even when the evaluated system has not changed; caching can improve reproducibility, but must be versioned and invalidated when references become stale.
+
+The goal is not to maximize a score indefinitely. It is to reduce failures that matter for the task without degrading other required properties.
+
+## 10. Key takeaways {#summary}
+
+- Define the task, population, and criteria before choosing a metric.
+- A dataset, benchmark, metric, and grader are distinct objects.
+- No grader—human, automatic, or LLM—is reliable outside its validated scope.
+- Separate generation variability, grader variability, and sampling uncertainty.
+- For RAG and agents, evaluate intermediate steps as well as final outcomes when the task requires it.
+- Useful evaluation is versioned, reproducible, and connected to an improvement decision.
+
+## Further reading
+
+- [HELM — Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110) — a multidimensional framework and evaluation scenarios.
+- [MT-Bench and LLM-as-a-Judge](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html) — agreement with human preferences and judge biases.
+- [HELMET](https://arxiv.org/abs/2410.02694) — evaluation of models on long-context tasks.
+- [ARES](https://arxiv.org/abs/2311.09476) — RAG evaluation and prediction-powered inference.
+- [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) — operational guidance.
+- [ByteByteGo — A Guide to LLM Evals](https://blog.bytebytego.com/p/a-guide-to-llm-evals) — introductory overview.
+- [ByteByteGo — Evals for AI Engineers](https://blog.bytebytego.com/p/evals-for-ai-engineers) — diagnostic framework.
+- [ByteByteGo — Uber agent evaluation](https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic) — agent trajectory case study.
+
+This page treats evaluation as a measurement discipline. It is not a benchmark and reports no LLM Lab experimental score.
+
+::: {.language-switch}
+**Language:** [Français](../fr/llm-evaluation.qmd) · [English](llm-evaluation.qmd)
+:::
