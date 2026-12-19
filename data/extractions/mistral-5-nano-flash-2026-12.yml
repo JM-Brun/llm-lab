@@ -167,5 +167,12 @@ model_card_evidence:
     qualification: "Preliminary model-card claim; external red teaming ongoing; not a measure of defensive-task coverage or false refusals."
   license:
     summary: "Separate agreement required for Model-as-a-Service operators or organizations above USD 1B annual revenue; third-party rights restrictions apply."
-    full_text_reviewed: false
-    status: partial
+    full_text_reviewed: true
+    status: reviewed
+    key_conditions:
+      - "Attribution and copyright notice must be retained."
+      - "Separate commercial agreement required for a Model-as-a-Service operator or aggregate licensee/affiliate revenue above USD 1B over any consecutive 12 months."
+      - "Temporary internal testing/evaluation/benchmarking without third-party access is excluded from the commercial-agreement trigger."
+      - "Mistral-hosted product use is subject to Mistral's official product terms."
+      - "As-is disclaimer; no warranties or liability."
+    model_as_a_service_definition: "Third-party access for inference or post-training with meaningful control over inputs, parameters or training data; excludes narrowly embedded end-user features/harnesses and mere request relaying."
