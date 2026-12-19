@@ -1,0 +1,44 @@
+schema_version: 1
+source_id: bytebytego-uber-agent-evals-2026
+items:
+  - id: bytebytego-uber-agent-evals-2026:outcome-and-trajectory
+    kind: method
+    summary: "The case distinguishes evaluation of an agent's final outcome from evaluation of its execution trajectory, including intermediate tool choices and actions."
+    locator: {type: section, value: "Outcome and trajectory evaluation", label: "Agent evaluation"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's description of Uber's agent-skill evaluation approach."
+      assumptions: []
+      limitations:
+        - "The case-specific rubric and instrumentation are not a universal definition of a good trajectory."
+        - "A trajectory can be inefficient yet successful, or follow a plausible path and still fail; outcome and process criteria need separate justification."
+    technical_assessment:
+      status: qualified
+      rationale: "The distinction is important for agentic systems, but trajectory grading must be task-specific and avoid rewarding unnecessary steps."
+      corroborating_sources: ["https://arxiv.org/abs/2211.09110"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:agent-evaluation, topic:tool-use, topic:llm-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Is a correct final answer enough to establish that an agent behaved correctly?"
+      explanatory_lens: "Evaluate both task outcome and the sequence of decisions/actions that produced it."
+      teaching_form: [case-study, contrast]
+      abstraction_level: advanced
+      prerequisites: [tool-use, agent-loop, traces]
+      distinctive_value: "Makes intermediate tool use and control flow observable evaluation targets."
+      limitations: ["Trajectory quality is task-dependent; more steps are not inherently worse and fewer steps are not inherently better."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing experimental-evaluation exercise concerns a static ranker and does not address agent trajectories."}
+      complementarity: {level: high, rationale: "It extends model/application evaluation toward agent system evaluation."}
+      pedagogical_value: {level: high, rationale: "It prevents learners from reducing agent evaluation to final-answer grading."}
+      applicability: {level: high, rationale: "Relevant to agents that call tools or execute multi-step workflows."}
+      redundancy: {level: low, rationale: "No equivalent outcome/trajectory distinction was found in the inspected pages."}
+      evidence_quality: {level: moderate, rationale: "Production case study; implementation details and underlying data are not independently audited."}
+    disposition: case-study
+    disposition_rationale: "Use as an example of agent evaluation, not as a universal benchmark protocol."
