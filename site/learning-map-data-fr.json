@@ -1032,7 +1032,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 120
+      "rank": 121
     },
     {
       "id": "fr/review-path",
@@ -1056,7 +1056,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 136
     },
     {
       "id": "fr/revision-causal-masking",
@@ -1085,7 +1085,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 137
     },
     {
       "id": "fr/revision-context-engineering",
@@ -1114,7 +1114,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 138
     },
     {
       "id": "fr/revision-contextualized-representations",
@@ -1145,7 +1145,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 139
     },
     {
       "id": "fr/revision-cross-entropy",
@@ -1174,7 +1174,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 140
     },
     {
       "id": "fr/revision-embedding-space",
@@ -1203,7 +1203,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 141
     },
     {
       "id": "fr/revision-entropy",
@@ -1234,7 +1234,7 @@
       "related": [
         "fr/synthese-entropie"
       ],
-      "rank": 141
+      "rank": 142
     },
     {
       "id": "fr/revision-gradients",
@@ -1263,7 +1263,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 142
+      "rank": 143
     },
     {
       "id": "fr/revision-in-context-learning",
@@ -1292,7 +1292,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 143
+      "rank": 144
     },
     {
       "id": "fr/revision-inference-generation",
@@ -1322,7 +1322,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 145
     },
     {
       "id": "fr/revision-information-theory",
@@ -1355,7 +1355,7 @@
       "related": [
         "fr/experience-information-theory"
       ],
-      "rank": 145
+      "rank": 146
     },
     {
       "id": "fr/revision-language-representation",
@@ -1388,7 +1388,7 @@
         "fr/revision-text-data",
         "fr/revision-embedding-space"
       ],
-      "rank": 146
+      "rank": 147
     },
     {
       "id": "fr/revision-llm-overview",
@@ -1417,7 +1417,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 148
     },
     {
       "id": "fr/revision-logits",
@@ -1446,7 +1446,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 148
+      "rank": 149
     },
     {
       "id": "fr/revision-loss",
@@ -1475,7 +1475,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 149
+      "rank": 150
     },
     {
       "id": "fr/revision-parameter-matrices",
@@ -1506,7 +1506,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 150
+      "rank": 151
     },
     {
       "id": "fr/revision-positional-encoding",
@@ -1539,7 +1539,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 152
     },
     {
       "id": "fr/revision-probabilites",
@@ -1568,7 +1568,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 153
     },
     {
       "id": "fr/revision-queries-keys-values",
@@ -1599,7 +1599,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 154
     },
     {
       "id": "fr/revision-scaled-dot-product-attention",
@@ -1628,7 +1628,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 155
     },
     {
       "id": "fr/revision-shared-prediction-branches",
@@ -1666,7 +1666,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 156
     },
     {
       "id": "fr/revision-text-data",
@@ -1697,7 +1697,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 156
+      "rank": 157
     },
     {
       "id": "fr/revision-training-loop",
@@ -1726,7 +1726,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 157
+      "rank": 158
     },
     {
       "id": "fr/revision-transformer",
@@ -1758,7 +1758,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 158
+      "rank": 159
     },
     {
       "id": "fr/revision-vraisemblance",
@@ -1787,7 +1787,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 159
+      "rank": 160
     },
     {
       "id": "fr/synthese-entropie",
@@ -1829,7 +1829,7 @@
         "fr/loss",
         "fr/compression-revision"
       ],
-      "rank": 163
+      "rank": 164
     },
     {
       "id": "fr/build-path",
@@ -2934,7 +2934,8 @@
         "fr/residual-connections",
         "fr/normalization-and-conditioning",
         "fr/quantization",
-        "fr/tabular-foundation-models"
+        "fr/tabular-foundation-models",
+        "fr/llm-evaluation"
       ],
       "related": [],
       "rank": 64
@@ -3088,6 +3089,45 @@
       "rank": 68
     },
     {
+      "id": "fr/llm-evaluation",
+      "title": "Évaluer les LLM et leurs applications",
+      "href": "llm-evaluation.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "llm-evaluation",
+      "domain": "scale-research",
+      "scope": "Définir une cible d'évaluation ; construire un jeu représentatif ; distinguer métrique, benchmark et évaluateur ; comparer tests déterministes, juges humains, juges LLM et vérificateurs ; valider les juges ; mesurer les sources d'incertitude ; évaluer RAG et agents ; organiser l'évaluation continue. Les protocoles statistiques généraux restent approfondis dans l'exercice evaluation-experimentale.",
+      "summary": "Présente une méthode pour évaluer un LLM ou une application qui l'utilise, en distinguant la qualité visée, les données, les évaluateurs, l'incertitude et le comportement du système complet.",
+      "purpose": "Permettre au lecteur de concevoir et d'interpréter une évaluation adaptée à la tâche, sans confondre score observé et qualité globale, ni modèle et système applicatif.",
+      "covered_stages": [],
+      "section_headings": [
+        "Qu'évalue-t-on exactement ?",
+        "Définir la cible avant de choisir la métrique",
+        "Partir des erreurs observées",
+        "Construire un jeu d'évaluation représentatif",
+        "Choisir un évaluateur adapté à la propriété",
+        "Valider les juges, pas seulement les modèles"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/evaluation-experimentale",
+        "fr/rag-memory-boundaries",
+        "fr/post-training",
+        "fr/generation",
+        "fr/context-engineering"
+      ],
+      "rank": 80
+    },
+    {
       "id": "fr/forward-pass",
       "title": "La passe avant (*forward pass*)",
       "href": "forward-pass.html",
@@ -3124,7 +3164,7 @@
         "fr/probabilites",
         "fr/surprisal-information-content"
       ],
-      "rank": 121
+      "rank": 122
     },
     {
       "id": "fr/heaps-law-deep-dive",
@@ -3157,7 +3197,7 @@
         "fr/zipf-law-deep-dive",
         "fr/lexical-richness-deep-dive"
       ],
-      "rank": 123
+      "rank": 124
     },
     {
       "id": "fr/hybrid-llm-architectures",
@@ -3194,7 +3234,7 @@
         "fr/scaling-laws",
         "fr/hybrid-llm-architectures-exercises"
       ],
-      "rank": 124
+      "rank": 125
     },
     {
       "id": "fr/jepa-platonic-representation",
@@ -3231,7 +3271,7 @@
         "fr/llm-limits",
         "fr/jepa-platonic-representation-exercises"
       ],
-      "rank": 125
+      "rank": 126
     },
     {
       "id": "fr/lexical-richness-deep-dive",
@@ -3266,7 +3306,7 @@
         "fr/zipf-law-deep-dive",
         "fr/heaps-law-deep-dive"
       ],
-      "rank": 126
+      "rank": 127
     },
     {
       "id": "fr/llm-evolution",
@@ -3311,7 +3351,7 @@
         "fr/evaluation-experimentale",
         "fr/llm-evolution-exercises"
       ],
-      "rank": 127
+      "rank": 128
     },
     {
       "id": "fr/multimodal-architectures",
@@ -3348,7 +3388,7 @@
         "fr/transformer-architectures",
         "fr/llm-evolution"
       ],
-      "rank": 128
+      "rank": 129
     },
     {
       "id": "fr/next-concept-modeling",
@@ -3386,7 +3426,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures"
       ],
-      "rank": 129
+      "rank": 130
     },
     {
       "id": "fr/normalization-and-conditioning",
@@ -3424,7 +3464,7 @@
         "fr/residual-connections",
         "fr/gradients"
       ],
-      "rank": 130
+      "rank": 131
     },
     {
       "id": "fr/quantization",
@@ -3460,7 +3500,7 @@
         "fr/compression-revision",
         "fr/llm-computational-complexity"
       ],
-      "rank": 131
+      "rank": 132
     },
     {
       "id": "fr/rag-memory-boundaries",
@@ -3500,7 +3540,7 @@
         "fr/post-training",
         "fr/document-retrieval"
       ],
-      "rank": 132
+      "rank": 133
     },
     {
       "id": "fr/residual-connections",
@@ -3539,45 +3579,6 @@
         "fr/gradients",
         "fr/normalization-and-conditioning"
       ],
-      "rank": 133
-    },
-    {
-      "id": "fr/llm-evaluation",
-      "title": "Évaluer les LLM et leurs applications",
-      "href": "llm-evaluation.html",
-      "language": "fr",
-      "destination": "deepen",
-      "level": "advanced",
-      "type": "deep-dive",
-      "topic": "llm-evaluation",
-      "domain": "scale-research",
-      "scope": "Définir une cible d'évaluation ; construire un jeu représentatif ; distinguer métrique, benchmark et évaluateur ; comparer tests déterministes, juges humains, juges LLM et vérificateurs ; valider les juges ; mesurer les sources d'incertitude ; évaluer RAG et agents ; organiser l'évaluation continue. Les protocoles statistiques généraux restent approfondis dans l'exercice evaluation-experimentale.",
-      "summary": "Présente une méthode pour évaluer un LLM ou une application qui l'utilise, en distinguant la qualité visée, les données, les évaluateurs, l'incertitude et le comportement du système complet.",
-      "purpose": "Permettre au lecteur de concevoir et d'interpréter une évaluation adaptée à la tâche, sans confondre score observé et qualité globale, ni modèle et système applicatif.",
-      "covered_stages": [],
-      "section_headings": [
-        "Qu'évalue-t-on exactement ?",
-        "Définir la cible avant de choisir la métrique",
-        "Partir des erreurs observées",
-        "Construire un jeu d'évaluation représentatif",
-        "Choisir un évaluateur adapté à la propriété",
-        "Valider les juges, pas seulement les modèles"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "fr/deepen"
-      ],
-      "children": [],
-      "related": [
-        "fr/evaluation-experimentale",
-        "fr/rag-memory-boundaries",
-        "fr/post-training",
-        "fr/generation",
-        "fr/context-engineering"
-      ],
       "rank": 134
     },
     {
@@ -3609,7 +3610,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 160
+      "rank": 161
     },
     {
       "id": "fr/score-centering",
@@ -3644,7 +3645,7 @@
         "fr/llm-evolution",
         "fr/score-centering-exercises"
       ],
-      "rank": 161
+      "rank": 162
     },
     {
       "id": "fr/surprisal-information-content",
@@ -3685,7 +3686,7 @@
         "fr/logits",
         "fr/probabilites"
       ],
-      "rank": 162
+      "rank": 163
     },
     {
       "id": "fr/tabular-foundation-models",
@@ -3724,7 +3725,7 @@
         "fr/scaling-laws",
         "fr/causal-inference"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "fr/tokenization-and-tokenizers",
@@ -3765,7 +3766,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 165
+      "rank": 166
     },
     {
       "id": "fr/tokenization-strategies",
@@ -3805,7 +3806,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 166
+      "rank": 167
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -3848,7 +3849,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 167
+      "rank": 168
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -3884,7 +3885,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 168
+      "rank": 169
     },
     {
       "id": "fr/transformer-architectures",
@@ -3926,7 +3927,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures-exercises"
       ],
-      "rank": 169
+      "rank": 170
     },
     {
       "id": "fr/typed-decision-models",
@@ -3963,7 +3964,7 @@
         "fr/probabilites",
         "fr/generation"
       ],
-      "rank": 171
+      "rank": 172
     },
     {
       "id": "fr/unicode-text",
@@ -3997,7 +3998,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 172
+      "rank": 173
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -4035,7 +4036,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 173
+      "rank": 174
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -4072,7 +4073,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 174
+      "rank": 175
     },
     {
       "id": "fr/exercises",
@@ -4753,7 +4754,7 @@
       "related": [
         "fr/emergence"
       ],
-      "rank": 80
+      "rank": 81
     },
     {
       "id": "fr/entropy-exercises",
@@ -4783,7 +4784,7 @@
       "related": [
         "fr/entropy"
       ],
-      "rank": 81
+      "rank": 82
     },
     {
       "id": "fr/generation-exercises",
@@ -4813,7 +4814,7 @@
         "fr/generation",
         "fr/exercises-generation"
       ],
-      "rank": 82
+      "rank": 83
     },
     {
       "id": "fr/gpt-config-walkthrough-exercises",
@@ -4841,7 +4842,7 @@
       "related": [
         "fr/gpt-config-walkthrough"
       ],
-      "rank": 83
+      "rank": 84
     },
     {
       "id": "fr/gpt-generation-walkthrough-exercises",
@@ -4869,7 +4870,7 @@
       "related": [
         "fr/gpt-generation-walkthrough"
       ],
-      "rank": 84
+      "rank": 85
     },
     {
       "id": "fr/gpt-model-walkthrough-exercises",
@@ -4897,7 +4898,7 @@
       "related": [
         "fr/gpt-model-walkthrough"
       ],
-      "rank": 85
+      "rank": 86
     },
     {
       "id": "fr/gpt-ops-walkthrough-exercises",
@@ -4925,7 +4926,7 @@
       "related": [
         "fr/gpt-ops-walkthrough"
       ],
-      "rank": 86
+      "rank": 87
     },
     {
       "id": "fr/gradients-exercises",
@@ -4956,7 +4957,7 @@
         "fr/gradients",
         "fr/cross-entropy"
       ],
-      "rank": 87
+      "rank": 88
     },
     {
       "id": "fr/hybrid-llm-architectures-exercises",
@@ -4985,7 +4986,7 @@
       "related": [
         "fr/hybrid-llm-architectures"
       ],
-      "rank": 88
+      "rank": 89
     },
     {
       "id": "fr/in-context-learning-exercises",
@@ -5013,7 +5014,7 @@
       "related": [
         "fr/in-context-learning"
       ],
-      "rank": 89
+      "rank": 90
     },
     {
       "id": "fr/jepa-platonic-representation-exercises",
@@ -5045,7 +5046,7 @@
       "related": [
         "fr/jepa-platonic-representation"
       ],
-      "rank": 90
+      "rank": 91
     },
     {
       "id": "fr/llm-computational-complexity-exercises",
@@ -5074,7 +5075,7 @@
       "related": [
         "fr/llm-computational-complexity"
       ],
-      "rank": 91
+      "rank": 92
     },
     {
       "id": "fr/llm-evolution-exercises",
@@ -5102,7 +5103,7 @@
       "related": [
         "fr/llm-evolution"
       ],
-      "rank": 92
+      "rank": 93
     },
     {
       "id": "fr/llm-limits-exercises",
@@ -5130,7 +5131,7 @@
       "related": [
         "fr/llm-limits"
       ],
-      "rank": 93
+      "rank": 94
     },
     {
       "id": "fr/llm-overview-exercises",
@@ -5158,7 +5159,7 @@
       "related": [
         "fr/llm-overview"
       ],
-      "rank": 94
+      "rank": 95
     },
     {
       "id": "fr/logits-exercises",
@@ -5190,7 +5191,7 @@
         "fr/transformer",
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 95
+      "rank": 96
     },
     {
       "id": "fr/loss-exercises",
@@ -5220,7 +5221,7 @@
       "related": [
         "fr/loss"
       ],
-      "rank": 96
+      "rank": 97
     },
     {
       "id": "fr/multimodal-architectures-exercises",
@@ -5249,7 +5250,7 @@
       "related": [
         "fr/multimodal-architectures"
       ],
-      "rank": 97
+      "rank": 98
     },
     {
       "id": "fr/next-concept-modeling-exercises",
@@ -5277,7 +5278,7 @@
       "related": [
         "fr/next-concept-modeling"
       ],
-      "rank": 98
+      "rank": 99
     },
     {
       "id": "fr/positional-encoding-exercises",
@@ -5307,7 +5308,7 @@
       "related": [
         "fr/positional-encoding"
       ],
-      "rank": 99
+      "rank": 100
     },
     {
       "id": "fr/probabilites-exercises",
@@ -5341,7 +5342,7 @@
         "fr/exercises-generation",
         "fr/decoding-strategies"
       ],
-      "rank": 100
+      "rank": 101
     },
     {
       "id": "fr/queries-keys-values-exercises",
@@ -5371,7 +5372,7 @@
         "fr/queries-keys-values",
         "fr/exercises-attention"
       ],
-      "rank": 101
+      "rank": 102
     },
     {
       "id": "fr/rag-memory-boundaries-exercises",
@@ -5404,7 +5405,7 @@
       "related": [
         "fr/rag-memory-boundaries"
       ],
-      "rank": 102
+      "rank": 103
     },
     {
       "id": "fr/rope-exercises",
@@ -5432,7 +5433,7 @@
       "related": [
         "fr/rope"
       ],
-      "rank": 103
+      "rank": 104
     },
     {
       "id": "fr/scaled-dot-product-attention-exercises",
@@ -5461,7 +5462,7 @@
       "related": [
         "fr/scaled-dot-product-attention"
       ],
-      "rank": 104
+      "rank": 105
     },
     {
       "id": "fr/score-centering-exercises",
@@ -5493,7 +5494,7 @@
       "related": [
         "fr/score-centering"
       ],
-      "rank": 105
+      "rank": 106
     },
     {
       "id": "fr/sinusoidal-positional-encoding-exercises",
@@ -5522,7 +5523,7 @@
       "related": [
         "fr/sinusoidal-positional-encoding"
       ],
-      "rank": 106
+      "rank": 107
     },
     {
       "id": "fr/tensors-exercises",
@@ -5554,7 +5555,7 @@
       "related": [
         "fr/tensors"
       ],
-      "rank": 107
+      "rank": 108
     },
     {
       "id": "fr/text-data-exercises",
@@ -5588,7 +5589,7 @@
         "fr/text-data",
         "fr/embedding-space"
       ],
-      "rank": 108
+      "rank": 109
     },
     {
       "id": "fr/tokenization-strategies-exercises",
@@ -5619,7 +5620,7 @@
       "related": [
         "fr/tokenization-strategies"
       ],
-      "rank": 109
+      "rank": 110
     },
     {
       "id": "fr/training-examples-exercises",
@@ -5652,7 +5653,7 @@
       "related": [
         "fr/training-examples"
       ],
-      "rank": 110
+      "rank": 111
     },
     {
       "id": "fr/training-loop-exercises",
@@ -5681,7 +5682,7 @@
       "related": [
         "fr/training-loop"
       ],
-      "rank": 111
+      "rank": 112
     },
     {
       "id": "fr/transformer-architectures-exercises",
@@ -5709,7 +5710,7 @@
       "related": [
         "fr/transformer-architectures"
       ],
-      "rank": 112
+      "rank": 113
     },
     {
       "id": "fr/transformer-block-walkthrough-exercises",
@@ -5737,7 +5738,7 @@
       "related": [
         "fr/transformer-block-walkthrough"
       ],
-      "rank": 113
+      "rank": 114
     },
     {
       "id": "fr/transformer-exercises",
@@ -5768,7 +5769,7 @@
         "fr/transformer",
         "fr/transformer-history"
       ],
-      "rank": 114
+      "rank": 115
     },
     {
       "id": "fr/unicode-text-exercises",
@@ -5796,7 +5797,7 @@
       "related": [
         "fr/unicode-text"
       ],
-      "rank": 115
+      "rank": 116
     },
     {
       "id": "fr/universal-artificial-intelligence-exercises",
@@ -5829,7 +5830,7 @@
       "related": [
         "fr/universal-artificial-intelligence"
       ],
-      "rank": 116
+      "rank": 117
     },
     {
       "id": "fr/vraisemblance-exercises",
@@ -5860,7 +5861,7 @@
         "fr/vraisemblance",
         "fr/generation"
       ],
-      "rank": 117
+      "rank": 118
     },
     {
       "id": "fr/zipf-law-exercises",
@@ -5892,7 +5893,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 118
+      "rank": 119
     },
     {
       "id": "fr/experience-information-theory",
@@ -5928,7 +5929,7 @@
         "fr/revision-information-theory",
         "fr/surprisal-information-content"
       ],
-      "rank": 119
+      "rank": 120
     },
     {
       "id": "fr/transformer-explainer",
@@ -5964,7 +5965,7 @@
         "fr/exercises",
         "fr/decoding-strategies"
       ],
-      "rank": 170
+      "rank": 171
     },
     {
       "id": "fr/glossary",
@@ -6074,7 +6075,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 175
+      "rank": 176
     },
     {
       "id": "fr/foundations",
@@ -6110,7 +6111,7 @@
         "fr/attention-score-scaling",
         "fr/gradients"
       ],
-      "rank": 122
+      "rank": 123
     }
   ],
   "navigation": [
