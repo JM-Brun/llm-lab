@@ -12295,6 +12295,7 @@ sources:
       technical_level: intermediate
       contribution_types: [method, benchmark, pedagogy]
       audiences: [learner, practitioner, educator]
+    collections: [llm-evaluation]
     scan_status: partially-scanned
     integration_status: reviewed
     scan_history:
@@ -12335,6 +12336,7 @@ sources:
       technical_level: intermediate
       contribution_types: [method, pedagogy]
       audiences: [learner, practitioner, educator]
+    collections: [llm-evaluation]
     scan_status: partially-scanned
     integration_status: reviewed
     scan_history:
@@ -12375,6 +12377,7 @@ sources:
       technical_level: advanced
       contribution_types: [method, experiment, case-study]
       audiences: [practitioner, researcher, educator]
+    collections: [llm-evaluation]
     scan_status: partially-scanned
     integration_status: reviewed
     scan_history:
@@ -12414,6 +12417,7 @@ sources:
       technical_level: advanced
       contribution_types: [method, implementation, case-study]
       audiences: [practitioner, researcher, educator]
+    collections: [llm-evaluation]
     scan_status: partially-scanned
     integration_status: reviewed
     scan_history:
