@@ -1,0 +1,70 @@
+schema_version: 1
+source_id: bytebytego-a-guide-to-llm-evals-2026
+items:
+  - id: bytebytego-a-guide-to-llm-evals-2026:evaluation-families
+    kind: method
+    summary: "The article groups LLM evaluation into automatic checks, human evaluation and benchmark-based evaluation, and discusses exact match, semantic similarity, preference ratings and model-based judges."
+    locator: {type: section, value: "Evaluation methods and metrics", label: "Evaluation approaches"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's high-level taxonomy and examples."
+      assumptions: []
+      limitations:
+        - "The categories overlap in practice: a benchmark is a dataset/protocol, while a metric or grader is a measurement procedure."
+        - "Semantic similarity is not evidence of factual correctness or task success."
+    technical_assessment:
+      status: qualified
+      rationale: "Useful introductory taxonomy; refine the distinctions between evaluation dataset, benchmark, metric and grader before teaching."
+      corroborating_sources: ["https://arxiv.org/abs/2211.09110", "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, topic:benchmarking, method:llm-as-judge]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "What kinds of evidence can support a claim that an LLM performs well?"
+      explanatory_lens: "A portfolio of evaluation methods with different strengths and failure modes."
+      teaching_form: [taxonomy, comparison-table]
+      abstraction_level: intermediate
+      prerequisites: [generation, metrics, dataset]
+      distinctive_value: "Provides a compact entry point to evaluation families, but needs a stronger measurement-validity framework."
+      limitations: ["The article is not a primary research source and its examples are not exhaustive."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The existing experimental-evaluation exercise does not teach LLM-specific evaluation families."}
+      complementarity: {level: high, rationale: "It can seed the taxonomy of a separate LLM evaluation deepening page."}
+      pedagogical_value: {level: high, rationale: "A comparison of graders helps learners see that different methods measure different properties."}
+      applicability: {level: high, rationale: "The gap is directly relevant to model and application evaluation."}
+      redundancy: {level: moderate, rationale: "Statistical protocol concepts overlap with the existing experimental-evaluation exercise, but the object and methods differ."}
+      evidence_quality: {level: moderate, rationale: "Secondary overview; claims should be anchored in primary evaluation research."}
+    disposition: integrate
+    disposition_rationale: "Use as an organizing overview only; substantiate judge limitations, benchmark validity and statistical claims with primary sources."
+
+  - id: bytebytego-a-guide-to-llm-evals-2026:dataset-and-measurement-risks
+    kind: limitation
+    summary: "Evaluation results depend on dataset representativeness, contamination, repeated-generation variability, sample size and reproducibility."
+    locator: {type: section, value: "Evaluation datasets, contamination, variance and iteration", label: "Evaluation reliability"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's discussion of dataset and measurement risks."
+      assumptions: []
+      limitations:
+        - "The article does not provide a complete statistical treatment; the page must distinguish model randomness, grader noise and sampling uncertainty."
+    technical_assessment:
+      status: qualified
+      rationale: "The listed risks are valid but require explicit definitions and a protocol tied to the deployment population."
+      corroborating_sources: ["https://arxiv.org/abs/2211.09110", "https://developers.openai.com/api/docs/guides/evaluation-best-practices"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, topic:dataset-quality, topic:contamination]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: clarify
+    disposition_rationale: "Separate dataset coverage, benchmark contamination, output stochasticity, grader variability and sampling uncertainty."
