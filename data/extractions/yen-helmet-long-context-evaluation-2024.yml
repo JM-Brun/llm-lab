@@ -1,0 +1,69 @@
+schema_version: 1
+source_id: yen-helmet-long-context-evaluation-2024
+items:
+  - id: yen-helmet-long-context-evaluation-2024:synthetic-needle-limit
+    kind: result
+    summary: "Across the long-context models and tasks studied, synthetic needle-in-a-haystack performance was not a reliable predictor of downstream performance on diverse application-centric tasks."
+    locator: {type: section, value: "Abstract: main benchmark findings", label: "Synthetic task limitations"}
+    evidence:
+      kind: primary-paper
+      confidence: established
+      scope: "HELMET's comparison of synthetic retrieval tasks with seven application-centric task categories."
+      assumptions: []
+      limitations:
+        - "The result concerns the benchmark, models and tasks studied; it does not mean every synthetic retrieval test is useless."
+        - "A synthetic task can still isolate a specific retrieval capability when interpreted narrowly."
+    technical_assessment:
+      status: qualified
+      rationale: "The paper supports a warning against treating NIAH as a general long-context capability proxy, not a blanket rejection of synthetic tests."
+      corroborating_sources: []
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, topic:long-context, topic:benchmarking]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Does success on a synthetic long-context test imply reliable performance on real tasks?"
+      explanatory_lens: "Benchmark validity depends on application coverage and task diversity, not only context length."
+      teaching_form: [counterexample, benchmark-comparison]
+      abstraction_level: advanced
+      prerequisites: [context-window, retrieval, benchmark]
+      distinctive_value: "Shows why a narrow synthetic task can produce a misleading impression of general long-context ability."
+      limitations: ["The benchmark's categories and findings are specific to its study design."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing pages do not address the validity of long-context benchmarks."}
+      complementarity: {level: high, rationale: "It extends the evaluation page into context-heavy applications and RAG."}
+      pedagogical_value: {level: high, rationale: "It gives a concrete counterexample to evaluating a broad capability with one synthetic task."}
+      applicability: {level: high, rationale: "Relevant to RAG and long-context model comparisons."}
+      redundancy: {level: low, rationale: "No equivalent treatment was identified."}
+      evidence_quality: {level: high, rationale: "Primary benchmark paper with a multi-category evaluation."}
+    disposition: cite
+    disposition_rationale: "Use as a bounded warning about NIAH as a proxy; preserve the distinction between synthetic diagnostic tests and broad capability evaluation."
+  - id: yen-helmet-long-context-evaluation-2024:task-diversity
+    kind: method
+    summary: "HELMET organizes long-context evaluation across seven application-centric task categories and controlled context lengths, arguing for broader coverage and more reliable comparisons."
+    locator: {type: section, value: "Abstract: HELMET benchmark design", label: "Application-centric task coverage"}
+    evidence:
+      kind: primary-paper
+      confidence: established
+      scope: "The benchmark's design as described in the paper."
+      assumptions: []
+      limitations:
+        - "The benchmark's task selection remains a designed sample, not a complete representation of all long-context use cases."
+    technical_assessment:
+      status: correct
+      rationale: "The abstract explicitly describes seven task categories and controllable lengths up to 128k tokens."
+      corroborating_sources: []
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, topic:long-context, method:benchmarking]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: cite
+    disposition_rationale: "Use as a concrete example of task-diverse evaluation for long-context models."
