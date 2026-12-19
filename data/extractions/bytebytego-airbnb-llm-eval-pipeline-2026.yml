@@ -1,5 +1,36 @@
 schema_version: 1
 source_id: bytebytego-airbnb-llm-eval-pipeline-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article-level description of production evaluation stability and regression workflow."]
+    inferred_elements: ["The instructional sequence is inferred from the article summary."]
+  source_graph:
+    nodes:
+      - {id: evaluated-system, kind: system, description: "The production LLM application being changed.", locator: "Production pipeline"}
+      - {id: evaluator, kind: measurement, description: "The judge or evaluation process producing scores.", locator: "Judge variability"}
+      - {id: reference-set, kind: dataset, description: "Cached or versioned reference material used during evaluation.", locator: "Evaluation references"}
+      - {id: regression-check, kind: test, description: "A check intended to detect behavioral regressions after a fix.", locator: "Bug-fix workflow"}
+    edges:
+      - {from: evaluated-system, type: "measured-by", to: evaluator}
+      - {from: reference-set, type: "conditions", to: evaluator}
+      - {from: regression-check, type: "checks-change-to", to: evaluated-system}
+    interpretation: "Partial editorial reconstruction; technical details remain unverified and are not treated as implementation guidance."
+  learning_outcomes:
+    - {status: inferred, outcome: "Recognize that evaluation infrastructure can itself introduce variability.", basis: "Article-level discussion of judge variability."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Evaluation datasets, graders and regression testing.", basis: "The article describes a production evaluation pipeline."}
+  teaching_route:
+    - {order: 1, section: "Production evaluation pipeline", function: "case-motivation", moves: ["Distinguish changes in the evaluated system from changes in the measurement process."]}
+  pedagogical_strengths: ["Raises evaluator stability as an operational concern."]
+  pedagogical_limits: ["Full article details and quantitative claims have not been independently checked."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Defer specific implementation claims until a complete technical audit."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
 items:
   - id: bytebytego-airbnb-llm-eval-pipeline-2026:judge-variability
     kind: limitation
