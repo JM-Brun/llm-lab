@@ -108,10 +108,10 @@ items:
     disposition_rationale: "Safety claims require protocol inspection and independent testing."
   - id: mistral-5-nano-flash-2026-12:license-and-pricing
     kind: claim
-    summary: "The announcement gives preview API prices and describes Mistral Ecosystem Open-Weight 5 as a modified MIT license with conditions for large commercial users and model hosting."
+    summary: "The announcement gives preview API prices; the official license grants broad use and redistribution rights subject to attribution, a Model-as-a-Service / USD 1B revenue trigger, exclusions and warranty disclaimers."
     locator: {type: section, value: "Start building with NemoChonk", label: "Pricing and license"}
-    evidence: {kind: vendor-statement, confidence: unverified, scope: "Article's pricing table and license summary.", assumptions: [], limitations: ["Prices can change; full license text and applicability conditions not inspected."]}
-    technical_assessment: {status: not-reviewed, rationale: "Check current pricing and actual license text before deployment or legal conclusions.", corroborating_sources: []}
+    evidence: {kind: vendor-pricing-and-primary-license-text, confidence: partially-verified, scope: "Article preview prices and official Mistral 5 LICENSE.md.", assumptions: [], limitations: ["Prices can change; applicability of the license to a specific legal entity or product requires legal interpretation."]}
+    technical_assessment: {status: reviewed, rationale: "Full license text inspected; current pricing and organization-specific legal applicability remain to be checked before deployment.", corroborating_sources: []}
     classification: {primary_theme: inference-efficiency, secondary_themes: [architectures-mechanisms], tags: [topic:open-weight-models], concept_ids: []}
     candidate_destinations: {pages: [], concepts: []}
     disposition: defer
@@ -176,3 +176,12 @@ model_card_evidence:
       - "Mistral-hosted product use is subject to Mistral's official product terms."
       - "As-is disclaimer; no warranties or liability."
     model_as_a_service_definition: "Third-party access for inference or post-training with meaningful control over inputs, parameters or training data; excludes narrowly embedded end-user features/harnesses and mere request relaying."
+
+  training_provenance:
+    nano_tokens: 21000000000000
+    flash_tokens: 30000000000000
+    sequence_length: 8192
+    flash_data_mix:
+      mistral_percent: 91.31
+      nvidia_percent: 8.69
+    qualification: "Figures are model-card disclosures, not independently audited."
