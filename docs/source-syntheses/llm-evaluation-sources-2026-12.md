@@ -1,6 +1,6 @@
 # LLM evaluation — multi-source synthesis (2026-12)
 
-**Status:** source comparison and page specification; bilingual lesson drafted on the feature branch, awaiting generated-navigation refresh and CI validation.  
+**Status:** source comparison, page specification, and bilingual lesson are present in this PR; awaiting final CI, Quarto, and publication validation.  
 **Scope:** evaluation of language models and LLM-powered applications, including RAG and agents.  
 **Proposed destinations:** `site/fr/llm-evaluation.qmd`, `site/en/llm-evaluation.qmd` (deepening, not a main-path lesson).
 
@@ -121,8 +121,8 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 
 | Contribution | Extraction | Intended destination | Status |
 |---|---|---|---|
-| Evaluation families and measurement risks | `data/extractions/bytebytego-a-guide-to-llm-evals-2026.yml` | FR/EN LLM evaluation | Extracted; bilingual page drafted, awaiting integration validation |
-| Three diagnostic gaps and iterative loop | `data/extractions/bytebytego-evals-for-ai-engineers-2026.yml` | FR/EN LLM evaluation | Extracted; page not yet written |
+| Evaluation families and measurement risks | `data/extractions/bytebytego-a-guide-to-llm-evals-2026.yml` | FR/EN LLM evaluation | Extracted; integrated into the bilingual lesson in this PR, awaiting publication validation |
+| Three diagnostic gaps and iterative loop | `data/extractions/bytebytego-evals-for-ai-engineers-2026.yml` | FR/EN LLM evaluation | Extracted; diagnostic gaps integrated into the bilingual lesson in this PR |
 | Outcome and trajectory | `data/extractions/bytebytego-uber-agent-evals-2026.yml` | FR/EN LLM evaluation | Extracted as case study |
 | Judge variability and cache | `data/extractions/bytebytego-airbnb-llm-eval-pipeline-2026.yml` | FR/EN LLM evaluation | Deferred pending technical audit |
 | RAG evaluation dimensions and PPI | `data/extractions/saad-falcon-etal-ares-rag-evaluation-2024.yml` | FR/EN RAG memory boundaries | Already integrated; reuse |
@@ -132,4 +132,4 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 | HELMET long-context evaluation | \`data/extractions/yen-helmet-long-context-evaluation-2024.yml\` | FR/EN LLM evaluation | Extracted; cite for benchmark coverage limits |
 | OpenAI operational guidance | \`data/extractions/openai-evaluation-best-practices.yml\` | FR/EN LLM evaluation | Extracted; vendor documentation, not primary evidence |
 
-A source record and an extraction record document the inspected scope; the bilingual lesson draft now exists on the feature branch. Its integration is not complete until the language switch, generated learning-map artifacts, and publication checks are synchronized.
+A source record and an extraction record document the inspected scope. The bilingual lesson, language switch, and generated learning-map artifacts are included in this PR; publication remains pending successful CI, Quarto rendering, and final review.
