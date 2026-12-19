@@ -64,10 +64,22 @@ class ByteLevelBPETokenizer:
         merges: Sequence[tuple[bytes, bytes]],
         special_tokens: Sequence[str] = (),
     ) -> None:
-        self.merges = tuple((bytes(left), bytes(right)) for left, right in merges)
+        normalized_merges: list[tuple[bytes, bytes]] = []
+        for merge in merges:
+            if (
+                not isinstance(merge, (tuple, list))
+                or len(merge) != 2
+                or not all(isinstance(symbol, bytes) and symbol for symbol in merge)
+            ):
+                raise ValueError("each merge must contain two non-empty byte symbols")
+            normalized_merges.append((merge[0], merge[1]))
+        self.merges = tuple(normalized_merges)
+
+        if isinstance(special_tokens, str) or not all(
+            isinstance(token, str) and token for token in special_tokens
+        ):
+            raise ValueError("special token spellings must be non-empty strings")
         self.special_tokens = tuple(special_tokens)
-        if any(not token for token in self.special_tokens):
-            raise ValueError("special token spellings must be non-empty")
         if len(set(self.special_tokens)) != len(self.special_tokens):
             raise ValueError("special token spellings must be unique")
 
@@ -117,10 +129,17 @@ class ByteLevelBPETokenizer:
         texts = list(corpus)
         if any(not isinstance(text, str) for text in texts):
             raise TypeError("corpus must contain only strings")
+        if isinstance(special_tokens, str) or not all(
+            isinstance(token, str) and token for token in special_tokens
+        ):
+            raise ValueError("special token spellings must be non-empty strings")
         if len(set(special_tokens)) != len(special_tokens):
             raise ValueError("special token spellings must be unique")
-        if any(not isinstance(token, str) or not token for token in special_tokens):
-            raise ValueError("special token spellings must be non-empty strings")
+        if any(token in text for text in texts for token in special_tokens):
+            raise ValueError(
+                "training corpus contains a reserved special-token spelling; "
+                "remove or escape it before training"
+            )
 
         sequences = [
             [bytes([value]) for value in segment.encode("utf-8")]
@@ -165,7 +184,12 @@ class ByteLevelBPETokenizer:
             raise TypeError("text must be a string")
         if isinstance(allowed_special, str):
             raise ValueError("allowed_special must be a collection of token strings")
-        allowed = set(allowed_special)
+        try:
+            allowed = set(allowed_special)
+        except TypeError as exc:
+            raise ValueError(
+                "allowed_special must be a collection of token strings"
+            ) from exc
         if not all(isinstance(token, str) for token in allowed):
             raise ValueError("allowed_special must contain only strings")
         unknown = allowed.difference(self._special_to_id)
@@ -234,6 +258,8 @@ class ByteLevelBPETokenizer:
     def load(cls, path: str | Path) -> ByteLevelBPETokenizer:
         """Load an artifact only when its byte and segmentation profile is known."""
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("invalid tokenizer artifact")
         if payload.get("format_version") != _FORMAT_VERSION:
             raise ValueError("unsupported tokenizer artifact format version")
         if payload.get("pre_tokenization_profile") != _PROFILE:
