@@ -1,0 +1,195 @@
+---
+title: "Évaluer les LLM et leurs applications"
+subtitle: "Construire une mesure valide, interprétable et reproductible"
+description-meta: "Méthodes d'évaluation des LLM, des applications RAG et des agents : définition de la cible, jeux de données, métriques, juges, incertitude et évaluation continue."
+lang: fr
+keywords: ["type:deep-dive", "destination:deepen", "topic:llm-evaluation", "level:advanced", "language:fr", "status:published"]
+---
+
+<!--
+LLM-LAB-PAGE-MAP v1
+id: "fr/llm-evaluation"
+summary: "Présente une méthode pour évaluer un LLM ou une application qui l'utilise, en distinguant la qualité visée, les données, les évaluateurs, l'incertitude et le comportement du système complet."
+scope: "Définir une cible d'évaluation ; construire un jeu représentatif ; distinguer métrique, benchmark et évaluateur ; comparer tests déterministes, juges humains, juges LLM et vérificateurs ; valider les juges ; mesurer les sources d'incertitude ; évaluer RAG et agents ; organiser l'évaluation continue. Les protocoles statistiques généraux restent approfondis dans l'exercice evaluation-experimentale."
+domain: "scale-research"
+purpose: "Permettre au lecteur de concevoir et d'interpréter une évaluation adaptée à la tâche, sans confondre score observé et qualité globale, ni modèle et système applicatif."
+suggested_route:
+  previous: null
+  next: null
+hierarchy:
+  parents: ["fr/deepen"]
+  children: []
+related: ["fr/evaluation-experimentale", "fr/rag-memory-boundaries", "fr/post-training", "fr/generation", "fr/context-engineering"]
+tags: ["type:deep-dive", "destination:deepen", "topic:llm-evaluation", "level:advanced", "language:fr", "status:published"]
+-->
+
+::: {.chapter-lead}
+Évaluer un LLM ne consiste pas à trouver **le meilleur score**. Il faut d'abord définir ce que le système doit réussir, dans quelles conditions et pour quelle population d'usages. Le score obtenu n'est qu'une mesure partielle, produite par un jeu de données et un évaluateur qui peuvent eux-mêmes être biaisés ou instables.
+:::
+
+## 1. Qu'évalue-t-on exactement ? {#what-is-evaluated}
+
+Trois objets doivent être distingués.
+
+- **Le modèle** : ses sorties pour des entrées données, sans nécessairement inclure les outils ni l'application qui l'entoure.
+- **L'application LLM** : le modèle, les prompts, le contexte, les données, les retrievers, les outils et la logique d'orchestration.
+- **L'agent** : une application dont le comportement comprend des décisions et des actions successives, éventuellement avec des appels d'outils et des boucles de contrôle.
+
+Un modèle peut réussir un benchmark tout en échouant dans une application mal configurée. Une application peut produire une bonne réponse grâce à une récupération documentaire fiable alors que le modèle seul ne posséderait pas cette information.
+
+Il faut aussi distinguer quatre objets souvent confondus :
+
+| Objet | Rôle |
+|---|---|
+| **Jeu de données** | Cas, entrées et éventuellement annotations utilisés pour l'évaluation |
+| **Benchmark** | Jeu de données associé à un protocole, des conditions et des règles de comparaison |
+| **Métrique** | Fonction qui résume une propriété mesurée |
+| **Évaluateur (grader)** | Procédure qui attribue un jugement, un label ou un score à un résultat |
+
+Un benchmark n'est donc pas une métrique, et un score ne décrit jamais à lui seul toute la qualité d'un système.
+
+## 2. Définir la cible avant de choisir la métrique {#define-target}
+
+Commencer par préciser :
+
+1. **La tâche** : répondre, résumer, extraire, classer, récupérer des documents, appeler un outil ou réaliser une séquence d'actions.
+2. **La population cible** : utilisateurs, langues, types de requêtes, domaines et distribution des entrées.
+3. **Les conditions d'utilisation** : contexte disponible, outils autorisés, contraintes de temps, coût et environnement.
+4. **Les critères de réussite** : exactitude, fidélité aux sources, utilité, complétude, sécurité, respect du format ou réussite d'une action.
+5. **Les coûts d'échec** : une erreur factuelle, un refus injustifié, une fuite de données et un appel d'outil superflu n'ont pas les mêmes conséquences.
+
+Une évaluation valide mesure une propriété définie dans ce cadre. Une métrique facile à calculer mais sans rapport suffisant avec l'objectif ne devient pas pertinente parce qu'elle est reproductible.
+
+## 3. Partir des erreurs observées {#diagnose-errors}
+
+Le cadre pratique Analyze → Measure → Improve propose trois questions diagnostiques :
+
+- **Compréhension des données** : le système dispose-t-il des bonnes informations et les interprète-t-il correctement ?
+- **Spécification** : les attentes sont-elles assez précises pour distinguer une réponse acceptable d'une réponse incorrecte ?
+- **Généralisation** : le comportement reste-t-il valable sur des cas différents de ceux déjà observés ?
+
+Ces trois écarts constituent une grille heuristique, pas une taxonomie exhaustive ni des catégories nécessairement exclusives. Une erreur peut relever de plusieurs causes.
+
+L'analyse des erreurs doit précéder le choix des métriques : regrouper les échecs par type, examiner les entrées et les traces, puis décider quelle propriété doit être mesurée. Sinon, on risque d'optimiser un score qui ne traite pas le problème réel.
+
+## 4. Construire un jeu d'évaluation représentatif {#evaluation-dataset}
+
+Un bon jeu d'évaluation ne se résume pas à un grand nombre d'exemples.
+
+Il doit couvrir :
+- les usages fréquents et les cas difficiles ;
+- les langues, domaines et profils réellement visés ;
+- les entrées ambiguës, incomplètes ou adversariales ;
+- les cas de refus, de sécurité et de données manquantes ;
+- les situations de succès comme les différents types d'échec.
+
+Définir les annotations et critères avant de comparer les systèmes. Versionner les exemples, les labels, les consignes, les exclusions et les partitions.
+
+**Contamination et fuite ne sont pas synonymes.** La contamination désigne notamment le recouvrement entre les données d'évaluation et les données de pré-entraînement ou d'entraînement du modèle. La fuite peut aussi être introduite par le protocole aval : exemples de test utilisés pour régler un prompt, choisir un modèle ou ajuster une règle. Un split propre ne prouve pas l'absence de contamination pendant le pré-entraînement.
+
+Un benchmark public peut être utile pour comparer des résultats, mais son exposition répétée favorise l'adaptation au benchmark. Il faut donc compléter les benchmarks connus par des cas propres à la tâche et, lorsque c'est possible, un jeu tenu à l'écart.
+
+## 5. Choisir un évaluateur adapté à la propriété {#choose-grader}
+
+| Méthode | Utile lorsque… | Limite principale |
+|---|---|---|
+| **Tests déterministes** | La sortie ou une propriété peut être vérifiée par une règle explicite : JSON valide, calcul, test de code | Ne mesurent que ce que les tests encodent |
+| **Métriques à référence** | Une référence fiable existe et la similarité de forme ou de contenu est pertinente | Une réponse différente peut être correcte ; la similarité ne prouve ni vérité ni fidélité |
+| **Évaluation humaine** | Le jugement nécessite expertise, contexte ou appréciation multidimensionnelle | Coût, désaccord entre annotateurs et consignes ambiguës |
+| **Juge LLM** | Un jugement textuel à grande échelle est nécessaire | Biais, variabilité, sensibilité au prompt et désaccord avec les humains |
+| **Vérificateur externe** | Une propriété est contrôlable par un système indépendant : exécution, calcul ou preuve formelle | Sa garantie reste limitée au périmètre réellement vérifié |
+
+Le choix dépend de la tâche. Pour une extraction structurée, un schéma et des tests peuvent être plus fiables qu'un juge généraliste. Pour une réponse explicative, une grille humaine ou un juge LLM validé peut être nécessaire. Pour un problème mathématique, un vérificateur peut tester le résultat sans juger la qualité pédagogique de la démonstration.
+
+## 6. Valider les juges, pas seulement les modèles {#validate-graders}
+
+Un juge LLM est un instrument de mesure, pas une vérité terrain.
+
+Sa validation peut examiner :
+- **L'accord humain** : dans quelle mesure ses jugements concordent-ils avec des annotations humaines de qualité ?
+- **La cohérence** : juge-t-il de façon similaire une même réponse présentée dans des conditions équivalentes ?
+- **Le biais de position** : préfère-t-il plus souvent la première réponse dans une comparaison ?
+- **Le biais de longueur ou de style** : favorise-t-il les réponses longues, structurées ou affirmatives indépendamment de leur exactitude ?
+- **La stabilité** : le prompt, la version du juge ou les références changent-ils le score ?
+
+Les études sur LLM-as-a-judge documentent notamment des biais de position, de verbosité et d'auto-préférence. Une validation sur un échantillon annoté par des humains permet d'estimer certains désaccords ; elle ne garantit pas que le juge sera fiable dans un autre domaine ou après un changement de distribution.
+
+La similarité sémantique n'est pas une mesure de factualité. Deux réponses peuvent être proches lexicalement tout en différant sur un fait essentiel ; deux formulations très différentes peuvent exprimer la même réponse correcte.
+
+## 7. Séparer les sources d'incertitude {#uncertainty}
+
+Un score observé peut varier pour plusieurs raisons :
+
+1. **Variabilité de génération** : le modèle produit plusieurs réponses possibles pour une même entrée.
+2. **Variabilité du juge** : l'évaluateur ne donne pas toujours le même jugement à une réponse fixe.
+3. **Incertitude d'échantillonnage** : le jeu de test n'est qu'un échantillon de la population d'usages visée.
+
+Ces sources ne se corrigent pas de la même façon. Répéter une génération renseigne sur la première ; répéter ou valider le juge renseigne sur la deuxième ; augmenter ou mieux échantillonner le jeu de test renseigne sur la troisième.
+
+Pour comparer deux systèmes, utiliser autant que possible les mêmes cas et examiner les différences appariées. Les intervalles d'incertitude et le rééchantillonnage doivent respecter les unités indépendantes de la cible : requêtes, utilisateurs, documents ou groupes, selon le déploiement. La page [Évaluation expérimentale](evaluation-experimentale.qmd) approfondit estimande, dépendances, sélection de modèle et incertitude statistique.
+
+## 8. Évaluer les systèmes RAG et les agents {#system-evaluation}
+
+### RAG : localiser l'origine d'un échec
+
+Pour un système RAG, la qualité de récupération et celle de la réponse doivent être distinguées. ARES sépare trois dimensions :
+- **Pertinence du contexte** : les passages récupérés sont-ils utiles pour la question ?
+- **Fidélité de la réponse** : la réponse est-elle soutenue par le contexte fourni ?
+- **Pertinence de la réponse** : répond-elle à la question posée ?
+
+Ces dimensions aident à localiser les défaillances, mais la qualité du juge reste à valider. Voir [RAG, mémoire et transmission au contexte](rag-memory-boundaries.qmd), qui présente déjà ARES et la validation de ses évaluateurs.
+
+### Agents : résultat et trajectoire
+
+Pour un agent, la réponse finale ne révèle pas nécessairement la qualité de l'exécution. Il peut atteindre le bon résultat par une action risquée ou inutile, ou échouer malgré une trajectoire raisonnable.
+
+Distinguer :
+- **Outcome** : le résultat final satisfait-il l'objectif ?
+- **Trajectory** : les décisions, appels d'outils et actions intermédiaires étaient-ils appropriés ?
+
+Les critères de trajectoire doivent être spécifiques à la tâche. Un nombre réduit d'étapes n'est pas automatiquement meilleur ; une procédure plus longue peut être nécessaire pour vérifier une information ou respecter une contrainte.
+
+Les systèmes complets peuvent aussi être évalués sur la latence, le débit, le coût et la sécurité. Ces dimensions opérationnelles complètent la qualité des réponses ; elles ne la remplacent pas.
+
+## 9. Organiser une boucle d'évaluation continue {#continuous-evaluation}
+
+La boucle peut être résumée ainsi :
+
+1. Collecter des traces d'usage et des retours.
+2. Analyser les erreurs et identifier les causes possibles.
+3. Définir des critères mesurables pour les échecs importants.
+4. Construire et versionner un jeu d'évaluation.
+5. Mesurer le modèle et le système, puis comparer aux baselines.
+6. Améliorer prompts, données, outils ou modèle.
+7. Exécuter les tests de non-régression avant un déploiement contrôlé.
+8. Surveiller les résultats en production et réviser le jeu d'évaluation.
+
+Chaque évolution doit être comparée à une baseline stable. Conserver les versions du modèle, des prompts, des jeux de données, des juges et des règles. Un changement de juge peut modifier les scores sans que le système évalué ait changé ; un cache peut améliorer la reproductibilité, mais doit être versionné et invalidé lorsque ses références deviennent obsolètes.
+
+L'objectif n'est pas de maximiser indéfiniment un score. Il est de réduire les erreurs importantes pour la tâche, sans dégrader les autres propriétés nécessaires.
+
+## 10. À retenir {#summary}
+
+- Définir la tâche, la population et les critères avant de choisir une métrique.
+- Un dataset, un benchmark, une métrique et un évaluateur sont des objets distincts.
+- Aucun juge — humain, automatique ou LLM — n'est fiable hors de son périmètre de validation.
+- Distinguer variabilité de génération, variabilité du juge et incertitude d'échantillonnage.
+- Pour les RAG et les agents, évaluer les étapes intermédiaires en plus du résultat final lorsque la tâche le justifie.
+- Une évaluation utile est versionnée, reproductible et reliée à une décision d'amélioration.
+
+## Pour approfondir
+
+- [HELM — Holistic Evaluation of Language Models](https://arxiv.org/abs/2211.09110) — cadre multidimensionnel et scénarios d'évaluation.
+- [MT-Bench et LLM-as-a-Judge](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html) — accord avec les préférences humaines et biais des juges.
+- [HELMET](https://arxiv.org/abs/2410.02694) — évaluation de modèles sur des tâches de contexte long.
+- [ARES](https://arxiv.org/abs/2311.09476) — évaluation de systèmes RAG et prediction-powered inference.
+- [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) — recommandations opérationnelles.
+- [ByteByteGo — A Guide to LLM Evals](https://blog.bytebytego.com/p/a-guide-to-llm-evals) — panorama introductif.
+- [ByteByteGo — Evals for AI Engineers](https://blog.bytebytego.com/p/evals-for-ai-engineers) — cadre diagnostique.
+- [ByteByteGo — Uber agent evaluation](https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic) — étude de cas sur les trajectoires d'agents.
+
+Cette page traite l'évaluation comme une discipline de mesure. Elle ne constitue pas un benchmark et ne fournit aucun score expérimental propre à LLM Lab.
+
+::: {.language-switch}
+**Langue :** [Français](llm-evaluation.qmd) · [English](../en/llm-evaluation.qmd)
+:::
