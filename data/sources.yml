@@ -12302,12 +12302,13 @@ sources:
       - accessed_at: "2026-12-19"
         status: partially-scanned
         inspected_scope:
-          - "arXiv abstract and metadata"
+          - "Full 26-page arXiv v1 PDF: abstract, architecture, main results, ablations, discussion and GPU decoding appendix"
           - "Complete IBM Research explainer published 16 December 2026"
         limitations:
-          - "Full arXiv paper, appendices, code and checkpoints were not audited."
-          - "No experiments or implementation were reproduced."
-          - "IBM-reported throughput and memory results remain source-reported and configuration-specific."
+          - "Code and checkpoints were not audited; no experiments or implementation were reproduced."
+          - "Main experiments use 4,096-token contexts and FineWeb-Edu; long-context tasks are not evaluated."
+          - "GPU throughput results use one NVIDIA H100 and a research implementation, not an optimized serving engine."
+          - "Most main-table configurations are single runs; three additional seeds are reported for the smallest model."
     related:
       pages: []
       concepts: []
