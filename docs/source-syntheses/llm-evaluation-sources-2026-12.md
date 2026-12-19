@@ -35,11 +35,11 @@ The gap is therefore real, but it is a **new subject-specific deepening resource
 | [ByteByteGo — Evals for AI Engineers](https://blog.bytebytego.com/p/evals-for-ai-engineers) | Three diagnostic gaps (data understanding, specification, generalization) and Analyze → Measure → Improve | Practitioner framework, partially scanned | Integrate as heuristic, not exhaustive taxonomy |
 | [ByteByteGo — Uber agent evaluation](https://blog.bytebytego.com/p/how-uber-evaluates-a-million-agentic) | Outcome versus trajectory evaluation; production traces and ablation | Case study, partially scanned | Case study; do not universalize its sampling proportions |
 | [ByteByteGo — Airbnb evaluation pipeline](https://blog.bytebytego.com/p/airbnbs-same-day-bug-fix-pipeline) | Judge variability, reference caching and regression workflow | Partially scanned; details not fully verified | Defer technical claims pending full audit |
-| [HELM](https://arxiv.org/abs/2211.09110) | Multidimensional evaluation across scenarios and metrics | Primary research reference; further source record/audit required if extracted | Cite and use to explain coverage and limitations |
-| [MT-Bench / LLM-as-a-Judge](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html) | Human preference agreement and known judge biases | Primary research reference; further source record/audit required if extracted | Cite; explain position, verbosity and self-enhancement biases |
-| [HELMET](https://arxiv.org/abs/2410.02694) | Broad long-context evaluation beyond synthetic needle retrieval | Primary research reference; further source record/audit required if extracted | Cite in context/RAG section |
+| [HELM](https://arxiv.org/abs/2211.09110) | Multidimensional evaluation across scenarios and metrics | Registered and extracted; partial primary-paper scan | Cite and use to explain coverage and limitations |
+| [MT-Bench / LLM-as-a-Judge](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html) | Human preference agreement and known judge biases | Registered and extracted; partial primary-paper scan | Cite; explain position, verbosity and qualified self-enhancement findings |
+| [HELMET](https://arxiv.org/abs/2410.02694) | Broad long-context evaluation beyond synthetic needle retrieval | Registered and extracted; partial primary-paper scan | Cite in context/RAG section |
 | [ARES](https://arxiv.org/abs/2311.09476) | RAG-specific evaluators and prediction-powered inference | Already registered and extracted as `saad-falcon-etal-ares-rag-evaluation-2024` | Reuse existing extraction and RAG page; no re-ingestion |
-| [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | Practical dataset, grader, comparison and continuous-evaluation guidance | Documentation reference; verify version at page drafting | Cite as operational guidance |
+| [OpenAI — Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) | Practical dataset, grader, comparison and continuous-evaluation guidance | Registered and extracted as living documentation, accessed 2026-12-19 | Cite as operational guidance, not independent research evidence |
 
 ### Important distinctions to preserve
 
@@ -109,7 +109,7 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 
 **Integrate now in the page specification:** the ByteByteGo taxonomy, three-gap diagnostic lens, outcome/trajectory distinction, and explicit decomposition of uncertainty.
 
-**Use as evidence:** HELM, MT-Bench, HELMET, ARES and current evaluation documentation. Register and audit the primary research references before claiming full source ingestion.
+**Use as evidence:** HELM, MT-Bench, HELMET and ARES are now registered and have source-scoped extractions (ARES reuses its existing extraction); the OpenAI guide is registered as living documentation. Their current inspection status remains partial, so the dossier does not claim a full-paper or implementation audit.
 
 **Defer:** Airbnb-specific implementation details until the full article and claims are independently inspected.
 
@@ -126,5 +126,10 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 | Outcome and trajectory | `data/extractions/bytebytego-uber-agent-evals-2026.yml` | FR/EN LLM evaluation | Extracted as case study |
 | Judge variability and cache | `data/extractions/bytebytego-airbnb-llm-eval-pipeline-2026.yml` | FR/EN LLM evaluation | Deferred pending technical audit |
 | RAG evaluation dimensions and PPI | `data/extractions/saad-falcon-etal-ares-rag-evaluation-2024.yml` | FR/EN RAG memory boundaries | Already integrated; reuse |
+
+| HELM multidimensional coverage | \`data/extractions/liang-helm-holistic-evaluation-language-models-2022.yml\` | FR/EN LLM evaluation | Extracted; cite for coverage framework |
+| MT-Bench judge biases | \`data/extractions/zheng-mt-bench-llm-as-a-judge-2023.yml\` | FR/EN LLM evaluation | Extracted; cite with study-specific qualifications |
+| HELMET long-context evaluation | \`data/extractions/yen-helmet-long-context-evaluation-2024.yml\` | FR/EN LLM evaluation | Extracted; cite for benchmark coverage limits |
+| OpenAI operational guidance | \`data/extractions/openai-evaluation-best-practices.yml\` | FR/EN LLM evaluation | Extracted; vendor documentation, not primary evidence |
 
 A source record and an extraction record document the inspected scope; neither implies that a lesson integration has been completed.
