@@ -29,7 +29,7 @@ Structured extraction: [`data/extractions/mistral-5-nano-flash-2026-12.yml`](../
 
 | Item | Contribution | Evidence confidence | Disposition |
 |---|---|---|---|
-| Model specifications | Nano 95.2B/6.7B active; Flash 422.1B/24.1B active; MoE/hybrid-attention provenance and serving requirements | model-card-reported | case-study |
+| Model specifications | Nano 95.2B/6.7B active; Flash 422.1B/24.1B active; hybrid GDP linear-attention + sparse MQA, sparse MoE routing and serving reference requirements | model-card-reported | case-study |
 | Internal agentic evaluation | 77% pass@1 on 200 held-out PR tasks; separate 301-task multi-turn benchmark | unverified | case-study |
 | External coding evaluations | Surge AI win rates and FrontierCode 2.0 summary | unverified | defer |
 | Science and engineering | Physics, RTL chip design and mechanical CAD claims | unverified | defer |
@@ -59,11 +59,11 @@ Structured extraction: [`data/extractions/mistral-5-nano-flash-2026-12.yml`](../
 - **Multi-turn benchmark:** a strict task-specific rubric is useful, but the article does not publish enough detail to audit grading reliability or task distribution.
 - **Third-party win rates:** the article's Surge AI results are publisher summaries; inspect the original report and exact model versions.
 - **Safety:** refusal rates do not establish comprehensive cyber safety. Measure legitimate defensive-task coverage, false refusals and robustness as well.
-- **License:** the publisher describes the Mistral Ecosystem Open-Weight 5 license as a modified MIT license with conditions for large commercial users and model hosting. The actual legal text has not been reviewed.
+- **License:** the official `LICENSE.md` was inspected. It sets attribution and commercial-use conditions, including a separate-agreement trigger for specified large organizations and model-as-a-service operators. Whether those conditions apply to a particular organization or product still requires legal interpretation.
 
 ### Not established by this review
 
-No independent conclusion is made about superiority over competing models, frontier status, safety leadership, exact deployment footprint or the legal meaning of the license. The 40.4 Artificial Analysis Intelligence Index score is recorded as a publisher-reported figure, not independently verified here.
+No independent conclusion is made about superiority over competing models, frontier status, safety leadership, production throughput or exact production memory requirements. The model cards provide reference hardware and checkpoint details, not independently measured production profiles. The 40.4 Artificial Analysis Intelligence Index score is recorded as a publisher-reported figure, not independently verified here.
 
 ## 4. Source-local knowledge model
 
