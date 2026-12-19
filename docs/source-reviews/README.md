@@ -95,6 +95,12 @@ This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-l
 |---|---|---|---|
 | LLM knowledge boundaries: memorization, generalization, context and retrieval | Parametric versus non-parametric knowledge, distributional memorization, generalization, ICL mechanisms, retrieval complementarity and diagnostic experiment design | [Source review](llm-knowledge-boundaries-2026-12.md) · [Bilingual RAG/memory page](../../site/en/rag-memory-boundaries.qmd) | Six sources registered; bounded review of abstracts/selected sections; integrated into the existing bilingual page. No model probes, dataset reproduction, Quarto render or site tests claimed. |
 
+## Inference memory and recurrent architectures
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Monea et al. — Shared memory in looped Transformers | Looped Prediction Transformer, shared KV cache across recursions, context-memory efficiency, perplexity and gradient-flow interpretation | [Source review](monea-et-al-shared-memory-looped-transformers-2026.md) · [arXiv paper](https://arxiv.org/abs/2610.02383) · [IBM Research explainer](https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter) | arXiv abstract and complete IBM explainer inspected; full paper, code and reproduction remain outstanding |
+
 ## How to navigate the evidence
 
 1. **Catalogue** — source identity, version, scan history, rights and links to related artifacts.
