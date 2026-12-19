@@ -144,7 +144,9 @@ def test_reserved_special_token_spellings_are_rejected_during_training() -> None
 
 def test_special_token_schema_rejects_a_bare_string() -> None:
     with pytest.raises(ValueError, match="non-empty strings"):
-        ByteLevelBPETokenizer.train(["ordinary text"], special_tokens="<|end|>")  # type: ignore[arg-type]
+        ByteLevelBPETokenizer.train(
+            ["ordinary text"], special_tokens="<|end|>"
+        )  # type: ignore[arg-type]
 
 
 def test_constructor_rejects_malformed_merge_symbols() -> None:
