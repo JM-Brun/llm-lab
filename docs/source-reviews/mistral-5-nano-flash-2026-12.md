@@ -9,7 +9,7 @@
 
 ## 1. Scope, provenance and scan status
 
-The publisher's complete article text and both official Hugging Face model cards were inspected. The cards add model provenance, serving instructions, model-specific benchmarks, preliminary cyber-safety results and license summaries. The full license file, model weights/configuration tensors, original benchmark protocols and comments were not independently audited. The article's original charts and embedded media were not inspected as assets.
+The publisher's complete article text and both official Hugging Face model cards were inspected. The cards add model provenance, serving instructions, model-specific benchmarks, preliminary cyber-safety results and license summaries. The full license file and both official model cards were inspected. Model weights/configuration tensors, original benchmark protocols and comments were not independently audited. The article's original charts and embedded media were not inspected as assets.
 
 | Component | Status | Coverage and evidence | Limitations |
 |---|---|---|---|
@@ -19,7 +19,7 @@ The publisher's complete article text and both official Hugging Face model cards
 | Comments/community | not-inspected | None | No discussion scan |
 | Linked resources | partially-scanned | Both official model cards and official Mistral model documentation inspected | Full license file, underlying weights/configuration tensors and original benchmark protocols not audited |
 | Metadata/version | partially-scanned | Title, author and publication date verified | No version/revision identifier |
-| Licence/reuse rights | partially-scanned | Article summarizes Mistral Ecosystem Open-Weight 5 | Full license text not reviewed |
+| Licence/reuse rights | scanned | Full `LICENSE.md` inspected in the official Nano model repository | Legal interpretation/application to a particular organization still requires counsel |
 
 **Overall status: partially-scanned.** The article text was read in full, but important linked materials, original visual assets, benchmark protocols and license terms remain unverified.
 
@@ -135,11 +135,10 @@ The source record, structured extraction and review are committed on the ingesti
 
 ## 10. Open questions and next actions
 
-1. Inspect the full Mistral Ecosystem Open-Weight license text and its definitions/exceptions before any deployment or redistribution conclusion.
-2. Inspect primary protocols for Mistral's internal PR and 301-task suites, Surge AI, FrontierCode, CritPt, NVIDIA CVDP and Agentic CAD-QA.
-3. Check exact model snapshots, harnesses and evaluation conditions behind the Artificial Analysis indexes and vendor comparisons.
-4. Inspect the published vLLM fork/configuration and, if useful, reproduce serving on suitable hardware; no deployment experiment is part of this ingestion.
-5. If primary protocols become available, add a separate protocol-level comparison; do not reopen the completed content-overlap review unless canonical lessons change.
+1. Inspect primary protocols for Mistral's internal PR and 301-task suites, Surge AI, FrontierCode, CritPt, NVIDIA CVDP and Agentic CAD-QA.
+2. Check exact model snapshots, harnesses and evaluation conditions behind the Artificial Analysis indexes and vendor comparisons, including the distinction between FrontierCode 2.0-AA and FrontierCode 2.0.
+3. Inspect the published vLLM fork/configuration and, if useful, reproduce serving on suitable hardware; no deployment experiment is part of this ingestion.
+4. If primary protocols become available, add a separate protocol-level comparison; do not reopen the completed content-overlap review unless canonical lessons change.
 
 
 ## 11. Model-card and serving evidence addendum (19 December 2026)
@@ -158,7 +157,7 @@ Both official Hugging Face model cards and Mistral's model documentation were in
 | Reasoning effort | Low / High / Max (High default) | Low / High / Max (High default) |
 | Published serving hardware | 1x H100 or H200 | 8x H100, 4x H200, 2x B200 or 2x B300 |
 
-The cards describe both models as pretrained from scratch with no base model, using a two-phase 70/30 data curriculum. Both use a hybrid architecture with 512 routed experts, top-10 expert selection, a shared expert, shortcut MoE, multi-token prediction (MTP), and a GDP linear-attention hybrid. The reported depth differs: 72 sublayers for Nano and 92 for Flash. The cards state MXFP8 training precision; Nano's checkpoint is listed as MXFP4, while its hardware line specifies H100/H200 (FP8). Flash's card does not provide a matching single precision field in the specification table. These distinctions must not be collapsed into one generic "model precision" value.
+The cards describe both models as pretrained from scratch with no base model, using a two-phase 70/30 data curriculum; Nano reports 21T training tokens and Flash reports 30T tokens, both at sequence length 8,192. Flash additionally discloses a pretraining mix of 91.31% Mistral data and 8.69% NVIDIA data. Both use a hybrid architecture with 512 routed experts, top-10 expert selection, a shared expert, shortcut MoE, multi-token prediction (MTP), and a GDP linear-attention hybrid. The reported depth differs: 72 sublayers for Nano and 92 for Flash. The cards state MXFP8 training precision; Nano's checkpoint is listed as MXFP4, while its hardware line specifies H100/H200 (FP8). Flash's card does not provide a matching single precision field in the specification table. These distinctions must not be collapsed into one generic "model precision" value.
 
 The model cards recommend Mistral's maintained vLLM fork, which includes model implementations, quantization and sparse-attention kernels, and Mistral-specific tokenizer/reasoning/tool-call parsers. The serving examples enable a 1,048,576-token context and three-token MTP speculative decoding. Flash's example uses tensor parallelism of four and a distributed loader; Nano's example is single-GPU. This makes the deployment claim more concrete, but does not replace measurement of memory headroom, throughput, latency, concurrency or cost under a stated workload.
 
@@ -168,7 +167,7 @@ The model cards publish Artificial Analysis Index v5.0.2, Coding Agent Index v2.
 
 - Flash: Intelligence Index 40.4; Coding Agent Index 43.1; preliminary Cyber Index 65.0.
 - Nano: Intelligence Index 35.7; Coding Agent Index 31.1; preliminary Cyber Index 64.4.
-- The Coding Agent Index is defined as an equal-weight average of Terminal-Bench 4.1, SWE-Atlas-QnA-AA and FrontierCode 2.0, each executed in an agent harness. The cards explicitly identify differing harnesses for competing models in some comparisons. Do not treat the index as a model-only measurement independent of its harness.
+- The Coding Agent Index is defined as an equal-weight average of Terminal-Bench 4.1, SWE-Atlas-QnA-AA and FrontierCode 2.0, each executed in an agent harness. The cards explicitly identify differing harnesses for competing models in some comparisons. Do not treat the index as a model-only measurement independent of its harness. The separate Intelligence Index table reports FrontierCode 2.0-AA values (Nano 28.2, Flash 24.9), while the Coding Agent Index table reports FrontierCode 2.0 values (Nano 19.2, Flash 24.7). A Hugging Face discussion explains that these are different benchmark variants; do not interpret the differing values as a direct contradiction or combine them.
 - The Cyber Index is marked preliminary and averages three defensive source-code evaluations: CWE-Bench-AA, DeepsecBench-AA (F2) and CyberGym-E2E-AA. It is not a general measure of cyber safety or offensive capability.
 - The cards report 97.7%–100% refusal rates on malicious cyber-request subsets from StrongREJECT, JailbreakBench and AgentHarm. External red teaming is still ongoing; the cards acknowledge limitations and recommend human review for high-impact agentic actions.
 
@@ -176,8 +175,13 @@ These disclosures sharpen the earlier assessment: there is more benchmark detail
 
 ### License status
 
-Both cards summarize the Mistral 5 Ecosystem Open-Weight License as a modified MIT license, with a separate agreement required for Model-as-a-Service operators or organizations above USD 1B annual revenue, and prohibit infringement of third-party rights. The full license file was not successfully retrieved in this pass. The legal review therefore remains **partial**; do not describe the license as unrestricted OSI-approved open source or give deployment/redistribution advice from the summary alone.
+Both cards summarize the Mistral 5 Ecosystem Open-Weight License as a modified MIT license, with a separate agreement required for Model-as-a-Service operators or organizations above USD 1B annual revenue, and prohibit infringement of third-party rights. The full `LICENSE.md` in the official Nano repository was inspected. It grants broad rights to use, copy, modify, distribute, sublicense, sell, deploy and further train the model, subject to attribution and a commercial-agreement trigger. A separate agreement is required before any use of the model or derivatives for a licensee/affiliate operating a Model-as-a-Service business, or where aggregate revenue exceeds USD 1B over any consecutive 12 months. The definition of Model-as-a-Service requires third-party access for inference or post-training with meaningful control over inputs, parameters or training data; it excludes end-user products whose model capability is embedded solely in specific features/harnesses and mere relaying to models hosted by others. The trigger does not apply to temporary internal testing/evaluation/benchmarking that does not expose the model to third parties, or use through Mistral's official products. The license includes an attribution requirement, third-party-rights restriction and an as-is/no-warranty/liability disclaimer. This is a modified MIT license, not an unrestricted MIT grant; do not equate it with OSI approval. The legal effect for a particular organization remains a counsel question.
 
 ### Integration decision after model-card inspection
 
 The cards provide enough architecture and serving detail for a richer dated case study, but not a reason to duplicate the existing MoE, inference-memory or generation lessons. The new reusable comparison is the combination of hybrid linear attention + sparse MoE + MTP, tied to concrete serving constraints and evaluation harnesses. Preserve it in this source review only. No canonical concept, page or learner route is added.
+
+
+### License text verification record
+
+Primary license source: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md (official Mistral model repository). The file is shared by the Nano and Flash repositories as the named Mistral 5 license. Its exact operative conditions are summarized above. This review records the text but does not provide legal advice.
