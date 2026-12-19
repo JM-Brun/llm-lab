@@ -113,11 +113,13 @@ class ByteLevelBPETokenizer:
         min_frequency: int = 2,
         special_tokens: Sequence[str] = (),
     ) -> ByteLevelBPETokenizer:
-        """Learn merges from the supplied training texts only.
+        """Learn merges from supplied training texts only.
 
-        Callers are responsible for passing the training partition, never
-        validation/test text. Pair ties are broken lexicographically by the
-        left then right byte sequence, making training reproducible.
+        max_vocab_size counts the 256 byte symbols plus learned merges;
+        special tokens are additional reserved IDs. Callers must pass only
+        the training partition, never validation/test text. A corpus
+        containing a reserved special-token spelling is rejected. Pair ties
+        are broken lexicographically by left then right byte sequence.
         """
         if isinstance(max_vocab_size, bool) or not isinstance(max_vocab_size, int):
             raise ValueError("max_vocab_size must be an integer >= 256")
@@ -133,8 +135,10 @@ class ByteLevelBPETokenizer:
         texts = list(corpus)
         if any(not isinstance(text, str) for text in texts):
             raise TypeError("corpus must contain only strings")
-        if isinstance(special_tokens, str) or not all(
-            isinstance(token, str) and token for token in special_tokens
+        if (
+            isinstance(special_tokens, str)
+            or not isinstance(special_tokens, Sequence)
+            or not all(isinstance(token, str) and token for token in special_tokens)
         ):
             raise ValueError("special token spellings must be non-empty strings")
         if len(set(special_tokens)) != len(special_tokens):
