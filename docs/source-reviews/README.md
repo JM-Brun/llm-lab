@@ -80,13 +80,11 @@ The current concept model adds 21 tokenization-specific concepts and typed relat
 |---|---|---|---|
 | Damien Benveniste — “How DSPy Searches for Better Prompts” | Demonstration search, joint instruction/demo configuration search and reflective prompt evolution; distinguishes scalar scores from diagnostic feedback | [Source review](aiedge-dspy-prompt-optimization-2026-12.md) | Partial indexed scan only; full article, detailed optimizer procedures, numerical cost analysis, figures, code and linked references remain uninspected; no extraction or curriculum change |
 
-# Source reviews and comparative collections
-
-This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-level audit of Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2; separates sequence mechanism, objective and inference semantics | [Primary-source audit](post-llm-architectures-primary-evidence-2026-12.md) | Seven primary papers registered with bounded partial-scan records; no new learner pages or canonical concepts added. |
-
+## Alternative architectures and primary evidence
 
 | Review | Scope | Entry point | Current state |
 |---|---|---|---|
+| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-level audit of Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2; separates sequence mechanism, objective and inference semantics | [Primary-source audit](post-llm-architectures-primary-evidence-2026-12.md) | Seven primary papers registered with bounded partial-scan records; no new learner pages or canonical concepts added. |
 | Rost Glukhov — “What Comes After LLMs? Mamba, Diffusion & World Models” | Comparative overview of selective SSMs, diffusion language models, JEPA/world models and hybrid architectures; claim-level qualification against selected primary sources | [Source review](rost-glukhov-what-comes-after-llms-2026-12.md) · [Structured extraction](../../data/extractions/rost-glukhov-what-comes-after-llms.yml) | Partial indexed scan of the English canonical counterpart; requested French page was not directly retrievable. Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked. No canonical concepts or pages added pending registry/page audit. |
 
 ## Knowledge boundaries, memorization and generalization
@@ -99,7 +97,7 @@ This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-l
 
 | Review | Scope | Entry point | Current state |
 |---|---|---|---|
-| Monea et al. — Shared memory in looped Transformers | Looped Prediction Transformer, shared KV cache across recursions, context-memory efficiency, perplexity and gradient-flow interpretation | [Source review](monea-et-al-shared-memory-looped-transformers-2026.md) · [arXiv paper](https://arxiv.org/abs/2610.02383) · [IBM Research explainer](https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter) | arXiv abstract and complete IBM explainer inspected; full paper, code and reproduction remain outstanding |
+| Monea et al. — Shared memory in looped Transformers | Looped Prediction Transformer, shared KV cache across recursions, context-memory efficiency, perplexity and gradient-flow interpretation | [Source review](monea-et-al-shared-memory-looped-transformers-2026.md) · [arXiv paper](https://arxiv.org/abs/2610.02383) · [IBM Research explainer](https://research.ibm.com/blog/what-if-sharing-memory-could-make-ai-smarter) | Full 26-page arXiv v1 PDF and complete IBM explainer inspected; code/checkpoints not audited and no reproduction performed |
 
 ## How to navigate the evidence
 
@@ -146,37 +144,3 @@ See the [source integration workflow](../workflows/source-to-learning-system-int
 | Review | Scope | Entry point | Current state |
 |---|---|---|---|
 | Damien Benveniste — “How DSPy Searches for Better Prompts” | Demonstration search, joint instruction/demo configuration search and reflective prompt evolution; distinguishes scalar scores from diagnostic feedback | [Source review](aiedge-dspy-prompt-optimization-2026-12.md) | Partial indexed scan only; full article, detailed optimizer procedures, numerical cost analysis, figures, code and linked references remain uninspected; no extraction or curriculum change |
-
-# Source reviews and comparative collections
-
-This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-level audit of Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2; separates sequence mechanism, objective and inference semantics | [Primary-source audit](post-llm-architectures-primary-evidence-2026-12.md) | Seven primary papers registered with bounded partial-scan records; no new learner pages or canonical concepts added. |
-
-
-| Review | Scope | Entry point | Current state |
-|---|---|---|---|
-| Rost Glukhov — “What Comes After LLMs? Mamba, Diffusion & World Models” | Comparative overview of selective SSMs, diffusion language models, JEPA/world models and hybrid architectures; claim-level qualification against selected primary sources | [Source review](rost-glukhov-what-comes-after-llms-2026-12.md) · [Structured extraction](../../data/extractions/rost-glukhov-what-comes-after-llms.yml) | Partial indexed scan of the English canonical counterpart; requested French page was not directly retrievable. Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked. No canonical concepts or pages added pending registry/page audit. |
-
-## Knowledge boundaries, memorization and generalization
-
-| Review | Scope | Entry point | Current state |
-|---|---|---|---|
-| LLM knowledge boundaries: memorization, generalization, context and retrieval | Parametric versus non-parametric knowledge, distributional memorization, generalization, ICL mechanisms, retrieval complementarity and diagnostic experiment design | [Source review](llm-knowledge-boundaries-2026-12.md) · [Bilingual RAG/memory page](../../site/en/rag-memory-boundaries.qmd) | Six sources registered; bounded review of abstracts/selected sections; integrated into the existing bilingual page. No model probes, dataset reproduction, Quarto render or site tests claimed. |
-
-## How to navigate the evidence
-
-1. **Catalogue** — source identity, version, scan history, rights and links to related artifacts.
-2. **Extraction** — atomic claims, examples, equations, code, limitations and pedagogical reconstruction with exact locators.
-3. **Source review** — technical correctness, evidence quality, pedagogical value and disposition.
-4. **Collection dossier** — cross-source convergence, complementarity, disagreements, route comparison and project impact.
-5. **Visual asset register** — asset-level provenance and rights; separate from article-level source scanning.
-
-See the [source integration workflow](../workflows/source-to-learning-system-integration.md), its [templates](../workflows/templates/), and the [source-to-knowledge validation protocol](../workflows/source-to-knowledge-validation.md). The workflow distinguishes source-local graphs/routes from the canonical concept graph and learner routes; the validation protocol checks both the knowledge product and the repeatability of the method.
-
-## Scope and status rules
-
-- A source appearing in the catalogue does not imply that it was fully scanned.
-- Text, figures, code/data, comments, linked resources, metadata and rights have independent evidence boundaries.
-- Unknown values remain unknown; do not infer publication metadata, revisions, licences or permission.
-- A useful source may be redundant with the project and still be retained as a reference; no page edit is required.
-- A collection can have no curriculum impact. Source quantity is not a quality metric.
-- Do not remove or replace existing visual assets as part of rights auditing; follow the preservation policy and issue #156.
