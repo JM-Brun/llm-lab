@@ -337,6 +337,19 @@ jobs:
         if: (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_mode == 'full' || steps.verify_site_cache.outputs.cache_restored != 'true' || steps.site_changes.outputs.generate_learning_map == 'true')))
         run: .venv/bin/python site/tools/build_learning_map.py
 
+      # Temporary diagnostic artifact: expose the exact renderer outputs so
+      # tracked map fragments can be synchronized without hand-editing.
+      - name: Upload canonical generated map fragments for PR diagnosis
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: canonical-learning-map-fragments
+          path: |
+            site/includes/generated-map-data-fr.qmd
+            site/includes/generated-map-data-en.qmd
+          if-no-files-found: error
+          retention-days: 3
+
       - name: Generate bilingual computational-graph fragments
         if: (github.event_name != 'pull_request' && steps.verify_published_site.outputs.cache_restored != 'true') || (github.event_name == 'pull_request' && ((steps.site_changes.outputs.site_relevant == 'true' || steps.site_changes.outputs.browser_relevant == 'true') && (steps.site_changes.outputs.render_mode != 'skip' || steps.verify_site_cache.outputs.cache_restored != 'true') && (steps.site_changes.outputs.render_mode == 'full' || steps.verify_site_cache.outputs.cache_restored != 'true' || steps.site_changes.outputs.generate_computational_graph == 'true')))
         run: .venv/bin/python site/tools/render_computational_graph.py
