@@ -251,6 +251,7 @@ jobs:
           path: site/_site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest

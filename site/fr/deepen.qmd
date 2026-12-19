@@ -14,7 +14,7 @@ suggested_route:
   next: null
 hierarchy:
   parents: []
-  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/typed-decision-models", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/compression-revision", "fr/forward-pass", "fr/causal-inference", "fr/residual-connections", "fr/normalization-and-conditioning", "fr/quantization"]
+  children: ["fr/next-concept-modeling", "fr/contextualized-representations-advanced", "fr/embeddings-deep-dive", "fr/typed-decision-models", "fr/rag-memory-boundaries", "fr/document-retrieval", "fr/advent-calendar-story-day-01", "fr/surprisal-information-content", "fr/tokenization-and-tokenizers", "fr/compression-revision", "fr/forward-pass", "fr/causal-inference", "fr/residual-connections", "fr/normalization-and-conditioning", "fr/quantization", "fr/tabular-foundation-models"]
 related: []
 tags:
   - "type:entry-point"
@@ -123,6 +123,10 @@ Ces ressources sont complémentaires, pas interchangeables : les visualisations 
 **Point d'entrée :** [Tokenisation et tokenizers](tokenization-and-tokenizers.qmd) — une carte du domaine qui relie représentation Unicode, mécanismes de segmentation, conception, évaluation et préparation des données.
 
 Le parcours principal commence par [Du texte aux tokens](text-data.qmd). La carte organise les approfondissements facultatifs et indique quel lire selon la question. La préparation du corpus reste dans Build ; elle est reliée depuis cette carte comme prolongement pratique, pas comme sous-page Deepen.
+
+### Données structurées et modèles de fondation tabulaires
+
+- [Modèles de fondation tabulaires](tabular-foundation-models.qmd) — comparer les modèles qui apprennent à partir de tableaux, leurs capacités d'apprentissage en contexte et les limites du transfert des hypothèses des modèles de langage aux données structurées.
 
 ### Statistiques du langage
 

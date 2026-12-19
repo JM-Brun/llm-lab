@@ -149,8 +149,10 @@ project:
     - en/entropy.qmd
     - fr/compression-revision.qmd
     - fr/quantization.qmd
+    - fr/tabular-foundation-models.qmd
     - en/compression-revision.qmd
     - en/quantization.qmd
+    - en/tabular-foundation-models.qmd
     - fr/universal-artificial-intelligence.qmd
     - en/universal-artificial-intelligence.qmd
     - fr/cross-entropy.qmd
@@ -718,6 +720,7 @@ website:
                     - fr/decoding-strategies.qmd
                     - fr/llm-computational-complexity.qmd
                     - fr/quantization.qmd
+                    - fr/tabular-foundation-models.qmd
                     - fr/compression-revision.qmd
                     - fr/rag-memory-boundaries.qmd
                     - fr/document-retrieval.qmd
@@ -1006,6 +1009,7 @@ website:
                     - en/decoding-strategies.qmd
                     - en/llm-computational-complexity.qmd
                     - en/quantization.qmd
+                    - en/tabular-foundation-models.qmd
                     - en/compression-revision.qmd
                     - en/rag-memory-boundaries.qmd
                     - en/document-retrieval.qmd

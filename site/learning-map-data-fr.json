@@ -2910,8 +2910,8 @@
         "Modélisation du langage",
         "Attention, position et architectures",
         "Texte, corpus et tokenisation",
-        "Statistiques du langage",
-        "Tokenisation et évaluation"
+        "Données structurées et modèles de fondation tabulaires",
+        "Statistiques du langage"
       ],
       "route": {
         "previous": null,
@@ -2933,7 +2933,8 @@
         "fr/causal-inference",
         "fr/residual-connections",
         "fr/normalization-and-conditioning",
-        "fr/quantization"
+        "fr/quantization",
+        "fr/tabular-foundation-models"
       ],
       "related": [],
       "rank": 64
@@ -3648,6 +3649,45 @@
       "rank": 161
     },
     {
+      "id": "fr/tabular-foundation-models",
+      "title": "Modèles de fondation tabulaires : apprendre à partir des tables en contexte",
+      "href": "tabular-foundation-models.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "concept-lesson",
+      "topic": "tabular-foundation-models",
+      "domain": "scale-research",
+      "scope": "Présente les modèles de fondation tabulaires, leurs priors de tâches synthétiques et leurs interfaces d'apprentissage en contexte ; compare TabPFN, TabICL et Kumo ; étudie TLP comme architecture hybride tabulaire–langage.",
+      "summary": "",
+      "purpose": "Le lecteur doit distinguer apprentissage tabulaire spécifique à une tâche, apprentissage tabulaire en contexte et tables sérialisées en texte ; reconstruire l'interface contexte/requête et le pont encodeur tabulaire–projecteur–LLM de TLP ; évaluer les affirmations au regard des tâches, des régimes de données, des benchmarks et des licences.",
+      "covered_stages": [],
+      "section_headings": [
+        "Trois façons différentes d'apprendre à partir d'une table",
+        "L'interface contexte/requête",
+        "Trois approches de TFM",
+        "TabPFN : prédire à partir d'un prior synthétique appris",
+        "TabICL et TabICLv2 : structure des colonnes et des lignes",
+        "Kumo Tabular : embeddings de cellules et attention alternée"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/in-context-learning",
+        "fr/multimodal-architectures",
+        "fr/embeddings-deep-dive",
+        "fr/scaling-laws",
+        "fr/causal-inference"
+      ],
+      "rank": 163
+    },
+    {
       "id": "fr/tokenization-and-tokenizers",
       "title": "Tokenisation et tokenizers : carte du domaine",
       "href": "tokenization-and-tokenizers.html",
@@ -3686,7 +3726,7 @@
         "fr/exercises-text-data",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 163
+      "rank": 164
     },
     {
       "id": "fr/tokenization-strategies",
@@ -3726,7 +3766,7 @@
         "fr/training-examples",
         "fr/tokenization-strategies-exercises"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "fr/tokenizer-design-evaluation",
@@ -3769,7 +3809,7 @@
         "fr/compression-revision",
         "fr/exercises-text-data"
       ],
-      "rank": 165
+      "rank": 166
     },
     {
       "id": "fr/tokenizer-multilingual-evaluation",
@@ -3805,7 +3845,7 @@
         "fr/text-data",
         "fr/scaling-laws"
       ],
-      "rank": 166
+      "rank": 167
     },
     {
       "id": "fr/transformer-architectures",
@@ -3847,7 +3887,7 @@
         "fr/llm-computational-complexity",
         "fr/transformer-architectures-exercises"
       ],
-      "rank": 167
+      "rank": 168
     },
     {
       "id": "fr/typed-decision-models",
@@ -3884,7 +3924,7 @@
         "fr/probabilites",
         "fr/generation"
       ],
-      "rank": 169
+      "rank": 170
     },
     {
       "id": "fr/unicode-text",
@@ -3918,7 +3958,7 @@
       "related": [
         "fr/text-data"
       ],
-      "rank": 170
+      "rank": 171
     },
     {
       "id": "fr/universal-artificial-intelligence",
@@ -3956,7 +3996,7 @@
         "fr/llm-computational-complexity",
         "fr/universal-artificial-intelligence-exercises"
       ],
-      "rank": 171
+      "rank": 172
     },
     {
       "id": "fr/zipf-law-deep-dive",
@@ -3993,7 +4033,7 @@
         "fr/text-data",
         "fr/tokenization-strategies"
       ],
-      "rank": 172
+      "rank": 173
     },
     {
       "id": "fr/exercises",
@@ -5885,7 +5925,7 @@
         "fr/exercises",
         "fr/decoding-strategies"
       ],
-      "rank": 168
+      "rank": 169
     },
     {
       "id": "fr/glossary",
@@ -5995,7 +6035,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 173
+      "rank": 174
     },
     {
       "id": "fr/foundations",
@@ -6259,6 +6299,7 @@
                 "fr/decoding-strategies",
                 "fr/llm-computational-complexity",
                 "fr/quantization",
+                "fr/tabular-foundation-models",
                 "fr/compression-revision",
                 "fr/rag-memory-boundaries",
                 "fr/document-retrieval"
