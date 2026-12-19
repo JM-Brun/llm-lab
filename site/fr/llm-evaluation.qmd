@@ -89,6 +89,8 @@ Définir les annotations et critères avant de comparer les systèmes. Versionne
 
 Un benchmark public peut être utile pour comparer des résultats, mais son exposition répétée favorise l'adaptation au benchmark. Il faut donc compléter les benchmarks connus par des cas propres à la tâche et, lorsque c'est possible, un jeu tenu à l'écart.
 
+HELM illustre une approche multidimensionnelle : croiser plusieurs scénarios avec des critères comme l'exactitude, la calibration, la robustesse, l'équité, les biais, la toxicité et l'efficacité. Cette matrice rend les compromis visibles, mais ses scénarios restent une sélection, pas une couverture exhaustive. Pour les contextes longs, HELMET montre également pourquoi un bon résultat à un test synthétique de type *needle-in-a-haystack* ne suffit pas à prédire les performances sur des tâches applicatives diverses.
+
 ## 5. Choisir un évaluateur adapté à la propriété {#choose-grader}
 
 | Méthode | Utile lorsque… | Limite principale |
