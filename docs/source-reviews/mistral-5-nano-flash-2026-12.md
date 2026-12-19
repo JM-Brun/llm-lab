@@ -9,7 +9,7 @@
 
 ## 1. Scope, provenance and scan status
 
-The publisher's complete article text and both official Hugging Face model cards were inspected. The cards add model provenance, serving instructions, model-specific benchmarks, preliminary cyber-safety results and license summaries. The full license file and both official model cards were inspected. Model weights/configuration tensors, original benchmark protocols and comments were not independently audited. The article's original charts and embedded media were not inspected as assets.
+The publisher's complete article text, both official Hugging Face model cards, Mistral's model documentation and the official license file were inspected. Model weights/configuration tensors, original benchmark protocols and comments were not independently audited. The article's original charts and embedded media were not inspected as assets.
 
 | Component | Status | Coverage and evidence | Limitations |
 |---|---|---|---|
@@ -21,7 +21,7 @@ The publisher's complete article text and both official Hugging Face model cards
 | Metadata/version | partially-scanned | Title, author and publication date verified | No version/revision identifier |
 | Licence/reuse rights | scanned | Full `LICENSE.md` inspected in the official Nano model repository | Legal interpretation/application to a particular organization still requires counsel |
 
-**Overall status: partially-scanned.** The article text was read in full, but important linked materials, original visual assets, benchmark protocols and license terms remain unverified.
+**Overall status: partially-scanned.** The article, model cards and license text were inspected; original visual assets, underlying model files and benchmark protocols remain unverified.
 
 ## 2. Atomic contribution inventory
 
@@ -123,7 +123,7 @@ The MoE and inference explanations are **already covered** by the hybrid archite
 
 ## 7. Integration decision
 
-Register the release and preserve its claims with explicit vendor provenance. Retain the internal agentic-evaluation design as a potential case study. The targeted comparison found no justification for a new canonical MoE or inference lesson. Defer any learner-facing addition until model cards, benchmark protocols and full license terms have been checked.
+Register the release and preserve its claims with explicit vendor provenance. Retain the internal agentic-evaluation design as a potential case study. The targeted comparison found no justification for a new canonical MoE or inference lesson. Defer any learner-facing addition until benchmark protocols and reproducibility conditions have been checked; model cards and license text have now been inspected.
 
 ## 8. Visual assets and rights
 
@@ -175,7 +175,7 @@ These disclosures sharpen the earlier assessment: there is more benchmark detail
 
 ### License status
 
-Both cards summarize the Mistral 5 Ecosystem Open-Weight License as a modified MIT license, with a separate agreement required for Model-as-a-Service operators or organizations above USD 1B annual revenue, and prohibit infringement of third-party rights. The full `LICENSE.md` in the official Nano repository was inspected. It grants broad rights to use, copy, modify, distribute, sublicense, sell, deploy and further train the model, subject to attribution and a commercial-agreement trigger. A separate agreement is required before any use of the model or derivatives for a licensee/affiliate operating a Model-as-a-Service business, or where aggregate revenue exceeds USD 1B over any consecutive 12 months. The definition of Model-as-a-Service requires third-party access for inference or post-training with meaningful control over inputs, parameters or training data; it excludes end-user products whose model capability is embedded solely in specific features/harnesses and mere relaying to models hosted by others. The trigger does not apply to temporary internal testing/evaluation/benchmarking that does not expose the model to third parties, or use through Mistral's official products. The license includes an attribution requirement, third-party-rights restriction and an as-is/no-warranty/liability disclaimer. This is a modified MIT license, not an unrestricted MIT grant; do not equate it with OSI approval. The legal effect for a particular organization remains a counsel question.
+The full `LICENSE.md` in the official Nano repository was inspected. It grants broad rights to use, copy, modify, distribute, sublicense, sell, deploy and further train the model, subject to attribution and a commercial-agreement trigger. A separate agreement is required before any use of the model or derivatives for a licensee/affiliate operating a Model-as-a-Service business, or where aggregate revenue exceeds USD 1B over any consecutive 12 months. The definition of Model-as-a-Service requires third-party access for inference or post-training with meaningful control over inputs, parameters or training data; it excludes end-user products whose model capability is embedded solely in specific features/harnesses and mere relaying to models hosted by others. The trigger does not apply to temporary internal testing/evaluation/benchmarking that does not expose the model to third parties, or use through Mistral's official products. The license includes an attribution requirement, third-party-rights restriction and an as-is/no-warranty/liability disclaimer. This is a modified MIT license, not an unrestricted MIT grant; do not equate it with OSI approval. The legal effect for a particular organization remains a counsel question.
 
 ### Integration decision after model-card inspection
 
