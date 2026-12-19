@@ -68,6 +68,13 @@ A 30-billion-parameter MoE with roughly 3 billion active parameters per token is
 :::
 
 
+### Another MoE case: Mistral 5 Nano and Flash
+
+**Mistral 5 Nano** and **Mistral 5 Flash** provide another example of the distinction between total capacity and active computation. The official model cards report **95.2 billion total parameters, with 6.7 billion active**, and **422.1 billion total parameters, with 24.1 billion active**, respectively. Both models advertise a one-million-token context ([Mistral 5 announcement](https://mistral.ai/news/mistral-5/), [Nano model card](https://docs.mistral.ai/models/mistral-5-nano), [Flash model card](https://docs.mistral.ai/models/mistral-5-flash)).
+
+This case helps interpret the scale correctly: active parameters describe the portion used for a token, but do not by themselves tell us how much memory is needed to host the weights or the actual serving cost. **Do not infer a hybrid Mamba–Attention architecture**: the cited sources characterize Mistral 5 as an MoE family but do not document a combination of recurrent and attention layers comparable to Nemotron 3.
+
+
 ### LatentMoE: routing in a more compact space
 
 A conventional MoE routes a representation of dimension $d$ to several experts. Even when only a few experts are active, moving representations and reading expert weights can become expensive. **LatentMoE**, used in Nemotron 3 Super and Ultra, adds a down-projection $W_\downarrow : \mathbb{R}^{d} \rightarrow \mathbb{R}^{\ell}$, with $\ell < d$. The router and experts operate in this reduced latent space; their outputs are aggregated and projected back to dimension $d$.
