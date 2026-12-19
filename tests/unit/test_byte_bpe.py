@@ -134,6 +134,7 @@ def test_decode_rejects_out_of_range_and_non_integer_ids() -> None:
     with pytest.raises(ValueError, match="integers"):
         tokenizer.decode([True])  # type: ignore[list-item]
 
+
 def test_reserved_special_token_spellings_are_rejected_during_training() -> None:
     with pytest.raises(ValueError, match="reserved special-token spelling"):
         ByteLevelBPETokenizer.train(
@@ -157,6 +158,7 @@ def test_constructor_rejects_malformed_merge_symbols() -> None:
 def test_constructor_rejects_duplicate_merge_results() -> None:
     with pytest.raises(ValueError, match="new vocabulary symbol"):
         ByteLevelBPETokenizer([(b"a", b"b"), (b"a", b"b")])
+
 
 def test_training_rejects_a_single_string_as_the_corpus_container() -> None:
     with pytest.raises(TypeError, match="iterable of documents"):
