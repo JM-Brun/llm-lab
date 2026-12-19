@@ -101,5 +101,15 @@ items:
       pages: [fr/llm-evaluation, en/llm-evaluation]
       concepts: []
       route_ids: []
+    pedagogical_assessment:
+      learner_question: "Why can two evaluation runs produce different scores even when the system has not materially changed?"
+      explanatory_lens: "Separate properties of the sample, generator and measurement instrument."
+      teaching_form: [uncertainty-decomposition, diagnostic-table]
+      novelty: {level: moderate, rationale: "The article mentions variability but does not fully decompose its sources."}
+      complementarity: {level: high, rationale: "This decomposition complements the existing statistical protocol exercise."}
+      pedagogical_value: {level: high, rationale: "It prevents generation noise, judge noise and sampling uncertainty from being treated as one phenomenon."}
+      applicability: {level: high, rationale: "Relevant to repeated evaluation and system comparison."}
+      redundancy: {level: moderate, rationale: "General sampling uncertainty is covered elsewhere; grader and generation variability are not."}
+      evidence_quality: {level: moderate, rationale: "The article identifies risks; the precise decomposition is an editorial synthesis."}
     disposition: clarify
     disposition_rationale: "Separate dataset coverage, benchmark contamination, output stochasticity, grader variability and sampling uncertainty."
