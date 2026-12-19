@@ -1,0 +1,29 @@
+schema_version: 1
+source_id: bytebytego-airbnb-llm-eval-pipeline-2026
+items:
+  - id: bytebytego-airbnb-llm-eval-pipeline-2026:judge-variability
+    kind: limitation
+    summary: "The case highlights that evaluation scores can change because the judge or its reference material changes, not only because the evaluated model changes."
+    locator: {type: section, value: "Judge variability and cached evaluation references", label: "Measurement stability"}
+    evidence:
+      kind: direct-summary
+      confidence: context-dependent
+      scope: "Article-level description of a production LLM evaluation pipeline."
+      assumptions: []
+      limitations:
+        - "The source's quantitative details and exact caching strategy have not been independently verified."
+        - "Caching can improve repeatability but can also conceal judge drift or stale references if invalidation is not designed."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "Retain as a hypothesis and case-study observation until the full article and technical claims are inspected."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, topic:judge-reliability, topic:regression-testing]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: defer
+    disposition_rationale: "Do not teach implementation claims until the full article and underlying method are verified; retain the general distinction between system variance and evaluator variance as a question for primary-source research."
