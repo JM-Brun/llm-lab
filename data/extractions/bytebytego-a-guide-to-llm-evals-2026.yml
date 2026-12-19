@@ -1,5 +1,40 @@
 schema_version: 1
 source_id: bytebytego-a-guide-to-llm-evals-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article headings and retrieved article-level summary."]
+    inferred_elements: ["The teaching route is reconstructed from the article's organization."]
+  source_graph:
+    nodes:
+      - {id: evaluation-methods, kind: taxonomy, description: "Families of automatic, human and benchmark-based evaluation.", locator: "Evaluation methods"}
+      - {id: evaluation-data, kind: dataset, description: "Examples and benchmarks used to measure model behavior.", locator: "Datasets and benchmarks"}
+      - {id: graders, kind: measurement, description: "Metrics, rules, human raters and model-based judges.", locator: "Metrics and evaluation approaches"}
+      - {id: reliability, kind: limitation, description: "Contamination, variability and reproducibility risks.", locator: "Evaluation challenges"}
+    edges:
+      - {from: evaluation-data, type: "is-measured-by", to: graders}
+      - {from: evaluation-methods, type: "includes", to: graders}
+      - {from: reliability, type: "constrains-interpretation-of", to: graders}
+    interpretation: "Editorial reconstruction from the article's sections; not a formal graph supplied by the author."
+  learning_outcomes:
+    - {status: inferred, outcome: "Distinguish major families of LLM evaluation.", basis: "Article taxonomy."}
+    - {status: inferred, outcome: "Identify dataset and measurement reliability risks.", basis: "Article discussion of contamination and variability."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Basic understanding of LLM outputs and evaluation metrics.", basis: "The article assumes familiarity with model evaluation."}
+  teaching_route:
+    - {order: 1, section: "Evaluation challenges", function: "motivation", moves: ["Explain why open-ended model outputs complicate evaluation."]}
+    - {order: 2, section: "Evaluation methods", function: "taxonomy", moves: ["Compare automatic, human and benchmark-based approaches."]}
+    - {order: 3, section: "Metrics and datasets", function: "measurement-design", moves: ["Choose metrics and representative test data."]}
+    - {order: 4, section: "Reliability and iteration", function: "limitations-and-process", moves: ["Consider contamination, variance and repeated evaluation."]}
+  pedagogical_strengths: ["Compact overview of evaluation families."]
+  pedagogical_limits: ["Does not fully formalize measurement validity or distinguish all sources of uncertainty."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as an organizing overview; primary research must substantiate judge reliability and benchmark validity."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
 items:
   - id: bytebytego-a-guide-to-llm-evals-2026:evaluation-families
     kind: method
