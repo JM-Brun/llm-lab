@@ -113,3 +113,64 @@ See the [source integration workflow](../workflows/source-to-learning-system-int
 - A useful source may be redundant with the project and still be retained as a reference; no page edit is required.
 - A collection can have no curriculum impact. Source quantity is not a quality metric.
 - Do not remove or replace existing visual assets as part of rights auditing; follow the preservation policy and issue #156.
+
+## Knowledge updating and adaptation
+
+| Comparison | Scope | Entry point | Current state |
+|---|---|---|---|
+| Continued pretraining, fine-tuning, model editing, continual learning and retrieval | Separates learning objective, parameter update surface and temporal maintenance; compares domain adaptation, LoRA, ROME/MEMIT, forgetting and long-form evaluation | [Comparative dossier](knowledge-update-methods-2026-12.md) · [Bilingual post-training lesson](../../site/en/post-training.qmd) | Abstract-level cross-source synthesis; five source records added; no training/editing benchmark reproduced and no site render claimed |
+
+## Model editing and research on model capabilities
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Mayank Kejriwal — “Language Models Can Rewrite Their Own Weights” | Gradient-free self-editing, activation-informed weight interventions, paired evaluation, repair of a deliberately corrupted copy, and limits of recursive-self-improvement claims | [Source review](kejriwal-language-models-self-rewriting-2026.md) · [Structured extraction](../../data/extractions/kejriwal-language-models-self-rewriting-2026.yml) · [Primary paper](https://arxiv.org/abs/2611.21885) | Partial indexed scan of the commentary and text-extracted primary-paper material; figures, code/data, full discussion and reuse rights remain uninspected; linked as an optional Deepen research case |
+
+## Introductory overviews and social-media explainers
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| ByteByteGo — How LLMs Learn from the Internet | Introductory overview of corpus preparation, pretraining, Transformer architecture, post-training and deployment; no new atomic contribution beyond existing lessons | [Source review](bytebytego-how-llms-learn-from-internet-2025.md) | Supplementary orientation only; broad claims are not treated as primary evidence; no extraction |
+| Jose Parreño Garcia — “The 3-layer framework behind chatGPT & friends” | Classical ML analogy for corpus collection, base-model training and fine-tuning; critical assessment of truthfulness, reasoning and the confounded model comparison | [Source review](jose-parreno-garcia-how-llms-work-three-layers-2026-11.md) · [Structured extraction](../../data/extractions/jose-parreno-garcia-how-llms-work-three-layers-2025.yml) | Full article and both embedded images inspected; retained by reference only because the bilingual overview and post-training lessons already cover the technical content |
+| Damien Benveniste — “How LLMs Encode Token Position” | Short-form comparison of learned absolute vectors, sinusoids, RoPE and ALiBi; distinguishes positional information from causal visibility | [Source review](aiedge-positional-encoding-2026-11.md) · [Structured extraction](../../data/extractions/aiedge-how-llms-encode-token-position-2026.yml) · [Cross-source synthesis](../source-syntheses/positional-encoding-source-synthesis-2026-11-26.md) | Partial indexed scan only; full article, figures, examples and implementation remain uninspected |
+| Jothi Moorthy — “When you type a prompt, the LLM sees numbers, not words” | Five-stage prompt → token IDs → embeddings → Transformer → next-token overview | [Source review](jothi-moorthy-llm-processing-linkedin-2026-11.md) | Author text inspected; infographic and comments not inspected; redundant with the bilingual Understand path, so no canonical integration |
+
+## LLM programming, evaluation and prompt optimization
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Damien Benveniste — “How DSPy Searches for Better Prompts” | Demonstration search, joint instruction/demo configuration search and reflective prompt evolution; distinguishes scalar scores from diagnostic feedback | [Source review](aiedge-dspy-prompt-optimization-2026-12.md) | Partial indexed scan only; full article, detailed optimizer procedures, numerical cost analysis, figures, code and linked references remain uninspected; no extraction or curriculum change |
+
+# Source reviews and comparative collections
+
+This d| Primary evidence — SSMs, diffusion LMs and JEPA/world models | Claim-level audit of Mamba, Mamba-2/SSD, Gated DeltaNet, D3PM, LLaDA, I-JEPA and V-JEPA 2; separates sequence mechanism, objective and inference semantics | [Primary-source audit](post-llm-architectures-primary-evidence-2026-12.md) | Seven primary papers registered with bounded partial-scan records; no new learner pages or canonical concepts added. |
+
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| Rost Glukhov — “What Comes After LLMs? Mamba, Diffusion & World Models” | Comparative overview of selective SSMs, diffusion language models, JEPA/world models and hybrid architectures; claim-level qualification against selected primary sources | [Source review](rost-glukhov-what-comes-after-llms-2026-12.md) · [Structured extraction](../../data/extractions/rost-glukhov-what-comes-after-llms.yml) | Partial indexed scan of the English canonical counterpart; requested French page was not directly retrievable. Selected Mamba, Mamba-2, VL-JEPA and diffusion claims checked. No canonical concepts or pages added pending registry/page audit. |
+
+## Knowledge boundaries, memorization and generalization
+
+| Review | Scope | Entry point | Current state |
+|---|---|---|---|
+| LLM knowledge boundaries: memorization, generalization, context and retrieval | Parametric versus non-parametric knowledge, distributional memorization, generalization, ICL mechanisms, retrieval complementarity and diagnostic experiment design | [Source review](llm-knowledge-boundaries-2026-12.md) · [Bilingual RAG/memory page](../../site/en/rag-memory-boundaries.qmd) | Six sources registered; bounded review of abstracts/selected sections; integrated into the existing bilingual page. No model probes, dataset reproduction, Quarto render or site tests claimed. |
+
+## How to navigate the evidence
+
+1. **Catalogue** — source identity, version, scan history, rights and links to related artifacts.
+2. **Extraction** — atomic claims, examples, equations, code, limitations and pedagogical reconstruction with exact locators.
+3. **Source review** — technical correctness, evidence quality, pedagogical value and disposition.
+4. **Collection dossier** — cross-source convergence, complementarity, disagreements, route comparison and project impact.
+5. **Visual asset register** — asset-level provenance and rights; separate from article-level source scanning.
+
+See the [source integration workflow](../workflows/source-to-learning-system-integration.md), its [templates](../workflows/templates/), and the [source-to-knowledge validation protocol](../workflows/source-to-knowledge-validation.md). The workflow distinguishes source-local graphs/routes from the canonical concept graph and learner routes; the validation protocol checks both the knowledge product and the repeatability of the method.
+
+## Scope and status rules
+
+- A source appearing in the catalogue does not imply that it was fully scanned.
+- Text, figures, code/data, comments, linked resources, metadata and rights have independent evidence boundaries.
+- Unknown values remain unknown; do not infer publication metadata, revisions, licences or permission.
+- A useful source may be redundant with the project and still be retained as a reference; no page edit is required.
+- A collection can have no curriculum impact. Source quantity is not a quality metric.
+- Do not remove or replace existing visual assets as part of rights auditing; follow the preservation policy and issue #156.

@@ -5773,7 +5773,7 @@
         }
       ],
       "schema:abstract": "State, for each adaptation method, what data it uses, which tokens contribute to the loss, which parameters change, and what stays fixed; choose between changing the context and changing the parameters.",
-      "schema:description": "Distinguish pretraining, supervised fine-tuning on instruction-response pairs, preference-based methods (reward-model RLHF and direct preference optimization), and parameter-efficient adaptation at the level of what data, targets and parameters change; explain model-specific conversation serialization through chat templates; contrast these with in-context learning and retrieval-augmented generation. Algorithms (PPO, DPO objective derivations), recipes of particular models and evaluation of assistant behaviour are out of scope.",
+      "schema:description": "Distinguish pretraining, continued pretraining, supervised fine-tuning, preference optimization and parameter-efficient adaptation; position knowledge editing and continual learning without conflating them with an SFT recipe; explain chat templates; contrast parameter updates with information supplied in context (ICL, RAG). Algorithmic derivations, model-specific recipes and full assistant evaluation remain out of scope.",
       "schema:inLanguage": "en",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "From a base model to an assistant: post-training"
@@ -7391,7 +7391,7 @@
         }
       ],
       "schema:abstract": "Indiquer, pour chaque méthode d'adaptation, quelles données elle utilise, quels tokens contribuent à la loss, quels paramètres changent et ce qui reste fixe ; choisir entre modifier le contexte et modifier les paramètres.",
-      "schema:description": "Distinguer pré-entraînement, fine-tuning supervisé sur des paires instruction-réponse, méthodes à préférences (RLHF avec modèle de récompense et optimisation directe des préférences) et adaptation économe en paramètres, au niveau des données, des cibles et des paramètres modifiés ; expliquer la sérialisation des conversations par des chat templates propres au modèle ; les opposer à l'apprentissage en contexte et à la génération augmentée par récupération. Les algorithmes (PPO, dérivation de l'objectif DPO), les recettes de modèles particuliers et l'évaluation du comportement d'un assistant sont hors périmètre.",
+      "schema:description": "Distinguer pré-entraînement, pré-entraînement continu, fine-tuning supervisé, méthodes à préférences et adaptation économe en paramètres ; situer l’édition de connaissances et l’apprentissage continu sans les confondre avec une recette de SFT ; expliquer les chat templates ; opposer mises à jour paramétriques et informations injectées dans le contexte (ICL, RAG). Les dérivations algorithmiques, les recettes de modèles particuliers et l’évaluation complète d’un assistant restent hors périmètre.",
       "schema:inLanguage": "fr",
       "schema:learningResourceType": "concept-lesson",
       "schema:name": "D'un modèle de base à un assistant : le post-entraînement"

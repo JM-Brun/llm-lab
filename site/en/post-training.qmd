@@ -10,7 +10,7 @@ lang: en
 LLM-LAB-PAGE-MAP v1
 id: "en/post-training"
 summary: "Explains post-training as the same training loop applied to a pretrained model with different data and targets, and separates it from prompting and retrieval, which change the context but not the parameters."
-scope: "Distinguish pretraining, supervised fine-tuning on instruction-response pairs, preference-based methods (reward-model RLHF and direct preference optimization), and parameter-efficient adaptation at the level of what data, targets and parameters change; explain model-specific conversation serialization through chat templates; contrast these with in-context learning and retrieval-augmented generation. Algorithms (PPO, DPO objective derivations), recipes of particular models and evaluation of assistant behaviour are out of scope."
+scope: "Distinguish pretraining, continued pretraining, supervised fine-tuning, preference optimization and parameter-efficient adaptation; position knowledge editing and continual learning without conflating them with an SFT recipe; explain chat templates; contrast parameter updates with information supplied in context (ICL, RAG). Algorithmic derivations, model-specific recipes and full assistant evaluation remain out of scope."
 purpose: "State, for each adaptation method, what data it uses, which tokens contribute to the loss, which parameters change, and what stays fixed; choose between changing the context and changing the parameters."
 suggested_route:
   previous: null
@@ -101,6 +101,37 @@ Some methods leave the parameters untouched.
 - **“RLHF and DPO are interchangeable names for fine-tuning.”** They use comparison data and different objectives; SFT uses demonstrations.
 - **“A model that follows instructions is therefore truthful.”** Post-training shapes the distribution toward preferred outputs; it does not guarantee factual accuracy. See [LLM limits](llm-limits.qmd).
 :::
+
+## Updating model knowledge: distinct operations
+
+Post-training is not one operation. Separate **what the model should learn**, **the scope of the change**, and **how the model will be maintained over time**.
+
+| Method | What changes | Typical use | Main risk or limitation |
+|---|---|---|---|
+| **Continued pretraining** (DAPT/TAPT) | Parameters are trained further on additional text, often with next-token prediction | Adapt linguistic regularities and representations to a domain or newer corpus | Distribution shift, forgetting earlier capabilities, retraining cost; gains depend on the domain and evaluated tasks |
+| **SFT / fine-tuning** | Parameters are adjusted on annotated task, instruction or behaviour examples | Learn a response format, procedure or targeted behaviour | Imitation of examples; annotation quality and coverage; out-of-distribution regressions |
+| **PEFT (LoRA, etc.)** | Only added or selected parameters are trained; base weights remain frozen | Reduce adaptation and storage costs; isolate multiple adaptations | Not a distinct learning objective: LoRA can be used with SFT or other objectives; fewer trainable parameters do not guarantee no regressions |
+| **Knowledge editing** | A targeted intervention changes selected parameters to alter a fact or association | Correct or replace localized information without retraining the whole model | Generalization, long-form consistency, side effects and accumulated edits remain difficult |
+| **Continual learning** | A repeated learning process integrates successive data or tasks while attempting to preserve earlier capabilities | Maintain a model as the data distribution evolves | Catastrophic forgetting and evaluation on earlier tasks are central challenges; it is not one specific method |
+| **RAG / external memory** | External documents, indexes or records are updated; LLM parameters stay fixed | Recent, verifiable, traceable or frequently changing facts | Depends on corpus quality, retrieval, transmission and context use |
+
+**Do not conflate two different axes.** LoRA describes *which parameters* are trained, not *which signal* trains them. Continual learning describes a temporal strategy for acquisition and retention, not a particular loss: it may use continued pretraining, fine-tuning or specialized modules.
+
+Continued pretraining is not simply SFT on a large corpus. In the former, the model generally continues next-token prediction on unannotated text; in the latter, it learns target responses or optimizes a preference signal. Gururangan et al. report gains from domain- and task-adaptive pretraining for the domains and tasks they studied; this does not establish uniform improvement across every capability of a modern LLM ([Gururangan et al., ACL 2020](https://aclanthology.org/2020.acl-main.740/)).
+
+Knowledge editing aims for a more localized change than conventional fine-tuning. ROME applies a rank-one update to MLP weights to alter a factual association, based on causal localization studied in autoregressive GPT models ([Meng et al., NeurIPS 2022](https://arxiv.org/abs/2202.05262)). MEMIT extends this approach to multiple edits by distributing updates across several layers ([Meng et al., ICLR 2023](https://arxiv.org/abs/2210.07229)). These results are bounded to the architectures and protocols studied; they do not establish that all factual knowledge in an LLM is localized in an MLP. However, large-scale evaluation finds that sequential edits can cause previously edited facts to be forgotten and downstream performance to decline ([Gupta et al., Findings ACL 2024](https://aclanthology.org/2024.findings-acl.902/)). Long-form evaluation also reveals factual drift and consistency problems that metrics on the next few tokens can miss ([Rosati et al., NAACL 2024](https://aclanthology.org/2024.naacl-long.208/)).
+
+Continual learning adds a temporal dimension: learning from new data while preserving previously acquired capabilities. Catastrophic forgetting is a central problem in this field, not a guaranteed effect of every update ([Wang et al., TPAMI 2024](https://pubmed.ncbi.nlm.nih.gov/38407999/)). New tasks **and** a representative sample of earlier tasks must therefore be tested.
+
+### Choose an operation according to the need
+
+- **Frequently changing facts that must remain verifiable:** prefer governed external sources and controlled retrieval; update documents rather than retraining the model for every change.
+- **Domain knowledge and linguistic regularities missing from the model:** consider continued pretraining, then measure gains and regressions on in-domain and out-of-domain tasks.
+- **Expected format, procedure or behaviour:** evaluate prompting and examples first; if insufficient, consider SFT, possibly with LoRA.
+- **An isolated factual correction in the parameters:** knowledge editing is a research direction, not an operational guarantee of reliable correction.
+- **A stream of data or tasks evolving over time:** design a continual-learning protocol with a reference memory, version history and regression tests.
+
+A parameter update should not be considered successful merely because the model repeats the fact or behaviour in one prompt. At minimum, test paraphrases and indirect formulations, neighbouring facts, long-form consistency, earlier capabilities, out-of-domain robustness, distractors, provenance, cost and latency. For editing, add **locality** (do untargeted facts remain stable?) and **portability** (does the change survive reformulations?).
 
 ## Choosing between context and parameters
 

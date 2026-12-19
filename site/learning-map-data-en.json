@@ -975,7 +975,7 @@
       "type": "concept-lesson",
       "topic": "post-training",
       "domain": null,
-      "scope": "Distinguish pretraining, supervised fine-tuning on instruction-response pairs, preference-based methods (reward-model RLHF and direct preference optimization), and parameter-efficient adaptation at the level of what data, targets and parameters change; explain model-specific conversation serialization through chat templates; contrast these with in-context learning and retrieval-augmented generation. Algorithms (PPO, DPO objective derivations), recipes of particular models and evaluation of assistant behaviour are out of scope.",
+      "scope": "Distinguish pretraining, continued pretraining, supervised fine-tuning, preference optimization and parameter-efficient adaptation; position knowledge editing and continual learning without conflating them with an SFT recipe; explain chat templates; contrast parameter updates with information supplied in context (ICL, RAG). Algorithmic derivations, model-specific recipes and full assistant evaluation remain out of scope.",
       "summary": "Explains post-training as the same training loop applied to a pretrained model with different data and targets, and separates it from prompting and retrieval, which change the context but not the parameters.",
       "purpose": "State, for each adaptation method, what data it uses, which tokens contribute to the loss, which parameters change, and what stays fixed; choose between changing the context and changing the parameters.",
       "covered_stages": [],

@@ -11954,3 +11954,279 @@ sources:
       pages: ["fr/tabular-foundation-models", "en/tabular-foundation-models"]
       concepts: [in-context-learning, transformer-block, training-example]
       audit_records: [docs/source-reviews/tabular-foundation-models-2026-12.md]
+
+  - id: gururangan-dont-stop-pretraining-2020
+    title: "Don’t Stop Pretraining: Adapt Language Models to Domains and Tasks"
+    creators: ["Suchin Gururangan", "Ana Marasović", "Swabha Swayamdipta", "Kyle Lo", "Iz Beltagy", "Doug Downey", "Noah A. Smith"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2020.acl-main.740"}
+    canonical_url: "https://aclanthology.org/2020.acl-main.740/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2020-07"
+    updated_date: null
+    language: en
+    version: "Proceedings of ACL 2020, pp. 8342–8360"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:pretraining, topic:post-training]
+      concept_ids: [pretraining, fine-tuning]
+    metadata:
+      technical_level: intermediate
+      contribution_types: [experiment, method]
+      audiences: [learner, researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic metadata, abstract and domain/task-adaptive pretraining claims"
+        limitations:
+          - "The full paper, tables, experimental setup and appendix were not audited in this integration pass."
+          - "Reported gains are scoped to four domains and eight classification tasks; they are not universal claims about modern generative LLMs."
+          - "No experiments were reproduced."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [pretraining, fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
+
+  - id: jin-lifelong-pretraining-2022
+    title: "Lifelong Pretraining: Continually Adapting Language Models to Emerging Corpora"
+    creators: ["Xisen Jin", "Dejia Zhang", "Henghui Zhu", "Wei Xiao", "Shang-Wen Li", "Xiaokai Wei", "Andrew Arnold", "Xiang Ren"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2022.naacl-main.351"}
+    canonical_url: "https://aclanthology.org/2022.naacl-main.351/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2022-07"
+    updated_date: null
+    language: en
+    version: "Proceedings of NAACL 2022"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:pretraining, topic:post-training]
+      concept_ids: [pretraining, fine-tuning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, method]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "Paper title, authors, NAACL 2022 venue and abstract"
+          - "Incremental pretraining over a domain-incremental research-paper stream and a chronologically ordered tweet stream"
+        limitations:
+          - "Only indexed first-page/abstract material was inspected; methods, algorithms, tables and full results were not audited."
+          - "No benchmark or training run was reproduced."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [pretraining, fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
+
+  - id: gupta-model-editing-at-scale-2024
+    title: "Model Editing at Scale leads to Gradual and Catastrophic Forgetting"
+    creators: ["Akshat Gupta", "Anurag Rao", "Gopala Anumanchipalli"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2024.findings-acl.902"}
+    canonical_url: "https://aclanthology.org/2024.findings-acl.902/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2024-08"
+    updated_date: null
+    language: en
+    version: "Findings of ACL 2024, pp. 15202–15232"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:post-training, topic:evaluation]
+      concept_ids: [fine-tuning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, benchmark]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic metadata and abstract"
+          - "Study scope: sequential ROME/MEMIT edits, edit proficiency, fact forgetting and downstream performance"
+        limitations:
+          - "The full paper, detailed protocols, tables and appendix were not audited."
+          - "Findings concern the evaluated ROME/MEMIT settings and should not be generalized to every editing method."
+          - "No editing experiments were reproduced."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
+
+  - id: rosati-long-form-model-editing-evaluation-2024
+    title: "Long-form evaluation of model editing"
+    creators: ["Domenic Rosati", "Robie Gonzales", "Jinkun Chen", "Xuemin Yu", "Yahya Kayani", "Frank Rudzicz", "Hassan Sajjad"]
+    source_type: paper
+    identifiers: {doi: "10.18653/v1/2024.naacl-long.208"}
+    canonical_url: "https://aclanthology.org/2024.naacl-long.208/"
+    publisher: "Association for Computational Linguistics"
+    publication_date: "2024-06"
+    updated_date: null
+    language: en
+    version: "Proceedings of NAACL-HLT 2024, pp. 3749–3780"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:post-training, topic:evaluation]
+      concept_ids: [fine-tuning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [benchmark, experiment]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ACL Anthology bibliographic metadata and abstract"
+          - "Long-form editing evaluation protocol and reported factual-drift/consistency findings"
+        limitations:
+          - "The full protocol, annotation details, tables and supplementary material were not audited."
+          - "The abstract-level findings do not establish that every editing method exhibits the same failure modes."
+          - "No long-form evaluation was reproduced."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
+
+  - id: wang-comprehensive-continual-learning-survey-2024
+    title: "A Comprehensive Survey of Continual Learning: Theory, Method and Application"
+    creators: ["Liyuan Wang", "Xingxing Zhang", "Hang Su", "Jun Zhu"]
+    source_type: paper
+    identifiers: {doi: "10.1109/TPAMI.2024.3367329", pmid: "38407999"}
+    canonical_url: "https://pubmed.ncbi.nlm.nih.gov/38407999/"
+    publisher: "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+    publication_date: "2024-08"
+    updated_date: null
+    language: en
+    version: "Volume 46, issue 8, pp. 5362–5383"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: unknown, data: unknown}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:post-training]
+      concept_ids: [pretraining, fine-tuning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [survey, theory]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "PubMed bibliographic metadata and abstract framing of continual learning and catastrophic forgetting"
+        limitations:
+          - "Only bibliographic metadata and abstract framing were inspected; the full survey taxonomy and method comparisons were not audited."
+          - "The source concerns continual learning broadly, not only autoregressive LLMs."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [pretraining, fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
+
+  - id: meng-rome-locating-editing-factual-associations-2022
+    title: "Locating and Editing Factual Associations in GPT"
+    creators: ["Kevin Meng", "David Bau", "Alex Andonian", "Yonatan Belinkov"]
+    source_type: paper
+    identifiers: {arxiv: "2202.05262"}
+    canonical_url: "https://arxiv.org/abs/2202.05262"
+    publisher: "NeurIPS"
+    publication_date: "2022-12"
+    updated_date: null
+    language: en
+    version: "Advances in Neural Information Processing Systems 35 (NeurIPS 2022)"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:post-training, topic:evaluation]
+      concept_ids: [fine-tuning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, method, architecture]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "NeurIPS paper abstract and first-page text"
+          - "ROME's causal localization claim and rank-one MLP-weight intervention"
+        limitations:
+          - "The full paper, model-by-model results, supplementary materials and implementation were not audited in this pass."
+          - "Findings concern the GPT-style models and factual-association tasks studied; they do not establish a universal location for factual knowledge in all LLMs."
+          - "No ROME edit was reproduced."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
+
+  - id: meng-memit-mass-editing-memory-transformer-2023
+    title: "Mass-Editing Memory in a Transformer"
+    creators: ["Kevin Meng", "Arnab Sen Sharma", "Alex Andonian", "Yonatan Belinkov", "David Bau"]
+    source_type: paper
+    identifiers: {arxiv: "2210.07229"}
+    canonical_url: "https://arxiv.org/abs/2210.07229"
+    publisher: "International Conference on Learning Representations"
+    publication_date: "2023-05"
+    updated_date: null
+    language: en
+    version: "ICLR 2023"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: probabilistic-foundations-training
+      secondary_themes: []
+      tags: [topic:post-training, topic:evaluation]
+      concept_ids: [fine-tuning]
+    metadata:
+      technical_level: advanced
+      contribution_types: [experiment, method]
+      audiences: [researcher, practitioner, educator]
+    scan_status: partially-scanned
+    integration_status: integrated
+    scan_history:
+      - accessed_at: "2026-12-16"
+        status: partially-scanned
+        inspected_scope:
+          - "ICLR 2023 paper abstract and author project page"
+          - "MEMIT's multi-edit approach and reported experiments on GPT-J (6B) and GPT-NeoX (20B)"
+        limitations:
+          - "The full paper, detailed benchmark protocols, supplementary materials and implementation were not audited in this pass."
+          - "The reported scale is specific to the models and edit tasks studied, not a general capacity guarantee."
+          - "No MEMIT edits were reproduced."
+    related:
+      pages: [fr/post-training, en/post-training]
+      concepts: [fine-tuning]
+      audit_records: [docs/source-reviews/knowledge-update-methods-2026-12.md]
