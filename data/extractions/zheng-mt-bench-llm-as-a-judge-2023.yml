@@ -3,7 +3,7 @@ source_id: zheng-mt-bench-llm-as-a-judge-2023
 items:
   - id: zheng-mt-bench-llm-as-a-judge-2023:judge-biases
     kind: limitation
-    summary: "The study identifies position, verbosity and self-enhancement biases, as well as limited reasoning ability, as important failure modes of LLM judges."
+    summary: "The study examines position and verbosity biases, limited reasoning ability, and possible self-enhancement effects; evidence for self-enhancement is more mixed than for the other reported biases."
     locator: {type: section, value: "Abstract and judge limitations", label: "LLM judge biases"}
     evidence:
       kind: primary-paper
