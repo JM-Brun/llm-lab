@@ -76,7 +76,7 @@ def test_unknown_special_tokens_and_invalid_arguments_are_rejected() -> None:
 
     with pytest.raises(ValueError, match="unknown special token"):
         tokenizer.encode("abc", allowed_special={"<|unknown|>"})
-    with pytest.raises(TypeError, match="only strings"):
+    with pytest.raises(ValueError, match="only strings"):
         tokenizer.encode("abc", allowed_special={1})  # type: ignore[arg-type]
     with pytest.raises(TypeError, match="only strings"):
         ByteLevelBPETokenizer.train([1])  # type: ignore[list-item]
