@@ -1098,7 +1098,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 135
+      "rank": 136
     },
     {
       "id": "en/revision-causal-masking",
@@ -1128,7 +1128,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 136
+      "rank": 137
     },
     {
       "id": "en/revision-context-engineering",
@@ -1158,7 +1158,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 137
+      "rank": 138
     },
     {
       "id": "en/revision-contextualized-representations",
@@ -1190,7 +1190,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 138
+      "rank": 139
     },
     {
       "id": "en/revision-cross-entropy",
@@ -1220,7 +1220,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 139
+      "rank": 140
     },
     {
       "id": "en/revision-embedding-space",
@@ -1250,7 +1250,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 140
+      "rank": 141
     },
     {
       "id": "en/revision-entropy",
@@ -1282,7 +1282,7 @@
       "related": [
         "en/entropy-synthesis"
       ],
-      "rank": 141
+      "rank": 142
     },
     {
       "id": "en/revision-gradients",
@@ -1312,7 +1312,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 142
+      "rank": 143
     },
     {
       "id": "en/revision-in-context-learning",
@@ -1342,7 +1342,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 143
+      "rank": 144
     },
     {
       "id": "en/revision-inference-generation",
@@ -1373,7 +1373,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 144
+      "rank": 145
     },
     {
       "id": "en/revision-information-theory",
@@ -1406,7 +1406,7 @@
       "related": [
         "en/experience-information-theory"
       ],
-      "rank": 145
+      "rank": 146
     },
     {
       "id": "en/revision-language-representation",
@@ -1440,7 +1440,7 @@
         "en/revision-text-data",
         "en/revision-embedding-space"
       ],
-      "rank": 146
+      "rank": 147
     },
     {
       "id": "en/revision-llm-overview",
@@ -1470,7 +1470,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 147
+      "rank": 148
     },
     {
       "id": "en/revision-logits",
@@ -1500,7 +1500,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 148
+      "rank": 149
     },
     {
       "id": "en/revision-loss",
@@ -1530,7 +1530,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 149
+      "rank": 150
     },
     {
       "id": "en/revision-parameter-matrices",
@@ -1561,7 +1561,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 150
+      "rank": 151
     },
     {
       "id": "en/revision-positional-encoding",
@@ -1595,7 +1595,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 151
+      "rank": 152
     },
     {
       "id": "en/revision-probabilites",
@@ -1625,7 +1625,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 152
+      "rank": 153
     },
     {
       "id": "en/revision-queries-keys-values",
@@ -1657,7 +1657,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 153
+      "rank": 154
     },
     {
       "id": "en/revision-scaled-dot-product-attention",
@@ -1687,7 +1687,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 154
+      "rank": 155
     },
     {
       "id": "en/revision-shared-prediction-branches",
@@ -1725,7 +1725,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 155
+      "rank": 156
     },
     {
       "id": "en/revision-text-data",
@@ -1757,7 +1757,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 156
+      "rank": 157
     },
     {
       "id": "en/revision-training-loop",
@@ -1787,7 +1787,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 157
+      "rank": 158
     },
     {
       "id": "en/revision-transformer",
@@ -1820,7 +1820,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 158
+      "rank": 159
     },
     {
       "id": "en/revision-vraisemblance",
@@ -1850,7 +1850,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 159
+      "rank": 160
     },
     {
       "id": "en/build-path",
@@ -3562,6 +3562,45 @@
       "rank": 134
     },
     {
+      "id": "en/llm-evaluation",
+      "title": "Evaluating LLMs and their applications",
+      "href": "llm-evaluation.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "llm-evaluation",
+      "domain": "scale-research",
+      "scope": "Define an evaluation target; build a representative dataset; distinguish metrics, benchmarks and graders; compare deterministic tests, human judges, LLM judges and verifiers; validate graders; measure uncertainty sources; evaluate RAG and agents; organize continuous evaluation. General statistical protocols remain covered in the experimental-evaluation exercise.",
+      "summary": "Presents a method for evaluating an LLM or an application that uses one, distinguishing the target quality, data, graders, uncertainty, and end-to-end system behavior.",
+      "purpose": "Enable readers to design and interpret an evaluation suited to a task without confusing an observed score with overall quality or a model with the application system.",
+      "covered_stages": [],
+      "section_headings": [
+        "What exactly is being evaluated?",
+        "Define the target before choosing a metric",
+        "Start from observed failures",
+        "Build a representative evaluation dataset",
+        "Choose a grader suited to the property",
+        "Validate graders, not only models"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/deepen"
+      ],
+      "children": [],
+      "related": [
+        "en/experimental-evaluation",
+        "en/rag-memory-boundaries",
+        "en/post-training",
+        "en/generation",
+        "en/context-engineering"
+      ],
+      "rank": 135
+    },
+    {
       "id": "en/scaling-laws",
       "title": "Scaling laws: parameters, data, and compute",
       "href": "scaling-laws.html",
@@ -3590,7 +3629,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 160
+      "rank": 161
     },
     {
       "id": "en/score-centering",
@@ -3625,7 +3664,7 @@
         "en/llm-evolution",
         "en/score-centering-exercises"
       ],
-      "rank": 161
+      "rank": 162
     },
     {
       "id": "en/surprisal-information-content",
@@ -3666,7 +3705,7 @@
         "en/logits",
         "en/probabilities"
       ],
-      "rank": 162
+      "rank": 163
     },
     {
       "id": "en/tabular-foundation-models",
@@ -3705,7 +3744,7 @@
         "en/scaling-laws",
         "en/causal-inference"
       ],
-      "rank": 163
+      "rank": 164
     },
     {
       "id": "en/tokenization-and-tokenizers",
@@ -3746,7 +3785,7 @@
         "en/exercises-text-data",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 164
+      "rank": 165
     },
     {
       "id": "en/tokenization-strategies",
@@ -3786,7 +3825,7 @@
         "en/training-examples",
         "en/tokenization-strategies-exercises"
       ],
-      "rank": 165
+      "rank": 166
     },
     {
       "id": "en/tokenizer-design-evaluation",
@@ -3829,7 +3868,7 @@
         "en/compression-revision",
         "en/exercises-text-data"
       ],
-      "rank": 166
+      "rank": 167
     },
     {
       "id": "en/tokenizer-multilingual-evaluation",
@@ -3865,7 +3904,7 @@
         "en/text-data",
         "en/scaling-laws"
       ],
-      "rank": 167
+      "rank": 168
     },
     {
       "id": "en/transformer-architectures",
@@ -3907,7 +3946,7 @@
         "en/llm-computational-complexity",
         "en/transformer-architectures-exercises"
       ],
-      "rank": 168
+      "rank": 169
     },
     {
       "id": "en/typed-decision-models",
@@ -3944,7 +3983,7 @@
         "en/probabilities",
         "en/generation"
       ],
-      "rank": 170
+      "rank": 171
     },
     {
       "id": "en/unicode-text",
@@ -3978,7 +4017,7 @@
       "related": [
         "en/text-data"
       ],
-      "rank": 171
+      "rank": 172
     },
     {
       "id": "en/universal-artificial-intelligence",
@@ -4016,7 +4055,7 @@
         "en/llm-computational-complexity",
         "en/universal-artificial-intelligence-exercises"
       ],
-      "rank": 172
+      "rank": 173
     },
     {
       "id": "en/zipf-law-deep-dive",
@@ -4053,46 +4092,7 @@
         "en/text-data",
         "en/tokenization-strategies"
       ],
-      "rank": 173
-    },
-    {
-      "id": "en/llm-evaluation",
-      "title": "Evaluating LLMs and their applications",
-      "href": "llm-evaluation.html",
-      "language": "en",
-      "destination": "deepen",
-      "level": "advanced",
-      "type": "deep-dive",
-      "topic": "llm-evaluation",
-      "domain": "scale-research",
-      "scope": "Define an evaluation target; build a representative dataset; distinguish metrics, benchmarks and graders; compare deterministic tests, human judges, LLM judges and verifiers; validate graders; measure uncertainty sources; evaluate RAG and agents; organize continuous evaluation. General statistical protocols remain covered in the experimental-evaluation exercise.",
-      "summary": "Presents a method for evaluating an LLM or an application that uses one, distinguishing the target quality, data, graders, uncertainty, and end-to-end system behavior.",
-      "purpose": "Enable readers to design and interpret an evaluation suited to a task without confusing an observed score with overall quality or a model with the application system.",
-      "covered_stages": [],
-      "section_headings": [
-        "What exactly is being evaluated?",
-        "Define the target before choosing a metric",
-        "Start from observed failures",
-        "Build a representative evaluation dataset",
-        "Choose a grader suited to the property",
-        "Validate graders, not only models"
-      ],
-      "route": {
-        "previous": null,
-        "next": null
-      },
-      "parents": [
-        "en/deepen"
-      ],
-      "children": [],
-      "related": [
-        "en/experimental-evaluation",
-        "en/rag-memory-boundaries",
-        "en/post-training",
-        "en/generation",
-        "en/context-engineering"
-      ],
-      "rank": 175
+      "rank": 174
     },
     {
       "id": "en/exercises",
@@ -5984,7 +5984,7 @@
         "en/exercises",
         "en/decoding-strategies"
       ],
-      "rank": 169
+      "rank": 170
     },
     {
       "id": "en/glossary",
@@ -6094,7 +6094,7 @@
       "parents": [],
       "children": [],
       "related": [],
-      "rank": 174
+      "rank": 175
     },
     {
       "id": "en/foundations",
