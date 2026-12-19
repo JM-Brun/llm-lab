@@ -3,7 +3,7 @@
 **Source ID:** `mistral-5-nano-flash-2026-12`  
 **Creator / publisher:** Mistral AI  
 **Publication date:** 17 December 2026  
-**Review date:** 18 December 2026  
+**Review date:** 19 December 2026  
 **Canonical URL:** https://mistral.ai/news/mistral-5/  
 **Source type / language / audience:** Company research announcement / English / practitioners and researchers
 
@@ -17,7 +17,7 @@ The publisher's complete article text, both official Hugging Face model cards, M
 | Figures/media | not-inspected | Captions and surrounding descriptions only | Original assets and chart data not audited |
 | Code/data | not-inspected | No benchmark datasets or model weights retrieved | No local reproduction |
 | Comments/community | not-inspected | None | No discussion scan |
-| Linked resources | partially-scanned | Both official model cards and official Mistral model documentation inspected | Full license file, underlying weights/configuration tensors and original benchmark protocols not audited |
+| Linked resources | partially-scanned | Both official model cards, Mistral model documentation and the official license file inspected | Underlying weights/configuration tensors and original benchmark protocols not audited |
 | Metadata/version | partially-scanned | Title, author and publication date verified | No version/revision identifier |
 | Licence/reuse rights | scanned | Full `LICENSE.md` inspected in the official Nano model repository | Legal interpretation/application to a particular organization still requires counsel |
 
