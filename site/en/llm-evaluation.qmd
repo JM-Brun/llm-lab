@@ -112,7 +112,7 @@ Validation can examine:
 - **Length or style bias:** does it favor longer, structured, or assertive answers independently of correctness?
 - **Stability:** do the prompt, judge version, or reference materials change the score?
 
-Research on LLM-as-a-judge documents position, verbosity, and self-enhancement biases. Validation against a human-annotated sample can estimate some disagreements; it does not guarantee that the judge will remain reliable in another domain or after distribution shift.
+Research on LLM-as-a-judge documents position and verbosity biases. It also examines self-enhancement, but evidence for that effect is more qualified and depends on the models and protocol. Validation against a human-annotated sample can estimate some disagreements; it does not guarantee that the judge will remain reliable in another domain or after distribution shift.
 
 Semantic similarity is not a factuality metric. Two answers can be lexically similar yet differ on a crucial fact; two very different formulations can express the same correct answer.
 
