@@ -4036,6 +4036,45 @@
       "rank": 173
     },
     {
+      "id": "fr/llm-evaluation",
+      "title": "Évaluer les LLM et leurs applications",
+      "href": "llm-evaluation.html",
+      "language": "fr",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "llm-evaluation",
+      "domain": "scale-research",
+      "scope": "Définir une cible d'évaluation ; construire un jeu représentatif ; distinguer métrique, benchmark et évaluateur ; comparer tests déterministes, juges humains, juges LLM et vérificateurs ; valider les juges ; mesurer les sources d'incertitude ; évaluer RAG et agents ; organiser l'évaluation continue. Les protocoles statistiques généraux restent approfondis dans l'exercice evaluation-experimentale.",
+      "summary": "Présente une méthode pour évaluer un LLM ou une application qui l'utilise, en distinguant la qualité visée, les données, les évaluateurs, l'incertitude et le comportement du système complet.",
+      "purpose": "Permettre au lecteur de concevoir et d'interpréter une évaluation adaptée à la tâche, sans confondre score observé et qualité globale, ni modèle et système applicatif.",
+      "covered_stages": [],
+      "section_headings": [
+        "Qu'évalue-t-on exactement ?",
+        "Définir la cible avant de choisir la métrique",
+        "Partir des erreurs observées",
+        "Construire un jeu d'évaluation représentatif",
+        "Choisir un évaluateur adapté à la propriété",
+        "Valider les juges, pas seulement les modèles"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "fr/deepen"
+      ],
+      "children": [],
+      "related": [
+        "fr/evaluation-experimentale",
+        "fr/rag-memory-boundaries",
+        "fr/post-training",
+        "fr/generation",
+        "fr/context-engineering"
+      ],
+      "rank": 175
+    },
+    {
       "id": "fr/exercises",
       "title": "Catalogue des exercices",
       "href": "exercises.html",
@@ -6312,7 +6351,8 @@
                 "fr/double-descent",
                 "fr/emergence",
                 "fr/llm-evolution",
-                "fr/jepa-platonic-representation"
+                "fr/jepa-platonic-representation",
+                "fr/llm-evaluation"
               ]
             }
           ]

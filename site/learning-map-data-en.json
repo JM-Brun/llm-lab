@@ -4056,6 +4056,45 @@
       "rank": 173
     },
     {
+      "id": "en/llm-evaluation",
+      "title": "Evaluating LLMs and their applications",
+      "href": "llm-evaluation.html",
+      "language": "en",
+      "destination": "deepen",
+      "level": "advanced",
+      "type": "deep-dive",
+      "topic": "llm-evaluation",
+      "domain": "scale-research",
+      "scope": "Define an evaluation target; build a representative dataset; distinguish metrics, benchmarks and graders; compare deterministic tests, human judges, LLM judges and verifiers; validate graders; measure uncertainty sources; evaluate RAG and agents; organize continuous evaluation. General statistical protocols remain covered in the experimental-evaluation exercise.",
+      "summary": "Presents a method for evaluating an LLM or an application that uses one, distinguishing the target quality, data, graders, uncertainty, and end-to-end system behavior.",
+      "purpose": "Enable readers to design and interpret an evaluation suited to a task without confusing an observed score with overall quality or a model with the application system.",
+      "covered_stages": [],
+      "section_headings": [
+        "What exactly is being evaluated?",
+        "Define the target before choosing a metric",
+        "Start from observed failures",
+        "Build a representative evaluation dataset",
+        "Choose a grader suited to the property",
+        "Validate graders, not only models"
+      ],
+      "route": {
+        "previous": null,
+        "next": null
+      },
+      "parents": [
+        "en/deepen"
+      ],
+      "children": [],
+      "related": [
+        "en/experimental-evaluation",
+        "en/rag-memory-boundaries",
+        "en/post-training",
+        "en/generation",
+        "en/context-engineering"
+      ],
+      "rank": 175
+    },
+    {
       "id": "en/exercises",
       "title": "Exercise catalogue",
       "href": "exercises.html",
@@ -6332,7 +6371,8 @@
                 "en/double-descent",
                 "en/emergence",
                 "en/llm-evolution",
-                "en/jepa-platonic-representation"
+                "en/jepa-platonic-representation",
+                "en/llm-evaluation"
               ]
             }
           ]
