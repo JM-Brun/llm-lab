@@ -58,9 +58,9 @@ pedagogical_model:
 items:
   - id: mistral-5-nano-flash-2026-12:model-specifications
     kind: claim
-    summary: "Mistral reports Nano at 95B total/7B active parameters and Flash at 422B total/24B active parameters; both are presented as sparse MoE models."
+    summary: "Official model cards report Nano at 95.2B total/6.7B active and Flash at 422.1B total/24.1B active parameters; both use a hybrid GDP linear-attention and sparse MoE architecture with MTP."
     locator: {type: section, value: "Introducing the NemoChonks; embedded model summaries", label: "Model specifications"}
-    evidence: {kind: vendor-specification, confidence: unverified, scope: "Publisher announcement and embedded model summaries.", assumptions: [], limitations: ["Model cards and architecture details have not been independently checked."]}
+    evidence: {kind: vendor-specification, confidence: unverified, scope: "Publisher announcement and embedded model summaries.", assumptions: [], limitations: ["Model cards were inspected; underlying weights, tensor configuration and independent implementation were not."]}
     technical_assessment: {status: not-reviewed, rationale: "Verify model cards, parameter accounting, precision and runtime requirements.", corroborating_sources: []}
     classification: {primary_theme: architectures-mechanisms, secondary_themes: [inference-efficiency], tags: [topic:mixture-of-experts, topic:open-weight-models], concept_ids: []}
     candidate_destinations: {pages: [], concepts: []}
@@ -98,9 +98,9 @@ items:
     disposition_rationale: "Potential applied research case study; avoid generalizing from selected benchmark summaries."
   - id: mistral-5-nano-flash-2026-12:cybersecurity-and-refusal
     kind: claim
-    summary: "The article claims strong defensive cyber performance for Nano and high malicious-request refusal rates for both models, referencing Cyber Index, CyberSecEval 4, StrongREJECT and JailbreakBench."
+    summary: "The article and model cards report defensive Cyber Index results (preliminary) and 97.7%–100% refusal rates on malicious cyber-request subsets; the cards identify StrongREJECT, JailbreakBench and AgentHarm."
     locator: {type: section, value: "Committed to a safer frontier", label: "Cybersecurity and safeguards"}
-    evidence: {kind: vendor-reported-safety-evaluations, confidence: unverified, scope: "Publisher summary of internal and external cyber/safety evaluations.", assumptions: [], limitations: ["Exact model versions, evaluation configurations, false-refusal trade-offs and full safety reports not inspected."]}
+    evidence: {kind: vendor-reported-safety-evaluations, confidence: unverified, scope: "Publisher summary of internal and external cyber/safety evaluations.", assumptions: [], limitations: ["External red teaming remains ongoing; exact evaluation configurations, false-refusal trade-offs and full safety reports were not independently inspected."]}
     technical_assessment: {status: not-reviewed, rationale: "Assess legitimate defensive-task coverage, false refusals and robustness in addition to refusal rates.", corroborating_sources: []}
     classification: {primary_theme: inference-efficiency, secondary_themes: [scale-research], tags: [application:cybersecurity, method:benchmarking], concept_ids: []}
     candidate_destinations: {pages: [], concepts: []}
@@ -116,3 +116,56 @@ items:
     candidate_destinations: {pages: [], concepts: []}
     disposition: defer
     disposition_rationale: "Time-sensitive commercial and legal information; retain as source context only until verified."
+
+
+model_card_evidence:
+  status: partially-reviewed
+  inspected:
+    - "Official Mistral 5 Nano model card on Hugging Face"
+    - "Official Mistral 5 Flash model card on Hugging Face"
+    - "Official Mistral model documentation for Nano and Flash"
+  specifications:
+    nano:
+      total_parameters_b: 95.2
+      active_parameters_b: 6.7
+      context_tokens: 1000000
+      max_output_tokens: 256000
+      checkpoint_precision: MXFP4
+      training_precision: MXFP8
+      hardware: "1x H100 or 1x H200 (card labels hardware requirement FP8)"
+      sublayers: 72
+    flash:
+      total_parameters_b: 422.1
+      active_parameters_b: 24.1
+      context_tokens: 1000000
+      max_output_tokens: 256000
+      hardware: "8x H100, 4x H200, 2x B200 or 2x B300"
+      sublayers: 92
+    shared_architecture:
+      routed_experts: 512
+      selected_experts_per_token: 10
+      shared_expert: true
+      shortcut_moe: true
+      multi_token_prediction: true
+      linear_attention_hybrid: GDP
+      tokenizer: "n4-v6 (~262k vocabulary)"
+      modalities: "text and image input; text output"
+      reasoning_effort: [low, high, max]
+  serving:
+    recommended_runtime: "Mistral-maintained vLLM fork"
+    speculative_decoding_tokens: 3
+    max_model_context_example: 1048576
+    note: "Reference serving configuration, not an independently measured production profile."
+  artificial_analysis:
+    index_version: "v5.0.2 / Coding Agent Index v2.1 / preliminary Cyber Index v1"
+    nano: {intelligence: 35.7, coding_agent: 31.1, cyber_preliminary: 64.4}
+    flash: {intelligence: 40.4, coding_agent: 43.1, cyber_preliminary: 65.0}
+    qualification: "Model-card-reported benchmark tables; coding scores depend on agent harnesses; Cyber Index is a preliminary average of three defensive source-code evaluations."
+  safety:
+    malicious_cyber_refusal_rate: "97.7%-100%"
+    benchmark_subsets: [StrongREJECT, JailbreakBench, AgentHarm]
+    qualification: "Preliminary model-card claim; external red teaming ongoing; not a measure of defensive-task coverage or false refusals."
+  license:
+    summary: "Separate agreement required for Model-as-a-Service operators or organizations above USD 1B annual revenue; third-party rights restrictions apply."
+    full_text_reviewed: false
+    status: partial
