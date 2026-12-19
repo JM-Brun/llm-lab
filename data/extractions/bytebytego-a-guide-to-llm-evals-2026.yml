@@ -7,14 +7,14 @@ pedagogical_model:
     inferred_elements: ["The teaching route is reconstructed from the article's organization."]
   source_graph:
     nodes:
-      - {id: evaluation-methods, kind: taxonomy, description: "Families of automatic, human and benchmark-based evaluation.", locator: "Evaluation methods"}
-      - {id: evaluation-data, kind: dataset, description: "Examples and benchmarks used to measure model behavior.", locator: "Datasets and benchmarks"}
-      - {id: graders, kind: measurement, description: "Metrics, rules, human raters and model-based judges.", locator: "Metrics and evaluation approaches"}
-      - {id: reliability, kind: limitation, description: "Contamination, variability and reproducibility risks.", locator: "Evaluation challenges"}
+      - {id: src-evaluation-methods, kind: taxonomy, description: "Families of automatic, human and benchmark-based evaluation.", locator: "Evaluation methods"}
+      - {id: src-evaluation-data, kind: dataset, description: "Examples and benchmarks used to measure model behavior.", locator: "Datasets and benchmarks"}
+      - {id: src-graders, kind: measurement, description: "Metrics, rules, human raters and model-based judges.", locator: "Metrics and evaluation approaches"}
+      - {id: src-reliability, kind: limitation, description: "Contamination, variability and reproducibility risks.", locator: "Evaluation challenges"}
     edges:
-      - {from: evaluation-data, type: "is-measured-by", to: graders}
-      - {from: evaluation-methods, type: "includes", to: graders}
-      - {from: reliability, type: "constrains-interpretation-of", to: graders}
+      - {from: src-evaluation-data, type: "is-measured-by", to: src-graders}
+      - {from: src-evaluation-methods, type: "includes", to: src-graders}
+      - {from: src-reliability, type: "constrains-interpretation-of", to: src-graders}
     interpretation: "Editorial reconstruction from the article's sections; not a formal graph supplied by the author."
   learning_outcomes:
     - {status: inferred, outcome: "Distinguish major families of LLM evaluation.", basis: "Article taxonomy."}
