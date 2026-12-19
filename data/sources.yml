@@ -12309,7 +12309,7 @@ sources:
           - "Individual benchmark definitions, judge reliability and statistical recommendations require primary-source verification before technical integration."
           - "Figures and embedded assets were not inspected for reuse; retain link-only handling."
     related:
-      pages: [fr/llm-evaluation, en/llm-evaluation, fr/experimental-evaluation, en/experimental-evaluation]
+      pages: [fr/llm-evaluation, en/llm-evaluation, fr/evaluation-experimentale, en/experimental-evaluation]
       concepts: []
       audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
 
