@@ -119,7 +119,7 @@ items:
 
 
 model_card_evidence:
-  status: partially-reviewed
+  status: reviewed-with-limitations
   inspected:
     - "Official Mistral 5 Nano model card on Hugging Face"
     - "Official Mistral 5 Flash model card on Hugging Face"
@@ -155,6 +155,10 @@ model_card_evidence:
     recommended_runtime: "Mistral-maintained vLLM fork"
     speculative_decoding_tokens: 3
     max_model_context_example: 1048576
+    nano_checkpoint_gib: 58
+    flash_checkpoint_gib: 241
+    kv_cache_default: fp8
+    flash_hardware_reference: "8x H100, 4x H200, 2x minimum / 4x recommended Blackwell"
     note: "Reference serving configuration, not an independently measured production profile."
   artificial_analysis:
     index_version: "v5.0.2 / Coding Agent Index v2.1 / preliminary Cyber Index v1"
