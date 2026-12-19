@@ -1,0 +1,68 @@
+schema_version: 1
+source_id: bytebytego-evals-for-ai-engineers-2026
+items:
+  - id: bytebytego-evals-for-ai-engineers-2026:three-gaps
+    kind: mental-model
+    summary: "The article frames application-evaluation failures through three gaps: understanding the data, specifying the expected behavior, and generalizing beyond observed examples."
+    locator: {type: section, value: "Three gulfs: data, specification and generalization", label: "Three gaps"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's diagnostic framework."
+      assumptions: []
+      limitations:
+        - "This is a practical diagnostic framework, not an exhaustive or empirically validated taxonomy."
+    technical_assessment:
+      status: qualified
+      rationale: "The framework is a useful diagnostic lens; do not treat its three categories as mutually exclusive or exhaustive."
+      corroborating_sources: ["https://developers.openai.com/api/docs/guides/evaluation-best-practices"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, topic:error-analysis]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How do I move from a production failure to a useful evaluation?"
+      explanatory_lens: "Diagnose whether the failure comes from data understanding, underspecified expectations or lack of generalization."
+      teaching_form: [diagnostic-framework, workflow]
+      abstraction_level: intermediate
+      prerequisites: [dataset, task-specification, generalization]
+      distinctive_value: "Connects error analysis to evaluation design instead of starting from a generic metric catalogue."
+      limitations: ["The categories can overlap and should be treated as prompts for investigation."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing project evaluation exercise starts from a fixed protocol, not from diagnosing failures in LLM applications."}
+      complementarity: {level: high, rationale: "It supplies the diagnostic entry point for the proposed LLM evaluation page."}
+      pedagogical_value: {level: high, rationale: "Learners can classify observed failures before choosing metrics or changing prompts."}
+      applicability: {level: high, rationale: "Directly applicable to iterative evaluation of LLM applications."}
+      redundancy: {level: low, rationale: "No equivalent three-gap diagnostic sequence was found in the inspected pages."}
+      evidence_quality: {level: moderate, rationale: "Practitioner framework; useful as a heuristic, not as an established scientific taxonomy."}
+    disposition: integrate
+    disposition_rationale: "Use as a diagnostic lens at the start of the page, with an explicit caveat that the categories are heuristic."
+  - id: bytebytego-evals-for-ai-engineers-2026:analyze-measure-improve
+    kind: teaching-sequence
+    summary: "The article organizes the evaluation loop as Analyze → Measure → Improve: inspect failures, encode expectations in evaluations, then change the system and remeasure."
+    locator: {type: section, value: "Analyze, Measure, Improve cycle", label: "Iterative evaluation"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's high-level iterative workflow."
+      assumptions: []
+      limitations:
+        - "A production workflow also needs versioning, regression protection and a controlled release process."
+    technical_assessment:
+      status: qualified
+      rationale: "Sound operational sequence, but should be expanded with versioned datasets, baselines and regression checks."
+      corroborating_sources: ["https://developers.openai.com/api/docs/guides/evaluation-best-practices"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, method:continuous-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: integrate
+    disposition_rationale: "Use as the operational loop, expanded to include regression and production monitoring."
