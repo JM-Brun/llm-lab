@@ -12275,7 +12275,7 @@ sources:
   - id: monea-et-al-shared-memory-looped-transformers-2026
     title: "The Surprising Effectiveness of Shared Memory in Looped Transformers"
     creators: ["Giovanni Monea", "Keshav Ramji", "Yousef El-Kurdi", "Luis A. Lastras", "Yoav Artzi", "Nathan Godey", "Ramón Fernandez Astudillo"]
-    source_type: research-paper
+    source_type: paper
     identifiers: {arxiv: "2610.02383"}
     canonical_url: "https://arxiv.org/abs/2610.02383"
     publisher: "arXiv"
