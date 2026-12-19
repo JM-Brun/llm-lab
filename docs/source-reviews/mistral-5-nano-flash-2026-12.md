@@ -9,7 +9,7 @@
 
 ## 1. Scope, provenance and scan status
 
-The publisher's complete article text was retrieved directly. It includes the model descriptions, parameter counts, benchmark summaries, preview pricing and a summary of the model license. The page also contains charts and embedded media; these were not inspected as original assets. Linked model cards, weights, API documentation, original benchmark reports, full license text and comments were not inspected.
+The publisher's complete article text and both official Hugging Face model cards were inspected. The cards add model provenance, serving instructions, model-specific benchmarks, preliminary cyber-safety results and license summaries. The full license file, model weights/configuration tensors, original benchmark protocols and comments were not independently audited. The article's original charts and embedded media were not inspected as assets.
 
 | Component | Status | Coverage and evidence | Limitations |
 |---|---|---|---|
@@ -17,7 +17,7 @@ The publisher's complete article text was retrieved directly. It includes the mo
 | Figures/media | not-inspected | Captions and surrounding descriptions only | Original assets and chart data not audited |
 | Code/data | not-inspected | No benchmark datasets or model weights retrieved | No local reproduction |
 | Comments/community | not-inspected | None | No discussion scan |
-| Linked resources | partially-scanned | Link destinations identified in article | Model cards, API docs and benchmark reports not opened |
+| Linked resources | partially-scanned | Both official model cards and official Mistral model documentation inspected | Full license file, underlying weights/configuration tensors and original benchmark protocols not audited |
 | Metadata/version | partially-scanned | Title, author and publication date verified | No version/revision identifier |
 | Licence/reuse rights | partially-scanned | Article summarizes Mistral Ecosystem Open-Weight 5 | Full license text not reviewed |
 
@@ -29,11 +29,11 @@ Structured extraction: [`data/extractions/mistral-5-nano-flash-2026-12.yml`](../
 
 | Item | Contribution | Evidence confidence | Disposition |
 |---|---|---|---|
-| Model specifications | Nano 95B/7B active; Flash 422B/24B active; sparse MoE | unverified | defer |
+| Model specifications | Nano 95.2B/6.7B active; Flash 422.1B/24.1B active; MoE/hybrid-attention provenance and serving requirements | model-card-reported | case-study |
 | Internal agentic evaluation | 77% pass@1 on 200 held-out PR tasks; separate 301-task multi-turn benchmark | unverified | case-study |
 | External coding evaluations | Surge AI win rates and FrontierCode 2.0 summary | unverified | defer |
 | Science and engineering | Physics, RTL chip design and mechanical CAD claims | unverified | defer |
-| Cybersecurity and refusal | Defensive cyber performance and malicious-request refusal claims | unverified | defer |
+| Cybersecurity and refusal | Artificial Analysis defensive Cyber Index results and malicious-request refusal claims | preliminary model-card results | case-study |
 | License and pricing | Preview API prices and license summary | unverified | defer |
 
 ### Three-level editorial reading
@@ -54,7 +54,7 @@ Structured extraction: [`data/extractions/mistral-5-nano-flash-2026-12.yml`](../
 ### Claims requiring qualification
 
 - **Active parameters are not memory footprint.** Weight storage, quantization, KV cache, runtime overhead, context length and throughput targets affect deployment requirements.
-- **Single-Hopper deployment:** this needs model-card and runtime verification, including precision and context assumptions.
+- **Single-Hopper deployment:** Nano's model card specifies MXFP4 weights and one H100 or H200 (the table labels the hardware requirement FP8); its serving example enables a 1,048,576-token context. This is a vendor reference configuration, not a guarantee of production throughput or memory headroom. Flash is listed for 8 H100, 4 H200, 2 B200 or 2 B300.
 - **Internal coding benchmark:** the reported 77% pass@1 is not comparable without task selection, harness, tool permissions, retry policy, scoring rubric and contamination controls.
 - **Multi-turn benchmark:** a strict task-specific rubric is useful, but the article does not publish enough detail to audit grading reliability or task distribution.
 - **Third-party win rates:** the article's Surge AI results are publisher summaries; inspect the original report and exact model versions.
@@ -135,8 +135,49 @@ The source record, structured extraction and review are committed on the ingesti
 
 ## 10. Open questions and next actions
 
-1. Inspect model cards and configuration metadata for Nano and Flash.
-2. Verify the Mistral Ecosystem Open-Weight 5 license from its full text.
-3. Inspect original Surge AI, FrontierCode, CritPt, CVDP and Agentic CAD-QA protocols.
-4. Check exact model versions and benchmark conditions behind the cited comparisons.
-5. If primary benchmark protocols become available, add a separate protocol-level comparison; do not reopen the already completed content-overlap review unless the canonical lessons change.
+1. Inspect the full Mistral Ecosystem Open-Weight license text and its definitions/exceptions before any deployment or redistribution conclusion.
+2. Inspect primary protocols for Mistral's internal PR and 301-task suites, Surge AI, FrontierCode, CritPt, NVIDIA CVDP and Agentic CAD-QA.
+3. Check exact model snapshots, harnesses and evaluation conditions behind the Artificial Analysis indexes and vendor comparisons.
+4. Inspect the published vLLM fork/configuration and, if useful, reproduce serving on suitable hardware; no deployment experiment is part of this ingestion.
+5. If primary protocols become available, add a separate protocol-level comparison; do not reopen the completed content-overlap review unless canonical lessons change.
+
+
+## 11. Model-card and serving evidence addendum (19 December 2026)
+
+Both official Hugging Face model cards and Mistral's model documentation were inspected after the initial article review.
+
+### Model configuration and architecture disclosed by the cards
+
+| Property | Nano Preview | Flash Preview |
+|---|---:|---:|
+| Total parameters | 95.2B | 422.1B |
+| Active parameters | 6.7B | 24.1B |
+| Context / maximum output | 1M / 256K tokens | 1M / 256K tokens |
+| Input/output modalities | Text + image / text | Text + image / text |
+| Tokenizer | n4-v6, ~262K vocabulary | n4-v6, ~262K vocabulary |
+| Reasoning effort | Low / High / Max (High default) | Low / High / Max (High default) |
+| Published serving hardware | 1x H100 or H200 | 8x H100, 4x H200, 2x B200 or 2x B300 |
+
+The cards describe both models as pretrained from scratch with no base model, using a two-phase 70/30 data curriculum. Both use a hybrid architecture with 512 routed experts, top-10 expert selection, a shared expert, shortcut MoE, multi-token prediction (MTP), and a GDP linear-attention hybrid. The reported depth differs: 72 sublayers for Nano and 92 for Flash. The cards state MXFP8 training precision; Nano's checkpoint is listed as MXFP4, while its hardware line specifies H100/H200 (FP8). Flash's card does not provide a matching single precision field in the specification table. These distinctions must not be collapsed into one generic "model precision" value.
+
+The model cards recommend Mistral's maintained vLLM fork, which includes model implementations, quantization and sparse-attention kernels, and Mistral-specific tokenizer/reasoning/tool-call parsers. The serving examples enable a 1,048,576-token context and three-token MTP speculative decoding. Flash's example uses tensor parallelism of four and a distributed loader; Nano's example is single-GPU. This makes the deployment claim more concrete, but does not replace measurement of memory headroom, throughput, latency, concurrency or cost under a stated workload.
+
+### Benchmark evidence clarified by the cards
+
+The model cards publish Artificial Analysis Index v5.0.2, Coding Agent Index v2.1 and preliminary Cyber Index v1 tables. The scores are useful as dated, externally hosted benchmark evidence, but the model cards themselves are authored by Mistral and the benchmark tables remain subject to the benchmark provider's methodology and harness choices.
+
+- Flash: Intelligence Index 40.4; Coding Agent Index 43.1; preliminary Cyber Index 65.0.
+- Nano: Intelligence Index 35.7; Coding Agent Index 31.1; preliminary Cyber Index 64.4.
+- The Coding Agent Index is defined as an equal-weight average of Terminal-Bench 4.1, SWE-Atlas-QnA-AA and FrontierCode 2.0, each executed in an agent harness. The cards explicitly identify differing harnesses for competing models in some comparisons. Do not treat the index as a model-only measurement independent of its harness.
+- The Cyber Index is marked preliminary and averages three defensive source-code evaluations: CWE-Bench-AA, DeepsecBench-AA (F2) and CyberGym-E2E-AA. It is not a general measure of cyber safety or offensive capability.
+- The cards report 97.7%–100% refusal rates on malicious cyber-request subsets from StrongREJECT, JailbreakBench and AgentHarm. External red teaming is still ongoing; the cards acknowledge limitations and recommend human review for high-impact agentic actions.
+
+These disclosures sharpen the earlier assessment: there is more benchmark detail than the launch article alone provides, but task definitions, model snapshots, harness versions, statistical uncertainty and full external reports still need inspection. The refusal-rate figures must remain separate from defensive-task completion and false-refusal performance.
+
+### License status
+
+Both cards summarize the Mistral 5 Ecosystem Open-Weight License as a modified MIT license, with a separate agreement required for Model-as-a-Service operators or organizations above USD 1B annual revenue, and prohibit infringement of third-party rights. The full license file was not successfully retrieved in this pass. The legal review therefore remains **partial**; do not describe the license as unrestricted OSI-approved open source or give deployment/redistribution advice from the summary alone.
+
+### Integration decision after model-card inspection
+
+The cards provide enough architecture and serving detail for a richer dated case study, but not a reason to duplicate the existing MoE, inference-memory or generation lessons. The new reusable comparison is the combination of hybrid linear attention + sparse MoE + MTP, tied to concrete serving constraints and evaluation harnesses. Preserve it in this source review only. No canonical concept, page or learner route is added.
