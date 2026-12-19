@@ -156,3 +156,7 @@ def test_constructor_rejects_duplicate_merge_results() -> None:
     with pytest.raises(ValueError, match="new vocabulary symbol"):
         ByteLevelBPETokenizer([(b"a", b"b"), (b"a", b"b")])
 
+def test_training_rejects_a_single_string_as_the_corpus_container() -> None:
+    with pytest.raises(TypeError, match="iterable of documents"):
+        ByteLevelBPETokenizer.train("not a document collection")  # type: ignore[arg-type]
+
