@@ -11182,6 +11182,7 @@ sources:
       technical_level: advanced
       contribution_types: [benchmark, experiment]
       audiences: [researcher, practitioner, educator]
+    collections: [llm-evaluation]
     scan_status: partially-scanned
     integration_status: integrated
     scan_history:
@@ -11197,9 +11198,9 @@ sources:
           - "Prediction-powered inference requires a human-annotated validation set; it does not make judge errors disappear."
           - "The framework is not a universal substitute for end-to-end task evaluation or human review."
     related:
-      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      pages: [fr/rag-memory-boundaries, en/rag-memory-boundaries, fr/llm-evaluation, en/llm-evaluation]
       concepts: [retrieval-augmented-generation, document-retrieval]
-      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md]
+      audit_records: [docs/source-syntheses/understand-source-comparison-followup-2026-12-15.md, docs/source-syntheses/llm-evaluation-sources-2026-12.md]
 
   - id: karpathy-micrograd-repository-2020
     title: "micrograd: A tiny scalar-valued autograd engine"
@@ -12429,6 +12430,161 @@ sources:
           - "Publication metadata and full article details were not independently verified in this pass."
           - "Reported operational effects and implementation choices remain case-specific and have not been independently reproduced."
           - "Figures and embedded assets were not inspected for reuse; retain link-only handling."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+  - id: liang-helm-holistic-evaluation-language-models-2022
+    title: "Holistic Evaluation of Language Models"
+    creators: ["Percy Liang", "Rishi Bommasani", "Tony Lee", "Dimitris Tsipras", "Dilara Soylu", "Michihiro Yasunaga", "Yian Zhang", "Deepak Narayanan", "Yuhuai Wu", "Ananya Kumar", "Benjamin Newman", "Binhang Yuan", "Bobby Yan", "Ce Zhang", "Christian Cosgrove", "Christopher D. Manning", "Christopher Ré", "Diana Acosta-Navas", "Drew A. Hudson", "Eric Zelikman", "Esin Durmus", "Faisal Ladhak", "Frieda Rong", "Hongyu Ren", "Huaxiu Yao", "Jue Wang", "Keshav Santhanam", "Laurel Orr", "Lucia Zheng", "Mert Yuksekgonul", "Mirac Suzgun", "Nathan Kim", "Neel Guha", "Niladri Chatterji", "Omar Khattab", "Peter Henderson", "Qian Huang", "Ryan Chi", "Sang Michael Xie", "Shibani Santurkar", "Surya Ganguli", "Tatsunori Hashimoto", "Thomas Icard", "Tianyi Zhang", "Vishrav Chaudhary", "William Wang", "Xuechen Li", "Yifan Mai", "Yuhui Zhang", "Yuta Koreeda"]
+    source_type: paper
+    identifiers: {arxiv: "2211.09110", doi: "10.1111/nyas.15007"}
+    canonical_url: "https://arxiv.org/abs/2211.09110"
+    publisher: "arXiv"
+    publication_date: "2022-11-16"
+    updated_date: null
+    language: en
+    version: "arXiv preprint; later published in Annals of the New York Academy of Sciences"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:llm-evaluation, topic:benchmarking, method:multi-metric-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [method, benchmark, experiment]
+      audiences: [researcher, practitioner, educator]
+    collections: [llm-evaluation]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv abstract and benchmark design: scenario taxonomy, seven evaluation metrics, core and targeted scenarios, coverage and transparency claims."
+        limitations:
+          - "The full paper, benchmark implementation, model outputs and current HELM leaderboard were not re-audited."
+          - "The reported scenario and model counts describe the 2022 study, not a timeless benchmark specification."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
+  - id: zheng-mt-bench-llm-as-a-judge-2023
+    title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+    creators: ["Lianmin Zheng", "Wei-Lin Chiang", "Ying Sheng", "Siyuan Zhuang", "Zhanghao Wu", "Yonghao Zhuang", "Zi Lin", "Zhuohan Li", "Dacheng Li", "Eric P. Xing", "Hao Zhang", "Joseph E. Gonzalez", "Ion Stoica"]
+    source_type: paper
+    identifiers: {arxiv: "2306.05685", doi: "10.52202/075280-2020"}
+    canonical_url: "https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html"
+    publisher: "NeurIPS 2023"
+    publication_date: "2023-06-09"
+    updated_date: null
+    language: en
+    version: "NeurIPS 2023 Datasets and Benchmarks Track"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [probabilistic-foundations-training]
+      tags: [topic:llm-evaluation, topic:llm-as-judge, topic:human-preference]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [method, benchmark, experiment]
+      audiences: [researcher, practitioner, educator]
+    collections: [llm-evaluation]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv abstract, NeurIPS proceedings abstract and reported judge biases and human-preference agreement."
+        limitations:
+          - "The full paper and all proposed mitigation experiments were not re-audited."
+          - "The reported agreement above 80% is specific to the study's models, prompts, tasks and annotation setup; it is not a universal judge-accuracy guarantee."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
+  - id: yen-helmet-long-context-evaluation-2024
+    title: "HELMET: How to Evaluate Long-Context Language Models Effectively and Thoroughly"
+    creators: ["Howard Yen", "Tianyu Gao", "Minmin Hou", "Ke Ding", "Daniel Fleischer", "Peter Izsak", "Moshe Wasserblat", "Danqi Chen"]
+    source_type: paper
+    identifiers: {arxiv: "2410.02694"}
+    canonical_url: "https://arxiv.org/abs/2410.02694"
+    publisher: "arXiv"
+    publication_date: "2024-10-03"
+    updated_date: null
+    language: en
+    version: null
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: link-only, code: link-only, data: link-only}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [inference-efficiency]
+      tags: [topic:llm-evaluation, topic:long-context, topic:benchmarking]
+      concept_ids: []
+    metadata:
+      technical_level: advanced
+      contribution_types: [method, benchmark, experiment]
+      audiences: [researcher, practitioner, educator]
+    collections: [llm-evaluation]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "arXiv abstract and benchmark findings on application coverage, synthetic needle-in-a-haystack tasks, task diversity and context lengths."
+        limitations:
+          - "The full benchmark suite, implementation and all task-level results were not re-audited."
+          - "Findings apply to the long-context models and tasks studied; they do not imply that every synthetic retrieval test is useless."
+    related:
+      pages: [fr/llm-evaluation, en/llm-evaluation, fr/rag-memory-boundaries, en/rag-memory-boundaries]
+      concepts: []
+      audit_records: [docs/source-syntheses/llm-evaluation-sources-2026-12.md]
+
+  - id: openai-evaluation-best-practices
+    title: "Evaluation best practices"
+    creators: ["OpenAI"]
+    source_type: documentation
+    identifiers: {}
+    canonical_url: "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+    publisher: "OpenAI"
+    publication_date: null
+    updated_date: null
+    language: en
+    version: "Living documentation accessed 2026-12-19"
+    revision: null
+    licence: {identifier: null, url: null, status: unknown}
+    reuse: {text: link-only, figures: unknown, code: link-only, data: unknown}
+    classification:
+      primary_theme: scale-research
+      secondary_themes: [inference-efficiency]
+      tags: [topic:llm-evaluation, method:continuous-evaluation, topic:agent-evaluation]
+      concept_ids: []
+    metadata:
+      technical_level: intermediate
+      contribution_types: [method, implementation, pedagogy]
+      audiences: [learner, practitioner, maintainer]
+    collections: [llm-evaluation]
+    scan_status: partially-scanned
+    integration_status: reviewed
+    scan_history:
+      - accessed_at: "2026-12-19"
+        status: partially-scanned
+        inspected_scope:
+          - "Current guide sections on evaluation objectives, datasets, metrics, grader calibration, continuous evaluation and single-turn/workflow/agent architectures."
+        limitations:
+          - "Living documentation may change; the accessed date is recorded but no immutable revision was pinned."
+          - "The guide is vendor documentation and operational advice, not independent evidence that a specific evaluation design is valid."
     related:
       pages: [fr/llm-evaluation, en/llm-evaluation]
       concepts: []
