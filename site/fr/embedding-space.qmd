@@ -1,3 +1,4 @@
+---
 title: "Des identifiants aux vecteurs : les embeddings"
 subtitle: "Comment une séquence d’IDs sélectionne des lignes apprises, dans l’ordre"
 description-meta: "Suit une séquence d’IDs jusqu’aux lignes ordonnées de la matrice de plongements, distingue position, identifiant et vecteur, puis situe le lookup avant le traitement positionnel et la contextualisation."
