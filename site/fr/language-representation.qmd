@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 2974a5045cd19a741a65080ef6ac33566ff1ced3)---
 title: "Pourquoi représenter le langage numériquement ?"
 subtitle: "Des symboles lisibles aux objets sur lesquels le réseau peut calculer"
 description-meta: "Explique pourquoi un réseau neuronal traite le langage au moyen de représentations numériques apprises, et distingue identifiants, vecteurs initiaux et états contextualisés."
