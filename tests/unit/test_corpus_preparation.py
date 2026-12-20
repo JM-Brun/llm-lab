@@ -27,9 +27,9 @@ def test_group_split_is_deterministic_and_independent_of_input_order() -> None:
 
     assert first.fingerprint_sha256 == second.fingerprint_sha256
     assert first.to_manifest() == second.to_manifest()
-    assert first.train
-    assert first.validation
-    assert first.test
+    assert len(first.train) == 24
+    assert len(first.validation) == 3
+    assert len(first.test) == 3
 
 
 def test_groups_never_cross_splits_and_every_document_is_assigned() -> None:
