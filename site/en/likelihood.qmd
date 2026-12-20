@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 7fce9b9ec7798a5e2b42d9831633cff1badf2d1f)---
 title: "Likelihood and log-likelihood"
 subtitle: "Scoring observed tokens and connecting likelihood to loss"
 description-meta: "Explains how to score an already observed token sequence by combining its conditional probabilities. This branch evaluates a known continuation rather than selecting a new one."
