@@ -72,6 +72,7 @@ class ByteLevelBPE:
         for text in training_texts:
             if not isinstance(text, str):
                 raise TypeError("training_texts must contain only strings")
+            pieces = _PRETOKENIZER.findall(text)
             sequences.extend(
                 [bytes((value,)) for value in piece.encode("utf-8")] for piece in pieces
             )
