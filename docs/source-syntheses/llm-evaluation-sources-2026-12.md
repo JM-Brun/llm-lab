@@ -126,10 +126,9 @@ Tune repeatedly against a visible evaluation set, then compare against a locked 
 | Outcome and trajectory | `data/extractions/bytebytego-uber-agent-evals-2026.yml` | FR/EN LLM evaluation | Extracted as case study |
 | Judge variability and cache | `data/extractions/bytebytego-airbnb-llm-eval-pipeline-2026.yml` | FR/EN LLM evaluation | Deferred pending technical audit |
 | RAG evaluation dimensions and PPI | `data/extractions/saad-falcon-etal-ares-rag-evaluation-2024.yml` | FR/EN RAG memory boundaries | Already integrated; reuse |
-
-| HELM multidimensional coverage | \`data/extractions/liang-helm-holistic-evaluation-language-models-2022.yml\` | FR/EN LLM evaluation | Extracted; cite for coverage framework |
-| MT-Bench judge biases | \`data/extractions/zheng-mt-bench-llm-as-a-judge-2023.yml\` | FR/EN LLM evaluation | Extracted; cite with study-specific qualifications |
-| HELMET long-context evaluation | \`data/extractions/yen-helmet-long-context-evaluation-2024.yml\` | FR/EN LLM evaluation | Extracted; cite for benchmark coverage limits |
-| OpenAI operational guidance | \`data/extractions/openai-evaluation-best-practices.yml\` | FR/EN LLM evaluation | Extracted; vendor documentation, not primary evidence |
+| HELM multidimensional coverage | `data/extractions/liang-helm-holistic-evaluation-language-models-2022.yml` | FR/EN LLM evaluation | Extracted; cite for coverage framework |
+| MT-Bench judge biases | `data/extractions/zheng-mt-bench-llm-as-a-judge-2023.yml` | FR/EN LLM evaluation | Extracted; cite with study-specific qualifications |
+| HELMET long-context evaluation | `data/extractions/yen-helmet-long-context-evaluation-2024.yml` | FR/EN LLM evaluation | Extracted; cite for benchmark coverage limits |
+| OpenAI operational guidance | `data/extractions/openai-evaluation-best-practices.yml` | FR/EN LLM evaluation | Extracted; vendor documentation, not primary evidence |
 
 A source record and an extraction record document the inspected scope. The bilingual lesson, language switch, and generated learning-map artifacts are included in this PR; publication remains pending successful CI, Quarto rendering, and final review.
