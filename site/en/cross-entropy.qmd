@@ -65,7 +65,7 @@ $$
 If $y$ is the target-token index and $p=\operatorname{softmax}(z)$, this can be written as:
 
 $$
-\ell(z,y)=-z_y+\log\sum_{j=1}^{N_vocab}e^{z_j}.
+\ell(z,y)=-z_y+\log\sum_{j=1}^{N_{\mathrm{vocab}}}e^{z_j}.
 $$
 
 The cost increases when the model assigns low probability to the observed token. A wrong but highly confident prediction is therefore strongly penalized.
