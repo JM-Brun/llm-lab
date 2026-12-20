@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "La synthèse distingue l’ID, le vecteur initial et l’état contextualisé, puis relie V, T, d_model, les têtes, le MLP et la profondeur aux interfaces et aux changements architecturaux."
+      note: "La synthèse distingue l’ID, le vecteur initial et l’état contextualisé, puis relie N_vocab, T, d_model, les têtes, le MLP et la profondeur aux interfaces et aux changements architecturaux."
 tags:
   - "type:concept-bridge"
   - "destination:understand"
