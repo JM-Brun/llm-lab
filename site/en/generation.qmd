@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: e3dd0d4cf594f9501458efd916f859e50f995e39)---
 title: "Generating text: inference step by step"
 subtitle: "How an LLM produces one token after another"
 description-meta: "Presents generation as an autoregressive loop: context, next-token prediction, selection, feedback, and stopping. Introduces prefill, incremental decode, and selection strategies, then distinguishes inference from scoring and training."
