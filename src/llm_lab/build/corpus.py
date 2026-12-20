@@ -105,6 +105,7 @@ class CorpusSplit:
                     "Exact UTF-8 content hash; first document_id in lexical order is retained."
                 ),
                 "partitioning": "Whole group_id values are assigned to exactly one split.",
+                "allocation_basis": "Ratios apply to group counts, not document counts; group sizes may differ.",
                 "text_policy": "Source text is not copied into this manifest.",
                 "licence_policy": (
                     "Licence status is recorded, not interpreted as permission to reuse."
