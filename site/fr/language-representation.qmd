@@ -179,6 +179,7 @@ flowchart TD
 | $H_{kv}$ | Nombre de têtes clés/valeurs | Axes de K et V ; égal à $H_q$ en MHA, inférieur en GQA/MQA |
 | $d_k$ | Dimension des vecteurs Query et Key par tête | Projections Q/K et produit de compatibilité $QK^\top$ |
 | $d_v$ | Dimension des vecteurs Value par tête | Projection V et largeur de chaque sortie de tête |
+| $d_{head}$ | Notation abrégée courante lorsque Q/K/V partagent une même largeur | Correspond alors à $d_k=d_v=d_{head}$ ; ne convient pas si ces dimensions diffèrent |
 | $d_{ff}$ | Largeur intermédiaire du MLP | Activations internes du MLP |
 | $N_{layers}$ | Nombre de blocs empilés | Profondeur du réseau, pas un axe d'activation |
 :::
