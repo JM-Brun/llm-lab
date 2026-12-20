@@ -8,7 +8,7 @@ This is the current cross-project handoff. GitHub issues remain authoritative fo
 
 ### PR queue reconciliation — 2026-12-20
 
-The open-PR queue was rechecked against GitHub rather than copied from the older execution list above. Only two PRs are currently open:
+The open-PR queue was rechecked against GitHub rather than copied from the older execution list above. At the time of this reconciliation, the two open product/content PRs were:
 
 - **[#2432 — Understand: nouvelles sources pédagogiques et interprétations manquantes](https://github.com/JM-Brun/llm-lab/pull/2432):** exact-head CI, Quarto site and secret-scanning runs succeeded on commit `515b0a317afccd62dcd4a752fe0be554e9348e05`. Remaining gate: human visual/editorial review of the rendered FR/EN pages before merge.
 - **[#2428 — LLM evaluation deep dive](https://github.com/JM-Brun/llm-lab/pull/2428):** Quarto site and secret scanning succeeded on head `4d0ef72a45d227e765f68cdf523d94ba052cfd3c`, but CI failed the freshness checks for `site/includes/generated-map-data-fr.qmd` and `site/includes/generated-map-data-en.qmd`. The workflow artifact `canonical-learning-map-fragments` (ID `17324265287`) contains the generator outputs. These exact outputs must be integrated on the PR branch and the checks rerun; do not hand-edit generated files or merge while the freshness gate fails. The artifact expires on 2026-12-22.
