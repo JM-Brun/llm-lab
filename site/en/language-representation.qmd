@@ -222,6 +222,16 @@ In standard MHA, $H_q=H_{kv}$ (often both are written $H$). A common configurati
 
 A standard MLP maps each position from $d_{model}$ to $d_{ff}$, applies a nonlinearity, then maps back to $d_{model}$. Gated MLPs may use a different internal organization; $d_{ff}$ here denotes the conventional intermediate width. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
+### Logits feed three distinct uses
+
+The forward pass produces logits of shape $(B,T,N_{\\mathrm{vocab}})$. This shared tensor can feed several operations that must not be conflated:
+
+- **Generation:** selecting the last-position logits, for example `logits[:, -1, :]`, gives $(B,N_{\\mathrm{vocab}})$; the decoding rule then chooses an ID to append to the context.
+- **Scoring:** comparing logits with observed tokens yields their log-probabilities or a metric, without changing parameters.
+- **Training:** align logits with shifted targets of shape $(B,T)$, then keep only valid positions. This gives $(N_{valid},N_{\\mathrm{vocab}})$ and $(N_{valid})$ for cross-entropy, which is usually reduced to a scalar.
+
+The loss gradient with respect to logits has shape $(N_{valid},N_{\\mathrm{vocab}})$. It must then be backpropagated through the output head, blocks and embeddings to obtain parameter gradients, after which an optimizer applies the update. The project's NumPy loss primitive stops at the gradient with respect to logits: it does not yet perform this full backpropagation or update model parameters. See [input-target examples](training-examples.qmd), [cross-entropy](cross-entropy.qmd), and the G8 milestone status in the [Build path](build-path.qmd).
+
 ### Map the symbols to the reference GPT configuration
 
 In the educational NumPy implementation, the `GPTConfig` fields give the abstract dimensions a concrete meaning:
