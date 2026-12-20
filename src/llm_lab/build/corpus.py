@@ -236,7 +236,11 @@ def split_corpus(
         for document in ordered
     )
     fingerprint_payload = json.dumps(
-        [asdict(record) for record in records],
+        {
+            "seed": seed,
+            "ratios": split_ratios,
+            "documents": [asdict(record) for record in records],
+        },
         ensure_ascii=False,
         sort_keys=True,
         separators=(",", ":"),
