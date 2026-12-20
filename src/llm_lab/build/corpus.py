@@ -125,20 +125,28 @@ def _validate_ratios(ratios: tuple[float, float, float]) -> tuple[float, float, 
 
 
 def _group_counts(group_count: int, ratios: tuple[float, float, float]) -> tuple[int, int, int]:
-    """Allocate groups proportionally while keeping all three splits non-empty."""
-    remaining = group_count - len(_SPLIT_NAMES)
-    quotas = [remaining * ratio for ratio in ratios]
-    additions = [math.floor(quota) for quota in quotas]
-    remainder = remaining - sum(additions)
+    """Use largest-remainder allocation, then enforce one group per split."""
+    quotas = [group_count * ratio for ratio in ratios]
+    counts = [math.floor(quota) for quota in quotas]
+    remainder = group_count - sum(counts)
     order = sorted(
         range(len(_SPLIT_NAMES)),
-        key=lambda index: (quotas[index] - additions[index], -index),
+        key=lambda index: (quotas[index] - counts[index], -index),
         reverse=True,
     )
     for index in order[:remainder]:
-        additions[index] += 1
-    counts = tuple(value + 1 for value in additions)
-    return counts  # type: ignore[return-value]
+        counts[index] += 1
+
+    for empty_index, count in enumerate(counts):
+        if count:
+            continue
+        donor_index = max(
+            (index for index, value in enumerate(counts) if value > 1),
+            key=lambda index: counts[index],
+        )
+        counts[donor_index] -= 1
+        counts[empty_index] = 1
+    return tuple(counts)  # type: ignore[return-value]
 
 
 def split_corpus(
