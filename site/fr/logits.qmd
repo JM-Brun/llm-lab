@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le rappel sépare score, probabilité et vérité ; le cours explique la dimension N_{\mathrm{vocab}}, le classement, l'invariance par décalage commun et la projection de sortie. Les exercices vérifient ces points et font comparer les axes du softmax d’attention et de sortie."
+      note: "Le rappel sépare score, probabilité et vérité ; le cours explique la dimension N_vocab, le classement, l'invariance par décalage commun et la projection de sortie. Les exercices vérifient ces points et font comparer les axes du softmax d’attention et de sortie."
 tags: ["type:concept-lesson", "destination:understand", "topic:logits", "level:core", "language:fr", "status:published"]
 -->
 
