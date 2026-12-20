@@ -142,6 +142,27 @@ def test_loader_rejects_unknown_artifact_profile(tmp_path) -> None:
         ByteLevelBPETokenizer.load(path)
 
 
+@pytest.mark.parametrize("version", [True, 1.0])
+def test_loader_rejects_non_integer_format_versions(tmp_path, version) -> None:
+    path = tmp_path / "tokenizer.json"
+    path.write_text(
+        json.dumps(
+            {
+                "format_version": version,
+                "pre_tokenization_profile": "unicode-whitespace-runs-v1",
+                "normalization_policy": "none",
+                "base_vocabulary": "all-256-byte-values",
+                "merges": [],
+                "special_tokens": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="format version"):
+        ByteLevelBPETokenizer.load(path)
+
+
 def test_decode_rejects_out_of_range_and_non_integer_ids() -> None:
     tokenizer = ByteLevelBPETokenizer.train([])
 
