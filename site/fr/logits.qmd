@@ -23,14 +23,14 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le rappel sépare score, probabilité et vérité ; le cours explique la dimension V, le classement, l'invariance par décalage commun et la projection de sortie. Les exercices vérifient ces points et font comparer les axes du softmax d’attention et de sortie."
+      note: "Le rappel sépare score, probabilité et vérité ; le cours explique la dimension N_{\mathrm{vocab}}, le classement, l'invariance par décalage commun et la projection de sortie. Les exercices vérifient ces points et font comparer les axes du softmax d’attention et de sortie."
 tags: ["type:concept-lesson", "destination:understand", "topic:logits", "level:core", "language:fr", "status:published"]
 -->
 
 {{< include ../includes/generated-guided-context-fr-logits.qmd >}}
 
 ::: {.chapter-lead}
-Un **logit** est un score réel associé à une classe ou à un token du vocabulaire, avant sa conversion en probabilité. Dans un LLM, la dernière projection produit généralement un vecteur $z\in\mathbb{R}^{V}$ à chaque position où le modèle doit prédire un token.
+Un **logit** est un score réel associé à une classe ou à un token du vocabulaire, avant sa conversion en probabilité. Dans un LLM, la dernière projection produit généralement un vecteur $z\in\mathbb{R}^{N_{\mathrm{vocab}}}$ à chaque position où le modèle doit prédire un token.
 :::
 
 
@@ -47,7 +47,7 @@ La page précédente a montré comment le masque causal limite les positions acc
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
 Les **logits sont des scores, pas des probabilités**. À une position, le modèle produit un score par token du vocabulaire. Le score le plus élevé désigne le candidat classé premier ; il ne fournit pas, à lui seul, une probabilité ni une mesure de vérité.
 
-**Première lecture :** suivez le passage « représentation du Transformer → projection de sortie → vecteur de $V$ logits ». La page suivante explique comment ces scores deviennent une distribution conditionnelle.
+**Première lecture :** suivez le passage « représentation du Transformer → projection de sortie → vecteur de $N_{\mathrm{vocab}}$ logits ». La page suivante explique comment ces scores deviennent une distribution conditionnelle.
 :::
 
 <div class="pipeline-stepper" role="group" aria-label="Étapes de production des logits">
@@ -92,14 +92,14 @@ Le [calcul sur ces quatre candidats](probabilites.qmd#running-example-next-token
 
 Pour une position donnée, on note le vecteur des scores :
 $$
-z=(z_1,\ldots,z_V)\in\mathbb{R}^{V},
+z=(z_1,\ldots,z_V)\in\mathbb{R}^{N_{\mathrm{vocab}}},
 $$
-Soit \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) l'état caché final à une position. Avec une matrice de poids de sortie \(W_{\mathrm{head}}\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) et un biais \(b_{\mathrm{head}}\in\mathbb{R}^{V}\), la convention des vecteurs colonnes donne :
+Soit \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) l'état caché final à une position. Avec une matrice de poids de sortie \(W_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{\mathrm{model}}}\) et un biais \(b_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}}\), la convention des vecteurs colonnes donne :
 
 
 
 \[
-z=W_{\mathrm{head}}h+b_{\mathrm{head}}\in\mathbb{R}^{V}.
+z=W_{\mathrm{head}}h+b_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}}.
 \]
 
 La ligne \(i\) de \(W_{\mathrm{head}}\) correspond à l'identifiant du token \(i\), donc \(z_i=w_i^\top h+b_i\). L'exemple numérique précédent omet le biais. Les logits peuvent être négatifs ou positifs ; ils ne sont pas contraints à l'intervalle \([0,1]\) et leur somme n'a pas à valoir un.
@@ -109,10 +109,10 @@ Pour un lot de séquences, la même projection est appliquée à chaque position
 
 
 \[
-Z=X_{\mathrm{final}}W_{\mathrm{head}}^\top+b_{\mathrm{head}}\in\mathbb{R}^{B\times T\times V}.
+Z=X_{\mathrm{final}}W_{\mathrm{head}}^\top+b_{\mathrm{head}}\in\mathbb{R}^{B\times T\times N_{\mathrm{vocab}}}.
 \]
 
-Ici, \(B\) désigne le nombre de séquences, \(T\) le nombre de positions et \(V\) le nombre de tokens candidats à chaque position. L’axe \(B\) repère les séquences, l’axe \(T\) leurs positions et l’axe final \(V\) les scores du vocabulaire. La même cardinalité du vocabulaire fixe le nombre de lignes de la matrice d'embeddings d'entrée \(E\in\mathbb{R}^{V\times d_{\mathrm{model}}}\) et le nombre de logits de sortie. Il s'agit de deux opérations différentes — le lookup d'entrée sélectionne une ligne, tandis que la tête de sortie projette vers les scores du vocabulaire — et leurs paramètres ne sont pas nécessairement liés. Le partage des poids dépend du modèle : les checkpoints GPT-2 lient les valeurs des poids d'entrée et de sortie, tandis que la référence NumPy du projet en stocke des copies égales dans deux tableaux distincts. Ce \(V\) doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#representation-dimensions-dependencies) explique cette boucle entrée-sortie. En génération autorégressive, on exploite généralement les scores de la position courante pour choisir le token suivant.
+Ici, \(B\) désigne le nombre de séquences, \(T\) le nombre de positions et \(N_{\mathrm{vocab}}\) le nombre de tokens candidats à chaque position. L’axe \(B\) repère les séquences, l’axe \(T\) leurs positions et l’axe final \(N_{\mathrm{vocab}}\) les scores du vocabulaire. La même cardinalité du vocabulaire fixe le nombre de lignes de la matrice d'embeddings d'entrée \(E\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{\mathrm{model}}}\) et le nombre de logits de sortie. Il s'agit de deux opérations différentes — le lookup d'entrée sélectionne une ligne, tandis que la tête de sortie projette vers les scores du vocabulaire — et leurs paramètres ne sont pas nécessairement liés. Le partage des poids dépend du modèle : les checkpoints GPT-2 lient les valeurs des poids d'entrée et de sortie, tandis que la référence NumPy du projet en stocke des copies égales dans deux tableaux distincts. Ce \(N_{\mathrm{vocab}}\) doit correspondre au vocabulaire utilisé à l'entrée ; la [vue d'ensemble du contrat de représentation](language-representation.qmd#representation-dimensions-dependencies) explique cette boucle entrée-sortie. En génération autorégressive, on exploite généralement les scores de la position courante pour choisir le token suivant.
 
 Pour relier l’axe des positions à l’axe du vocabulaire, [comparez deux cibles observées sous un même préfixe](exercises/contextualized-representations.qmd#ex-contextualization-causal-boundary). Identifiez la ligne de logits commune, puis la colonne utilisée dans chaque cas.
 
@@ -170,9 +170,9 @@ La conversion en distribution de probabilité est une opération distincte. Elle
 
 ### Dans un LLM
 
-La représentation cachée finale est projetée vers un vecteur de dimension $V$, généralement au moyen d'une couche linéaire de sortie. Pendant l'entraînement, les logits peuvent être transmis directement à une fonction de perte telle que la [cross-entropie](cross-entropy.qmd) : il n'est pas nécessaire de calculer préalablement une softmax explicite lorsque la fonction de perte intègre cette opération de manière numériquement stable.
+La représentation cachée finale est projetée vers un vecteur de dimension $N_{\mathrm{vocab}}$, généralement au moyen d'une couche linéaire de sortie. Pendant l'entraînement, les logits peuvent être transmis directement à une fonction de perte telle que la [cross-entropie](cross-entropy.qmd) : il n'est pas nécessaire de calculer préalablement une softmax explicite lorsque la fonction de perte intègre cette opération de manière numériquement stable.
 
-Dans le GPT pédagogique NumPy de LLM Lab, la sortie du dernier bloc passe d’abord par une LayerNorm finale (paramètres γ_f et β_f), qui conserve la forme (B,T,d_model) ; X_final désigne l’état après cette normalisation. Les formes de la projection sont explicites : $X_{final}\in\mathbb{R}^{B\times T\times d_{model}}$, $W_{head}\in\mathbb{R}^{V\times d_{model}}$ et $b_{head}\in\mathbb{R}^{V}$. La projection calcule $Z=X_{final}W_{head}^{\top}+b_{head}$ et produit $Z\in\mathbb{R}^{B\times T\times V}$. La matrice de sortie est stockée séparément de la matrice d'embeddings $E$. Le checkpoint GPT-2 lie conceptuellement les poids d’embedding et de sortie, mais ne fournit pas de biais indépendant pour la tête : le chargeur crée b_head à zéro. Il copie les mêmes valeurs de poids dans les deux tableaux, qui restent distincts en mémoire. L'implémentation NumPy préserve donc l'égalité des valeurs attendue par le checkpoint, sans partager physiquement le stockage. Dans d'autres architectures, le *weight tying* peut au contraire faire de $E$ et de la matrice de sortie un seul paramètre réellement partagé. Ce choix ne supprime jamais la projection qui calcule les logits. Pour le lookup d'entrée, voir [Espace des embeddings](embedding-space.qmd).
+Dans le GPT pédagogique NumPy de LLM Lab, la sortie du dernier bloc passe d’abord par une LayerNorm finale (paramètres γ_f et β_f), qui conserve la forme (B,T,d_model) ; X_final désigne l’état après cette normalisation. Les formes de la projection sont explicites : $X_{final}\in\mathbb{R}^{B\times T\times d_{model}}$, $W_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{model}}$ et $b_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}}$. La projection calcule $Z=X_{final}W_{head}^{\top}+b_{head}$ et produit $Z\in\mathbb{R}^{B\times T\times N_{\mathrm{vocab}}}$. La matrice de sortie est stockée séparément de la matrice d'embeddings $E$. Le checkpoint GPT-2 lie conceptuellement les poids d’embedding et de sortie, mais ne fournit pas de biais indépendant pour la tête : le chargeur crée b_head à zéro. Il copie les mêmes valeurs de poids dans les deux tableaux, qui restent distincts en mémoire. L'implémentation NumPy préserve donc l'égalité des valeurs attendue par le checkpoint, sans partager physiquement le stockage. Dans d'autres architectures, le *weight tying* peut au contraire faire de $E$ et de la matrice de sortie un seul paramètre réellement partagé. Ce choix ne supprime jamais la projection qui calcule les logits. Pour le lookup d'entrée, voir [Espace des embeddings](embedding-space.qmd).
 
 La documentation [PyTorch — CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) précise que l'entrée attendue correspond à des logits non normalisés.
 
