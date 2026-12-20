@@ -222,6 +222,24 @@ In standard MHA, $H_q=H_{kv}$ (often both are written $H$). A common configurati
 
 A standard MLP maps each position from $d_{model}$ to $d_{ff}$, applies a nonlinearity, then maps back to $d_{model}$. Gated MLPs may use a different internal organization; $d_{ff}$ here denotes the conventional intermediate width. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
+### Map the symbols to the reference GPT configuration
+
+In the educational NumPy implementation, the `GPTConfig` fields give the abstract dimensions a concrete meaning:
+
+| Configuration field | Symbol | Contract in the code |
+|---|---|---|
+| `vocab_size` | $N_{\mathrm{vocab}}$ | Number of token-table rows and logits per position |
+| `context_length` | $T_{max}$ | Maximum number of positions; a pass uses $T\leq T_{max}$ |
+| `embedding_dim` | $d_{model}$ | Embedding and residual-stream width |
+| `num_heads` | $H$ | Shared number of Q, K and V heads: $H_q=H_{kv}=H$ |
+| `head_dim` (computed) | $d_{head}$ | $d_{model}/H$; in this code, $d_k=d_v=d_{head}$ |
+| `num_layers` | $N_{layers}$ | Number of stacked Transformer blocks |
+| `mlp_hidden_dim` | $d_{ff}$ | MLP intermediate width |
+
+The learned position table has shape $(T_{max},d_{model})$; it is sliced to the $T$ positions in the current pass and broadcast across the batch. The project's supplied GPT-2 Small configuration sets $N_{\mathrm{vocab}}=50\,257$, $T_{max}=1\,024$, $d_{model}=768$, $H=12$, $d_{head}=64$, $N_{layers}=12$, and $d_{ff}=3\,072$.
+
+**Boundary between the general model and the implementation.** The Q/K/V shapes above also describe MHA, GQA, and MQA variants. The reference NumPy code implements standard MHA, however: it requires one shared Q/K/V head count and one common head width $d_{head}$. GQA/MQA would require distinct K/V configuration and projections; they cannot be enabled by merely changing `num_heads`. See the [Transformer-block walkthrough](transformer-block-walkthrough.qmd#attention-variants).
+
 ### Why does the vocabulary axis disappear and then return?
 
 The embedding matrix has shape $E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d_{model}}$. Each token ID is used as a row index, so the lookup $E[IDs]$ produces a tensor of shape $(B,T,d_{model})$: one vector for each position in each sequence. The vocabulary is therefore not an activation axis carried through the Transformer blocks. It indexes the embedding table at the input; the blocks operate on the sequence of vectors, whose width is $d_{model}$.
