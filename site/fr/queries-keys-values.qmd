@@ -1,7 +1,7 @@
 ---
 title: "Requêtes, clés et valeurs (Q, K, V)"
 subtitle: "Trois projections apprises, trois rôles dans l'auto-attention"
-description-meta: "Distingue les trois projections apprises de l’auto-attention : Q formule les requêtes, K permet de calculer les compatibilités et V porte le contenu agrégé."
+description-meta: "Distingue les paramètres appris W_Q, W_K et W_V des activations Q, K et V, puis suit leur rôle dans le calcul de l’auto-attention."
 keywords: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
@@ -9,9 +9,9 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/queries-keys-values"
-summary: "Distingue les trois projections apprises de l’auto-attention : Q formule les requêtes, K permet de calculer les compatibilités et V porte le contenu agrégé."
+summary: "Distingue les paramètres W_Q/W_K/W_V des activations Q/K/V et leur rôle dans le calcul de l’auto-attention."
 scope: "Distingue les trois projections apprises d’un état de bloc et leur rôle dans une tête d’auto-attention."
-purpose: "Expliquer pourquoi l’auto-attention projette l’état d’entrée du bloc en Q, K et V, distinguer la compatibilité (Q/K) du contenu agrégé (V), et prévoir les effets d’une modification isolée de projection."
+purpose: "Expliquer la dépendance entre état d’entrée, paramètres de projection et activations Q/K/V ; distinguer la compatibilité (Q/K) du contenu agrégé (V), puis suivre scores, poids et sortie."
 suggested_route:
   previous: "fr/transformer"
   next: "fr/scaled-dot-product-attention"
@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le récapitulatif distingue Q/K (scores et poids) de V (contenu agrégé), explicite pourquoi les projections séparent comparaison et contenu, renvoie à la fiche de synthèse avec carte de rappel visuel et aux exercices dédiés, et précise les limites d’interprétation."
+      note: "Le récapitulatif distingue les paramètres W_Q/W_K/W_V des activations Q/K/V, Q/K (scores et poids) de V (contenu agrégé), renvoie à la fiche de synthèse et aux exercices, et précise les limites d’interprétation."
 tags: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:fr", "status:published"]
 -->
 
@@ -118,7 +118,7 @@ Cette intuition complémentaire est développée dans l'article [Understanding T
   <img src="../images/attention-matrices.svg" alt="Trois matrices successives : scores S de forme T × T, poids d’attention A de forme T × T dont chaque ligne somme à 1, puis sortie O de forme T × d_v. Les valeurs et motifs des cellules sont schématiques ; les scores ne sont pas des probabilités." style="width:100%;height:auto">
 </picture>
 
-Le schéma fait apparaître deux chemins : l'un détermine la pondération, l'autre fournit le contenu.
+Le schéma fait apparaître deux chemins : l'un détermine la pondération, l'autre fournit le contenu. Dans cette notation à une tête, $O=AV$ est la sortie de l'agrégation des valeurs. En attention multi-tête, les sorties des têtes sont ensuite concaténées puis transformées par la projection $W_O$ avant la mise à jour résiduelle : $O$ n'est donc pas, à elle seule, la sortie du bloc Transformer.
 
 ### D'une position à toute la séquence : suivre le calcul
 
@@ -178,7 +178,7 @@ Pour une tête en attention multi-tête standard, en omettant l'axe du batch :
 
 La structure de dépendance est un **embranchement suivi d'une recombinaison** : $X$ alimente les trois projections en parallèle ; Q et K se rejoignent pour calculer les scores puis les poids ; V reste sur le chemin du contenu et ne rejoint ce calcul qu'au moment de l'agrégation. Les mêmes matrices sont appliquées à chaque position : elles ne sont pas réapprises ni recalculées séparément pour chaque token. En GQA/MQA, plusieurs têtes de requête partagent des têtes K/V ; cela change l'organisation des projections et du cache, pas la distinction entre paramètres et activations.
 
-Les paramètres restent fixes pendant un passage avant d'inférence ou de scoring. Ils ne changent que lorsqu'une étape d'entraînement calcule des gradients puis applique une mise à jour de l'optimiseur.
+Les paramètres restent fixes pendant chaque passage avant. En inférence, en scoring et en évaluation, ils ne sont pas mis à jour ; pendant l'entraînement, ils changent après le calcul des gradients et l'application de l'optimiseur.
 
 Chaque ligne correspond à une position. Les mêmes matrices de projection sont appliquées à toutes les positions, mais les représentations d'entrée varient. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
 
