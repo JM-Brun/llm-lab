@@ -268,7 +268,10 @@ class ByteLevelBPETokenizer:
         payload = json.loads(Path(path).read_text(encoding="utf-8"))
         if not isinstance(payload, dict):
             raise ValueError("invalid tokenizer artifact")
-        if payload.get("format_version") != _FORMAT_VERSION:
+        if (
+            type(payload.get("format_version")) is not int
+            or payload["format_version"] != _FORMAT_VERSION
+        ):
             raise ValueError("unsupported tokenizer artifact format version")
         if payload.get("pre_tokenization_profile") != _PROFILE:
             raise ValueError("unsupported pre-tokenization profile")
