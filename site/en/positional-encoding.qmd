@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 58e67fcf3825ccd59e03ce2830e1bee5fa123b99)---
 title: "Positional encoding: giving tokens an order"
 subtitle: "Why order matters—and how a vector can represent it"
 description-meta: "Explains why token content alone does not represent order, introduces absolute and relative families, and builds a concrete sinusoidal-encoding example."
