@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: c997b6a3f0c9aba0b40b80deb3e7980f84ea7f07)---
 title: "Vraisemblance et log-vraisemblance"
 subtitle: "Scorer les tokens observés et relier la vraisemblance à la loss"
 description-meta: "Explique comment attribuer un score à une séquence de tokens déjà observée en combinant ses probabilités conditionnelles. Cette branche évalue une continuation connue au lieu d’en sélectionner une nouvelle."
