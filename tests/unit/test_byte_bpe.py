@@ -26,6 +26,15 @@ def test_pair_ties_use_lexicographic_byte_order() -> None:
     assert tokenizer.merges == ((b"a", b"b"),)
 
 
+def test_overlapping_pair_occurrences_merge_non_overlappingly() -> None:
+    tokenizer = ByteLevelBPETokenizer.train(
+        ["aaa", "aaa"], max_vocab_size=257, min_frequency=2
+    )
+
+    assert tokenizer.merges == ((b"a", b"a"),)
+    assert tokenizer.decode(tokenizer.encode("aaa")) == "aaa"
+
+
 def test_pairs_below_minimum_frequency_are_not_merged() -> None:
     tokenizer = ByteLevelBPETokenizer.train(
         ["ab"], max_vocab_size=257, min_frequency=2
