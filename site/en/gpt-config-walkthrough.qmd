@@ -32,7 +32,7 @@ This page is the first stop (1 of 5) of the guided tour of the reference code: t
 ::: {.callout-tip title="Configuration in one minute" #revision-summary}
 The configuration names the dimensions that determine model shapes and groups their constraints in an immutable object. Construction-time validation rejects inconsistent combinations early, with a message identifying the field, before a numerical operation produces a harder-to-diagnose shape error.
 
-The [conceptual map of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies) explains why these fields do not all have the same effect: $N_vocab$ sizes token-indexed parameters, $T$ controls position handling, and $d$ determines internal network interfaces.
+The [conceptual map of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies) explains why these fields do not all have the same effect: $N_{\mathrm{vocab}}$ sizes token-indexed parameters, $T$ controls position handling, and $d$ determines internal network interfaces.
 
 In historical code comments and diagrams, `V` is shorthand for `N_vocab` (vocabulary size). It does not denote the attention *Value* matrix, also written $V$. The conceptual map now uses $N_{\mathrm{vocab}}$ to remove this ambiguity; the configuration field remains `vocab_size`.
 :::
