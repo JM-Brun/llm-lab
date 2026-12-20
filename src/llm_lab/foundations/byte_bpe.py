@@ -11,6 +11,7 @@ import json
 import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +23,7 @@ _PRETOKENIZATION_PROFILE = "whitespace-runs-v1"
 class ByteLevelBPE:
     """Train, serialize, replay and inspect a byte-level BPE vocabulary.
 
-    IDs 0–255 are the individual byte values. Each learned merge appends one
+    IDs 0-255 are the individual byte values. Each learned merge appends one
     new token. Training is deterministic: the most frequent adjacent pair
     wins, with a lexicographic byte-pair tie-break. Merges never cross the
     whitespace/non-whitespace boundaries defined by this profile.
@@ -83,7 +84,7 @@ class ByteLevelBPE:
         while len(vocabulary) < vocab_size:
             frequencies: Counter[tuple[bytes, bytes]] = Counter()
             for sequence in sequences:
-                frequencies.update(zip(sequence, sequence[1:]))
+                frequencies.update(pairwise(sequence))
 
             candidates = [pair for pair in frequencies if pair[0] + pair[1] not in vocabulary]
             if not candidates:
