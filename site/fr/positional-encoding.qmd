@@ -1,3 +1,4 @@
+---
 title: "Encodage positionnel : donner un ordre aux tokens"
 subtitle: "Pourquoi l'ordre compte — et comment un vecteur peut le représenter"
 description-meta: "Explique pourquoi le contenu des tokens ne suffit pas à représenter leur ordre, présente les familles absolues et relatives, puis construit un exemple d'encodage sinusoïdal."
