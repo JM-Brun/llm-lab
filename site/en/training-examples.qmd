@@ -216,7 +216,7 @@ flowchart LR
     C --> D["logits: [B, L, N_vocab]"]
     B["targets: [B, L]"] --> F["Select valid positions"]
     D --> F
-    M["loss_mask: [B, L]"] --> F
+    M["optional loss_mask: [B, L]"] --> F
     F --> E["Loss on valid targets"]
 ```
 
