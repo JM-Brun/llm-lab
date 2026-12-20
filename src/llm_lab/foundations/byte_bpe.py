@@ -52,7 +52,7 @@ class ByteLevelBPE:
             vocabulary[merged] = rank
 
         self._vocabulary = vocabulary
-        self._id_to_token = [token for token, _ in sorted(vocabulary.items(), key=lambda item: item[1])]
+        ordered_tokens = sorted(vocabulary.items(), key=lambda item: item[1])\n        self._id_to_token = [token for token, _ in ordered_tokens]
 
     @classmethod
     def train(
