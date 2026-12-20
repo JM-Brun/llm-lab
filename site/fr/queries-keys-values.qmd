@@ -1,7 +1,7 @@
 ---
 title: "Requêtes, clés et valeurs (Q, K, V)"
-subtitle: "Trois projections apprises, trois rôles dans l'auto-attention"
-description-meta: "Distingue les trois projections apprises de l’auto-attention : Q formule les requêtes, K permet de calculer les compatibilités et V porte le contenu agrégé."
+subtitle: "Trois projections paramétrées, trois rôles dans l'auto-attention"
+description-meta: "Distingue les paramètres appris W_Q, W_K et W_V des activations Q, K et V, puis suit leur rôle dans le calcul de l’auto-attention."
 keywords: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:fr", "status:published"]
 lang: fr
 ---
@@ -9,9 +9,9 @@ lang: fr
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "fr/queries-keys-values"
-summary: "Distingue les trois projections apprises de l’auto-attention : Q formule les requêtes, K permet de calculer les compatibilités et V porte le contenu agrégé."
+summary: "Distingue les paramètres W_Q/W_K/W_V des activations Q/K/V et leur rôle dans le calcul de l’auto-attention."
 scope: "Distingue les trois projections apprises d’un état de bloc et leur rôle dans une tête d’auto-attention."
-purpose: "Expliquer pourquoi l’auto-attention projette l’état d’entrée du bloc en Q, K et V, distinguer la compatibilité (Q/K) du contenu agrégé (V), et prévoir les effets d’une modification isolée de projection."
+purpose: "Expliquer la dépendance entre état d’entrée, paramètres de projection et activations Q/K/V ; distinguer la compatibilité (Q/K) du contenu agrégé (V), puis suivre scores, poids et sortie."
 suggested_route:
   previous: "fr/transformer"
   next: "fr/scaled-dot-product-attention"
@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "Le récapitulatif distingue Q/K (scores et poids) de V (contenu agrégé), explicite pourquoi les projections séparent comparaison et contenu, renvoie à la fiche de synthèse avec carte de rappel visuel et aux exercices dédiés, et précise les limites d’interprétation."
+      note: "Le récapitulatif distingue les paramètres W_Q/W_K/W_V des activations Q/K/V, Q/K (scores et poids) de V (contenu agrégé), renvoie à la fiche de synthèse et aux exercices, et précise les limites d’interprétation."
 tags: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:fr", "status:published"]
 -->
 
@@ -51,7 +51,7 @@ Pour suivre le calcul, considérons la position de « lui » dans « C'est lui q
 <strong>Entrée commune</strong><span>Représentations d'entrée de chaque position</span>
 :::
 ::: {.meta-flow__source .meta-flow__branch--active}
-<strong>Projections apprises Q, K et V</strong><span>Trois transformations parallèles du même état d’entrée</span>
+<strong>Projections Q, K et V</strong><span>Trois transformations paramétrées par des poids appris</span>
 :::
 ::: {.meta-flow__branches}
 ::: {.meta-flow__branch .qkv-branch .qkv-q}
@@ -65,18 +65,18 @@ Pour suivre le calcul, considérons la position de « lui » dans « C'est lui q
 :::
 :::
 ::: {.meta-flow__relation}
-<span class="qkv-q">Q</span> et <span class="qkv-k">K</span> déterminent les poids ; <span class="qkv-v">V</span> fournit le contenu à mélanger
+<span class="qkv-q">Q</span> et <span class="qkv-k">K</span> calculent les compatibilités ; masque et softmax produisent les poids ; <span class="qkv-v">V</span> fournit le contenu à agréger
 :::
 <div class="attention-object-legend" role="list" aria-label="Objets du calcul de l’attention">
   <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>compatibilité Q–K</small></span>
-  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
-  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
+  <span class="attention-object-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
+  <span class="attention-object-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
 </div>
 ::: {.meta-flow__result .attn-result--scores}
-<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → compatibilité → <span class="attn-score">scores S</span></strong>
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> / √d<sub>k</sub> → <span class="attn-score">scores S</span></strong>
 :::
 ::: {.meta-flow__result .attn-result--weights}
-<strong>Softmax → <span class="attn-weights">poids A</span></strong>
+<strong>Masque éventuel + softmax → <span class="attn-weights">poids A</span></strong>
 :::
 ::: {.meta-flow__result .attn-result--output}
 <strong><span class="attn-weights">Poids A</span> × <span class="qkv-v">V</span> → agrégation → <span class="attn-output">sortie O</span></strong>
@@ -118,7 +118,7 @@ Cette intuition complémentaire est développée dans l'article [Understanding T
   <img src="../images/attention-matrices.svg" alt="Trois matrices successives : scores S de forme T × T, poids d’attention A de forme T × T dont chaque ligne somme à 1, puis sortie O de forme T × d_v. Les valeurs et motifs des cellules sont schématiques ; les scores ne sont pas des probabilités." style="width:100%;height:auto">
 </picture>
 
-Le schéma fait apparaître deux chemins : l'un détermine la pondération, l'autre fournit le contenu.
+Le schéma fait apparaître deux chemins : l'un détermine la pondération, l'autre fournit le contenu. Dans cette notation à une tête, $O=AV$ est la sortie de l'agrégation des valeurs. En attention multi-tête, les sorties des têtes sont ensuite concaténées puis transformées par la projection $W_O$ avant la mise à jour résiduelle : $O$ n'est donc pas, à elle seule, la sortie du bloc Transformer. Pour comprendre **pourquoi plusieurs têtes travaillent en parallèle et comment leurs sorties sont recombinées**, voir la section [Que signifie « multi-têtes » ?](transformer.qmd#multi-head-attention) du parcours conceptuel Transformer. La [visite guidée du bloc](transformer-block-walkthrough.qmd) montre ensuite comment ce calcul est réalisé dans le code.
 
 ### D'une position à toute la séquence : suivre le calcul
 
@@ -127,7 +127,7 @@ La matrice peut sembler abstraite. Reprenons d'abord le calcul pour **une seule 
 1. **La position formule une requête.** Son vecteur $q_i$ est comparé aux clés $k_j$ des positions auxquelles elle a le droit d'accéder. Chaque comparaison produit un score $s_{ij}$.
 2. **Les scores deviennent une répartition.** Après mise à l'échelle, application éventuelle du masque et normalisation par softmax, on obtient des poids $a_{ij}$. Ils indiquent la contribution relative de chaque position accessible ; il ne s'agit pas de choisir un unique token.
 3. **La position récupère un mélange d'informations.** Les poids calculés à l'étape précédente s'appliquent aux valeurs : $o_i=\sum_j a_{ij}v_j$. Le poids règle la contribution de chaque position ; le vecteur $v_j$ détermine le contenu apporté.
-4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment la matrice des scores $S=QK^\top$, les poids forment $A$, puis toutes les sorties sont réunies dans $O=AV$.
+4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment les scores mis à l'échelle $S=QK^\top/\sqrt{d_k}$ ; le masque causal éventuel les contraint avant le softmax, qui produit les poids $A$. Toutes les sorties sont ensuite réunies dans $O=AV$.
 
 On passe ainsi d'une comparaison entre un couple $(q_i,k_j)$ et d'une somme pour une position à un calcul matriciel sur toute la séquence. Les formes rendent les rôles visibles : $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$ et $O\in\mathbb{R}^{T\times d_v}$. Le facteur d'échelle, le calcul exact des scores et le masque causal sont détaillés dans la leçon suivante.
 
@@ -135,11 +135,11 @@ Cette progression distingue ce qui est parfois confondu : **Q et K déterminent 
 
 ## Pourquoi trois projections à partir de la même entrée ? {#pourquoi-trois-projections-à-partir-de-la-même-entrée}
 
-En auto-attention, Q, K et V sont trois transformations apprises du même flux de représentations. Appelons $H_{\mathrm{in}}$ l’entrée du bloc : dans le premier bloc, elle provient des embeddings de tokens et du mécanisme d’entrée propre à l’architecture. Dans les blocs suivants, elle contient des états déjà contextualisés. Dans une pile de blocs Transformer, ces projections sont recalculées à l’intérieur de chaque sous-couche d’attention, à partir de l’état d’entrée du bloc concerné. Elles contribuent à produire les états transmis au bloc suivant ; elles ne constituent pas une opération placée après les représentations contextualisées finales. Dans le GPT de référence de ce projet, les embeddings positionnels absolus appris sont **additionnés** aux embeddings de tokens avant le premier bloc ([embeddings positionnels](positional-encoding.qmd)). Avec [RoPE](rope.qmd), les requêtes et clés reçoivent une rotation positionnelle après la projection linéaire. Les équations ci-dessous décrivent les projections avant cette rotation.
+En auto-attention, Q, K et V sont trois projections du même flux de représentations, paramétrées par des matrices apprises distinctes. Appelons $H_{\mathrm{in}}$ l’entrée du bloc : dans le premier bloc, elle provient des embeddings de tokens et du mécanisme d’entrée propre à l’architecture. Dans les blocs suivants, elle contient des états déjà contextualisés. Dans une pile de blocs Transformer, ces projections sont recalculées à l’intérieur de chaque sous-couche d’attention, à partir de l’état d’entrée du bloc concerné. Elles contribuent à produire les états transmis au bloc suivant ; elles ne constituent pas une opération placée après les représentations contextualisées finales. Dans le GPT de référence de ce projet, les embeddings positionnels absolus appris sont **additionnés** aux embeddings de tokens avant le premier bloc ([embeddings positionnels](positional-encoding.qmd)). Avec [RoPE](rope.qmd), les requêtes et clés reçoivent une rotation positionnelle après la projection linéaire. Les équations de projection ci-dessous donnent donc les sorties linéaires avant cette rotation ; dans la formule des scores, $Q$ et $K$ désignent les vecteurs effectivement comparés, après cette transformation lorsqu'elle est utilisée.
 
 Dans le [bloc pré-LN du GPT de référence](transformer.qmd), une LayerNorm s’applique position par position avant les projections. L’entrée commune des projections est donc $X=\operatorname{LN}_1(H_{\mathrm{in}})$. Le chemin résiduel reçoit $H_{\mathrm{in}}$.
 
-Pour une séquence de $T$ positions, on écrit $X\in\mathbb{R}^{T\times d_{model}}$ :
+Pour une séquence de $T$ positions, on écrit $X\in\mathbb{R}^{T\times d_{model}}$. Les équations suivantes décrivent **une tête** ; une implémentation multi-tête peut regrouper les projections de plusieurs têtes dans de grandes matrices avant de séparer leurs dimensions :
 
 $$
 \begin{aligned}
@@ -152,7 +152,7 @@ $$
 Les matrices $W_Q$, $W_K$ et $W_V$ sont **distinctes, mais apprises conjointement**. Cette séparation répond à deux questions différentes que l’attention doit traiter pour chaque position : **quelles autres positions doivent contribuer, et quelle information chacune doit-elle apporter ?**
 
 - Pour comparer une position qui consulte $i$ à une position candidate $j$, le mécanisme utilise deux vues apprises : $Q_i$ représente la requête et $K_j$ la clé. Leur produit scalaire fournit un score de compatibilité. Les projections distinctes permettent au modèle d’apprendre ce qui est utile du côté de la requête et du côté de la clé.
-- Ce score indique le poids attribué à la position $j$ ; il ne fournit pas le contenu à transmettre. $V_j$ est une troisième vue apprise de cette position. Le poids calculé à partir de Q et K détermine **combien** cette valeur contribue, tandis que V détermine **quel vecteur** contribue.
+- Ce score contribue au calcul du poids attribué à la position $j$ : après mise à l'échelle, application du masque éventuel et softmax, il détermine ce poids. Il ne fournit pas le contenu à transmettre. $V_j$ est une troisième vue apprise de cette position. Le poids calculé à partir de Q et K détermine **combien** cette valeur contribue, tandis que V détermine **quel vecteur** contribue.
 
 La séparation évite donc de contraindre les caractéristiques utiles pour être sélectionné à être identiques à celles utiles pour enrichir la représentation. Les trois matrices indépendantes constituent la paramétrisation standard présentée ici, pas une nécessité mathématique universelle : des variantes comme GQA et MQA partagent les têtes K/V entre plusieurs têtes de requête ; elles modifient le nombre de têtes K/V sans confondre les rôles distincts de K et V (voir les [variantes d’attention](transformer-block-walkthrough.qmd#attention-variants)). Cette paramétrisation suit la formulation de [Vaswani et al. (2017), *Attention Is All You Need*](https://arxiv.org/abs/1706.03762). Pour une explication visuelle complémentaire, voir [How Query, Key, and Value (QKV) Work in Transformers](https://dev.to/nishanthan-k/how-query-key-and-value-qkv-work-in-transformers-199a) ; les équations, dimensions et limites d'interprétation de référence restent celles de cette leçon et de l'[approfondissement Q/K/V](queries-keys-values-advanced.qmd).
 
@@ -161,7 +161,26 @@ Avec $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ et $W_V\in\mathbb{R}^{d_{model
 - $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$ ;
 - $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$.
 
-Chaque ligne correspond à une position. Les mêmes matrices de projection sont appliquées à toutes les positions, mais les représentations d'entrée varient. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
+### Paramètres appris et activations calculées
+
+Une distinction évite une confusion fréquente : **les matrices de projection sont des paramètres appris ; Q, K et V sont des activations calculées** pendant le passage avant.
+
+| Objet | Nature | Dépendance |
+|---|---|---|
+| $W_Q$, $W_K$, $W_V$ | Paramètres appris du bloc (ou des têtes, selon la représentation) | Appris pendant l'entraînement ; réutilisés pour toutes les positions de ce bloc |
+| $Q$, $K$, $V$ | Activations produites à partir de l'entrée courante $X$ | Dépendent à la fois du contexte traité et des valeurs actuelles des paramètres |
+
+Pour une tête en attention multi-tête standard, en omettant l'axe du batch :
+
+- $X\in\mathbb{R}^{T\times d_{model}}$ est l'entrée commune ;
+- $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ et $W_V\in\mathbb{R}^{d_{model}\times d_v}$ sont les paramètres ;
+- $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$ sont les activations résultantes.
+
+La structure de dépendance est un **embranchement suivi d'une recombinaison** : $X$ alimente les trois projections en parallèle ; Q et K se rejoignent pour calculer les scores, puis les poids après masque et softmax ; V reste sur le chemin du contenu et ne rejoint ce calcul qu'au moment de l'agrégation. Les mêmes matrices sont appliquées à chaque position : elles ne sont pas réapprises ni recalculées séparément pour chaque token. En GQA/MQA, plusieurs têtes de requête partagent des têtes K/V ; cela change l'organisation des projections et du cache, pas la distinction entre paramètres et activations.
+
+Les paramètres restent fixes pendant chaque passage avant. En inférence, en scoring et en évaluation, ils ne sont pas mis à jour ; pendant l'entraînement, ils changent après le calcul des gradients et l'application de l'optimiseur.
+
+Les représentations d'entrée varient d'une position à l'autre. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
 
 
 ## À retenir et pour aller plus loin {#revision-summary}
