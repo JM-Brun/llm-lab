@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap distinguishes the ID, initial vector and contextualized state, then connects V, T, d_model, heads, MLP width and depth to interfaces and architectural changes."
+      note: "The recap distinguishes the ID, initial vector and contextualized state, then connects N_vocab, T, d_model, heads, MLP width and depth to interfaces and architectural changes."
 tags:
   - "type:concept-bridge"
   - "destination:understand"
