@@ -72,6 +72,24 @@ def test_merges_do_not_cross_whitespace_pretokenization_boundaries() -> None:
     assert tokenizer.decode(tokenizer.encode("a b")) == "a b"
 
 
+def test_special_tokens_are_additional_to_max_vocabulary_size() -> None:
+    tokenizer = ByteLevelBPETokenizer.train(
+        ["ordinary text"],
+        max_vocab_size=256,
+        special_tokens=["<|end|>"],
+    )
+
+    assert len(tokenizer.vocabulary) == 256
+    assert tokenizer.vocab_size == 257
+
+
+def test_duplicate_special_token_spellings_are_rejected() -> None:
+    with pytest.raises(ValueError, match="must be unique"):
+        ByteLevelBPETokenizer.train(
+            ["ordinary text"], special_tokens=["<|end|>", "<|end|>"]
+        )
+
+
 def test_special_tokens_require_explicit_permission() -> None:
     tokenizer = ByteLevelBPETokenizer.train(
         ["hello world", "hello world"],
