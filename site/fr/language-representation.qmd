@@ -218,6 +218,24 @@ En MHA standard, $H_q=H_{kv}$. Une configuration fréquente choisit aussi $d_k=d
 
 Le MLP standard transforme chaque position de $d_{model}$ vers $d_{ff}$, applique une non-linéarité, puis revient vers $d_{model}$. Les MLP gated peuvent utiliser une organisation interne différente ; $d_{ff}$ désigne ici la largeur intermédiaire conventionnelle. Le mécanisme de position dépend aussi de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention. Le lien du schéma entre position et états initiaux est donc conceptuel, pas l'affirmation d'une addition universelle.
 
+### Relier les symboles à la configuration GPT de référence
+
+Dans l'implémentation pédagogique NumPy, les champs de `GPTConfig` donnent un sens concret aux dimensions abstraites :
+
+| Champ de configuration | Symbole | Contrat dans le code |
+|---|---|---|
+| `vocab_size` | $N_{\mathrm{vocab}}$ | Nombre de lignes de la table de tokens et de logits par position |
+| `context_length` | $T_{max}$ | Nombre maximal de positions ; une passe utilise $T\leq T_{max}$ |
+| `embedding_dim` | $d_{model}$ | Largeur des embeddings et du flux résiduel |
+| `num_heads` | $H$ | Nombre commun de têtes Q, K et V : $H_q=H_{kv}=H$ |
+| `head_dim` (calculé) | $d_{head}$ | $d_{model}/H$ ; dans ce code, $d_k=d_v=d_{head}$ |
+| `num_layers` | $N_{layers}$ | Nombre de blocs Transformer empilés |
+| `mlp_hidden_dim` | $d_{ff}$ | Largeur intermédiaire du MLP |
+
+La table de positions apprise a la forme $(T_{max},d_{model})$ ; elle est tronquée aux $T$ positions de la passe puis diffusée sur le batch. La configuration GPT-2 Small fournie dans le projet fixe $N_{\mathrm{vocab}}=50\,257$, $T_{max}=1\,024$, $d_{model}=768$, $H=12$, $d_{head}=64$, $N_{layers}=12$ et $d_{ff}=3\,072$.
+
+**Frontière entre modèle général et implémentation.** Les formes Q/K/V précédentes décrivent aussi les variantes MHA, GQA et MQA. Le code NumPy de référence implémente toutefois une MHA standard : il impose un nombre commun de têtes Q/K/V et une largeur commune $d_{head}$. GQA/MQA nécessiteraient une configuration et des projections K/V distinctes ; elles ne sont pas activées par un simple changement de `num_heads`. Voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd#attention-variants).
+
 ### Pourquoi l'axe du vocabulaire disparaît-il puis réapparaît-il ?
 
 La matrice d'embeddings a la forme $E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d_{model}}$. Le lookup utilise chaque ID comme indice de ligne et produit un tenseur $(B,T,d_{model})$. Le vocabulaire n'est donc pas un axe des activations qui traversent les blocs Transformer. Après le dernier bloc, le GPT pédagogique de LLM Lab applique une tête de sortie distincte, $W_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{model}}$, et un biais $b_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}}$ : $Z=X_{final}W_{head}^{\top}+b_{head}$. La multiplication donne $(B,T,d_{model})\times(d_{model},N_{\mathrm{vocab}})$, puis le biais est diffusé sur les axes batch et séquence pour obtenir $(B,T,N_{\mathrm{vocab}})$. Le chargeur du checkpoint GPT-2 copie les valeurs de la matrice d'embeddings dans la tête de sortie et initialise le biais à zéro ; les deux tableaux restent distincts en mémoire. D'autres implémentations peuvent partager directement les poids ou omettre le biais.
