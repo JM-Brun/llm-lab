@@ -112,7 +112,7 @@ The derivative of one-hot cross-entropy with respect to the logits is $p_i-\math
 
 In an autoregressive model, the representation at position $t$ is used to predict the next token. Depending on the code convention, logits and labels must therefore be shifted consistently: the model must not receive the target token as unmasked context when predicting that same token.
 
-For a batch, logits often have shape $(B,T,N_vocab)$ and labels shape $(B,T)$. Before interpreting the loss, check:
+For a batch, logits often have shape $(B,T,N_{\mathrm{vocab}})$ and labels shape $(B,T)$. Before interpreting the loss, check:
 
 - **Target shift:** each logit is compared with the token it is supposed to predict, not accidentally with the input token.
 - **Padding and masks:** ignored positions must contribute neither to the sum nor to the denominator of the mean.
