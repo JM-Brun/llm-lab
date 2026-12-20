@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 26a73221fdff01e1f3dd998b714c3efb7d936aff)---
 title: "Générer du texte : l'inférence pas à pas"
 subtitle: "Comment un LLM produit un token après l'autre"
 description-meta: "Présente la génération comme une boucle autorégressive : contexte, prédiction du prochain token, sélection, réinjection et arrêt. Situe le prefill, le decode incrémental et les stratégies de sélection, puis distingue l’inférence du scoring et de l’apprentissage."
