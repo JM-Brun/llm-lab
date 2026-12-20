@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 79d27aabd04cee9146fc542d4550e1a7c306faa6)---
 title: "Why represent language numerically?"
 subtitle: "From readable symbols to objects a network can compute with"
 description-meta: "Explains why a neural network processes language through learned numerical representations, distinguishing identifiers, initial vectors, and contextualized states."
