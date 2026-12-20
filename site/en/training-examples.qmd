@@ -236,7 +236,7 @@ Debugging an unstable or implausible training loss requires checking alignment, 
 - **Teacher forcing:** the observed prefix supplies context; the causal mask prevents access to future tokens. This conditioning strategy is neither the loss nor the optimizer.
 - **Windowing:** length determines the available context; stride determines the displacement between windows and therefore their overlap.
 - **Masks:** the causal mask controls information access; the loss mask controls which targets contribute to the reduction. A document separator does not automatically block attention.
-- **Shapes:** `input_ids` and `targets` have shape $[B,L]$, while logits have shape $[B,L,N_vocab]$. Alignment must be preserved through loss calculation.
+- **Shapes:** `input_ids` and `targets` have shape $[B,L]$, while logits have shape $[B,L,N_{\mathrm{vocab}}]$. Alignment must be preserved through loss calculation.
 :::
 
 
