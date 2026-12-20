@@ -314,8 +314,8 @@ nodes:
     role: attention
     labels: {fr: "Sortie d'attention", en: "Attention output"}
     descriptions:
-      fr: "Activation O de forme T×d_v pour une tête, obtenue en appliquant les poids A aux valeurs V : O=AV."
-      en: "Activation O of shape T×d_v for one head, obtained by applying weights A to values V: O=AV."
+      fr: "Sortie de l'agrégation d'une tête, O=AV, de forme T×d_v ; la concaténation multi-tête et la projection W_O interviennent ensuite."
+      en: "Single-head aggregation output O=AV of shape T×d_v; multi-head concatenation and the W_O projection follow."
     branches: [shared-prediction, transformer-block]
     resources: [fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
   - id: attention-output-projection
