@@ -69,8 +69,8 @@ Pour suivre le calcul, considérons la position de « lui » dans « C'est lui q
 :::
 <div class="attention-object-legend" role="list" aria-label="Objets du calcul de l’attention">
   <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>compatibilité Q–K</small></span>
-  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
-  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
+  <span class="attention-object-legend__item attn-weights" role="listitem"><strong>Poids A</strong><small>softmax normalisé</small></span>
+  <span class="attention-object-legend__item attn-output" role="listitem"><strong>Sortie O</strong><small>agrégation pondérée</small></span>
 </div>
 ::: {.meta-flow__result .attn-result--scores}
 <strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → compatibilité → <span class="attn-score">scores S</span></strong>
@@ -127,7 +127,7 @@ La matrice peut sembler abstraite. Reprenons d'abord le calcul pour **une seule 
 1. **La position formule une requête.** Son vecteur $q_i$ est comparé aux clés $k_j$ des positions auxquelles elle a le droit d'accéder. Chaque comparaison produit un score $s_{ij}$.
 2. **Les scores deviennent une répartition.** Après mise à l'échelle, application éventuelle du masque et normalisation par softmax, on obtient des poids $a_{ij}$. Ils indiquent la contribution relative de chaque position accessible ; il ne s'agit pas de choisir un unique token.
 3. **La position récupère un mélange d'informations.** Les poids calculés à l'étape précédente s'appliquent aux valeurs : $o_i=\sum_j a_{ij}v_j$. Le poids règle la contribution de chaque position ; le vecteur $v_j$ détermine le contenu apporté.
-4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment la matrice des scores $S=QK^\top$, les poids forment $A$, puis toutes les sorties sont réunies dans $O=AV$.
+4. **Le même calcul est répété pour chaque position.** En empilant les requêtes, clés et valeurs, on obtient les matrices $Q$, $K$ et $V$. Les comparaisons forment les scores mis à l'échelle $S=QK^\top/\sqrt{d_k}$ ; le masque causal éventuel les contraint avant le softmax, qui produit les poids $A$. Toutes les sorties sont ensuite réunies dans $O=AV$.
 
 On passe ainsi d'une comparaison entre un couple $(q_i,k_j)$ et d'une somme pour une position à un calcul matriciel sur toute la séquence. Les formes rendent les rôles visibles : $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$ et $O\in\mathbb{R}^{T\times d_v}$. Le facteur d'échelle, le calcul exact des scores et le masque causal sont détaillés dans la leçon suivante.
 
@@ -160,6 +160,25 @@ Avec $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ et $W_V\in\mathbb{R}^{d_{model
 
 - $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$ ;
 - $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$.
+
+### Paramètres appris et activations calculées
+
+Une distinction évite une confusion fréquente : **les matrices de projection sont des paramètres appris ; Q, K et V sont des activations calculées** pendant le passage avant.
+
+| Objet | Nature | Dépendance |
+|---|---|---|
+| $W_Q$, $W_K$, $W_V$ | Paramètres appris du bloc (ou des têtes, selon la représentation) | Appris pendant l'entraînement ; réutilisés pour toutes les positions de ce bloc |
+| $Q$, $K$, $V$ | Activations produites à partir de l'entrée courante $X$ | Dépendent à la fois du contexte traité et des valeurs actuelles des paramètres |
+
+Pour une tête en attention multi-tête standard, en omettant l'axe du batch :
+
+- $X\in\mathbb{R}^{T\times d_{model}}$ est l'entrée commune ;
+- $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ et $W_V\in\mathbb{R}^{d_{model}\times d_v}$ sont les paramètres ;
+- $Q,K\in\mathbb{R}^{T\times d_k}$ et $V\in\mathbb{R}^{T\times d_v}$ sont les activations résultantes.
+
+La structure de dépendance est un **embranchement suivi d'une recombinaison** : $X$ alimente les trois projections en parallèle ; Q et K se rejoignent pour calculer les scores puis les poids ; V reste sur le chemin du contenu et ne rejoint ce calcul qu'au moment de l'agrégation. Les mêmes matrices sont appliquées à chaque position : elles ne sont pas réapprises ni recalculées séparément pour chaque token. En GQA/MQA, plusieurs têtes de requête partagent des têtes K/V ; cela change l'organisation des projections et du cache, pas la distinction entre paramètres et activations.
+
+Les paramètres restent fixes pendant un passage avant d'inférence ou de scoring. Ils ne changent que lorsqu'une étape d'entraînement calcule des gradients puis applique une mise à jour de l'optimiseur.
 
 Chaque ligne correspond à une position. Les mêmes matrices de projection sont appliquées à toutes les positions, mais les représentations d'entrée varient. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
 
