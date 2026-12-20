@@ -117,6 +117,32 @@ def test_split_requires_three_groups_and_valid_ratios() -> None:
         split_corpus(documents, seed="bad-ratios", ratios=(1.0, 0.0, 0.0))
 
 
+def test_three_groups_produce_one_group_per_split() -> None:
+    split = split_corpus([_document(index) for index in range(3)], seed="minimum")
+
+    assert len(split.train) == 1
+    assert len(split.validation) == 1
+    assert len(split.test) == 1
+
+
+def test_empty_or_invalid_corpus_inputs_and_ratios_are_rejected() -> None:
+    with pytest.raises(ValueError, match="documents must not be empty"):
+        split_corpus([], seed="empty")
+
+    with pytest.raises(TypeError, match="CorpusDocument instances"):
+        split_corpus([object()], seed="invalid")  # type: ignore[list-item]
+
+    documents = [_document(index) for index in range(3)]
+    with pytest.raises(ValueError, match="seed must be a non-empty string"):
+        split_corpus(documents, seed=1)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="ratios must contain"):
+        split_corpus(documents, seed="ratios", ratios=(0.5, 0.5))  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="finite positive"):
+        split_corpus(documents, seed="ratios", ratios=(True, 0.5, 0.5))
+    with pytest.raises(ValueError, match="finite positive"):
+        split_corpus(documents, seed="ratios", ratios=(float("nan"), 0.5, 0.5))
+
+
 def test_duplicate_ids_and_blank_seed_are_rejected() -> None:
     first = _document(1)
     duplicate_id = CorpusDocument(
