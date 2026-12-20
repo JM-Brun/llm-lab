@@ -101,6 +101,4 @@ def test_serialization_rejects_unknown_profile_and_malformed_merges() -> None:
 
 def test_constructor_rejects_merge_that_does_not_create_new_token() -> None:
     with pytest.raises(ValueError, match="new byte-string token"):
-        ByteLevelBPE(
-            ((b"a", b"b"), (b"b", b"c"), (b"ab", b"c"), (b"a", b"bc"))
-        )
+        ByteLevelBPE(((b"a", b"b"), (b"b", b"c"), (b"ab", b"c"), (b"a", b"bc")))
