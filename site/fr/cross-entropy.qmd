@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: bdf9c70abe71da45dbcae5bce6cedaa1f2bf01e5)---
 title: "Entropie croisée pour une prédiction de token"
 subtitle: "Une pénalité calculée entre distribution cible et distribution prédite"
 description-meta: "Relie une distribution cible à la distribution prédite par le modèle. Dans le cas d’une cible one-hot, l’entropie croisée devient la pénalité associée au token observé et prépare la définition de la loss."
