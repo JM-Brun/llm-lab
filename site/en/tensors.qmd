@@ -71,7 +71,7 @@ Vocabulary size $N_{\mathrm{vocab}}$ and embedding dimension $d$ are separate de
 - **$d$** is an architectural hyperparameter chosen alongside depth, attention heads, and compute budget; it is not derived from $N_{\mathrm{vocab}}$.
 - The embedding table contains $Vd$ parameters.
 
-**A hand-checkable scale estimate:** with $V=50\,000$ tokens and $d=768$, the table contains $50\,000\times768=38\,400\,000$ parameters. At 32-bit precision, the weights alone occupy about 153.6 MB in decimal units (or 146.5 MiB), excluding gradients, optimizer states, and other parameters. This estimates the table's cost; it does not describe a particular model.
+**A hand-checkable scale estimate:** with $N_{\mathrm{vocab}}=50\,000$ tokens and $d=768$, the table contains $50\,000\times768=38\,400\,000$ parameters. At 32-bit precision, the weights alone occupy about 153.6 MB in decimal units (or 146.5 MiB), excluding gradients, optimizer states, and other parameters. This estimates the table's cost; it does not describe a particular model.
 - If the output projection has a separate weight matrix, it typically adds $dV$ parameters, possibly plus a bias. Some models share input and output weights (*weight tying*), so check the architecture before counting both matrices.
 - IDs and their associated weights are coupled. Changing the vocabulary, ID assignments, or $N_{\\mathrm{vocab}}$ requires an explicit adaptation or retraining strategy; it is not a neutral substitution.
 
@@ -107,7 +107,7 @@ The term *width* is sometimes used for a different internal dimension; always ch
 
 A shape gives axis sizes, not semantics. Two tensors with shape $(B,T,D)$ can represent different objects.
 
-- **Linear projection:** typically transforms the final feature axis, for example $(B,T,D)\to(B,T,V)$ to produce logits.
+- **Linear projection:** typically transforms the final feature axis, for example $(B,T,D)\to(B,T,N_{\mathrm{vocab}})$ to produce logits.
 - **Softmax:** for a distribution over the vocabulary, normalization must operate on axis $N_{\\mathrm{vocab}}$, not axis $T$.
 - **Attention:** scores relate query and key positions; the causal mask must prevent access to future positions.
 - **Loss:** logits and labels must align on positions and the expected target token.
