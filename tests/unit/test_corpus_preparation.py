@@ -32,6 +32,21 @@ def test_group_split_is_deterministic_and_independent_of_input_order() -> None:
     assert len(first.test) == 3
 
 
+def test_fingerprint_includes_seed_and_split_ratios() -> None:
+    documents = [_document(index) for index in range(30)]
+
+    default = split_corpus(documents, seed="seed-a")
+    other_seed = split_corpus(documents, seed="seed-b")
+    other_ratios = split_corpus(
+        documents,
+        seed="seed-a",
+        ratios=(0.7, 0.2, 0.1),
+    )
+
+    assert default.fingerprint_sha256 != other_seed.fingerprint_sha256
+    assert default.fingerprint_sha256 != other_ratios.fingerprint_sha256
+
+
 def test_groups_never_cross_splits_and_every_document_is_assigned() -> None:
     documents = [
         _document(index, group=f"source-family-{index // 2:02d}")
