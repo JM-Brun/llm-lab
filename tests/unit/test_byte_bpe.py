@@ -74,11 +74,14 @@ def test_unicode_text_round_trips(sample: str) -> None:
     assert tokenizer.decode(tokenizer.encode(sample)) == sample
 
 
-def test_merges_do_not_cross_whitespace_pretokenization_boundaries() -> None:
-    tokenizer = ByteLevelBPETokenizer.train(["a b", "a b"], max_vocab_size=300)
+def test_merges_stay_within_whitespace_pretokenization_boundaries() -> None:
+    tokenizer = ByteLevelBPETokenizer.train(
+        ["ab cd", "ab cd"], max_vocab_size=300, min_frequency=2
+    )
 
-    assert tokenizer.merges == ()
-    assert tokenizer.decode(tokenizer.encode("a b")) == "a b"
+    assert tokenizer.merges == ((b"a", b"b"), (b"c", b"d"))
+    assert tokenizer.encode("ab cd") == [256, ord(" "), 257]
+    assert tokenizer.decode(tokenizer.encode("ab cd")) == "ab cd"
 
 
 def test_special_tokens_are_additional_to_max_vocabulary_size() -> None:
