@@ -1,0 +1,44 @@
+schema_version: 1
+source_id: openai-evaluation-best-practices
+items:
+  - id: openai-evaluation-best-practices:eval-driven-cycle
+    kind: teaching-sequence
+    summary: "The guide organizes application evaluation as objective definition, dataset collection, metric selection, comparison and continuous evaluation."
+    locator: {type: section, value: "Design your eval process", label: "Evaluation workflow"}
+    evidence:
+      kind: documentation
+      confidence: well-supported
+      scope: "Current OpenAI API guide on evaluation best practices, accessed 2026-12-19."
+      assumptions: []
+      limitations:
+        - "This is vendor documentation and operational guidance, not an independent validation of a universal process."
+        - "The guide's examples and recommended thresholds are task-specific illustrations, not default targets."
+    technical_assessment:
+      status: qualified
+      rationale: "The workflow is a practical baseline; the target population, grader validity and statistical design still need task-specific justification."
+      corroborating_sources: ["https://arxiv.org/abs/2211.09110"]
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, method:continuous-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How should an application team operationalize evaluation over successive changes?"
+      explanatory_lens: "An evaluation lifecycle from objective to dataset, metrics, comparison and continuous monitoring."
+      teaching_form: [workflow, process-loop]
+      abstraction_level: intermediate
+      prerequisites: [task-specification, dataset, metric, grader]
+      distinctive_value: "Connects evaluation design to ongoing software development and changing application architectures."
+      limitations: ["Vendor guidance should be treated as operational advice and corroborated with independent research."]
+    pedagogical_assessment:
+      novelty: {level: moderate, rationale: "The existing experimental-evaluation exercise teaches a protocol, while this guide focuses on an iterative application lifecycle."}
+      complementarity: {level: high, rationale: "It supports the continuous-evaluation section of the new page."}
+      pedagogical_value: {level: high, rationale: "The sequence makes evaluation actionable throughout development."}
+      applicability: {level: high, rationale: "Useful for single-turn, workflow, and agentic applications."}
+      redundancy: {level: moderate, rationale: "The Analyze-Measure-Improve sequence overlaps conceptually but is less operationally detailed."}
+      evidence_quality: {level: moderate, rationale: "Official vendor documentation; not an independent study."}
+    disposition: integrate
+    disposition_rationale: "Use for operational guidance on evaluation-driven development, while keeping primary research as evidence for measurement validity."

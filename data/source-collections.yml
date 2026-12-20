@@ -30,3 +30,7 @@ collections:
     title: "Tabular foundation models and tabular-language learning"
     dossier_path: docs/source-reviews/tabular-foundation-models-2026-12.md
     status: active
+  - id: llm-evaluation
+    title: "LLM evaluation and evaluation of LLM-powered systems"
+    dossier_path: docs/source-syntheses/llm-evaluation-sources-2026-12.md
+    status: active

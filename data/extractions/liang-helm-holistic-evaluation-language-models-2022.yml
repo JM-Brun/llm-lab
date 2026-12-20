@@ -1,0 +1,69 @@
+schema_version: 1
+source_id: liang-helm-holistic-evaluation-language-models-2022
+items:
+  - id: liang-helm-holistic-evaluation-language-models-2022:scenario-metric-coverage
+    kind: method
+    summary: "HELM makes evaluation choices explicit by organizing scenarios and metrics, selecting a broad subset based on coverage and feasibility, and documenting underrepresented areas."
+    locator: {type: section, value: "Abstract and benchmark design", label: "Scenario and metric coverage"}
+    evidence:
+      kind: primary-paper
+      confidence: established
+      scope: "The paper's scenario taxonomy and benchmark design."
+      assumptions: []
+      limitations:
+        - "The published scenario counts and coverage percentages describe the 2022 benchmark snapshot."
+        - "A broad benchmark still cannot cover every target population, language variety, risk or application."
+    technical_assessment:
+      status: correct
+      rationale: "The paper explicitly treats scenario and metric selection as design choices and reports coverage limitations."
+      corroborating_sources: []
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, topic:benchmarking, method:multi-metric-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How can an evaluation avoid reducing model quality to one task or one score?"
+      explanatory_lens: "A coverage matrix across use-case scenarios and evaluation dimensions."
+      teaching_form: [framework, coverage-matrix]
+      abstraction_level: advanced
+      prerequisites: [benchmark, metric, task]
+      distinctive_value: "Makes benchmark coverage and omitted scenarios visible rather than treating a leaderboard as universal evidence."
+      limitations: ["The benchmark's own selection reflects feasibility and priorities; it is not an exhaustive map of all use."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The current exercise teaches statistical protocol but not multidimensional coverage across LLM use cases."}
+      complementarity: {level: high, rationale: "HELM grounds the page's argument that evaluation needs multiple scenarios and desiderata."}
+      pedagogical_value: {level: high, rationale: "It makes the scope of a benchmark inspectable."}
+      applicability: {level: high, rationale: "Useful for evaluating general-purpose models and comparing benchmark claims."}
+      redundancy: {level: low, rationale: "No equivalent coverage framework exists in the inspected evaluation pages."}
+      evidence_quality: {level: high, rationale: "Primary research paper with an explicit benchmark design and released artifacts."}
+    disposition: cite
+    disposition_rationale: "Use as a primary foundation for multidimensional evaluation and benchmark coverage; do not copy the historical scenario counts as current benchmark facts."
+  - id: liang-helm-holistic-evaluation-language-models-2022:multiple-metrics
+    kind: result
+    summary: "The HELM study measured accuracy, calibration, robustness, fairness, bias, toxicity and efficiency across its core scenarios when feasible, exposing trade-offs beyond accuracy."
+    locator: {type: section, value: "Abstract and evaluation metrics", label: "Seven evaluation dimensions"}
+    evidence:
+      kind: primary-paper
+      confidence: established
+      scope: "The metric set used in the paper's 2022 core benchmark."
+      assumptions: []
+      limitations:
+        - "The seven dimensions are not a universal checklist for every application; task-specific safety, utility and operational metrics may be needed."
+    technical_assessment:
+      status: qualified
+      rationale: "The multidimensional approach is valuable, but the metric set should be adapted to the target task and risk profile."
+      corroborating_sources: []
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, method:multi-metric-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: clarify
+    disposition_rationale: "Use the dimensions to illustrate evaluation breadth, not as a fixed universal metric suite."

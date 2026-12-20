@@ -1,0 +1,60 @@
+schema_version: 1
+source_id: bytebytego-airbnb-llm-eval-pipeline-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article-level description of production evaluation stability and regression workflow."]
+    inferred_elements: ["The instructional sequence is inferred from the article summary."]
+  source_graph:
+    nodes:
+      - {id: src-evaluated-system, kind: system, description: "The production LLM application being changed.", locator: "Production pipeline"}
+      - {id: src-evaluator, kind: measurement, description: "The judge or evaluation process producing scores.", locator: "Judge variability"}
+      - {id: src-reference-set, kind: dataset, description: "Cached or versioned reference material used during evaluation.", locator: "Evaluation references"}
+      - {id: src-regression-check, kind: test, description: "A check intended to detect behavioral regressions after a fix.", locator: "Bug-fix workflow"}
+    edges:
+      - {from: src-evaluated-system, type: "measured-by", to: src-evaluator}
+      - {from: src-reference-set, type: "conditions", to: src-evaluator}
+      - {from: src-regression-check, type: "checks-change-to", to: src-evaluated-system}
+    interpretation: "Partial editorial reconstruction; technical details remain unverified and are not treated as implementation guidance."
+  learning_outcomes:
+    - {status: inferred, outcome: "Recognize that evaluation infrastructure can itself introduce variability.", basis: "Article-level discussion of judge variability."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Evaluation datasets, graders and regression testing.", basis: "The article describes a production evaluation pipeline."}
+  teaching_route:
+    - {order: 1, section: "Production evaluation pipeline", function: "case-motivation", moves: ["Distinguish changes in the evaluated system from changes in the measurement process."]}
+  pedagogical_strengths: ["Raises evaluator stability as an operational concern."]
+  pedagogical_limits: ["Full article details and quantitative claims have not been independently checked."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Defer specific implementation claims until a complete technical audit."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
+items:
+  - id: bytebytego-airbnb-llm-eval-pipeline-2026:judge-variability
+    kind: limitation
+    summary: "The case highlights that evaluation scores can change because the judge or its reference material changes, not only because the evaluated model changes."
+    locator: {type: section, value: "Judge variability and cached evaluation references", label: "Measurement stability"}
+    evidence:
+      kind: direct-summary
+      confidence: context-dependent
+      scope: "Article-level description of a production LLM evaluation pipeline."
+      assumptions: []
+      limitations:
+        - "The source's quantitative details and exact caching strategy have not been independently verified."
+        - "Caching can improve repeatability but can also conceal judge drift or stale references if invalidation is not designed."
+    technical_assessment:
+      status: not-reviewed
+      rationale: "Retain as a hypothesis and case-study observation until the full article and technical claims are inspected."
+      corroborating_sources: []
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, topic:judge-reliability, topic:regression-testing]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: defer
+    disposition_rationale: "Do not teach implementation claims until the full article and underlying method are verified; retain the general distinction between system variance and evaluator variance as a question for primary-source research."

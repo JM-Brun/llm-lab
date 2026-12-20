@@ -128,6 +128,7 @@
       - [Emergent capabilities: what changes with scale?](emergence.html)
       - [From GPT-2 to contemporary LLM systems](llm-evolution.html)
       - [From shared observations to shared representations: JEPA and the Platonic Representation Hypothesis](jepa-platonic-representation.html)
+      - [Evaluating LLMs and their applications](llm-evaluation.html)
   - Mathematical tools and geometry
     - [Embeddings: from vector representations to search spaces](embeddings-deep-dive.html)
     - [Tensors in a Transformer: shapes and axes](tensors.html)

@@ -1,0 +1,74 @@
+schema_version: 1
+source_id: bytebytego-uber-agent-evals-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article-level description of agent evaluation outcomes and execution traces."]
+    inferred_elements: ["Prerequisites and learning outcomes are inferred from the case-study framing."]
+  source_graph:
+    nodes:
+      - {id: src-agent-run, kind: execution, description: "A completed agent task with recorded actions and tool calls.", locator: "Agent evaluation"}
+      - {id: src-final-outcome, kind: evaluation-target, description: "Whether the final task result satisfies the task objective.", locator: "Outcome evaluation"}
+      - {id: src-execution-trajectory, kind: evaluation-target, description: "The sequence of intermediate decisions, tool calls and actions.", locator: "Trajectory evaluation"}
+    edges:
+      - {from: src-agent-run, type: "produces", to: src-final-outcome}
+      - {from: src-agent-run, type: "has-trace", to: src-execution-trajectory}
+    interpretation: "Editorial reconstruction of a production case study; trajectory criteria remain task-specific."
+  learning_outcomes:
+    - {status: inferred, outcome: "Explain why final-answer scoring may be insufficient for tool-using agents.", basis: "Outcome and trajectory distinction."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Agent loop, tool use and execution traces.", basis: "The article concerns agentic skill calls."}
+  teaching_route:
+    - {order: 1, section: "Agent evaluation", function: "case-motivation", moves: ["Show why an agent's final answer does not expose all intermediate behavior."]}
+    - {order: 2, section: "Outcome and trajectory", function: "evaluation-contrast", moves: ["Separate task success from process quality."]}
+  pedagogical_strengths: ["Makes intermediate actions and tool use observable evaluation targets."]
+  pedagogical_limits: ["The case's scoring rules and sampling choices are organization-specific."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as an agent-evaluation case study, not as a universal protocol."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
+items:
+  - id: bytebytego-uber-agent-evals-2026:outcome-and-trajectory
+    kind: method
+    summary: "The case distinguishes evaluation of an agent's final outcome from evaluation of its execution trajectory, including intermediate tool choices and actions."
+    locator: {type: section, value: "Outcome and trajectory evaluation", label: "Agent evaluation"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's description of Uber's agent-skill evaluation approach."
+      assumptions: []
+      limitations:
+        - "The case-specific rubric and instrumentation are not a universal definition of a good trajectory."
+        - "A trajectory can be inefficient yet successful, or follow a plausible path and still fail; outcome and process criteria need separate justification."
+    technical_assessment:
+      status: qualified
+      rationale: "The distinction is important for agentic systems, but trajectory grading must be task-specific and avoid rewarding unnecessary steps."
+      corroborating_sources: ["https://arxiv.org/abs/2211.09110"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:agent-evaluation, topic:tool-use, topic:llm-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Is a correct final answer enough to establish that an agent behaved correctly?"
+      explanatory_lens: "Evaluate both task outcome and the sequence of decisions/actions that produced it."
+      teaching_form: [case-study, contrast]
+      abstraction_level: advanced
+      prerequisites: [tool-use, agent-loop, traces]
+      distinctive_value: "Makes intermediate tool use and control flow observable evaluation targets."
+      limitations: ["Trajectory quality is task-dependent; more steps are not inherently worse and fewer steps are not inherently better."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing experimental-evaluation exercise concerns a static ranker and does not address agent trajectories."}
+      complementarity: {level: high, rationale: "It extends model/application evaluation toward agent system evaluation."}
+      pedagogical_value: {level: high, rationale: "It prevents learners from reducing agent evaluation to final-answer grading."}
+      applicability: {level: high, rationale: "Relevant to agents that call tools or execute multi-step workflows."}
+      redundancy: {level: low, rationale: "No equivalent outcome/trajectory distinction was found in the inspected pages."}
+      evidence_quality: {level: moderate, rationale: "Production case study; implementation details and underlying data are not independently audited."}
+    disposition: case-study
+    disposition_rationale: "Use as an example of agent evaluation, not as a universal benchmark protocol."

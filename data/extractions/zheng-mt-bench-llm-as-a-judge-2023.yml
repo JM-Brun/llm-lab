@@ -1,0 +1,69 @@
+schema_version: 1
+source_id: zheng-mt-bench-llm-as-a-judge-2023
+items:
+  - id: zheng-mt-bench-llm-as-a-judge-2023:judge-biases
+    kind: limitation
+    summary: "The study examines position and verbosity biases, limited reasoning ability, and possible self-enhancement effects; evidence for self-enhancement is more mixed than for the other reported biases."
+    locator: {type: section, value: "Abstract and judge limitations", label: "LLM judge biases"}
+    evidence:
+      kind: primary-paper
+      confidence: established
+      scope: "The paper's investigation of LLM judges for open-ended assistant responses."
+      assumptions: []
+      limitations:
+        - "Bias magnitude varies by judge model, prompt, task and comparison design."
+        - "Self-enhancement effects are not equally established for all tested models; the paper reports mixed evidence and limitations."
+    technical_assessment:
+      status: qualified
+      rationale: "Position and verbosity biases are directly examined; self-enhancement requires more careful qualification than a universal claim."
+      corroborating_sources: []
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, topic:llm-as-judge, topic:judge-reliability]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "Why should an LLM judge not be treated as an objective evaluator?"
+      explanatory_lens: "A judge is another model with its own preferences, blind spots and prompt sensitivity."
+      teaching_form: [failure-taxonomy, controlled-comparison]
+      abstraction_level: advanced
+      prerequisites: [pairwise-evaluation, human-annotation]
+      distinctive_value: "Makes measurement bias concrete and testable, especially through answer-position swaps."
+      limitations: ["Findings are conditional on the study's judges and evaluation setup."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing pages do not systematically explain LLM-judge bias."}
+      complementarity: {level: high, rationale: "It grounds the grader-validation section with primary evidence."}
+      pedagogical_value: {level: high, rationale: "Position swapping is a simple diagnostic experiment learners can reproduce."}
+      applicability: {level: high, rationale: "Relevant whenever an LLM judge is used for model or application evaluation."}
+      redundancy: {level: low, rationale: "No equivalent primary-source treatment exists in the current evaluation exercise."}
+      evidence_quality: {level: high, rationale: "Peer-reviewed NeurIPS paper with explicit experiments and limitations."}
+    disposition: integrate
+    disposition_rationale: "Use to substantiate position and verbosity bias; qualify self-enhancement and report study-specific agreement only with its conditions."
+  - id: zheng-mt-bench-llm-as-a-judge-2023:human-agreement
+    kind: result
+    summary: "In the study's evaluated settings, strong LLM judges such as GPT-4 achieved over 80% agreement with human preferences; this supports their use as scalable approximations, not as universal ground truth."
+    locator: {type: section, value: "Abstract: agreement with human preferences", label: "Human agreement"}
+    evidence:
+      kind: primary-paper
+      confidence: established
+      scope: "Agreement reported for the paper's selected models, prompts, questions and human preference annotations."
+      assumptions: []
+      limitations:
+        - "The result is specific to the study and does not guarantee similar agreement on other domains, judge models or rubrics."
+    technical_assessment:
+      status: qualified
+      rationale: "The paper reports strong agreement in its setup, while also documenting systematic judge limitations."
+      corroborating_sources: []
+    classification:
+      primary_theme: scale-research
+      tags: [topic:llm-evaluation, topic:human-preference, method:llm-as-judge]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    disposition: cite
+    disposition_rationale: "Use only with explicit study scope; do not present the reported agreement as a general accuracy guarantee."

@@ -1,0 +1,111 @@
+schema_version: 1
+source_id: bytebytego-evals-for-ai-engineers-2026
+pedagogical_model:
+  reconstruction:
+    status: partial
+    basis: ["Article-level description of the three diagnostic gaps and iterative workflow."]
+    inferred_elements: ["Learning outcomes and prerequisite assumptions are inferred."]
+  source_graph:
+    nodes:
+      - {id: src-data-understanding-gap, kind: diagnostic-category, description: "Failure to understand or represent the relevant application data.", locator: "Three gaps"}
+      - {id: src-specification-gap, kind: diagnostic-category, description: "Expected behavior is not specified precisely enough.", locator: "Three gaps"}
+      - {id: src-generalization-gap, kind: diagnostic-category, description: "Behavior does not generalize beyond observed examples.", locator: "Three gaps"}
+      - {id: src-iterative-evaluation, kind: workflow, description: "Analyze failures, measure them with evaluations, then improve the system.", locator: "Analyze-Measure-Improve"}
+    edges:
+      - {from: src-data-understanding-gap, type: "diagnosed-through", to: src-iterative-evaluation}
+      - {from: src-specification-gap, type: "diagnosed-through", to: src-iterative-evaluation}
+      - {from: src-generalization-gap, type: "diagnosed-through", to: src-iterative-evaluation}
+    interpretation: "Editorial reconstruction of a practitioner diagnostic framework, not an exhaustive taxonomy."
+  learning_outcomes:
+    - {status: inferred, outcome: "Classify an observed application failure using the three-gap heuristic.", basis: "The article's diagnostic framework."}
+    - {status: inferred, outcome: "Turn recurring failures into measurable evaluations.", basis: "Analyze-Measure-Improve workflow."}
+  assumed_prerequisites:
+    - {status: inferred, topic: "Basic LLM application workflow and error analysis.", basis: "The article assumes a deployed or prototyped application."}
+  teaching_route:
+    - {order: 1, section: "Three gaps", function: "diagnosis", moves: ["Classify a failure as a data, specification or generalization problem."]}
+    - {order: 2, section: "Analyze-Measure-Improve", function: "iteration", moves: ["Inspect failures, encode expectations and retest after changes."]}
+  pedagogical_strengths: ["Starts from concrete failures rather than from a metric catalogue."]
+  pedagogical_limits: ["The three categories can overlap and are not an exhaustive scientific taxonomy."]
+  comparison:
+    dossier: "docs/source-syntheses/llm-evaluation-sources-2026-12.md"
+    canonical_graph: "data/concepts.yml"
+    canonical_routes: []
+    decision: "Use as a diagnostic heuristic at the start of the proposed LLM evaluation page."
+    structures_kept_separate: ["Source-local graph and route", "Canonical concept graph", "Project learner route"]
+
+items:
+  - id: bytebytego-evals-for-ai-engineers-2026:three-gaps
+    kind: mental-model
+    summary: "The article frames application-evaluation failures through three gaps: understanding the data, specifying the expected behavior, and generalizing beyond observed examples."
+    locator: {type: section, value: "Three gulfs: data, specification and generalization", label: "Three gaps"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's diagnostic framework."
+      assumptions: []
+      limitations:
+        - "This is a practical diagnostic framework, not an exhaustive or empirically validated taxonomy."
+    technical_assessment:
+      status: qualified
+      rationale: "The framework is a useful diagnostic lens; do not treat its three categories as mutually exclusive or exhaustive."
+      corroborating_sources: ["https://developers.openai.com/api/docs/guides/evaluation-best-practices"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, topic:error-analysis]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_profile:
+      learner_question: "How do I move from a production failure to a useful evaluation?"
+      explanatory_lens: "Diagnose whether the failure comes from data understanding, underspecified expectations or lack of generalization."
+      teaching_form: [diagnostic-framework, workflow]
+      abstraction_level: intermediate
+      prerequisites: [dataset, task-specification, generalization]
+      distinctive_value: "Connects error analysis to evaluation design instead of starting from a generic metric catalogue."
+      limitations: ["The categories can overlap and should be treated as prompts for investigation."]
+    pedagogical_assessment:
+      novelty: {level: high, rationale: "The existing project evaluation exercise starts from a fixed protocol, not from diagnosing failures in LLM applications."}
+      complementarity: {level: high, rationale: "It supplies the diagnostic entry point for the proposed LLM evaluation page."}
+      pedagogical_value: {level: high, rationale: "Learners can classify observed failures before choosing metrics or changing prompts."}
+      applicability: {level: high, rationale: "Directly applicable to iterative evaluation of LLM applications."}
+      redundancy: {level: low, rationale: "No equivalent three-gap diagnostic sequence was found in the inspected pages."}
+      evidence_quality: {level: moderate, rationale: "Practitioner framework; useful as a heuristic, not as an established scientific taxonomy."}
+    disposition: integrate
+    disposition_rationale: "Use as a diagnostic lens at the start of the page, with an explicit caveat that the categories are heuristic."
+  - id: bytebytego-evals-for-ai-engineers-2026:analyze-measure-improve
+    kind: teaching-sequence
+    summary: "The article organizes the evaluation loop as Analyze → Measure → Improve: inspect failures, encode expectations in evaluations, then change the system and remeasure."
+    locator: {type: section, value: "Analyze, Measure, Improve cycle", label: "Iterative evaluation"}
+    evidence:
+      kind: direct-summary
+      confidence: well-supported
+      scope: "The article's high-level iterative workflow."
+      assumptions: []
+      limitations:
+        - "A production workflow also needs versioning, regression protection and a controlled release process."
+    technical_assessment:
+      status: qualified
+      rationale: "Sound operational sequence, but should be expanded with versioned datasets, baselines and regression checks."
+      corroborating_sources: ["https://developers.openai.com/api/docs/guides/evaluation-best-practices"]
+    classification:
+      primary_theme: probabilistic-foundations-training
+      tags: [topic:llm-evaluation, method:continuous-evaluation]
+      concept_ids: []
+    candidate_destinations:
+      pages: [fr/llm-evaluation, en/llm-evaluation]
+      concepts: []
+      route_ids: []
+    pedagogical_assessment:
+      learner_question: "How should an evaluation process continue after the first benchmark run?"
+      explanatory_lens: "A recurring cycle from failure analysis to measurement and controlled improvement."
+      teaching_form: [workflow, process-loop]
+      novelty: {level: moderate, rationale: "The sequence is concise but does not include all production safeguards."}
+      complementarity: {level: high, rationale: "It connects the diagnostic framework to continuous evaluation."}
+      pedagogical_value: {level: high, rationale: "It turns evaluation into an iterative engineering practice."}
+      applicability: {level: high, rationale: "Directly useful for LLM application development."}
+      redundancy: {level: moderate, rationale: "Regression and reproducibility appear in existing general methodology material, but the LLM loop is not described."}
+      evidence_quality: {level: moderate, rationale: "Practitioner workflow; not a controlled comparative result."}
+    disposition: integrate
+    disposition_rationale: "Use as the operational loop, expanded to include regression and production monitoring."

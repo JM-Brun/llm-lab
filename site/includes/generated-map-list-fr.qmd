@@ -128,6 +128,7 @@
       - [Émergence des capacités : que change l’échelle ?](emergence.html)
       - [De GPT-2 aux systèmes LLM contemporains](llm-evolution.html)
       - [Des observations partagées aux représentations partagées : JEPA et l'hypothèse de représentation platonique](jepa-platonic-representation.html)
+      - [Évaluer les LLM et leurs applications](llm-evaluation.html)
   - Outils mathématiques et géométrie
     - [Embeddings : des représentations vectorielles aux espaces de recherche](embeddings-deep-dive.html)
     - [Tenseurs dans un Transformer : formes et axes](tensors.html)
