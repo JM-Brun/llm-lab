@@ -180,7 +180,7 @@ La structure de dépendance est un **embranchement suivi d'une recombinaison** :
 
 Les paramètres restent fixes pendant chaque passage avant. En inférence, en scoring et en évaluation, ils ne sont pas mis à jour ; pendant l'entraînement, ils changent après le calcul des gradients et l'application de l'optimiseur.
 
-Chaque ligne correspond à une position. Les mêmes matrices de projection sont appliquées à toutes les positions, mais les représentations d'entrée varient. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
+Les représentations d'entrée varient d'une position à l'autre. Les dimensions $d_k$ et $d_v$ ne sont pas nécessairement égales ; les biais éventuels sont omis dans cette écriture. Cette provenance commune caractérise l'auto-attention ; en [attention croisée](cross-attention.qmd), Q provient du flux qui consulte, tandis que K et V proviennent du flux consulté. Pour suivre ces projections dans le code du bloc, voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd) ; les conventions générales de dimensions et d'axes sont détaillées dans [Tenseurs](tensors.qmd).
 
 
 ## À retenir et pour aller plus loin {#revision-summary}
