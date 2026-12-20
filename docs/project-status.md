@@ -6,12 +6,16 @@ This is a high-level inventory; the [learning path](learning-path.md) owns curri
 
 This is the current cross-project handoff. GitHub issues remain authoritative for scope, acceptance criteria, dependencies and task state; this document routes the remaining work and records the boundaries that prevent duplicate effort. The 2026-12-09 snapshot below is retained as history and must not be read as current status where this handoff supersedes it.
 
-### PR queue reconciliation — 2026-12-20
+### PR queue reconciliation — 2026-12-20 (updated)
 
-The open-PR queue was rechecked against GitHub rather than copied from the older execution list above. At the time of this reconciliation, the two open product/content PRs were:
+The live open-PR queue was rechecked after the latest merges and validation runs. **Only one PR remains open**:
 
-- **[#2432 — Understand: nouvelles sources pédagogiques et interprétations manquantes](https://github.com/JM-Brun/llm-lab/pull/2432):** exact-head CI, Quarto site and secret-scanning runs succeeded on commit `515b0a317afccd62dcd4a752fe0be554e9348e05`. Remaining gate: human visual/editorial review of the rendered FR/EN pages before merge.
-- **[#2428 — LLM evaluation deep dive](https://github.com/JM-Brun/llm-lab/pull/2428):** Quarto site and secret scanning succeeded on head `4d0ef72a45d227e765f68cdf523d94ba052cfd3c`, but CI failed the freshness checks for `site/includes/generated-map-data-fr.qmd` and `site/includes/generated-map-data-en.qmd`. The workflow artifact `canonical-learning-map-fragments` (ID `17324265287`) contains the generator outputs. These exact outputs must be integrated on the PR branch and the checks rerun; do not hand-edit generated files or merge while the freshness gate fails. The artifact expires on 2026-12-22.
+- **[#2428 — LLM evaluation deep dive](https://github.com/JM-Brun/llm-lab/pull/2428):** head `fbcd74a2eb0addfade8255755bf924311df6a433`. CI and secret scanning have succeeded. The generated bilingual map-data fragments were synchronized with the renderer's numbered section headings (six labels per language); the freshness tests now pass. The Quarto full-site/browser job is still running, so the PR is not yet fully validated and must not be merged until that check completes. The previous artifact-driven diagnosis is documented in the PR discussion.
+
+Recently closed:
+- **[#2432 — Understand source comparison](https://github.com/JM-Brun/llm-lab/pull/2432):** merged on 2026-12-20; exact-head CI, Quarto and secret scanning succeeded.
+- **[#2433 — project-status reconciliation](https://github.com/JM-Brun/llm-lab/pull/2433):** merged on 2026-12-20; exact-head CI, Quarto and secret scanning succeeded.
+- **[#2435 — educational byte-level BPE](https://github.com/JM-Brun/llm-lab/pull/2435):** closed unmerged. Although its checks passed, the proposed simplified tokenizer in the foundations package conflicted with #78's explicit decision to preserve the G1b gap rather than substitute a toy tokenizer. G1b remains open; passing CI does not override architectural scope.
 
 The earlier PR references in the execution order below are historical and must not be treated as currently open. Re-query the live PR queue before selecting the next merge candidate.
 
