@@ -69,8 +69,8 @@ To trace the computation, focus on the position of “They” in “They built r
 :::
 <div class="attention-object-legend" role="list" aria-label="Attention result color key">
   <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
-  <span class="attention-color-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
-  <span class="attention-color-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
+  <span class="attention-object-legend__item attn-weights" role="listitem"><strong>Weights A</strong><small>softmax-normalized</small></span>
+  <span class="attention-object-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
 </div>
 ::: {.meta-flow__result .attn-result--scores}
 <strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → compatibility → <span class="attn-score">scores S</span></strong>
@@ -127,7 +127,7 @@ The matrix can look abstract. Start with the computation for **one position** $i
 1. **The position forms a query.** Its vector $q_i$ is compared with the keys $k_j$ of positions it is allowed to access. Each comparison produces a score $s_{ij}$.
 2. **Scores become a distribution of weights.** After scaling, any applicable mask, and softmax normalization, we obtain weights $a_{ij}$. They express the relative contribution of each accessible position; they do not select a single token.
 3. **The position retrieves a mixture of information.** The weights from the previous step are applied to the values: $o_i=\sum_j a_{ij}v_j$. A weight controls how much a position contributes; the vector $v_j$ determines what content it contributes.
-4. **Repeat the same computation at every position.** Stacking the queries, keys, and values gives the matrices $Q$, $K$, and $V$. The comparisons form the score matrix $S=QK^\top$, the weights form $A$, and all position outputs are assembled as $O=AV$.
+4. **Repeat the same computation at every position.** Stacking the queries, keys, and values gives the matrices $Q$, $K$, and $V$. The comparisons form the scaled scores $S=QK^\top/\sqrt{d_k}$; any causal mask constrains them before softmax produces the weights $A$. All position outputs are then assembled as $O=AV$.
 
 This moves from comparing one pair $(q_i,k_j)$ and forming one position's weighted sum to a matrix computation over the whole sequence. The shapes make the roles visible: $Q,K\in\mathbb{R}^{T\times d_k}$, $V\in\mathbb{R}^{T\times d_v}$, $A\in\mathbb{R}^{T\times T}$, and $O\in\mathbb{R}^{T\times d_v}$. The scaling factor, exact score computation, and causal mask are worked out in the next lesson.
 
@@ -160,6 +160,25 @@ With $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ and $W_V\in\mathbb{R}^{d_{mode
 
 - $\textcolor{#075d65}{Q},\textcolor{#29478e}{K}\in\mathbb{R}^{T\times d_k}$;
 - $\textcolor{#9b4e3c}{V}\in\mathbb{R}^{T\times d_v}$.
+
+### Learned parameters and computed activations
+
+One distinction prevents a common confusion: **projection matrices are learned parameters; Q, K, and V are computed activations** produced during the forward pass.
+
+| Object | Nature | Dependency |
+|---|---|---|
+| $W_Q$, $W_K$, $W_V$ | Learned block parameters (or head parameters, depending on the representation) | Learned during training; reused at every position in that block |
+| $Q$, $K$, $V$ | Activations computed from the current input $X$ | Depend on both the current context and the current parameter values |
+
+For one head in standard multi-head attention, omitting the batch axis:
+
+- $X\in\mathbb{R}^{T\times d_{model}}$ is the shared input;
+- $W_Q,W_K\in\mathbb{R}^{d_{model}\times d_k}$ and $W_V\in\mathbb{R}^{d_{model}\times d_v}$ are parameters;
+- $Q,K\in\mathbb{R}^{T\times d_k}$ and $V\in\mathbb{R}^{T\times d_v}$ are the resulting activations.
+
+The dependency structure is a **fan-out followed by a merge**: $X$ feeds the three projections in parallel; Q and K meet to compute scores and then weights; V stays on the content path and joins that computation only at aggregation. The same matrices are applied at every position: they are not relearned or recomputed separately for each token. In GQA/MQA, multiple query heads share K/V heads; this changes the organization of projections and cache, not the distinction between parameters and activations.
+
+Parameters remain fixed during an inference or scoring forward pass. They change only when a training step computes gradients and applies an optimizer update.
 
 Each row corresponds to one position. The same projection matrices are applied at every position, while the input representations vary. The dimensions $d_k$ and $d_v$ need not be equal; optional biases are omitted here. This shared provenance is specific to self-attention; in [cross-attention](cross-attention.qmd), Q comes from the querying stream, while K and V come from the stream being queried. To trace these projections in the block implementation, see the [guided Transformer-block walkthrough](transformer-block-walkthrough.qmd); general dimension and axis conventions are covered in the [tensor reference](tensors.qmd).
 
