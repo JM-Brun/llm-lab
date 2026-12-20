@@ -92,7 +92,7 @@ The [calculation for these four candidates](probabilities.qmd#running-example-ne
 
 At a given position, write the score vector as:
 $$
-z=(z_1,\ldots,z_V)\in\mathbb{R}^{N_{\mathrm{vocab}}},
+z=(z_1,\ldots,z_{N_{\mathrm{vocab}}})\in\mathbb{R}^{N_{\mathrm{vocab}}},
 $$
 Let \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) be the final hidden state at one position. With output-head weights \(W_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{\mathrm{model}}}\) and bias \(b_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}}\), the column-vector convention gives:
 
