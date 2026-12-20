@@ -218,6 +218,16 @@ En MHA standard, $H_q=H_{kv}$. Une configuration fréquente choisit aussi $d_k=d
 
 Le MLP standard transforme chaque position de $d_{model}$ vers $d_{ff}$, applique une non-linéarité, puis revient vers $d_{model}$. Les MLP gated peuvent utiliser une organisation interne différente ; $d_{ff}$ désigne ici la largeur intermédiaire conventionnelle. Le mécanisme de position dépend aussi de l'architecture : des embeddings absolus peuvent être ajoutés aux vecteurs initiaux, tandis que RoPE agit sur les requêtes et les clés dans l'attention. Le lien du schéma entre position et états initiaux est donc conceptuel, pas l'affirmation d'une addition universelle.
 
+### Les logits alimentent trois usages distincts
+
+La passe avant produit des logits de forme $(B,T,N_{\\mathrm{vocab}})$. Ce tenseur commun peut alimenter plusieurs opérations, qui ne doivent pas être confondues :
+
+- **Génération :** sélectionner les logits de la dernière position, par exemple `logits[:, -1, :]`, donne $(B,N_{\\mathrm{vocab}})$ ; la règle de décodage choisit ensuite un ID à ajouter au contexte.
+- **Scoring :** comparer les logits aux tokens observés permet de calculer leurs log-probabilités ou une métrique, sans modifier les paramètres.
+- **Entraînement :** aligner les logits sur les cibles décalées de forme $(B,T)$, puis ne garder que les positions valides. On obtient $(N_{valid},N_{\\mathrm{vocab}})$ et $(N_{valid})$ pour la cross-entropie, qui se réduit généralement à un scalaire.
+
+Le gradient de cette loss par rapport aux logits a la forme $(N_{valid},N_{\\mathrm{vocab}})$. Il faut ensuite le rétropropager à travers la tête de sortie, les blocs et les embeddings pour obtenir les gradients des paramètres, puis appliquer un optimiseur. La primitive NumPy de loss du projet s'arrête au gradient par rapport aux logits : elle ne réalise pas encore cette rétropropagation complète ni la mise à jour des paramètres. Voir [exemples entrée-cible](training-examples.qmd), [cross-entropie](cross-entropy.qmd) et l'état du jalon G8 dans le [parcours Build](build-path.qmd).
+
 ### Relier les symboles à la configuration GPT de référence
 
 Dans l'implémentation pédagogique NumPy, les champs de `GPTConfig` donnent un sens concret aux dimensions abstraites :
