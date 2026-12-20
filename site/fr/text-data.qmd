@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 3e1ceada06d2ac97f9ccf9db66ae9b9bfc3ea849)---
 title: "Du texte aux tokens : représenter le langage"
 subtitle: "Le parcours conceptuel du texte aux représentations du modèle"
 description-meta: "Suit le passage du texte source au contexte discret fourni au modèle : prétraitement, tokens, identifiants et lookup des embeddings. Distingue l’encodage d’un prompt de la préparation d’un corpus d’entraînement."
