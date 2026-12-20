@@ -52,7 +52,6 @@ class ByteLevelBPE:
             vocabulary[merged] = rank
 
         self._vocabulary = vocabulary
-        self._merge_ranks = {pair: rank for rank, pair in enumerate(self.merges)}
         self._id_to_token = [token for token, _ in sorted(vocabulary.items(), key=lambda item: item[1])]
 
     @classmethod
@@ -197,18 +196,18 @@ class ByteLevelBPE:
         raw_merges = data.get("merges")
         if not isinstance(raw_merges, list):
             raise ValueError("merges must be a list")
-        try:
-            merges = [(bytes.fromhex(pair[0]), bytes.fromhex(pair[1])) for pair in raw_merges]
-        except (TypeError, ValueError, IndexError) as exc:
-            raise ValueError("merges must contain pairs of hexadecimal byte strings") from exc
         if any(not isinstance(pair, list) or len(pair) != 2 for pair in raw_merges):
             raise ValueError("merges must contain pairs of hexadecimal byte strings")
+        try:
+            merges = [(bytes.fromhex(pair[0]), bytes.fromhex(pair[1])) for pair in raw_merges]
+        except (TypeError, ValueError) as exc:
+            raise ValueError("merges must contain pairs of hexadecimal byte strings") from exc
         return cls(merges)
 
     def save(self, path: str | Path) -> None:
         """Write the tokenizer specification as UTF-8 JSON."""
         Path(path).write_text(
-            json.dumps(self.to_dict(), ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(self.to_dict(), ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
