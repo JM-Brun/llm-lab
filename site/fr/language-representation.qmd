@@ -225,7 +225,7 @@ Les deux extrémités doivent respecter le même dictionnaire d'IDs : l'ID $i$ s
 
 ```{mermaid}
 flowchart TD
-    T["Règles du tokenizer"] --> N_{\mathrm{vocab}}["Vocabulaire et mapping des IDs"]
+    T["Règles du tokenizer"] --> Nvocab["Vocabulaire et mapping des IDs"]
     N_{\mathrm{vocab}} --> E["Lignes de la table E"]
     N_{\mathrm{vocab}} --> O["Paramètres de sortie indexés par token"]
     D["d_model"] --> E
@@ -249,7 +249,7 @@ flowchart TD
 | Permutation des IDs | Même permutation sur les lignes d'embeddings, paramètres de sortie indexés par token et états de l'optimiseur | Calcul interne du Transformer |
 | Nouvelle largeur $d_{model}$ | Embeddings, résiduel, projections d'attention, MLP, normalisations et tête de sortie | Vocabulaire et tokenizer |
 | Nouvelle longueur $T$ | Masque, positions, limites de contexte, cache KV et budget mémoire/calcul | $N_{\mathrm{vocab}}$ et généralement les formes des poids des blocs |
-| Nouvelle configuration $H_q$, $H_{kv}$ ou $d_{ff}$ | Projections d'attention, partage des têtes K/N_{\mathrm{vocab}} ou dimensions intermédiaires du MLP | Tokenizer et vocabulaire |
+| Nouvelle configuration $H_q$, $H_{kv}$ ou $d_{ff}$ | Projections d'attention, partage des têtes K/V ou dimensions intermédiaires du MLP | Tokenizer et vocabulaire |
 | Nouveau nombre de blocs | Profondeur et paramètres des blocs ajoutés | Interface externe des blocs existants |
 
 Une permutation cohérente de tous les paramètres indexés par token peut préserver la fonction du modèle. En revanche, changer la segmentation ou ajouter des tokens n'est pas une simple permutation : les associations apprises peuvent ne plus correspondre et les nouveaux paramètres doivent être initialisés puis adaptés. Modifier $d_{model}$ est beaucoup plus profond qu'augmenter $T$ : le premier change les interfaces de nombreuses matrices, tandis que le second concerne d'abord le traitement des positions et les ressources d'exécution.
