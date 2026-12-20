@@ -85,10 +85,7 @@ class ByteLevelBPE:
             for sequence in sequences:
                 frequencies.update(zip(sequence, sequence[1:]))
 
-            candidates = [
-                pair for pair in frequencies
-                if pair[0] + pair[1] not in vocabulary
-            ]
+            candidates = [pair for pair in frequencies if pair[0] + pair[1] not in vocabulary]
             if not candidates:
                 break
 
