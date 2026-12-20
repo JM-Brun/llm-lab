@@ -156,7 +156,9 @@ Language must be represented by mathematical objects the network can transform a
 
 The path from text to logits can be summarized as a chain of interfaces. Each stage receives an object with a particular shape and produces another object. For a dense causal Transformer, with batch size $B$ and sequence length $T$, the usual dimensions are:
 
-**Notation.** We write $N_{\mathrm{vocab}}$ for the number of vocabulary tokens. This avoids confusing vocabulary cardinality with $V$, the Value activation in Q/K/V attention. Some pages still use $V$ for vocabulary size; in that context it denotes a cardinality, never an attention activation.
+**Notation.** We write $N_{\mathrm{vocab}}$ for the number of vocabulary tokens. This avoids confusing vocabulary cardinality with $V$, the Value activation in Q/K/V attention. Some technical pages retain $V$ as shorthand for vocabulary size; there it denotes a cardinality, never an attention activation.
+
+**Input assumption.** This map follows the project's reference GPT, where embedding width equals $d_{model}$. If an architecture uses a separate embedding width $d_{emb}$, a projection $d_{emb}\rightarrow d_{model}$ is needed before the first block.
 
 ```{mermaid}
 flowchart TD
