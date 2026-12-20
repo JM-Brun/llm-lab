@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 9a2fb2c5353c3ceec8305c7cf5178abf4e17c555)---
 title: "Des identifiants aux vecteurs : les embeddings"
 subtitle: "Comment une séquence d’IDs sélectionne des lignes apprises, dans l’ordre"
 description-meta: "Suit une séquence d’IDs jusqu’aux lignes ordonnées de la matrice de plongements, distingue position, identifiant et vecteur, puis situe le lookup avant le traitement positionnel et la contextualisation."
