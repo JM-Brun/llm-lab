@@ -1,6 +1,6 @@
 ---
 title: "Requêtes, clés et valeurs (Q, K, V)"
-subtitle: "Trois projections apprises, trois rôles dans l'auto-attention"
+subtitle: "Trois projections paramétrées, trois rôles dans l'auto-attention"
 description-meta: "Distingue les paramètres appris W_Q, W_K et W_V des activations Q, K et V, puis suit leur rôle dans le calcul de l’auto-attention."
 keywords: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:fr", "status:published"]
 lang: fr
