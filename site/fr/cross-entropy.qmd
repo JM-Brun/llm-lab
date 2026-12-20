@@ -65,7 +65,7 @@ $$
 Si $y$ est l'indice du token cible et $p=\operatorname{softmax}(z)$, on peut écrire :
 
 $$
-\ell(z,y)=-z_y+\log\sum_{j=1}^{N_vocab}e^{z_j}.
+\ell(z,y)=-z_y+\log\sum_{j=1}^{N_{\mathrm{vocab}}}e^{z_j}.
 $$
 
 Le coût augmente lorsque le modèle attribue une faible probabilité au token observé. Une prédiction incorrecte mais très confiante est donc fortement pénalisée.
@@ -112,7 +112,7 @@ La dérivée de la cross-entropie one-hot par rapport aux logits est $p_i-\mathb
 
 Dans un modèle autorégressif, la représentation à la position $t$ sert à prédire le token suivant. Selon la convention du code, les logits et les labels doivent donc être décalés de manière cohérente : le modèle ne doit pas recevoir le token cible comme contexte non masqué pour prédire ce même token.
 
-Pour un batch, les logits ont souvent la forme $(B,T,N_vocab)$ et les labels $(B,T)$. Avant d'interpréter la loss, vérifier :
+Pour un batch, les logits ont souvent la forme $(B,T,N_{\mathrm{vocab}})$ et les labels $(B,T)$. Avant d'interpréter la loss, vérifier :
 
 - **Décalage des cibles :** chaque logit est comparé au token qui doit être prédit, pas au token d'entrée par erreur.
 - **Padding et masques :** les positions ignorées ne doivent pas contribuer à la somme ni au dénominateur de la moyenne.
@@ -188,7 +188,7 @@ logits = torch.tensor(
     dtype=torch.float64,
 )
 targets = torch.tensor([[0, 2, -100]], dtype=torch.long)
-# N_vocabérifier le contrat au niveau de la séquence avant d'inspecter les dimensions.
+# Vérifier le contrat au niveau de la séquence avant d'inspecter les dimensions.
 assert logits.ndim == 3
 batch_size, seq_len, vocab_size = logits.shape
 assert targets.shape == (batch_size, seq_len)
@@ -291,7 +291,7 @@ assert torch.isinf(naive_loss)
 Le résultat infini est un échec du calcul naïf en virgule flottante, pas une perte mathématique infinie : pour ces logits, la perte exacte vaut 2000 nats. En pratique, passer directement les logits à `CrossEntropyLoss` ou utiliser `log_softmax` suivi de l'extraction de la cible ; ne pas calculer soi-même `log(softmax(logits))`.
 
 ::: {.callout-note collapse="true" data-reading-time="exclude" title="Détail d'API (approfondissement)"}
-- **« PyTorch CrossEntropyLoss attend des probabilités. »** Pour la classification catégorielle usuelle, l'API attend des logits non normalisés et combine une opération de type log-softmax avec la NLL. N_vocabérifier les formes, ignore_index, les cibles et la réduction.
+- **« PyTorch CrossEntropyLoss attend des probabilités. »** Pour la classification catégorielle usuelle, l'API attend des logits non normalisés et combine une opération de type log-softmax avec la NLL. Vérifier les formes, ignore_index, les cibles et la réduction.
 :::
 
 :::::
