@@ -1,7 +1,7 @@
 ---
 title: "Queries, keys, and values (Q, K, V)"
 subtitle: "Three learned projections, three roles in self-attention"
-description-meta: "Distinguishes the three learned self-attention projections: Q forms queries, K supports compatibility scores, and V carries the content that is aggregated."
+description-meta: "Distinguishes learned projection parameters W_Q, W_K, and W_V from Q, K, and V activations, then traces their roles in self-attention."
 keywords: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:en", "status:published"]
 lang: en
 ---
@@ -9,9 +9,9 @@ lang: en
 <!--
 LLM-LAB-PAGE-MAP v1
 id: "en/queries-keys-values"
-summary: "Distinguishes the three learned self-attention projections: Q forms queries, K supports compatibility scores, and V carries the content that is aggregated."
+summary: "Distinguishes W_Q/W_K/W_V parameters from Q/K/V activations and their roles in self-attention computation."
 scope: "Distinguishes three learned projections of a block state and their roles in one self-attention head."
-purpose: "Explain why self-attention projects the block input into Q, K, and V; distinguish compatibility computation (Q/K) from aggregated content (V); and predict the effects of changing one projection in isolation."
+purpose: "Explain the dependency between block input states, projection parameters, and Q/K/V activations; distinguish compatibility (Q/K) from aggregated content (V); then trace scores, weights, and output."
 suggested_route:
   previous: "en/transformer"
   next: "en/scaled-dot-product-attention"
@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The takeaway separates Q/K (scores and weights) from V (aggregated content), explains why comparison and payload use distinct projections, links to the summary sheet with visual-recall card and dedicated exercises, and flags interpretation limits."
+      note: "The takeaway separates W_Q/W_K/W_V parameters from Q/K/V activations, Q/K (scores and weights) from V (aggregated content), links to the summary sheet and exercises, and flags interpretation limits."
 tags: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:en", "status:published"]
 -->
 
@@ -118,7 +118,7 @@ This complementary intuition is developed in [Understanding Transformers (Part 4
   <img src="../images/attention-matrices-en.svg" alt="Three successive matrices: scores S with shape T × T, attention weights A with shape T × T and rows summing to 1, then output O with shape T × d_v. Cell values and patterns are schematic; scores are not probabilities." style="width:100%;height:auto">
 </picture>
 
-The diagram reveals two paths: one determines the weighting, the other supplies the content.
+The diagram reveals two paths: one determines the weighting, the other supplies the content. In this single-head notation, $O=AV$ is the output of value aggregation. In multi-head attention, head outputs are then concatenated and transformed by the $W_O$ projection before the residual update: $O$ is therefore not, by itself, the output of the Transformer block.
 
 ### From one position to the whole sequence: follow the computation
 
@@ -178,7 +178,7 @@ For one head in standard multi-head attention, omitting the batch axis:
 
 The dependency structure is a **fan-out followed by a merge**: $X$ feeds the three projections in parallel; Q and K meet to compute scores and then weights; V stays on the content path and joins that computation only at aggregation. The same matrices are applied at every position: they are not relearned or recomputed separately for each token. In GQA/MQA, multiple query heads share K/V heads; this changes the organization of projections and cache, not the distinction between parameters and activations.
 
-Parameters remain fixed during an inference or scoring forward pass. They change only when a training step computes gradients and applies an optimizer update.
+Parameters remain fixed within each forward pass. In inference, scoring, and evaluation they are not updated; during training they change after gradients are computed and the optimizer is applied.
 
 Each row corresponds to one position. The same projection matrices are applied at every position, while the input representations vary. The dimensions $d_k$ and $d_v$ need not be equal; optional biases are omitted here. This shared provenance is specific to self-attention; in [cross-attention](cross-attention.qmd), Q comes from the querying stream, while K and V come from the stream being queried. To trace these projections in the block implementation, see the [guided Transformer-block walkthrough](transformer-block-walkthrough.qmd); general dimension and axis conventions are covered in the [tensor reference](tensors.qmd).
 
