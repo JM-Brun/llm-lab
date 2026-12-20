@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 3e1ceada06d2ac97f9ccf9db66ae9b9bfc3ea849)---
 title: "Du texte aux tokens : représenter le langage"
 subtitle: "Le parcours conceptuel du texte aux représentations du modèle"
 description-meta: "Suit le passage du texte source au contexte discret fourni au modèle : prétraitement, tokens, identifiants et lookup des embeddings. Distingue l’encodage d’un prompt de la préparation d’un corpus d’entraînement."
@@ -103,6 +103,8 @@ Un ID n'est interprétable qu'avec le vocabulaire qui l'a attribué. Si le vocab
 
 Un checkpoint ne se résume pas à ses tenseurs de poids : il doit être accompagné du vocabulaire et de la configuration du tokenizer correspondants. Le contrat inclut aussi les règles et la version qui déterminent l'encodage et la reconstruction du texte : normalisation, pré-tokenisation, tokens spéciaux et décodage. Le même entier peut désigner un autre fragment dans un autre tokenizer. Changer de tokenizer sans adapter les paramètres indexés par le vocabulaire ferait lire au modèle les mauvais vecteurs et associer ses logits aux mauvais tokens. C'est pourquoi il faut conserver ensemble les poids et les fichiers exacts du tokenizer. Les détails de ces composants sont étudiés dans les approfondissements dédiés. Pour voir comment ce contrat relie la taille du vocabulaire, les dimensions des représentations et la projection de sortie, consultez la [vue d'ensemble des dimensions et dépendances](language-representation.qmd#representation-dimensions-dependencies).
 
+Le contrat se vérifie par une propriété simple : pour tout texte $s$, encoder puis décoder doit restituer exactement $s$ (aux normalisations documentées près). Un tokenizer conforme satisfait l'invariant $\text{decode}(\text{encode}(s)) = s$ sur son domaine d'usage ; cet aller-retour est un test de conformité utile, pas une garantie de granularité ni de coût de séquence.
+
 Certains tokenizers ajoutent aussi des **tokens spéciaux** (par exemple un marqueur de fin ou un séparateur). Ce sont des IDs réservés, pas de simples mots visibles ; ils peuvent occuper des positions dans la séquence. Leur rôle et leur graphie dépendent du modèle. Les conventions sont détaillées dans [Stratégies de tokenisation](tokenization-strategies.qmd).
 
 ::: {.callout-tip title="Token, ID et plongement" #revision-summary}
@@ -176,6 +178,7 @@ Pour choisir une lecture selon la question — mécanismes, représentation Unic
 - [Unicode, UTF-8 et normalisation](unicode-text.qmd) pour suivre le passage de la chaîne aux octets.
 - [Stratégies de tokenisation](tokenization-strategies.qmd) pour comparer les découpages.
 - [Espace des embeddings](embedding-space.qmd) pour lire la table et étudier la géométrie des vecteurs.
+- [Andrej Karpathy — *Let's build the GPT Tokenizer*](https://www.youtube.com/watch?v=zduSFxRajkE) (2024, vidéo en anglais, 2 h 13) : construire le tokenizer des GPT pas à pas, avec l'invariant aller-retour encode/decode et les pièges concrets d'Unicode et de la fertilité selon les langues.
 
 :::
 

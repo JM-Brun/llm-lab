@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 97639cff214283e762752d00727ea008d4cae276)---
 title: "From token IDs to vectors: embeddings"
 subtitle: "How a sequence of IDs selects learned rows, in order"
 description-meta: "Traces an ID sequence to the ordered rows of the embedding matrix, distinguishes position, ID and vector, and places lookup before positional processing and contextualization."
@@ -178,6 +178,8 @@ The questions and exercises for this lesson are collected on its [dedicated prac
 - **Deepen:** [mathematical tools and representation geometry](deepen.qmd#mathematical-tools-and-geometry), including the history of static word vectors, cosine similarity, and the limits of geometric interpretations.
 
 ### Where do the table values come from?
+
+These values are not hand-picked coordinates: training adjusts them through the objective's signal. In pre-Transformer word models (word2vec), this signal predicted a word from its neighbouring contexts: units appearing in similar contexts ended up with similar vectors, from which documented geometric regularities follow (analogy directions, cosine similarities). In a GPT, the same table is shaped by the next-token objective applied through all the network's blocks; the resulting geometry is not guaranteed in advance and should be read from measurements, not intuition. For a visual introduction to what shapes the table, see [Jay Alammar — *The Illustrated Word2vec*](https://jalammar.github.io/illustrated-word2vec/) (2018).
 
 The implementation and code belong in the **Build** path: [assembling the GPT and tracing its embedding tables](gpt-model-walkthrough.qmd), within the [guided build route](build-path.qmd). For the roles of loss and gradients, see [the loss function](loss.qmd) and [gradients](gradients.qmd).
 

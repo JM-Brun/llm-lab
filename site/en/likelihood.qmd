@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 7fce9b9ec7798a5e2b42d9831633cff1badf2d1f)---
 title: "Likelihood and log-likelihood"
 subtitle: "Scoring observed tokens and connecting likelihood to loss"
 description-meta: "Explains how to score an already observed token sequence by combining its conditional probabilities. This branch evaluates a known continuation rather than selecting a new one."
@@ -141,6 +141,8 @@ The average helps compare sequences of different lengths, but it does not make s
 
 For mean NLL computed with the natural logarithm, **perplexity** is $\operatorname{PPL}=\exp(\operatorname{NLL}_{\mathrm{mean}})$. It is the exponential of mean loss, or the geometric mean of the inverse probabilities assigned to observed tokens. It summarizes probabilistic fit over the units defined by the tokenizer; it does not measure overall answer quality or truth. Two perplexity values are directly comparable only when the corpus, tokenizer, evaluated positions, and reduction convention are compatible. For one-hot targets, mean cross-entropy computed over the same valid positions with the same reduction convention coincides with this mean NLL. If the mean is measured in bits rather than nats, use $2^{\bar{\ell}}$, with $\bar{\ell}$ measured in bits. The [Loss](loss.qmd) lesson revisits its use as a metric derived from the training objective.
 
+A useful mental reading: perplexity can be interpreted as a mean branching factor. A perplexity of 4 does not name four specific candidates; it means the model's average uncertainty is comparable to a uniform choice among 4 candidates. This reformulation, developed in [Jurafsky & Martin](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) (§3.2.1), remains a geometric mean: it describes neither the actual candidates nor their probabilities.
+
 The same empirical mean cross-entropy can also be denoted by $\widehat H_{\mathrm{nats}}$ and $\widehat H_{\mathrm{bits}}$, expressed in nats and bits respectively. For one-hot targets over the same evaluated positions, it coincides with mean NLL; thus, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})=2^{\widehat H_{\mathrm{bits}}}$.
 
 For a meaningful comparison, also fix the exact evaluated text and its normalization (spaces, punctuation, Unicode), tokenizer, included positions, and reduction convention. Two tokenizers may split the same text into different numbers and units of prediction: dividing by token count is therefore not enough to make their perplexities directly comparable. Bits per character or bits per byte can complement a per-token score when the text and counting convention are identical; they change the normalization, not the underlying distributions.
@@ -183,7 +185,7 @@ The next page decomposes this NLL at one target position and generalizes the one
 
 - [Goodfellow, Bengio, and Courville — *Deep Learning*, §5.5: Maximum Likelihood Estimation](https://www.deeplearningbook.org/contents/ml.html): a general mathematical treatment of likelihood, log-likelihood, and maximum-likelihood estimation. The autoregressive factorization above applies that general framework to token sequences.
 - [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.55.4)](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) — compares disjoint chunks with sliding windows and a configurable stride when scoring long sequences under a limited context window. The v4.55.4 example masks context-only targets and weights each window loss by its number of valid target tokens when aggregating perplexity; these code details are version-specific. Windowing changes the context available to each target, not the autoregressive chain rule.
-- [Jurafsky & Martin — *Speech and Language Processing*, 3rd edition (draft dated 19 August 2026), §§1.9.1 and 3.2](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — public-benchmark contamination, training/test overlap, perplexity bias, and the role of a development set.
+- [Jurafsky & Martin — *Speech and Language Processing*, 3rd edition (draft dated 19 August 2026), §§1.9.1 and 3.2](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — public-benchmark contamination, training/test overlap, perplexity bias, and the role of a development set; §3.2.1 also reads perplexity as a mean branching factor.
 
 
 

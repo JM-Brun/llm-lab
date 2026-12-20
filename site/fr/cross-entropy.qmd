@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: bdf9c70abe71da45dbcae5bce6cedaa1f2bf01e5)---
 title: "Entropie croisée pour une prédiction de token"
 subtitle: "Une pénalité calculée entre distribution cible et distribution prédite"
 description-meta: "Relie une distribution cible à la distribution prédite par le modèle. Dans le cas d’une cible one-hot, l’entropie croisée devient la pénalité associée au token observé et prépare la définition de la loss."
@@ -326,6 +326,7 @@ La [collection de fondations mathématiques](exercises.qmd#fondations) contient 
 - C. E. Shannon (1948), [*A Mathematical Theory of Communication*](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).
 - Cover & Thomas, [*Elements of Information Theory*](https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X).
 - [3Blue1Brown — But what is cross-entropy?](https://www.youtube.com/watch?v=GlYgs6v2YfU) — intuition visuelle complémentaire à la dérivation.
+- [Chris Olah — *Visual Information Theory*](https://colah.github.io/posts/2015-09-Visual-Information/) (2015) — lecture visuelle unifiée du surprisal, de l'entropie, de l'entropie croisée et de la divergence KL, complémentaire des vidéos 3Blue1Brown.
 
 
 

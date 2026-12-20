@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 9a2fb2c5353c3ceec8305c7cf5178abf4e17c555)---
 title: "Des identifiants aux vecteurs : les embeddings"
 subtitle: "Comment une séquence d’IDs sélectionne des lignes apprises, dans l’ordre"
 description-meta: "Suit une séquence d’IDs jusqu’aux lignes ordonnées de la matrice de plongements, distingue position, identifiant et vecteur, puis situe le lookup avant le traitement positionnel et la contextualisation."
@@ -183,6 +183,8 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page de prati
 - **Approfondir :** [outils mathématiques et géométrie des représentations](deepen.qmd#outils-mathematiques-et-geometrie), notamment l'histoire des vecteurs de mots statiques, la similarité cosinus et les limites des interprétations géométriques.
 
 ### D'où viennent les valeurs de la table ?
+
+Ces valeurs ne sont pas des coordonnées choisies à la main : elles sont ajustées pendant l'entraînement par le signal de l'objectif. Dans les modèles de mots antérieurs aux Transformers (word2vec), ce signal prédisait un mot à partir de ses contextes voisins : deux unités apparaissant dans des contextes semblables se retrouvaient avec des vecteurs proches, d'où des régularités géométriques documentées dans ces travaux (directions analogiques, similarités cosinus). Dans un GPT, la même table est formée par l'objectif du prochain token appliqué à travers tous les blocs du réseau ; la géométrie qui en résulte n'est pas garantie a priori et se lit à partir de mesures, pas de l'intuition. Pour une introduction visuelle à ce qui apprend la table, voir [Jay Alammar — *The Illustrated Word2vec*](https://jalammar.github.io/illustrated-word2vec/) (2018, traduction française disponible).
 
 Le détail du calcul et du code appartient au parcours **Build** : [assembler le GPT et suivre les tables d'embeddings](gpt-model-walkthrough.qmd), dans la [visite guidée de construction](build-path.qmd). Pour le rôle de la loss et des gradients, voir aussi [la fonction de perte](loss.qmd) et [les gradients](gradients.qmd).
 

@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: e3dd0d4cf594f9501458efd916f859e50f995e39)---
 title: "Generating text: inference step by step"
 subtitle: "How an LLM produces one token after another"
 description-meta: "Presents generation as an autoregressive loop: context, next-token prediction, selection, feedback, and stopping. Introduces prefill, incremental decode, and selection strategies, then distinguishes inference from scoring and training."
@@ -258,6 +258,7 @@ An advanced optimization, **speculative decoding**, has a draft model propose se
 
 - [Hugging Face — Behind the pipeline](https://huggingface.co/learn/llm-course/en/chapter2/2): trace the steps connecting the high-level API to model components.
 - [Hugging Face — Optimized Inference Deployment](https://huggingface.co/learn/llm-course/en/chapter2/7): a practical extension on running models.
+- [Hugging Face — *How to generate text*](https://huggingface.co/blog/how-to-generate) (von Platen, 2020, updated 2023, in English): compares decoding rules on the same prompt, with observed failure modes (greedy repetition, beam search limits). The blog does not cover the prefill/decode distinction treated in this lesson.
 
 
 

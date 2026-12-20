@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 58e67fcf3825ccd59e03ce2830e1bee5fa123b99)---
 title: "Positional encoding: giving tokens an order"
 subtitle: "Why order matters—and how a vector can represent it"
 description-meta: "Explains why token content alone does not represent order, introduces absolute and relative families, and builds a concrete sinusoidal-encoding example."
@@ -116,7 +116,7 @@ Content says **which token** is present; a positional mechanism helps the networ
 
 ## Further exploration
 
-The [deep dive on positional mechanisms](positional-encoding-mechanisms.qmd) compares absolute and relative approaches, Shaw, T5, ALiBi, RoPE, and NoPE architectures. To reconstruct the frequencies and geometry of the sinusoidal example, see the [detailed study of sinusoidal encodings](sinusoidal-positional-encoding.qmd). The [synthesis sheet](revision-positional-encoding.qmd) and [exercise page](exercises/positional-encoding.qmd) help review these distinctions.
+The [deep dive on positional mechanisms](positional-encoding-mechanisms.qmd) compares absolute and relative approaches, Shaw, T5, ALiBi, RoPE, and NoPE architectures. To reconstruct the frequencies and geometry of the sinusoidal example, see the [detailed study of sinusoidal encodings](sinusoidal-positional-encoding.qmd). The [synthesis sheet](revision-positional-encoding.qmd) and [exercise page](exercises/positional-encoding.qmd) help review these distinctions. For the construction intuition (the binary clock and its sinusoidal version, naive candidates ruled out one by one, and a FAQ on common objections), see [Amirhossein Kazemnejad — *Transformer Architecture: The Positional Encoding*](https://kazemnejad.com/blog/transformer_architecture_positional_encoding/) (2023, in English).
 
 ## Where does this step sit in the route?
 

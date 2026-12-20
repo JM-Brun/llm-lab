@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 2974a5045cd19a741a65080ef6ac33566ff1ced3)---
 title: "Pourquoi représenter le langage numériquement ?"
 subtitle: "Des symboles lisibles aux objets sur lesquels le réseau peut calculer"
 description-meta: "Explique pourquoi un réseau neuronal traite le langage au moyen de représentations numériques apprises, et distingue identifiants, vecteurs initiaux et états contextualisés."
@@ -79,6 +79,8 @@ Dans un vrai tokenizer, les unités ne sont pas nécessairement des mots entiers
 Un calcul direct sur ces identifiants — par exemple une distance entre 17 et 42 — exploiterait donc une propriété accidentelle de la numérotation. Le réseau apprendrait à partir d'une convention arbitraire, pas d'une relation entre les mots.
 
 Un identifiant reste utile : il sert d'étiquette stable pour désigner une unité du vocabulaire. Mais il faut lui associer une représentation numérique plus riche si l'on veut que les calculs du réseau puissent apprendre des régularités.
+
+Le problème se voit aussi sur un codage 1-sur-N (*one-hot*) : chaque unité y est représentée par un vecteur nul partout sauf à sa propre position. Deux unités sémantiquement proches obtiennent alors des vecteurs orthogonaux : aucun calcul linéaire ne peut les rapprocher, et le codage ne contient aucune structure réutilisable que l'entraînement pourrait exploiter. Les représentations distribuées (plusieurs composantes par unité, réutilisées entre unités) sont le moyen de rendre cette structure apprenable ; leur apport pour le traitement du langage est analysé dès 2014 dans [Chris Olah — *Deep Learning, NLP, and Representations*](https://colah.github.io/posts/2014-07-NLP-RNNs-Representations/). La section suivante montre comment de telles représentations sont construites et apprises.
 
 Dans le préfixe d'Otis, le tokenizer GPT-2 étudié dans la page suivante produit notamment le token `" situation"` (avec son espace initial), auquel il attribue l'ID `3074`. Cet entier permet de retrouver cette entrée du vocabulaire ; il ne renseigne ni sur le sens du mot ni sur son emploi dans la phrase. Cet ID est propre au tokenizer GPT-2 et à ce fragment exact : il ne doit pas être généralisé à un autre tokenizer ni à une autre segmentation.
 

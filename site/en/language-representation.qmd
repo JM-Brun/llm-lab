@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 79d27aabd04cee9146fc542d4550e1a7c306faa6)---
 title: "Why represent language numerically?"
 subtitle: "From readable symbols to objects a network can compute with"
 description-meta: "Explains why a neural network processes language through learned numerical representations, distinguishing identifiers, initial vectors, and contextualized states."
@@ -77,6 +77,8 @@ In a real tokenizer, units are not necessarily whole words: they may be word fra
 A direct calculation on these identifiers — for example, a distance between 17 and 42 — would exploit an accidental property of the numbering. The network would learn from an arbitrary convention, not from a relationship between words.
 
 An identifier is still useful: it is a stable label for a vocabulary unit. But a richer numerical representation is needed if the network's computations are to learn regularities.
+
+The same problem appears in a 1-of-N (*one-hot*) encoding: each unit is represented by a vector that is zero everywhere except at its own position. Two semantically close units then receive orthogonal vectors: no linear computation can bring them together, and the encoding contains no reusable structure for training to exploit. Distributed representations (several components per unit, shared across units) are what make this structure learnable; their role for language processing was analysed as early as 2014 in [Chris Olah — *Deep Learning, NLP, and Representations*](https://colah.github.io/posts/2014-07-NLP-RNNs-Representations/). The next section shows how such representations are constructed and learned.
 
 In Otis's prompt, the GPT-2 tokenizer discussed on the next page produces the token `" situation"` (including its leading space) and assigns it ID `3074`. This integer retrieves a vocabulary entry; it does not tell us whether the situation refers to a job, a profession, or a set of circumstances. It is a table address, not a linguistic property. This ID belongs to GPT-2 and this exact fragment; it must not be generalized to another tokenizer or segmentation.
 

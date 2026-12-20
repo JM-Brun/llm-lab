@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 1b2d21a4af86a6c69f70a61815ebe29cc6dbd4cd)---
 title: "From text to tokens: representing language"
 subtitle: "The conceptual path from text to model representations"
 description-meta: "Traces the transformation from source text to the discrete context supplied to the model: preprocessing, tokens, IDs, and embedding lookup. Distinguishes prompt encoding from training-corpus preparation."
@@ -94,6 +94,8 @@ An ID can only be interpreted with the vocabulary that assigned it. If the vocab
 
 A checkpoint is more than its weight tensors: it must be accompanied by the corresponding vocabulary and tokenizer configuration. The contract also includes the rules and version that determine encoding and text reconstruction: normalization, pre-tokenization, special tokens, and decoding. The same integer can refer to a different fragment in another tokenizer. Switching tokenizers without adapting vocabulary-indexed parameters would make the model read the wrong vectors and associate its logits with the wrong tokens. This is why the weights and exact tokenizer files must be kept together. The details of these components belong in the dedicated deep dives. To see how this contract connects vocabulary size, representation dimensions, and the output projection, consult the [overview of dimensions and dependencies](language-representation.qmd#representation-dimensions-dependencies).
 
+The contract can be checked with a simple property: for any text $s$, encoding then decoding must return $s$ exactly (up to documented normalizations). A conforming tokenizer satisfies the invariant $\text{decode}(\text{encode}(s)) = s$ on its intended domain; this round trip is a useful conformance test, not a guarantee of granularity or sequence cost.
+
 Some tokenizers also add **special tokens** (for example, an end marker or a separator). These are reserved IDs, not ordinary visible words; they can occupy positions in the sequence. Their roles and spellings depend on the model. The conventions are detailed in [Tokenization strategies](tokenization-strategies.qmd).
 
 ::: {.callout-tip title="Token, ID, and embedding" #revision-summary}
@@ -165,6 +167,7 @@ To choose a reading route by question—mechanisms, Unicode representation, or e
 - [Unicode, UTF-8, and normalization](unicode-text.qmd) traces the string to its bytes.
 - [Tokenization strategies](tokenization-strategies.qmd) compares segmentation options.
 - [Embedding space](embedding-space.qmd) covers table lookup and vector geometry.
+- [Andrej Karpathy — *Let's build the GPT Tokenizer*](https://www.youtube.com/watch?v=zduSFxRajkE) (2024, video in English, 2 h 13): builds the GPT-series tokenizer step by step, with the encode/decode round-trip invariant and concrete Unicode and language-fertility pitfalls.
 
 :::
 

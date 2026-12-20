@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 7e6446735622bc288c46f0d34cb0adca7d4ed289)---
 title: "Cross-entropy for a token prediction"
 subtitle: "A penalty computed from the target and predicted distributions"
 description-meta: "Connects a target distribution to the model's predicted distribution. With a one-hot target, cross-entropy becomes the penalty for the observed token and provides the local term used to build the loss."
@@ -326,6 +326,7 @@ The [mathematical foundations collection](exercises.qmd#foundations) includes wo
 - C. E. Shannon (1948), [*A Mathematical Theory of Communication*](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf).
 - Cover & Thomas, [*Elements of Information Theory*](https://onlinelibrary.wiley.com/doi/book/10.1002/047174882X).
 - [3Blue1Brown — But what is cross-entropy?](https://www.youtube.com/watch?v=GlYgs6v2YfU) — visual intuition complementary to the derivation above.
+- [Chris Olah — *Visual Information Theory*](https://colah.github.io/posts/2015-09-Visual-Information/) (2015) — a unified visual treatment of surprisal, entropy, cross-entropy, and KL divergence, complementary to the 3Blue1Brown videos.
 
 
 

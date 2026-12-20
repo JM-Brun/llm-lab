@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: c997b6a3f0c9aba0b40b80deb3e7980f84ea7f07)---
 title: "Vraisemblance et log-vraisemblance"
 subtitle: "Scorer les tokens observés et relier la vraisemblance à la loss"
 description-meta: "Explique comment attribuer un score à une séquence de tokens déjà observée en combinant ses probabilités conditionnelles. Cette branche évalue une continuation connue au lieu d’en sélectionner une nouvelle."
@@ -142,6 +142,8 @@ La moyenne facilite certaines comparaisons entre séquences de longueurs différ
 
 Pour une NLL moyenne calculée avec le logarithme naturel, la **perplexité** vaut $\operatorname{PPL}=\exp(\operatorname{NLL}_{\mathrm{moyenne}})$. Elle correspond à l'exponentielle de la perte moyenne, ou à la moyenne géométrique des inverses des probabilités attribuées aux tokens observés. Elle résume le score probabiliste moyen sur les unités définies par le tokenizer ; elle ne mesure ni la qualité générale des réponses ni leur vérité. Deux perplexités ne sont directement comparables que si le corpus, le tokenizer, les positions évaluées et la convention de réduction sont compatibles. Pour une cible one-hot, la cross-entropie moyenne calculée sur les mêmes positions valides et avec la même convention de réduction coïncide avec cette NLL moyenne. Si la moyenne est exprimée en bits plutôt qu'en nats, on utilise $2^{\bar{\ell}}$, avec $\bar{\ell}$ exprimée en bits. La page [Loss](loss.qmd) revient sur son usage comme métrique dérivée de l'objectif d'entraînement.
 
+Une lecture mentale utile : la perplexité s'interprète comme un facteur de branchement moyen. Une perplexité de 4 ne désigne pas quatre candidats précis ; elle signifie que l'incertitude moyenne du modèle est comparable à un choix uniforme entre 4 candidats. Cette reformulation, développée dans [Jurafsky & Martin](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) (§3.2.1), reste une moyenne géométrique : elle ne décrit ni les candidats réels ni leurs probabilités.
+
 On peut aussi noter $\widehat H_{\mathrm{nats}}$ et $\widehat H_{\mathrm{bits}}$ cette même entropie croisée empirique moyenne, exprimée respectivement en nats et en bits. Pour des cibles one-hot et les mêmes positions évaluées, elle coïncide avec la NLL moyenne ; ainsi, $\operatorname{PPL}=\exp(\widehat H_{\mathrm{nats}})=2^{\widehat H_{\mathrm{bits}}}$.
 
 Pour interpréter une comparaison, il faut aussi fixer le texte exact évalué et sa normalisation (espaces, ponctuation, Unicode), le tokenizer, les positions comptabilisées et la réduction utilisée. Deux tokenizers peuvent découper le même texte en nombres et unités de prédiction différents : diviser par le nombre de tokens ne suffit donc pas à rendre leurs perplexités directement comparables. Des mesures en bits par caractère ou en bits par octet peuvent compléter le score par token si le texte et la convention de comptage sont identiques ; elles changent toutefois la normalisation, pas les distributions sous-jacentes.
@@ -184,7 +186,7 @@ La page suivante décompose cette NLL au niveau d'une position et généralise l
 
 - [Goodfellow, Bengio et Courville — *Deep Learning*, §5.5 : Maximum Likelihood Estimation](https://www.deeplearningbook.org/contents/ml.html) : traitement mathématique général de la vraisemblance, de la log-vraisemblance et de l'estimation par maximum de vraisemblance. La factorisation autorégressive présentée ici applique ce cadre aux séquences de tokens.
 - [Hugging Face — *Perplexity of Fixed-Length Models* (Transformers v4.55.4)](https://huggingface.co/docs/transformers/v4.55.4/en/perplexity) — compare les fenêtres disjointes et les fenêtres glissantes à pas (*stride*) pour scorer de longues séquences avec une fenêtre de contexte limitée. L'exemple v4.55.4 masque les cibles utilisées uniquement comme contexte et pondère les pertes de fenêtre par le nombre de tokens cibles valides lors de l'agrégation de la perplexité ; ces détails de code sont liés à la version documentée. Le fenêtrage modifie le contexte disponible pour chaque cible, pas la règle de factorisation autorégressive.
-- [Jurafsky & Martin — *Speech and Language Processing*, 3e édition (draft du 19 août 2026), §§1.9.1 et 3.2](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — contamination des benchmarks publics, recouvrement entraînement/test, biais sur la perplexité et rôle du jeu de développement.
+- [Jurafsky & Martin — *Speech and Language Processing*, 3e édition (draft du 19 août 2026), §§1.9.1 et 3.2](https://web.stanford.edu/~jurafsky/slp3/ed3book.pdf) — contamination des benchmarks publics, recouvrement entraînement/test, biais sur la perplexité et rôle du jeu de développement ; le §3.2.1 interprète aussi la perplexité comme facteur de branchement moyen.
 
 
 

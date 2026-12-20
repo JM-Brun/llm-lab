@@ -1,4 +1,4 @@
----
+successfully downloaded text file (SHA: 26a73221fdff01e1f3dd998b714c3efb7d936aff)---
 title: "Générer du texte : l'inférence pas à pas"
 subtitle: "Comment un LLM produit un token après l'autre"
 description-meta: "Présente la génération comme une boucle autorégressive : contexte, prédiction du prochain token, sélection, réinjection et arrêt. Situe le prefill, le decode incrémental et les stratégies de sélection, puis distingue l’inférence du scoring et de l’apprentissage."
@@ -260,6 +260,7 @@ Le schéma de [Brij Pandey sur le chemin d'inférence](https://www.linkedin.com/
 
 - [Hugging Face — Derrière le pipeline](https://huggingface.co/learn/llm-course/en/chapter2/2) : suivre les étapes qui relient l'API de haut niveau aux composants du modèle.
 - [Hugging Face — Déploiement et inférence optimisée](https://huggingface.co/learn/llm-course/en/chapter2/7) : prolongement pratique sur l'exécution des modèles.
+- [Hugging Face — *How to generate text*](https://huggingface.co/blog/how-to-generate) (von Platen, 2020, mise à jour 2023, en anglais) : comparer les règles de décodage sur un même prompt, avec les modes de défaillance observés (répétitions du décodage glouton, limites du beam search). Le blog ne couvre pas la distinction prefill/decode traitée dans cette leçon.
 
 
 
