@@ -92,7 +92,7 @@ Le [calcul sur ces quatre candidats](probabilites.qmd#running-example-next-token
 
 Pour une position donnée, on note le vecteur des scores :
 $$
-z=(z_1,\ldots,z_V)\in\mathbb{R}^{N_{\mathrm{vocab}}},
+z=(z_1,\ldots,z_{N_{\mathrm{vocab}}})\in\mathbb{R}^{N_{\mathrm{vocab}}},
 $$
 Soit \(h\in\mathbb{R}^{d_{\mathrm{model}}}\) l'état caché final à une position. Avec une matrice de poids de sortie \(W_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{\mathrm{model}}}\) et un biais \(b_{\mathrm{head}}\in\mathbb{R}^{N_{\mathrm{vocab}}}\), la convention des vecteurs colonnes donne :
 
