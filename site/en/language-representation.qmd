@@ -183,6 +183,7 @@ flowchart TD
 | $H_{kv}$ | Number of key/value heads | K and V axes; equal to $H_q$ in MHA, smaller in GQA/MQA |
 | $d_k$ | Per-head Query and Key vector width | Q/K projections and compatibility product $QK^\top$ |
 | $d_v$ | Per-head Value vector width | V projection and the width of each head output |
+| $d_{head}$ | Common shorthand when Q/K/V share one width | Then $d_k=d_v=d_{head}$; it is not suitable when these dimensions differ |
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
 :::
@@ -215,7 +216,7 @@ The following shapes make the head axes explicit and distinguish query/key width
 On a small screen, scroll horizontally to access every column.
 :::
 
-In standard MHA, $H_q=H_{kv}$. A common configuration also chooses $d_k=d_v=d_{model}/H_q$, but this equality is an architectural convention, not a mathematical necessity. In GQA/MQA, $H_{kv}<H_q$: several query heads share key/value heads. The corresponding projection widths are $H_qd_k$ for Q, and $H_{kv}d_k$ and $H_{kv}d_v$ for K and V. After aggregation, concatenation has width $H_qd_v$; $W_O$ projects it to $d_{model}$ to restore the residual-stream width.
+In standard MHA, $H_q=H_{kv}$ (often both are written $H$). A common configuration also chooses $d_k=d_v=d_{model}/H_q$, but this equality is an architectural convention, not a mathematical necessity. In GQA/MQA, $H_{kv}<H_q$: several query heads share key/value heads. The corresponding projection widths are $H_qd_k$ for Q, and $H_{kv}d_k$ and $H_{kv}d_v$ for K and V. After aggregation, concatenation has width $H_qd_v$; $W_O$ projects it to $d_{model}$ to restore the residual-stream width.
 
 A standard MLP maps each position from $d_{model}$ to $d_{ff}$, applies a nonlinearity, then maps back to $d_{model}$. Gated MLPs may use a different internal organization; $d_{ff}$ here denotes the conventional intermediate width. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
