@@ -1,4 +1,3 @@
-successfully downloaded text file (SHA: 7e6446735622bc288c46f0d34cb0adca7d4ed289)---
 title: "Cross-entropy for a token prediction"
 subtitle: "A penalty computed from the target and predicted distributions"
 description-meta: "Connects a target distribution to the model's predicted distribution. With a one-hot target, cross-entropy becomes the penalty for the observed token and provides the local term used to build the loss."
