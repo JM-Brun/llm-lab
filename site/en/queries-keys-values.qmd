@@ -51,7 +51,7 @@ To trace the computation, focus on the position of “They” in “They built r
 <strong>Shared input</strong><span>Input representations at each position</span>
 :::
 ::: {.meta-flow__source .meta-flow__branch--active}
-<strong>Learned Q, K and V projections</strong><span>Three parallel transformations of the same input state</span>
+<strong>Q, K and V projections</strong><span>Three transformations parameterized by learned weights</span>
 :::
 ::: {.meta-flow__branches}
 ::: {.meta-flow__branch .qkv-branch .qkv-q}
@@ -65,7 +65,7 @@ To trace the computation, focus on the position of “They” in “They built r
 :::
 :::
 ::: {.meta-flow__relation}
-<span class="qkv-q">Q</span> and <span class="qkv-k">K</span> determine the weights; <span class="qkv-v">V</span> provides the content to mix
+<span class="qkv-q">Q</span> and <span class="qkv-k">K</span> compute compatibility; masking and softmax produce the weights; <span class="qkv-v">V</span> provides the content to aggregate
 :::
 <div class="attention-object-legend" role="list" aria-label="Attention result color key">
   <span class="attention-object-legend__item attn-score" role="listitem"><strong>Scores S</strong><small>Q–K compatibility</small></span>
@@ -73,10 +73,10 @@ To trace the computation, focus on the position of “They” in “They built r
   <span class="attention-object-legend__item attn-output" role="listitem"><strong>Output O</strong><small>weighted aggregation</small></span>
 </div>
 ::: {.meta-flow__result .attn-result--scores}
-<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> → compatibility → <span class="attn-score">scores S</span></strong>
+<strong><span class="qkv-q">Q</span><span class="qkv-k">K</span><sup>T</sup> / √d<sub>k</sub> → <span class="attn-score">scores S</span></strong>
 :::
 ::: {.meta-flow__result .attn-result--weights}
-<strong>Softmax → <span class="attn-weights">weights A</span></strong>
+<strong>Optional mask + softmax → <span class="attn-weights">weights A</span></strong>
 :::
 ::: {.meta-flow__result .attn-result--output}
 <strong><span class="attn-weights">Weights A</span> × <span class="qkv-v">V</span> → aggregation → <span class="attn-output">output O</span></strong>
