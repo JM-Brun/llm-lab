@@ -1,3 +1,4 @@
+---
 title: "From token IDs to vectors: embeddings"
 subtitle: "How a sequence of IDs selects learned rows, in order"
 description-meta: "Traces an ID sequence to the ordered rows of the embedding matrix, distinguishes position, ID and vector, and places lookup before positional processing and contextualization."
