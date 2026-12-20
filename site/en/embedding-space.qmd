@@ -100,10 +100,10 @@ An initial embedding vector is not a dictionary definition or an explicit lexica
 
 ## The matrix in one formula {#embedding-matrix-lookup}
 
-If the vocabulary contains $V$ IDs and each vector has $d$ components, the matrix has $V$ rows and $d$ columns:
+If the vocabulary contains $N_{\mathrm{vocab}}$ IDs and each vector has $d$ components, the matrix has $N_{\mathrm{vocab}}$ rows and $d$ columns:
 
 $$
-E \in \mathbb{R}^{V \times d}
+E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d}
 $$
 
 For an ID $i$, lookup selects the corresponding row:
@@ -112,7 +112,7 @@ $$
 \mathbf{x}_i = E_{i,:} \in \mathbb{R}^{d}
 $$
 
-- $V$ is the size of the vocabulary associated with the model's tokenizer.
+- $N_{\mathrm{vocab}}$ is the size of the vocabulary associated with the model's tokenizer.
 - $d$ is the embedding dimension.
 
 In the project's reference GPT, this width matches the residual-stream width: $d=d_{model}$. This equality describes that configuration; other architectures may use different embedding and hidden widths.
@@ -132,13 +132,13 @@ $$
 
 $T$ is the number of positions in the sequence and $d$ is the dimension of each vector. For the example $[17,42,8,17]$, $T=4$ and the output therefore has shape $(4,d)$. If an ID occurs twice, the corresponding rows of $X$ are identical before any positional processing. Position $t$, ID $i_t$, and vector $E_{i_t,:}$ denote three distinct objects.
 
-The matrix therefore contains $V \times d$ parameters. The integer $i$ is neither a coordinate in vector space nor a measure of proximity: consecutive IDs may select vectors that are far apart.
+The matrix therefore contains $N_{\mathrm{vocab}} \times d$ parameters. The integer $i$ is neither a coordinate in vector space nor a measure of proximity: consecutive IDs may select vectors that are far apart.
 
 ID numbers are labels, not properties of the vectors: renumbering the vocabulary while moving the corresponding matrix rows preserves lookup. The [lesson on turning text into tokens](text-data.qmd#text-id-experiment) explains this invariance at the tokenizer–model contract level; the associated exercise lets you verify it on a concrete sequence.
 
 The tokenizer fixes the vocabulary and the token-to-ID mapping; it does not provide the values of $E$. Those values are **learned network parameters**: they are initialized and then adjusted during training. When an example uses ID $i$, the loss gradient can contribute to updating row $E_{i,:}$. Lookup selects that row; it does not compute its contents.
 
-This matrix connects two independent dimensions: $V$ rows, one per ID, and $d$ components per vector. The [overview of model dimensions](language-representation.qmd#representation-dimensions-dependencies) shows where the vocabulary axis disappears after lookup and reappears in the logits.
+This matrix connects two independent dimensions: $N_{\mathrm{vocab}}$ rows, one per ID, and $d$ components per vector. The [overview of model dimensions](language-representation.qmd#representation-dimensions-dependencies) shows where the vocabulary axis disappears after lookup and reappears in the logits.
 
 ## From the initial vector to a contextualized representation {#from-lookup-to-contextualized-representation}
 
@@ -147,7 +147,7 @@ With a fixed matrix, two occurrences of the same ID select the same row and ther
 Position and context enter later, depending on the architecture. Transformer layers transform input vectors into **contextualized hidden states**: two occurrences with the same initial vector can therefore have different representations when their positions or accessible contexts differ.
 
 ::: {.callout-tip title="The one-minute mental model" #revision-summary}
-A **token ID is a row address**, not a vector or a coordinate in space. The embedding matrix $E\in\mathbb{R}^{V\times d}$ maps each ID to an initial vector of dimension $d$. Two occurrences of the same ID share this lookup vector; Transformer layers can produce different contextualized states according to position and context.
+A **token ID is a row address**, not a vector or a coordinate in space. The embedding matrix $E\in\mathbb{R}^{N_{\mathrm{vocab}}\times d}$ maps each ID to an initial vector of dimension $d$. Two occurrences of the same ID share this lookup vector; Transformer layers can produce different contextualized states according to position and context.
 :::
 
 
