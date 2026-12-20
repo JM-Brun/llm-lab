@@ -48,16 +48,11 @@ def test_fingerprint_includes_seed_and_split_ratios() -> None:
 
 
 def test_groups_never_cross_splits_and_every_document_is_assigned() -> None:
-    documents = [
-        _document(index, group=f"source-family-{index // 2:02d}")
-        for index in range(30)
-    ]
+    documents = [_document(index, group=f"source-family-{index // 2:02d}") for index in range(30)]
 
     split = split_corpus(documents, seed="group-isolation")
     group_assignments = {
-        record.group_id: record.split
-        for record in split.records
-        if record.duplicate_of is None
+        record.group_id: record.split for record in split.records if record.duplicate_of is None
     }
 
     assert len(group_assignments) == 15
