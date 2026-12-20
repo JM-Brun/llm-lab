@@ -144,5 +144,6 @@ def test_document_requires_traceable_non_empty_fields(field: str, value: str) ->
     }
     values[field] = value
 
-    with pytest.raises(ValueError, match=f"{field} must be a non-empty string|text must be a non-empty string"):
+    message = f"{field} must be a non-empty string|text must be a non-empty string"
+    with pytest.raises(ValueError, match=message):
         CorpusDocument(**values)
