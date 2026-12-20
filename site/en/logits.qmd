@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap separates score, probability and truth; the lesson explains dimension N_{\mathrm{vocab}}, ranking, common-shift invariance and the output projection. The exercises check these points and compare the attention and output softmax axes."
+      note: "The recap separates score, probability and truth; the lesson explains dimension N_vocab, ranking, common-shift invariance and the output projection. The exercises check these points and compare the attention and output softmax axes."
 tags: ["type:concept-lesson", "destination:understand", "topic:logits", "level:core", "language:en", "status:published"]
 -->
 
