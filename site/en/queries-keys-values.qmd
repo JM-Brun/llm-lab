@@ -1,6 +1,6 @@
 ---
 title: "Queries, keys, and values (Q, K, V)"
-subtitle: "Three learned projections, three roles in self-attention"
+subtitle: "Three parameterized projections, three roles in self-attention"
 description-meta: "Distinguishes learned projection parameters W_Q, W_K, and W_V from Q, K, and V activations, then traces their roles in self-attention."
 keywords: ["type:concept-lesson", "destination:understand", "topic:queries-keys-values", "level:core", "language:en", "status:published"]
 lang: en
