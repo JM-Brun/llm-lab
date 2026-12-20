@@ -88,7 +88,9 @@ class CorpusSplit:
             "counts": {
                 "input_documents": len(self.records),
                 "unique_documents": len(self.train) + len(self.validation) + len(self.test),
-                "duplicate_documents": sum(record.duplicate_of is not None for record in self.records),
+                "duplicate_documents": sum(
+                    record.duplicate_of is not None for record in self.records
+                ),
                 "train_documents": len(self.train),
                 "validation_documents": len(self.validation),
                 "test_documents": len(self.test),
@@ -99,10 +101,14 @@ class CorpusSplit:
             "fingerprint_sha256": self.fingerprint_sha256,
             "documents": [asdict(record) for record in self.records],
             "interpretation": {
-                "deduplication": "Exact UTF-8 content hash; first document_id in lexical order is retained.",
+                "deduplication": (
+                    "Exact UTF-8 content hash; first document_id in lexical order is retained."
+                ),
                 "partitioning": "Whole group_id values are assigned to exactly one split.",
                 "text_policy": "Source text is not copied into this manifest.",
-                "licence_policy": "Licence status is recorded, not interpreted as permission to reuse.",
+                "licence_policy": (
+                    "Licence status is recorded, not interpreted as permission to reuse."
+                ),
             },
         }
 
