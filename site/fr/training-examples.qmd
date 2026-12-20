@@ -42,7 +42,7 @@ Un modèle autorégressif apprend à prédire le prochain token à partir du con
 - Distinguer longueur de contexte, stride, taille du lot et taille du vocabulaire.
 - Comparer fenêtres glissantes et séquences packées.
 - Distinguer frontière de document, masque d’attention et masque de perte.
-- N_vocabérifier les formes des tenseurs et détecter les erreurs d’alignement.
+- Vérifier les formes des tenseurs et détecter les erreurs d’alignement.
 
 ## 1. Décaler les entrées et les cibles
 
@@ -142,7 +142,7 @@ flowchart LR
     A["Document A"] --> B["Séparateur éventuel"]
     B --> C["Document B"]
     C --> D["Séquence packée"]
-    D --> E["N_vocabérifier les cibles et les masques"]
+    D --> E["Vérifier les cibles et les masques"]
 ```
 
 Un token de fin de document ne bloque pas, à lui seul, l’attention. Le masquage inter-documents est une décision d’implémentation, pas une règle universelle. Il faut inspecter le masque réellement appliqué et vérifier que les transitions entre documents correspondent à l’objectif visé.
@@ -202,7 +202,7 @@ Dans l'écosystème Transformers, `DataCollatorWithPadding` illustre ce mécanis
 
 Un masque d'attention à zéro ne garantit pas à lui seul que la fonction de perte ignore la cible correspondante : le collator et le calcul de loss doivent être cohérents. Dans un entraînement causal, le traitement des labels PAD dépend du collator et du modèle utilisés ; ne transposez pas automatiquement le collator de classification à un objectif de langage causal.
 
-Le choix du padding à gauche ou à droite dépend aussi du modèle et de l'usage. N_vocabérifiez les conventions du checkpoint et testez les positions des labels après collation.
+Le choix du padding à gauche ou à droite dépend aussi du modèle et de l'usage. Vérifiez les conventions du checkpoint et testez les positions des labels après collation.
 
 Voir [Hugging Face — Préparer les données](https://huggingface.co/learn/llm-course/en/chapter3/2), qui montre le padding dynamique avec `DataCollatorWithPadding`. Cette API est un exemple d'implémentation, pas une règle universelle pour tous les objectifs.
 
@@ -236,7 +236,7 @@ Le diagnostic d'un pipeline d'entraînement doit vérifier l'alignement, les lon
 - **Teacher forcing :** le préfixe observé sert de contexte ; le masque causal interdit l'accès aux tokens futurs. Ce conditionnement n'est ni la loss ni l'optimiseur.
 - **Fenêtrage :** la longueur fixe le contexte disponible ; le stride fixe le déplacement entre fenêtres et donc leur recouvrement.
 - **Masques :** le masque causal règle l'accès à l'information ; le masque de perte règle les cibles qui contribuent à la réduction. Un séparateur de document ne bloque pas automatiquement l'attention.
-- **Formes :** `input_ids` et `targets` ont la forme $[B,L]$, les logits $[B,L,N_vocab]$. L'alignement doit être conservé jusqu'au calcul de la perte.
+- **Formes :** `input_ids` et `targets` ont la forme $[B,L]$, les logits $[B,L,N_{\mathrm{vocab}}]$. L'alignement doit être conservé jusqu'au calcul de la perte.
 :::
 
 
@@ -266,7 +266,7 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page d’exer
 
 - **Exemples calculés :** [Sebastian Raschka — construire les exemples entrée-cible](https://www.sebastianraschka.com/faq/docs/input-target-pretraining-examples.html).
 - **Interprétation de l’objectif :** [Raschka — ce que le préentraînement sur texte non annoté enseigne](https://www.sebastianraschka.com/faq/docs/what-pretraining-teaches.html).
-- **Code pédagogique :** [Raschka, *LLMs-from-scratch*, chapitre 2](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch02). N_vocabérifiez les conventions dans la version consultée.
+- **Code pédagogique :** [Raschka, *LLMs-from-scratch*, chapitre 2](https://github.com/rasbt/LLMs-from-scratch/tree/main/ch02). Vérifiez les conventions dans la version consultée.
 - **API de batching :** [Documentation PyTorch — `torch.utils.data`](https://docs.pytorch.org/docs/stable/data.html). Référence d’API, pas cours complet sur l’objectif autorégressif.
 - **Pont visuel vers le modèle :** [The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/) et [Transformer Explainer](https://poloclub.github.io/transformer-explainer/).
 - **Attention :** [3Blue1Brown — Attention in Transformers](https://www.3blue1brown.com/lessons/attention/), à consulter après avoir compris la préparation des exemples.
