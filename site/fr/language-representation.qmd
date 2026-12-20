@@ -152,7 +152,9 @@ Le langage doit être représenté par des objets mathématiques que le réseau 
 
 Le passage du texte aux logits peut être résumé par une chaîne d'interfaces. Chaque étape reçoit un objet d'une forme précise et produit un autre objet. Pour un Transformer causal dense, avec un batch de taille $B$ et une séquence de longueur $T$, les dimensions usuelles sont les suivantes.
 
-**Convention de notation.** On note $N_{\mathrm{vocab}}$ le nombre de tokens du vocabulaire. Cette notation évite de confondre cette cardinalité avec $V$, qui désigne la matrice des *Values* dans le calcul Q/K/V. Certaines pages utilisent encore $V$ pour la taille du vocabulaire ; les deux notations désignent alors une cardinalité, jamais une activation d'attention.
+**Convention de notation.** On note $N_{\mathrm{vocab}}$ le nombre de tokens du vocabulaire. Cette notation évite de confondre cette cardinalité avec $V$, qui désigne la matrice des *Values* dans le calcul Q/K/V. Certaines pages techniques conservent $V$ comme notation abrégée de la taille du vocabulaire ; il s'agit alors d'une cardinalité, jamais d'une activation d'attention.
+
+**Hypothèse sur l'entrée.** Le schéma suit le contrat du GPT de référence du projet, où la largeur des embeddings est égale à $d_{model}$. Si une architecture utilise une largeur d'embedding distincte $d_{emb}$, il faut insérer une projection $d_{emb}\rightarrow d_{model}$ avant le premier bloc.
 
 ```{mermaid}
 flowchart TD
