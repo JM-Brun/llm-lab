@@ -10,7 +10,7 @@ the decoding deep dive, applied by ``generate`` in sampling mode.
 ``embedding_inspection`` provides small NumPy-only helpers for inspecting
 input embedding rows and cosine neighbours. ``checkpoint_inspection`` verifies
 local checkpoint provenance and selectively extracts one Safetensors tensor.
-``tokenizer`` provides an optional tiktoken adapter for text-to-ID conversion.
+``tokenizer`` provides an optional tiktoken adapter for text-to-ID conversion.\n``byte_bpe`` provides an explicitly non-GPT-2-compatible byte-level BPE trainer and replay format.
 ``gpt2_weights`` maps GPT-2 checkpoint parameters onto the reference model,
 for the reference-parity check and for inference with published weights.
 
@@ -25,7 +25,7 @@ from importlib import import_module
 from typing import Any
 
 _EXPORTS = {
-    "GPT": "gpt",
+    "ByteLevelBPE": "byte_bpe",\n    "GPT": "gpt",
     "GPT2_SMALL_CONFIG": "gpt2_weights",
     "GPT2_SMALL_EMBEDDING_SPEC": "checkpoint_inspection",
     "GPTConfig": "gpt_config",
