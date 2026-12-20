@@ -208,22 +208,26 @@ See [Hugging Face — Processing the data](https://huggingface.co/learn/llm-cour
 
 ## 5. Tensor shapes
 
-Let `B` be batch size, `L` sequence length, and `V` vocabulary size.
+Let `B` be batch size, `L` sequence length, and `N_vocab` vocabulary size.
 
 ```{mermaid}
 flowchart LR
     A["input_ids: [B, L]"] --> C["Causal model"]
-    C --> D["logits: [B, L, V]"]
-    B["targets: [B, L]"] --> E["Loss on valid targets"]
-    D --> E
+    C --> D["logits: [B, L, N_vocab]"]
+    B["targets: [B, L]"] --> F["Select valid positions"]
+    D --> F
+    M["loss_mask: [B, L]"] --> F
+    F --> E["Loss on valid targets"]
 ```
 
 - `input_ids`: `[B, L]`, input token IDs.
 - `targets`: `[B, L]`, expected IDs shifted by one token.
-- `logits`: `[B, L, V]`, unnormalized scores for every vocabulary token at every position.
+- `logits`: `[B, L, N_vocab]`, unnormalized scores for every vocabulary token at every position.
 - `loss`: often a scalar after reduction over valid positions.
 
 The model produces logits at each position, not one prediction for the entire sequence. Flattening and reduction must preserve alignment among logits, targets, and masks.
+
+**From sequence tensors to loss rows.** If every position is valid, flatten `(B,L,N_vocab)` to `(B·L,N_vocab)` and `(B,L)` to `(B·L)`. With a loss mask, first select the same valid positions from logits and targets, yielding `(N_valid,N_vocab)` and `(N_valid)`. The causal mask does not replace this selection: it controls accessible information, not which targets are counted.
 
 Debugging an unstable or implausible training loss requires checking alignment, lengths, final-token handling, masks, document boundaries and tensor dimensions. The operational checklist is collected on the Practice page.
 
@@ -232,7 +236,7 @@ Debugging an unstable or implausible training loss requires checking alignment, 
 - **Teacher forcing:** the observed prefix supplies context; the causal mask prevents access to future tokens. This conditioning strategy is neither the loss nor the optimizer.
 - **Windowing:** length determines the available context; stride determines the displacement between windows and therefore their overlap.
 - **Masks:** the causal mask controls information access; the loss mask controls which targets contribute to the reduction. A document separator does not automatically block attention.
-- **Shapes:** `input_ids` and `targets` have shape $[B,L]$, while logits have shape $[B,L,V]$. Alignment must be preserved through loss calculation.
+- **Shapes:** `input_ids` and `targets` have shape $[B,L]$, while logits have shape $[B,L,N_vocab]$. Alignment must be preserved through loss calculation.
 :::
 
 
