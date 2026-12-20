@@ -156,30 +156,33 @@ Language must be represented by mathematical objects the network can transform a
 
 The path from text to logits can be summarized as a chain of interfaces. Each stage receives an object with a particular shape and produces another object. For a dense causal Transformer, with batch size $B$ and sequence length $T$, the usual dimensions are:
 
+**Notation.** We write $N_{\mathrm{vocab}}$ for the number of vocabulary tokens. This avoids confusing vocabulary cardinality with $V$, the Value activation in Q/K/V attention. Some pages still use $V$ for vocabulary size; in that context it denotes a cardinality, never an attention activation.
+
 ```{mermaid}
 flowchart TD
     A["Raw text"] --> B["Tokenizer and vocabulary"]
     B --> C["Token IDs: (B, T)"]
-    D["Embedding table E: (V, d_model)"] --> E["Lookup E[IDs]: (B, T, d_model)"]
+    D["Embedding table E: (N_vocab, d_model)"] --> E["Lookup E[IDs]: (B, T, d_model)"]
     C --> E
     E --> F["Initial states: (B, T, d_model)"]
     P["Positional information"] --> F
     F --> G["N_layers Transformer blocks"]
     G --> H["Final states: (B, T, d_model)"]
-    W["LLM Lab GPT output head: W_head (V, d_model), b_head (V)"] --> I["Projection: X W_head^T + b_head"]
+    W["LLM Lab GPT output head: W_head (N_vocab, d_model), b_head (N_vocab)"] --> I["Projection: X W_head^T + b_head"]
     H --> I
-    I --> J["Logits: (B, T, V)"]
+    I --> J["Logits: (B, T, N_vocab)"]
 ```
 
 ::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Transformer model dimensions"}
 | Symbol | What it counts | Where it appears |
 |---|---|---|
-| $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
+| $N_{\mathrm{vocab}}$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
 | $T$ | Number of sequence positions | Activation axes, attention, causal mask |
 | $d_{model}$ | Residual-stream width | Embeddings, hidden states, block interfaces |
-| $H_q$ | Number of query heads | Attention decomposition; Q dimension ([Q/K/V projections](queries-keys-values.qmd)) |
-| $H_{kv}$ | Number of key/value heads | K/V dimension; equal to $H_q$ in MHA and smaller in GQA/MQA ([Q/K/V projections](queries-keys-values.qmd), [GQA/MQA variants](queries-keys-values-advanced.qmd)) |
-| $d_{head}$ | Width of one head | Q, K, and V projections ([derivation and variants](queries-keys-values-advanced.qmd)) |
+| $H_q$ | Number of query heads | Attention decomposition and query axis |
+| $H_{kv}$ | Number of key/value heads | K and V axes; equal to $H_q$ in MHA, smaller in GQA/MQA |
+| $d_k$ | Per-head Query and Key vector width | Q/K projections and compatibility product $QK^\top$ |
+| $d_v$ | Per-head Value vector width | V projection and the width of each head output |
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
 :::
@@ -187,28 +190,34 @@ flowchart TD
 On a small screen, scroll horizontally to access every column.
 :::
 
-The following shapes distinguish query heads from key/value heads explicitly. Standard MHA uses the same number of each; GQA/MQA share keys and values across fewer heads.
+The following shapes make the head axes explicit and distinguish query/key width from value width. They use a common layout with batch, head, position, and feature axes; an implementation may store or temporarily merge some of these axes differently.
 
 ::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Tensor shapes across the computation"}
 | Stage | Typical shape | What the shape represents |
 |---|---:|---|
 | Token IDs | $(B,T)$ | One discrete identifier per position |
-| Embedding table $E$ | $(V,d_{model})$ | One learned row per ID |
+| Embedding table $E$ | $(N_{\mathrm{vocab}},d_{model})$ | One learned row per ID |
 | Lookup $E[IDs]$ | $(B,T,d_{model})$ | One vector of width $d_{model}$ per position |
-| Queries (MHA/GQA/MQA) | $(B,H_q,T,d_{head})$ | One query head per attention head |
-| Keys and values (MHA) | $(B,H_q,T,d_{head})$ | Standard MHA has as many K/V heads as query heads |
-| Keys and values (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Fewer K/V heads than query heads, with $H_{kv}<H_q$ |
+| Queries $Q$ | $(B,H_q,T,d_k)$ | $H_q$ query vectors per position |
+| Keys $K$ | $(B,H_{kv},T,d_k)$ | Keys shared across query groups in GQA/MQA |
+| Values $V$ | $(B,H_{kv},T,d_v)$ | Content associated with keys, shared according to the same groups |
+| Scores and weights $S,A$ | $(B,H_q,T,T)$ | One comparison and distribution over accessible positions per query head |
+| Per-head outputs $O$ | $(B,H_q,T,d_v)$ | One value aggregation per query head |
+| Concatenated heads | $(B,T,H_q d_v)$ | Juxtaposition of all query-head outputs |
+| Output projection $W_O$ | $(H_q d_v,d_{model})$ | Maps concatenated heads back to residual-stream width |
 | MLP intermediate activations | $(B,T,d_{ff})$ | Internal width of the nonlinear transformation |
 | Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
-| LLM Lab GPT output head | $W_{head}:(V,d_{model}),\ b_{head}:(V)$ | Matrix separate from $E$ in the initialized model; bias added at each position |
-| Output projection | $(B,T,d_{model})\times(d_{model},V)+(V)\to(B,T,V)$ | Bias is broadcast across batch and sequence axes |
-| Logits | $(B,T,V)$ | One score for every candidate token at every position |
+| LLM Lab GPT output head | $W_{head}:(N_{\mathrm{vocab}},d_{model}),\ b_{head}:(N_{\mathrm{vocab}})$ | Matrix separate from $E$ in the initialized model; bias added at each position |
+| Output projection | $(B,T,d_{model})\times(d_{model},N_{\mathrm{vocab}})+(N_{\mathrm{vocab}})\to(B,T,N_{\mathrm{vocab}})$ | Bias is broadcast across batch and sequence axes |
+| Logits | $(B,T,N_{\mathrm{vocab}})$ | One score for every candidate token at every position |
 :::
 ::: {.table-scroll-hint}
 On a small screen, scroll horizontally to access every column.
 :::
 
-In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
+In standard MHA, $H_q=H_{kv}$. A common configuration also chooses $d_k=d_v=d_{model}/H_q$, but this equality is an architectural convention, not a mathematical necessity. In GQA/MQA, $H_{kv}<H_q$: several query heads share key/value heads. The corresponding projection widths are $H_qd_k$ for Q, and $H_{kv}d_k$ and $H_{kv}d_v$ for K and V. After aggregation, concatenation has width $H_qd_v$; $W_O$ projects it to $d_{model}$ to restore the residual-stream width.
+
+A standard MLP maps each position from $d_{model}$ to $d_{ff}$, applies a nonlinearity, then maps back to $d_{model}$. Gated MLPs may use a different internal organization; $d_{ff}$ here denotes the conventional intermediate width. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
 
 ### Why does the vocabulary axis disappear and then return?
 
