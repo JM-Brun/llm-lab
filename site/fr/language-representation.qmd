@@ -80,6 +80,8 @@ Un calcul direct sur ces identifiants — par exemple une distance entre 17 et 4
 
 Un identifiant reste utile : il sert d'étiquette stable pour désigner une unité du vocabulaire. Mais il faut lui associer une représentation numérique plus riche si l'on veut que les calculs du réseau puissent apprendre des régularités.
 
+Le problème se voit aussi sur un codage 1-sur-N (*one-hot*) : chaque unité y est représentée par un vecteur nul partout sauf à sa propre position. Deux unités sémantiquement proches obtiennent malgré tout des vecteurs orthogonaux dans l'espace one-hot brut : le codage ne contient en lui-même ni proximité sémantique ni structure réutilisable. Une transformation linéaire apprise peut projeter ces codes vers des vecteurs proches, mais cette structure doit être apprise ; elle n'est pas présente dans le codage d'entrée. Les représentations distribuées (plusieurs composantes par unité, réutilisées entre unités) sont le moyen de rendre cette structure apprenable ; leur apport pour le traitement du langage est analysé dès 2014 dans [Chris Olah — *Deep Learning, NLP, and Representations*](https://colah.github.io/posts/2014-07-NLP-RNNs-Representations/). La section suivante montre comment de telles représentations sont construites et apprises.
+
 Dans le préfixe d'Otis, le tokenizer GPT-2 étudié dans la page suivante produit notamment le token `" situation"` (avec son espace initial), auquel il attribue l'ID `3074`. Cet entier permet de retrouver cette entrée du vocabulaire ; il ne renseigne ni sur le sens du mot ni sur son emploi dans la phrase. Cet ID est propre au tokenizer GPT-2 et à ce fragment exact : il ne doit pas être généralisé à un autre tokenizer ni à une autre segmentation.
 
 ## 3. Pourquoi représenter les unités par des vecteurs ?

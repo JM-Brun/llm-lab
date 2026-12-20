@@ -116,7 +116,7 @@ Content says **which token** is present; a positional mechanism helps the networ
 
 ## Further exploration
 
-The [deep dive on positional mechanisms](positional-encoding-mechanisms.qmd) compares absolute and relative approaches, Shaw, T5, ALiBi, RoPE, and NoPE architectures. To reconstruct the frequencies and geometry of the sinusoidal example, see the [detailed study of sinusoidal encodings](sinusoidal-positional-encoding.qmd). The [synthesis sheet](revision-positional-encoding.qmd) and [exercise page](exercises/positional-encoding.qmd) help review these distinctions.
+The [deep dive on positional mechanisms](positional-encoding-mechanisms.qmd) compares absolute and relative approaches, Shaw, T5, ALiBi, RoPE, and NoPE architectures. To reconstruct the frequencies and geometry of the sinusoidal example, see the [detailed study of sinusoidal encodings](sinusoidal-positional-encoding.qmd). The [synthesis sheet](revision-positional-encoding.qmd) and [exercise page](exercises/positional-encoding.qmd) help review these distinctions. For the construction intuition (the binary clock and its sinusoidal version, naive candidates ruled out one by one, and a FAQ on common objections), see [Amirhossein Kazemnejad — *Transformer Architecture: The Positional Encoding*](https://kazemnejad.com/blog/transformer_architecture_positional_encoding/) (2023, in English).
 
 ## Where does this step sit in the route?
 

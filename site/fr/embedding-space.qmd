@@ -184,6 +184,8 @@ Les questions et exercices de cette leçon sont regroupés sur sa [page de prati
 
 ### D'où viennent les valeurs de la table ?
 
+Ces valeurs ne sont pas des coordonnées choisies à la main : elles sont ajustées pendant l'entraînement par le signal de l'objectif. Dans les modèles de mots antérieurs aux Transformers (word2vec), ce signal prédisait un mot à partir de ses contextes voisins : deux unités apparaissant dans des contextes semblables se retrouvaient avec des vecteurs proches, d'où des régularités géométriques documentées dans ces travaux (directions analogiques, similarités cosinus). Dans un GPT, la même table est formée par l'objectif du prochain token appliqué à travers tous les blocs du réseau ; la géométrie qui en résulte n'est pas garantie a priori et se lit à partir de mesures, pas de l'intuition. Pour une introduction visuelle à ce qui apprend la table, voir [Jay Alammar — *The Illustrated Word2vec*](https://jalammar.github.io/illustrated-word2vec/) (2018, traduction française disponible).
+
 Le détail du calcul et du code appartient au parcours **Build** : [assembler le GPT et suivre les tables d'embeddings](gpt-model-walkthrough.qmd), dans la [visite guidée de construction](build-path.qmd). Pour le rôle de la loss et des gradients, voir aussi [la fonction de perte](loss.qmd) et [les gradients](gradients.qmd).
 
 :::

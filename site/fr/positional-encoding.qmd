@@ -121,7 +121,7 @@ Le contenu dit **quel token** est présent ; le mécanisme positionnel aide le r
 
 ## Pour aller plus loin
 
-L'[approfondissement sur les mécanismes positionnels](positional-encoding-mechanisms.qmd) compare les approches absolues et relatives, Shaw, T5, ALiBi, RoPE et les architectures NoPE. Pour reconstruire les fréquences et la géométrie de l'exemple sinusoïdal, consulter l'[étude détaillée des encodages sinusoïdaux](sinusoidal-positional-encoding.qmd). La [fiche de synthèse](revision-positional-encoding.qmd) et la [page d'exercices](exercises/positional-encoding.qmd) permettent de réviser ces distinctions.
+L'[approfondissement sur les mécanismes positionnels](positional-encoding-mechanisms.qmd) compare les approches absolues et relatives, Shaw, T5, ALiBi, RoPE et les architectures NoPE. Pour reconstruire les fréquences et la géométrie de l'exemple sinusoïdal, consulter l'[étude détaillée des encodages sinusoïdaux](sinusoidal-positional-encoding.qmd). La [fiche de synthèse](revision-positional-encoding.qmd) et la [page d'exercices](exercises/positional-encoding.qmd) permettent de réviser ces distinctions. Pour l'intuition de construction (l'horloge binaire et sa version sinusoïdale, la mise en défaut des candidats naïfs, un FAQ sur les objections courantes), voir [Amirhossein Kazemnejad — *Transformer Architecture: The Positional Encoding*](https://kazemnejad.com/blog/transformer_architecture_positional_encoding/) (2023, en anglais).
 
 ## Où se situe cette étape dans le parcours ?
 

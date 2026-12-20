@@ -179,6 +179,8 @@ The questions and exercises for this lesson are collected on its [dedicated prac
 
 ### Where do the table values come from?
 
+These values are not hand-picked coordinates: training adjusts them through the objective's signal. In pre-Transformer word models (word2vec), this signal predicted a word from its neighbouring contexts: units appearing in similar contexts ended up with similar vectors, from which documented geometric regularities follow (analogy directions, cosine similarities). In a GPT, the same table is shaped by the next-token objective applied through all the network's blocks; the resulting geometry is not guaranteed in advance and should be read from measurements, not intuition. For a visual introduction to what shapes the table, see [Jay Alammar — *The Illustrated Word2vec*](https://jalammar.github.io/illustrated-word2vec/) (2018).
+
 The implementation and code belong in the **Build** path: [assembling the GPT and tracing its embedding tables](gpt-model-walkthrough.qmd), within the [guided build route](build-path.qmd). For the roles of loss and gradients, see [the loss function](loss.qmd) and [gradients](gradients.qmd).
 
 :::
