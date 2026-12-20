@@ -14,7 +14,7 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
-_PRETOKENIZER = re.compile(r"\\s+|[^\\s]+")
+_PRETOKENIZER = re.compile(r"\s+|[^\s]+")
 _FORMAT_VERSION = 1
 _PRETOKENIZATION_PROFILE = "whitespace-runs-v1"
 
@@ -53,6 +53,7 @@ class ByteLevelBPE:
 
         self._vocabulary = vocabulary
         self._merge_ranks = {pair: rank for rank, pair in enumerate(self.merges)}
+        self._id_to_token = [token for token, _ in sorted(vocabulary.items(), key=lambda item: item[1])]
 
     @classmethod
     def train(
@@ -166,12 +167,7 @@ class ByteLevelBPE:
                 raise TypeError("token_ids must contain integers")
             if token_id < 0 or token_id >= self.vocab_size:
                 raise ValueError(f"token IDs must be in [0, {self.vocab_size})")
-            token = next(
-                token_bytes
-                for token_bytes, candidate_id in self._vocabulary.items()
-                if candidate_id == token_id
-            )
-            output.extend(token)
+            output.extend(self._id_to_token[token_id])
         return output.decode("utf-8", errors="replace")
 
     def to_dict(self) -> dict[str, Any]:
