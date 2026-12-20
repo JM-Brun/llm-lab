@@ -231,7 +231,7 @@ The two ends must use the same ID dictionary: ID $i$ selects the embedding for t
 
 ```{mermaid}
 flowchart TD
-    T["Tokenizer rules"] --> N_{\mathrm{vocab}}["Vocabulary and ID mapping"]
+    T["Tokenizer rules"] --> Nvocab["Vocabulary and ID mapping"]
     N_{\mathrm{vocab}} --> E["Embedding-table rows"]
     N_{\mathrm{vocab}} --> O["Token-indexed output parameters"]
     D["d_model"] --> E
@@ -255,7 +255,7 @@ flowchart TD
 | ID permutation | Same permutation on embedding rows, token-indexed output parameters, and optimizer state | Internal Transformer computation |
 | New width $d_{model}$ | Embeddings, residual stream, attention projections, MLP, normalization, and output head | Vocabulary and tokenizer |
 | New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $N_{\mathrm{vocab}}$ and usually block weight shapes |
-| New $H_q$, $H_{kv}$, or $d_{ff}$ configuration | Attention projections, K/N_{\mathrm{vocab}} sharing, or MLP intermediate dimensions | Tokenizer and vocabulary |
+| New $H_q$, $H_{kv}$, or $d_{ff}$ configuration | Attention projections, K/V sharing, or MLP intermediate dimensions | Tokenizer and vocabulary |
 | New number of blocks | Network depth and parameters of added blocks | External interface of existing blocks |
 
 A consistent permutation of all token-indexed parameters can preserve the model's function. Changing segmentation or adding tokens is not just a permutation: learned associations may no longer correspond, and new parameters need initialization followed by training or adaptation. Changing $d_{model}$ is much more extensive than increasing $T$: the former changes interfaces across many matrices, whereas the latter primarily affects position handling and runtime resources.
