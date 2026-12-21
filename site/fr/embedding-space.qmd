@@ -105,10 +105,10 @@ Un vecteur d'embedding initial n'est pas une définition de dictionnaire ni un s
 
 ## La matrice en une formule {#embedding-matrix-lookup}
 
-Si le vocabulaire contient $V$ IDs et si chaque vecteur contient $d$ composantes, la matrice a $V$ lignes et $d$ colonnes :
+Si le vocabulaire contient $N_{\mathrm{vocab}}$ IDs et si chaque vecteur contient $d$ composantes, la matrice a $N_{\mathrm{vocab}}$ lignes et $d$ colonnes :
 
 $$
-E \in \mathbb{R}^{V \times d}
+E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d}
 $$
 
 Pour un ID $i$, le lookup sélectionne la ligne correspondante :
@@ -117,7 +117,7 @@ $$
 \mathbf{x}_i = E_{i,:} \in \mathbb{R}^{d}
 $$
 
-- $V$ est la taille du vocabulaire du tokenizer associé au modèle.
+- $N_{\mathrm{vocab}}$ est la taille du vocabulaire du tokenizer associé au modèle.
 - $d$ est la dimension des vecteurs d'embedding.
 
 Dans le GPT de référence du projet, cette largeur coïncide avec celle du flux résiduel : $d=d_{model}$. Cette égalité décrit cette configuration ; d'autres architectures peuvent distinguer la largeur des embeddings de la largeur cachée.
@@ -137,13 +137,13 @@ $$
 
 $T$ est le nombre de positions de la séquence et $d$ la dimension de chaque vecteur. Pour la séquence jouet française $[5,17,42,5,17]$, $T=5$ et la sortie a donc la forme $(5,d)$. Si un ID apparaît deux fois, les lignes correspondantes de $X$ sont identiques avant tout traitement positionnel. La position $t$, l’ID $i_t$ et le vecteur $E_{i_t,:}$ désignent trois objets distincts.
 
-La matrice contient donc $V \times d$ paramètres. L'entier $i$ n'est ni une coordonnée de l'espace vectoriel, ni une mesure de proximité : deux IDs consécutifs peuvent sélectionner deux vecteurs très éloignés.
+La matrice contient donc $N_{\mathrm{vocab}} \times d$ paramètres. L'entier $i$ n'est ni une coordonnée de l'espace vectoriel, ni une mesure de proximité : deux IDs consécutifs peuvent sélectionner deux vecteurs très éloignés.
 
 Les numéros d'ID sont des étiquettes, pas des propriétés des vecteurs : renuméroter le vocabulaire en déplaçant les lignes correspondantes de la matrice préserve le lookup. La [leçon sur le passage du texte aux tokens](text-data.qmd#experience-texte-ids) explique cette invariance au niveau du contrat tokenizer–modèle ; l'[exercice associé](exercises/text-data.qmd) permet de la vérifier sur une séquence concrète.
 
 Le tokenizer fixe le vocabulaire et l'association entre tokens et IDs ; il ne fournit pas les valeurs de $E$. Ces valeurs sont des **paramètres appris du réseau** : elles sont initialisées, puis ajustées pendant l'entraînement. Lorsqu'un exemple utilise l'ID $i$, le gradient de la perte peut contribuer à l'ajustement de la ligne $E_{i,:}$. Le lookup sélectionne cette ligne ; il ne calcule pas lui-même son contenu.
 
-Cette matrice relie deux dimensions indépendantes : $V$ lignes, une par ID, et $d$ composantes par vecteur. La [vue d'ensemble des dimensions du modèle](language-representation.qmd#representation-dimensions-dependencies) montre où cet axe du vocabulaire disparaît après le lookup, puis réapparaît dans les logits.
+Cette matrice relie deux dimensions indépendantes : $N_{\mathrm{vocab}}$ lignes, une par ID, et $d$ composantes par vecteur. La [vue d'ensemble des dimensions du modèle](language-representation.qmd#representation-dimensions-dependencies) montre où cet axe du vocabulaire disparaît après le lookup, puis réapparaît dans les logits.
 
 ## Du vecteur initial à la représentation contextualisée {#du-lookup-a-la-representation-contextualisee}
 
@@ -152,7 +152,7 @@ Avec une matrice fixe, deux occurrences du même ID sélectionnent la même lign
 La position et le contexte interviennent ensuite, selon l'architecture. Les couches du Transformer transforment les vecteurs d'entrée en **états cachés contextualisés** : deux occurrences ayant le même vecteur initial peuvent alors avoir des représentations différentes si leurs positions ou leurs contextes accessibles diffèrent.
 
 ::: {.callout-tip title="L'idée à retenir en une minute" #revision-summary}
-Un **Token ID est une adresse de ligne**, pas un vecteur ni une coordonnée dans l'espace. La matrice d'embeddings $E\in\mathbb{R}^{V\times d}$ associe à chaque ID un vecteur initial de dimension $d$. Deux occurrences du même ID partagent ce vecteur de lookup ; les couches du Transformer peuvent produire des états contextualisés différents selon la position et le contexte.
+Un **Token ID est une adresse de ligne**, pas un vecteur ni une coordonnée dans l'espace. La matrice d'embeddings $E\in\mathbb{R}^{N_{\mathrm{vocab}}\times d}$ associe à chaque ID un vecteur initial de dimension $d$. Deux occurrences du même ID partagent ce vecteur de lookup ; les couches du Transformer peuvent produire des états contextualisés différents selon la position et le contexte.
 :::
 
 

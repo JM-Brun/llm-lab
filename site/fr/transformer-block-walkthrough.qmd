@@ -125,6 +125,8 @@ La normalisation est **dans la branche**, pas sur le chemin identité. Celui-ci 
 - Le générateur `rng` est fourni par le modèle et partagé dans l'ordre d'empilement : les paramètres deviennent une **fonction déterministe de la configuration**.
 - `head_dim = d // H` : chaque tête possède `d/H` colonnes contiguës — les bornes de tranches sont recalculées dans `_attention`.
 
+Dans cette implémentation MHA, $H_q=H_{kv}=H$ et $d_k=d_v=d_{head}=d/H$. Les projections complètes Q/K/V produisent chacune `(B,T,d)`, puis chaque tête sélectionne une tranche de largeur `d_head` sur le dernier axe. Les têtes sont réassemblées dans `(B,T,H·d_head)=(B,T,d)` avant `w_o`. Ce contrat est plus contraint que la forme générale GQA/MQA présentée dans la carte conceptuelle.
+
 ::: {.callout-note collapse="true" title="Détail d'initialisation propre à GPT-2"}
 La variante GPT-2 conserve l'écart-type de base $0{,}02$ pour les projections internes (Q, K, V et première couche du MLP), et réduit celui des **deux projections de sortie ajoutées au flux résiduel** : $W_O$ pour l'attention et la seconde couche du MLP (`fc2`).
 

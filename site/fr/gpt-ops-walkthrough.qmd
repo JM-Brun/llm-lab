@@ -140,6 +140,8 @@ def linear(x: FloatArray, weight: FloatArray, bias: FloatArray) -> FloatArray:
 
 ::: {.callout-tip}
 **Vérification de forme à retenir :** `x` de forme `(..., in)` et `weight` de forme `(out, in)` donnent `(..., out)`. Toutes les projections du bloc suivent ce contrat.
+
+**Lien avec les matrices de la notation mathématique.** La fonction calcule $Y=XW^\top+b$ : le code stocke donc `weight` dans l'ordre `(out, in)`, alors que l'écriture matricielle à droite utilise $W$ de forme `(in, out)`. Par exemple, la tête de sortie est stockée `(N_vocab, d_model)` et calcule des logits `(B,T,N_vocab)`. Il faut vérifier cette convention avant de comparer la forme d'un poids dans le code à celle d'une matrice dans une équation.
 :::
 
 ## Normaliser : layer norm par position

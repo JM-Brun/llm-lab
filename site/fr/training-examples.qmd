@@ -208,22 +208,26 @@ Voir [Hugging Face — Préparer les données](https://huggingface.co/learn/llm-
 
 ## 5. Formes des tenseurs
 
-Notons `B` la taille du lot, `L` la longueur de séquence et `V` la taille du vocabulaire.
+Notons `B` la taille du lot, `L` la longueur de séquence et `N_vocab` la taille du vocabulaire.
 
 ```{mermaid}
 flowchart LR
     A["input_ids : [B, L]"] --> C["Modèle causal"]
-    C --> D["logits : [B, L, V]"]
-    B["targets : [B, L]"] --> E["Perte sur cibles valides"]
-    D --> E
+    C --> D["logits : [B, L, N_vocab]"]
+    B["targets : [B, L]"] --> F["Sélection des positions valides"]
+    D --> F
+    M["loss_mask (optionnel) : [B, L]"] --> F
+    F --> E["Perte sur cibles valides"]
 ```
 
 - `input_ids` : `[B, L]`, identifiants en entrée.
 - `targets` : `[B, L]`, identifiants attendus, décalés d’un token.
-- `logits` : `[B, L, V]`, scores non normalisés pour chaque token du vocabulaire à chaque position.
+- `logits` : `[B, L, N_vocab]`, scores non normalisés pour chaque token du vocabulaire à chaque position.
 - `loss` : souvent un scalaire après réduction sur les positions valides.
 
 Le modèle produit des logits à chaque position, pas une unique prédiction pour toute la séquence. L’aplatissement et la réduction doivent préserver l’alignement entre logits, cibles et masque.
+
+**Passage aux lignes de loss.** Si toutes les positions sont valides, on peut aplatir `(B,L,N_vocab)` en `(B·L,N_vocab)` et `(B,L)` en `(B·L)`. Avec un masque de perte, il faut d'abord sélectionner les mêmes positions valides dans les logits et les cibles : on obtient `(N_valid,N_vocab)` et `(N_valid)`. Le masque causal ne remplace pas cette sélection ; il règle l'information accessible, pas les cibles comptabilisées.
 
 Le diagnostic d'un pipeline d'entraînement doit vérifier l'alignement, les longueurs, le traitement du dernier token, les masques, les frontières documentaires et les dimensions des tenseurs. La checklist opérationnelle correspondante est regroupée dans la page Practice.
 
@@ -232,7 +236,7 @@ Le diagnostic d'un pipeline d'entraînement doit vérifier l'alignement, les lon
 - **Teacher forcing :** le préfixe observé sert de contexte ; le masque causal interdit l'accès aux tokens futurs. Ce conditionnement n'est ni la loss ni l'optimiseur.
 - **Fenêtrage :** la longueur fixe le contexte disponible ; le stride fixe le déplacement entre fenêtres et donc leur recouvrement.
 - **Masques :** le masque causal règle l'accès à l'information ; le masque de perte règle les cibles qui contribuent à la réduction. Un séparateur de document ne bloque pas automatiquement l'attention.
-- **Formes :** `input_ids` et `targets` ont la forme $[B,L]$, les logits $[B,L,V]$. L'alignement doit être conservé jusqu'au calcul de la perte.
+- **Formes :** `input_ids` et `targets` ont la forme $[B,L]$, les logits $[B,L,N_{\mathrm{vocab}}]$. L'alignement doit être conservé jusqu'au calcul de la perte.
 :::
 
 

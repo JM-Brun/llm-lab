@@ -65,7 +65,7 @@ $$
 Si $y$ est l'indice du token cible et $p=\operatorname{softmax}(z)$, on peut écrire :
 
 $$
-\ell(z,y)=-z_y+\log\sum_{j=1}^{V}e^{z_j}.
+\ell(z,y)=-z_y+\log\sum_{j=1}^{N_{\mathrm{vocab}}}e^{z_j}.
 $$
 
 Le coût augmente lorsque le modèle attribue une faible probabilité au token observé. Une prédiction incorrecte mais très confiante est donc fortement pénalisée.
@@ -112,7 +112,7 @@ La dérivée de la cross-entropie one-hot par rapport aux logits est $p_i-\mathb
 
 Dans un modèle autorégressif, la représentation à la position $t$ sert à prédire le token suivant. Selon la convention du code, les logits et les labels doivent donc être décalés de manière cohérente : le modèle ne doit pas recevoir le token cible comme contexte non masqué pour prédire ce même token.
 
-Pour un batch, les logits ont souvent la forme $(B,T,V)$ et les labels $(B,T)$. Avant d'interpréter la loss, vérifier :
+Pour un batch, les logits ont souvent la forme $(B,T,N_{\mathrm{vocab}})$ et les labels $(B,T)$. Avant d'interpréter la loss, vérifier :
 
 - **Décalage des cibles :** chaque logit est comparé au token qui doit être prédit, pas au token d'entrée par erreur.
 - **Padding et masques :** les positions ignorées ne doivent pas contribuer à la somme ni au dénominateur de la moyenne.
@@ -170,17 +170,19 @@ L'[implémentation de référence NumPy](https://github.com/JM-Brun/llm-lab/blob
 
 Cette référence ne met **pas** en œuvre le décalage des entrées/cibles d'une séquence, les masques de tokens ou `ignore_index`, les cibles souples, les poids de classes, ni la perplexité. Pour la modélisation du langage au niveau token, l'appelant doit aligner les logits et les cibles et sélectionner les positions cibles valides avant d'utiliser cette fonction ligne par ligne. Cette implémentation ne doit pas être confondue avec une loss complète d'entraînement d'un LLM.
 
+**Contrat de formes pour passer du GPT à cette primitive.** Le GPT produit `(B,T,N_vocab)` et les cibles alignées ont la forme `(B,T)`. Sans position ignorée, aplatir les deux premiers axes donne `(B·T,N_vocab)` et `(B·T)`. Avec un masque de perte, sélectionner d'abord les mêmes positions valides dans les deux tenseurs donne `(N_valid,N_vocab)` et `(N_valid)`. La fonction NumPy reçoit précisément ces logits 2D et ces cibles 1D ; elle moyenne les lignes fournies. Elle ne décale pas les cibles et ne sait pas appliquer un masque elle-même.
+
 Les tests vérifient une valeur connue, l'accord avec des différences finies centrées, la stabilité pour de grands logits, l'invariance à l'ajout d'une constante par ligne, la somme nulle des gradients par ligne, l'absence de mutation des entrées et le rejet des entrées invalides. Ils étayent le périmètre annoncé de cette référence ; ils ne valident ni le masquage ni l'alignement des séquences, qui ne sont pas implémentés ici.
 :::
 
 ::: {.callout-note collapse="true" data-reading-time="exclude" title="Exemple PyTorch facultatif : logits, cibles et positions ignorées"}
-L'exemple autonome suivant utilise la forme de sortie courante d'un modèle de langage, `(B,T,V)`, puis aplatit les deux premières dimensions car `CrossEntropyLoss` attend les classes dans la deuxième dimension. Les cibles sont supposées **déjà alignées** sur les logits : ce code ne construit pas le décalage autorégressif des entrées et cibles.
+L'exemple autonome suivant utilise la forme de sortie courante d'un modèle de langage, `(B,T,N_vocab)`, puis aplatit les deux premières dimensions car `CrossEntropyLoss` attend les classes dans la deuxième dimension. Les cibles sont supposées **déjà alignées** sur les logits : ce code ne construit pas le décalage autorégressif des entrées et cibles.
 
 ```python
 import torch
 import torch.nn.functional as F
 
-# B=1 séquence, T=3 positions, V=3 tokens du vocabulaire.
+# B=1 séquence, T=3 positions, N_vocab=3 tokens du vocabulaire.
 logits = torch.tensor(
     [[[2.0, 0.0, -1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 2.0]]],
     dtype=torch.float64,
@@ -232,7 +234,7 @@ PyTorch accepte aussi des cibles sous forme de distributions de probabilité (pa
 
 ### Erreur fréquente de dimension : normaliser sur le temps plutôt que sur le vocabulaire
 
-Pour des logits de forme `(B,T,V)`, chaque position temporelle doit définir une distribution de probabilité sur le **vocabulaire**. La softmax doit donc utiliser `dim=-1` (l'axe du vocabulaire). Une normalisation sur `dim=1` répartit au contraire les probabilités dans le temps pour chaque entrée du vocabulaire ; elle ne produit pas une distribution catégorielle sur les tokens à chaque position.
+Pour des logits de forme `(B,T,N_vocab)`, chaque position temporelle doit définir une distribution de probabilité sur le **vocabulaire**. La softmax doit donc utiliser `dim=-1` (l'axe du vocabulaire). Une normalisation sur `dim=1` répartit au contraire les probabilités dans le temps pour chaque entrée du vocabulaire ; elle ne produit pas une distribution catégorielle sur les tokens à chaque position.
 
 ```python
 import torch
@@ -259,7 +261,7 @@ assert not torch.allclose(
 )
 ```
 
-C'est pourquoi l'exemple aplatit d'abord `(B,T,V)` en `(B×T,V)` : la dimension des classes/du vocabulaire devient alors sans ambiguïté la dimension 1 attendue par `CrossEntropyLoss`.
+C'est pourquoi l'exemple aplatit d'abord `(B,T,N_vocab)` en `(B×T,N_vocab)` : la dimension des classes/du vocabulaire devient alors sans ambiguïté la dimension 1 attendue par `CrossEntropyLoss`.
 
 ### Cas numérique extrême : log-softmax stable
 

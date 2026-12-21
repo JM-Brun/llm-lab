@@ -140,6 +140,8 @@ def linear(x: FloatArray, weight: FloatArray, bias: FloatArray) -> FloatArray:
 
 ::: {.callout-tip}
 **Shape rule to remember:** `x` of shape `(..., in)` and `weight` of shape `(out, in)` give `(..., out)`. Every projection in the block follows this contract.
+
+**Connecting code weights to mathematical matrices.** The function computes $Y=XW^\top+b$: code therefore stores `weight` in `(out, in)` order, while right-multiplication notation uses $W$ with shape `(in, out)`. For example, the output head is stored as `(N_vocab, d_model)` and produces logits `(B,T,N_vocab)`. Check this convention before comparing a code weight's shape with a matrix in an equation.
 :::
 
 ## Normalizing: layer norm per position

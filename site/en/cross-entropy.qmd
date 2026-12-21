@@ -65,7 +65,7 @@ $$
 If $y$ is the target-token index and $p=\operatorname{softmax}(z)$, this can be written as:
 
 $$
-\ell(z,y)=-z_y+\log\sum_{j=1}^{V}e^{z_j}.
+\ell(z,y)=-z_y+\log\sum_{j=1}^{N_{\mathrm{vocab}}}e^{z_j}.
 $$
 
 The cost increases when the model assigns low probability to the observed token. A wrong but highly confident prediction is therefore strongly penalized.
@@ -112,7 +112,7 @@ The derivative of one-hot cross-entropy with respect to the logits is $p_i-\math
 
 In an autoregressive model, the representation at position $t$ is used to predict the next token. Depending on the code convention, logits and labels must therefore be shifted consistently: the model must not receive the target token as unmasked context when predicting that same token.
 
-For a batch, logits often have shape $(B,T,V)$ and labels shape $(B,T)$. Before interpreting the loss, check:
+For a batch, logits often have shape $(B,T,N_{\mathrm{vocab}})$ and labels shape $(B,T)$. Before interpreting the loss, check:
 
 - **Target shift:** each logit is compared with the token it is supposed to predict, not accidentally with the input token.
 - **Padding and masks:** ignored positions must contribute neither to the sum nor to the denominator of the mean.
@@ -170,17 +170,19 @@ The [NumPy reference implementation](https://github.com/JM-Brun/llm-lab/blob/mai
 
 This reference does **not** implement sequence-level input/target shifting, token masks or `ignore_index`, soft targets, class weights, or perplexity. For token-level language modeling, callers must align logits and targets and select valid target positions before using this row-wise function. The implementation should not be mistaken for a complete LLM training loss.
 
+**Shape contract from GPT to this primitive.** GPT produces `(B,T,N_vocab)` and aligned targets have shape `(B,T)`. With no ignored positions, flattening the first two axes gives `(B·T,N_vocab)` and `(B·T)`. With a loss mask, first select the same valid positions from both tensors to obtain `(N_valid,N_vocab)` and `(N_valid)`. The NumPy function accepts exactly these 2D logits and 1D targets, then averages the supplied rows. It does not shift targets or apply a mask itself.
+
 The tests check a known value, central finite-difference agreement, stability for large logits, invariance to adding a constant per row, gradient row sums, non-mutation of inputs, and invalid-input handling. These checks support this reference implementation's stated scope; they do not validate masking or sequence alignment, which are not implemented here.
 :::
 
 ::: {.callout-note collapse="true" data-reading-time="exclude" title="Optional PyTorch example: logits, targets, and ignored positions"}
-The following self-contained example uses a common language-model output shape, `(B,T,V)`, then flattens the first two dimensions because `CrossEntropyLoss` expects classes in the second dimension. Targets are assumed to be **already aligned** with the logits: this code does not construct the autoregressive input/target shift.
+The following self-contained example uses a common language-model output shape, `(B,T,N_vocab)`, then flattens the first two dimensions because `CrossEntropyLoss` expects classes in the second dimension. Targets are assumed to be **already aligned** with the logits: this code does not construct the autoregressive input/target shift.
 
 ```python
 import torch
 import torch.nn.functional as F
 
-# B=1 batch, T=3 positions, V=3 vocabulary tokens.
+# B=1 batch, T=3 positions, N_vocab=3 vocabulary tokens.
 logits = torch.tensor(
     [[[2.0, 0.0, -1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 2.0]]],
     dtype=torch.float64,
@@ -232,7 +234,7 @@ PyTorch also accepts probability-distribution targets (for example with *label s
 
 ### A common shape bug: normalizing over time instead of vocabulary
 
-For logits shaped `(B,T,V)`, each time position needs a probability distribution over the **vocabulary**. Therefore softmax must use `dim=-1` (the vocabulary axis). Normalizing over `dim=1` instead makes probabilities sum to one across time for each vocabulary entry; it does not produce a categorical distribution over tokens at each position.
+For logits shaped `(B,T,N_vocab)`, each time position needs a probability distribution over the **vocabulary**. Therefore softmax must use `dim=-1` (the vocabulary axis). Normalizing over `dim=1` instead makes probabilities sum to one across time for each vocabulary entry; it does not produce a categorical distribution over tokens at each position.
 
 ```python
 import torch
@@ -259,7 +261,7 @@ assert not torch.allclose(
 )
 ```
 
-This is why the example first flattens `(B,T,V)` to `(B×T,V)`: the class/vocabulary dimension is then unambiguously dimension 1 for `CrossEntropyLoss`.
+This is why the example first flattens `(B,T,N_vocab)` to `(B×T,N_vocab)`: the class/vocabulary dimension is then unambiguously dimension 1 for `CrossEntropyLoss`.
 
 ### A numerical edge case: stable log-softmax
 

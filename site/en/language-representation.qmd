@@ -23,7 +23,7 @@ revision_support:
   status: integrated_sufficient
   evidence:
     - anchor: revision-summary
-      note: "The recap distinguishes the ID, initial vector and contextualized state, then connects V, T, d_model, heads, MLP width and depth to interfaces and architectural changes."
+      note: "The recap distinguishes the ID, initial vector and contextualized state, then connects N_vocab, T, d_model, heads, MLP width and depth to interfaces and architectural changes."
 tags:
   - "type:concept-bridge"
   - "destination:understand"
@@ -156,30 +156,36 @@ Language must be represented by mathematical objects the network can transform a
 
 The path from text to logits can be summarized as a chain of interfaces. Each stage receives an object with a particular shape and produces another object. For a dense causal Transformer, with batch size $B$ and sequence length $T$, the usual dimensions are:
 
+**Notation.** We write $N_{\mathrm{vocab}}$ for the number of vocabulary tokens. This avoids confusing vocabulary cardinality with $V$, the Value activation in Q/K/V attention. Some technical pages retain $V$ as shorthand for vocabulary size; there it denotes a cardinality, never an attention activation.
+
+**Input assumption.** This map follows the project's reference GPT, where embedding width equals $d_{model}$. If an architecture uses a separate embedding width $d_{emb}$, a projection $d_{emb}\rightarrow d_{model}$ is needed before the first block.
+
 ```{mermaid}
 flowchart TD
     A["Raw text"] --> B["Tokenizer and vocabulary"]
     B --> C["Token IDs: (B, T)"]
-    D["Embedding table E: (V, d_model)"] --> E["Lookup E[IDs]: (B, T, d_model)"]
+    D["Embedding table E: (N_vocab, d_model)"] --> E["Lookup E[IDs]: (B, T, d_model)"]
     C --> E
     E --> F["Initial states: (B, T, d_model)"]
     P["Positional information"] --> F
     F --> G["N_layers Transformer blocks"]
     G --> H["Final states: (B, T, d_model)"]
-    W["LLM Lab GPT output head: W_head (V, d_model), b_head (V)"] --> I["Projection: X W_head^T + b_head"]
+    W["LLM Lab GPT output head: W_head (N_vocab, d_model), b_head (N_vocab)"] --> I["Projection: X W_head^T + b_head"]
     H --> I
-    I --> J["Logits: (B, T, V)"]
+    I --> J["Logits: (B, T, N_vocab)"]
 ```
 
 ::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Transformer model dimensions"}
 | Symbol | What it counts | Where it appears |
 |---|---|---|
-| $V$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
+| $N_{\mathrm{vocab}}$ | Number of tokens in the vocabulary | Valid IDs, rows of $E$, output classes |
 | $T$ | Number of sequence positions | Activation axes, attention, causal mask |
 | $d_{model}$ | Residual-stream width | Embeddings, hidden states, block interfaces |
-| $H_q$ | Number of query heads | Attention decomposition; Q dimension ([Q/K/V projections](queries-keys-values.qmd)) |
-| $H_{kv}$ | Number of key/value heads | K/V dimension; equal to $H_q$ in MHA and smaller in GQA/MQA ([Q/K/V projections](queries-keys-values.qmd), [GQA/MQA variants](queries-keys-values-advanced.qmd)) |
-| $d_{head}$ | Width of one head | Q, K, and V projections ([derivation and variants](queries-keys-values-advanced.qmd)) |
+| $H_q$ | Number of query heads | Attention decomposition and query axis |
+| $H_{kv}$ | Number of key/value heads | K and V axes; equal to $H_q$ in MHA, smaller in GQA/MQA |
+| $d_k$ | Per-head Query and Key vector width | Q/K projections and compatibility product $QK^\top$ |
+| $d_v$ | Per-head Value vector width | V projection and the width of each head output |
+| $d_{head}$ | Common shorthand when Q/K/V share one width | Then $d_k=d_v=d_{head}$; it is not suitable when these dimensions differ |
 | $d_{ff}$ | MLP intermediate width | Internal MLP activations |
 | $N_{layers}$ | Number of stacked blocks | Network depth, not an activation axis |
 :::
@@ -187,44 +193,84 @@ flowchart TD
 On a small screen, scroll horizontally to access every column.
 :::
 
-The following shapes distinguish query heads from key/value heads explicitly. Standard MHA uses the same number of each; GQA/MQA share keys and values across fewer heads.
+The following shapes make the head axes explicit and distinguish query/key width from value width. They use a common layout with batch, head, position, and feature axes; an implementation may store or temporarily merge some of these axes differently.
 
 ::: {.table-responsive role="region" tabindex="0" aria-label="Scrollable table: Tensor shapes across the computation"}
 | Stage | Typical shape | What the shape represents |
 |---|---:|---|
 | Token IDs | $(B,T)$ | One discrete identifier per position |
-| Embedding table $E$ | $(V,d_{model})$ | One learned row per ID |
+| Embedding table $E$ | $(N_{\mathrm{vocab}},d_{model})$ | One learned row per ID |
 | Lookup $E[IDs]$ | $(B,T,d_{model})$ | One vector of width $d_{model}$ per position |
-| Queries (MHA/GQA/MQA) | $(B,H_q,T,d_{head})$ | One query head per attention head |
-| Keys and values (MHA) | $(B,H_q,T,d_{head})$ | Standard MHA has as many K/V heads as query heads |
-| Keys and values (GQA/MQA) | $(B,H_{kv},T,d_{head})$ | Fewer K/V heads than query heads, with $H_{kv}<H_q$ |
+| Queries $Q$ | $(B,H_q,T,d_k)$ | $H_q$ query vectors per position |
+| Keys $K$ | $(B,H_{kv},T,d_k)$ | Keys shared across query groups in GQA/MQA |
+| Values $V$ | $(B,H_{kv},T,d_v)$ | Content associated with keys, shared according to the same groups |
+| Scores and weights $S,A$ | $(B,H_q,T,T)$ | One comparison and distribution over accessible positions per query head |
+| Per-head outputs $O$ | $(B,H_q,T,d_v)$ | One value aggregation per query head |
+| Concatenated heads | $(B,T,H_q d_v)$ | Juxtaposition of all query-head outputs |
+| Output projection $W_O$ | $(H_q d_v,d_{model})$ | Maps concatenated heads back to residual-stream width |
 | MLP intermediate activations | $(B,T,d_{ff})$ | Internal width of the nonlinear transformation |
 | Residual stream and final states | $(B,T,d_{model})$ | One constant-width representation per position |
-| LLM Lab GPT output head | $W_{head}:(V,d_{model}),\ b_{head}:(V)$ | Matrix separate from $E$ in the initialized model; bias added at each position |
-| Output projection | $(B,T,d_{model})\times(d_{model},V)+(V)\to(B,T,V)$ | Bias is broadcast across batch and sequence axes |
-| Logits | $(B,T,V)$ | One score for every candidate token at every position |
+| LLM Lab GPT output head | $W_{head}:(N_{\mathrm{vocab}},d_{model}),\ b_{head}:(N_{\mathrm{vocab}})$ | Matrix separate from $E$ in the initialized model; bias added at each position |
+| Output projection | $(B,T,d_{model})\times(d_{model},N_{\mathrm{vocab}})+(N_{\mathrm{vocab}})\to(B,T,N_{\mathrm{vocab}})$ | Bias is broadcast across batch and sequence axes |
+| Logits | $(B,T,N_{\mathrm{vocab}})$ | One score for every candidate token at every position |
 :::
 ::: {.table-scroll-hint}
 On a small screen, scroll horizontally to access every column.
 :::
 
-In standard MHA, $H_q=H_{kv}$ and $H_q \times d_{head}=d_{model}$. In GQA/MQA, the number of query heads remains $H_q$, but keys and values are shared across fewer heads: $H_{kv}<H_q$. The residual-stream width is generally determined by the query projections, so distinguish the number of Q heads from the number of K/V heads. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
+In standard MHA, $H_q=H_{kv}$ (often both are written $H$). A common configuration also chooses $d_k=d_v=d_{model}/H_q$, but this equality is an architectural convention, not a mathematical necessity. In GQA/MQA, $H_{kv}<H_q$: several query heads share key/value heads. The corresponding projection widths are $H_qd_k$ for Q, and $H_{kv}d_k$ and $H_{kv}d_v$ for K and V. After aggregation, concatenation has width $H_qd_v$; $W_O$ projects it to $d_{model}$ to restore the residual-stream width.
+
+A standard MLP maps each position from $d_{model}$ to $d_{ff}$, applies a nonlinearity, then maps back to $d_{model}$. Gated MLPs may use a different internal organization; $d_{ff}$ here denotes the conventional intermediate width. Positional mechanisms are also architecture-dependent: absolute position embeddings may be added to initial vectors, whereas RoPE acts on queries and keys inside attention. The diagram's positional connection to initial states is conceptual, not a claim that every architecture adds a vector at that point.
+
+### Logits feed three distinct uses
+
+The forward pass produces logits of shape $(B,T,N_{\mathrm{vocab}})$. This shared tensor can feed several operations that must not be conflated:
+
+- **Generation:** selecting the last-position logits, for example `logits[:, -1, :]`, gives $(B,N_{\mathrm{vocab}})$; the decoding rule then chooses an ID to append to the context.
+- **Scoring:** comparing logits with observed tokens yields their log-probabilities or a metric, without changing parameters.
+- **Training:** align logits with shifted targets of shape $(B,T)$, then keep only valid positions. This gives $(N_{valid},N_{\mathrm{vocab}})$ and $(N_{valid})$ for cross-entropy, which is usually reduced to a scalar.
+
+The loss gradient with respect to logits has shape $(N_{valid},N_{\mathrm{vocab}})$. It must then be backpropagated through the output head, blocks and embeddings to obtain parameter gradients, after which an optimizer applies the update. The project's NumPy loss primitive stops at the gradient with respect to logits: it does not yet perform this full backpropagation or update model parameters. See [input-target examples](training-examples.qmd), [cross-entropy](cross-entropy.qmd), and the G8 milestone status in the [Build path](build-path.qmd).
+
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Optional implementation reference"}
+
+### Map the symbols to the reference GPT configuration
+
+In the educational NumPy implementation, the `GPTConfig` fields give the abstract dimensions a concrete meaning:
+
+| Configuration field | Symbol | Contract in the code |
+|---|---|---|
+| `vocab_size` | $N_{\mathrm{vocab}}$ | Number of token-table rows and logits per position |
+| `context_length` | $T_{max}$ | Maximum number of positions; a pass uses $T\leq T_{max}$ |
+| `embedding_dim` | $d_{model}$ | Embedding and residual-stream width |
+| `num_heads` | $H$ | Shared number of Q, K and V heads: $H_q=H_{kv}=H$ |
+| `head_dim` (computed) | $d_{head}$ | $d_{model}/H$; in this code, $d_k=d_v=d_{head}$ |
+| `num_layers` | $N_{layers}$ | Number of stacked Transformer blocks |
+| `mlp_hidden_dim` | $d_{ff}$ | MLP intermediate width |
+
+The learned position table has shape $(T_{max},d_{model})$; it is sliced to the $T$ positions in the current pass and broadcast across the batch. The project's supplied GPT-2 Small configuration sets $N_{\mathrm{vocab}}=50\,257$, $T_{max}=1\,024$, $d_{model}=768$, $H=12$, $d_{head}=64$, $N_{layers}=12$, and $d_{ff}=3\,072$.
+
+**Boundary between the general model and the implementation.** The Q/K/V shapes above also describe MHA, GQA, and MQA variants. The reference NumPy code implements standard MHA, however: it requires one shared Q/K/V head count and one common head width $d_{head}$. GQA/MQA would require distinct K/V configuration and projections; they cannot be enabled by merely changing `num_heads`. See the [Transformer-block walkthrough](transformer-block-walkthrough.qmd#attention-variants).
+
+:::
 
 ### Why does the vocabulary axis disappear and then return?
 
-The embedding matrix has shape $E \in \mathbb{R}^{V \times d_{model}}$. Each token ID is used as a row index, so the lookup $E[IDs]$ produces a tensor of shape $(B,T,d_{model})$: one vector for each position in each sequence. The vocabulary is therefore not an activation axis carried through the Transformer blocks. It indexes the embedding table at the input; the blocks operate on the sequence of vectors, whose width is $d_{model}$.
+The embedding matrix has shape $E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d_{model}}$. Each token ID is used as a row index, so the lookup $E[IDs]$ produces a tensor of shape $(B,T,d_{model})$: one vector for each position in each sequence. The vocabulary is therefore not an activation axis carried through the Transformer blocks. It indexes the embedding table at the input; the blocks operate on the sequence of vectors, whose width is $d_{model}$.
 
-The LLM Lab educational GPT applies a separate output head, $W_{head}\in\mathbb{R}^{V\times d_{model}}$, and a bias $b_{head}\in\mathbb{R}^{V}$ after the final block: $Z=X_{final}W_{head}^{\top}+b_{head}$. The matrix product maps $(B,T,d_{model})\times(d_{model},V)$ to $(B,T,V)$, then the bias is broadcast across batch and sequence axes. The GPT-2 checkpoint loader copies the embedding-matrix values into the output head and initializes the bias to zero; the two arrays remain separate in memory. Other implementations may share weights directly or omit the bias.
+The LLM Lab educational GPT applies a separate output head, $W_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{model}}$, and a bias $b_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}}$ after the final block: $Z=X_{final}W_{head}^{\top}+b_{head}$. The matrix product maps $(B,T,d_{model})\times(d_{model},N_{\mathrm{vocab}})$ to $(B,T,N_{\mathrm{vocab}})$, then the bias is broadcast across batch and sequence axes. The GPT-2 checkpoint loader copies the embedding-matrix values into the output head and initializes the bias to zero; the two arrays remain separate in memory. Other implementations may share weights directly or omit the bias.
 
 The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters. Storage conventions may transpose the output matrix, so always state the orientation being used.
+
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Further reference: adapting an architecture"}
 
 ### If one component changes, what must be adapted?
 
 ```{mermaid}
 flowchart TD
-    T["Tokenizer rules"] --> V["Vocabulary and ID mapping"]
-    V --> E["Embedding-table rows"]
-    V --> O["Token-indexed output parameters"]
+    T["Tokenizer rules"] --> Nvocab["Vocabulary and ID mapping"]
+    Nvocab --> E["Embedding-table rows"]
+    Nvocab --> O["Token-indexed output parameters"]
     D["d_model"] --> E
     D --> A["Attention projections and residual stream"]
     D --> M["MLP interfaces"]
@@ -242,10 +288,10 @@ flowchart TD
 | Change | What must be adapted or checked | What can often remain unchanged |
 |---|---|---|
 | New tokenizer or segmentation | ID sequences, vocabulary, token-indexed parameters, and input/output correspondence; $T$ may also change for the same text | Internal block dimensions |
-| New vocabulary size $V$ | Number of rows in $E$, vocabulary dimension of the output head, possible biases, and metadata | $d_{model}$ and Transformer blocks |
+| New vocabulary size $N_{\mathrm{vocab}}$ | Number of rows in $E$, vocabulary dimension of the output head, possible biases, and metadata | $d_{model}$ and Transformer blocks |
 | ID permutation | Same permutation on embedding rows, token-indexed output parameters, and optimizer state | Internal Transformer computation |
 | New width $d_{model}$ | Embeddings, residual stream, attention projections, MLP, normalization, and output head | Vocabulary and tokenizer |
-| New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $V$ and usually block weight shapes |
+| New sequence length $T$ | Mask, positions, context limits, KV cache, and memory/compute budget | $N_{\mathrm{vocab}}$ and usually block weight shapes |
 | New $H_q$, $H_{kv}$, or $d_{ff}$ configuration | Attention projections, K/V sharing, or MLP intermediate dimensions | Tokenizer and vocabulary |
 | New number of blocks | Network depth and parameters of added blocks | External interface of existing blocks |
 
@@ -270,6 +316,8 @@ The internal Transformer-block parameters and positional parameters remain uncha
 
 ::: {.callout-important}
 **Reading criterion.** A bijective renumbering changes labels, not units or computation; a new segmentation changes the units and potentially the number of positions. The former can preserve the exact function if every token-indexed object is permuted consistently. The latter generally requires learned adaptation, not just reindexing.
+:::
+
 :::
 
 ## 7. Where the learning path goes next
