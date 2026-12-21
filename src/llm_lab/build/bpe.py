@@ -19,7 +19,7 @@ from typing import Self
 _PRETOKENIZER_PROFILE = "unicode-whitespace-runs-v1"
 _SCHEMA_VERSION = 1
 _BYTE_VOCAB_SIZE = 256
-_SEGMENT_PATTERN = re.compile(r"\\s+|\\S+")
+_SEGMENT_PATTERN = re.compile(r"\s+|\S+")
 
 
 def _merge_pair(sequence: list[int], pair: tuple[int, int], new_id: int) -> list[int]:
@@ -130,7 +130,7 @@ class ByteLevelBPE:
     def save(self, path: str | Path) -> None:
         """Persist the tokenizer configuration and ordered merge ranks as JSON."""
         Path(path).write_text(
-            json.dumps(self.to_dict(), ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(self.to_dict(), ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
