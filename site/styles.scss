@@ -3524,17 +3524,23 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
 }
 
 
-/* Q/K/V carry the stable semantic colors. Scores, weights and outputs stay neutral:
-   they are successive data objects, not additional semantic roles. */
+/* Q/K/V identify the three learned projection roles. S/A/O use a separate
+   result palette so the computational stages remain distinguishable. */
 :root {
-  --llm-attn-result-accent: #64748b;
-  --llm-attn-result: #334155;
-  --llm-attn-result-tint: #f1f5f9;
+  --llm-attn-score-accent: #6555A5;
+  --llm-attn-score: #4F3D91;
+  --llm-attn-score-tint: #D9D4F5;
+  --llm-attn-weight-accent: #087F70;
+  --llm-attn-weight: #00695C;
+  --llm-attn-weight-tint: #C9EEE5;
+  --llm-attn-output-accent: #DF8B67;
+  --llm-attn-output: #8F3F0F;
+  --llm-attn-output-tint: #FFE0CE;
 }
 
-.attn-score,
-.attn-weights,
-.attn-output { color: var(--llm-attn-result); }
+.attn-score { color: var(--llm-attn-score); }
+.attn-weights { color: var(--llm-attn-weight); }
+.attn-output { color: var(--llm-attn-output); }
 
 .attention-object-legend {
   display: flex;
@@ -3547,35 +3553,58 @@ html[lang^="en"] .next-token-explorer [lang="fr"],
   gap: .12rem;
   min-width: 8.5rem;
   padding: .45rem .7rem;
-  border: 1px solid var(--llm-attn-result-accent);
+  border: 1px solid currentColor;
   border-left-width: 4px;
   border-radius: .45rem;
-  background: var(--llm-attn-result-tint);
-  color: var(--llm-attn-result);
   line-height: 1.35;
 }
 .attention-object-legend__item small {
   color: #475569;
   font-size: .76rem;
 }
-
-.meta-flow__result.attn-result--scores,
-.meta-flow__result.attn-result--weights,
-.meta-flow__result.attn-result--output {
-  border-color: var(--llm-attn-result-accent);
-  background: var(--llm-attn-result-tint);
-  color: var(--llm-attn-result);
+.attention-object-legend__item.attn-score {
+  border-color: var(--llm-attn-score-accent);
+  background: var(--llm-attn-score-tint);
 }
-.meta-flow__result.attn-result--scores strong,
-.meta-flow__result.attn-result--weights strong,
-.meta-flow__result.attn-result--output strong { color: var(--llm-attn-result); }
+.attention-object-legend__item.attn-weights {
+  border-color: var(--llm-attn-weight-accent);
+  background: var(--llm-attn-weight-tint);
+}
+.attention-object-legend__item.attn-output {
+  border-color: var(--llm-attn-output-accent);
+  background: var(--llm-attn-output-tint);
+}
 
-.pipeline-stepper .step-item.attn-step--scores,
-.pipeline-stepper .step-item.attn-step--weights,
+.meta-flow__result.attn-result--scores {
+  border-color: var(--llm-attn-score-accent);
+  background: var(--llm-attn-score-tint);
+}
+.meta-flow__result.attn-result--scores strong { color: var(--llm-attn-score); }
+.meta-flow__result.attn-result--weights {
+  border-color: var(--llm-attn-weight-accent);
+  background: var(--llm-attn-weight-tint);
+}
+.meta-flow__result.attn-result--weights strong { color: var(--llm-attn-weight); }
+.meta-flow__result.attn-result--output {
+  border-color: var(--llm-attn-output-accent);
+  background: var(--llm-attn-output-tint);
+}
+.meta-flow__result.attn-result--output strong { color: var(--llm-attn-output); }
+
+.pipeline-stepper .step-item.attn-step--scores {
+  border-color: var(--llm-attn-score-accent);
+  background: var(--llm-attn-score-tint);
+  color: var(--llm-attn-score);
+}
+.pipeline-stepper .step-item.attn-step--weights {
+  border-color: var(--llm-attn-weight-accent);
+  background: var(--llm-attn-weight-tint);
+  color: var(--llm-attn-weight);
+}
 .pipeline-stepper .step-item.attn-step--output {
-  border-color: var(--llm-attn-result-accent);
-  background: var(--llm-attn-result-tint);
-  color: var(--llm-attn-result);
+  border-color: var(--llm-attn-output-accent);
+  background: var(--llm-attn-output-tint);
+  color: var(--llm-attn-output);
 }
 
 @media (max-width: 600px) {

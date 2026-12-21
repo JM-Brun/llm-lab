@@ -113,7 +113,7 @@ In a classic MLP, one projection temporarily widens the representation from \(d_
 
 [The deeper lesson explains why these choices are useful, their costs, and their variants](contextualized-representations-advanced.qmd#mlp-positionwise).
 
-### What does “multi-head” mean?
+### What does “multi-head” mean? {#multi-head-attention}
 
 A head is one instance of the attention computation with its own learned projections. Starting from the same input states $X$, each head $h$ builds its queries, keys, and values, then computes its own aggregation:
 

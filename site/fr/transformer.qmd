@@ -113,7 +113,7 @@ Dans le MLP classique, une projection élargit temporairement la représentation
 
 [La page d'approfondissement explique pourquoi ces choix sont utiles, leurs coûts et leurs variantes](contextualized-representations-advanced.qmd#mlp-positionwise).
 
-### Que signifie « multi-têtes » ?
+### Que signifie « multi-têtes » ? {#multi-head-attention}
 
 Une tête est une instance du calcul d'attention avec ses propres projections apprises. À partir du même état d'entrée $X$, chaque tête $h$ construit ses requêtes, clés et valeurs, puis calcule sa propre agrégation :
 

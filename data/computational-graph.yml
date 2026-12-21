@@ -116,8 +116,8 @@ nodes:
     role: parameters
     labels: {fr: "Poids de projection W_Q", en: "Q projection weights W_Q"}
     descriptions:
-      fr: "Matrice apprise appliquée aux états d'entrée du bloc pour calculer les requêtes Q ; partagée entre les positions d'un bloc."
-      en: "Learned matrix applied to block input states to compute queries Q; shared across positions within a block."
+      fr: "Matrice apprise W_Q de forme d_model×d_k pour une tête standard ; appliquée aux états d'entrée du bloc et réutilisée à toutes ses positions. C'est un paramètre, distinct des activations Q produites par la projection."
+      en: "Learned W_Q matrix of shape d_model×d_k for one standard head; applied to block input states and reused at every position. It is a parameter, distinct from the Q activations produced by the projection."
     branches: [shared-prediction, transformer-block, training]
     resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: key-projection-weights
@@ -125,8 +125,8 @@ nodes:
     role: parameters
     labels: {fr: "Poids de projection W_K", en: "K projection weights W_K"}
     descriptions:
-      fr: "Matrice apprise appliquée aux états d'entrée du bloc pour calculer les clés K ; propre au bloc et partagée entre ses positions."
-      en: "Learned matrix applied to block input states to compute keys K; specific to the block and shared across its positions."
+      fr: "Matrice apprise W_K de forme d_model×d_k pour une tête standard ; propre au bloc et réutilisée à toutes ses positions. C'est un paramètre, distinct des activations K produites par la projection."
+      en: "Learned W_K matrix of shape d_model×d_k for one standard head; specific to the block and reused at every position. It is a parameter, distinct from the K activations produced by the projection."
     branches: [shared-prediction, transformer-block, training]
     resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: value-projection-weights
@@ -134,8 +134,8 @@ nodes:
     role: parameters
     labels: {fr: "Poids de projection W_V", en: "V projection weights W_V"}
     descriptions:
-      fr: "Matrice apprise appliquée aux états d'entrée du bloc pour calculer les valeurs V ; propre au bloc et partagée entre ses positions."
-      en: "Learned matrix applied to block input states to compute values V; specific to the block and shared across its positions."
+      fr: "Matrice apprise W_V de forme d_model×d_v pour une tête standard ; propre au bloc et réutilisée à toutes ses positions. C'est un paramètre, distinct des activations V produites par la projection."
+      en: "Learned W_V matrix of shape d_model×d_v for one standard head; specific to the block and reused at every position. It is a parameter, distinct from the V activations produced by the projection."
     branches: [shared-prediction, transformer-block, training]
     resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: embedding-lookup
@@ -206,8 +206,8 @@ nodes:
     role: attention
     labels: {fr: "Requêtes Q", en: "Queries Q"}
     descriptions:
-      fr: "Vecteurs utilisés pour calculer la compatibilité avec les clés."
-      en: "Vectors used to compute compatibility with keys."
+      fr: "Activations de forme T×d_k pour une tête ; une ligne par position. Elles sont calculées à partir de l'entrée du bloc et de W_Q, et non stockées comme paramètres."
+      en: "Activations of shape T×d_k for one head, with one row per position. They are computed from the block input and W_Q, not stored as parameters."
     branches: [shared-prediction, transformer-block]
     resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: key-projection
@@ -224,8 +224,8 @@ nodes:
     role: attention
     labels: {fr: "Clés K", en: "Keys K"}
     descriptions:
-      fr: "Vecteurs adressables par les requêtes des positions."
-      en: "Vectors addressable by the positions' queries."
+      fr: "Activations de forme T×d_k pour une tête ; une ligne par position. Elles sont calculées à partir de l'entrée du bloc et de W_K, et fournissent les vecteurs comparés aux requêtes."
+      en: "Activations of shape T×d_k for one head, with one row per position. They are computed from the block input and W_K and provide the vectors compared with queries."
     branches: [shared-prediction, transformer-block]
     resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: value-projection
@@ -242,8 +242,8 @@ nodes:
     role: attention
     labels: {fr: "Valeurs V", en: "Values V"}
     descriptions:
-      fr: "Vecteurs dont les contributions sont agrégées par les poids d'attention."
-      en: "Vectors whose contributions are aggregated by attention weights."
+      fr: "Activations de forme T×d_v pour une tête ; une ligne par position. Elles sont calculées à partir de l'entrée du bloc et de W_V, puis agrégées selon les poids d'attention."
+      en: "Activations of shape T×d_v for one head, with one row per position. They are computed from the block input and W_V, then aggregated according to attention weights."
     branches: [shared-prediction, transformer-block]
     resources: [fr/queries-keys-values, en/queries-keys-values]
   - id: attention-score-computation
@@ -251,8 +251,8 @@ nodes:
     role: attention
     labels: {fr: "Calcul des scores d'attention", en: "Attention-score computation"}
     descriptions:
-      fr: "Calcule les compatibilités entre requêtes et clés, avec mise à l'échelle selon l'architecture."
-      en: "Computes query-key compatibility scores, with scaling according to the architecture."
+      fr: "Calcule les compatibilités entre Q et K. Pour l'attention à produit scalaire mise à l'échelle standard, S=QKᵀ/√d_k et S a la forme T×T pour une tête."
+      en: "Computes compatibility between Q and K. For standard scaled dot-product attention, S=QKᵀ/√d_k and S has shape T×T for one head."
     branches: [shared-prediction, transformer-block]
     resources: [fr/scaled-dot-product-attention, en/scaled-dot-product-attention]
   - id: attention-scores
@@ -296,8 +296,8 @@ nodes:
     role: attention
     labels: {fr: "Poids d'attention", en: "Attention weights"}
     descriptions:
-      fr: "Poids normalisés qui règlent la contribution des valeurs."
-      en: "Normalized weights that determine the contribution of values."
+      fr: "Activations de forme T×T pour une tête ; chaque ligne est normalisée sur les positions accessibles et règle la contribution des valeurs V correspondantes."
+      en: "Activations of shape T×T for one head; each row is normalized over accessible positions and determines the contribution of the corresponding V values."
     branches: [shared-prediction, transformer-block]
     resources: [fr/scaled-dot-product-attention, en/scaled-dot-product-attention]
   - id: value-aggregation
@@ -314,8 +314,8 @@ nodes:
     role: attention
     labels: {fr: "Sortie d'attention", en: "Attention output"}
     descriptions:
-      fr: "Résultat de l'agrégation des valeurs."
-      en: "Result of value aggregation."
+      fr: "Sortie de l'agrégation d'une tête, O=AV, de forme T×d_v ; la concaténation multi-tête et la projection W_O interviennent ensuite."
+      en: "Single-head aggregation output O=AV of shape T×d_v; multi-head concatenation and the W_O projection follow."
     branches: [shared-prediction, transformer-block]
     resources: [fr/transformer-block-walkthrough, en/transformer-block-walkthrough]
   - id: attention-output-projection
