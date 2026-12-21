@@ -112,8 +112,15 @@ def test_invalid_token_ids_and_serialized_merges_are_rejected() -> None:
         )
 
 
-
 def test_split_aware_training_ignores_validation_and_test_text() -> None:
+    texts = [
+        "aaaa aaaa",
+        "validation-only-zzzz",
+        "test-only-yyyy",
+        "more-validation",
+        "more-test",
+        "train-repeat-aaaa",
+    ]
     documents = [
         CorpusDocument(
             document_id=f"doc-{index}",
@@ -124,16 +131,7 @@ def test_split_aware_training_ignores_validation_and_test_text() -> None:
             group_id=f"group-{index}",
             text=text,
         )
-        for index, text in enumerate(
-            [
-                "aaaa aaaa",
-                "validation-only-zzzz",
-                "test-only-yyyy",
-                "more-validation",
-                "more-test",
-                "train-repeat-aaaa",
-            ]
-        )
+        for index, text in enumerate(texts)
     ]
     first_split = split_corpus(documents, seed="no-leakage")
     train_texts = [document.text for document in first_split.train]
@@ -145,7 +143,11 @@ def test_split_aware_training_ignores_validation_and_test_text() -> None:
             licence_status=document.licence_status,
             language=document.language,
             group_id=document.group_id,
-            text=(\n                document.text\n                if document in first_split.train\n                else f"held-out-changed-{document.document_id}"\n            ),
+            text=(
+                document.text
+                if document in first_split.train
+                else f"held-out-changed-{document.document_id}"
+            ),
         )
         for document in documents
     ]
