@@ -197,7 +197,7 @@ The shape journey, line by line:
 
 `num_parameters` walks **every array** instead of applying a formula. The test compares the result to an independent count derived from the configuration — per block:
 
-- 4 `(d, d)` matrices and their biases (Q, K, N_vocab, O);
+- 4 `(d, d)` matrices and their biases (Q, K, V, O);
 - the MLP: `(hidden, d)`, `(d, hidden)` and their biases;
 - 2 layer-norm parameter pairs.
 
