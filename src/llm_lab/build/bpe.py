@@ -226,3 +226,23 @@ def train_byte_level_bpe(
         merges.append(best_pair)
 
     return ByteLevelBPE(tuple(merges))
+
+
+
+def train_byte_level_bpe_from_split(
+    corpus_split: CorpusSplit,
+    *,
+    vocab_size: int,
+    min_frequency: int = 2,
+) -> ByteLevelBPE:
+    """Train only from the training partition of a prepared corpus split.
+
+    Validation and test documents are deliberately not read by this helper.
+    """
+    if not isinstance(corpus_split, CorpusSplit):
+        raise TypeError("corpus_split must be a CorpusSplit")
+    return train_byte_level_bpe(
+        (document.text for document in corpus_split.train),
+        vocab_size=vocab_size,
+        min_frequency=min_frequency,
+    )
