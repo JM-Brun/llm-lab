@@ -197,7 +197,7 @@ Le voyage des formes, ligne par ligne :
 
 `num_parameters` parcourt **chaque tableau** au lieu d'appliquer une formule. Le test compare le résultat à un décompte indépendant dérivé de la configuration — pour un bloc :
 
-- 4 matrices `(d, d)` et leurs biais (Q, K, N_vocab, O) ;
+- 4 matrices `(d, d)` et leurs biais (Q, K, V, O) ;
 - le MLP : `(hidden, d)`, `(d, hidden)` et leurs biais ;
 - 2 paires de paramètres de normalisation.
 
