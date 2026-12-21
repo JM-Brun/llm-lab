@@ -230,7 +230,6 @@ def train_byte_level_bpe(
     return ByteLevelBPE(tuple(merges))
 
 
-
 def train_byte_level_bpe_from_split(
     corpus_split: CorpusSplit,
     *,
