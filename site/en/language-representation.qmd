@@ -269,8 +269,8 @@ The two ends must use the same ID dictionary: ID $i$ selects the embedding for t
 ```{mermaid}
 flowchart TD
     T["Tokenizer rules"] --> Nvocab["Vocabulary and ID mapping"]
-    N_{\mathrm{vocab}} --> E["Embedding-table rows"]
-    N_{\mathrm{vocab}} --> O["Token-indexed output parameters"]
+    Nvocab --> E["Embedding-table rows"]
+    Nvocab --> O["Token-indexed output parameters"]
     D["d_model"] --> E
     D --> A["Attention projections and residual stream"]
     D --> M["MLP interfaces"]
