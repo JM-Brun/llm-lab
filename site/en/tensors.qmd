@@ -73,9 +73,9 @@ Vocabulary size $N_{\mathrm{vocab}}$ and embedding dimension $d$ are separate de
 
 **A hand-checkable scale estimate:** with $N_{\mathrm{vocab}}=50\,000$ tokens and $d=768$, the table contains $50\,000\times768=38\,400\,000$ parameters. At 32-bit precision, the weights alone occupy about 153.6 MB in decimal units (or 146.5 MiB), excluding gradients, optimizer states, and other parameters. This estimates the table's cost; it does not describe a particular model.
 - If the output projection has a separate weight matrix, it typically adds $dV$ parameters, possibly plus a bias. Some models share input and output weights (*weight tying*), so check the architecture before counting both matrices.
-- IDs and their associated weights are coupled. Changing the vocabulary, ID assignments, or $N_{\\mathrm{vocab}}$ requires an explicit adaptation or retraining strategy; it is not a neutral substitution.
+- IDs and their associated weights are coupled. Changing the vocabulary, ID assignments, or $N_{\mathrm{vocab}}$ requires an explicit adaptation or retraining strategy; it is not a neutral substitution.
 
-At each position, the output distribution generally has $N_{\\mathrm{vocab}}$ logits; the [logits](logits.qmd) page covers output scores in more depth. This section hosts, in the advanced route, the detailed parameter accounting whose conceptual role is presented in [the embedding space](embedding-space.qmd).
+At each position, the output distribution generally has $N_{\mathrm{vocab}}$ logits; the [logits](logits.qmd) page covers output scores in more depth. This section hosts, in the advanced route, the detailed parameter accounting whose conceptual role is presented in [the embedding space](embedding-space.qmd).
 
 ## Reading projection dimensions
 
@@ -108,7 +108,7 @@ The term *width* is sometimes used for a different internal dimension; always ch
 A shape gives axis sizes, not semantics. Two tensors with shape $(B,T,D)$ can represent different objects.
 
 - **Linear projection:** typically transforms the final feature axis, for example $(B,T,D)\to(B,T,N_{\mathrm{vocab}})$ to produce logits.
-- **Softmax:** for a distribution over the vocabulary, normalization must operate on axis $N_{\\mathrm{vocab}}$, not axis $T$.
+- **Softmax:** for a distribution over the vocabulary, normalization must operate on axis $N_{\mathrm{vocab}}$, not axis $T$.
 - **Attention:** scores relate query and key positions; the causal mask must prevent access to future positions.
 - **Loss:** logits and labels must align on positions and the expected target token.
 - **Reduction:** a mean over valid tokens is not equivalent to a mean over the batch or all positions including padding.
@@ -124,13 +124,13 @@ position 1 : [0, 1, 2]
 shape       : (B=1, T=2, N_vocab=3)
 ```
 
-At each position, we want a distribution over **candidate tokens**. Softmax must therefore operate on axis $N_{\\mathrm{vocab}}$, the final axis in this convention:
+At each position, we want a distribution over **candidate tokens**. Softmax must therefore operate on axis $N_{\mathrm{vocab}}$, the final axis in this convention:
 
 ```python
 probs = logits.softmax(dim=-1)  # normalize the 3 tokens at each position
 ```
 
-The probabilities sum to 1 over $N_{\\mathrm{vocab}}$ at each position. For these logits, the rows are approximately `[0.665, 0.245, 0.090]` and `[0.090, 0.245, 0.665]`.
+The probabilities sum to 1 over $N_{\mathrm{vocab}}$ at each position. For these logits, the rows are approximately `[0.665, 0.245, 0.090]` and `[0.090, 0.245, 0.665]`.
 
 By contrast:
 
@@ -173,7 +173,7 @@ The assertions make the intended semantics explicit. They are a compact teaching
 
 ## Reading dimensions in an example
 
-For $B=2$, $T=4$, and $D=8$, hidden states have shape $(2,4,8)$. A projection to a vocabulary of $N_{\\mathrm{vocab}}=1000$ tokens produces logits of shape $(2,4,1000)$. The final axis corresponds to candidate tokens; each batch-position pair therefore has a distribution after softmax over that axis.
+For $B=2$, $T=4$, and $D=8$, hidden states have shape $(2,4,8)$. A projection to a vocabulary of $N_{\mathrm{vocab}}=1000$ tokens produces logits of shape $(2,4,1000)$. The final axis corresponds to candidate tokens; each batch-position pair therefore has a distribution after softmax over that axis.
 
 Shape compatibility does not guarantee that the projection, mask, causal shift, or reduction is correct. Axis meaning and target semantics must also be checked.
 
