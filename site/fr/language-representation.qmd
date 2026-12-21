@@ -263,8 +263,8 @@ Les deux extrémités doivent respecter le même dictionnaire d'IDs : l'ID $i$ s
 ```{mermaid}
 flowchart TD
     T["Règles du tokenizer"] --> Nvocab["Vocabulaire et mapping des IDs"]
-    N_{\mathrm{vocab}} --> E["Lignes de la table E"]
-    N_{\mathrm{vocab}} --> O["Paramètres de sortie indexés par token"]
+    Nvocab --> E["Lignes de la table E"]
+    Nvocab --> O["Paramètres de sortie indexés par token"]
     D["d_model"] --> E
     D --> A["Projections d'attention et flux résiduel"]
     D --> M["Interfaces du MLP"]
