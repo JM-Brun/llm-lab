@@ -228,6 +228,8 @@ La passe avant produit des logits de forme $(B,T,N_{\\mathrm{vocab}})$. Ce tense
 
 Le gradient de cette loss par rapport aux logits a la forme $(N_{valid},N_{\\mathrm{vocab}})$. Il faut ensuite le rétropropager à travers la tête de sortie, les blocs et les embeddings pour obtenir les gradients des paramètres, puis appliquer un optimiseur. La primitive NumPy de loss du projet s'arrête au gradient par rapport aux logits : elle ne réalise pas encore cette rétropropagation complète ni la mise à jour des paramètres. Voir [exemples entrée-cible](training-examples.qmd), [cross-entropie](cross-entropy.qmd) et l'état du jalon G8 dans le [parcours Build](build-path.qmd).
 
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Référence de mise en œuvre (facultative)"}
+
 ### Relier les symboles à la configuration GPT de référence
 
 Dans l'implémentation pédagogique NumPy, les champs de `GPTConfig` donnent un sens concret aux dimensions abstraites :
@@ -246,11 +248,15 @@ La table de positions apprise a la forme $(T_{max},d_{model})$ ; elle est tronqu
 
 **Frontière entre modèle général et implémentation.** Les formes Q/K/V précédentes décrivent aussi les variantes MHA, GQA et MQA. Le code NumPy de référence implémente toutefois une MHA standard : il impose un nombre commun de têtes Q/K/V et une largeur commune $d_{head}$. GQA/MQA nécessiteraient une configuration et des projections K/V distinctes ; elles ne sont pas activées par un simple changement de `num_heads`. Voir la [visite guidée du bloc Transformer](transformer-block-walkthrough.qmd#attention-variants).
 
+:::
+
 ### Pourquoi l'axe du vocabulaire disparaît-il puis réapparaît-il ?
 
 La matrice d'embeddings a la forme $E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d_{model}}$. Le lookup utilise chaque ID comme indice de ligne et produit un tenseur $(B,T,d_{model})$. Le vocabulaire n'est donc pas un axe des activations qui traversent les blocs Transformer. Après le dernier bloc, le GPT pédagogique de LLM Lab applique une tête de sortie distincte, $W_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{model}}$, et un biais $b_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}}$ : $Z=X_{final}W_{head}^{\top}+b_{head}$. La multiplication donne $(B,T,d_{model})\times(d_{model},N_{\mathrm{vocab}})$, puis le biais est diffusé sur les axes batch et séquence pour obtenir $(B,T,N_{\mathrm{vocab}})$. Le chargeur du checkpoint GPT-2 copie les valeurs de la matrice d'embeddings dans la tête de sortie et initialise le biais à zéro ; les deux tableaux restent distincts en mémoire. D'autres implémentations peuvent partager directement les poids ou omettre le biais.
 
 Les deux extrémités doivent respecter le même dictionnaire d'IDs : l'ID $i$ sélectionne l'embedding du token $i$ à l'entrée et le logit $i$ évalue ce même token à la sortie. Si les poids sont liés (*weight tying*), la tête de sortie réutilise la matrice d'embeddings transposée ; sinon, elle possède ses propres paramètres indexés par le vocabulaire. Les conventions de stockage peuvent transposer la matrice de sortie : il faut toujours préciser l'orientation utilisée.
+
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Pour aller plus loin : adapter une architecture"}
 
 ### Si l'on change un élément, que faut-il adapter ?
 
@@ -304,6 +310,8 @@ Les paramètres internes des blocs Transformer et les positions ne changent pas.
 
 ::: {.callout-important}
 **Critère de lecture.** Une renumérotation bijective change les étiquettes, pas les unités ni le calcul ; une nouvelle segmentation change les unités et potentiellement le nombre de positions. La première peut préserver exactement la fonction si tous les objets indexés par token sont permutés de façon cohérente. La seconde demande généralement une adaptation apprise, pas un simple réindexage.
+:::
+
 :::
 
 ## 7. La suite du parcours
