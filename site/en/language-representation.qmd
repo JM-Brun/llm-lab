@@ -232,6 +232,8 @@ The forward pass produces logits of shape $(B,T,N_{\\mathrm{vocab}})$. This shar
 
 The loss gradient with respect to logits has shape $(N_{valid},N_{\\mathrm{vocab}})$. It must then be backpropagated through the output head, blocks and embeddings to obtain parameter gradients, after which an optimizer applies the update. The project's NumPy loss primitive stops at the gradient with respect to logits: it does not yet perform this full backpropagation or update model parameters. See [input-target examples](training-examples.qmd), [cross-entropy](cross-entropy.qmd), and the G8 milestone status in the [Build path](build-path.qmd).
 
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Optional implementation reference"}
+
 ### Map the symbols to the reference GPT configuration
 
 In the educational NumPy implementation, the `GPTConfig` fields give the abstract dimensions a concrete meaning:
@@ -250,6 +252,8 @@ The learned position table has shape $(T_{max},d_{model})$; it is sliced to the 
 
 **Boundary between the general model and the implementation.** The Q/K/V shapes above also describe MHA, GQA, and MQA variants. The reference NumPy code implements standard MHA, however: it requires one shared Q/K/V head count and one common head width $d_{head}$. GQA/MQA would require distinct K/V configuration and projections; they cannot be enabled by merely changing `num_heads`. See the [Transformer-block walkthrough](transformer-block-walkthrough.qmd#attention-variants).
 
+:::
+
 ### Why does the vocabulary axis disappear and then return?
 
 The embedding matrix has shape $E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d_{model}}$. Each token ID is used as a row index, so the lookup $E[IDs]$ produces a tensor of shape $(B,T,d_{model})$: one vector for each position in each sequence. The vocabulary is therefore not an activation axis carried through the Transformer blocks. It indexes the embedding table at the input; the blocks operate on the sequence of vectors, whose width is $d_{model}$.
@@ -257,6 +261,8 @@ The embedding matrix has shape $E \in \mathbb{R}^{N_{\mathrm{vocab}} \times d_{m
 The LLM Lab educational GPT applies a separate output head, $W_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}\times d_{model}}$, and a bias $b_{head}\in\mathbb{R}^{N_{\mathrm{vocab}}}$ after the final block: $Z=X_{final}W_{head}^{\top}+b_{head}$. The matrix product maps $(B,T,d_{model})\times(d_{model},N_{\mathrm{vocab}})$ to $(B,T,N_{\mathrm{vocab}})$, then the bias is broadcast across batch and sequence axes. The GPT-2 checkpoint loader copies the embedding-matrix values into the output head and initializes the bias to zero; the two arrays remain separate in memory. Other implementations may share weights directly or omit the bias.
 
 The two ends must use the same ID dictionary: ID $i$ selects the embedding for token $i$ at the input and logit $i$ scores that same token at the output. With *weight tying*, the output head reuses the transposed embedding matrix; otherwise, it has its own vocabulary-indexed parameters. Storage conventions may transpose the output matrix, so always state the orientation being used.
+
+::: {.callout-note collapse="true" data-reading-time="exclude" title="Further reference: adapting an architecture"}
 
 ### If one component changes, what must be adapted?
 
@@ -310,6 +316,8 @@ The internal Transformer-block parameters and positional parameters remain uncha
 
 ::: {.callout-important}
 **Reading criterion.** A bijective renumbering changes labels, not units or computation; a new segmentation changes the units and potentially the number of positions. The former can preserve the exact function if every token-indexed object is permuted consistently. The latter generally requires learned adaptation, not just reindexing.
+:::
+
 :::
 
 ## 7. Where the learning path goes next
