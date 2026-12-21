@@ -125,7 +125,14 @@ def test_split_aware_training_ignores_validation_and_test_text() -> None:
             text=text,
         )
         for index, text in enumerate(
-            ["aaaa aaaa", "validation-only-zzzz", "test-only-yyyy", "more-validation", "more-test", "train-repeat-aaaa"]
+            [
+                "aaaa aaaa",
+                "validation-only-zzzz",
+                "test-only-yyyy",
+                "more-validation",
+                "more-test",
+                "train-repeat-aaaa",
+            ]
         )
     ]
     first_split = split_corpus(documents, seed="no-leakage")
