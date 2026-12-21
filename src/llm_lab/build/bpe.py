@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Self
 
+from llm_lab.build.corpus import CorpusSplit
+
 _PRETOKENIZER_PROFILE = "unicode-whitespace-runs-v1"
 _SCHEMA_VERSION = 1
 _BYTE_VOCAB_SIZE = 256
