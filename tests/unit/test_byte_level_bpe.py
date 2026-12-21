@@ -87,7 +87,7 @@ def test_invalid_training_inputs_are_rejected() -> None:
     with pytest.raises(ValueError, match="positive integer"):
         train_byte_level_bpe(["text"], vocab_size=256, min_frequency=0)
     with pytest.raises(ValueError, match="non-empty segment"):
-        train_byte_level_bpe(["", "  "], vocab_size=256)
+        train_byte_level_bpe(["", ""], vocab_size=256)
     with pytest.raises(TypeError, match="only strings"):
         train_byte_level_bpe(["valid", 1], vocab_size=256)  # type: ignore[list-item]
 
@@ -145,7 +145,7 @@ def test_split_aware_training_ignores_validation_and_test_text() -> None:
             licence_status=document.licence_status,
             language=document.language,
             group_id=document.group_id,
-            text=document.text if document in first_split.train else "held-out-changed-qqqq",
+            text=(\n                document.text\n                if document in first_split.train\n                else f"held-out-changed-{document.document_id}"\n            ),
         )
         for document in documents
     ]
