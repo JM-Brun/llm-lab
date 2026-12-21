@@ -4,7 +4,12 @@ import json
 
 import pytest
 
-from llm_lab.build.bpe import ByteLevelBPE, train_byte_level_bpe
+from llm_lab.build.bpe import (
+    ByteLevelBPE,
+    train_byte_level_bpe,
+    train_byte_level_bpe_from_split,
+)
+from llm_lab.build.corpus import CorpusDocument, split_corpus
 
 
 def test_training_is_deterministic_and_uses_lexical_tie_breaking() -> None:
@@ -105,3 +110,42 @@ def test_invalid_token_ids_and_serialized_merges_are_rejected() -> None:
                 "special_tokens": ["<|endoftext|>"],
             }
         )
+
+
+
+def test_split_aware_training_ignores_validation_and_test_text() -> None:
+    documents = [
+        CorpusDocument(
+            document_id=f"doc-{index}",
+            source_id=f"source-{index}",
+            provenance_uri=f"https://example.org/{index}",
+            licence_status="unknown",
+            language="en",
+            group_id=f"group-{index}",
+            text=text,
+        )
+        for index, text in enumerate(
+            ["aaaa aaaa", "validation-only-zzzz", "test-only-yyyy", "more-validation", "more-test", "train-repeat-aaaa"]
+        )
+    ]
+    first_split = split_corpus(documents, seed="no-leakage")
+    train_texts = [document.text for document in first_split.train]
+    changed_held_out = [
+        CorpusDocument(
+            document_id=document.document_id,
+            source_id=document.source_id,
+            provenance_uri=document.provenance_uri,
+            licence_status=document.licence_status,
+            language=document.language,
+            group_id=document.group_id,
+            text=document.text if document in first_split.train else "held-out-changed-qqqq",
+        )
+        for document in documents
+    ]
+    second_split = split_corpus(changed_held_out, seed="no-leakage")
+
+    first = train_byte_level_bpe_from_split(first_split, vocab_size=270, min_frequency=1)
+    second = train_byte_level_bpe_from_split(second_split, vocab_size=270, min_frequency=1)
+
+    assert train_texts == [document.text for document in second_split.train]
+    assert first.merges == second.merges
