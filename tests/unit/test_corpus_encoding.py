@@ -125,7 +125,7 @@ def test_encoded_artifact_save_load_round_trip(tmp_path) -> None:
     restored = EncodedCorpusSplit.load(artifact_path)
 
     assert restored == encoded
-    assert artifact_path.read_text(encoding="utf-8").endswith("\\n")
+    assert artifact_path.read_text(encoding="utf-8").endswith("\n")
     assert "train text repeated" not in artifact_path.read_text(encoding="utf-8")
 
 
