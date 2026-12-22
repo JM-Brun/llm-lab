@@ -128,7 +128,7 @@ Le budget total dépend aussi des composants hors bloc. Par exemple, une table d
 
 Enfin, la part élevée du MLP ne signifie pas que LoRA y est nécessairement appliqué, ni qu'il réduit automatiquement les poids de base. Le nombre de paramètres d'adaptateur dépend des modules ciblés ; la quantification, elle, vise à réduire la représentation mémoire des poids concernés.
 
-Enfin, Geva et al. (2021) proposent une lecture des FFN comme mémoires clé-valeur, étayée par des analyses de modèles étudiés : c'est une grille d'interprétation empirique utile, pas la définition du MLP ni la preuve que chaque neurone stocke un fait isolé.
+Geva et al. (2021) proposent également une lecture des FFN comme mémoires clé-valeur, étayée par des analyses de modèles étudiés : c'est une grille d'interprétation empirique utile, pas la définition du MLP ni la preuve que chaque neurone stocke un fait isolé.
 
 Références : [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
 
