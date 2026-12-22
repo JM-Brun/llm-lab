@@ -50,9 +50,7 @@ def test_encoding_preserves_partitions_and_document_boundaries() -> None:
     assert [item.document_id for item in encoded.validation] == [
         item.document_id for item in corpus.validation
     ]
-    assert [item.document_id for item in encoded.test] == [
-        item.document_id for item in corpus.test
-    ]
+    assert [item.document_id for item in encoded.test] == [item.document_id for item in corpus.test]
     for split_name in ("train", "validation", "test"):
         source_documents = getattr(corpus, split_name)
         encoded_documents = getattr(encoded, split_name)
