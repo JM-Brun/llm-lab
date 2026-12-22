@@ -1,4 +1,4 @@
-"""Apply a frozen tokenizer to a prepared corpus without losing split boundaries.
+"""Apply and persist a frozen tokenizer over a prepared corpus split.
 
 The encoded representation is the hand-off from G1b to G2: it keeps each
 document separate, preserves its train/validation/test assignment, and
@@ -9,12 +9,20 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Self
 
 from llm_lab.build.bpe import ByteLevelBPE
 from llm_lab.build.corpus import CorpusDocument, CorpusSplit
 
 _SCHEMA_VERSION = 1
+_BOUNDARY_POLICY = (
+    "documents remain separate; no cross-document concatenation or "
+    "end-of-document token is introduced"
+)
+_FINGERPRINT_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 
 @dataclass(frozen=True)
@@ -44,25 +52,139 @@ class EncodedCorpusSplit:
     tokenizer_vocab_size: int
 
     def to_dict(self) -> dict[str, object]:
-        """Return a JSON-serializable token artifact without source text."""
+        """Return a JSON-compatible token artifact without source text."""
         return {
             "schema_version": _SCHEMA_VERSION,
             "corpus_fingerprint_sha256": self.corpus_fingerprint_sha256,
             "tokenizer_fingerprint_sha256": self.tokenizer_fingerprint_sha256,
             "tokenizer_vocab_size": self.tokenizer_vocab_size,
             "partitions": {
-                split_name: [asdict(document) for document in documents]
+                split_name: [
+                    {
+                        "document_id": document.document_id,
+                        "source_id": document.source_id,
+                        "group_id": document.group_id,
+                        "token_ids": list(document.token_ids),
+                    }
+                    for document in documents
+                ]
                 for split_name, documents in (
                     ("train", self.train),
                     ("validation", self.validation),
                     ("test", self.test),
                 )
             },
-            "boundary_policy": (
-                "documents remain separate; no cross-document concatenation or "
-                "end-of-document token is introduced"
-            ),
+            "boundary_policy": _BOUNDARY_POLICY,
         }
+
+    @classmethod
+    def from_dict(cls, payload: dict[str, object]) -> Self:
+        """Validate and reconstruct a token artifact from decoded JSON data."""
+        if not isinstance(payload, dict):
+            raise ValueError("encoded corpus artifact must be a JSON object")
+        if payload.get("schema_version") != _SCHEMA_VERSION:
+            raise ValueError("unsupported encoded corpus schema_version")
+
+        for field in ("corpus_fingerprint_sha256", "tokenizer_fingerprint_sha256"):
+            value = payload.get(field)
+            if not isinstance(value, str) or _FINGERPRINT_PATTERN.fullmatch(value) is None:
+                raise ValueError(f"{field} must be a lowercase SHA-256 hex digest")
+
+        vocab_size = payload.get("tokenizer_vocab_size")
+        if (
+            isinstance(vocab_size, bool)
+            or not isinstance(vocab_size, int)
+            or vocab_size < 256
+        ):
+            raise ValueError("tokenizer_vocab_size must be an integer of at least 256")
+
+        if payload.get("boundary_policy") != _BOUNDARY_POLICY:
+            raise ValueError("unsupported document boundary policy")
+
+        partitions = payload.get("partitions")
+        if not isinstance(partitions, dict) or set(partitions) != {
+            "train",
+            "validation",
+            "test",
+        }:
+            raise ValueError("partitions must contain train, validation, and test")
+
+        decoded: dict[str, tuple[EncodedDocument, ...]] = {}
+        seen_document_ids: set[str] = set()
+        for split_name in ("train", "validation", "test"):
+            raw_documents = partitions[split_name]
+            if not isinstance(raw_documents, list):
+                raise ValueError(f"{split_name} partition must be a list")
+            documents: list[EncodedDocument] = []
+            for raw_document in raw_documents:
+                if not isinstance(raw_document, dict) or set(raw_document) != {
+                    "document_id",
+                    "source_id",
+                    "group_id",
+                    "token_ids",
+                }:
+                    raise ValueError("each encoded document must have the exact schema fields")
+
+                identifiers: dict[str, str] = {}
+                for field in ("document_id", "source_id", "group_id"):
+                    value = raw_document[field]
+                    if not isinstance(value, str) or not value.strip():
+                        raise ValueError(f"{field} must be a non-empty string")
+                    identifiers[field] = value
+
+                document_id = identifiers["document_id"]
+                if document_id in seen_document_ids:
+                    raise ValueError("document_id values must be unique across partitions")
+                seen_document_ids.add(document_id)
+
+                raw_token_ids = raw_document["token_ids"]
+                if not isinstance(raw_token_ids, list):
+                    raise ValueError("token_ids must be a list")
+                token_ids: list[int] = []
+                for token_id in raw_token_ids:
+                    if (
+                        isinstance(token_id, bool)
+                        or not isinstance(token_id, int)
+                        or token_id < 0
+                        or token_id >= vocab_size
+                    ):
+                        raise ValueError("token_ids must be integers within the tokenizer vocabulary")
+                    token_ids.append(token_id)
+
+                documents.append(
+                    EncodedDocument(
+                        document_id=document_id,
+                        source_id=identifiers["source_id"],
+                        group_id=identifiers["group_id"],
+                        token_ids=tuple(token_ids),
+                    )
+                )
+            decoded[split_name] = tuple(documents)
+
+        return cls(
+            train=decoded["train"],
+            validation=decoded["validation"],
+            test=decoded["test"],
+            corpus_fingerprint_sha256=payload["corpus_fingerprint_sha256"],
+            tokenizer_fingerprint_sha256=payload["tokenizer_fingerprint_sha256"],
+            tokenizer_vocab_size=vocab_size,
+        )
+
+    def save(self, path: str | Path) -> None:
+        """Validate and persist the encoded artifact as UTF-8 JSON."""
+        validated = self.from_dict(self.to_dict())
+        Path(path).write_text(
+            json.dumps(validated.to_dict(), ensure_ascii=False, indent=2) + "\\n",
+            encoding="utf-8",
+        )
+
+    @classmethod
+    def load(cls, path: str | Path) -> Self:
+        """Load and validate an encoded artifact from UTF-8 JSON."""
+        payload = json.loads(Path(path).read_text(encoding="utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("encoded corpus artifact must contain a JSON object")
+        return cls.from_dict(payload)
 
 
 def _tokenizer_fingerprint(tokenizer: ByteLevelBPE) -> str:
