@@ -6,7 +6,7 @@ import pytest
 
 from llm_lab.build.bpe import train_byte_level_bpe_from_split
 from llm_lab.build.corpus import CorpusDocument, CorpusSplit, split_corpus
-from llm_lab.build.encoding import encode_corpus_split
+from llm_lab.build.encoding import EncodedCorpusSplit, encode_corpus_split
 
 
 def _split() -> CorpusSplit:
@@ -109,3 +109,63 @@ def test_encoding_rejects_noncanonical_inputs() -> None:
         encode_corpus_split(object(), tokenizer)  # type: ignore[arg-type]
     with pytest.raises(TypeError, match="ByteLevelBPE"):
         encode_corpus_split(corpus, object())  # type: ignore[arg-type]
+
+
+def test_encoded_artifact_save_load_round_trip(tmp_path) -> None:
+    corpus = _split()
+    tokenizer = train_byte_level_bpe_from_split(
+        corpus,
+        vocab_size=270,
+        min_frequency=1,
+    )
+    encoded = encode_corpus_split(corpus, tokenizer)
+    artifact_path = tmp_path / "encoded-corpus.json"
+
+    encoded.save(artifact_path)
+    restored = EncodedCorpusSplit.load(artifact_path)
+
+    assert restored == encoded
+    assert artifact_path.read_text(encoding="utf-8").endswith("\\n")
+    assert "train text repeated" not in artifact_path.read_text(encoding="utf-8")
+
+
+def test_encoded_artifact_rejects_out_of_vocabulary_token_id() -> None:
+    corpus = _split()
+    tokenizer = train_byte_level_bpe_from_split(
+        corpus,
+        vocab_size=256,
+        min_frequency=1,
+    )
+    payload = encode_corpus_split(corpus, tokenizer).to_dict()
+    payload["partitions"]["train"][0]["token_ids"] = [256]
+
+    with pytest.raises(ValueError, match="within the tokenizer vocabulary"):
+        EncodedCorpusSplit.from_dict(payload)
+
+
+def test_encoded_artifact_rejects_duplicate_document_ids_across_partitions() -> None:
+    corpus = _split()
+    tokenizer = train_byte_level_bpe_from_split(
+        corpus,
+        vocab_size=256,
+        min_frequency=1,
+    )
+    payload = encode_corpus_split(corpus, tokenizer).to_dict()
+    payload["partitions"]["validation"][0]["document_id"] = payload["partitions"]["train"][0]["document_id"]
+
+    with pytest.raises(ValueError, match="unique across partitions"):
+        EncodedCorpusSplit.from_dict(payload)
+
+
+def test_encoded_artifact_rejects_unsupported_schema_version() -> None:
+    corpus = _split()
+    tokenizer = train_byte_level_bpe_from_split(
+        corpus,
+        vocab_size=256,
+        min_frequency=1,
+    )
+    payload = encode_corpus_split(corpus, tokenizer).to_dict()
+    payload["schema_version"] = 2
+
+    with pytest.raises(ValueError, match="schema_version"):
+        EncodedCorpusSplit.from_dict(payload)
