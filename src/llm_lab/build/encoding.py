@@ -111,6 +111,7 @@ class EncodedCorpusSplit:
 
         decoded: dict[str, tuple[EncodedDocument, ...]] = {}
         seen_document_ids: set[str] = set()
+        group_splits: dict[str, str] = {}
         for split_name in ("train", "validation", "test"):
             raw_documents = partitions[split_name]
             if not isinstance(raw_documents, list):
@@ -136,6 +137,11 @@ class EncodedCorpusSplit:
                 if document_id in seen_document_ids:
                     raise ValueError("document_id values must be unique across partitions")
                 seen_document_ids.add(document_id)
+
+                group_id = identifiers["group_id"]
+                assigned_split = group_splits.setdefault(group_id, split_name)
+                if assigned_split != split_name:
+                    raise ValueError("group_id values must not cross corpus partitions")
 
                 raw_token_ids = raw_document["token_ids"]
                 if not isinstance(raw_token_ids, list):
