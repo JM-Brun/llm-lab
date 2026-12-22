@@ -151,7 +151,8 @@ def test_encoded_artifact_rejects_duplicate_document_ids_across_partitions() -> 
         min_frequency=1,
     )
     payload = encode_corpus_split(corpus, tokenizer).to_dict()
-    payload["partitions"]["validation"][0]["document_id"] = payload["partitions"]["train"][0]["document_id"]
+    partitions = payload["partitions"]
+    partitions["validation"][0]["document_id"] = partitions["train"][0]["document_id"]
 
     with pytest.raises(ValueError, match="unique across partitions"):
         EncodedCorpusSplit.from_dict(payload)
@@ -179,7 +180,8 @@ def test_encoded_artifact_rejects_group_leakage_across_partitions() -> None:
         min_frequency=1,
     )
     payload = encode_corpus_split(corpus, tokenizer).to_dict()
-    payload["partitions"]["validation"][0]["group_id"] = payload["partitions"]["train"][0]["group_id"]
+    partitions = payload["partitions"]
+    partitions["validation"][0]["group_id"] = partitions["train"][0]["group_id"]
 
     with pytest.raises(ValueError, match="must not cross corpus partitions"):
         EncodedCorpusSplit.from_dict(payload)
