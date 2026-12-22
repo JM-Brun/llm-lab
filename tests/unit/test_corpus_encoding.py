@@ -5,11 +5,11 @@ import json
 import pytest
 
 from llm_lab.build.bpe import train_byte_level_bpe_from_split
-from llm_lab.build.corpus import CorpusDocument, split_corpus
+from llm_lab.build.corpus import CorpusDocument, CorpusSplit, split_corpus
 from llm_lab.build.encoding import encode_corpus_split
 
 
-def _split():
+def _split() -> CorpusSplit:
     documents = [
         CorpusDocument(
             document_id=f"doc-{index}",
