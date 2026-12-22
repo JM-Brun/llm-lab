@@ -11,6 +11,11 @@ from llm_lab.build.corpus import (
     CorpusSplit,
     split_corpus,
 )
+from llm_lab.build.encoding import (
+    EncodedCorpusSplit,
+    EncodedDocument,
+    encode_corpus_split,
+)
 
 __all__ = [
     "ByteLevelBPE",
@@ -20,4 +25,7 @@ __all__ = [
     "CorpusManifestRecord",
     "CorpusSplit",
     "split_corpus",
+    "EncodedCorpusSplit",
+    "EncodedDocument",
+    "encode_corpus_split",
 ]
