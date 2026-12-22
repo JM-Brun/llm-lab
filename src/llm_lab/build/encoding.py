@@ -174,7 +174,7 @@ class EncodedCorpusSplit:
         """Validate and persist the encoded artifact as UTF-8 JSON."""
         validated = self.from_dict(self.to_dict())
         Path(path).write_text(
-            json.dumps(validated.to_dict(), ensure_ascii=False, indent=2) + "\\n",
+            json.dumps(validated.to_dict(), ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
