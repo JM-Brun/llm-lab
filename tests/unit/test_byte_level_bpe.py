@@ -29,7 +29,7 @@ def test_training_learns_repeated_pairs_and_reduces_encoded_length() -> None:
     )
 
     assert tokenizer.merges
-    assert len(tokenizer.encode("abab abab")) < len("abab abab".encode("utf-8"))
+    assert len(tokenizer.encode("abab abab")) < len(b"abab abab")
     assert tokenizer.decode(tokenizer.encode("abab abab")) == "abab abab"
 
 
