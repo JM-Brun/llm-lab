@@ -169,3 +169,17 @@ def test_encoded_artifact_rejects_unsupported_schema_version() -> None:
 
     with pytest.raises(ValueError, match="schema_version"):
         EncodedCorpusSplit.from_dict(payload)
+
+
+def test_encoded_artifact_rejects_group_leakage_across_partitions() -> None:
+    corpus = _split()
+    tokenizer = train_byte_level_bpe_from_split(
+        corpus,
+        vocab_size=256,
+        min_frequency=1,
+    )
+    payload = encode_corpus_split(corpus, tokenizer).to_dict()
+    payload["partitions"]["validation"][0]["group_id"] = payload["partitions"]["train"][0]["group_id"]
+
+    with pytest.raises(ValueError, match="must not cross corpus partitions"):
+        EncodedCorpusSplit.from_dict(payload)
