@@ -93,7 +93,40 @@ where \(W_1\) projects from \(d_{\mathrm{model}}\) to \(d_{\mathrm{ff}}\), \(\ph
 
 For a dense two-matrix MLP, the weight count is on the order of \(2d_{\mathrm{model}}d_{\mathrm{ff}}\) (excluding biases), and arithmetic work per block scales as \(O(BT d_{\mathrm{model}}d_{\mathrm{ff}})\). At fixed dimensions, this part of the cost grows linearly with \(T\): positions can be processed in parallel without constructing a \(T\times T\) interaction matrix. For comparison, the pairwise interaction part of dense self-attention scales as \(O(BT^2d_{\mathrm{model}})\), in addition to learned projections whose cost scales as \(O(BT d_{\mathrm{model}}^2)\) for a fixed head configuration. Actual runtime also depends on kernels, memory traffic, sequence length, and implementation. In the original Transformer, \(d_{\mathrm{ff}}=4d_{\mathrm{model}}\). LLM Lab's reference implementation exposes `mlp_hidden_dim` explicitly in `GPTConfig` (see the [GPT configuration walkthrough](gpt-config-walkthrough.qmd)): the factor of four is a common choice, not a value enforced by the code. Increasing \(d_{\mathrm{ff}}\) increases potential capacity, but also parameters, stored activations, and computation.
 
-**Variants to distinguish from the reference GELU MLP.** Gated FFNs such as SwiGLU combine two intermediate projections through an element-wise product, for example \(W_{\mathrm{down}}(\operatorname{SiLU}(W_{\mathrm{gate}}x)\odot W_{\mathrm{up}}x)\). Shazeer (2020) compares several GLU variants in Transformer feed-forward sublayers and reports gains in the experiments studied; this does not establish universal superiority. Geva et al. (2021) also propose interpreting FFNs as key-value memories, supported by analyses of the models they study: this is a useful empirical lens, not the definition of an MLP or proof that each neuron stores one isolated fact.
+**Variants to distinguish from the reference GELU MLP.** Gated FFNs such as SwiGLU combine two intermediate projections through an element-wise product, for example \(W_{\mathrm{down}}(\operatorname{SiLU}(W_{\mathrm{gate}}x)\odot W_{\mathrm{up}}x)\). Shazeer (2020) compares several GLU variants in Transformer feed-forward sublayers and reports gains in the experiments studied; this does not establish universal superiority.
+
+### Example: counting a block's parameters {#mlp-parameter-budget}
+
+Counting the matrices helps explain why a gated MLP can account for a large share of a Transformer's parameter budget. Consider an **illustrative** configuration with \(d_{\mathrm{model}}=768\) and \(d_{\mathrm{ff}}=3072=4d_{\mathrm{model}}\), with no biases.
+
+For standard multi-head attention whose four Q, K, V and O projections are square:
+
+\[
+N_{\mathrm{attn}}=4d_{\mathrm{model}}^2
+=4\times768^2=2\,359\,296.
+\]
+
+For a SwiGLU MLP, the *gate*, *up* and *down* projections give:
+
+\[
+N_{\mathrm{MLP}}=3d_{\mathrm{model}}d_{\mathrm{ff}}
+=3\times768\times3072=7\,077\,888.
+\]
+
+In this configuration, the MLP therefore has **three times as many weights** as the four attention projections. Across 12 identical blocks, that is 84.9M and 28.3M parameters, respectively. This ratio counts **projection weights**; by itself, it does not compare the full execution cost of attention, whose interactions across positions also depend on sequence length.
+
+| Component | Parameters across 12 blocks |
+|---|---:|
+| Attention projections Q/K/V/O | 28,311,552 |
+| SwiGLU MLP (gate/up/down) | 84,934,656 |
+
+The total budget also depends on components outside the blocks. For example, an embedding table for \(V=16\,384\) tokens at width 768 contains \(Vd=12\,582\,912\) weights. If the output head reuses this table (*weight tying*), it does not add a second matrix of the same size. Normalization layers add further parameter vectors. In this specific example, the stated total with 25 RMSNorm vectors of width 768 is 125,848,320 parameters; the MLP accounts for about 67.5%.
+
+**Check the assumptions.** This count assumes four square attention projections, a three-matrix SwiGLU, tied embeddings and no biases. It does not transfer unchanged to GQA/MQA, where K/V dimensions differ, to untied output heads, or to every Transformer variant. LLM Lab's reference model uses a two-matrix GELU MLP: this example does not describe that implementation.
+
+Finally, a large MLP share does not mean LoRA is necessarily applied there, nor that LoRA automatically reduces base-weight storage. The number of adapter parameters depends on the targeted modules; quantization, by contrast, reduces the memory representation of the weights it quantizes.
+
+Geva et al. (2021) also propose interpreting FFNs as key-value memories, supported by analyses of the models they study: this is a useful empirical lens, not the definition of an MLP or proof that each neuron stores one isolated fact.
 
 References: [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
 
