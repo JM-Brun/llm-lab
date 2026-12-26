@@ -102,6 +102,8 @@ Le contexte du système est l'ensemble sélectionné et transmis : instructions,
 </details>
 
 
+{{< include ../../includes/generated-exercise-review-fr-context-engineering-exercises-ex-context-between-calls.qmd >}}
+
 ## Comparer trois politiques de gestion de l'historique {#ex-context-compaction}
 
 8. **Un agent doit corriger un dépôt logiciel en plusieurs dizaines d'actions. Il doit aussi consulter un ensemble documentaire plus volumineux que sa fenêtre de contexte. Comparez trois stratégies :**
@@ -132,8 +134,6 @@ Le contexte du système est l'ensemble sélectionné et transmis : instructions,
 Ressource primaire : [Belcak et al., *You don't need long context*, arXiv:2611.05306](https://arxiv.org/abs/2611.05306).
 
 </details>
-
-{{< include ../../includes/generated-exercise-review-fr-context-engineering-exercises-ex-context-between-calls.qmd >}}
 
 ::: {.language-switch}
 **Langue :** [Français](context-engineering.qmd) · [English](../../en/exercises/context-engineering.qmd)
