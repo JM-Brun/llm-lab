@@ -101,7 +101,39 @@ System context is the selected information supplied: instructions, question, and
 
 </details>
 
+
 {{< include ../../includes/generated-exercise-review-en-context-engineering-exercises-ex-context-between-calls.qmd >}}
+
+## Compare three history-management policies {#ex-context-compaction}
+
+8. **An agent must fix a software repository over dozens of actions. It must also consult a document collection larger than its context window. Compare three strategies:**
+
+   - **FHA (Full-History Accumulation):** retain every action and observation in the conversation.
+   - **EoCC (End-of-Conversation Compaction):** retain the history until a threshold, produce a handoff state, then start a new conversation with the task and that state.
+   - **SAC (Single-Action Compaction):** start a conversation with the task and current state, perform one action, observe its result, update the state, then restart in a fresh conversation.
+
+   Answer the following:
+
+   - Which strategy retains the most active history? Which imposes the finest reset granularity?
+   - What should a handoff state preserve so work can continue without repeating mistakes?
+   - How can the agent access old information that was not retained in the compacted state?
+   - Why does measuring only the maximum token count not establish that one strategy is better?
+   - Which measurements would you compare to evaluate quality, cost, and reliability?
+
+<details>
+<summary>Show the worked answer</summary>
+
+- FHA retains the full history and avoids compaction loss, but active context and decoding cost can grow. EoCC periodically replaces history segments with a compacted state. SAC resets after every action and carries forward only the updated state; it has the finest reset granularity.
+- A useful handoff is a **forward-looking operational brief**, not an exhaustive narrative: original task and constraints, current objective, established facts with evidence, exact identifiers, changed files and artifacts, checks and outcomes, errors and rejected approaches, remaining plan, and immediate next action.
+- The full history and documents can remain in external storage. The agent needs search and bounded-read tools to recover missing information. Stored information is not automatically in context: it must be retrieved and supplied.
+- Maximum token count measures neither handoff quality, repeated work, cumulative tokens, total task success, prefill latency, nor decode latency. A limit that is too tight can also interrupt an action or leave insufficient room for compaction.
+- At minimum, compare task success and artifact quality, errors/repeated work after compaction, number and size of handoffs, peak live context, cumulative input/output tokens, prefill latency, decode throughput, memory, and estimated cost. Keep model, prompt, hardware, task set, and protocol fixed when isolating the effect of context policy.
+
+**Caution:** EoCC and SAC are context-management policies at the agent-system layer. They do not directly change the Transformer's internal operations. Published results depend on the tested models, tasks, prompts, tools, and thresholds; they do not establish a universal optimal context size.
+
+Primary source: [Belcak et al., *You don't need long context*, arXiv:2611.05306](https://arxiv.org/abs/2611.05306).
+
+</details>
 
 ::: {.language-switch}
 **Language:** [Français](../../fr/exercises/context-engineering.qmd) · [English](context-engineering.qmd)
