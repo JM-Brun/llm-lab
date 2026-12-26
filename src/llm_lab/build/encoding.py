@@ -85,10 +85,22 @@ class EncodedCorpusSplit:
         if payload.get("schema_version") != _SCHEMA_VERSION:
             raise ValueError("unsupported encoded corpus schema_version")
 
-        for field in ("corpus_fingerprint_sha256", "tokenizer_fingerprint_sha256"):
-            value = payload.get(field)
-            if not isinstance(value, str) or _FINGERPRINT_PATTERN.fullmatch(value) is None:
-                raise ValueError(f"{field} must be a lowercase SHA-256 hex digest")
+        corpus_fingerprint = payload.get("corpus_fingerprint_sha256")
+        tokenizer_fingerprint = payload.get("tokenizer_fingerprint_sha256")
+        if (
+            not isinstance(corpus_fingerprint, str)
+            or _FINGERPRINT_PATTERN.fullmatch(corpus_fingerprint) is None
+        ):
+            raise ValueError(
+                "corpus_fingerprint_sha256 must be a lowercase SHA-256 hex digest"
+            )
+        if (
+            not isinstance(tokenizer_fingerprint, str)
+            or _FINGERPRINT_PATTERN.fullmatch(tokenizer_fingerprint) is None
+        ):
+            raise ValueError(
+                "tokenizer_fingerprint_sha256 must be a lowercase SHA-256 hex digest"
+            )
 
         vocab_size = payload.get("tokenizer_vocab_size")
         if (
@@ -171,8 +183,8 @@ class EncodedCorpusSplit:
             train=decoded["train"],
             validation=decoded["validation"],
             test=decoded["test"],
-            corpus_fingerprint_sha256=payload["corpus_fingerprint_sha256"],
-            tokenizer_fingerprint_sha256=payload["tokenizer_fingerprint_sha256"],
+            corpus_fingerprint_sha256=corpus_fingerprint,
+            tokenizer_fingerprint_sha256=tokenizer_fingerprint,
             tokenizer_vocab_size=vocab_size,
         )
 
