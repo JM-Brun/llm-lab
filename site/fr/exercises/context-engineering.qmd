@@ -101,6 +101,38 @@ Le contexte du système est l'ensemble sélectionné et transmis : instructions,
 
 </details>
 
+
+## Comparer trois politiques de gestion de l'historique {#ex-context-compaction}
+
+8. **Un agent doit corriger un dépôt logiciel en plusieurs dizaines d'actions. Il doit aussi consulter un ensemble documentaire plus volumineux que sa fenêtre de contexte. Comparez trois stratégies :**
+
+   - **FHA (Full-History Accumulation)** : conserver toutes les actions et observations dans la conversation.
+   - **EoCC (End-of-Conversation Compaction)** : conserver l'historique jusqu'à un seuil, produire un état de reprise, puis démarrer une nouvelle conversation avec la tâche et cet état.
+   - **SAC (Single-Action Compaction)** : démarrer une conversation avec la tâche et l'état courant, effectuer une seule action, observer son résultat, mettre à jour l'état, puis recommencer dans une nouvelle conversation.
+
+   Répondez aux questions suivantes :
+
+   - Quelle stratégie conserve le plus d'historique actif ? Laquelle impose la granularité de réinitialisation la plus fine ?
+   - Quels éléments un état de reprise doit-il préserver pour permettre de poursuivre le travail sans répéter les erreurs ?
+   - Comment accéder à une information ancienne qui n'a pas été conservée dans l'état compacté ?
+   - Pourquoi ne peut-on pas déduire qu'une stratégie est meilleure en mesurant uniquement le nombre maximal de tokens ?
+   - Quelles mesures compareriez-vous pour évaluer qualité, coût et fiabilité ?
+
+<details>
+<summary>Afficher le corrigé</summary>
+
+- FHA conserve l'historique complet et évite la perte due à la compaction, mais le contexte actif et le coût de décodage peuvent croître. EoCC conserve des segments d'historique puis les remplace périodiquement par un état compacté. SAC réinitialise après chaque action et transporte uniquement l'état mis à jour ; c'est la granularité la plus fine.
+- Un état de reprise utile est un **brief opérationnel orienté vers la suite**, pas un récit exhaustif : tâche et contraintes d'origine, objectif courant, faits établis avec leurs preuves, identifiants exacts, fichiers et artefacts modifiés, vérifications et résultats, erreurs et approches rejetées, plan restant et prochaine action.
+- L'historique complet et les documents peuvent rester dans un stockage externe. L'agent doit disposer d'outils de recherche et de lecture bornée pour retrouver les éléments manquants. Une information stockée n'est pas automatiquement présente dans le contexte : elle doit être retrouvée puis transmise.
+- Le nombre maximal de tokens ne mesure ni la qualité de l'état compacté, ni les répétitions de travail, ni les tokens cumulés, ni la latence de préremplissage et de décodage, ni la réussite finale. Une limite trop stricte peut aussi interrompre une action ou empêcher la compaction.
+- Comparer au minimum la réussite de la tâche et la qualité des artefacts, les erreurs/répétitions après compaction, le nombre et la taille des états de reprise, le pic de contexte actif, les tokens d'entrée/sortie cumulés, la latence de préremplissage, le débit de décodage, la mémoire et le coût estimé. Garder constants le modèle, le prompt, le matériel, le jeu de tâches et le protocole lorsque l'on veut isoler l'effet de la politique de contexte.
+
+**Attention :** EoCC et SAC sont des politiques de gestion du contexte au niveau du système agentique. Elles ne modifient pas directement les opérations internes du Transformer. Les résultats publiés dépendent des modèles, tâches, prompts, outils et seuils testés ; ils ne déterminent pas une taille optimale universelle.
+
+Ressource primaire : [Belcak et al., *You don't need long context*, arXiv:2611.05306](https://arxiv.org/abs/2611.05306).
+
+</details>
+
 {{< include ../../includes/generated-exercise-review-fr-context-engineering-exercises-ex-context-between-calls.qmd >}}
 
 ::: {.language-switch}
