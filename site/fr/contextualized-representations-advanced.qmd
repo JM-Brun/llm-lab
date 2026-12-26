@@ -93,7 +93,42 @@ où \(W_1\) projette de \(d_{\mathrm{model}}\) vers \(d_{\mathrm{ff}}\), \(\phi\
 
 Pour un MLP dense à deux matrices, le nombre de poids est de l'ordre de \(2d_{\mathrm{model}}d_{\mathrm{ff}}\) (hors biais) et le travail arithmétique par bloc croît comme \(O(BT d_{\mathrm{model}}d_{\mathrm{ff}})\). À dimensions fixes, cette partie du coût croît linéairement avec \(T\) : les positions peuvent être traitées en parallèle, sans construire de matrice d'interactions \(T\times T\). À titre de comparaison, la partie interaction entre paires de positions de l'auto-attention dense croît comme \(O(BT^2d_{\mathrm{model}})\), en plus des projections apprises dont le coût croît comme \(O(BT d_{\mathrm{model}}^2)\) à configuration de têtes fixe. Le temps réel dépend aussi des noyaux de calcul, des transferts mémoire, de la longueur de séquence et de l'implémentation. Dans le Transformer original, \(d_{\mathrm{ff}}=4d_{\mathrm{model}}\). L'implémentation de référence de LLM Lab expose `mlp_hidden_dim` explicitement dans `GPTConfig` (voir la [configuration du GPT](gpt-config-walkthrough.qmd)) : le facteur 4 est un choix courant, pas une valeur imposée par le code. Augmenter \(d_{\mathrm{ff}}\) accroît la capacité potentielle, mais aussi les paramètres, les activations à stocker et le calcul.
 
-**Variantes à distinguer du MLP GELU de référence.** Les FFN à portes, comme SwiGLU, combinent deux projections intermédiaires par produit élément par élément, par exemple \(W_{\mathrm{down}}(\operatorname{SiLU}(W_{\mathrm{gate}}x)\odot W_{\mathrm{up}}x)\). Shazeer (2020) compare plusieurs variantes GLU dans les sous-couches feed-forward et rapporte des gains dans ses expériences ; cela ne démontre pas une supériorité universelle. Enfin, Geva et al. (2021) proposent une lecture des FFN comme mémoires clé-valeur, étayée par des analyses de modèles étudiés : c'est une grille d'interprétation empirique utile, pas la définition du MLP ni la preuve que chaque neurone stocke un fait isolé.
+**Variantes à distinguer du MLP GELU de référence.** Les FFN à portes, comme SwiGLU, combinent deux projections intermédiaires par produit élément par élément, par exemple \(W_{\mathrm{down}}(\operatorname{SiLU}(W_{\mathrm{gate}}x)\odot W_{\mathrm{up}}x)\). Shazeer (2020) compare plusieurs variantes GLU dans les sous-couches feed-forward et rapporte des gains dans ses expériences ; cela ne démontre pas une supériorité universelle.
+
+### Exemple : compter les paramètres d'un bloc {#mlp-parameter-budget}
+
+Le nombre de matrices permet de comprendre pourquoi un MLP à portes peut peser lourd dans le budget d'un Transformer. Prenons un exemple **illustratif**, avec \(d_{\mathrm{model}}=768\) et \(d_{\mathrm{ff}}=3072=4d_{\mathrm{model}}\), sans biais.
+
+Pour une attention multi-tête standard dont les quatre projections Q, K, V et O sont carrées :
+
+\[
+N_{\mathrm{attn}}=4d_{\mathrm{model}}^2
+=4\times768^2=2\,359\,296.
+\]
+
+Pour un MLP SwiGLU, les projections *gate*, *up* et *down* donnent :
+
+\[
+N_{\mathrm{MLP}}=3d_{\mathrm{model}}d_{\mathrm{ff}}
+=3\times768\times3072=7\,077\,888.
+\]
+
+Dans cette configuration, le MLP compte donc **trois fois plus de poids** que les quatre projections d'attention. Avec 12 blocs identiques, cela représente respectivement 84,9 M et 28,3 M paramètres. Ce rapport porte sur les **poids des projections** : il ne compare pas à lui seul tout le coût d'exécution de l'attention, dont les interactions entre positions dépendent notamment de la longueur de séquence.
+
+| Composant | Paramètres sur 12 blocs |
+|---|---:|
+| Projections d'attention Q/K/V/O | 28 311 552 |
+| MLP SwiGLU (gate/up/down) | 84 934 656 |
+
+Les dimensions de cet exemple sont reprises d'un [post de communauté YouTube](https://youtube.com/post/UgkxLvTXBA5ldQyPOx_FafgwoUoMOafJDuWd) fourni sous forme de capture textuelle partielle ; son attribution et ses métadonnées n'ont pas été vérifiées. Les calculs ci-dessus ont été refaits à partir des dimensions explicites, et les hypothèses sont détaillées ici.
+
+Le budget total dépend aussi des composants hors bloc. Par exemple, une table d'embeddings de \(V=16\,384\) tokens et de largeur 768 contient \(Vd=12\,582\,912\) poids. Si la tête de sortie réutilise cette table (*weight tying*), elle n'ajoute pas une seconde matrice de même taille. Les normalisations ajoutent encore quelques vecteurs de paramètres. Dans cet exemple précis, le total annoncé avec 25 vecteurs RMSNorm de largeur 768 est 125 848 320 paramètres ; le MLP en représente environ 67,5 %. À deux octets par poids (bf16), les poids seuls occupent 251 696 640 octets, soit 251,7 MB décimaux (environ 240 MiB). Cette estimation exclut les activations, gradients, états de l'optimiseur, buffers temporaires et cache KV.
+
+**Attention aux hypothèses.** Ce calcul suppose quatre projections d'attention carrées, un SwiGLU à trois matrices, des embeddings liés et l'absence de biais. Il ne se transpose pas tel quel à GQA/MQA, où les dimensions K/V diffèrent, aux têtes de sortie non liées, ni à toutes les variantes de Transformer. Le modèle de référence de LLM Lab utilise un MLP GELU à deux matrices : il ne faut pas lire cet exemple comme une description de son implémentation.
+
+Enfin, la part élevée du MLP ne signifie pas que LoRA y est nécessairement appliqué, ni qu'il réduit automatiquement les poids de base. Le nombre de paramètres d'adaptateur dépend des modules ciblés ; la quantification, elle, vise à réduire la représentation mémoire des poids concernés.
+
+Geva et al. (2021) proposent également une lecture des FFN comme mémoires clé-valeur, étayée par des analyses de modèles étudiés : c'est une grille d'interprétation empirique utile, pas la définition du MLP ni la preuve que chaque neurone stocke un fait isolé.
 
 Références : [Vaswani et al. (2017), *Attention Is All You Need*, §3.3](https://arxiv.org/abs/1706.03762) · [Shazeer (2020), *GLU Variants Improve Transformer*](https://arxiv.org/abs/2002.05202) · [Geva et al. (2021), *Transformer Feed-Forward Layers Are Key-Value Memories*](https://aclanthology.org/2021.emnlp-main.446/).
 
